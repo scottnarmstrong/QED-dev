@@ -28,7 +28,7 @@ theorem isSetD_disjoint {N : ℕ} {κ : Fin N → Wick.VertexKind} (C : Contract
     ¬ (IsSetD C ∧ IsSetA C) ∧ ¬ (IsSetD C ∧ VPChain.IsVPChain 2 C) ∧
       ¬ (IsSetD C ∧ IsSetC C g) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact QED.Provider.ThreeLoop.isSetD_disjoint
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

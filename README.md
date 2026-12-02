@@ -27,12 +27,12 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   The target is the exact result of Laporta and Remiddi (1996), which sums 72 Feynman diagrams in
   five groups. Two groups are proved: the two-loop vacuum-polarization insertion (3 diagrams) and
   the chain of two one-loop bubbles (1 diagram). The vacuum-polarization insertion in the two-loop
-  vertex (12 diagrams) is about 89% done, working directly from the model. The light-by-light
-  diagrams (6 diagrams) are about 82% done: their exact Lean statements are frozen, most of their
-  final integrals are proved equal to their published values, and the link back to the model is
-  being built. The diagrams without fermion loops (50 diagrams) are about 36% done: their final
-  integrals are being evaluated. Overall, about 60% of the estimated work is done
-  ([meter](#three-loop-effort-meter)).
+  vertex (12 diagrams) is about 90% done, working directly from the model. The light-by-light
+  diagrams (6 diagrams) are about 87% done: their exact Lean statements are frozen, four of their
+  five goals are proved and sealed, most of their final integrals are proved equal to their
+  published values, and the link back to the model is being built. The diagrams without fermion
+  loops (50 diagrams) are about 41% done: their final integrals are being evaluated. Overall,
+  about 62% of the estimated work is done ([meter](#three-loop-effort-meter)).
   <!-- HQ:tlstatus:end -->
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
@@ -81,29 +81,29 @@ worker-sessions spent and a range for what is left, and
 [scripts/three_loop_meter.py](scripts/three_loop_meter.py) renders it here.
 
 <!-- HQ:threeloop:start -->
-**Updated:** 2026-11-22. Unit: worker-sessions (one bounded worker run, typically 500-1500 Lean lines). Completion = spent / (spent + midpoint of the remaining range); the range column uses the two ends of that range. These are estimates, not milestone counts.
+**Updated:** 2026-12-02. Unit: worker-sessions (one bounded worker run, typically 500-1500 Lean lines). Completion = spent / (spent + midpoint of the remaining range); the range column uses the two ends of that range. These are estimates, not milestone counts.
 
 | Part | Spent | Remaining | Estimate | Range | Meter |
 | --- | ---: | ---: | ---: | ---: | --- |
 | Set (a) | 53 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (b) | 10 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Set (c) | 74 | 5–13 | 89% | 85–94% | `██████████████████░░` |
-| Set (d) | 110 | 16–31 | 82% | 78–87% | `████████████████░░░░` |
-| Set (e) | 25 | 25–62 | 36% | 29–50% | `███████░░░░░░░░░░░░░` |
+| Set (c) | 79 | 5–12 | 90% | 87–94% | `██████████████████░░` |
+| Set (d) | 125 | 13–26 | 87% | 83–91% | `█████████████████░░░` |
+| Set (e) | 28 | 23–59 | 41% | 32–55% | `████████░░░░░░░░░░░░` |
 | Model link and assembly | 8 | 77–152 | 7% | 5–9% | `█░░░░░░░░░░░░░░░░░░░` |
-| **Total** | 280 | 123–258 | **60%** | 52–69% | `████████████░░░░░░░░` |
+| **Total** | 303 | 118–249 | **62%** | 55–72% | `████████████░░░░░░░░` |
 
 Open items (remaining range, part, item):
 
-- 2–4 (Set (c)): CBLoEq mass part (hB): CD half closed form (a5bb379); CB half (L4), L6 glue
-- 3–9 (Set (c)): regulator hReg (a.e. route): crossed done; ladder reduced, centered bound, charge term; radial link, heavy log, S/C, assembly
-- 2–5 (Set (d)): I2: P1 done (715f1e6); P2 (sub-orchestrator)
-- 2–4 (Set (d)): I5: c0, c1 done (b21979d); c2 (weight 5) left
-- 1–3 (Set (d)): I12: r3, r4 (face T landed; bulk S: U0-U2 closed forms e00db9d)
-- 1–3 (Set (d)): I15: K4, hA1 proved; hA23 regularized transport + comparison with i15H4
-- 2–4 (Set (d)): I3 via I3Rel + normalisation
-- 8–12 (Set (d)): DimReg (d): pilot reduction done; full cert needs {x8=0} face, local checker, syms
-- 9–22 (Set (e)): extra LR masters: I17, I10 done; I4 P1 (2-3), P2 (3-6); I6 I7 I1 + I3
+- 2–4 (Set (c)): CBLoEq mass part (hB): CD half closed form (a5bb379); CB half and L6 glue in progress
+- 3–8 (Set (c)): regulator hReg (a.e. route): crossed done; ladder bounds, photon limit, SC mass, CtLoB landed; heavy log, S/C, assembly in progress
+- 1–3 (Set (d)): I2: P1 done (715f1e6); P2 reduction, chains, integrability landed; final value left
+- 1–2 (Set (d)): I5: c0, c1 done (b21979d); c2 jet, kernel, radial, Tz, real parts landed; assembly left
+- 1–3 (Set (d)): I12: r3, r4 (face T landed; bulk S closed forms; high-s part landed)
+- 1–3 (Set (d)): I15: K4, hA1 proved; four-hx integral landed; hA23 transport + comparison left
+- 2–4 (Set (d)): I3 via I3Rel + normalisation (certificate wired; needs dotted-label IBP, D7)
+- 7–11 (Set (d)): DimReg (d): pilot reduction done; {x8=0} face checks measured; full cert, local checker, syms
+- 7–19 (Set (e)): extra LR masters: I17, I10 done; I4 P1 and P2 parts landed, I4 final left; I6 I7 I1 + I3
 - 8–20 (Set (e)): analytic layer per family
 - 8–20 (Set (e)): diagram expressions, projection, counterterms in d dims
 - 1–2 (Model link and assembly): frozen statements: (d) frozen (D-59); (e) and total drafts, after the pilot
