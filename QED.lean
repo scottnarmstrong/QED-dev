@@ -2698,6 +2698,9 @@ public import QED.Frozen.ThreeLoop.IsSetC
 public import QED.Frozen.ThreeLoop.A1SixSetC
 public import QED.Frozen.ThreeLoop.IsSetD
 public import QED.Frozen.ThreeLoop.A1SixSetD
+public import QED.Frozen.ThreeLoop.IsOpenLineOnly
+public import QED.Frozen.ThreeLoop.NoLoopRemainder
+public import QED.Frozen.ThreeLoop.A1SixSetE
 public import QED.OneLoop.ChargeCondition
 public import QED.OneLoop.FormFactorPair
 public import QED.OneLoop.ChargeRenormalization
