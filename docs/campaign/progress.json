@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-22",
+  "updated": "2026-12-02",
   "history": [
     {
       "date": "2026-11-07",
@@ -785,6 +785,14 @@
     {
       "date": "2026-11-22",
       "change": "Author rulings (D-59): the set (a) statements approved (the ten set (a) entries of D-58 leave provisional status; frozen bytes unchanged), so L3.SETA is done on the seal of (HA6) in commit 68c967b. The set (d) packet frozen as audited (two definitions sealed, five theorem goals DRAFT_SORRY); Jegerlehner-Nyffeler 2009 pinned as its source. Set (c), set (e) and the total stay as they were."
+    },
+    {
+      "date": "2026-12-02",
+      "change": "Set (d): four of its five frozen goals sealed (D-61: disjointness, existence, the constant's bounds, integrability); the reduction of the set (d) integrals to master integrals in dimensional regularization proved; L3.SETD in progress. Set (e) master integrals in progress; L3.SETE in progress."
+    },
+    {
+      "date": "2026-12-02",
+      "change": "Set (c): the headline (HS6) sealed (D-62; independent seal audit: APPROVE), so L3.SETC is done. Author rulings (D-63): the 18 remaining provisional D-58 entries approved (no entry is provisional any more), so the graded counterterm model is approved with all its goals sealed and L3.MODEL is done; Laporta 2001 pinned."
     }
   ],
   "tracks": [
@@ -879,10 +887,13 @@
         {
           "id": "L3.MODEL",
           "title": "Counterterms graded to order e^4 for the three-loop model",
-          "status": "in_progress",
+          "status": "done",
           "evidence": [
-            "docs/campaign/STAGE2-DESIGN.md"
-          ]
+            "QED/Frozen/Graded/Counterterms.lean",
+            "docs/campaign/STAGE2-DESIGN.md",
+            "docs/campaign/DECISIONS.md"
+          ],
+          "validation": "docs/campaign/STATUS.md"
         },
         {
           "id": "L3.SETA",
@@ -899,11 +910,14 @@
         {
           "id": "L3.SETC",
           "title": "Set (c): one bubble in the two-loop vertex, 12 diagrams",
-          "status": "in_progress",
+          "status": "done",
           "evidence": [
             "QED/Chain/SetCValue.lean",
-            "QED/Frozen/ThreeLoop/VertexSetCPauliLimit.lean"
-          ]
+            "QED/Frozen/ThreeLoop/VertexSetCPauliLimit.lean",
+            "QED/Provider/ThreeLoop/VertexSetCPauliLimit.lean",
+            "docs/campaign/DECISIONS.md"
+          ],
+          "validation": "docs/campaign/STATUS.md"
         },
         {
           "id": "L3.QUAD",
@@ -914,14 +928,19 @@
         {
           "id": "L3.SETD",
           "title": "Set (d): light-by-light scattering, 6 diagrams",
-          "status": "planned",
-          "evidence": []
+          "status": "in_progress",
+          "evidence": [
+            "QED/Frozen/ThreeLoop/VertexSetDPauliLimit.lean",
+            "QED/Frozen/ThreeLoop/A1SixSetDBounds.lean"
+          ]
         },
         {
           "id": "L3.SETE",
           "title": "Set (e): no fermion loops, 50 diagrams",
-          "status": "planned",
-          "evidence": []
+          "status": "in_progress",
+          "evidence": [
+            "QED/ThreeLoopE/SetEMastersLaurent.lean"
+          ]
         },
         {
           "id": "L3.ASSEMBLY",
