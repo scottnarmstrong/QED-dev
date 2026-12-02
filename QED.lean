@@ -2776,7 +2776,8 @@ are proved infrastructure:
 Author-approved frozen declarations live under `QED/Frozen/` and are bound by
 `QED/Frozen/manifest.json` (checked by `scripts/check_frozen_anchors.py`). The
 Minkowski, Dirac, and spinor definitions (`metric`, `dot`, `lower`, `gamma`, `slash`,
-`lorentzGen`, `beta`, `bar`, `restSpinor`, `spinor`) are frozen in `QED/Frozen/Algebra/` and re-exported by `QED.Algebra.Minkowski` and
+`lorentzGen`, `beta`, `bar`, `restSpinor`, `spinor`) are frozen in `QED/Frozen/Algebra/` and
+re-exported by `QED.Algebra.Minkowski` and
 `QED.Algebra.Dirac`, together with `lorentzGen`. The root imports every sealed frozen anchor;
 it does not import `DRAFT_SORRY` anchors or their quarantined providers. The theorem anchor
 `QED.Frozen.OneLoop.VertexLimitExists` is sealed: its proof is

@@ -1,7 +1,45 @@
 {
-  "_comment": "Static landing guards (static_checks.py of the lean-orchestrator skill), read from the trusted base commit. docstring_brace is lifted because the package does not set doc.verso (lakefile leanOptions); debug_option stays enforced everywhere. The frozen-anchor check is QED's own scripts/check_frozen_anchors.py, run by the landing wrapper, so no manifest is named here.",
-  "library_dirs": ["QED"],
-  "allow": {"*": ["docstring_brace"]},
+  "_comment": "Static landing guards (static_checks.py of the lean-orchestrator skill), read from the trusted base commit. docstring_brace is lifted because the package does not set doc.verso (lakefile leanOptions); debug_option stays enforced everywhere. The frozen-anchor check is QED's own scripts/check_frozen_anchors.py, run by the landing wrapper, so no manifest is named here. The skill's checker is not run (it rejects Unicode identifiers), so the lint reads no manifest: `sorry` is allowed by path in exactly the manifest's DRAFT_SORRY anchors, whose bodies QED's own guard pins to `by sorry`; remove a path from this list when its anchor is sealed.",
+  "library_dirs": [
+    "QED"
+  ],
+  "allow": {
+    "*": [
+      "docstring_brace"
+    ],
+    "QED/Frozen/ThreeLoop/A1SixSetEBounds.lean": [
+      "docstring_brace",
+      "sorry"
+    ],
+    "QED/Frozen/ThreeLoop/A1SixSetSumEqA1SixLR.lean": [
+      "docstring_brace",
+      "sorry"
+    ],
+    "QED/Frozen/ThreeLoop/ExistsIsOpenLineOnly.lean": [
+      "docstring_brace",
+      "sorry"
+    ],
+    "QED/Frozen/ThreeLoop/IsOpenLineOnlyDisjoint.lean": [
+      "docstring_brace",
+      "sorry"
+    ],
+    "QED/Frozen/ThreeLoop/JointEnergyFirstIntegrableSetE.lean": [
+      "docstring_brace",
+      "sorry"
+    ],
+    "QED/Frozen/ThreeLoop/VertexOrderSevenPauliLimit.lean": [
+      "docstring_brace",
+      "sorry"
+    ],
+    "QED/Frozen/ThreeLoop/VertexSetDPauliLimit.lean": [
+      "docstring_brace",
+      "sorry"
+    ],
+    "QED/Frozen/ThreeLoop/VertexSetEPauliLimit.lean": [
+      "docstring_brace",
+      "sorry"
+    ]
+  },
   "extra_tokens": {},
   "extra_attributes": []
 }
