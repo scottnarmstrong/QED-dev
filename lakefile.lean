@@ -3,6 +3,8 @@ import Lake
 open Lake DSL
 
 package «qed» where
+  -- Shared Lake artifact cache of the landing pipeline (2026-12-02).
+  enableArtifactCache := true
 
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @ "v4.35.0"

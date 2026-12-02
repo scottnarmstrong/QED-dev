@@ -1,0 +1,7 @@
+{
+  "_comment": "Static landing guards (static_checks.py of the lean-orchestrator skill), read from the trusted base commit. docstring_brace is lifted because the package does not set doc.verso (lakefile leanOptions); debug_option stays enforced everywhere. The frozen-anchor check is QED's own scripts/check_frozen_anchors.py, run by the landing wrapper, so no manifest is named here.",
+  "library_dirs": ["QED"],
+  "allow": {"*": ["docstring_brace"]},
+  "extra_tokens": {},
+  "extra_attributes": []
+}
