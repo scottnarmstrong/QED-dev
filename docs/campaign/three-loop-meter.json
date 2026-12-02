@@ -53,10 +53,10 @@
   },
   {
    "set": "c",
-   "item": "CBLoEq mass part (hB): CD half closed form (a5bb379); CB half and L6 glue in progress",
-   "spent": 6,
-   "lo": 2,
-   "hi": 4
+   "item": "CBLoEq mass part (hB): cbLoBEq proved without hypotheses (landed)",
+   "spent": 8,
+   "lo": 0,
+   "hi": 0
   },
   {
    "set": "c",
@@ -74,10 +74,10 @@
   },
   {
    "set": "c",
-   "item": "regulator hReg (a.e. route): crossed done; ladder bounds, photon limit, SC mass, CtLoB landed; heavy log, S/C, assembly in progress",
-   "spent": 16,
-   "lo": 3,
-   "hi": 8
+   "item": "regulator hReg (a.e. route): isRegPieceAE_setCKerRe proved (landed); (HS6) sealed",
+   "spent": 22,
+   "lo": 0,
+   "hi": 0
   },
   {
    "set": "d",
@@ -214,7 +214,7 @@
   "c": {
    "name": "the vacuum-polarization insertion in the two-loop vertex",
    "diagrams": 12,
-   "note": ", working directly from the model",
+   "note": "",
    "verb": "is"
   },
   "d": {
