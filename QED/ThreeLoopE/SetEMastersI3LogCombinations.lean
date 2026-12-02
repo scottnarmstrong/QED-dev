@@ -56,22 +56,22 @@ theorem i3eElectronFactor_ne_zero {x e f : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) (he
 
 /-- A constant plus a linear combination of logs of electron factors. -/
 structure I3eElectronLogExpr where
-  constant : ℝ
+  base : ℝ
   terms : List (ℝ × I3eElectronLetter)
 
 namespace I3eElectronLogExpr
 
 /-- The value of a logarithmic expression at the third electron parameter. -/
 @[expose] noncomputable def value (E : I3eElectronLogExpr) (x e f : ℝ) : ℝ :=
-  E.constant + (E.terms.map fun t => t.1 * log (f + i3eElectronOffset x e t.2)).sum
+  E.base + (E.terms.map fun t => t.1 * log (f + i3eElectronOffset x e t.2)).sum
 
 /-- Addition of logarithmic expressions. -/
 @[expose] def add (E F : I3eElectronLogExpr) : I3eElectronLogExpr :=
-  ⟨E.constant + F.constant, E.terms ++ F.terms⟩
+  ⟨E.base + F.base, E.terms ++ F.terms⟩
 
 /-- Scalar multiplication of a logarithmic expression. -/
 @[expose] def scale (r : ℝ) (E : I3eElectronLogExpr) : I3eElectronLogExpr :=
-  ⟨r * E.constant, E.terms.map fun t => (r * t.1, t.2)⟩
+  ⟨r * E.base, E.terms.map fun t => (r * t.1, t.2)⟩
 
 /-- Addition evaluates pointwise. -/
 theorem value_add (E F : I3eElectronLogExpr) (x e f : ℝ) :
@@ -90,7 +90,7 @@ theorem value_scale (r : ℝ) (E : I3eElectronLogExpr) (x e f : ℝ) :
     (outer pole : I3eElectronLetter) (f : ℝ) : ℝ :=
   let a := i3eElectronOffset x e outer
   let r := i3eElectronOffset x e pole
-  E.constant * i3eAffineLogPrim a r f +
+  E.base * i3eAffineLogPrim a r f +
     (E.terms.map fun t =>
       t.1 * i3eAffineLogProductPrim a (i3eElectronOffset x e t.2) r f).sum
 
@@ -118,7 +118,7 @@ theorem hasDerivAt_primitive {x e f : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) (he : 0 
         refine (ht.add ih).congr_deriv ?_
         simp only [List.map_cons, List.sum_cons]
         ring
-  have h0 := (hasDerivAt_i3eAffineLogPrim (hNZ outer) (hNZ pole)).const_mul E.constant
+  have h0 := (hasDerivAt_i3eAffineLogPrim (hNZ outer) (hNZ pole)).const_mul E.base
   refine (h0.add (hSum E.terms)).congr_deriv ?_
   unfold value
   ring
