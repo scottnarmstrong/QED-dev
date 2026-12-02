@@ -40554,7 +40554,7 @@
         "module": "QED.Provider.ThreeLoop.A1SixSetDBounds",
         "export": "QED.Provider.ThreeLoop.a1SixSetD_bounds"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "001bd4bc9d61934ed77436c4080012e6589ce8008100078ffa8dddd06fa82714",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {
@@ -40677,7 +40677,7 @@
         "module": "QED.Provider.ThreeLoop.ExistsIsSetD",
         "export": "QED.Provider.ThreeLoop.exists_isSetD"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "9903b8a5c49ed31ea5ff2fb4d0242311f7693e80800887bc6887b4f3a99ab733",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {
@@ -40760,7 +40760,7 @@
         "module": "QED.Provider.ThreeLoop.IsSetDDisjoint",
         "export": "QED.Provider.ThreeLoop.isSetD_disjoint"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "7d9e7f5ad565139d0d7f31aa6ff4f53fbd6603a96dca9a95539e42c14d1b6506",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {
@@ -41003,7 +41003,7 @@
         "module": "QED.Provider.ThreeLoop.JointEnergyFirstIntegrableSetD",
         "export": "QED.Provider.ThreeLoop.jointEnergyFirstIntegrable_setD"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "bfc90260c4289daffe635b6be23fb53d0bfdae9cb3117b20270be5fcf515dd0a",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {

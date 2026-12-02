@@ -3118,3 +3118,67 @@ level-1 data. The auditor also suggests considering the (X₀) block and stating
    `pauliProj_normalization`). It reproduces the one-loop `pauliNum` exactly. The crossed-graph
    numerators `psiT1d`, `psiT2d` are defined with it and checked against the model's `psiT1h`,
    `psiT2h` at `d = 4`.
+
+## D-61. Records and rulings of 2026-12-02: landing pipeline, Codex provers, set (d) seals
+
+1. **Landing pipeline adopted (author instruction).** Work lands through the build-and-landing
+   pipeline of the lean-orchestrator skill (LeanAutoformalizationSkills), installed locally:
+   - each prover works in its own git worktree, sharing one Lake artifact cache
+     (`enableArtifactCache := true` in `lakefile.lean`, commit 0ea652f);
+   - one integrator merges submissions, builds the changed modules and their dependents with
+     zero warnings, runs the static guards (the forbidden-construct lint, the duplicate-name
+     check, `scripts/check_frozen_anchors.py`, the module check, line lengths), runs the axiom
+     scan and the HQ update, and fast-forwards `main`;
+   - compiles are gated machine-wide;
+   - protected files (frozen files and manifest, `scripts/`, the Lake files) land only as
+     orchestrator-approved policy changes.
+
+   Credit rests on the build, `#print axioms`, the frozen-anchor guard and, for seals, the ABI
+   check and an independent refute-first seal audit, as before.
+2. **No kernel replay before submitting (author ruling).** The pipeline's optional per-seal
+   kernel replay of the closure is not used: "the new rules were supposed to be less onerous not
+   more". A replay (nightly or release, as in D-21) runs only when the author schedules it.
+3. **Provers.** Proof packets are written by Codex gpt-6.2-sol workers, reasoning effort low
+   (medium for a stalled packet), at most 8 at once (author instruction). The orchestrator
+   writes the exact targets, reviews every diff, and lands and seals.
+4. **Seal of (Sd₃), (MD₁), (MD₂), (HD₀) of the set (d) packet (D-59).** The four frozen goals
+   are sealed with body `by exact` their providers:
+   - `QED.ThreeLoop.a1SixSetD_bounds` from `QED.ChainProof.SetDLink.a1SixSetD_bounds_link`
+     (`QED/ChainProof/SetDLinkBounds.lean`). The frozen series constant unfolds to the
+     Jegerlehner–Nyffeler closed form `QED.ThreeLoopD.a1SixSetDJN`
+     (`a1SixSetD_eq_JN`). Its enclosure comes from the kernel-checked bounds on `π`, `ln 2`,
+     `ζ(3)`, `ζ(5)` and `Li₄(1/2)` in `QED/Polylog/ConstBounds.lean`. The interval has width
+     `1.7·10⁻¹⁶`, and its lower end clears the bound by `8.3·10⁻¹⁶`.
+   - `QED.ThreeLoop.exists_isSetD` from `QED.ChainProof.SetDLink.exists_isSetD`
+     (`QED/ChainProof/SetDLinkReps.lean`): the first of six representatives `repSD i` is 1PI,
+     satisfies (Sd₁) and has three loops, by kernel evaluation.
+   - `QED.ThreeLoop.isSetD_disjoint` from `QED.ChainProof.SetDLink.isSetD_disjoint`
+     (`QED/ChainProof/SetDLinkDisjoint.lean`), at every order and grading:
+     - the external photon of (Sd₁) sits on a closed loop, while in (A₁) and (C₁) it sits on
+       the open line;
+     - (Sc₃) needs a counterterm vertex, a two-vertex loop or no loop, while (Sd₁) has only
+       gauge vertices and at least three distinct loop vertices.
+   - `QED.ThreeLoop.jointEnergyFirstIntegrable_setD` from
+     `QED.ChainProof.SetDLink.jointEnergyFirstIntegrable_setD_of_classes` (item 5) applied to
+     `QED.ChainProof.SetDLink.classIntA_repSD` (`QED/ChainProof/SetDLinkIntB.lean`). Each of the
+     six representatives has a four-line closed loop. (T₉′) follows from
+     `QED.ChainProof.SetALinkV.jef_nsClosed3`, with its basis and pattern criteria checked per
+     orbit by kernel evaluation (`SetDLinkIntBCrit0`–`5`, 14–35 s each).
+
+   The frozen bytes changed only in the four proof bodies and manifest states. Checks:
+   - the guard passes;
+   - the four ABI hashes are unchanged;
+   - the axioms are standard.
+
+   Independent refute-first seal audit (2026-12-02; orchestrator scratch `SEAL-AUDIT-D1.md`):
+   (Sd₃), (MD₁), (MD₂), (HD₀) PROVED, seal approved, no defects. The (HD₀) provider reaches six
+   already-sealed anchors through the shared one- and two-loop infrastructure, as the sealed (HA₀)
+   and (HS₀) providers do; the guard allows this. (Sd₃) mentions `IsSetC`, whose approval is
+   provisional (D-58).
+5. **Set (d) classification (landed, helper level).** Every 1PI graded contraction of graded
+   order 7 satisfying (Sd₁) is a relabelling of one of the six representatives, at grading 0
+   (`QED.ChainProof.SetDLink.exists_rep_setD`). The representatives lie in distinct orbits
+   without automorphisms (`relabelK_repSD_inj`). (HD₀) is reduced to the six class obligations
+   (`jointEnergyFirstIntegrable_setD_of_classes`, with the frozen binders after the class
+   hypothesis). This agrees with the D-59 audit's enumeration: six orbits, `6 · 7!`
+   contractions.

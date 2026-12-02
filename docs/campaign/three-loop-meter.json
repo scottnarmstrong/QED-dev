@@ -1,6 +1,6 @@
 {
  "unit": "worker-sessions (one bounded worker run, typically 500-1500 Lean lines)",
- "updated": "2026-11-22",
+ "updated": "2026-12-02",
  "items": [
   {
    "set": "a",
@@ -53,8 +53,8 @@
   },
   {
    "set": "c",
-   "item": "CBLoEq mass part (hB): CD half closed form (a5bb379); CB half (L4), L6 glue",
-   "spent": 4,
+   "item": "CBLoEq mass part (hB): CD half closed form (a5bb379); CB half and L6 glue in progress",
+   "spent": 6,
    "lo": 2,
    "hi": 4
   },
@@ -74,10 +74,10 @@
   },
   {
    "set": "c",
-   "item": "regulator hReg (a.e. route): crossed done; ladder reduced, centered bound, charge term; radial link, heavy log, S/C, assembly",
-   "spent": 13,
+   "item": "regulator hReg (a.e. route): crossed done; ladder bounds, photon limit, SC mass, CtLoB landed; heavy log, S/C, assembly in progress",
+   "spent": 16,
    "lo": 3,
-   "hi": 9
+   "hi": 8
   },
   {
    "set": "d",
@@ -88,36 +88,36 @@
   },
   {
    "set": "d",
-   "item": "I2: P1 done (715f1e6); P2 (sub-orchestrator)",
-   "spent": 7,
-   "lo": 2,
-   "hi": 5
-  },
-  {
-   "set": "d",
-   "item": "I5: c0, c1 done (b21979d); c2 (weight 5) left",
-   "spent": 8,
-   "lo": 2,
-   "hi": 4
-  },
-  {
-   "set": "d",
-   "item": "I12: r3, r4 (face T landed; bulk S: U0-U2 closed forms e00db9d)",
-   "spent": 18,
+   "item": "I2: P1 done (715f1e6); P2 reduction, chains, integrability landed; final value left",
+   "spent": 10,
    "lo": 1,
    "hi": 3
   },
   {
    "set": "d",
-   "item": "I15: K4, hA1 proved; hA23 regularized transport + comparison with i15H4",
-   "spent": 8,
+   "item": "I5: c0, c1 done (b21979d); c2 jet, kernel, radial, Tz, real parts landed; assembly left",
+   "spent": 10,
+   "lo": 1,
+   "hi": 2
+  },
+  {
+   "set": "d",
+   "item": "I12: r3, r4 (face T landed; bulk S closed forms; high-s part landed)",
+   "spent": 19,
    "lo": 1,
    "hi": 3
   },
   {
    "set": "d",
-   "item": "I3 via I3Rel + normalisation",
-   "spent": 2,
+   "item": "I15: K4, hA1 proved; four-hx integral landed; hA23 transport + comparison left",
+   "spent": 9,
+   "lo": 1,
+   "hi": 3
+  },
+  {
+   "set": "d",
+   "item": "I3 via I3Rel + normalisation (certificate wired; needs dotted-label IBP, D7)",
+   "spent": 3,
    "lo": 2,
    "hi": 4
   },
@@ -130,10 +130,17 @@
   },
   {
    "set": "d",
-   "item": "DimReg (d): pilot reduction done; full cert needs {x8=0} face, local checker, syms",
-   "spent": 4,
-   "lo": 8,
-   "hi": 12
+   "item": "set (d) link: classification, disjointness, bounds, integrability (four goals sealed, D-61)",
+   "spent": 6,
+   "lo": 0,
+   "hi": 0
+  },
+  {
+   "set": "d",
+   "item": "DimReg (d): pilot reduction done; {x8=0} face checks measured; full cert, local checker, syms",
+   "spent": 5,
+   "lo": 7,
+   "hi": 11
   },
   {
    "set": "e",
@@ -151,10 +158,10 @@
   },
   {
    "set": "e",
-   "item": "extra LR masters: I17, I10 done; I4 P1 (2-3), P2 (3-6); I6 I7 I1 + I3",
-   "spent": 12,
-   "lo": 9,
-   "hi": 22
+   "item": "extra LR masters: I17, I10 done; I4 P1 and P2 parts landed, I4 final left; I6 I7 I1 + I3",
+   "spent": 15,
+   "lo": 7,
+   "hi": 19
   },
   {
    "set": "e",
@@ -213,7 +220,7 @@
   "d": {
    "name": "the light-by-light diagrams",
    "diagrams": 6,
-   "note": ": their exact Lean statements are frozen, most of their final integrals are proved equal to their published values, and the link back to the model is being built",
+   "note": ": their exact Lean statements are frozen, four of their five goals are proved and sealed, most of their final integrals are proved equal to their published values, and the link back to the model is being built",
    "verb": "are"
   },
   "e": {

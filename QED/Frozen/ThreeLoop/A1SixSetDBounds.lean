@@ -18,7 +18,7 @@ namespace QED.ThreeLoop
 (Jegerlehner–Nyffeler eq. (82)) and a 50-digit evaluation `0.371 005 292 107 220 840 821 1 …`. -/
 theorem a1SixSetD_bounds : 0.37100529210722 < a1SixSetD ∧ a1SixSetD < 0.37100529210723 :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact QED.Provider.ThreeLoop.a1SixSetD_bounds
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
