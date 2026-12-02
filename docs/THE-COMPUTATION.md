@@ -268,11 +268,14 @@ addition to Lean's own kernel. The two-loop result alone took about 320 Lean fil
 Formalizing the calculation also found five misprints in the primary textbook source
 ([errata](ERRATA-AND-DEVIATIONS.md)).
 
-**In progress: three loops.** The 72 diagrams fall into five gauge-invariant sets. The first is
-done: two one-loop vacuum-polarization bubbles in a chain on the photon line of the one-loop diagram
-(with its counterterm partners). Its contribution to $A_1^{(6)}$ is proved, exactly, to be
-$\frac83\zeta(3)-\frac{4}{135}\pi^2-\frac{943}{324}\approx0.002\,558\,52$. On its own this set does
-not improve the prediction; the complete $A_1^{(6)}$ does.
+**In progress: three loops.** The 72 diagrams fall into five gauge-invariant sets. Three are done.
+The first is two one-loop vacuum-polarization bubbles in a chain on the photon line of the one-loop
+diagram (with its counterterm partners). Its contribution to $A_1^{(6)}$ is proved, exactly, to be
+$\frac83\zeta(3)-\frac{4}{135}\pi^2-\frac{943}{324}\approx0.002\,558\,52$. The other two are the
+vacuum-polarization insertions: the two-loop vacuum polarization in the one-loop vertex (3 diagrams)
+and the one-loop vacuum polarization in the two-loop vertex (12 diagrams). Their contributions are
+proved from the model in the same way. On their own these sets do not improve the prediction; the
+complete $A_1^{(6)}$ does.
 
 The accuracy target for three loops is the exact value. Laporta and Remiddi's 1996 result [7] is a
 closed form in $\zeta(3)$, $\zeta(5)$, $\pi^2\ln2$, $\pi^4$, $\ln^42$ and
@@ -283,10 +286,11 @@ with a kernel-checked evaluation to sixteen significant digits,
 
 $$1.181\,241\,456\,587\,199\,5 < A_1^{(6)}\big|_{\text{Laporta–Remiddi}} < 1.181\,241\,456\,587\,200\,3 .$$
 
-What remains is the theorem that the model's three-loop coefficient equals this closed form. The next
-sets are the vacuum-polarization insertions (3 and 12 diagrams). The
-light-by-light diagrams (6) and the 50 diagrams without fermion loops are much harder; the plan is to
-reduce them analytically as far as possible, following the route of the original analytic
+What remains is the theorem that the model's three-loop coefficient equals this closed form. The two
+remaining sets are much harder. For the light-by-light diagrams (6), the statements are fixed in
+Lean, the integrals are reduced to master integrals and mostly evaluated, and the link back to the
+model is being built. For the 50 diagrams without fermion loops, the master integrals are being
+evaluated. The plan is to reduce them analytically as far as possible, following the route of the original analytic
 computations. If some piece has to be evaluated numerically for a time, its certified enclosure and
 its width will be stated explicitly ([higher-loop plan](HIGHER-LOOP-PLAN.md)).
 

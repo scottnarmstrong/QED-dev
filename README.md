@@ -27,12 +27,12 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   The target is the exact result of Laporta and Remiddi (1996), which sums 72 Feynman diagrams in
   five groups. Three groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
   the chain of two one-loop bubbles (1 diagram) and the vacuum-polarization insertion in the
-  two-loop vertex (12 diagrams). The light-by-light diagrams (6 diagrams) are about 87% done:
+  two-loop vertex (12 diagrams). The light-by-light diagrams (6 diagrams) are about 92% done:
   their exact Lean statements are frozen, four of their five goals are proved and sealed, most of
-  their final integrals are proved equal to their published values, and the link back to the model
-  is being built. The diagrams without fermion loops (50 diagrams) are about 41% done: their final
-  integrals are being evaluated. Overall, about 64% of the estimated work is done
-  ([meter](#three-loop-effort-meter)).
+  their final integrals are proved equal to their published values, their reduction to master
+  integrals is proved, and the link back to the model is being built. The diagrams without fermion
+  loops (50 diagrams) are about 26% done: their master integrals are being evaluated. Overall,
+  about 63% of the estimated work is done ([meter](#three-loop-effort-meter)).
   <!-- HQ:tlstatus:end -->
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
@@ -56,7 +56,7 @@ The longer-term milestone lists will be refined as their sources and statements
 become precise; changes to their scope must be recorded.
 
 <!-- HQ:progress:start -->
-**Ledger updated:** 2026-11-22. Only milestones marked `done` contribute to the meters.
+**Ledger updated:** 2026-12-02. Only milestones marked `done` contribute to the meters.
 
 | Workstream | Complete | Milestone meter | State |
 | --- | ---: | --- | --- |
@@ -65,7 +65,7 @@ become precise; changes to their scope must be recorded.
 | Complete one-loop calculation | 8/8 | `██████████` 100% | Complete |
 | Numerical certification pilot | 4/4 | `██████████` 100% | Complete |
 | Complete two-loop calculation | 4/4 | `██████████` 100% | Complete |
-| Complete three-loop calculation | 3/9 | `███░░░░░░░` 33% | In progress |
+| Complete three-loop calculation | 5/9 | `█████░░░░░` 56% | In progress |
 | Higher loops toward five-loop QED | 0/4 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
@@ -88,24 +88,23 @@ worker-sessions spent and a range for what is left, and
 | Set (a) | 53 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (b) | 10 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (c) | 87 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Set (d) | 125 | 13–26 | 87% | 83–91% | `█████████████████░░░` |
-| Set (e) | 28 | 23–59 | 41% | 32–55% | `████████░░░░░░░░░░░░` |
-| Model link and assembly | 8 | 77–152 | 7% | 5–9% | `█░░░░░░░░░░░░░░░░░░░` |
-| **Total** | 311 | 113–237 | **64%** | 57–73% | `█████████████░░░░░░░` |
+| Set (d) | 128 | 7–16 | 92% | 89–95% | `██████████████████░░` |
+| Set (e) | 31 | 59–115 | 26% | 21–34% | `█████░░░░░░░░░░░░░░░` |
+| Model link and assembly | 17 | 60–118 | 16% | 13–22% | `███░░░░░░░░░░░░░░░░░` |
+| **Total** | 326 | 126–249 | **63%** | 57–72% | `█████████████░░░░░░░` |
 
 Open items (remaining range, part, item):
 
 - 1–3 (Set (d)): I2: P1 done (715f1e6); P2 reduction, chains, integrability landed; final value left
 - 1–2 (Set (d)): I5: c0, c1 done (b21979d); c2 jet, kernel, radial, Tz, real parts landed; assembly left
 - 1–3 (Set (d)): I12: r3, r4 (face T landed; bulk S closed forms; high-s part landed)
-- 1–3 (Set (d)): I15: K4, hA1 proved; four-hx integral landed; hA23 transport + comparison left
-- 2–4 (Set (d)): I3 via I3Rel + normalisation (certificate wired; needs dotted-label IBP, D7)
-- 7–11 (Set (d)): DimReg (d): pilot reduction done; {x8=0} face checks measured; full cert, local checker, syms
-- 7–19 (Set (e)): extra LR masters: I17, I10 done; I4 P1 and P2 parts landed, I4 final left; I6 I7 I1 + I3
-- 8–20 (Set (e)): analytic layer per family
-- 8–20 (Set (e)): diagram expressions, projection, counterterms in d dims
-- 1–2 (Model link and assembly): frozen statements: (d) frozen (D-59); (e) and total drafts, after the pilot
-- 76–150 (Model link and assembly): model link (plan 2026-11-22): one-loop pilot done; LP layer done; two-loop pilot 15-25 (mostly shared generic layers); generic, (d) 20-36, (e) 40-80, total 9-19
+- 2–4 (Set (d)): I3: dotted certificate and I18 identification landed; the undotted I3 identification through val8 in progress
+- 2–4 (Set (d)): DimReg (d): the full set (d) reduction at val8 proved (face certificate, local checker, all 27 symmetries); master identifications (D8): I18 done, the others left
+- 25–48 (Set (e)): masters: I17, I10 done; I4 parts landed; I3 reduced to one period; I6 analytic, both coefficients reduced; I6/I7 relation certificates; I7 and I1 open
+- 25–49 (Set (e)): analytic layer: generic layer, per-family data, identifications with the masters (plan 2026-12-02)
+- 9–18 (Set (e)): diagram expressions, projection, counterterms in d dims (plan 2026-12-02)
+- 1–2 (Model link and assembly): frozen statements: (d) frozen (D-59); (e) design ruled (D-63); (e) and total drafts to elaborate, audit and approve
+- 59–116 (Model link and assembly): model link: generic layers landed (Wick rotation, L-loop parametrization, crossed-ladder domination, links to the headline, Dirac traces); (d) 27-46 (D9 cancellation found); (e) 23-51; total 9-19
 <!-- HQ:threeloop:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters.
@@ -153,7 +152,8 @@ areas, completion criteria, and initial sources. These are planning targets, not
 declarations. The exact Lean statements are fixed stage by stage: those of the one-loop
 result are approved and frozen; for two loops, the model is approved and frozen, and the
 target constant, the one-loop Ward identity and the headline statement are approved and
-frozen (decisions D-39 to D-41, approved in D-43).
+frozen (decisions D-39 to D-41, approved in D-43); for three loops, the graded counterterm model and
+the statements of the first four groups are approved and frozen (D-53, D-57, D-59, D-63).
 
 **Scope of the two-loop headline.** The two-loop headline theorem is a statement about the
 one-particle-irreducible electron–photon vertex at order $e^5$, with the one-loop counterterms
@@ -198,10 +198,11 @@ documented with its evidence in
 
 ## Next steps
 
-- **Finish three loops.** Complete the model for three-loop diagrams, link the
-  three groups whose values are already proved back to it, and then compute
-  the two remaining groups: the six light-by-light diagrams and the fifty
-  diagrams without closed electron loops.
+- **Finish three loops.** For the six light-by-light diagrams, link the model to
+  their proved integrals, which proves their last frozen goal. For the fifty
+  diagrams without closed electron loops, evaluate their master integrals, fix
+  their exact Lean statements, and link them to the model. Then assemble the
+  total.
 - **Then four and five loops.** These are the later phases of the
   [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases), together with a
   comparison with the measured value of $a_e$.
