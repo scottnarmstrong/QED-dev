@@ -3197,3 +3197,36 @@ level-1 data. The auditor also suggests considering the (X₀) block and stating
    master identification. Plan: orchestrator scratch `PLAN-MODELLINK.md` (2026-12-02). In the
    derivative form of the light-by-light loop, the Ward identity holds only in the ε → 0 limit
    and only for the sum of the six orderings, so the plan states it that way.
+
+## D-62. Record of 2026-12-02: seal of the set (c) headline (HS₆)
+
+1. **Seal of (HS₆).** The frozen goal `QED.ThreeLoop.isFormFactorPair_vertexSetC_pauli_limit`
+   (D-58, provisional approval) is sealed with body `by exact
+   QED.Provider.ThreeLoop.isFormFactorPair_vertexSetC_pauli_limit`. The provider applies
+   `QED.ThreeLoop.isFormFactorPair_vertexSetC_pauli_limit_of_shell_cbLoAE`
+   (`QED/ChainProof/SetCRegBndAE.lean`) to its three leaves, each proved without hypotheses:
+   - the shell dispersion `ShellDisp P₀ (shellKer₀ P₀) (shellKer₁C P₀)`, by
+     `QED.ChainProof.SetCRegDisp.shellDisp_shellKer_C` (`SetCRegDispShellCovHS.lean`; the VP-share
+     value identities);
+   - the mass part of the counterterm placements `k = 0, 1`, `CBLoBEq P₀`, by
+     `QED.ChainProof.SetCRegDisp.cbLoBEq` (`SetCRegDispCtLoBEq.lean`, packet hB: the CB half,
+     its fixed-photon limits and the assembly);
+   - the regulator piece `IsRegPieceAE (setCKerRe P₀ (uBD P₀)) setCKKernelPairSum`, by
+     `QED.ChainProof.SetCRegDisp.isRegPieceAE_setCKerRe` (`SetCRegBndReg.lean`, packet hReg: the
+     group algebra, the self-energy and corner bounds B1–B10, the centered bound hMain, and the
+     fixed-T limits L1–L4 and hlim, on the almost-everywhere route).
+
+   The frozen bytes changed only in the proof body and the manifest state. Checks: the guard
+   passes, the ABI hash is unchanged, the axioms are standard (`propext`, `Classical.choice`,
+   `Quot.sound`). Kernel replay deferred (D-61.2).
+
+   Independent refute-first seal audit (2026-12-02; orchestrator scratch `SEAL-AUDIT-C.md`):
+   SEAL: APPROVE. The frozen bytes differ only in the proof body (all 269 anchors compared); the recomputed ABI
+   hash matches; the provider and frozen types agree on the compiled declarations (binders, order, autoParams);
+   the three leaves take only the frozen binders; the proof closure (88,651 constants) uses only the three
+   standard axioms, with no sorry, opaque, unsafe or partial QED declaration; the quarantine holds and the
+   only remaining draft anchor (HD₆) is not reached; every meaning definition resolves to sealed anchors
+   with matching hashes.
+
+   With (HS₆), sets (a), (b) and (c) are proved and sealed in their stated scope; the author's
+   approval of the set (c) packet is still provisional (D-58).

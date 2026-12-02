@@ -27,14 +27,13 @@ Milestones (see the [ledger](progress.json)):
 ## Reporting fields
 
 ```text
-DRAFT_ANCHORS: 2 — (HS₆) QED/Frozen/ThreeLoop/VertexSetCPauliLimit.lean (D-58, provisional;
-               author approval pending) and (HD₆) QED/Frozen/ThreeLoop/VertexSetDPauliLimit.lean
-               (D-59); all other anchors sealed
+DRAFT_ANCHORS: 1 — (HD₆) QED/Frozen/ThreeLoop/VertexSetDPauliLimit.lean (D-59); all other anchors
+               sealed
 UNREGISTERED_SORRIES: 0 (scripts/check_frozen_anchors.py: FROZEN-ANCHOR GUARD OK)
 DRAFT_IMPORT_VIOLATIONS: 0 (same guard run)
-SEALED_THIS_TURN: 4 — (Sd₃) isSetD_disjoint, (MD₁) exists_isSetD, (MD₂) a1SixSetD_bounds,
-               (HD₀) jointEnergyFirstIntegrable_setD (D-61; independent seal audit: PROVED);
-               guard, build, standard axioms, ABI unchanged; kernel replay deferred (D-61)
+SEALED_THIS_TURN: 1 — (HS₆) isFormFactorPair_vertexSetC_pauli_limit (D-62; provisional approval
+               D-58; independent seal audit: see D-62); guard, build, standard axioms, ABI unchanged;
+               kernel replay deferred (D-61.2)
 ```
 
 | Field | Value |

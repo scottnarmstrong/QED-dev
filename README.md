@@ -25,14 +25,14 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   smaller contributions from muon and tau loops.
 - **Three loops: in progress.** <!-- HQ:tlstatus:start -->
   The target is the exact result of Laporta and Remiddi (1996), which sums 72 Feynman diagrams in
-  five groups. Two groups are proved: the two-loop vacuum-polarization insertion (3 diagrams) and
-  the chain of two one-loop bubbles (1 diagram). The vacuum-polarization insertion in the two-loop
-  vertex (12 diagrams) is about 90% done, working directly from the model. The light-by-light
-  diagrams (6 diagrams) are about 87% done: their exact Lean statements are frozen, four of their
-  five goals are proved and sealed, most of their final integrals are proved equal to their
-  published values, and the link back to the model is being built. The diagrams without fermion
-  loops (50 diagrams) are about 41% done: their final integrals are being evaluated. Overall,
-  about 62% of the estimated work is done ([meter](#three-loop-effort-meter)).
+  five groups. Three groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
+  the chain of two one-loop bubbles (1 diagram) and the vacuum-polarization insertion in the
+  two-loop vertex (12 diagrams). The light-by-light diagrams (6 diagrams) are about 87% done:
+  their exact Lean statements are frozen, four of their five goals are proved and sealed, most of
+  their final integrals are proved equal to their published values, and the link back to the model
+  is being built. The diagrams without fermion loops (50 diagrams) are about 41% done: their final
+  integrals are being evaluated. Overall, about 64% of the estimated work is done
+  ([meter](#three-loop-effort-meter)).
   <!-- HQ:tlstatus:end -->
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
@@ -87,16 +87,14 @@ worker-sessions spent and a range for what is left, and
 | --- | ---: | ---: | ---: | ---: | --- |
 | Set (a) | 53 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (b) | 10 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Set (c) | 79 | 5–12 | 90% | 87–94% | `██████████████████░░` |
+| Set (c) | 87 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (d) | 125 | 13–26 | 87% | 83–91% | `█████████████████░░░` |
 | Set (e) | 28 | 23–59 | 41% | 32–55% | `████████░░░░░░░░░░░░` |
 | Model link and assembly | 8 | 77–152 | 7% | 5–9% | `█░░░░░░░░░░░░░░░░░░░` |
-| **Total** | 303 | 118–249 | **62%** | 55–72% | `████████████░░░░░░░░` |
+| **Total** | 311 | 113–237 | **64%** | 57–73% | `█████████████░░░░░░░` |
 
 Open items (remaining range, part, item):
 
-- 2–4 (Set (c)): CBLoEq mass part (hB): CD half closed form (a5bb379); CB half and L6 glue in progress
-- 3–8 (Set (c)): regulator hReg (a.e. route): crossed done; ladder bounds, photon limit, SC mass, CtLoB landed; heavy log, S/C, assembly in progress
 - 1–3 (Set (d)): I2: P1 done (715f1e6); P2 reduction, chains, integrability landed; final value left
 - 1–2 (Set (d)): I5: c0, c1 done (b21979d); c2 jet, kernel, radial, Tz, real parts landed; assembly left
 - 1–3 (Set (d)): I12: r3, r4 (face T landed; bulk S closed forms; high-s part landed)
