@@ -1,0 +1,33 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.DimReg.ThreeLoopFace8Jobs
+
+/-!
+# Pieces 52, 53, 54 of the sector check of `G₈` (generated)
+
+Kernel checks of `QED.DimReg.ThreeLoop.chkJob8` on the pieces of
+`QED.DimReg.ThreeLoopFace8Jobs`.
+-/
+
+public section
+
+namespace QED.DimReg.ThreeLoop
+
+/-- Check 52 passes (476 leaves). -/
+theorem face8Chk52 : face8Jobs52.all (fun x => chkJob8 x.1 x.2) = true := by
+  decide +kernel
+
+/-- Check 53 passes (476 leaves). -/
+theorem face8Chk53 : face8Jobs53.all (fun x => chkJob8 x.1 x.2) = true := by
+  decide +kernel
+
+/-- Check 54 passes (470 leaves). -/
+theorem face8Chk54 : face8Jobs54.all (fun x => chkJob8 x.1 x.2) = true := by
+  decide +kernel
+
+end QED.DimReg.ThreeLoop
