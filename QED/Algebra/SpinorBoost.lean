@@ -86,7 +86,7 @@ theorem exp_smul_of_mul_self_eq_one {n : Type*} [Fintype n] [DecidableEq n]
     rw [smul_pow, pow_succ N, pow_mul N, hN2, one_pow, one_mul, smul_smul, div_eq_inv_mul]
 
 /-- `(γ^0)² = 1`. -/
-theorem gamma_zero_mul_gamma_zero : gamma 0 * gamma 0 = 𝟙 := by
+private theorem gamma_zero_mul_gamma_zero : gamma 0 * gamma 0 = 𝟙 := by
   have h := gamma_anticomm 0 0
   rw [show Minkowski.metric 0 0 = -1 by simp only [Minkowski.metric, ↓reduceIte]] at h
   have h2 : (2 : ℂ) • (gamma 0 * gamma 0) = (2 : ℂ) • 𝟙 := by
