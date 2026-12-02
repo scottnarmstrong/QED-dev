@@ -3182,3 +3182,18 @@ level-1 data. The auditor also suggests considering the (X₀) block and stating
    (`jointEnergyFirstIntegrable_setD_of_classes`, with the frozen binders after the class
    hypothesis). This agrees with the D-59 audit's enumeration: six orbits, `6 · 7!`
    contractions.
+6. **Model-link route (author ruling, amending D-59.4).** D-59.4 ("the generic layers first,
+   then the X graph, then L and S+C; the pilot is re-sized after X") is amended:
+   - the generic layers and the set (d) link run in parallel. The generic layers are the L-loop
+     joint energy-first engine, with Wick rotation proved for polynomial numerators, and the
+     L-loop Feynman parametrization with its ε → 0 limit;
+   - the X graph runs in parallel, as the test of continuing a combination of labels to
+     d = 4, which the set (d) reduction needs at three loops;
+   - the L and S+C pilots are deferred to the set (e) work. They test the subtraction and the
+     scheme bookkeeping of counterterms, and set (d) has neither.
+
+   Reason: no part of the set (d) link depends on the two-loop pilot. That link comprises the
+   routing and Ward identity, the Pauli value, the regulator removal, the trace check and the
+   master identification. Plan: orchestrator scratch `PLAN-MODELLINK.md` (2026-12-02). In the
+   derivative form of the light-by-light loop, the Ward identity holds only in the ε → 0 limit
+   and only for the sum of the six orderings, so the plan states it that way.
