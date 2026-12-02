@@ -3230,3 +3230,30 @@ level-1 data. The auditor also suggests considering the (X₀) block and stating
 
    With (HS₆), sets (a), (b) and (c) are proved and sealed in their stated scope; the author's
    approval of the set (c) packet is still provisional (D-58).
+
+## D-63. Rulings of 2026-12-02: D-58 packet approved, set (e) design rulings (author ruling)
+
+**Ruling.** On 2026-12-02 the author approved all decisions then pending ("I approve all"):
+
+1. **D-58 packet approved.** The 18 manifest entries still provisional under D-58 move from approval
+   version "provisional" to "1", with this decision as their approval reference: `graded.family_vertex_is_one_p_i_v1`, `graded.family_vertex_is_v_p_chain_two_v1`, `graded.self_energy_sel_part_v1`, `graded.is_on_shell_sel_at_v1`, `graded.is_charge_normalized_sel_at_v1`, `graded.is_on_shell_sel_at_is_one_p_i_iff_v1`, `graded.is_charge_normalized_sel_at_is_one_p_i_iff_v1`, `threeloop.is_v_p_self_energy_v1`, `threeloop.is_v_p_share_on_shell_v1`, `threeloop.is_set_c_v1`, `threeloop.a1_six_set_c_v1`, `threeloop.a1_six_set_c_bounds_v1`, `threeloop.exists_unique_is_v_p_share_on_shell_v1`, `threeloop.is_v_p_share_on_shell_ward_identity_v1`, `threeloop.exists_is_set_c_v1`, `threeloop.is_set_c_disjoint_v1`, `threeloop.joint_energy_first_integrable_set_c_v1`, `threeloop.vertex_set_c_pauli_limit_v1`. Only the
+   `author_approval` fields changed; the frozen bytes, hashes, states and split policies are unchanged.
+   No manifest entry is provisional any more. The D-58 open questions are answered by their
+   provisional defaults: Q1 the set (a) headline at n = 0 heavy leptons; Q2 set (a) owns d₃(1); Q3
+   (R-KS) stays inside the proof and block K stays frozen (approved with set (a), D-59); Q4 both
+   headlines renormalized through order e⁴; Q5 (E-G₄) frozen; Q6 generic declarations in
+   `QED.Graded`, set-specific ones in `QED.ThreeLoop`; Q7 the orbit counts stay proof obligations;
+   Q8 the plan SETC-KERNEL-PLAN.md is not renumbered.
+2. **Set (e) level-1 data (Q-e1).** The set (e) headline is to be stated on the level-1 remainder
+   (the data minus the vacuum-polarization share of (C2)), not with a second share predicate and
+   MS-split hypotheses. This rules the route only: the exact set (e) and total declarations (draft,
+   not yet elaborated) still need elaboration, an independent statement audit and the author's
+   approval of the exact Lean before they are frozen.
+3. **Laporta 2001 pinned.** S. Laporta, arXiv:hep-ph/0111123v1, the source of the set (e) master
+   targets (`setELaurentI3`, `I4`, `I6`, `I7`, `laportaC1`, `laportaC2`), is pinned in
+   `sources/manifest.json` as `laporta-2001`.
+4. **Model-link wave 2, proof route (continues D-61.6).** The fixed-regulator Pauli value is consumed
+   through the axis-averaged projector (the transverse-projector contraction divided by 3); the
+   fixed-direction form stays inside G2 and is linked to the averaged one by the cyclic-permutation
+   covariance bridge. D9 goes by the compensated radial subtraction on the face x₅ = x₆ = x₇ = 0 of
+   x₈ = 0 (route α), which raises the margin from −1 to +1. No frozen statement changes.

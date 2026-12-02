@@ -35978,10 +35978,10 @@
       "id": "graded.family_vertex_is_one_p_i_v1",
       "kind": "theorem",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
@@ -36245,10 +36245,10 @@
       "id": "graded.family_vertex_is_v_p_chain_two_v1",
       "kind": "theorem",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "akn-2019 sha256:3a1009f2b02501fc1592202c96a5562e1a2eb639ac4035ed384ae35583d6a438",
@@ -37288,10 +37288,10 @@
       "id": "graded.self_energy_sel_part_v1",
       "kind": "definition",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
@@ -37518,10 +37518,10 @@
       "id": "graded.is_on_shell_sel_at_v1",
       "kind": "definition",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
@@ -37752,10 +37752,10 @@
       "id": "graded.is_charge_normalized_sel_at_v1",
       "kind": "definition",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
@@ -37986,10 +37986,10 @@
       "id": "graded.is_on_shell_sel_at_is_one_p_i_iff_v1",
       "kind": "theorem",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
@@ -38261,10 +38261,10 @@
       "id": "graded.is_charge_normalized_sel_at_is_one_p_i_iff_v1",
       "kind": "theorem",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
@@ -38536,10 +38536,10 @@
       "id": "threeloop.is_v_p_self_energy_v1",
       "kind": "definition",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
@@ -38586,10 +38586,10 @@
       "id": "threeloop.is_v_p_share_on_shell_v1",
       "kind": "definition",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
@@ -38860,10 +38860,10 @@
       "id": "threeloop.is_set_c_v1",
       "kind": "definition",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "akn-2019 sha256:3a1009f2b02501fc1592202c96a5562e1a2eb639ac4035ed384ae35583d6a438",
@@ -38918,10 +38918,10 @@
       "id": "threeloop.a1_six_set_c_v1",
       "kind": "definition",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "barbieri-remiddi-1974 sha256:55f3721e9fabb8e26c0d87537303f242e040f0e63957f0139f60055d4750744f",
@@ -38947,10 +38947,10 @@
       "id": "threeloop.a1_six_set_c_bounds_v1",
       "kind": "theorem",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "barbieri-remiddi-1974 sha256:55f3721e9fabb8e26c0d87537303f242e040f0e63957f0139f60055d4750744f",
@@ -38990,10 +38990,10 @@
       "id": "threeloop.exists_unique_is_v_p_share_on_shell_v1",
       "kind": "theorem",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
@@ -39309,10 +39309,10 @@
       "id": "threeloop.is_v_p_share_on_shell_ward_identity_v1",
       "kind": "theorem",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
@@ -39628,10 +39628,10 @@
       "id": "threeloop.exists_is_set_c_v1",
       "kind": "theorem",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "akn-2019 sha256:3a1009f2b02501fc1592202c96a5562e1a2eb639ac4035ed384ae35583d6a438",
@@ -39759,10 +39759,10 @@
       "id": "threeloop.is_set_c_disjoint_v1",
       "kind": "theorem",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "akn-2019 sha256:3a1009f2b02501fc1592202c96a5562e1a2eb639ac4035ed384ae35583d6a438",
@@ -39846,10 +39846,10 @@
       "id": "threeloop.joint_energy_first_integrable_set_c_v1",
       "kind": "theorem",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
@@ -40089,10 +40089,10 @@
       "id": "threeloop.vertex_set_c_pauli_limit_v1",
       "kind": "theorem",
       "author_approval": {
-        "approved_by": "PROVISIONAL: frozen overnight under the overnight-mode authorization of D-54.5 (Scott Armstrong); statement approval pending",
-        "approved_at": "2026-11-21",
-        "approval_ref": "docs/campaign/DECISIONS.md#d-58-phase-5-stage-3a3b-packet-sets-a-and-c-provisional-freeze-author-approval-pending",
-        "approval_version": "provisional"
+        "approved_by": "Scott Armstrong",
+        "approved_at": "2026-12-02",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-63-rulings-of-2026-12-02-d-58-packet-approved-set-e-design-rulings-author-ruling",
+        "approval_version": "1"
       },
       "source": {
         "revision": "barbieri-remiddi-1974 sha256:55f3721e9fabb8e26c0d87537303f242e040f0e63957f0139f60055d4750744f",
