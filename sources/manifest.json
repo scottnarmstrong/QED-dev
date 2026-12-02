@@ -169,6 +169,17 @@
       "stability": "journal version of record; fixed."
     },
     {
+      "id": "laporta-2001",
+      "role": "primary, three loops, set (e): the Laurent expansions in ε = (4 − D)/2 of the 17 master integrals of the three-loop g-2 calculation (the targets setELaurentI3, I4, I6, I7 and the constants laportaC1, laportaC2 of QED/ThreeLoopE/SetEMastersLaurent.lean, eqs. (18)–(23))",
+      "citation": "S. Laporta, 'High-precision ε-expansions of three-loop master integrals contributing to the electron g-2 in QED', arXiv:hep-ph/0111123v1 (10 Nov 2001)",
+      "url": "https://arxiv.org/pdf/hep-ph/0111123v1",
+      "retrieved_utc": "2026-11-22T00:47:00Z",
+      "bytes": 125435,
+      "sha256": "9d256a327d4c12924389d86371e56ef60b846605ba5f3874214644fa1ec2a86c",
+      "license": "arXiv non-exclusive distribution licence; kept in the ignored cache (sources/cache/offline/pd1/lit/hep-ph_0111123.pdf), not committed.",
+      "stability": "arXiv v1; fixed."
+    },
+    {
       "id": "barbieri-remiddi-1974",
       "role": "primary, three loops, set (c): closed form of the second-order vacuum-polarization insertions into the fourth-order vertex graphs (eq. (3), electron; eq. (1) partial sums by graph pair)",
       "citation": "R. Barbieri and E. Remiddi, 'Sixth order electron and muon (g-2)/2 from second order vacuum polarization insertion', CERN preprint Ref.TH.1801-CERN (31 January 1974); published Phys. Lett. B 49 (1974) 468, doi:10.1016/0370-2693(74)90638-8",
