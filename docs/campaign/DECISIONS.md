@@ -3257,3 +3257,45 @@ level-1 data. The auditor also suggests considering the (X₀) block and stating
    fixed-direction form stays inside G2 and is linked to the averaged one by the cyclic-permutation
    covariance bridge. D9 goes by the compensated radial subtraction on the face x₅ = x₆ = x₇ = 0 of
    x₈ = 0 (route α), which raises the margin from −1 to +1. No frozen statement changes.
+
+## D-64. Rulings of 2026-12-02: set (e) and total statement packet approved and frozen (author ruling)
+
+**Ruling.** On 2026-12-02 the author approved the set (e) and total statement packet "with the
+recommendations" of its independent statement audit. The packet was elaborated in full (one probe,
+exit 0, only the expected `sorry` warnings on the theorem goals) and audited refute-first: nine
+declarations APPROVE, `a1SixSetE` APPROVE-WITH-CHANGES (its docstring now says that the offline
+computer-algebra reduction agreeing with it is neither a formal proof nor a source). The rulings:
+
+1. **Source of the set (e) constant (option E-1).** No pinned source prints a set (e) closed form or
+   value. `a1SixSetE` (Se₃) keeps the closed form, written with explicit series (no project-defined
+   function), and is frozen in the same commit as (CST) `a1SixSet_sum_eq_a1SixLR`: sets (a)+(b)+(c)+
+   (d)+(e) = Laporta–Remiddi (1996) eq. (5) (`a1SixLR`), its only tie to pinned sources. Numerically
+   (40 digits) the closed form equals eq. (5) minus the frozen constants of sets (a)–(d), and the
+   identity holds coefficient by coefficient over ℚ.
+2. **The level-1 remainder** (Se₂′) `noLoopRemainder` is a named definition (label kept), and the
+   vacuum-polarization share is subtracted at every flavour (equivalent to the open line alone,
+   since set (e) reads only open-line entries).
+3. **Names.** The total headline (H₆) is `isFormFactorPair_vertexOrderSeven_pauli_limit`.
+4. **Companions.** All five are frozen: (Se₄) `a1SixSetE_bounds` (14 significant digits, as D-49.3
+   requires an enclosure with every closed constant), (CST), (ME₁) `exists_isOpenLineOnly`, (ME₂)
+   `isOpenLineOnly_disjoint`, (HE₀) `jointEnergyFirstIntegrable_setE`.
+5. **No Furry guard in (H₆) now.** The paired odd-photon-loop graphs cancel whether their values are
+   genuine integrals or both the junk value 0, so (H₆) is true without an integrability guard for them.
+   Later, one integrability companion covering every 1PI order-7 graph is to be frozen, as (HV₀) does
+   for the two-loop headline.
+6. **(HE₀)** keeps the hypotheses `hrep`, `hPV₁`, `hPV₂`, `hD`, not needed for its conclusion, for
+   uniformity with the set (c) and set (d) companions; its docstring says so.
+7. **The level-2 `gaugeCt` tree graph** (it contributes to F₁ only) stays in the set (e) family.
+8. **"(C2)" in D-63.2** is (Sc₂) `IsVPShareOnShell`.
+
+**Frozen in this commit** (namespace `QED.ThreeLoop`, one declaration per file under
+`QED/Frozen/ThreeLoop/`, manifest approval reference this decision, approval version "1"):
+the definitions (Se₁) `IsOpenLineOnly`, (Se₂′) `noLoopRemainder`, (Se₃) `a1SixSetE` (SEALED as
+definitions), and the theorem goals (Se₄) `a1SixSetE_bounds`, (CST) `a1SixSet_sum_eq_a1SixLR`, (ME₁)
+`exists_isOpenLineOnly`, (ME₂) `isOpenLineOnly_disjoint`, (HE₀) `jointEnergyFirstIntegrable_setE`,
+(HE₆) `isFormFactorPair_vertexSetE_pauli_limit` and (H₆) `isFormFactorPair_vertexOrderSeven_pauli_limit`
+(DRAFT_SORRY, each with a quarantined provider stub under `QED/Provider/ThreeLoop/`). (HE₆) is the
+frozen (HS₆) text with the data, selection, target and name substituted; (H₆) is the frozen (HA₆)
+text with the selection, target and name substituted; quantifier order and witness scope are
+unchanged. Packet and audit: the orchestrator's SETE-STATEMENT-PACKET and SETE-STATEMENT-AUDIT
+records (2026-12-02).
