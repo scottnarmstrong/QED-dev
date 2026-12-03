@@ -7,26 +7,6 @@
     "*": [
       "docstring_brace"
     ],
-    "QED/Frozen/ThreeLoop/A1SixSetEBounds.lean": [
-      "docstring_brace",
-      "sorry"
-    ],
-    "QED/Frozen/ThreeLoop/A1SixSetSumEqA1SixLR.lean": [
-      "docstring_brace",
-      "sorry"
-    ],
-    "QED/Frozen/ThreeLoop/ExistsIsOpenLineOnly.lean": [
-      "docstring_brace",
-      "sorry"
-    ],
-    "QED/Frozen/ThreeLoop/IsOpenLineOnlyDisjoint.lean": [
-      "docstring_brace",
-      "sorry"
-    ],
-    "QED/Frozen/ThreeLoop/JointEnergyFirstIntegrableSetE.lean": [
-      "docstring_brace",
-      "sorry"
-    ],
     "QED/Frozen/ThreeLoop/VertexOrderSevenPauliLimit.lean": [
       "docstring_brace",
       "sorry"

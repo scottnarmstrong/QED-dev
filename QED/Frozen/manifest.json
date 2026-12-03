@@ -41490,7 +41490,7 @@
         "module": "QED.Provider.ThreeLoop.A1SixSetEBounds",
         "export": "QED.Provider.ThreeLoop.a1SixSetE_bounds"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "096fd13ae7d6cf7ff9f627888cbea5a50a6292e0798f3d32f450c5abd2f605d2",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {
@@ -41553,7 +41553,7 @@
         "module": "QED.Provider.ThreeLoop.A1SixSetSumEqA1SixLR",
         "export": "QED.Provider.ThreeLoop.a1SixSet_sum_eq_a1SixLR"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "aceed41c45c4544686fcb261030c01e995637fdc9e1f4ab5cbfcb320e7825dde",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {
@@ -41676,7 +41676,7 @@
         "module": "QED.Provider.ThreeLoop.ExistsIsOpenLineOnly",
         "export": "QED.Provider.ThreeLoop.exists_isOpenLineOnly"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "e67280fc79ba1ff97c8d16cf6ffe0a92db7af0cc7ed135631e2b4ea0f7d56a95",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {
@@ -41763,7 +41763,7 @@
         "module": "QED.Provider.ThreeLoop.IsOpenLineOnlyDisjoint",
         "export": "QED.Provider.ThreeLoop.isOpenLineOnly_disjoint"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "45bcfba7735f64e13cb73f785843293f1b780dc7f3bb4dfcdaa1c61138e2a79a",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {
@@ -42006,7 +42006,7 @@
         "module": "QED.Provider.ThreeLoop.JointEnergyFirstIntegrableSetE",
         "export": "QED.Provider.ThreeLoop.jointEnergyFirstIntegrable_setE"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "a052fc9a3e95b0201483e4fb4c0fa103952eef80a411ce7ec44c4c91c86a707f",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {

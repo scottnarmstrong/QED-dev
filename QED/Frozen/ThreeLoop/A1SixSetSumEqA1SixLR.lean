@@ -27,7 +27,7 @@ identity is what ties it to the pinned closed forms, as `(R₁) - (A₂) - (C₅
 theorem a1SixSet_sum_eq_a1SixLR :
     a1SixSetA + VPChain.a1SixSetB + a1SixSetC + a1SixSetD + a1SixSetE = a1SixLR :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact QED.Provider.ThreeLoop.a1SixSet_sum_eq_a1SixLR
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

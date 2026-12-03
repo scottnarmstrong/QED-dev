@@ -32,7 +32,7 @@ theorem isOpenLineOnly_disjoint {N : ℕ} {κ : Fin N → Wick.VertexKind} (C : 
       (IsOpenLineOnly C ∧ IsSetC C g ↔ IsOpenLineOnly C ∧
         ∃ t₀ : Graded.CtVertex κ, g t₀ = 1 ∧ ∀ t : Graded.CtVertex κ, t = t₀) :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact QED.Provider.ThreeLoop.isOpenLineOnly_disjoint
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
