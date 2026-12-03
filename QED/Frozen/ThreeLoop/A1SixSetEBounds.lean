@@ -19,7 +19,7 @@ namespace QED.ThreeLoop
 evaluated to the same precision. No pinned source prints a value for set (e). -/
 theorem a1SixSetE_bounds : 0.90497926916749 < a1SixSetE ∧ a1SixSetE < 0.90497926916750 :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact QED.Provider.ThreeLoop.a1SixSetE_bounds
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

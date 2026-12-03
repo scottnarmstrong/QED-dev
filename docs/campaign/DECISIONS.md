@@ -3299,3 +3299,34 @@ frozen (HS₆) text with the data, selection, target and name substituted; (H₆
 text with the selection, target and name substituted; quantifier order and witness scope are
 unchanged. Packet and audit: the orchestrator's SETE-STATEMENT-PACKET and SETE-STATEMENT-AUDIT
 records (2026-12-02).
+
+
+## D-65. Record of 2026-12-03: seal of the five set (e) companions
+
+1. **Seals.** The five D-64 companion goals are sealed, each with body `by exact
+   QED.Provider.ThreeLoop.<name>`:
+   - (Se₄) `QED.ThreeLoop.a1SixSetE_bounds`: `0.90497926916749 < a1SixSetE < 0.90497926916750`,
+     from the kernel-checked bounds on π, ln 2, ζ(3), ζ(5) and Li₄(1/2) of the set (d) bounds packet;
+   - (CST) `QED.ThreeLoop.a1SixSet_sum_eq_a1SixLR`: the five set constants sum to the
+     Laporta–Remiddi value (unfolding and `ring`, the series as atoms);
+   - (ME₁) `QED.ThreeLoop.exists_isOpenLineOnly`: the triple ladder (seven gauge vertices) is 1PI,
+     open-line-only, of graded order 7, with three loops;
+   - (ME₂) `QED.ThreeLoop.isOpenLineOnly_disjoint`: set (e) is disjoint from (a), (b) and (d) and
+     meets (c) exactly in the single level-1 counterterm case;
+   - (HE₀) `QED.ThreeLoop.jointEnergyFirstIntegrable_setE`: a generic proof for attached,
+     connected open-line contractions at `ε > 0` (any grading), by a power-counting bound on the
+     rational integrand (`QED/ChainProof/SetELink*.lean`); it uses `hε`, `hC` and two parts of
+     `hC₁` only, as D-64 anticipated for `hrep`, `hPV₁`, `hPV₂`, `hD`.
+
+   Packet sete-comp (Codex, 2026-12-02/03). The frozen bytes changed only in the proof bodies and
+   the five manifest states; the static guard's `sorry` allowance now lists only the three
+   remaining draft anchors. Checks: guard OK, standard axioms (`propext`, `Classical.choice`,
+   `Quot.sound`) for the five frozen and the five provider exports. Kernel replay deferred
+   (D-61.2).
+
+   Independent refute-first seal audit (2026-12-03; orchestrator file `plans/SETE-SEAL-AUDIT.md`):
+   SEAL AUDIT: PROVED. Frozen files byte-identical to the approved texts outside the proof body;
+   manifest: 279 anchors, exactly five `state` changes, hashes untouched; provider and frozen types
+   agree (D-13 convention, no extra hypothesis); import closure (354 modules) free of draft anchors,
+   `sorry`, custom axioms and `set_option`; (HE₀) genuine (no junk-value argument; satisfiable by
+   the triple ladder); a 40-digit evaluation `0.904 979 269 167 493 194 54 …` lies inside (Se₄).
