@@ -124,12 +124,12 @@ theorem i6_derivChart_hasJacobian (p : Fin 4 → ℝ) (hp : p ∈ i6DerivDomain)
     intro i j hij
     change i.val < j.val at hij
     fin_cases i <;> fin_cases j <;> norm_num at hij
-    case «0».«1» => simp [EJ, C', R, smul_eq_mul]
-    case «0».«2» => simp [EJ, C', R, smul_eq_mul]
-    case «0».«3» => simp [EJ, C', R, smul_eq_mul]
-    case «1».«2» => simp [EJ, N', C', R, smul_eq_mul]
-    case «1».«3» => simp [EJ, N', C', R, smul_eq_mul]
-    case «2».«3» => simp [EJ, M', X', Y', W', V', R, smul_eq_mul]
+    · simp [EJ, C', R, smul_eq_mul]
+    · simp [EJ, C', R, smul_eq_mul]
+    · simp [EJ, C', R, smul_eq_mul]
+    · simp [EJ, N', C', R, smul_eq_mul]
+    · simp [EJ, N', C', R, smul_eq_mul]
+    · simp [EJ, M', X', Y', W', V', R, smul_eq_mul]
   have e0 : J 0 0 = (1 - q)⁻¹ ^ 2 := by
     simp only [EJ, Matrix.cons_val_zero, C', sub_apply,
       neg_apply, smul_apply, smul_eq_mul, R,
