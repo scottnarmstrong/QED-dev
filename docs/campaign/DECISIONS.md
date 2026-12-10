@@ -3340,3 +3340,21 @@ records (2026-12-02).
    domination near (d, λ) = (4, 0) (packet d9-dom). Basis: d9-lift Phase 0 (all 254 faces and 39 rays
    have positive certified margins, minimum normalized 1/2; no angular subtraction needed). Route α
    remains available as a local fallback only.
+
+## D-67. Ruling of 2026-12-10: set (e) model link by route K (author ruling)
+
+1. **Route K for the (HE₆) model link.** The set (e) model link is organized by self-energy family
+   (f3a–f3j, ten families, each summing its five insertions, F₂-projected at q → 0) instead of by
+   diagram: one subtracted merged integrand per family on one domain (parent lift as in D-66; UV
+   subgraphs subtracted at the same inner parameters; soft regions subtracted by closed-form terms as in
+   the two-loop ladder pilot), one certified integrable majorant per family uniform in
+   (d, m_γ, Λ⁻¹) near (4, 0, 0) giving both the model limit and the DR limit, and the divergent
+   residual cancelling as a commutative-ring identity valid in both schemes. Plan:
+   plans/SETE-OUTLOOK.md (2026-12-10), section 4.
+2. **The frozen statement is unchanged.** (HE₆) and its sealed companions are not edited; route K is a
+   proof route only.
+3. **Gate.** No per-family packet is launched before E6 Phase 0 (offline region and margin study, packet
+   sete-e6p0) and one three-loop pilot family have measured the per-family cost. Fallbacks where margins
+   fail: nested forest subtractions, route-α angular subtraction, or two dominations per family.
+4. **Masters.** sete-i1 is stopped (its parametric route has a measured obstruction); an offline route
+   decision for I1 replaces it. sete-i7 continues with a stop rule (two more sessions).
