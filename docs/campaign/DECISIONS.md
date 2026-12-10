@@ -3330,3 +3330,13 @@ records (2026-12-02).
    agree (D-13 convention, no extra hypothesis); import closure (354 modules) free of draft anchors,
    `sorry`, custom axioms and `set_option`; (HE₀) genuine (no junk-value argument; satisfiable by
    the triple ladder); a 40-digit evaluation `0.904 979 269 167 493 194 54 …` lies inside (Se₄).
+
+## D-66. Ruling of 2026-12-10: set (d) D9 route β (author ruling)
+
+1. **Route β for D9.** The parent lift replaces route α (compensated radial subtraction, D-63.4) as the
+   main line of D9: every label of the scaleless-completed set (d) sum is lifted to the parent
+   ν_P = (1,1,1,1,1,2,2,2,0), giving one merged integrand of weighted degree 9 on one domain, and the
+   model value is identified with its d = 4 integral (`ainf_one_eq_merged`, packet d9-model), with
+   domination near (d, λ) = (4, 0) (packet d9-dom). Basis: d9-lift Phase 0 (all 254 faces and 39 rays
+   have positive certified margins, minimum normalized 1/2; no angular subtraction needed). Route α
+   remains available as a local fallback only.
