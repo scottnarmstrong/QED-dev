@@ -18,6 +18,8 @@ The cyclic rotation permutes the three axes, so the first-axis value is the axis
 ## Main statements
 
 * `jetWeight_zero_of_isLittleGroupCovariant`: the leading weight vanishes.
+* `isLittleGroupCovariant_of_tendsto`: a `CovFamily` supplies the covariance at zero transfer when
+  its vertex has a limit there independent of the direction.
 * `jetPauliValue_eq_seCovPauliValue`: the jet value is the averaged projector.
 * `tendsto_pauliAtCanonical_of_covariant_jet`: the Pauli limit of a family with covariant jet.
 -/
@@ -211,6 +213,67 @@ theorem symmetricJet_eq {m : ℝ} {V : Vertex} {W : Tensor} {D : Fin 3 → Verte
   funext a ρ
   rw [symmetricJet, h]
   abel
+
+/-! ### Covariance of the vertex at zero transfer -/
+
+/-- A `CovFamily` has no pair with zero transfer. If its limits at `(p', rest)` tend to one vertex
+as `p'` tends to the rest momentum from every direction, that vertex is covariant under all the
+rotations fixing the rest momentum. The limit along the canonical pairs alone is not enough. -/
+theorem isLittleGroupCovariant_of_tendsto {m : ℝ}
+    {Lim : (Fin 4 → ℝ) → (Fin 4 → ℝ) → Vertex → Prop} (H : CovFamily m Lim) {V₀ : Vertex}
+    (hlim : ∀ (p' : ℝ → Fin 4 → ℝ) (V : ℝ → Vertex), Tendsto p' (𝓝[>] 0) (𝓝 (restMomentum m)) →
+      (∀ᶠ Q in 𝓝[>] (0 : ℝ), IsPairQ m (p' Q) (restMomentum m) ∧
+        Lim (p' Q) (restMomentum m) (V Q)) → Tendsto V (𝓝[>] 0) (𝓝 V₀)) :
+    IsLittleGroupCovariant (restMomentum m) (restMomentum m) V₀ := by
+  classical
+  intro L S T hST hγ hLp _ μ
+  have hS : IsSpinLift L S T := ⟨hST, hγ⟩
+  let p' : ℝ → Fin 4 → ℝ := boostMomentum m
+  have hb : Tendsto p' (𝓝[>] 0) (𝓝 (restMomentum m)) := by
+    have hc : Continuous p' := by
+      refine continuous_pi fun i => ?_
+      fin_cases i <;> simp [p', boostMomentum] <;> fun_prop
+    have h₀ : p' 0 = restMomentum m := by simp [p', boostMomentum, restMomentum]
+    exact h₀ ▸ hc.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+  have hLb : Tendsto (fun Q => L *ᵥ p' Q) (𝓝[>] 0) (𝓝 (restMomentum m)) := by
+    have hc : Continuous fun v : Fin 4 → ℝ => L *ᵥ v := by fun_prop
+    simpa only [hLp] using (hc.tendsto (restMomentum m)).comp hb
+  have hpos : ∀ᶠ Q in 𝓝[>] (0 : ℝ), 0 < (L *ᵥ p' Q) 0 :=
+    ((continuous_apply (0 : Fin 4)).tendsto _ |>.comp hLb).eventually
+      (lt_mem_nhds (restMomentum_pos H.pos))
+  have hpair : ∀ᶠ Q in 𝓝[>] (0 : ℝ), IsPairQ m (p' Q) (restMomentum m) ∧
+      IsPairQ m (L *ᵥ p' Q) (restMomentum m) := by
+    filter_upwards [hpos, self_mem_nhdsWithin] with Q h₀ hQ
+    have h := H.isPairQ_canonical hQ
+    refine ⟨h, (hS.dot_mulVec _ _).trans h.1, h.2.1, h₀, h.2.2.2.1, ?_⟩
+    have hq : L *ᵥ p' Q - restMomentum m = L *ᵥ (p' Q - restMomentum m) := by
+      rw [Matrix.mulVec_sub, hLp]
+    rw [hq, hS.dot_mulVec]
+    exact h.2.2.2.2
+  let V (k : ℝ → Fin 4 → ℝ) (Q : ℝ) : Vertex :=
+    if h : ∃ A, Lim (k Q) (restMomentum m) A then h.choose else 0
+  have hVlim (k : ℝ → Fin 4 → ℝ) (Q : ℝ) (h : IsPairQ m (k Q) (restMomentum m)) :
+      Lim (k Q) (restMomentum m) (V k Q) := by
+    have h' := H.exists' _ _ h
+    simp only [V, h', dite_true]
+    exact h'.choose_spec
+  have hA := hlim p' (V p') hb (hpair.mono fun Q h => ⟨h.1, hVlim p' Q h.1⟩)
+  have hB := hlim (fun Q => L *ᵥ p' Q) (V fun Q => L *ᵥ p' Q) hLb
+    (hpair.mono fun Q h => ⟨h.2, hVlim (fun Q => L *ᵥ p' Q) Q h.2⟩)
+  have hl : Tendsto (fun Q => S * V (fun Q => L *ᵥ p' Q) Q μ * T) (𝓝[>] 0)
+      (𝓝 (S * V₀ μ * T)) := by
+    have hc : Continuous fun A : Vertex => S * A μ * T := by fun_prop
+    exact (hc.tendsto V₀).comp hB
+  have hr : Tendsto (fun Q => vecAct L (V p' Q) μ) (𝓝[>] 0) (𝓝 (vecAct L V₀ μ)) := by
+    have hc : Continuous fun A : Vertex => vecAct L A μ := by
+      unfold vecAct
+      fun_prop
+    exact (hc.tendsto V₀).comp hA
+  refine tendsto_nhds_unique hl (hr.congr' ?_)
+  filter_upwards [hpair] with Q h
+  have hW := hVlim (fun Q => L *ᵥ p' Q) Q h.2
+  refine (H.cov L S T hS _ _ h.1 h.2.2.2.1 (by rw [hLp]; exact h.1.2.2.2.1) _ _
+    (hVlim p' Q h.1) (by rw [hLp]; exact hW) μ).symm
 
 /-- The Pauli limit of a covariant family whose vertex has a rotation-covariant jet at rest, with
 the value written in the axis-averaged projector. -/

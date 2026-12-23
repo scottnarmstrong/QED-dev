@@ -108,7 +108,7 @@ private theorem weight_split (m x c : ℝ) (ρ : Fin 4) :
     let t := 2 * m * x
     let u : Fin 4 → ℝ := ![x, c, 0, 0]
     let p := restMomentum m
-    let N := electronNumerator m p
+    let N := electronNumerator m p;
     -(N * (((m : ℂ) * (4 * (m : ℂ) ^ 2)) • gammaLower ρ +
       (-(2 * (m : ℂ) ^ 2) * (Minkowski.lower (p + p) ρ : ℂ)) •
         (1 : Matrix (Fin 4) (Fin 4) ℂ)) * slash u) +
@@ -161,6 +161,7 @@ private theorem hasDerivAt_jetWeight {m : ℝ} (hm : m ≠ 0) (V : Vertex) :
       simpa using (((hasDerivAt_id (0 : ℝ)).pow 2).div_const (4 * m ^ 2)).const_add 1
     have h₂ := h₁.sqrt (by simp)
     simpa using h₂.ofReal_comp
+  have hc₀ : c 0 = 1 := by simp [c]
   have hG : DifferentiableAt ℝ G 0 := by
     have hx : DifferentiableAt ℝ (fun t : ℝ => (t : ℂ) / (2 * m)) 0 :=
       (hasDerivAt_id (0 : ℝ)).ofReal_comp.differentiableAt.div_const _
@@ -175,8 +176,8 @@ private theorem hasDerivAt_jetWeight {m : ℝ} (hm : m ≠ 0) (V : Vertex) :
       c t * ((m : ℂ) ^ 4 * ∑ ρ, trace (V ρ * unitWeight ρ)) + (t : ℂ) * G t :=
     funext fun t => jetWeight_eq_split hm t V
   rw [he]
-  convert h using 1
-  simp [G, c]
+  refine h.congr_deriv ?_
+  simp [G, hc₀]
 
 private noncomputable def unitSlope (ρ : Fin 4) : Matrix (Fin 4) (Fin 4) ℂ :=
   let H := sdRestSpinSum
@@ -188,6 +189,12 @@ private theorem slopeWeight_zero (m : ℂ) (ρ : Fin 4) :
     slopeWeight m 0 1 ρ = m ^ 3 • unitSlope ρ := by
   fin_cases ρ <;> simp [slopeWeight, unitSlope] <;> module
 
+private theorem gamma_swap {i j : Fin 4} (h : i ≠ j) :
+    gamma i * gamma j = -(gamma j * gamma i) := by
+  have h' := gamma_anticomm i j
+  simp only [Minkowski.metric, h, ite_false, mul_zero, ofReal_zero, zero_smul] at h'
+  exact eq_neg_of_add_eq_zero_left h'
+
 /-- The unit-mass identity behind the change of frame. -/
 private theorem unitSlope_eq (ρ : Fin 4) :
     unitSlope ρ =
@@ -195,10 +202,31 @@ private theorem unitSlope_eq (ρ : Fin 4) :
         gamma 1 * (gammaLower ρ * gamma 1 - gamma 1 * gammaLower ρ) * sdRestSpinSum) +
       (3 : ℂ) • (sdRestSpinSum * gammaLower ρ * sdRestSpinSum) -
       (1 / 4 : ℂ) • (unitWeight ρ * (gamma 0 * gamma 1) - gamma 0 * gamma 1 * unitWeight ρ) := by
-  ext i j
-  fin_cases ρ <;> fin_cases i <;> fin_cases j <;>
-    simp [unitSlope, unitWeight, sdRestSpinSum, gammaLower_eq, gamma, Matrix.mul_apply,
-      Fin.sum_univ_four, Matrix.one_apply] <;> ring
+  rw [unitWeight_eq]
+  have h₁₀ : gamma 1 * gamma 0 = -(gamma 0 * gamma 1) := gamma_swap (by decide)
+  have h₁₀' (X : Matrix (Fin 4) (Fin 4) ℂ) :
+      gamma 1 * (gamma 0 * X) = -(gamma 0 * (gamma 1 * X)) := by
+    rw [← Matrix.mul_assoc, h₁₀, Matrix.neg_mul, Matrix.mul_assoc]
+  have h₀' (X : Matrix (Fin 4) (Fin 4) ℂ) : gamma 0 * (gamma 0 * X) = X := by
+    rw [← Matrix.mul_assoc, gamma_zero_mul_gamma_zero, Matrix.one_mul]
+  have h₁ : gamma 1 * gamma 1 = -1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [gamma, Matrix.mul_apply, Fin.sum_univ_four]
+  have h₁' (X : Matrix (Fin 4) (Fin 4) ℂ) : gamma 1 * (gamma 1 * X) = -X := by
+    rw [← Matrix.mul_assoc, h₁, Matrix.neg_mul, Matrix.one_mul]
+  have hs (i : Fin 4) (h₀i : i ≠ 0) (h₁i : i ≠ 1) :
+      gamma i * gamma 0 = -(gamma 0 * gamma i) ∧ gamma i * gamma 1 = -(gamma 1 * gamma i) ∧
+      ∀ X, gamma i * (gamma 0 * X) = -(gamma 0 * (gamma i * X)) := by
+    have a := gamma_swap h₀i
+    refine ⟨a, gamma_swap h₁i, fun X => ?_⟩
+    rw [← Matrix.mul_assoc, a, Matrix.neg_mul, Matrix.mul_assoc]
+  obtain ⟨a₂, b₂, a₂'⟩ := hs 2 (by decide) (by decide)
+  obtain ⟨a₃, b₃, a₃'⟩ := hs 3 (by decide) (by decide)
+  fin_cases ρ <;>
+    simp [unitSlope, sdRestSpinSum, gammaLower_eq, Matrix.mul_add, Matrix.add_mul,
+      Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc, gamma_zero_mul_gamma_zero, h₀', h₁, h₁',
+      h₁₀, h₁₀', a₂, b₂, a₂', a₃, b₃, a₃'] <;>
+    module
 
 private theorem sum_trace_unitWeight_boost (V : Vertex) :
     ∑ ρ, trace (unitWeight ρ * boostVertex 0 V ρ) =
@@ -222,11 +250,8 @@ private theorem derivativePauliValue_eq (e m : ℝ) (W : Tensor) :
       (m : ℂ) * ((m : ℂ) ^ 4 * ∑ ρ, trace (-W 1 ρ * unitWeight ρ)) /
         ((e : ℂ) * (4 * (m : ℂ) ^ 2) ^ 2) := by
   have hz (B : Vertex) := jetWeight_zero_eq m B
-  have hv (ρ : Fin 4) :
-      (∑ μ, (-(Minkowski.lower ![0, 1, 0, 0] μ : ℂ)) • W μ ρ) = -W 1 ρ := by
-    simp [Fin.sum_univ_four, Minkowski.lower_eq]
   rw [← hz]
-  simp [derivativePauliValue, jetWeight, hv, Fin.sum_univ_four, Minkowski.lower_eq]
+  simp [derivativePauliValue, jetWeight, Fin.sum_univ_four, Minkowski.lower_eq]
 
 /-- The jet value is the first-axis part of the averaged projector. The derivative tensor is
 transported to the frame of fixed average momentum, and no covariance is assumed. -/
@@ -243,7 +268,7 @@ theorem jetPauliValue_eq_axis {m : ℝ} (hm : m ≠ 0) (e : ℝ) (V : Vertex) (W
       (m : ℂ) * S₂ - (1 / 2 : ℂ) * ∑ ρ, trace (unitWeight ρ * boostVertex 0 V ρ) := by
     simp only [S₂, Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun ρ _ => ?_
-    simp only [Pi.smul_apply, symmetricJet, Matrix.mul_smul, Matrix.mul_sub, trace_smul,
+    simp only [Pi.smul_apply, symmetricJet, Matrix.mul_smul, trace_smul,
       trace_sub, smul_eq_mul, mul_sub]
     rw [Matrix.trace_mul_comm (unitWeight ρ) (-W _ ρ)]
     congr 1
@@ -278,7 +303,7 @@ axis. -/
 theorem jetWeight_zero_eq_commutator (m : ℝ) (V : Vertex) :
     jetWeight m 0 V = -((m : ℂ) ^ 4 * ∑ ρ, trace (V ρ * sdRestCommutator 1 ρ)) := by
   rw [jetWeight_zero_eq]
-  simp only [unitWeight, sdRestCommutator, Matrix.mul_neg, trace_neg, Finset.sum_neg_distrib,
+  simp only [unitWeight, sdRestCommutator, trace_neg, Finset.sum_neg_distrib,
     mul_neg]
 
 end QED.ChainProof.SetEJet
