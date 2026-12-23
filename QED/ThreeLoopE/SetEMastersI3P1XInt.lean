@@ -12,6 +12,8 @@ import QED.TwoLoop.UnitXXiDeriv
 import QED.TwoLoop.UnitXXiLimits
 import QED.ThreeLoopD.SetDMastersI3FValXInt
 import QED.Polylog.Reflection
+import QED.Polylog.LiCalculus
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 /-!
 # The bubble-parameter integrals of the dotted I₃ period
@@ -25,6 +27,7 @@ For `Q = (1 - z)² / z` the bubble denominator factors,
 public section
 
 open Real Set MeasureTheory Filter Topology QED.Polylog QED.TwoLoop.UnitXClose
+open QED.TwoLoop.UnitXXi
 open QED.ThreeLoopD
 
 namespace QED.ThreeLoopE
@@ -125,10 +128,10 @@ private theorem hasDerivAt_fX (hz : z ∈ Ioo (0 : ℝ) 1) {x : ℝ} (hx : x ∈
   have da := dl.log ha.ne'
   have lx := hasDerivAt_log hx0.ne'
   have ly := ((hasDerivAt_id x).const_sub 1).log hx1.ne'
-  have d1 := hasDerivAt_dilogI_comp (((hasDerivAt_id x).const_mul ((1 - z) / z)).neg)
-    (by simp only [id_eq]; have : 0 < (1 - z) / z * x := by positivity
-        linarith) (by simp only [id_eq]; have : 0 < (1 - z) / z * x := by positivity
-                      linarith)
+  have hp : 0 < (1 - z) / z * x := by positivity
+  have dn : HasDerivAt (fun y => -((1 - z) / z * y)) (-((1 - z) / z)) x :=
+    ((hasDerivAt_id x).const_mul ((1 - z) / z)).neg.congr_deriv (by ring)
+  have d1 := hasDerivAt_dilogI_comp dn (by linarith) (by linarith)
   have d2 := hasDerivAt_dilogI_comp (((hasDerivAt_id x).const_sub 1).const_mul (1 - z))
     (by simp only [id_eq]; nlinarith) (by simp only [id_eq]; positivity)
   have d3 := hasDerivAt_dilogI_comp (dl.div_const (1 + z))
@@ -262,9 +265,9 @@ theorem i3p1_Li₂_one_add (hz : z ∈ Ioo (0 : ℝ) 1) :
     dilogI_eq_Li₂ (x := z / (1 + z)) ⟨by linarith, q1⟩, one_div, log_inv] at hL
   rw [one_div, log_inv, log_div hz0.ne' h2.ne'] at hR
   constructor
-  · linear_combination -hL
+  · linear_combination hL
   · rw [one_div]
-    linear_combination hR + hL
+    linear_combination hR - hL
 
 /-- The logarithmically weighted denominator integral. -/
 theorem i3p1_integral_g (hz : z ∈ Ioo (0 : ℝ) 1) :
@@ -299,7 +302,9 @@ theorem i3p1_integral_g (hz : z ∈ Ioo (0 : ℝ) 1) :
     have hc : 0 < 1 + x * (1 - x) * i3p1Q z := by
       rw [den_eq hz]; positivity
     unfold i3p1g at hg
-    have hn := (div_nonneg_iff_of_pos_right hc).1 hg
+    have hn : 0 ≤ 3 * log (1 + x * (1 - x) * i3p1Q z) - 2 * log (x * (1 - x)) := by
+      have := mul_nonneg hg hc.le
+      rwa [div_mul_cancel₀ _ hc.ne'] at this
     rw [hfe x hx]
     positivity
   have h := intervalIntegrable_and_integral_eq_of_nonneg' zero_lt_one

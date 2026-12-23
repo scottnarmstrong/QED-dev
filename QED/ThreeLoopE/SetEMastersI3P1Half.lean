@@ -44,15 +44,14 @@ private theorem lintegral_square {h : ℝ × ℝ → ℝ≥0∞} (hh : Measurabl
   have hsplit : ∫⁻ u in Ioo (0 : ℝ) 1, ∫⁻ v in Ioo (0 : ℝ) 1, h (u, v) =
       ∫⁻ u in Ioo (0 : ℝ) 1, ((∫⁻ v in Ioo 0 u, h (u, v)) + ∫⁻ v in Ioo u 1, h (u, v)) := by
     refine setLIntegral_congr_fun measurableSet_Ioo fun u hu => ?_
-    simp only
     rw [← lintegral_union measurableSet_Ioo (by
       rw [disjoint_left]; intro v h1 h2; exact lt_asymm h1.2 h2.1)]
     refine setLIntegral_congr ?_
     have : Ioo (0 : ℝ) 1 =ᵐ[volume] (Ioo 0 1 \ {u} : Set ℝ) :=
-      (diff_null_ae_eq_self (by simp)).symm
+      (sdiff_null_ae_eq_self (by simp)).symm
     refine this.trans (Filter.EventuallyEq.of_eq ?_)
     ext v
-    simp only [mem_diff, mem_Ioo, mem_singleton_iff, mem_union]
+    simp only [mem_sdiff, mem_Ioo, mem_singleton_iff, mem_union]
     constructor
     · rintro ⟨⟨a, b⟩, c⟩
       rcases lt_or_gt_of_ne c with h | h
@@ -64,8 +63,7 @@ private theorem lintegral_square {h : ℝ × ℝ → ℝ≥0∞} (hh : Measurabl
   have hm : Measurable fun u => ∫⁻ v in Ioo 0 u, h (u, v) := by
     have hT : MeasurableSet {p : ℝ × ℝ | 0 < p.2 ∧ p.2 < p.1} := by measurability
     have := (hh.indicator hT).lintegral_prod_right' (ν := volume)
-    refine this.congr_fun ?_ |> fun h => h
-    funext u
+    convert this using 2 with u
     rw [← lintegral_indicator measurableSet_Ioo]
     rfl
   rw [hsplit, lintegral_add_left hm, hup, hlow, two_mul]
@@ -145,7 +143,6 @@ theorem i3p1_poly_eq {x s u w t : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) (ht : 0 < t)
   have h1 : 0 < 1 - s := sub_pos.2 hs.2
   unfold i3FPoly i3p1Qs
   field_simp
-  ring
 
 /-- The change of variables for functions of the bubble parameters and the two invariants. -/
 theorem i3p1_lintegral_dom {f : ℝ × ℝ × ℝ × ℝ × ℝ → ℝ≥0∞} (hf : Measurable f)
@@ -162,7 +159,6 @@ theorem i3p1_lintegral_dom {f : ℝ × ℝ × ℝ × ℝ × ℝ → ℝ≥0∞} 
   congr 1
   refine setLIntegral_congr_fun measurableSet_Ioo fun x hx => ?_
   refine setLIntegral_congr_fun measurableSet_Ioo fun u hu => ?_
-  simp only
   rw [← i3p1_lintegral_push (hK x u)]
   refine setLIntegral_congr_fun measurableSet_Ioo fun w hw => ?_
   refine setLIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
