@@ -46,13 +46,22 @@ private theorem trace_conj {L : Matrix (Fin 4) (Fin 4) ℝ} (hS : IsSpinLift L S
 
 /-- The half turn has the spin lift `γ¹ γ²`. -/
 theorem isSpinLift_halfTurn : IsSpinLift halfTurn (gamma 1 * gamma 2) (gamma 2 * gamma 1) := by
+  have h₁₂ : gamma 1 * gamma 2 = Matrix.diagonal ![-I, I, -I, I] := by
+    ext a b
+    fin_cases a <;> fin_cases b <;> simp [gamma, Matrix.mul_apply, Fin.sum_univ_four]
+  have h₂₁ : gamma 2 * gamma 1 = Matrix.diagonal ![I, -I, I, -I] := by
+    ext a b
+    fin_cases a <;> fin_cases b <;> simp [gamma, Matrix.mul_apply, Fin.sum_univ_four]
+  rw [h₁₂, h₂₁]
   refine ⟨?_, fun i => ?_⟩
+  · rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+    congr 1
+    funext a
+    fin_cases a <;> simp
   · ext a b
-    fin_cases a <;> fin_cases b <;>
-      simp [gamma, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply]
-  · ext a b
+    rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
     fin_cases i <;> fin_cases a <;> fin_cases b <;>
-      simp [gamma, halfTurn, vecAct, Matrix.mul_apply, Fin.sum_univ_four]
+      simp [gamma, halfTurn, vecAct, Fin.sum_univ_four]
 
 theorem halfTurn_mulVec_rest (m : ℝ) : halfTurn *ᵥ restMomentum m = restMomentum m := by
   funext i
@@ -79,9 +88,8 @@ theorem jetWeight_zero_of_halfTurn (hS : IsSpinLift halfTurn S T) (m : ℝ) {V :
         simpa [gammaLower_eq, halfTurn, vecAct, Fin.sum_univ_four, s] using h
     have hc : S * sdRestCommutator 1 ρ * T = -(s • sdRestCommutator 1 ρ) := by
       simp only [sdRestCommutator, hS.mul_mul_mul, Matrix.mul_sub, Matrix.sub_mul, hH, hg, h₁,
-        Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_smul, Matrix.smul_mul, smul_sub, neg_sub,
-        sub_neg_eq_add]
-      abel
+        Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_smul, Matrix.smul_mul, smul_sub, neg_sub]
+      module
     have h : trace (V ρ * sdRestCommutator 1 ρ) = -trace (V ρ * sdRestCommutator 1 ρ) := by
       conv_lhs => rw [← trace_conj hS, hS.mul_mul_mul, hv, hc]
       simp only [Matrix.mul_neg, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hs, one_smul,
@@ -237,7 +245,7 @@ theorem isLittleGroupCovariant_of_tendsto {m : ℝ}
     exact h₀ ▸ hc.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
   have hLb : Tendsto (fun Q => L *ᵥ p' Q) (𝓝[>] 0) (𝓝 (restMomentum m)) := by
     have hc : Continuous fun v : Fin 4 → ℝ => L *ᵥ v := by fun_prop
-    simpa only [hLp] using (hc.tendsto (restMomentum m)).comp hb
+    simpa only [hLp, Function.comp_def] using (hc.tendsto (restMomentum m)).comp hb
   have hpos : ∀ᶠ Q in 𝓝[>] (0 : ℝ), 0 < (L *ᵥ p' Q) 0 :=
     ((continuous_apply (0 : Fin 4)).tendsto _ |>.comp hLb).eventually
       (lt_mem_nhds (restMomentum_pos H.pos))
