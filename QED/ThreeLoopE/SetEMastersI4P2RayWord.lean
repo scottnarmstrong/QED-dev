@@ -77,7 +77,8 @@ private theorem i4_p2_ray_word_aux (j : I4ReciprocalSector) (n : ℕ) (hn : n �
   induction n generalizing w x with
   | zero =>
     obtain rfl := List.length_eq_zero_iff.mp hw
-    simp [i4OuterSectorGPL, i4OuterMovingEndpoint, i4OuterMovingWord, i4OuterWordTransport, i4OuterWord,
+    simp [i4OuterSectorGPL, i4OuterMovingEndpoint, i4OuterMovingWord, i4OuterWordTransport,
+      i4OuterWord,
       i4P2RayWordAux, I4P2RayTree.value, I4P2RayTree.eval, i4P2RayZeta, i4RayWord]
   | succ n ih =>
     have hw' : w.length ≤ 4 := hw.trans_le hn
