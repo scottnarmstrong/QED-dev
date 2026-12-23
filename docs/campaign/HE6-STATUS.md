@@ -24,7 +24,7 @@ rebuilt and its axioms checked.
 | A4 | sizing and route decision for `i4P1`, `i4P2` | running |
 | A7a | `deriv setEI7F 0 = setEI7F1` (D-67 stop rule: 2 sessions) | **open**. Session 1 gives it conditionally on one identity at fixed `b` (`i7d1_deriv_setEI7F_zero_of_fiber`, `SetEMastersI7D1Final.lean`); the direct route for that identity is estimated at 4,000-7,000 lines. Session 2 looks offline for a shorter one |
 | A1 | offline route for `i1PInt 0 = setELaurentI1 0`; no Lean yet | running |
-| Integrator | reflective evaluator, tested on `i4_integral_p1_hpl_density` | running |
+| Integrator | reflective evaluator, tested on `i4_integral_p1_hpl_density` | **done**: `HplCert.integral_eq` (`QED/Polylog/HPLCert.lean`), four tests to weight 5. On I₄ about 3-4 times smaller and faster than the hand proofs. Use it for new one-variable HPL integrals; no retrofit of A3 or A7a, and the open A4 identities have moving letters, which it does not cover |
 | Track B | route K inventory for the ten families | done: [SETE-ROUTEK-INVENTORY.md](SETE-ROUTEK-INVENTORY.md) |
 | P1, P2 | regulator-limit assembly; mirror symmetry of the set (e) vertex | running |
 | P3 | enumeration of the set (e) graph classes (offline count: 122) | running |
