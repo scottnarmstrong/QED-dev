@@ -24,12 +24,14 @@ rebuilt and its axioms checked.
 | A4 | sizing and route decision for `i4P1`, `i4P2` | running |
 | A7a | `deriv setEI7F 0 = setEI7F1` (D-67 stop rule: 2 sessions) | **open**. Session 1 gives it conditionally on one identity at fixed `b` (`i7d1_deriv_setEI7F_zero_of_fiber`, `SetEMastersI7D1Final.lean`); the direct route for that identity is estimated at 4,000-7,000 lines. Session 2 looks offline for a shorter one |
 | A1 | offline route for `i1PInt 0 = setELaurentI1 0`; no Lean yet | running |
-| Integrator | reflective evaluator, tested on `i4_integral_p1_hpl_density` | running |
+| Integrator | reflective evaluator, tested on `i4_integral_p1_hpl_density` | **done**: `HplCert.integral_eq` (`QED/Polylog/HPLCert.lean`), four tests to weight 5. On I₄ about 3-4 times smaller and faster than the hand proofs. Use it for new one-variable HPL integrals; no retrofit of A3 or A7a, and the open A4 identities have moving letters, which it does not cover |
 | Track B | route K inventory for the ten families | done: [SETE-ROUTEK-INVENTORY.md](SETE-ROUTEK-INVENTORY.md) |
 | P1, P2 | regulator-limit assembly; mirror symmetry of the set (e) vertex | running |
 | P3 | enumeration of the set (e) graph classes (offline count: 122) | running |
-| P6 | jet value as the averaged projected trace; normalization | running |
-| P4, P5 | trace identities and LR bridges, f3h pilots | held: author to rule whether the D-67 gate applies |
+| P6 | jet value as the averaged projected trace; normalization | **proved** (generic glue): `tendsto_pauliAtCanonical_of_covariant_jet` (`SetEJetTraceCov.lean`). A family must supply little-group covariance of the vertex at rest, cyclic covariance of the jet, and boost covariance of the diagonal vertex. Normalization: [SETE-NORMALIZATION.md](SETE-NORMALIZATION.md), offline only, three-loop factor inferred |
+| P4 pilot | f3h: d = 4 trace numerators equal the certificate target, by a kernel checker | running |
+| P5 pilot | f3h: bridge from the certificate masters to the LR96 masters | running |
+| P4, P5 for the other families | | held under D-67; the author let only the f3h pilots go ahead (2026-12-23) |
 | A6 | `I6Rel setEI6F` for the A0 masters | waits for the A0 interface |
 | A7b | `I7Rel setEI7F` for the A0 masters | waits for the A0 interface |
 | Pilot family | first route K family | waits for `SETE-E6P0.md` |
