@@ -320,8 +320,14 @@ def constPt (x : Nat) : List Nat := [x, x, x, x, x, x, x, x, x]
 /-- The size used in the degree bound. -/
 def wt : Nat := Nat.pow 2 64
 
+/-- No index letter remains. -/
+noncomputable def Trie.closed (t : Trie) : Bool :=
+  Trie.rec (motive := fun _ => Bool) true (fun _ _ ih => ih)
+    (fun l _ _ ihc ihs => Nat.blt l 20 && (ihc && ihs)) t
+
 /-- The comparison of a trace with the claimed polynomial `Q`. -/
 noncomputable def checkT (K : Kin) (t : Trie) (Q : List (List Nat × Int)) : Bool :=
+  t.closed &&
   izero (Int.sub (K.trace intOps pt t) (polV intOps pt Q)) &&
   Nat.blt (Nat.add (K.trace absOps (constPt 1) t) (polV absOps (constPt 1) Q))
     (Nat.pow 2 ptBits) &&
