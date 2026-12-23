@@ -329,7 +329,8 @@ theorem hplCert_bound_L : ∀ (P : HplCertL) (j : ℕ), ∃ C, 0 ≤ C ∧ ∀ t
       rw [← abs_mul]; exact abs_add_le _ _
     calc |log t| ^ j * |HplCertL.val (log t) (a :: P)| * √t
         ≤ |log t| ^ j * (|a.val| + |log t| * |HplCertL.val (log t) P|) * √t := by gcongr
-      _ = |a.val| * (|log t| ^ j * √t) + |log t| ^ (j + 1) * |HplCertL.val (log t) P| * √t := by ring
+      _ = |a.val| * (|log t| ^ j * √t) + |log t| ^ (j + 1) * |HplCertL.val (log t) P| * √t := by
+        ring
       _ ≤ |a.val| * D + C := add_le_add (by gcongr) (h t ht)
 
 theorem hplCert_bound_L0 (P : HplCertL) : ∃ C, 0 ≤ C ∧ ∀ t ∈ Ioo (0 : ℝ) (1 / 2),
@@ -346,7 +347,8 @@ theorem hplCert_bound_S : ∀ S : HplCertS, ∃ C, 0 ≤ C ∧ ∀ t ∈ Ioo (0 
       refine (abs_add_le _ _).trans (add_le_add_right ?_ _)
       rw [abs_mul, abs_of_pos ht.1]
       exact mul_le_of_le_one_left (abs_nonneg _) (by linarith [ht.2])
-    calc |HplCertS.val t (P :: S)| * √t ≤ (|HplCertL.val (log t) P| + |HplCertS.val t S|) * √t := by gcongr
+    calc |HplCertS.val t (P :: S)| * √t ≤ (|HplCertL.val (log t) P| + |HplCertS.val t S|) * √t := by
+          gcongr
       _ ≤ D + C := by rw [add_mul]; exact add_le_add (h' t ht) (h t ht)
 
 /-- `f t = S(t) + O(tᴹ √t)` on `(0, 1/2)`, where `S` has `M + 1` coefficients. -/

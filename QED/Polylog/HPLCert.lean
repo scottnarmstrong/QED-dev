@@ -331,7 +331,8 @@ theorem hplCertLim_val : ∀ {S : HplCertS} {c : HplCertK} {M : ℕ}, hplCertLim
   | P :: Q :: S, c, M, h, hl, t => by
     have h' : (bif HplCertL.isZero P then hplCertLim (Q :: S) else none) = some c := by
       cases P <;> exact h
-    cases hP : HplCertL.isZero P <;> simp only [hP, Bool.cond_true, Bool.cond_false, reduceCtorEq] at h'
+    cases hP : HplCertL.isZero P <;>
+      simp only [hP, Bool.cond_true, Bool.cond_false, reduceCtorEq] at h'
     obtain ⟨N, rfl⟩ : ∃ N, M = N + 1 := ⟨S.length, by simpa using hl.symm⟩
     rw [HplCertS.val_cons, HplCertL.val_eq_zero _ hP,
       hplCertLim_val (M := N) h' (by simpa using hl) t]
@@ -557,7 +558,8 @@ theorem integral_eq (c : HplCert) (h : c.check = true) {f : ℝ → ℝ}
   · next a b ha hb =>
     have t0 := hplCert_tendsto he0 ha
     have t1 := (hplCert_tendsto he1 hb).comp tendsto_one_sub_nhdsLT_one
-    simp only [Function.comp_def, hplCertChart, Bool.cond_true, Bool.cond_false, sub_sub_cancel] at t0 t1
+    simp only [Function.comp_def, hplCertChart, Bool.cond_true, Bool.cond_false,
+      sub_sub_cancel] at t0 t1
     have hI := (intervalIntegrable_iff_integrableOn_Ioo_of_le zero_le_one).2 hi
     rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le zero_le_one,
       intervalIntegral.integral_eq_sub_of_hasDerivAt_of_tendsto zero_lt_one hd hI t0 t1]

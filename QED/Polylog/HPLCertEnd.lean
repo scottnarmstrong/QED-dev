@@ -239,8 +239,8 @@ theorem hplCert_limit (s : Bool) {w : List Letter} (hw : w ≠ [])
       refine (hsum _ fun t => head_ne_one_of_mem_regExpandWord (a :: w)).congr' ?_
       filter_upwards [Ioo_mem_nhdsGT (zero_lt_one' ℝ)] with t ht
       have hx : 1 - t ∈ Ioo (0 : ℝ) 1 := ⟨by linarith [ht.2], by linarith [ht.1]⟩
-      rw [hplCertRegPoly_eval, hplCertChart, Bool.cond_true, hpl_eq_regExpand (a :: w) hx, hpl_one hx,
-        sub_sub_cancel]
+      rw [hplCertRegPoly_eval, hplCertChart, Bool.cond_true, hpl_eq_regExpand (a :: w) hx,
+        hpl_one hx, sub_sub_cancel]
 
 /-! ### Words -/
 
@@ -380,7 +380,8 @@ theorem HplCertTerm.series_exp (s : Bool) (T : HplCertTerm)
       (hplCertGeoPow_exp (s := true) (a := zero) rfl h1 T.e0) T.en).mul T.coef).congr
         fun t ht => ?_
     have : t ^ T.e1 * t⁻¹ ^ T.e1 = 1 := by rw [← mul_pow, mul_inv_cancel₀ ht.1.ne', one_pow]
-    simp only [pole, val, rat, hplCertChart, Bool.cond_true, kernel_zero, kernel_negOne, sub_sub_cancel]
+    simp only [pole, val, rat, hplCertChart, Bool.cond_true, kernel_zero, kernel_negOne,
+      sub_sub_cancel]
     linear_combination (T.coef.val * Poly.eval (1 - t) T.poly * (1 - t)⁻¹ ^ T.e0 *
       (1 + (1 - t))⁻¹ ^ T.en * hpl T.word (1 - t)) * this
 
