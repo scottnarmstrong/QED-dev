@@ -48,13 +48,18 @@ shared units, `unit` and `unitDR` the values of the units with photon regulators
 `d`, `dr f` the dimensionally regularized value of the family, and `l` a nontrivial filter of
 punctured `ε → 0`, with `d = 4 - 2ε`.
 
-Each of the following hypotheses is an **open obligation**; none is proved:
+Each of the following hypotheses is an **open obligation**; none is proved for the intended
+objects:
 * `hmodel`: the ten model-side limits `a f - res f(unit) → fin f`;
 * `hDR`: the ten limits `dr f - res f(unitDR) → fin f` along `l`, with the same `fin f`;
 * `hres`: the residuals sum to zero identically in the units;
 * `hasm`: the dimensionally regularized families assemble to the master combination, up to a
   normalization `N` continuous at `0` with `N 0 = 1`;
-* `hM`: the seventeen master expansions. -/
+* `hM`: the seventeen master expansions.
+
+All the objects are variables, so the hypotheses carry content only for fixed definitions of them.
+For instance `M := SetEMasters.ofLaurent` satisfies `hM`, and then `hasm`, with `N` free, carries
+the whole assembly obligation. -/
 theorem tendsto_sum_a1SixSetE_of_families [l.NeBot] (hl : l ≤ 𝓝[≠] (0 : ℂ))
     (hmodel : ∀ f, Tendsto (fun r : ℝ × ℝ => (a f r.1 r.2 : ℂ) - res f (unit r.1 r.2))
       (𝓝[>] 0 ×ˢ atTop) (𝓝 (fin f : ℂ)))
