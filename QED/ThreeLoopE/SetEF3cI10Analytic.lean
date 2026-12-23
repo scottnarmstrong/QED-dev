@@ -13,8 +13,8 @@ import QED.DimReg.BetaPrimeNested
 # The Feynman-parameter integral of I₁₀ on a strip
 
 `i10Feyn` converges absolutely and is analytic on `0 < re ε < 1/2`. The joined parameter
-`τ = z ρ + (1 - z) σ` is at least `z ρ` and at least `(1 - z) σ`, so `τ ^ (-p)` is bounded by a small
-power of `z (1 - z)` times a power of `ρ σ` above `-1`. The last factor lies between `u` and `1`.
+`τ = z ρ + (1 - z) σ` is at least `z ρ` and at least `(1 - z) σ`, so `τ ^ (-p)` is bounded by a
+small power of `z (1 - z)` times a power of `ρ σ` above `-1`. The last factor lies between `u` and `1`.
 -/
 
 @[expose] public section

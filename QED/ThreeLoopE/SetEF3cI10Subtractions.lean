@@ -93,7 +93,8 @@ section Small
 variable {ε : ℂ} (h0 : 0 < ε.re) (hε : ‖ε‖ < 1 / 40)
 
 include hε in
-private theorem small_re : ε.re < 1 / 40 := (le_abs_self _).trans_lt ((abs_re_le_norm ε).trans_lt hε)
+private theorem small_re : ε.re < 1 / 40 :=
+  (le_abs_self _).trans_lt ((abs_re_le_norm ε).trans_lt hε)
 
 include hε in
 private theorem re_one_sub : 0 < (1 - ε).re := by

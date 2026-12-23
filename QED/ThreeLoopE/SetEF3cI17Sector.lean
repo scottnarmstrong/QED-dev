@@ -82,7 +82,8 @@ private theorem f3cI17Checks : (List.range 16).all f3cI17Check = true := by
   decide +kernel
 
 theorem f3cI17BoxCheck (T : Finset (Fin 4)) :
-    (⟨f3cI17Tree (flagIdx (flagsOf T)), [boxPolyF T f3cI17Degrees f3cI17Poly]⟩ : SDCert 4).check = true ∧
+    (⟨f3cI17Tree (flagIdx (flagsOf T)), [boxPolyF T f3cI17Degrees f3cI17Poly]⟩ :
+      SDCert 4).check = true ∧
     ∀ ps ∈ (f3cI17Tree (flagIdx (flagsOf T))).paths, ∀ k,
       let f := leafForm f3cI17Degrees (flagsOf T) ps
         (NPoly.minE ((boxPolyF T f3cI17Degrees f3cI17Poly).pull ps)) k
