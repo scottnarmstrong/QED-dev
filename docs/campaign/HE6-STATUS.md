@@ -19,7 +19,7 @@ rebuilt and its axioms checked.
 
 | Packet | Target | State |
 | --- | --- | --- |
-| A0 | concrete `SetEMasters`, identified with the certificate integrals | running |
+| A0 | concrete `SetEMasters`, identified with the certificate integrals | interface fixed (`setEPhysicalMasters`; I₆, I₇ are continuations of their own integrals); identification layer running |
 | A3 | `deriv setDI3F 0 = setEI3F1` | **proved**: `deriv_setDI3F_zero`, `hasTruncLaurent_setDMasterI3_setE` (`SetEMastersI3P1Final.lean`), no hypotheses, standard axioms, rebuilt by the orchestrator |
 | A4 | sizing and route decision for `i4P1`, `i4P2` | running |
 | A7a | `deriv setEI7F 0 = setEI7F1` (D-67 stop rule: 2 sessions) | **open**. Session 1 gives it conditionally on one identity at fixed `b` (`i7d1_deriv_setEI7F_zero_of_fiber`, `SetEMastersI7D1Final.lean`); the direct route for that identity is estimated at 4,000-7,000 lines. Session 2 looks offline for a shorter one |
@@ -32,6 +32,8 @@ rebuilt and its axioms checked.
 | P4 pilot | f3h: d = 4 trace numerators equal the certificate target, by a kernel checker | running |
 | P5 pilot | f3h: bridge from the certificate masters to the LR96 masters | running |
 | P4, P5 for the other families | | held under D-67; the author let only the f3h pilots go ahead (2026-12-23) |
-| A6 | `I6Rel setEI6F` for the A0 masters | waits for the A0 interface |
-| A7b | `I7Rel setEI7F` for the A0 masters | waits for the A0 interface |
+| f3c value function | continued integrals of the family f3c with the relations the I₆ and I₇ certificates use; shared by A6 and A7b | running |
+| f3c low masters | I₁₀ and I₁₇ as values of the family f3c | running |
+| A6 | `I6Rel setEI6F` for the A0 masters | waits for the two f3c packets |
+| A7b | `I7Rel setEI7F` for the A0 masters | waits for the two f3c packets |
 | Pilot family | first route K family | waits for `SETE-E6P0.md` |
