@@ -13,6 +13,7 @@ public import Mathlib.Data.Nat.Factorization.Defs
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Reflective HPL integrals: coefficients
@@ -71,7 +72,9 @@ theorem val_norm (n : ℤ) {m : ℕ} (hm : 0 < m) : (norm n m).val = (n : ℝ) /
     have : ((Nat.gcd a m : ℕ) : ℝ) ≠ 0 := by exact_mod_cast hg.ne'
     field_simp
   cases n with
-  | ofNat a => simpa [norm, val] using key a
+  | ofNat a =>
+    simp only [norm, val, Int.ofNat_eq_natCast, Int.natAbs_natCast, Int.cast_natCast]
+    exact key a
   | negSucc a =>
     have h := key (a + 1)
     simp only [norm, val, Int.natAbs_negSucc, Int.negOfNat_eq, Int.cast_neg, Int.ofNat_eq_natCast,
@@ -94,13 +97,13 @@ theorem val_add (p q : HplCertQ) : (add p q).val = p.val + q.val := by
   have hq : (q.den : ℝ) + 1 ≠ 0 := by positivity
   unfold add
   cases h : Nat.beq p.den q.den
-  · simp only [cond_false]
+  · simp only [Bool.cond_false]
     rw [val_norm _ (by positivity)]
     simp only [val, Poly.int_add_eq, Poly.int_mul_eq, Int.ofNat_eq_natCast]
     push_cast
     field_simp
   · have h' := Nat.eq_of_beq_eq_true h
-    simp only [cond_true]
+    simp only [Bool.cond_true]
     rw [val_norm _ (by positivity)]
     simp only [val, Poly.int_add_eq, h']
     push_cast
@@ -178,10 +181,10 @@ theorem hplCertSum_mergeCons (t : κ × β) (ts : List (κ × β))
     · simp only [hplCertSum, hrec]; ring
     · have hl := hc _ _ h
       cases h0 : isZero (add t.2 u.2)
-      · simp only [h0, cond_false, hplCertSum, hrec, ha, hl]; ring
+      · simp only [h0, Bool.cond_false, hplCertSum, hrec, ha, hl]; ring
       · have h1 := hz u.1 _ h0
         rw [ha] at h1
-        simp only [h0, cond_true, hplCertSum, hrec, hl]
+        simp only [h0, Bool.cond_true, hplCertSum, hrec, hl]
         linear_combination -h1
     · simp only [hplCertSum, hplCertSum_mergeCons t ts rec hrec us]; ring
 
@@ -230,31 +233,37 @@ theorem hplCertMono_prime {p : ℕ} (hp : p.Prime) : hplCertMono p = hplCertGen 
 @[simp] theorem hplCertMono_13 : hplCertMono 13 = Li 5 (1 / 2) :=
   hplCertMono_prime (by norm_num)
 @[simp] theorem hplCertMono_4 : hplCertMono 4 = log 2 ^ 2 := by
-  rw [show 4 = 2 * 2 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 4 = 2 * 2 from rfl, hplCertMono_mul, hplCertMono_2]; ring
 @[simp] theorem hplCertMono_6 : hplCertMono 6 = log 2 * π ^ 2 := by
-  rw [show 6 = 2 * 3 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 6 = 2 * 3 from rfl, hplCertMono_mul, hplCertMono_2, hplCertMono_3]
 @[simp] theorem hplCertMono_8 : hplCertMono 8 = log 2 ^ 3 := by
-  rw [show 8 = 2 * 2 * 2 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 8 = 2 * 2 * 2 from rfl, hplCertMono_mul, hplCertMono_mul, hplCertMono_2]; ring
 @[simp] theorem hplCertMono_9 : hplCertMono 9 = π ^ 4 := by
-  rw [show 9 = 3 * 3 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 9 = 3 * 3 from rfl, hplCertMono_mul, hplCertMono_3]; ring
 @[simp] theorem hplCertMono_10 : hplCertMono 10 = log 2 * zeta3 := by
-  rw [show 10 = 2 * 5 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 10 = 2 * 5 from rfl, hplCertMono_mul, hplCertMono_2, hplCertMono_5]
 @[simp] theorem hplCertMono_12 : hplCertMono 12 = log 2 ^ 2 * π ^ 2 := by
-  rw [show 12 = 2 * 2 * 3 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 12 = 2 * 2 * 3 from rfl, hplCertMono_mul, hplCertMono_mul, hplCertMono_2,
+    hplCertMono_3]; ring
 @[simp] theorem hplCertMono_15 : hplCertMono 15 = π ^ 2 * zeta3 := by
-  rw [show 15 = 3 * 5 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 15 = 3 * 5 from rfl, hplCertMono_mul, hplCertMono_3, hplCertMono_5]
 @[simp] theorem hplCertMono_16 : hplCertMono 16 = log 2 ^ 4 := by
-  rw [show 16 = 2 * 2 * 2 * 2 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 16 = 2 * 2 * 2 * 2 from rfl, hplCertMono_mul, hplCertMono_mul, hplCertMono_mul,
+    hplCertMono_2]; ring
 @[simp] theorem hplCertMono_18 : hplCertMono 18 = log 2 * π ^ 4 := by
-  rw [show 18 = 2 * 3 * 3 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 18 = 2 * 3 * 3 from rfl, hplCertMono_mul, hplCertMono_mul, hplCertMono_2,
+    hplCertMono_3]; ring
 @[simp] theorem hplCertMono_20 : hplCertMono 20 = log 2 ^ 2 * zeta3 := by
-  rw [show 20 = 2 * 2 * 5 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 20 = 2 * 2 * 5 from rfl, hplCertMono_mul, hplCertMono_mul, hplCertMono_2,
+    hplCertMono_5]; ring
 @[simp] theorem hplCertMono_22 : hplCertMono 22 = log 2 * Li 4 (1 / 2) := by
-  rw [show 22 = 2 * 11 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 22 = 2 * 11 from rfl, hplCertMono_mul, hplCertMono_2, hplCertMono_11]
 @[simp] theorem hplCertMono_24 : hplCertMono 24 = log 2 ^ 3 * π ^ 2 := by
-  rw [show 24 = 2 * 2 * 2 * 3 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 24 = 2 * 2 * 2 * 3 from rfl, hplCertMono_mul, hplCertMono_mul, hplCertMono_mul,
+    hplCertMono_2, hplCertMono_3]; ring
 @[simp] theorem hplCertMono_32 : hplCertMono 32 = log 2 ^ 5 := by
-  rw [show 32 = 2 * 2 * 2 * 2 * 2 from rfl]; simp only [hplCertMono_mul]; simp; try ring
+  rw [show 32 = 2 * 2 * 2 * 2 * 2 from rfl, hplCertMono_mul, hplCertMono_mul, hplCertMono_mul,
+    hplCertMono_mul, hplCertMono_2]; ring
 
 /-- A rational combination of monomials, sorted by Gödel number. -/
 abbrev HplCertK := List (ℕ × HplCertQ)

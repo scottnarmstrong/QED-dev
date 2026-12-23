@@ -33,7 +33,7 @@ theorem hplCert_zero5 : hpl [zero, zero, zero, zero, zero] 1 = 0 := by
 /-- A table entry. -/
 def hplCertT_00000 : HplCertTab [zero, zero, zero, zero, zero] :=
   .node []
-    (by hpl_cert_val hplCert_zero5) .empty .empty .empty
+    (by simp [hplCert_zero5]) .empty .empty .empty
 
 /-- A table entry. -/
 def hplCertT_00001 : HplCertTab [zero, zero, zero, zero, one] :=

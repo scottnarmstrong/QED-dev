@@ -32,7 +32,7 @@ open Letter
 /-- A table entry. -/
 def hplCertT_0000 : HplCertTab [zero, zero, zero, zero] :=
   .node []
-    (by hpl_cert_val hpl_zero_zero_zero_zero_at_one)
+    (by simp [hpl_zero_zero_zero_zero_at_one])
     hplCertT_00000 hplCertT_00001 hplCertT_0000m
 
 /-- A table entry. -/
@@ -356,7 +356,7 @@ def hplCertT_mmmm : HplCertTab [negOne, negOne, negOne, negOne] :=
 /-- A table entry. -/
 def hplCertT_000 : HplCertTab [zero, zero, zero] :=
   .node []
-    (by hpl_cert_val hpl_zero_zero_zero_at_one) hplCertT_0000 hplCertT_0001 hplCertT_000m
+    (by simp [hpl_zero_zero_zero_at_one]) hplCertT_0000 hplCertT_0001 hplCertT_000m
 
 /-- A table entry. -/
 def hplCertT_001 : HplCertTab [zero, zero, one] :=
@@ -447,7 +447,7 @@ def hplCertT_mmm : HplCertTab [negOne, negOne, negOne] :=
 /-- A table entry. -/
 def hplCertT_00 : HplCertTab [zero, zero] :=
   .node []
-    (by hpl_cert_val hpl_zero_zero_at_one) hplCertT_000 hplCertT_001 hplCertT_00m
+    (by simp [hpl_zero_zero_at_one]) hplCertT_000 hplCertT_001 hplCertT_00m
 
 /-- A table entry. -/
 def hplCertT_01 : HplCertTab [zero, one] :=
@@ -477,7 +477,7 @@ def hplCertT_mm : HplCertTab [negOne, negOne] :=
 /-- A table entry. -/
 def hplCertT_0 : HplCertTab [zero] :=
   .node []
-    (by hpl_cert_val hpl_zero_at_one) hplCertT_00 hplCertT_01 hplCertT_0m
+    (by simp [hpl_zero_at_one]) hplCertT_00 hplCertT_01 hplCertT_0m
 
 /-- A table entry. -/
 def hplCertT_m : HplCertTab [negOne] :=

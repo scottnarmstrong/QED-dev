@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.Polylog.HPLCertEnd
+import QED.Polylog.ExtraIntegrals
 import QED.Polylog.HPLShuffle
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -83,7 +84,7 @@ theorem le_hplCertMax (f : HplCertTerm → ℕ) : ∀ {L : List HplCertTerm} {T 
     · have ih := le_hplCertMax f h
       cases hb : Nat.ble (f U) (hplCertMax f L)
       · have : ¬f U ≤ hplCertMax f L := fun h' => by simp [Nat.ble_eq_true_of_le h'] at hb
-        simp only [cond_false]; omega
+        simp only [Bool.cond_false]; omega
       · simpa using ih
 
 /-- `n`-fold product by a polynomial. -/
@@ -274,7 +275,7 @@ theorem HplCertTerm.hasDerivAt (T : HplCertTerm) {x : ℝ} (hx : x ∈ Ioo (0 : 
     refine ((hg.fun_inv hne).fun_pow n).congr_deriv ?_
     cases n with
     | zero => simp
-    | succ n => rw [Nat.add_sub_cancel]; field_simp
+    | succ n => rw [Nat.add_sub_cancel, div_eq_mul_inv, ← inv_pow]; ring
   have d0 := key T.e0 (hasDerivAt_id' x) h0
   have d1 := key T.e1 ((hasDerivAt_id' x).const_sub 1) h1
   have d2 := key T.en ((hasDerivAt_id' x).const_add 1) h2
@@ -321,7 +322,7 @@ theorem hplCertLim_val : ∀ {S : HplCertS} {c : HplCertK} {M : ℕ}, hplCertLim
     simp only [hplCertLim, Option.some.injEq] at h
     simp [← h, HplCertS.val_cons, HplCertL.val, hplCertEval]
   | [a :: P], c, M, h, hl, t => by
-    cases hP : HplCertL.isZero P <;> simp only [hplCertLim, hP, cond_true, cond_false,
+    cases hP : HplCertL.isZero P <;> simp only [hplCertLim, hP, Bool.cond_true, Bool.cond_false,
       reduceCtorEq, Option.some.injEq] at h
     have hM : M = 0 := by simpa using hl.symm
     have := HplCertL.val_eq_zero (log t) hP
@@ -330,7 +331,7 @@ theorem hplCertLim_val : ∀ {S : HplCertS} {c : HplCertK} {M : ℕ}, hplCertLim
   | P :: Q :: S, c, M, h, hl, t => by
     have h' : (bif HplCertL.isZero P then hplCertLim (Q :: S) else none) = some c := by
       cases P <;> exact h
-    cases hP : HplCertL.isZero P <;> simp only [hP, cond_true, cond_false, reduceCtorEq] at h'
+    cases hP : HplCertL.isZero P <;> simp only [hP, Bool.cond_true, Bool.cond_false, reduceCtorEq] at h'
     obtain ⟨N, rfl⟩ : ∃ N, M = N + 1 := ⟨S.length, by simpa using hl.symm⟩
     rw [HplCertS.val_cons, HplCertL.val_eq_zero _ hP,
       hplCertLim_val (M := N) h' (by simpa using hl) t]
@@ -389,7 +390,8 @@ theorem hplCertRegular_bound {s : Bool} {L : List HplCertTerm} (h : hplCertRegul
   rw [hP, ← mul_sub, abs_mul, abs_of_pos hp, mul_left_comm] at h1
   have h2 := le_of_mul_le_mul_left h1 hp
   have h3 := hDb t ht
-  have hs1 : √t ≤ 1 := by rw [sqrt_le_one_iff]; linarith [ht.2]
+  have hs1 : √t ≤ 1 :=
+    (sqrt_le_sqrt (by linarith [ht.2] : t ≤ 1)).trans_eq sqrt_one
   rw [rpow_neg ht.1.le, ← sqrt_eq_rpow, ← div_eq_mul_inv, le_div_iff₀ hs]
   have h4 : |hplCertVal L (hplCertChart s t)| ≤ C * √t + |P.val (log t)| := by
     have := abs_sub_abs_le_abs_sub (hplCertVal L (hplCertChart s t)) (P.val (log t))
@@ -426,11 +428,11 @@ theorem hplCert_integrable {L : List HplCertTerm} (h0 : hplCertRegular false L =
   simp only [Pi.add_apply, norm_eq_abs]
   rcases lt_trichotomy x (1 / 2) with h | h | h
   · have := hc x ⟨hx.1, h⟩
-    simp only [hplCertChart, cond_false] at this
+    simp only [hplCertChart, Bool.cond_false] at this
     linarith
   · rw [h] at p1 p2 ⊢; linarith
   · have := hd (1 - x) ⟨by linarith [hx.2], by linarith⟩
-    simp only [hplCertChart, cond_true, sub_sub_cancel] at this
+    simp only [hplCertChart, Bool.cond_true, sub_sub_cancel] at this
     linarith
 
 /-! ### Certificates -/
@@ -476,7 +478,8 @@ theorem hplCertShuffle_sum {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) : ∀ ws : Lis
         rw [List.flatMap_cons, List.map_append, List.sum_append, ih, ← hpl_mul_hpl w u hx,
           List.map_cons, List.sum_cons, mul_add]
     rw [hplCertShuffle, key, ih, List.map_cons, List.prod_cons]
-    simp
+    · simp
+    · simp
 
 /-- The terms with single words of a density term. -/
 def HplCertProd.expand (T : HplCertProd) : List HplCertTerm :=
@@ -554,7 +557,7 @@ theorem integral_eq (c : HplCert) (h : c.check = true) {f : ℝ → ℝ}
   · next a b ha hb =>
     have t0 := hplCert_tendsto he0 ha
     have t1 := (hplCert_tendsto he1 hb).comp tendsto_one_sub_nhdsLT_one
-    simp only [Function.comp_def, hplCertChart, cond_true, cond_false, sub_sub_cancel] at t0 t1
+    simp only [Function.comp_def, hplCertChart, Bool.cond_true, Bool.cond_false, sub_sub_cancel] at t0 t1
     have hI := (intervalIntegrable_iff_integrableOn_Ioo_of_le zero_le_one).2 hi
     rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le zero_le_one,
       intervalIntegral.integral_eq_sub_of_hasDerivAt_of_tendsto zero_lt_one hd hI t0 t1]

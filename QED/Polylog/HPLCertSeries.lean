@@ -185,7 +185,7 @@ theorem hasDerivAt_solve (k : ℕ) (y : ℝ) : ∀ (j : ℕ) (P : HplCertL),
     rw [← hr]
     simp only [hs, val, hplCertEval, List.headD_cons, Nat.add_sub_cancel]
     push_cast
-    linear_combination (-y ^ j) * hdv
+    linear_combination (y ^ j) * hdv
 
 end HplCertL
 
@@ -313,7 +313,7 @@ end HplCertS
 /-! ### Error bounds -/
 
 theorem hplCert_bound_L : ∀ (P : HplCertL) (j : ℕ), ∃ C, 0 ≤ C ∧ ∀ t ∈ Ioo (0 : ℝ) (1 / 2),
-    |log t| ^ j * |P.val (log t)| * √t ≤ C
+    |log t| ^ j * |HplCertL.val (log t) P| * √t ≤ C
   | [], j => ⟨0, le_rfl, fun t _ => by simp [HplCertL.val, hplCertEval]⟩
   | a :: P, j => by
     obtain ⟨C, hC, h⟩ := hplCert_bound_L P (j + 1)
@@ -325,28 +325,28 @@ theorem hplCert_bound_L : ∀ (P : HplCertL) (j : ℕ), ∃ C, 0 ≤ C ∧ ∀ t
       calc |log t| ^ j * √t ≤ D * t ^ (-(1 / 2) : ℝ) * √t :=
             mul_le_mul_of_nonneg_right (h' t ⟨ht.1, by linarith [ht.2]⟩) (sqrt_nonneg _)
         _ = D := by rw [mul_assoc, hs, mul_one]
-    have h2 : |HplCertL.val (log t) (a :: P)| ≤ |a.val| + |log t| * |P.val (log t)| := by
+    have h2 : |HplCertL.val (log t) (a :: P)| ≤ |a.val| + |log t| * |HplCertL.val (log t) P| := by
       rw [← abs_mul]; exact abs_add_le _ _
     calc |log t| ^ j * |HplCertL.val (log t) (a :: P)| * √t
-        ≤ |log t| ^ j * (|a.val| + |log t| * |P.val (log t)|) * √t := by gcongr
-      _ = |a.val| * (|log t| ^ j * √t) + |log t| ^ (j + 1) * |P.val (log t)| * √t := by ring
+        ≤ |log t| ^ j * (|a.val| + |log t| * |HplCertL.val (log t) P|) * √t := by gcongr
+      _ = |a.val| * (|log t| ^ j * √t) + |log t| ^ (j + 1) * |HplCertL.val (log t) P| * √t := by ring
       _ ≤ |a.val| * D + C := add_le_add (by gcongr) (h t ht)
 
 theorem hplCert_bound_L0 (P : HplCertL) : ∃ C, 0 ≤ C ∧ ∀ t ∈ Ioo (0 : ℝ) (1 / 2),
-    |P.val (log t)| * √t ≤ C := by simpa using hplCert_bound_L P 0
+    |HplCertL.val (log t) P| * √t ≤ C := by simpa using hplCert_bound_L P 0
 
 theorem hplCert_bound_S : ∀ S : HplCertS, ∃ C, 0 ≤ C ∧ ∀ t ∈ Ioo (0 : ℝ) (1 / 2),
-    |S.val t| * √t ≤ C
+    |HplCertS.val t S| * √t ≤ C
   | [] => ⟨0, le_rfl, fun t _ => by simp⟩
   | P :: S => by
     obtain ⟨C, hC, h⟩ := hplCert_bound_S S
     obtain ⟨D, hD, h'⟩ := hplCert_bound_L0 P
     refine ⟨D + C, by positivity, fun t ht => ?_⟩
-    have h2 : |HplCertS.val t (P :: S)| ≤ |P.val (log t)| + |S.val t| := by
+    have h2 : |HplCertS.val t (P :: S)| ≤ |HplCertL.val (log t) P| + |HplCertS.val t S| := by
       refine (abs_add_le _ _).trans (add_le_add_right ?_ _)
       rw [abs_mul, abs_of_pos ht.1]
       exact mul_le_of_le_one_left (abs_nonneg _) (by linarith [ht.2])
-    calc |HplCertS.val t (P :: S)| * √t ≤ (|P.val (log t)| + |S.val t|) * √t := by gcongr
+    calc |HplCertS.val t (P :: S)| * √t ≤ (|HplCertL.val (log t) P| + |HplCertS.val t S|) * √t := by gcongr
       _ ≤ D + C := by rw [add_mul]; exact add_le_add (h' t ht) (h t ht)
 
 /-- `f t = S(t) + O(tᴹ √t)` on `(0, 1/2)`, where `S` has `M + 1` coefficients. -/
@@ -470,7 +470,8 @@ theorem int {h : ℝ → ℝ} (hh : HplCertExp M h S) (c : HplCertK)
     rw [abs_div, abs_of_pos ht.1, div_le_iff₀ ht.1]
     refine (hb t ht).trans ?_
     have e : t ^ M * (1 / (2 * √t)) * t = t ^ M * √t / 2 := by
-      nth_rewrite 2 [← hss]; field_simp
+      calc t ^ M * (1 / (2 * √t)) * t = t ^ M * (t / √t) / 2 := by ring
+        _ = _ := by rw [div_sqrt]
     have h0 : 0 ≤ (M : ℝ) * t ^ (M - 1) * √t * t := by have := ht.1; positivity
     calc C * (t ^ M * √t) = 2 * C * (t ^ M * √t / 2) := by ring
       _ ≤ 2 * C * (M * t ^ (M - 1) * √t * t + t ^ M * √t / 2) :=
@@ -536,7 +537,7 @@ theorem int {h : ℝ → ℝ} (hh : HplCertExp M h S) (c : HplCertK)
       rw [eventually_map]
       filter_upwards [h1] with y hy
       obtain ⟨hy1, hy2⟩ := hy
-      rw [Metric.mem_ball, dist_zero_right, norm_eq_abs, log_exp, neg_neg] at hy1
+      rw [dist_zero_right, norm_eq_abs, log_exp, neg_neg] at hy1
       have h3 := hdiff (exp (-y)) ⟨hy2.1, by linarith [hy2.2]⟩ (1 / 4) (by norm_num) hy2.2.le
       have h4 : R.eval y = E (1 / 4) - (E (1 / 4) - E (exp (-y))) -
         (E (exp (-y)) - R.eval y) := by ring

@@ -7,6 +7,7 @@ module
 
 public import QED.Polylog.HPLCertSeries
 public import QED.Polylog.HPLCertTable
+public import QED.Polylog.HPLRegular
 public import QED.Polylog.HPLCalculus
 import QED.Polylog.HPLLowWeight
 import QED.Polylog.ExtraIntegrals
@@ -46,8 +47,8 @@ def hplCertChart (s : Bool) (t : ℝ) : ℝ := bif s then 1 - t else t
 theorem hplCertChart_mem (s : Bool) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) (1 / 2)) :
     hplCertChart s t ∈ Ioo (0 : ℝ) 1 := by
   cases s
-  · exact ⟨ht.1, by simp only [hplCertChart, cond_false]; linarith [ht.2]⟩
-  · constructor <;> simp only [hplCertChart, cond_true] <;> linarith [ht.1, ht.2]
+  · exact ⟨ht.1, by simp only [hplCertChart, Bool.cond_false]; linarith [ht.2]⟩
+  · constructor <;> simp only [hplCertChart, Bool.cond_true] <;> linarith [ht.1, ht.2]
 
 /-- The kernel of a letter in a chart, as `α / (1 - β t)`; `none` for the pole `±1 / t`. -/
 def hplCertGeo : Bool → Letter → Option (HplCertQ × HplCertQ)
@@ -70,7 +71,8 @@ theorem hplCertGeo_some {s : Bool} {a : Letter} {α β : HplCertQ}
     refine ⟨by norm_num [HplCertQ.val, abs_le], by norm_num [HplCertQ.val, abs_le],
       fun t ht => ?_⟩ <;>
     norm_num [HplCertQ.val, hplCertChart]
-  rw [← mul_inv]; congr 1; ring
+  rw [show 1 + (1 - t) = 2 * (1 - 1 / 2 * t) by ring, mul_inv]
+  norm_num
 
 /-- The expansion of `t` times the kernel of `a` times a function with expansion `S`. -/
 def hplCertTimes (s : Bool) (a : Letter) (S : HplCertS) : HplCertS :=
@@ -211,16 +213,16 @@ theorem hplCert_limit (s : Bool) {w : List Letter} (hw : w ≠ [])
       · simp [hplCertConst, hw]
       · refine tendsto_const_nhds.congr fun t => ?_
         have h1 : (-1 : ℝ) ^ w.length * (-1) ^ w.length = 1 := by rw [← mul_pow]; simp
-        simp only [hplCertChart, cond_false, hpl_of_allZero hz, Polynomial.eval_mul,
+        simp only [hplCertChart, Bool.cond_false, hpl_of_allZero hz, Polynomial.eval_mul,
           Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
         rw [neg_pow (log t)]
         linear_combination (log t ^ w.length / (w.length.factorial : ℝ)) * h1
     · exact ⟨0, by simp [hplCertConst], by simpa [hplCertChart] using tendsto_hpl_zero hz⟩
   | true =>
     obtain ⟨a, w, rfl⟩ := List.exists_cons_of_ne_nil hw
-    simp only [hplCertCovered, cond_true, Bool.and_eq_true] at hc
+    simp only [hplCertCovered, Bool.cond_true, Bool.and_eq_true] at hc
     refine ⟨hplCertRegPoly (regExpandWord (a :: w)), ?_, ?_⟩
-    · rw [hplCertRegPoly_eval, hplCertConst, cond_true, hplCertRegSum_val _ hc.1]
+    · rw [hplCertRegPoly_eval, hplCertConst, Bool.cond_true, hplCertRegSum_val _ hc.1]
     · have hsum : ∀ L : List (ℚ × ℕ × List Letter), (∀ t ∈ L, t.2.2.head? ≠ some one) →
           Tendsto (fun t => evalExp (-log t) (hpl · (1 - t)) L -
             evalExp (-log t) (hpl · 1) L) (𝓝[>] 0) (𝓝 0) := by
@@ -237,7 +239,7 @@ theorem hplCert_limit (s : Bool) {w : List Letter} (hw : w ≠ [])
       refine (hsum _ fun t => head_ne_one_of_mem_regExpandWord (a :: w)).congr' ?_
       filter_upwards [Ioo_mem_nhdsGT (zero_lt_one' ℝ)] with t ht
       have hx : 1 - t ∈ Ioo (0 : ℝ) 1 := ⟨by linarith [ht.2], by linarith [ht.1]⟩
-      rw [hplCertRegPoly_eval, hplCertChart, cond_true, hpl_eq_regExpand (a :: w) hx, hpl_one hx,
+      rw [hplCertRegPoly_eval, hplCertChart, Bool.cond_true, hpl_eq_regExpand (a :: w) hx, hpl_one hx,
         sub_sub_cancel]
 
 /-! ### Words -/
@@ -275,6 +277,7 @@ theorem hplCertWord_exp (s : Bool) (M : ℕ) : ∀ w : List Letter, hplCertCover
       simp only [HplCertQ.val, smul_eq_mul]
       push_cast
       field_simp
+      ring
 
 /-! ### Terms -/
 
@@ -346,12 +349,12 @@ theorem hplCertPoly_exp (s : Bool) {M : ℕ} {f : ℝ → ℝ} {S : HplCertS} (h
     cases s with
     | false =>
       refine (h1.add ih.shift).congr fun t _ => ?_
-      rw [Poly.eval_cons a]
-      simp only [HplCertQ.val, hplCertChart, cond_false]; push_cast; ring
+      rw [Poly.eval_cons _ a]
+      simp only [HplCertQ.val, hplCertChart, Bool.cond_false]; push_cast; ring
     | true =>
       refine (h1.add (ih.add (ih.shift.smul ⟨-1, 0⟩))).congr fun t _ => ?_
-      rw [Poly.eval_cons a]
-      simp only [HplCertQ.val, hplCertChart, cond_true]; push_cast; ring
+      rw [Poly.eval_cons _ a]
+      simp only [HplCertQ.val, hplCertChart, Bool.cond_true]; push_cast; ring
 
 /-- The expansion of `tᵉ` times a term, `e` its pole order at the endpoint. -/
 def HplCertTerm.series (s : Bool) (T : HplCertTerm) : HplCertS :=
@@ -369,7 +372,7 @@ theorem HplCertTerm.series_exp (s : Bool) (T : HplCertTerm)
       (hplCertGeoPow_exp (s := false) (a := one) rfl h1 T.e1) T.en).mul T.coef).congr
         fun t ht => ?_
     have : t ^ T.e0 * t⁻¹ ^ T.e0 = 1 := by rw [← mul_pow, mul_inv_cancel₀ ht.1.ne', one_pow]
-    simp only [pole, val, rat, hplCertChart, cond_false, kernel_one, kernel_negOne]
+    simp only [pole, val, rat, hplCertChart, Bool.cond_false, kernel_one, kernel_negOne]
     linear_combination (T.coef.val * Poly.eval t T.poly * (1 - t)⁻¹ ^ T.e1 * (1 + t)⁻¹ ^ T.en *
       hpl T.word t) * this
   | true =>
@@ -377,7 +380,7 @@ theorem HplCertTerm.series_exp (s : Bool) (T : HplCertTerm)
       (hplCertGeoPow_exp (s := true) (a := zero) rfl h1 T.e0) T.en).mul T.coef).congr
         fun t ht => ?_
     have : t ^ T.e1 * t⁻¹ ^ T.e1 = 1 := by rw [← mul_pow, mul_inv_cancel₀ ht.1.ne', one_pow]
-    simp only [pole, val, rat, hplCertChart, cond_true, kernel_zero, kernel_negOne, sub_sub_cancel]
+    simp only [pole, val, rat, hplCertChart, Bool.cond_true, kernel_zero, kernel_negOne, sub_sub_cancel]
     linear_combination (T.coef.val * Poly.eval (1 - t) T.poly * (1 - t)⁻¹ ^ T.e0 *
       (1 + (1 - t))⁻¹ ^ T.en * hpl T.word (1 - t)) * this
 
@@ -395,7 +398,7 @@ theorem hplCertVal_append (L K : List HplCertTerm) (x : ℝ) :
 /-- The expansion of `tᴹ` times a sum of terms. -/
 def hplCertEnd (s : Bool) (M : ℕ) : List HplCertTerm → HplCertS
   | [] => List.replicate (M + 1) []
-  | T :: L => (List.replicate (M - T.pole s) [] ++ T.series s).add (hplCertEnd s M L)
+  | T :: L => HplCertS.add (List.replicate (M - T.pole s) [] ++ T.series s) (hplCertEnd s M L)
 
 /-- Whether the pole orders are at most `M` and the table covers the words. -/
 def hplCertEndOk (s : Bool) (M : ℕ) (L : List HplCertTerm) : Bool :=

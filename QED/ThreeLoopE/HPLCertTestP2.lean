@@ -163,6 +163,7 @@ theorem hplCertTestP2_density {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) :
   have h2 : x - 1 = -(1 - x) := by ring
   simp only [i4P2HPLDensity, hplCertTestP2, h2]
   hpl_cert_dens
+  simp only [hpl_nil]
   field_simp
   ring
 

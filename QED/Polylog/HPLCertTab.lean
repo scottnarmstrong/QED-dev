@@ -42,20 +42,20 @@ namespace HplCertTab
 def empty {u : List Letter} : HplCertTab u := ⟨fun _ => none, fun h => by simp at h⟩
 
 /-- A table from the entry `c` of `u` and the tables of the three longer prefixes. -/
-def node {u : List Letter} (c : HplCertK) (h : hpl u 1 = c.val) (tz : HplCertTab (u ++ [zero]))
-    (to : HplCertTab (u ++ [one])) (tn : HplCertTab (u ++ [negOne])) : HplCertTab u where
+def node {u : List Letter} (c : HplCertK) (h : hpl u 1 = c.val) (t0 : HplCertTab (u ++ [zero]))
+    (t1 : HplCertTab (u ++ [one])) (tn : HplCertTab (u ++ [negOne])) : HplCertTab u where
   get w := match w with
     | [] => some c
-    | zero :: w => tz.get w
-    | one :: w => to.get w
+    | zero :: w => t0.get w
+    | one :: w => t1.get w
     | negOne :: w => tn.get w
   sound {w v} hw := by
     match w, hw with
     | [], hw =>
       simp only [Option.some.injEq] at hw
       simpa [← hw] using h
-    | zero :: w, hw => simpa using tz.sound hw
-    | one :: w, hw => simpa using to.sound hw
+    | zero :: w, hw => simpa using t0.sound hw
+    | one :: w, hw => simpa using t1.sound hw
     | negOne :: w, hw => simpa using tn.sound hw
 
 end HplCertTab
