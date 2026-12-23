@@ -26,7 +26,8 @@ rebuilt and its axioms checked.
 | A1 | offline route for `i1PInt 0 = setELaurentI1 0`; no Lean yet | running |
 | Integrator | reflective evaluator, tested on `i4_integral_p1_hpl_density` | **done**: `HplCert.integral_eq` (`QED/Polylog/HPLCert.lean`), four tests to weight 5. On I₄ about 3-4 times smaller and faster than the hand proofs. Use it for new one-variable HPL integrals; no retrofit of A3 or A7a, and the open A4 identities have moving letters, which it does not cover |
 | Track B | route K inventory for the ten families | done: [SETE-ROUTEK-INVENTORY.md](SETE-ROUTEK-INVENTORY.md) |
-| P1, P2 | regulator-limit assembly; mirror symmetry of the set (e) vertex | running |
+| P1 | regulator-limit assembly | `a1SixSetE_eq` **proved**. `isFormFactorPair_vertexSetE_pauli_limit_of_families` (`SetEAssemblyLimit.lean`) gives the (HE₆) conclusion **conditionally**; its hypotheses `hfix`, `hmodel`, `hDR`, `hres`, `hasm`, `hM` are the open inputs on route K |
+| P2 | mirror symmetry of the set (e) vertex | **proved**: `chargeConj_familyVertex_setE`, `isMirrorRel_setE` (`SetEMirror.lean`) |
 | P3 | enumeration of the set (e) graph classes (offline count: 122) | running |
 | P6 | jet value as the averaged projected trace; normalization | **proved** (generic glue): `tendsto_pauliAtCanonical_of_covariant_jet` (`SetEJetTraceCov.lean`). A family must supply little-group covariance of the vertex at rest, cyclic covariance of the jet, and boost covariance of the diagonal vertex. Normalization: [SETE-NORMALIZATION.md](SETE-NORMALIZATION.md), offline only, three-loop factor inferred |
 | P4 pilot | f3h: d = 4 trace numerators equal the certificate target, by a kernel checker | running |
