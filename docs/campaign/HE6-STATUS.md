@@ -34,13 +34,13 @@ rebuilt and its axioms checked.
 | P8 | the no-loop remainder splits its level-1 value over the inner two-loop classes | **proved**: `exists_split`, `splitExists_reg` (`SetESplitMain.lean`), no limit assumed. The share of a family depends on the graph as well as the family, which corrects the inventory draft |
 | P9 | the sum over graph classes becomes the sum over the ten families; toward `FixedLinkE` | `familyVertex_setE_eq_families` (`SetEFixedSplit.lean`) **proved**. `fixedLinkE_of_families` (`SetEFixedLink.lean`) **conditional** on the ten family statements `FamilyFixedLink P₀ f (a f)` and on `SplitLink`, which P8 now supplies (being connected). A family packet proves exactly `FamilyFixedLink` |
 | Graphs with only `fermionCt` counterterms | limits and covariance of the 27 graphs `seTwoF`, `seOneFF`; families b, e, g, h, j need them | running |
-| P10 | d = 4 numerators of the counterterm graphs and their multipliers | running |
-| P4 pilot | f3h: d = 4 trace numerators equal the certificate target, by a kernel checker | running |
+| P10 | d = 4 numerators of the counterterm graphs and their multipliers | offline part done: the 71 counterterm graphs account exactly for the I₁₅, I₁₆, I₁₈ difference, [SETE-COUNTERTERMS.md](SETE-COUNTERTERMS.md). Lean numerators running |
+| P4 pilot | f3h: d = 4 trace numerators equal the certificate target, by a kernel checker | **on hold** (Scott, 2026-12-24); partial work on branch `he6-p4`, not merged |
 | P5 pilot | f3h: bridge from the certificate masters to the LR96 masters | `f3h_bridge_of_den` (`SetEBridgeF3h.lean`) **proved for abstract values**, assuming the IBP, zero-sector and symmetry relations and the cross-family identities `f3hCrossHold`; the momentum substitutions behind the latter are kernel-checked on the integrands. The other bridges are estimated at about 800 lines: [SETE-BRIDGE-COSTS.md](SETE-BRIDGE-COSTS.md) |
-| P5, other families | bridges for a, b, d, g, i, e, f | running; the author approved starting before the margin study (2026-12-23) |
-| P4, other families | | held under D-67 |
+| P5, other families | bridges for a, b, d, g, i, e, f | **on hold** (Scott, 2026-12-24, replacing the approval of 2026-12-23); partial work on branch `he6-p5`, not merged |
+| P4, other families | | **on hold** |
 | f3c value function | continued integrals of the family f3c with the relations the I₆ and I₇ certificates use; shared by A6 and A7b | running |
 | f3c low masters | I₁₀ and I₁₇ as values of the family f3c | **done, conditionally**: `setEMasterI10_eq_f3cNormalized`, `setEMasterI17_eq_f3cNormalized` each assume only the unit-value statement `F3cIsUnitValue`, which the f3c value function must supply |
 | A6 | `I6Rel setEI6F` for the A0 masters | waits for the f3c value function |
 | A7b | `I7Rel setEI7F` for the A0 masters | waits for the f3c value function |
-| Pilot family | first route K family | waits for `SETE-E6P0.md` |
+| Pilot family | f3j, recommended by [SETE-E6P0.md](SETE-E6P0.md) | **on hold** until `SETE-RESIDUAL.md` is on `hd6-local` and Scott releases it |
