@@ -13,8 +13,8 @@ import Mathlib.Tactic.FieldSimp
 # Test of the reflective HPL evaluator: a weight-four integral
 
 The integral of `i4P1HPLDensity` over `(0, 1)` through
-`QED.Polylog.HPL.HplCert.integral_eq`. The primitive
-was found by `plans/integ/hplcert.py`; the kernel checks it. Integrability is proved, not assumed.
+`QED.Polylog.HPL.HplCert.integral_eq`. The primitive was found offline by integration by parts; the
+kernel checks it. Integrability is proved, not assumed.
 -/
 
 @[expose] public section
