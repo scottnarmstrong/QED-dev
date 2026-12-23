@@ -19,7 +19,7 @@ rebuilt and its axioms checked.
 
 | Packet | Target | State |
 | --- | --- | --- |
-| A0 | concrete `SetEMasters`, identified with the certificate integrals | interface fixed (`setEPhysicalMasters`; I₆, I₇ are continuations of their own integrals); identification layer running |
+| A0 | concrete `SetEMasters`, identified with the certificate integrals | **done**: `setEPhysicalMasters`; I₆ and I₇ are proved to be continuations of their own convergent integrals. `tendsto_setECombination_physical_of_open_inputs` (`SetEMastersPhysicalExpansions.lean`) gives the set (e) value **conditionally** on six inputs: A1, the two A4 coefficients, A6, A7a, A7b |
 | A3 | `deriv setDI3F 0 = setEI3F1` | **proved**: `deriv_setDI3F_zero`, `hasTruncLaurent_setDMasterI3_setE` (`SetEMastersI3P1Final.lean`), no hypotheses, standard axioms, rebuilt by the orchestrator |
 | A4 | sizing and route decision for `i4P1`, `i4P2` | running |
 | A7a | `deriv setEI7F 0 = setEI7F1` | **open; both D-67 sessions used, author decision pending**. Conditional on one fiber identity (`i7d1_deriv_setEI7F_zero_of_fiber`). No shorter route found; the known one is estimated at 4,500-7,000 lines. Report: [SETE-I7-ROUTES.md](SETE-I7-ROUTES.md) |
