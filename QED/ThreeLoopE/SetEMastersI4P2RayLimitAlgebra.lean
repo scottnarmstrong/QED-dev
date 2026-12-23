@@ -249,7 +249,8 @@ theorem i4_lim_exp_add (x y : R) (χ : α → R) (w : List α) :
       have hc : (fun u : List α => F (u.length + 1) * (χ a * (u.map χ).prod)) =
           fun u => χ a * ((fun n => F (n + 1)) u.length * (u.map χ).prod) := by
         funext u; ring
-      rw [hc, i4_lim_conv_mul_left, ih (fun n => F (n + 1)), Finset.sum_range_succ' _ (w.length + 1)]
+      rw [hc, i4_lim_conv_mul_left, ih (fun n => F (n + 1)),
+        Finset.sum_range_succ' _ (w.length + 1)]
       simp only [Nat.add_sub_add_right, List.length_nil, List.map_nil, List.prod_nil, Nat.sub_zero]
       ring
   have he (x : R) : (i4LimExp fun a => x * χ a) = fun u =>
