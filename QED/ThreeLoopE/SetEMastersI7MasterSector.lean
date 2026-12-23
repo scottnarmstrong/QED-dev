@@ -1,0 +1,296 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.ThreeLoopE.SetEMastersPhysicalSector
+
+/-!
+# Sector data of the six-line master I₇
+
+The Lee–Pomeransky polynomial `U + F` of the Laporta–Remiddi integral on the lines
+`D₂ D₄ D₅ D₆ D₇ D₈` (their eq. (9), `p² = -1`), with one parameter per line in this order, and a
+splitting tree for each of its 64 boxes. The trees are in preorder, with six-bit codes (`36` a leaf,
+`6i + j` a split) and thirty codes per packed integer. They come from an untrusted search
+and are checked by the kernel, as are the leaf exponents
+(`QED/ThreeLoopE/SetEMastersPhysicalSector.lean`).
+-/
+
+@[expose] public section
+
+open QED.DimReg.Sector
+
+namespace QED.ThreeLoopE
+
+/-- The Lee–Pomeransky polynomial `U + F` of I₇, parameters on `D₂ D₄ D₅ D₆ D₇ D₈`. -/
+def i7LPPoly : NPoly :=
+  [([0, 0, 0, 1, 1, 1], 1), ([0, 0, 1, 1, 1, 0], 1), ([0, 0, 2, 1, 1, 0], 1),
+  ([0, 1, 0, 1, 0, 1], 1), ([0, 1, 0, 1, 1, 0], 1), ([0, 1, 1, 1, 0, 0], 1),
+  ([0, 1, 1, 1, 1, 0], 2), ([0, 1, 2, 1, 0, 0], 1), ([0, 2, 0, 1, 0, 1], 1),
+  ([0, 2, 0, 1, 1, 0], 1), ([0, 2, 1, 1, 0, 0], 1), ([1, 0, 0, 0, 1, 1], 1),
+  ([1, 0, 0, 1, 0, 1], 1), ([1, 0, 1, 0, 1, 0], 1), ([1, 0, 1, 1, 0, 0], 1),
+  ([1, 0, 2, 0, 1, 0], 1), ([1, 0, 2, 1, 0, 0], 1), ([1, 1, 0, 0, 0, 1], 1),
+  ([1, 1, 0, 0, 1, 0], 1), ([1, 1, 0, 1, 0, 0], 1), ([1, 1, 0, 1, 0, 1], 2),
+  ([1, 1, 1, 0, 0, 0], 1), ([1, 1, 1, 0, 1, 0], 2), ([1, 1, 1, 1, 0, 0], 2),
+  ([1, 1, 2, 0, 0, 0], 1), ([1, 2, 0, 0, 0, 1], 1), ([1, 2, 0, 0, 1, 0], 1),
+  ([1, 2, 0, 1, 0, 0], 1), ([1, 2, 1, 0, 0, 0], 1), ([2, 0, 0, 0, 1, 1], 1),
+  ([2, 0, 0, 1, 0, 1], 1), ([2, 0, 1, 0, 1, 0], 1), ([2, 0, 1, 1, 0, 0], 1),
+  ([2, 1, 0, 0, 0, 1], 1), ([2, 1, 0, 0, 1, 0], 1), ([2, 1, 0, 1, 0, 0], 1),
+  ([2, 1, 1, 0, 0, 0], 1)]
+
+/-- The partial degrees of the polynomial. -/
+def i7LPDeg : List ℕ := [2, 2, 2, 1, 1, 1]
+
+/-- A convergence direction of the powers. -/
+def i7LPWeight : Fin 6 → ℕ := ![2, 1, 1, 1, 1, 1]
+
+/-- The packed splitting trees, ordered by the box flag index. -/
+def i7LPTrees : List (List ℕ) := [
+  [875635701016819644761194509395000572122024555619594449,
+   277079478914711382616697103612797597180592032662831766,
+   250440415132166336894099906925425915457122013613015681,
+   868034605928109130221912211744483666806233354055280900,
+   875588923642712855296727057790434140491659223383558410,
+   101978653191815327764913630661022917624166120217526480,
+   99362030771989929014409785323117045718700190921278884, 48604949119606760586196797859711461648],
+  [870845548872477217990241200555779594695870225531081366, 2897478524585069056596965884900],
+  [864112062759262604384903501117481172300157834354873347, 2897080726599525461036759139748],
+  [867854677427742291704333818562840291065942391125824513, 36],
+  [199077895901415736247089888646488633729290],
+  [707266803795721922467112322],
+  [2512615784648],
+  [42163830186103021640],
+  [866355267601076723548680169235577158472167937736512132, 2896945326907854648660688257188],
+  [2512699671249],
+  [707247914450261728549785936],
+  [149761],
+  [2512582230282],
+  [149762],
+  [149768],
+  [199069931719189942499116743349484289527944],
+  [707262081552243616570741443],
+  [2512699671249],
+  [149763],
+  [149761],
+  [149763],
+  [149762],
+  [707238469467346222825144520],
+  [3340562790208425586398354938453415138509072634888],
+  [2512699671249],
+  [863361929783124799064460985258797026523113324863861846, 2896848617564507836593711497444],
+  [36],
+  [199113058784778841416643993919525937783062],
+  [36],
+  [199113079553966296712156351301919858819350],
+  [2512733225992],
+  [49600813843283829228268154027204601145138472019862913,
+   865826139826640260310873258016134216308640267622304036,
+   870470655750222250847822661713499662498403914712498404, 2896984021978689257788000059620],
+  [199077895901415736247089888646488633729290],
+  [2512716448406],
+  [149763],
+  [149761],
+  [868601258133856740670674430548753155400357661669078410,
+   875600635793385048218059168105405440703607006506140772, 42154697744209559761],
+  [875510114035723546273910819336100055543651867289723542, 2897119483026086243372217286820],
+  [199088534915698849485966839411425455158339],
+  [420588386452761280463989753767662256930165683433799761, 10292635865458980],
+  [2512582230282],
+  [36],
+  [36],
+  [707247914558629599952073409],
+  [199088534917656032655020125853680810397962],
+  [42158636093173420177],
+  [42158636505490305553],
+  [870845028522568541891806838171713428301481224326935041,
+   875635708811177315987970432398262818603652972178118923,
+   875511237249861476285564156880786552821177839246128584, 172703178765158916965860],
+  [149763],
+  [36],
+  [199079228050048233313524405407347620493123],
+  [199079226100907927204118048540979992203997],
+  [42158637123960718403],
+  [42158636093173420177],
+  [866358091468649781504774307533303179542091594752865288,
+   243740891049680439680616394796744701039074448411085067,
+   267352876407502439901817991849810565092433805895055652, 613460260],
+  [37628193047684545693170635718473270469581555907449928,
+   866317176567792294078033007714261052818008078824653826,
+   420711201473394474357763069868713558986866360627304715,
+   875600619261914023954042854886340113878300259245245540,
+   27900448135117167650733759741698504676608267726114891, 149796],
+  [36],
+  [42154695512210686230],
+  [42156666318085833437],
+  [863736741284300503484733295915611618074656731785635201,
+   875553848361574356276687224568395850763396689716146916,
+   875565543229168399379663647816431898719266614233624925,
+   13680620246801572171112723122355325558801590409065860],
+  [613488913],
+  [862990826617189168900563148778453828497344671617454358,
+   408405358099934068581084516023480907533706057201633553, 707304582857474546536169615],
+  [420711174199717007271991240223339619798176657963078664, 2896984172549656010960386802404],
+  [49815426840050361742012884877012658156320883512223105,
+   707948877232622256745800117874199606076378618950732068,
+   875635729557244775379648836855628317065626835290833636,
+   875565577478652381753420841596393782444011242224763600,
+   868602353967389076464890697045425464077684480933249730,
+   205244909807764734015060368676728425889867667396248292,
+   707983928049645910733607317014029514798055270262655243,
+   420708826950461942789240143853369432916166168592562449,
+   708094398158462307481739336661866011743168145432921188,
+   875708587115553047972570475304747340692657267000885988,
+   873089894620415694281201019480659955901480494467006786,
+   85516988287893094200850756053342671245386831727997092,
+   875708604360647473470444639219130661212448856223035921,
+   133406103706624438105517299037972866532653409916171364,
+   54306894809603615137649832589593385374643086368590082,
+   420749839923065405568828146397901432653358108003944707,
+   705283088291326439567634828101292679338025580418450148,
+   873090306084496795004463971768308028077936842785310992,
+   277080027156063651946394598971521147844025995701277348,
+   387412348146108334802412002659751604690246522449576292,
+   866358126527239703246135981790948921912638529099290897,
+   708016116760057118314316315511302115416037125325474065,
+   420570870042533836231344734103951856304599586135491300,
+   875594797099043278050151806672534358661220727635985892,
+   695374090484523408527883715852713405749787626201826711,
+   864111479438492536604294346788044683233867380122862609,
+   193272279976217559596466175413510974842555117970986020,
+   875600636393066195396592356158791967488425677665884445,
+   75042636390989318384077692040154938238053474142290954,
+   133263059287074504231672236779354919660896856742869253,
+   707983936608768395700070295707836818880778463998264420,
+   245985711921613726582676365825009272138146610901203223, 48601380049341791228561905957452530340]]
+
+private theorem i7LPBoxes0 :
+    (List.range' 0 8).all (setESixBoxOk i7LPPoly i7LPDeg i7LPTrees i7LPWeight 2) = true := by
+  decide +kernel
+
+private theorem i7LPBoxes8 :
+    (List.range' 8 8).all (setESixBoxOk i7LPPoly i7LPDeg i7LPTrees i7LPWeight 2) = true := by
+  decide +kernel
+
+private theorem i7LPBoxes16 :
+    (List.range' 16 8).all (setESixBoxOk i7LPPoly i7LPDeg i7LPTrees i7LPWeight 2) = true := by
+  decide +kernel
+
+private theorem i7LPBoxes24 :
+    (List.range' 24 8).all (setESixBoxOk i7LPPoly i7LPDeg i7LPTrees i7LPWeight 2) = true := by
+  decide +kernel
+
+private theorem i7LPBoxes32 :
+    (List.range' 32 8).all (setESixBoxOk i7LPPoly i7LPDeg i7LPTrees i7LPWeight 2) = true := by
+  decide +kernel
+
+private theorem i7LPBoxes40 :
+    (List.range' 40 8).all (setESixBoxOk i7LPPoly i7LPDeg i7LPTrees i7LPWeight 2) = true := by
+  decide +kernel
+
+private theorem i7LPBoxes48 :
+    (List.range' 48 8).all (setESixBoxOk i7LPPoly i7LPDeg i7LPTrees i7LPWeight 2) = true := by
+  decide +kernel
+
+private theorem i7LPBoxes56 :
+    (List.range' 56 8).all (setESixBoxOk i7LPPoly i7LPDeg i7LPTrees i7LPWeight 2) = true := by
+  decide +kernel
+
+/-- The sector checks on all boxes. -/
+theorem i7LPBoxes_ok (b : ℕ) (hb : b < 64) :
+    setESixBoxOk i7LPPoly i7LPDeg i7LPTrees i7LPWeight 2 b = true := by
+  have h (a : ℕ) (hc : (List.range' a 8).all
+      (setESixBoxOk i7LPPoly i7LPDeg i7LPTrees i7LPWeight 2) = true) (ha : a ≤ b)
+      (hb' : b < a + 8) :
+      setESixBoxOk i7LPPoly i7LPDeg i7LPTrees i7LPWeight 2 b = true :=
+    List.all_eq_true.mp hc b (List.mem_range'_1.2 ⟨ha, hb'⟩)
+  by_cases h8 : b < 8
+  · exact h 0 i7LPBoxes0 (by omega) (by omega)
+  by_cases h16 : b < 16
+  · exact h 8 i7LPBoxes8 (by omega) (by omega)
+  by_cases h24 : b < 24
+  · exact h 16 i7LPBoxes16 (by omega) (by omega)
+  by_cases h32 : b < 32
+  · exact h 24 i7LPBoxes24 (by omega) (by omega)
+  by_cases h40 : b < 40
+  · exact h 32 i7LPBoxes32 (by omega) (by omega)
+  by_cases h48 : b < 48
+  · exact h 40 i7LPBoxes40 (by omega) (by omega)
+  by_cases h56 : b < 56
+  · exact h 48 i7LPBoxes48 (by omega) (by omega)
+  exact h 56 i7LPBoxes56 (by omega) (by omega)
+
+private theorem i7LPForms0 :
+    (List.range' 0 8).all (setESixFormsOk i7LPPoly i7LPDeg i7LPTrees 0) = true := by
+  decide +kernel
+
+private theorem i7LPForms8 :
+    (List.range' 8 8).all (setESixFormsOk i7LPPoly i7LPDeg i7LPTrees 0) = true := by
+  decide +kernel
+
+private theorem i7LPForms16 :
+    (List.range' 16 8).all (setESixFormsOk i7LPPoly i7LPDeg i7LPTrees 0) = true := by
+  decide +kernel
+
+private theorem i7LPForms24 :
+    (List.range' 24 8).all (setESixFormsOk i7LPPoly i7LPDeg i7LPTrees 0) = true := by
+  decide +kernel
+
+private theorem i7LPForms32 :
+    (List.range' 32 8).all (setESixFormsOk i7LPPoly i7LPDeg i7LPTrees 0) = true := by
+  decide +kernel
+
+private theorem i7LPForms40 :
+    (List.range' 40 8).all (setESixFormsOk i7LPPoly i7LPDeg i7LPTrees 0) = true := by
+  decide +kernel
+
+private theorem i7LPForms48 :
+    (List.range' 48 8).all (setESixFormsOk i7LPPoly i7LPDeg i7LPTrees 0) = true := by
+  decide +kernel
+
+private theorem i7LPForms56 :
+    (List.range' 56 8).all (setESixFormsOk i7LPPoly i7LPDeg i7LPTrees 0) = true := by
+  decide +kernel
+
+/-- The exponent checks on all boxes. -/
+theorem i7LPForms_ok (b : ℕ) (hb : b < 64) :
+    setESixFormsOk i7LPPoly i7LPDeg i7LPTrees 0 b = true := by
+  have h (a : ℕ) (hc : (List.range' a 8).all
+      (setESixFormsOk i7LPPoly i7LPDeg i7LPTrees 0) = true) (ha : a ≤ b)
+      (hb' : b < a + 8) :
+      setESixFormsOk i7LPPoly i7LPDeg i7LPTrees 0 b = true :=
+    List.all_eq_true.mp hc b (List.mem_range'_1.2 ⟨ha, hb'⟩)
+  by_cases h8 : b < 8
+  · exact h 0 i7LPForms0 (by omega) (by omega)
+  by_cases h16 : b < 16
+  · exact h 8 i7LPForms8 (by omega) (by omega)
+  by_cases h24 : b < 24
+  · exact h 16 i7LPForms16 (by omega) (by omega)
+  by_cases h32 : b < 32
+  · exact h 24 i7LPForms24 (by omega) (by omega)
+  by_cases h40 : b < 40
+  · exact h 32 i7LPForms32 (by omega) (by omega)
+  by_cases h48 : b < 48
+  · exact h 40 i7LPForms40 (by omega) (by omega)
+  by_cases h56 : b < 56
+  · exact h 48 i7LPForms48 (by omega) (by omega)
+  exact h 56 i7LPForms56 (by omega) (by omega)
+
+/-- The certified six-line data of I₇; the companion integral squares `D₂`. -/
+def i7SixLine : SetESixLine where
+  G := i7LPPoly
+  D := i7LPDeg
+  trees := i7LPTrees
+  dot := 0
+  w := i7LPWeight
+  h := 2
+  one_le_h := by decide
+  deg_ok := by decide +kernel
+  coef_ne := by decide +kernel
+  ne_nil := by decide +kernel
+  w_le := by decide +kernel
+  box_ok := i7LPBoxes_ok
+  forms_ok := i7LPForms_ok
+
+end QED.ThreeLoopE
