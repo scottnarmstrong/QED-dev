@@ -191,6 +191,35 @@ theorem value_mul (T U : I4P2RayTree) {n k : ℕ} (h : n + k ≤ 4) {x : ℝ} (h
             push_cast
             linear_combination (-(c : ℝ) * d) * i4_p2_ray_zeta_mul h
 
+/-- The combination consisting of one ray word. -/
+def ofWord : List I4RayLetter → I4P2RayTree
+  | [] => node 1 nil nil nil nil
+  | .harmonic .zero :: u => node 0 (ofWord u) nil nil nil
+  | .harmonic .one :: u => node 0 nil (ofWord u) nil nil
+  | .harmonic .negOne :: u => node 0 nil nil (ofWord u) nil
+  | .quadratic :: u => node 0 nil nil nil (ofWord u)
+
+private theorem eval_ofWord (F : List I4RayLetter → ℝ) (u : List I4RayLetter) :
+    (ofWord u).eval F u.length = F u := by
+  have h (G : List I4RayLetter → ℝ) (n : ℕ) : nil.eval G n = 0 := eval_of_isZero G n rfl
+  induction u generalizing F with
+  | nil => simp [ofWord, eval, i4P2RayZeta]
+  | cons a u ih =>
+    rcases a with (_ | _ | _) | _ <;>
+      simp only [ofWord, eval, List.length_cons, ih, h, Int.cast_zero, zero_mul, zero_add, add_zero]
+
+theorem value_ofWord (u : List I4RayLetter) (x : ℝ) :
+    (ofWord u).value u.length x = i4RayWord u x :=
+  eval_ofWord _ u
+
+/-- Two combinations have the same value when their difference collects to zero. -/
+theorem value_eq_of_isZero (n : ℕ) {T U : I4P2RayTree} (h : (T.add (U.smul (-1))).isZero = true)
+    (x : ℝ) : T.value n x = U.value n x := by
+  have h' := value_of_isZero n h x
+  rw [value_add, value_smul] at h'
+  push_cast at h'
+  linarith
+
 end I4P2RayTree
 
 end QED.ThreeLoopE
