@@ -134,7 +134,7 @@ theorem eval_smul (F : List I4RayLetter → ℝ) (n : ℕ) (k : ℤ) (T : I4P2Ra
 theorem eval_of_isZero (F : List I4RayLetter → ℝ) (n : ℕ) {T : I4P2RayTree}
     (h : T.isZero = true) : T.eval F n = 0 := by
   induction T generalizing F n with
-  | nil => rfl
+  | nil => cases n <;> rfl
   | node c z o m q hz ho hm hq =>
     simp only [isZero, Bool.and_eq_true, decide_eq_true_eq] at h
     obtain ⟨rfl, h₁, h₂, h₃, h₄⟩ := h
@@ -174,7 +174,7 @@ private theorem eval_hasDerivAt {F : ℝ → List I4RayLetter → ℝ} {F' : Lis
     {x : ℝ} (h : ∀ u, HasDerivAt (fun t => F t u) (F' u) x) (n : ℕ) (T : I4P2RayTree) :
     HasDerivAt (fun t => T.eval (F t) n) (T.eval F' n) x := by
   induction T generalizing F F' n with
-  | nil => exact hasDerivAt_const x 0
+  | nil => cases n <;> exact hasDerivAt_const x (0 : ℝ)
   | node c z o m q hz ho hm hq =>
     cases n with
     | zero => exact (h []).const_mul _
@@ -192,7 +192,7 @@ private theorem eval_const_mul (F : List I4RayLetter → ℝ) (c : ℝ) (n : ℕ
 theorem value_hasDerivAt (n : ℕ) (T : I4P2RayTree) {x : ℝ} (hx : x ∈ Ioo 0 1) :
     HasDerivAt (T.value n) (T.slope n x) x := by
   cases T with
-  | nil => exact hasDerivAt_const x 0
+  | nil => cases n <;> exact hasDerivAt_const x (0 : ℝ)
   | node c z o m q =>
     have h₀ (n : ℕ) : HasDerivAt (fun t => c * i4P2RayZeta n * i4RayWord [] t) 0 x :=
       hasDerivAt_const x (c * i4P2RayZeta n * 1)
@@ -247,11 +247,11 @@ theorem value_expansion (n : ℕ) (T : I4P2RayTree) :
   cases T with
   | nil =>
     refine ⟨C 0, by simp [root], ?_⟩
-    exact i4_outer_log_expansion_const (𝓝[>] 0) 0
+    cases n <;> exact i4_outer_log_expansion_const (𝓝[>] 0) 0
   | node c z o m q =>
     have H₀ (n : ℕ) : I4OuterLogExpansion (𝓝[>] 0)
         (fun x => c * i4P2RayZeta n * i4RayWord [] x) (C (c * i4P2RayZeta n * 1)) :=
-      i4_outer_log_expansion_const _ _
+      i4_outer_log_expansion_const (𝓝[>] 0) (c * i4P2RayZeta n * 1)
     cases n with
     | zero => exact ⟨_, by simp [root], H₀ 0⟩
     | succ n =>
