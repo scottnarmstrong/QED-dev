@@ -7,6 +7,7 @@ module
 
 public import QED.ThreeLoopE.SetEMastersI3P1Half
 public import QED.ThreeLoopE.SetEMastersI3P1Alpha
+import QED.Polylog.LiCalculus
 
 /-!
 # The two parts of the logarithmic weight of the dotted I₃ integral
@@ -87,7 +88,6 @@ theorem i3p1_lintegral_radial {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) (h : ℝ �
   rw [← him, lintegral_image_eq_lintegral_abs_deriv_mul measurableSet_Ioo hd hinj]
   refine setLIntegral_congr_fun measurableSet_Ioo fun u hu => ?_
   have hu0 := hu.1
-  simp only
   rw [← mul_assoc, abs_of_pos (by positivity), ← ENNReal.ofReal_mul (by positivity)]
   congr 2
   field_simp
@@ -168,18 +168,28 @@ theorem i3p1_A_nonneg {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) :
   have h2 := i3p1G_nonpos hz
   exact div_nonneg (by nlinarith) hz.1.le
 
-/-- **The sign-definite part.** -/
-theorem i3p1_lintegral_R :
-    ∫⁻ z in i3FDom, ENNReal.ofReal (i3p1R z) =
-      ENNReal.ofReal (25 / 3 * π ^ 2 * QED.Polylog.zeta3) := by
-  have hgm : Measurable fun p : ℝ × ℝ => ENNReal.ofReal (i3p1g p.1 p.2) := by
-    unfold i3p1g; fun_prop
-  have hQm : Measurable i3p1Q := by unfold i3p1Q; fun_prop
-  have hGm : Measurable i3p1G := by
-    have := measurable_i3p1Li₂
-    unfold i3p1G; fun_prop
+/-- Reversal of three unit-interval integrations. -/
+private theorem swap3 {F : ℝ × ℝ × ℝ → ℝ≥0∞} (hF : Measurable F) :
+    ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1, ∫⁻ z in Ioo (0 : ℝ) 1, F (x, u, z) =
+      ∫⁻ z in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1, ∫⁻ x in Ioo (0 : ℝ) 1, F (x, u, z) := by
   calc
-    _ = 2 * ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1, ∫⁻ z in Ioo (0 : ℝ) 1,
+    _ = ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ z in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1, F (x, u, z) :=
+      lintegral_congr fun x => i3V_swap (f := fun p : ℝ × ℝ => F (x, p.1, p.2))
+        (hF.comp (by fun_prop))
+    _ = ∫⁻ z in Ioo (0 : ℝ) 1, ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1, F (x, u, z) :=
+      i3V_swap (f := fun p : ℝ × ℝ => ∫⁻ u in Ioo (0 : ℝ) 1, F (p.1, u, p.2))
+        (i3V_meas_lint (f := fun q : (ℝ × ℝ) × ℝ => F (q.1.1, q.2, q.1.2))
+          (hF.comp (by fun_prop)))
+    _ = _ := lintegral_congr fun z => i3V_swap (f := fun p : ℝ × ℝ => F (p.1, p.2, z))
+        (hF.comp (by fun_prop))
+
+private theorem measurable_g : Measurable fun p : ℝ × ℝ => ENNReal.ofReal (i3p1g p.1 p.2) := by
+  unfold i3p1g; fun_prop
+
+/-- The change of variables for the sign-definite part. -/
+private theorem lintegral_R_dom :
+    ∫⁻ z in i3FDom, ENNReal.ofReal (i3p1R z) =
+      2 * ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1, ∫⁻ z in Ioo (0 : ℝ) 1,
         ENNReal.ofReal ((1 - z ^ 2) / z ^ 2) * ∫⁻ a in Ioo 0 ((1 - z) / z),
           ENNReal.ofReal (i3p1W (i3p1Q z) a) * ∫⁻ _ in Ioo (0 : ℝ) 1,
             ENNReal.ofReal u * ENNReal.ofReal (i3p1g x (u ^ 2 * i3p1Q z)) := by
@@ -187,7 +197,8 @@ theorem i3p1_lintegral_R :
         (K := fun x u p => ENNReal.ofReal u * ENNReal.ofReal (i3p1g x (u ^ 2 * p.1)))
         measurable_i3p1R.ennreal_ofReal (fun x s u v t => ?_) (fun x u => ?_) ?_
       · simp only [i3p1R, i3p1_poly_symm, sub_sub_cancel, mul_comm (1 - s) s]
-      · exact (hgm.comp (by fun_prop : Measurable fun p : ℝ × ℝ => (x, u ^ 2 * p.1))).const_mul _
+      · exact (measurable_g.comp
+          (by fun_prop : Measurable fun p : ℝ × ℝ => (x, u ^ 2 * p.1))).const_mul _
       · intro x hx u hu w hw t ht s hs
         have ht : 0 < t := ht
         have hq : 0 < u ^ 2 * i3p1Qs s w t := mul_pos (pow_pos hu.1 2) (i3p1Qs_pos hs hw ht)
@@ -207,10 +218,16 @@ theorem i3p1_lintegral_R :
         generalize 1 + x * (1 - x) * (u ^ 2 * i3p1Qs s w t) = c at *
         field_simp
         ring
-    _ = 2 * ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1, ∫⁻ z in Ioo (0 : ℝ) 1,
+
+/-- The `α`-integral of the sign-definite part. -/
+private theorem lintegral_R_alpha :
+    (∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1, ∫⁻ z in Ioo (0 : ℝ) 1,
+        ENNReal.ofReal ((1 - z ^ 2) / z ^ 2) * ∫⁻ a in Ioo 0 ((1 - z) / z),
+          ENNReal.ofReal (i3p1W (i3p1Q z) a) * ∫⁻ _ in Ioo (0 : ℝ) 1,
+            ENNReal.ofReal u * ENNReal.ofReal (i3p1g x (u ^ 2 * i3p1Q z))) =
+      ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1, ∫⁻ z in Ioo (0 : ℝ) 1,
         ENNReal.ofReal ((1 - z ^ 2) / z ^ 2 * (2 * z / (1 + z) * (-log z))) *
           (ENNReal.ofReal u * ENNReal.ofReal (i3p1g x (u ^ 2 * i3p1Q z))) := by
-      congr 1
       refine lintegral_congr fun x => lintegral_congr fun u =>
         setLIntegral_congr_fun measurableSet_Ioo fun z hz => ?_
       have hj : 0 ≤ (1 - z ^ 2) / z ^ 2 := div_nonneg (by nlinarith [hz.1, hz.2]) (sq_nonneg z)
@@ -218,47 +235,23 @@ theorem i3p1_lintegral_R :
         Real.volume_Ioo, sub_zero, ENNReal.ofReal_one, mul_one]
       rw [lintegral_mul_const _ (by unfold i3p1W i3p1M; fun_prop), lintegral_W hz, ← mul_assoc,
         ← ENNReal.ofReal_mul hj]
-    _ = 2 * ∫⁻ z in Ioo (0 : ℝ) 1, ENNReal.ofReal ((1 - z ^ 2) / z ^ 2 *
-        (2 * z / (1 + z) * (-log z))) * ∫⁻ u in Ioo (0 : ℝ) 1, ENNReal.ofReal u *
-          ∫⁻ x in Ioo (0 : ℝ) 1, ENNReal.ofReal (i3p1g x (u ^ 2 * i3p1Q z)) := by
-      congr 1
-      have hgm' : Measurable fun q : (ℝ × ℝ) × ℝ =>
-          ENNReal.ofReal (i3p1g q.1.1 (q.1.2 ^ 2 * i3p1Q q.2)) :=
-        hgm.comp (by fun_prop : Measurable fun q : (ℝ × ℝ) × ℝ =>
-          (q.1.1, q.1.2 ^ 2 * i3p1Q q.2))
-      set J : ℝ → ℝ≥0∞ := fun z => ENNReal.ofReal ((1 - z ^ 2) / z ^ 2 *
-        (2 * z / (1 + z) * (-log z))) with hJ
-      have hJm : Measurable J := by unfold J; fun_prop
-      have hF : Measurable fun q : (ℝ × ℝ) × ℝ => J q.2 * (ENNReal.ofReal q.1.2 *
-          ENNReal.ofReal (i3p1g q.1.1 (q.1.2 ^ 2 * i3p1Q q.2))) :=
-        (hJm.comp measurable_snd).mul ((by fun_prop : Measurable fun q : (ℝ × ℝ) × ℝ =>
-          ENNReal.ofReal q.1.2).mul hgm')
-      calc
-        _ = ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ z in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1,
-            J z * (ENNReal.ofReal u * ENNReal.ofReal (i3p1g x (u ^ 2 * i3p1Q z))) :=
-          lintegral_congr fun x => i3V_swap (f := fun p : ℝ × ℝ => J p.2 *
-            (ENNReal.ofReal p.1 * ENNReal.ofReal (i3p1g x (p.1 ^ 2 * i3p1Q p.2))))
-            (hF.comp (by fun_prop : Measurable fun p : ℝ × ℝ => ((x, p.1), p.2)))
-        _ = ∫⁻ z in Ioo (0 : ℝ) 1, ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1,
-            J z * (ENNReal.ofReal u * ENNReal.ofReal (i3p1g x (u ^ 2 * i3p1Q z))) :=
-          i3V_swap (f := fun p : ℝ × ℝ => ∫⁻ u in Ioo (0 : ℝ) 1, J p.2 *
-            (ENNReal.ofReal u * ENNReal.ofReal (i3p1g p.1 (u ^ 2 * i3p1Q p.2))))
-            (i3V_meas_lint (f := fun q : (ℝ × ℝ) × ℝ => J q.1.2 * (ENNReal.ofReal q.2 *
-              ENNReal.ofReal (i3p1g q.1.1 (q.2 ^ 2 * i3p1Q q.1.2))))
-              (hF.comp (by fun_prop : Measurable fun q : (ℝ × ℝ) × ℝ =>
-                ((q.1.1, q.2), q.1.2))))
-        _ = _ := by
-          refine lintegral_congr fun z => ?_
-          rw [i3V_swap (f := fun p : ℝ × ℝ => J z * (ENNReal.ofReal p.2 *
-            ENNReal.ofReal (i3p1g p.1 (p.2 ^ 2 * i3p1Q z))))
-            (hF.comp (by fun_prop : Measurable fun p : ℝ × ℝ => ((p.1, p.2), z)))]
-          rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-          refine lintegral_congr fun u => ?_
-          rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
-            lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-    _ = 2 * ∫⁻ z in Ioo (0 : ℝ) 1, ∫⁻ y in Ioo z 1,
+
+/-- The bubble-parameter integral of the sign-definite part. -/
+private theorem lintegral_R_bubble :
+    (∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1, ∫⁻ z in Ioo (0 : ℝ) 1,
+        ENNReal.ofReal ((1 - z ^ 2) / z ^ 2 * (2 * z / (1 + z) * (-log z))) *
+          (ENNReal.ofReal u * ENNReal.ofReal (i3p1g x (u ^ 2 * i3p1Q z)))) =
+      ∫⁻ z in Ioo (0 : ℝ) 1, ∫⁻ y in Ioo z 1,
         ENNReal.ofReal ((-log z) / (1 - z)) * ENNReal.ofReal (-i3p1G y / y) := by
-      congr 1
+      have hQm : Measurable i3p1Q := by unfold i3p1Q; fun_prop
+      have hF : Measurable fun q : ℝ × ℝ × ℝ =>
+          ENNReal.ofReal ((1 - q.2.2 ^ 2) / q.2.2 ^ 2 * (2 * q.2.2 / (1 + q.2.2) *
+            (-log q.2.2))) * (ENNReal.ofReal q.2.1 *
+              ENNReal.ofReal (i3p1g q.1 (q.2.1 ^ 2 * i3p1Q q.2.2))) :=
+        Measurable.mul (by fun_prop) (Measurable.mul (by fun_prop)
+          (measurable_g.comp (by fun_prop : Measurable fun q : ℝ × ℝ × ℝ =>
+            (q.1, q.2.1 ^ 2 * i3p1Q q.2.2))))
+      rw [swap3 hF]
       refine setLIntegral_congr_fun measurableSet_Ioo fun z hz => ?_
       have hz0 := hz.1
       have hz1 : 0 < 1 - z := sub_pos.2 hz.2
@@ -266,20 +259,36 @@ theorem i3p1_lintegral_R :
       have hQ := i3p1Q_pos hz
       have hj : 0 ≤ (1 - z ^ 2) / z ^ 2 := div_nonneg (by nlinarith) (sq_nonneg z)
       simp only
-      rw [i3p1_lintegral_radial hz
+      set J := ENNReal.ofReal ((1 - z ^ 2) / z ^ 2 * (2 * z / (1 + z) * (-log z))) with hJ
+      have e : ∀ u : ℝ, ∫⁻ x in Ioo (0 : ℝ) 1, J * (ENNReal.ofReal u *
+          ENNReal.ofReal (i3p1g x (u ^ 2 * i3p1Q z))) = J * (ENNReal.ofReal u *
+            ∫⁻ x in Ioo (0 : ℝ) 1, ENNReal.ofReal (i3p1g x (u ^ 2 * i3p1Q z))) := fun u => by
+        rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+          lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+      simp only [e]
+      rw [lintegral_const_mul' J _ ENNReal.ofReal_ne_top, i3p1_lintegral_radial hz
         (fun q => ∫⁻ x in Ioo (0 : ℝ) 1, ENNReal.ofReal (i3p1g x q)),
-        ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+        ← lintegral_const_mul' J _ ENNReal.ofReal_ne_top]
       refine setLIntegral_congr_fun measurableSet_Ioo fun y hy => ?_
       have hy' : y ∈ Ioo (0 : ℝ) 1 := ⟨hz.1.trans hy.1, hy.2⟩
       have hy0 := hy'.1
       have hy2 : 0 < 1 - y ^ 2 := by nlinarith [hy.2]
-      simp only
       rw [lintegral_g hy', ← ENNReal.ofReal_mul (by positivity),
         ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity),
         ← ENNReal.ofReal_mul (by positivity)]
       congr 1
       rw [show 1 - z ^ 2 = (1 - z) * (1 + z) by ring, i3p1Q]
       field_simp
+
+/-- **The sign-definite part.** -/
+theorem i3p1_lintegral_R :
+    ∫⁻ z in i3FDom, ENNReal.ofReal (i3p1R z) =
+      ENNReal.ofReal (25 / 3 * π ^ 2 * QED.Polylog.zeta3) := by
+  have hGm : Measurable i3p1G := by
+    have := measurable_i3p1Li₂
+    unfold i3p1G; fun_prop
+  rw [lintegral_R_dom, lintegral_R_alpha, lintegral_R_bubble]
+  calc
     _ = 2 * ∫⁻ y in Ioo (0 : ℝ) 1, ∫⁻ z in Ioo 0 y,
         ENNReal.ofReal ((-log z) / (1 - z)) * ENNReal.ofReal (-i3p1G y / y) := by
       congr 1
@@ -294,7 +303,6 @@ theorem i3p1_lintegral_R :
       rw [← lintegral_const_mul' _ _ (by simp)]
       refine setLIntegral_congr_fun measurableSet_Ioo fun y hy => ?_
       obtain ⟨hP, hPv⟩ := lintegral_P hy
-      simp only
       rw [lintegral_mul_const _ (by fun_prop), ← mul_assoc,
         ← lintegral_const_mul' _ _ (by simp)]
       have e : ∀ z : ℝ, 2 * ENNReal.ofReal (-log z / (1 - z)) =
@@ -356,7 +364,6 @@ private theorem lintegral_K {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) :
     have hy' : y ∈ Ioo (0 : ℝ) 1 := ⟨hz.1.trans hy.1, hy.2⟩
     have hy0 := hy'.1
     have hy2 : 0 < 1 - y ^ 2 := by nlinarith [hy.2]
-    simp only
     rw [hin y hy', ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
     congr 1
     field_simp
@@ -415,8 +422,9 @@ theorem i3p1_lintegral_T (σ : ℝ) :
         have hc : 0 < 1 + x * (1 - x) * (u ^ 2 * i3p1Qs s w t) := by positivity
         have hD : 0 ≤ i3p1D s t := by unfold i3p1D; positivity
         simp only
-        rw [← ENNReal.ofReal_mul hu0.le, ← ENNReal.ofReal_mul (by positivity),
-          ← ENNReal.ofReal_mul hD, ← ENNReal.ofReal_mul hu0.le, i3p1T]
+        have hk : 0 ≤ u * (1 / (1 + x * (1 - x) * (u ^ 2 * i3p1Qs s w t))) := by positivity
+        rw [← ENNReal.ofReal_mul hu0.le, ← ENNReal.ofReal_mul hu0.le, ← ENNReal.ofReal_mul hk,
+          ← ENNReal.ofReal_mul hD, i3p1T]
         simp only
         rw [i3p1_poly_eq hs ht, i3p1D]
         congr 1
@@ -430,32 +438,16 @@ theorem i3p1_lintegral_T (σ : ℝ) :
       have hne : ENNReal.ofReal u * d (x, u, z) ≠ ∞ :=
         ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
       simp only [hI]
-      rw [mul_left_comm, ← lintegral_const_mul' _ _ hne]
+      rw [mul_left_comm (ENNReal.ofReal u * d (x, u, z)) (ENNReal.ofReal ((1 - z ^ 2) / z ^ 2)),
+        ← lintegral_const_mul' _ _ hne]
       congr 1
       refine lintegral_congr fun a => ?_
-      rw [mul_left_comm, ← lintegral_const_mul' _ _ hne]
+      rw [mul_left_comm (ENNReal.ofReal u * d (x, u, z)) (ENNReal.ofReal (i3p1W (i3p1Q z) a)),
+        ← lintegral_const_mul' _ _ hne]
     _ = 2 * ∫⁻ z in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1, ∫⁻ x in Ioo (0 : ℝ) 1,
         ENNReal.ofReal u * d (x, u, z) * I z := by
       congr 1
-      have hF : Measurable fun q : ℝ × ℝ × ℝ => ENNReal.ofReal q.2.1 * d q * I q.2.2 := by
-        fun_prop
-      calc
-        _ = ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ z in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1,
-            ENNReal.ofReal u * d (x, u, z) * I z :=
-          lintegral_congr fun x => i3V_swap (f := fun p : ℝ × ℝ =>
-            ENNReal.ofReal p.1 * d (x, p.1, p.2) * I p.2)
-            (hF.comp (by fun_prop : Measurable fun p : ℝ × ℝ => (x, p.1, p.2)))
-        _ = ∫⁻ z in Ioo (0 : ℝ) 1, ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ u in Ioo (0 : ℝ) 1,
-            ENNReal.ofReal u * d (x, u, z) * I z :=
-          i3V_swap (f := fun p : ℝ × ℝ => ∫⁻ u in Ioo (0 : ℝ) 1,
-            ENNReal.ofReal u * d (p.1, u, p.2) * I p.2)
-            (i3V_meas_lint (f := fun q : (ℝ × ℝ) × ℝ =>
-              ENNReal.ofReal q.2 * d (q.1.1, q.2, q.1.2) * I q.1.2)
-              (hF.comp (by fun_prop : Measurable fun q : (ℝ × ℝ) × ℝ =>
-                (q.1.1, q.2, q.1.2))))
-        _ = _ := lintegral_congr fun z => i3V_swap (f := fun p : ℝ × ℝ =>
-            ENNReal.ofReal p.2 * d (p.1, p.2, z) * I z)
-            (hF.comp (by fun_prop : Measurable fun p : ℝ × ℝ => (p.1, p.2, z)))
+      exact swap3 (F := fun q : ℝ × ℝ × ℝ => ENNReal.ofReal q.2.1 * d q * I q.2.2) (by fun_prop)
     _ = _ := by
       rw [← lintegral_const_mul' _ _ (by simp)]
       refine setLIntegral_congr_fun measurableSet_Ioo fun z hz => ?_
@@ -467,8 +459,9 @@ theorem i3p1_lintegral_T (σ : ℝ) :
           hdm.comp (by fun_prop : Measurable fun x : ℝ => (x, u, z))
         rw [lintegral_mul_const _ (hm.const_mul _), lintegral_const_mul _ hm]
       simp only [e1]
-      rw [lintegral_mul_const _ (Measurable.mul (by fun_prop) (i3V_meas_lint hdz)),
-        ← lintegral_K hz]
+      have hu : Measurable fun u : ℝ => ENNReal.ofReal u * ∫⁻ x in Ioo (0 : ℝ) 1, d (x, u, z) :=
+        Measurable.mul (by fun_prop) (i3V_meas_lint hdz)
+      rw [lintegral_mul_const _ hu, ← lintegral_K hz]
       simp only [hI, hdd]
       ring
 
