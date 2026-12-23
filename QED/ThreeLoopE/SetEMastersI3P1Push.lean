@@ -346,13 +346,11 @@ private theorem fixed_alpha {a : ℝ} (ha : 0 < a) {K : ℝ × ℝ → ℝ≥0�
             S ^ 2 / (S ^ 2 * b / (a * b + 1 + a)))) := by
       refine setLIntegral_congr_fun measurableSet_Ioi fun b hb => ?_
       have hb : 0 < b := hb
-      simp only
       rw [lintegral_w ha hb]
       refine setLIntegral_congr_fun measurableSet_Ioo fun S hS => ?_
       have hS0 : 0 < S := ha.trans hS.1
       have hp : 0 < a * b + 1 + a := by positivity
       have hp' : 0 < 1 + b + 1 / a := by positivity
-      simp only
       rw [← mul_assoc, ← mul_assoc, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity),
         ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
       congr 2
@@ -394,13 +392,9 @@ private theorem fixed_alpha {a : ℝ} (ha : 0 < a) {K : ℝ × ℝ → ℝ≥0�
     _ = ∫⁻ S in Ioi a, ∫⁻ q in Ioo (a ^ 2 / (1 + a)) ((a ^ 2 + S) / (1 + a)),
         ENNReal.ofReal (a / ((1 + a) * S ^ 2)) * K (q, S ^ 2 / (q * (1 + a) - a ^ 2)) := by
       refine setLIntegral_congr_fun measurableSet_Ioi fun S hS => ?_
-      simp only
       rw [lintegral_b ha hS]
       refine setLIntegral_congr_fun measurableSet_Ioo fun b _ => ?_
-      simp only
-      congr 4
-      field_simp
-      ring
+      rw [div_mul_cancel₀ _ h1a.ne', add_sub_cancel_left]
     _ = ∫⁻ q in Ioi (a ^ 2 / (1 + a)), ∫⁻ S in Ioi (i3p1M q a),
         ENNReal.ofReal (a / ((1 + a) * S ^ 2)) * K (q, S ^ 2 / (q * (1 + a) - a ^ 2)) := by
       refine i3p1_swap (f := fun p : ℝ × ℝ => ENNReal.ofReal (a / ((1 + a) * p.1 ^ 2)) *
@@ -416,16 +410,16 @@ private theorem fixed_alpha {a : ℝ} (ha : 0 < a) {K : ℝ × ℝ → ℝ≥0�
     _ = _ := by
       refine setLIntegral_congr_fun measurableSet_Ioi fun q hq => ?_
       have hM : 0 < i3p1M q a := ha.trans_le (le_max_left _ _)
-      simp only
       rw [i3p1_lintegral_tail hM, ← lintegral_const_mul _ (by unfold i3p1V; fun_prop)]
       refine setLIntegral_congr_fun measurableSet_Ioo fun r hr => ?_
       have hr0 := hr.1
-      simp only
       rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
       unfold i3p1W i3p1V
-      congr 3
-      · field_simp
-      · rw [div_pow, div_div]
+      have e1 : i3p1M q a / r ^ 2 * (a / ((1 + a) * (i3p1M q a / r) ^ 2)) =
+          a / ((1 + a) * i3p1M q a) := by field_simp
+      have e2 : (i3p1M q a / r) ^ 2 / (q * (1 + a) - a ^ 2) =
+          i3p1M q a ^ 2 / (r ^ 2 * (q * (1 + a) - a ^ 2)) := by rw [div_pow, div_div]
+      rw [e1, e2]
 
 /-- **The factorizing change of variables.** -/
 theorem i3p1_lintegral_push {K : ℝ × ℝ → ℝ≥0∞} (hK : Measurable K) :
@@ -440,7 +434,6 @@ theorem i3p1_lintegral_push {K : ℝ × ℝ → ℝ≥0∞} (hK : Measurable K) 
   calc
     _ = ∫⁻ w in Ioo (0 : ℝ) 1, ∫⁻ b in Ioi (0 : ℝ), ∫⁻ c in Ioi (0 : ℝ), F (w, b, c) := by
       refine setLIntegral_congr_fun measurableSet_Ioo fun w _ => ?_
-      simp only
       rw [i3V_lintegral_polar (f := fun p : ℝ × ℝ => F (w, p)) (by fun_prop)]
       refine setLIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
       refine setLIntegral_congr_fun measurableSet_Ioo fun s hs => ?_
@@ -475,7 +468,6 @@ theorem i3p1_lintegral_push {K : ℝ × ℝ → ℝ≥0∞} (hK : Measurable K) 
         ∫⁻ r in Ioo (0 : ℝ) 1, K (q, i3p1V q a r) := by
       rw [i3V_lintegral_inv one_pos]
       refine setLIntegral_congr_fun measurableSet_Ioi fun a ha => ?_
-      simp only
       rw [← fixed_alpha ha hK, ← lintegral_const_mul _
         (i3V_meas_lint (f := fun p : ℝ × ℝ => F (p.2, p.1, 1 / a)) (by fun_prop))]
       refine lintegral_congr fun b => ?_
@@ -490,7 +482,7 @@ theorem i3p1_lintegral_push {K : ℝ × ℝ → ℝ≥0∞} (hK : Measurable K) 
         unfold i3p1V i3p1M
         fun_prop
       · intro a q
-        simp only [mem_Ioi, mem_setOf_eq]
+        simp only [mem_Ioi, mem_ofPred_eq]
         constructor
         · rintro ⟨h1, h2⟩
           exact ⟨lt_of_le_of_lt (by positivity) h2, h1, h2⟩
@@ -501,13 +493,12 @@ theorem i3p1_lintegral_push {K : ℝ × ℝ → ℝ≥0∞} (hK : Measurable K) 
       refine setLIntegral_congr_fun measurableSet_Ioo fun z hz => ?_
       have hset : {a : ℝ | 0 < a ∧ a ^ 2 / (1 + a) < i3p1Q z} = Ioo 0 ((1 - z) / z) := by
         ext a
-        simp only [mem_setOf_eq, mem_Ioo, and_congr_right_iff]
+        simp only [mem_ofPred_eq, mem_Ioo, and_congr_right_iff]
         intro ha
         have hz1 : 0 < 1 - z := sub_pos.2 hz.2
         rw [i3p1Q, div_lt_div_iff₀ (by linarith) hz.1, lt_div_iff₀ hz.1, ← sub_pos,
           show (1 - z) ^ 2 * (1 + a) - a ^ 2 * z = (1 - z - a * z) * (a + (1 - z)) by ring,
           mul_pos_iff_of_pos_right (by linarith), sub_pos]
-      simp only
       rw [hset]
 
 end QED.ThreeLoopE

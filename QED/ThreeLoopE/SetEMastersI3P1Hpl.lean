@@ -11,6 +11,9 @@ import QED.Polylog.HPLValuesAlt5A
 import QED.Polylog.HPLValuesAlt5B
 import QED.Polylog.HPLValuesTrailing
 import QED.Polylog.HPLAlt5Rel
+import QED.Polylog.LiCalculus
+import QED.Polylog.LiLimits
+import QED.Polylog.Deriv
 
 /-!
 # The two final integrals of the weight-five I₃ period
@@ -90,7 +93,7 @@ private noncomputable def fA (z : ℝ) : ℝ :=
 private theorem hasDerivAt_fA {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) :
     HasDerivAt fA (-(2 * i3p1P z * i3p1G z) / z) z := by
   have d := fun w => hasDerivAt_zero_cons w hz
-  have h := (((((((((d [one, zero, one, zero]).const_mul (-32)).sub
+  have h := ((((((((((d [one, zero, one, zero]).const_mul (-32)).sub
     ((d [one, one, zero, zero]).const_mul 64)).add
     ((d [one, zero, negOne, zero]).const_mul 24)).add
     ((d [one, negOne, zero, zero]).const_mul 48)).add
@@ -109,7 +112,7 @@ theorem i3p1_integral_A (hG : ∀ z ∈ Ioo (0 : ℝ) 1, 0 ≤ -(2 * i3p1P z * i
       ∫ z in (0 : ℝ)..1, -(2 * i3p1P z * i3p1G z) / z = 25 / 3 * π ^ 2 * zeta3 := by
   have t0 : ∀ w, ¬AllZero w → Tendsto (hpl w) (𝓝[>] 0) (𝓝 0) := fun w hw => tendsto_hpl_zero hw
   have h0 : Tendsto fA (𝓝[>] 0) (𝓝 0) := by
-    have h := (((((((((t0 [zero, one, zero, one, zero] (by decide)).const_mul (-32)).sub
+    have h := ((((((((((t0 [zero, one, zero, one, zero] (by decide)).const_mul (-32)).sub
       ((t0 [zero, one, one, zero, zero] (by decide)).const_mul 64)).add
       ((t0 [zero, one, zero, negOne, zero] (by decide)).const_mul 24)).add
       ((t0 [zero, one, negOne, zero, zero] (by decide)).const_mul 48)).add
@@ -119,10 +122,11 @@ theorem i3p1_integral_A (hG : ∀ z ∈ Ioo (0 : ℝ) 1, 0 ≤ -(2 * i3p1P z * i
       ((t0 [zero, zero, one, zero, zero] (by decide)).const_mul 40)).sub
       ((t0 [zero, zero, zero, one, zero] (by decide)).const_mul 20)).sub
       ((t0 [zero, one, zero] (by decide)).const_mul (2 * π ^ 2 / 3))
-    simpa only [mul_zero, sub_zero, add_zero] using h
+    simp only [mul_zero, sub_zero, add_zero] at h
+    exact h
   have h1 : Tendsto fA (𝓝[<] 1) (𝓝 (fA 1)) := by
     have t := tendsto_zero_cons_one
-    exact (((((((((t [one, zero, one, zero]).const_mul (-32)).sub
+    exact ((((((((((t [one, zero, one, zero]).const_mul (-32)).sub
       ((t [one, one, zero, zero]).const_mul 64)).add
       ((t [one, zero, negOne, zero]).const_mul 24)).add
       ((t [one, negOne, zero, zero]).const_mul 48)).add
@@ -203,7 +207,7 @@ private theorem hasDerivAt_fB {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) :
     HasDerivAt fB (wB z / z) z := by
   have d := fun w => hasDerivAt_zero_cons w hz
   have q := fun a b c e => (((d a).add (d b)).add (d c)).add (d e)
-  have h := ((((((q [zero, zero, zero, one] [zero, zero, one, zero] [zero, one, zero, zero]
+  have h := (((((((q [zero, zero, zero, one] [zero, zero, one, zero] [zero, one, zero, zero]
     [one, zero, zero, zero]).const_mul (-84)).add
     ((q [zero, zero, zero, negOne] [zero, zero, negOne, zero] [zero, negOne, zero, zero]
       [negOne, zero, zero, zero]).const_mul 12)).sub
@@ -236,7 +240,7 @@ private theorem fB_limits : Tendsto fB (𝓝[>] 0) (𝓝 0) ∧ Tendsto fB (𝓝
       a [zero, zero, zero, one]))) := by
     intro l a ha
     have q := fun u v w x hu hv hw hx => (((ha u hu).add (ha v hv)).add (ha w hw)).add (ha x hx)
-    exact ((((((q [zero, zero, zero, one] [zero, zero, one, zero] [zero, one, zero, zero]
+    exact (((((((q [zero, zero, zero, one] [zero, zero, one, zero] [zero, one, zero, zero]
       [one, zero, zero, zero] (by decide) (by decide) (by decide) (by decide)).const_mul (-84)).add
       ((q [zero, zero, zero, negOne] [zero, zero, negOne, zero] [zero, negOne, zero, zero]
       [negOne, zero, zero, zero] (by decide) (by decide) (by decide) (by decide)).const_mul
@@ -311,7 +315,7 @@ private theorem tendsto_gB_zero : Tendsto gB (𝓝[>] 0) (𝓝 0) := by
   have hL : Tendsto (fun z : ℝ => Li₂ (-z)) (𝓝[>] 0) (𝓝 0) := by
     have hc := (hasDerivAt_Li₂_zero.continuousAt.tendsto).comp
       (show Tendsto (fun z : ℝ => -z) (𝓝 0) (𝓝 0) by simpa using (continuous_neg.tendsto (0 : ℝ)))
-    simpa using hc.mono_left nhdsWithin_le_nhds
+    simpa [Function.comp_def] using hc.mono_left nhdsWithin_le_nhds
   have h := fB_limits.1.sub ((((hz 4).const_mul 3).sub (((hz 2).mul hL).const_mul 4)).sub
     ((hz 2).const_mul (π ^ 2 / 3)) |>.sub ((hz 3).const_mul 4))
   simp only [mul_zero, sub_zero] at h
