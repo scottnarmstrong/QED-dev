@@ -24,6 +24,9 @@ a covariant family (`CovFamily`). No split of the level-`1` data is involved.
   vertex.
 * `covFamily_sVal`: the 5 level-`1` graphs, at any level-`1` data, in particular at the shares of a
   family.
+* **`covFamily_famVertex_of_parts`**: hence the vertex of a family is a covariant family if its five
+  diagrams are, and its graphs with only `fermionCt` counterterms (`seTwoF`, `seOneFF`). The families
+  a, c, d, f and i have no such graph (`covFamily_famVertex_of_diag`).
 -/
 
 @[expose] public section
@@ -301,6 +304,42 @@ theorem covFamily_seOneGG (v : Fin 3) :
       cv₂_gauge_congr _ 1 (toGK repD1At3) (by decide) (by decide +kernel)]
   rw [h]
   exact covFamily_ctClass { ctParamsLevel P Φ D 0 with δ₁ := 1 } hM hmγ hΛ .d1At3
+
+/-- **The covariant family of a family vertex from its parts.** Open inputs: the five diagrams, and
+the graphs with parent in `f` whose counterterms are all level-`0` `fermionCt`. -/
+theorem covFamily_famVertex_of_parts (x : InnerSplit) (f : Fin 10)
+    (hD : ∀ j, CovFamily (Φ.mass Φ.openLine) (EntryLim fun ε => clsVal { P with ε := ε } Φ D
+      (seDiag f j) 0))
+    (hF : ∀ s j l, (parTwoF s j l).1 = f → CovFamily (Φ.mass Φ.openLine)
+      (EntryLim fun ε => clsVal { P with ε := ε } Φ D (seTwoF s j l) 0))
+    (hFF : ∀ m, (parOneFF m).1 = f → CovFamily (Φ.mass Φ.openLine)
+      (EntryLim fun ε => clsVal { P with ε := ε } Φ D (seOneFF m) 0)) :
+    CovFamily (Φ.mass Φ.openLine) (EntryLim fun ε => famVertex { P with ε := ε } Φ D x f) := by
+  refine covFamily_smul (covFamily_add (covFamily_add (covFamily_sum hM hD) ?_)
+    (covFamily_sum hM fun k => covFamily_sVal P Φ _ hM hmγ hΛ k)) (1 / I)
+  refine covFamily_add (covFamily_add (covFamily_add (covFamily_add ?_ ?_) ?_) ?_) ?_
+  · exact covFamily_sum hM fun s => covFamily_sum hM fun j => covFamily_sum hM fun l =>
+      covFamily_ite hM _ (hF s j l)
+  · exact covFamily_sum hM fun s => covFamily_sum hM fun j => covFamily_sum hM fun v =>
+      covFamily_ite hM _ fun _ => covFamily_seTwoG P Φ D hM hmγ hΛ s j v
+  · exact covFamily_sum hM fun m => covFamily_ite hM _ (hFF m)
+  · exact covFamily_sum hM fun v => covFamily_sum hM fun l =>
+      covFamily_ite hM _ fun _ => covFamily_seOneGF P Φ D hM hmγ hΛ v l
+  · exact covFamily_sum hM fun v =>
+      covFamily_ite hM _ fun _ => covFamily_seOneGG P Φ D hM hmγ hΛ v
+
+/-- For the families a, c, d, f and i the only open inputs are the five diagrams. -/
+theorem covFamily_famVertex_of_diag (x : InnerSplit) (f : Fin 10)
+    (hf : f = 0 ∨ f = 2 ∨ f = 3 ∨ f = 5 ∨ f = 8)
+    (hD : ∀ j, CovFamily (Φ.mass Φ.openLine) (EntryLim fun ε => clsVal { P with ε := ε } Φ D
+      (seDiag f j) 0)) :
+    CovFamily (Φ.mass Φ.openLine) (EntryLim fun ε => famVertex { P with ε := ε } Φ D x f) := by
+  have h1 : ∀ f : Fin 10, (f = 0 ∨ f = 2 ∨ f = 3 ∨ f = 5 ∨ f = 8) →
+      ∀ s j l, (parTwoF s j l).1 ≠ f := by decide
+  have h2 : ∀ f : Fin 10, (f = 0 ∨ f = 2 ∨ f = 3 ∨ f = 5 ∨ f = 8) →
+      ∀ m, (parOneFF m).1 ≠ f := by decide
+  exact covFamily_famVertex_of_parts P Φ D hM hmγ hΛ x f hD
+    (fun s j l h => absurd h (h1 f hf s j l)) fun m h => absurd h (h2 f hf m)
 
 end Main
 

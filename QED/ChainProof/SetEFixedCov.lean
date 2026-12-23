@@ -141,6 +141,15 @@ theorem covFamily_smul {m : ℝ} {X : ℝ → VertexFun} (H : CovFamily m (Entry
     rw [hV.unique (hA.const_smul c), hW.unique (hB.const_smul c), vecAct_smul, Pi.smul_apply,
       Matrix.mul_smul, Matrix.smul_mul, H.cov L S T h p' p hpq h0 h1 _ _ hA hB μ]
 
+/-! ### Two terms -/
+
+/-- The sum of two covariant families is a covariant family. -/
+theorem covFamily_add {m : ℝ} {X Y : ℝ → VertexFun} (HX : CovFamily m (EntryLim X))
+    (HY : CovFamily m (EntryLim Y)) :
+    CovFamily m (EntryLim fun ε p' p μ => X ε p' p μ + Y ε p' p μ) := by
+  have h := covFamily_sum (X := ![X, Y]) HX.pos (Fin.forall_fin_two.2 ⟨HX, HY⟩)
+  simpa only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] using h
+
 /-! ### Multiples of `γ^μ` -/
 
 /-- The vertex `c γ^μ`, independent of `ε` and of the momenta. -/
@@ -154,6 +163,22 @@ theorem covFamily_gamma {m : ℝ} (hm : 0 < m) (c : ℂ) : CovFamily m (EntryLim
     fun L S T h p' p _ _ _ V W hV hW μ => ?_
   rw [hV.unique (entryLim_gamma c p' p), hW.unique (entryLim_gamma c _ _), vecAct_smul,
     Pi.smul_apply, Matrix.mul_smul, Matrix.smul_mul, h.cov μ]
+
+/-- The zero vertex is a covariant family. -/
+theorem covFamily_zero {m : ℝ} (hm : 0 < m) :
+    CovFamily m (EntryLim fun _ _ _ _ => (0 : Matrix (Fin 4) (Fin 4) ℂ)) := by
+  have h : (fun _ _ _ _ => 0 : ℝ → VertexFun) = gammaVertex 0 := by
+    funext ε p' p μ
+    exact (zero_smul ℂ _).symm
+  exact h ▸ covFamily_gamma hm 0
+
+/-- A term present under a condition. -/
+theorem covFamily_ite {m : ℝ} (hm : 0 < m) {X : ℝ → VertexFun} (c : Prop) [Decidable c]
+    (H : c → CovFamily m (EntryLim X)) :
+    CovFamily m (EntryLim fun ε p' p μ => if c then X ε p' p μ else 0) := by
+  by_cases hc : c
+  · simpa only [hc, ite_true] using H hc
+  · simpa only [hc, ite_false] using covFamily_zero hm
 
 /-- **`c γ^μ` has zero canonical Pauli projection.** -/
 theorem pauliAtCanonical_gamma {m : ℝ} (hm : 0 < m) (c : ℂ) (e : ℝ) {Q : ℝ} (hQ : 0 < Q) :
