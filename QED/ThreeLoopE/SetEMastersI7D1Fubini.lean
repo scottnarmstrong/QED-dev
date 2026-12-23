@@ -21,6 +21,14 @@ open scoped ENNReal
 
 namespace QED.ThreeLoopE
 
+/-- The signed fiber density is measurable along measurable coordinates. -/
+theorem i7d1_measurable_fiber {α : Type*} [MeasurableSpace α] {b s u w : α → ℝ}
+    (hb : Measurable b) (hs : Measurable s) (hu : Measurable u) (hw : Measurable w) :
+    Measurable fun x => i7FirstFiber (b x) (s x) (u x) (w x) :=
+  measurable_i7FirstFiber.comp (g := fun x : I7PhotonCoords =>
+    i7FirstFiber x.1 x.2.1 x.2.2.1 x.2.2.2) (f := fun x => (b x, s x, u x, w x))
+    (hb.prodMk (hs.prodMk (hu.prodMk hw)))
+
 private noncomputable def i7d1Lower (c : ℝ) (x : ℝ × ℝ × ℝ) : ℝ≥0∞ :=
   ∫⁻ w in Ioo 0 x.2.1, ENNReal.ofReal (c * i7FirstFiber x.1 x.2.1 x.2.2 w)
 
@@ -30,9 +38,8 @@ private theorem i7d1_measurable_lower (c : ℝ) : Measurable (i7d1Lower c) := by
       (measurableSet_lt measurable_snd (by fun_prop))
   have hf : Measurable (fun p : (ℝ × ℝ × ℝ) × ℝ =>
       ENNReal.ofReal (c * i7FirstFiber p.1.1 p.1.2.1 p.1.2.2 p.2)) :=
-    ENNReal.measurable_ofReal.comp (measurable_const.mul
-      (measurable_i7FirstFiber.comp (by fun_prop : Measurable (fun p : (ℝ × ℝ × ℝ) × ℝ =>
-        ((p.1.1, p.1.2.1, p.1.2.2, p.2) : I7PhotonCoords)))))
+    ENNReal.measurable_ofReal.comp ((i7d1_measurable_fiber (by fun_prop) (by fun_prop)
+      (by fun_prop) (by fun_prop)).const_mul c)
   convert (hf.indicator hS).lintegral_prod_right' (ν := (volume : Measure ℝ)) using 1
   funext x
   rw [i7d1Lower, ← lintegral_indicator measurableSet_Ioo]
@@ -53,6 +60,22 @@ private theorem i7d1_lower_finite (c : ℝ) : (∫⁻ x in i7FirstDom, i7d1Lower
   have hi := (integrableOn_i7_moment_photon (by decide : 1 ≤ 1)).const_mul c
   exact ((lintegral_ofReal_le_lintegral_enorm _).trans_lt hi.hasFiniteIntegral).ne
 
+/-- At almost every `b` both signs of the four-dimensional density have finite fibers. -/
+theorem i7d1_fiber_finite (c : ℝ) : ∀ᵐ b ∂volume.restrict (Ioo (0 : ℝ) 1),
+    (∫⁻ s in Ioi (0 : ℝ), ∫⁻ u in Ioi (0 : ℝ), ∫⁻ w in Ioo 0 s,
+      ENNReal.ofReal (c * i7FirstFiber b s u w)) ≠ ∞ := by
+  have hm : Measurable fun b : ℝ =>
+      ∫⁻ z in Ioi (0 : ℝ) ×ˢ Ioi (0 : ℝ), i7d1Lower c (b, z) :=
+    (i7d1_measurable_lower c).lintegral_prod_right'
+  have hf := i7d1_lower_finite c
+  unfold i7FirstDom at hf
+  rw [Measure.volume_eq_prod, setLIntegral_prod _ (i7d1_measurable_lower c).aemeasurable] at hf
+  filter_upwards [ae_lt_top hm hf] with b hb
+  have hz : Measurable (fun z : ℝ × ℝ => i7d1Lower c (b, z)) :=
+    (i7d1_measurable_lower c).comp (by fun_prop)
+  rw [Measure.volume_eq_prod, setLIntegral_prod _ hz.aemeasurable] at hb
+  exact hb.ne
+
 private theorem i7d1_measurable_moment :
     Measurable (fun x : ℝ × ℝ × ℝ => i7BubbleFirstMoment x.1 x.2.1 x.2.2) := by
   have hL : Measurable QED.Polylog.Li₂ := by
@@ -67,9 +90,8 @@ private theorem i7d1_enorm_moment_le {x : ℝ × ℝ × ℝ} (hx : x ∈ i7First
   rw [← (integral_i7BubbleFirstMoment hb.1 hs hu).2]
   refine (enorm_integral_le_lintegral_enorm _).trans ?_
   have hm : Measurable (fun w => ENNReal.ofReal (1 * i7FirstFiber x.1 x.2.1 x.2.2 w)) :=
-    ENNReal.measurable_ofReal.comp (measurable_const.mul
-      (measurable_i7FirstFiber.comp (by fun_prop : Measurable (fun w : ℝ =>
-        ((x.1, x.2.1, x.2.2, w) : I7PhotonCoords)))))
+    ENNReal.measurable_ofReal.comp ((i7d1_measurable_fiber measurable_const measurable_const
+      measurable_const measurable_id).const_mul 1)
   rw [i7d1Lower, i7d1Lower, ← lintegral_add_left hm]
   refine lintegral_mono fun w => ?_
   change ‖i7FirstFiber x.1 x.2.1 x.2.2 w‖ₑ ≤ _
