@@ -44,7 +44,7 @@ noncomputable def f3cVal (A : JetFamily 6 9) (T : List (List ℤ × List ℤ))
 def f3cTab6 : List (List ℤ × List ℤ) :=
   [([0, 0, 0, 1, 0, 0, 1, 1, 0], [0, 0, 0, 1, 0, 1, 0, 1, 0])]
 
-/-- The representatives of `I₁₂`, `I₁₄`, `I₁₆`, `I₁₈` on the lines of `I₇`. -/
+/-- The representatives of `I₁₄`, `I₁₂`, `I₁₆`, `I₁₈` on the lines of `I₇`. -/
 def f3cTab7 : List (List ℤ × List ℤ) :=
   [([1, 1, 0, 0, 0, 1, 0, 1, 0], [1, 0, 1, 0, 1, 0, 1, 0, 0]),
     ([0, 1, 0, 1, 0, 1, 0, 1, 0], [1, 0, 0, 0, 1, 0, 1, 1, 0]),
