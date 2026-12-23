@@ -66,8 +66,7 @@ private theorem i7d1_density_eq {b p v : ℝ} (hb : b ∈ Ioo (0 : ℝ) 1) (hp :
   have hq1 : 1 - (1 - v) / ((1 + b * p) * (1 + (1 - b) * (1 - (1 - b) * v) * p)) =
       ((1 + b * p) * (1 + (1 - b) * (1 - (1 - b) * v) * p) /
         ((1 + b * (1 - b) * p) * (v + (1 - (1 - b) * v) * p)))⁻¹ := by
-    rw [inv_div]
-    field_simp
+    rw [inv_div, eq_div_iff (by positivity), sub_mul, one_mul, div_mul_cancel₀ _ (by positivity)]
     ring
   have hI : log (1 + p⁻¹ / b) + log (1 + p⁻¹ / ((1 + b * p) * v / (p * (1 - v)))) =
       log (1 + 1 / (b * p * v)) := by
