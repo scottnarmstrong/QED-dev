@@ -467,7 +467,8 @@ theorem value_rayDilog (j : I4ReciprocalSector) (z t : ℝ) (m n : I4P2RayMonomi
         value_piSq]
       unfold signCoeff I4P2RayMonomial.sign
       cases m.neg <;> norm_num <;> ring
-    · simp only [ha, decide_true, Bool.cond_true, lt_irrefl, ite_false, zpow_zero, one_mul, value_piSq]
+    · simp only [ha, decide_true, Bool.cond_true, lt_irrefl, ite_false, zpow_zero, one_mul,
+        value_piSq]
       unfold I4P2RayMonomial.sign
       cases m.neg <;> norm_num [i4_outer_real_dilog_at_one, i4_outer_real_dilog_at_neg_one] <;>
         ring
@@ -567,8 +568,9 @@ theorem value_argDilog {t : ℝ} (ht : t ∈ Ioo 0 1) :
   · congr 1
     rw [a.base_order, i4P2DilogFinite, argDilogStart]
     rcases lt_trichotomy (a.order j.start) 0 with ha | ha | ha
-    · simp only [ha, ha.ne, decide_true, decide_false, Bool.cond_true, Bool.cond_false, ite_true, value_add,
-        value_smul, value_mul j hz hx ht, value_rayLog _ _ _ _ hx, value_piSq, value_sign_pos hx]
+    · simp only [ha, ha.ne, decide_true, decide_false, Bool.cond_true, Bool.cond_false, ite_true,
+        value_add, value_smul, value_mul j hz hx ht, value_rayLog _ _ _ _ hx, value_piSq,
+        value_sign_pos hx]
       push_cast
       ring
     · have H := lead_complement j a b h ha
@@ -577,7 +579,8 @@ theorem value_argDilog {t : ℝ} (ht : t ∈ Ioo 0 1) :
       · simp only [hb, ite_true] at H
         simp only [hb, decide_true, Bool.cond_true, value_rayDilog _ _ _ _ _ H hx]
       · simp only [hb, ite_false] at H
-        simp only [hb, decide_false, Bool.cond_false, value_piSq, H _ hz, i4_outer_real_dilog_at_one]
+        simp only [hb, decide_false, Bool.cond_false, value_piSq, H _ hz,
+          i4_outer_real_dilog_at_one]
         push_cast
         ring
     · simp only [ha.ne', ha.not_gt, decide_false, Bool.cond_false, ite_false, value_nil,
@@ -595,8 +598,9 @@ theorem value_argTrilog {t : ℝ} (ht : t ∈ Ioo 0 1) :
   · congr 1
     rw [a.base_order, i4P2TrilogFinite, argTrilogStart]
     rcases lt_trichotomy (a.order j.start) 0 with ha | ha | ha
-    · simp only [ha, ha.ne, decide_true, decide_false, Bool.cond_true, Bool.cond_false, ite_true, value_add,
-        value_smul, value_mul j hz hx ht, value_rayLog _ _ _ _ hx, value_piSq, value_sign_pos hx]
+    · simp only [ha, ha.ne, decide_true, decide_false, Bool.cond_true, Bool.cond_false, ite_true,
+        value_add, value_smul, value_mul j hz hx ht, value_rayLog _ _ _ _ hx, value_piSq,
+        value_sign_pos hx]
       push_cast
       ring
     · have H := lead_complement j a b h ha

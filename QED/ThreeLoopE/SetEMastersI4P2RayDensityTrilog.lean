@@ -117,7 +117,8 @@ private theorem i4_p2_factor_large (hn : n < 0) (hp : 0 < U 0) :
     ∀ᶠ t in 𝓝[>] 0, 1 < t ^ n * U t := by
   obtain ⟨hg, hg0⟩ := i4_p2_factor_reciprocal hn h0 hd
   have hv : ∀ᶠ t in 𝓝[>] (0 : ℝ), t ^ (-n) / U t < 1 :=
-    (hg.continuousAt.eventually (Iio_mem_nhds (show (0 : ℝ) ^ (-n) / U 0 < 1 by rw [hg0]; norm_num))).filter_mono
+    (hg.continuousAt.eventually (Iio_mem_nhds (show (0 : ℝ) ^ (-n) / U 0 < 1 by
+      rw [hg0]; norm_num))).filter_mono
       nhdsWithin_le_nhds
   filter_upwards [self_mem_nhdsWithin, i4_p2_factor_sign_pos hd hp, hv] with t (ht : 0 < t) hU h
   have hq : 0 < t ^ n * U t := mul_pos (zpow_pos ht _) hU
