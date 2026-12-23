@@ -29,7 +29,9 @@ rebuilt and its axioms checked.
 | P1, P2 | regulator-limit assembly; mirror symmetry of the set (e) vertex | running |
 | P3 | enumeration of the set (e) graph classes (offline count: 122) | running |
 | P6 | jet value as the averaged projected trace; normalization | running |
-| P4, P5 | trace identities and LR bridges, f3h pilots | held: author to rule whether the D-67 gate applies |
+| P4 pilot | f3h: d = 4 trace numerators equal the certificate target, by a kernel checker | running |
+| P5 pilot | f3h: bridge from the certificate masters to the LR96 masters | running |
+| P4, P5 for the other families | | held under D-67; the author let only the f3h pilots go ahead (2026-12-23) |
 | A6 | `I6Rel setEI6F` for the A0 masters | waits for the A0 interface |
 | A7b | `I7Rel setEI7F` for the A0 masters | waits for the A0 interface |
 | Pilot family | first route K family | waits for `SETE-E6P0.md` |
