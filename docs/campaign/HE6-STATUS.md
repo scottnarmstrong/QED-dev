@@ -22,7 +22,7 @@ rebuilt and its axioms checked.
 | A0 | concrete `SetEMasters`, identified with the certificate integrals | running |
 | A3 | `deriv setDI3F 0 = setEI3F1` | **proved**: `deriv_setDI3F_zero`, `hasTruncLaurent_setDMasterI3_setE` (`SetEMastersI3P1Final.lean`), no hypotheses, standard axioms, rebuilt by the orchestrator |
 | A4 | sizing and route decision for `i4P1`, `i4P2` | running |
-| A7a | `deriv setEI7F 0 = setEI7F1` (session 1 of 2, D-67 stop rule) | running |
+| A7a | `deriv setEI7F 0 = setEI7F1` (D-67 stop rule: 2 sessions) | **open**. Session 1 gives it conditionally on one identity at fixed `b` (`i7d1_deriv_setEI7F_zero_of_fiber`, `SetEMastersI7D1Final.lean`); the direct route for that identity is estimated at 4,000-7,000 lines. Session 2 looks offline for a shorter one |
 | A1 | offline route for `i1PInt 0 = setELaurentI1 0`; no Lean yet | running |
 | Integrator | reflective evaluator, tested on `i4_integral_p1_hpl_density` | running |
 | Track B | route K inventory for the ten families | done: [SETE-ROUTEK-INVENTORY.md](SETE-ROUTEK-INVENTORY.md) |
