@@ -69,7 +69,8 @@ theorem exists_rep_setE (g : Graded.Grading κ) (hg : Graded.gradedOrder κ g = 
   set ℓ : Fin L → Wick.VertexKind := fun i => κ (π i) with hℓdef
   have hℓ : ∀ i, ℓ i ≠ .photonCt := fun i => by
     obtain ⟨v, hv, -⟩ := hC (π i)
-    rw [hℓdef, ← hv]
+    show κ (π i) ≠ _
+    rw [← hv]
     exact v.2
   have h' : ∀ t, ℓ (π.symm t) = κ t := fun t => by simp [hℓdef]
   have hstd : ∀ z, (relabelK π.symm h' C).1.1 z = stdNext ℓ L false z := by
@@ -89,8 +90,9 @@ theorem exists_rep_setE (g : Graded.Grading κ) (hg : Graded.gradedOrder κ g = 
       absurd (by simpa [hℓdef] using hc.2 (π.symm t.1)) t.2
     omega
   have hL : L ≤ 7 := (card_le_sum_order (κ := ℓ)).trans hle
-  obtain ⟨R, hR, ρ, -, h, hCR⟩ := seSearch_of_le hL ℓ (mem_seWords ℓ hℓ hle) hct _
-    (mem_stdContractions _ L false hstd) ((isOnePI_relabelK_iff _ _ _).mpr h1)
+  obtain ⟨R, hR, ρ, -, h, hCR⟩ := seSearch_of_le hL ℓ hℓ hle hct _
+    (mem_stdContractions _ L false hstd)
+    (seCovered_of_isOnePI hstd ((isOnePI_relabelK_iff _ _ _).mpr h1))
   obtain ⟨hκ, hCeq⟩ := eq_relabelK_of_std π h' C R ρ h hCR
   obtain ⟨-, -, h7, -, hrig, -⟩ := repsE_check R hR
   exact ⟨R, hR, π * ρ, hκ, hCeq, grad_eq_of_rigid hrig h7 _ hκ g hg⟩

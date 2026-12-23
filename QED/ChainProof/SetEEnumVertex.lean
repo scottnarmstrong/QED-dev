@@ -49,7 +49,7 @@ theorem familyVertex_setE_eq_reps (P : Params) {F : Type} [Fintype F] [Decidable
     simp
   have key := sum_setE (N := N) (instF := fun _ => inferInstance)
     (instCF := fun _ => inferInstance) (instCE := fun _ => Classical.decEq _)
-    (instG := fun _ => Classical.decPred _) (instC := fun _ _ => Classical.decPred _)
+    (instG := fun _ => Classical.decPred _) (instC := fun _ => Classical.decPred _)
     (fun C g => Graded.contractionValue P Φ D C g (fun _ => p') (fun _ => p) (fun _ => p' - p)
       (fun _ => α) (fun _ => β) (fun _ => μ))
     (fun π hκ C g hC => QED.GradedProof.VP2.contractionValue_relabelK P Φ D π hκ hC g hmom _ _ _)

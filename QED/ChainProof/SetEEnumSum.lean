@@ -37,7 +37,7 @@ theorem sum_setE {instF : ∀ κ : Fin N → Wick.VertexKind, Fintype (Contracti
     {instCE : ∀ κ : Fin N → Wick.VertexKind, DecidableEq (Graded.CtVertex κ)}
     {instG : ∀ κ : Fin N → Wick.VertexKind,
       DecidablePred fun g : Graded.Grading κ => Graded.gradedOrder κ g = 7}
-    {instC : ∀ (κ : Fin N → Wick.VertexKind) (_ : Graded.Grading κ),
+    {instC : ∀ κ : Fin N → Wick.VertexKind,
       DecidablePred fun C : Contraction 1 1 κ => IsOnePI C ∧ QED.ThreeLoop.IsOpenLineOnly C}
     (G : ∀ {κ : Fin N → Wick.VertexKind}, Contraction 1 1 κ → Graded.Grading κ → ℂ)
     (hG : ∀ {κ κ' : Fin N → Wick.VertexKind} (π : Equiv.Perm (Fin N))
