@@ -143,7 +143,19 @@ theorem seCheck5 : ∀ R ∈ repsE 5, SeCheck R := by decide +kernel
 
 theorem seCheck6 : ∀ R ∈ repsE 6, SeCheck R := by decide +kernel
 
-theorem seCheck7 : ∀ R ∈ repsE 7, SeCheck R := by decide +kernel
+theorem seCheck7a : ∀ (f j : Fin 5),
+    SeCheck ⟨gauges 7, seDiag (Fin.castAdd 5 f) j, 0⟩ := by decide +kernel
+
+theorem seCheck7b : ∀ (f j : Fin 5),
+    SeCheck ⟨gauges 7, seDiag (Fin.natAdd 5 f) j, 0⟩ := by decide +kernel
+
+theorem seCheck7 : ∀ R ∈ repsE 7, SeCheck R := by
+  intro R hR
+  simp only [repsE, List.mem_flatMap, List.mem_map, List.mem_finRange, true_and] at hR
+  obtain ⟨f, j, rfl⟩ := hR
+  exact Fin.addCases (m := 5) (n := 5)
+    (motive := fun f => SeCheck ⟨gauges 7, seDiag f j, 0⟩) (fun f => seCheck7a f j)
+    (fun f => seCheck7b f j) f
 
 theorem repsE_check : ∀ R ∈ repsE N, SeCheck R :=
   repsE_cases (fun _ R => SeCheck R) seCheck1 seCheck3 seCheck4 seCheck5 seCheck6 seCheck7
@@ -154,6 +166,14 @@ theorem repsE_props (R : RepC N) (hR : R ∈ repsE N) :
       Graded.gradedOrder R.kinds R.grad = 7 ∧ fermionSign R.rep = 1 := by
   obtain ⟨h1, h2, h3, -, -, h6⟩ := repsE_check R hR
   exact ⟨h1, isOpenLineOnly_of_seLine h2, h3, h6⟩
+
+/-- **The fifty diagrams are in the selection**, with sign `+1`. -/
+theorem seDiag_props (f : Fin 10) (j : Fin 5) : IsOnePI (seDiag f j) ∧
+    QED.ThreeLoop.IsOpenLineOnly (seDiag f j) ∧ fermionSign (seDiag f j) = 1 := by
+  obtain ⟨h1, h2, -, h4⟩ := repsE_props (N := 7) ⟨gauges 7, seDiag f j, 0⟩
+    (List.mem_flatMap.mpr ⟨f, List.mem_finRange f,
+      List.mem_map.mpr ⟨j, List.mem_finRange j, rfl⟩⟩)
+  exact ⟨h1, h2, h4⟩
 
 /-- The signatures of the representatives with `N` vertices are pairwise distinct. -/
 theorem nodup_seSig : ((repsE N).map fun R => seSig R.rep).Nodup := by
