@@ -233,7 +233,8 @@ theorem jobB_val : (jobB fam j).val L =
   seTraceMomentum fam k₁ k₂ k₃ (seTraceSegmentOrder fam s)
 
 /-- The sign of segment `s` relative to insertion `j`. -/
-@[expose] def segSign (s : Fin 5) : ℤ := if s.val < j.val then 1 else if s.val = j.val then 0 else -1
+@[expose] def segSign (s : Fin 5) : ℤ :=
+  if s.val < j.val then 1 else if s.val = j.val then 0 else -1
 
 theorem jobS_val (s : Fin 5) : (jobS fam j s).val L =
     -2 * (segSign j s : ℂ) * ∑ a : Fin 3, segMom fam k₁ k₂ k₃ s a.succ *
