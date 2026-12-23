@@ -15,8 +15,8 @@ The conventions are those of `QED/ThreeLoopE/SetETraceNumerator.lean`: unit mass
 metric, external electron at rest, vertices in incoming-to-outgoing order. The electron line is
 written in dual numbers over the spin matrices, for each spatial direction `a` of the transfer: the
 first component is the value at zero transfer and the second one the transfer derivative. In slot
-`i` the transfer enters with coefficient `c = 1/2` up to the external vertex and `c = -1/2` after
-it, as in `seTraceDerivativeCoeff`.
+`i` the transfer enters with coefficient `c = -1/2` before the external vertex and `c = 1/2` after
+it, so that `-c` is the coefficient `seTraceDerivativeCoeff`.
 
 A counterterm on the line is the unit-mass vertex factor of `QED.Wick.vertexFactor` without the
 common `-i`: `δ₂ slash q + δm` for `fermionCt`, including its transfer derivative `δ₂ c γ_a`, and
@@ -59,7 +59,7 @@ noncomputable def seCtSlot (δ₂ δm c : ℂ) (q : Fin 4 → ℂ) (a : Fin 3) :
 
 /-- The coefficient of the transfer in slot `i`, for the external photon on segment `j`. -/
 noncomputable def seCtCoeff {n : ℕ} (j : Fin n) (i : Fin (n + 1)) : ℂ :=
-  if i.val ≤ j.val then 1 / 2 else -1 / 2
+  if i.val ≤ j.val then -1 / 2 else 1 / 2
 
 /-- The gamma matrices of the line: the external vertex follows photon vertex `j`. -/
 noncomputable def seCtVertex {n L : ℕ} (ord : Fin (n + 1) → Fin L) (j : Fin n)
