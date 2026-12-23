@@ -291,13 +291,15 @@ theorem lp_eq_integral (dotted : Bool) {ε : ℂ} (hε : |ε.re| < 1 / 40)
 squared line on `|re ε| < 1/40`. -/
 theorem analyticAt_lp (dotted : Bool) {ε : ℂ} (hε : |ε.re| < 1 / 40)
     (hε' : dotted = true ∨ ε ≠ 0) : AnalyticAt ℂ (M.lp dotted) ε :=
-  M.sector.analyticAt_lpCont 1 (ν := fun _ => M.nu dotted) (fun _ => differentiable_const _) differentiable_i3PhysDim
+  M.sector.analyticAt_lpCont 1 (ν := fun _ => M.nu dotted) (fun _ => differentiable_const _)
+    differentiable_i3PhysDim
     (by simpa only [Nat.cast_one] using M.reGt_neg_one dotted hε)
     fun _ _ hps k j => M.leafS_ne dotted hε hε' hps k j
 
 theorem meromorphicAt_lp (dotted : Bool) {ε : ℂ} (hε : |ε.re| < 1 / 40) :
     MeromorphicAt (M.lp dotted) ε :=
-  M.sector.meromorphicAt_lpCont 1 (ν := fun _ => M.nu dotted) (fun _ => differentiable_const _) differentiable_i3PhysDim
+  M.sector.meromorphicAt_lpCont 1 (ν := fun _ => M.nu dotted) (fun _ => differentiable_const _)
+    differentiable_i3PhysDim
     (by simpa only [Nat.cast_one] using M.reGt_neg_one dotted hε)
 
 /-! ### The LR96 normalization -/
