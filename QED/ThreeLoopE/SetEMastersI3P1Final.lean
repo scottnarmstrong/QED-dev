@@ -7,8 +7,13 @@ module
 
 public import QED.ThreeLoopE.SetEMastersI3Wire
 public import QED.ThreeLoopE.SetEMastersI3P1Weights
-import QED.ThreeLoopE.SetEMastersI3Deriv
-import QED.ThreeLoopE.SetEMastersI3ElectronCutoff
+public import QED.ThreeLoopE.SetEMastersI3Deriv
+public import QED.ThreeLoopE.SetEMastersI3ElectronCutoff
+public import QED.ThreeLoopD.SetDMastersI3Def
+import QED.ThreeLoopD.SetDMastersI12Final
+import QED.ThreeLoopD.SetDMastersI13R4
+import QED.ThreeLoopD.SetDMastersGamma
+import QED.ThreeLoopD.SetDMastersGamma2
 import QED.ThreeLoopD.SetDMastersI3Final
 import QED.ThreeLoopD.SetDMastersI3Uncond
 
@@ -62,7 +67,8 @@ private theorem lintegral_dom3 {g : ℝ × ℝ × ℝ → ℝ≥0∞} (hg : Meas
   refine lintegral_congr fun z => ?_
   by_cases hz : z ∈ Ioo (0 : ℝ) 1
   · rw [indicator_of_mem hz, Measure.volume_eq_prod,
-      lintegral_prod _ (hi.comp measurable_prodMk_left).aemeasurable,
+      lintegral_prod (fun q => dom3.indicator g (z, q))
+        (hi.comp measurable_prodMk_left).aemeasurable,
       ← lintegral_indicator measurableSet_Ioo]
     refine lintegral_congr fun a => ?_
     by_cases ha : a ∈ Ioo 0 ((1 - z) / z)
@@ -81,10 +87,8 @@ private theorem lintegral_T_eq (σ : ℝ) :
     ∫⁻ z in i3FDom, ENNReal.ofReal (σ * i3p1T z) = ∫⁻ p in dom3, ENNReal.ofReal (σ * fT p) := by
   rw [i3p1_lintegral_T, lintegral_dom3 (measurable_fT.const_mul σ).ennreal_ofReal]
   refine setLIntegral_congr_fun measurableSet_Ioo fun z hz => ?_
-  simp only
   rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   refine setLIntegral_congr_fun measurableSet_Ioo fun a ha => ?_
-  simp only
   rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
     ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   refine lintegral_congr fun r => ?_
@@ -276,7 +280,7 @@ theorem i3p1_integral_logWeight :
 
 /-- **The first derivative of the finite dotted integral `F` of the `I₃` sector.** -/
 theorem deriv_setDI3F_zero : deriv setDI3F 0 = setEI3F1 := by
-  rw [deriv_setDI3F_zero_eq_half, deriv_i3FInt_zero_eq_integral, integral_ofReal,
+  rw [deriv_setDI3F_zero_eq_half, deriv_i3FInt_zero_eq_integral, integral_complex_ofReal,
     i3p1_integral_logWeight, setEI3F1]
   push_cast
   ring
@@ -284,7 +288,7 @@ theorem deriv_setDI3F_zero : deriv setDI3F 0 = setEI3F1 := by
 /-- The two-variable period of the electron parameters. -/
 theorem i3p1_cutoff_period :
     (∫ x in Ioo (0 : ℝ) 1, ∫ e in Ioi (0 : ℝ),
-      limUnder Filter.atTop (i3eElectronCutoff x e)) = 78 * zeta5 - 28 / 3 * π ^ 2 * zeta3 :=
+      Filter.limUnder Filter.atTop (i3eElectronCutoff x e)) = 78 * zeta5 - 28 / 3 * π ^ 2 * zeta3 :=
   deriv_setDI3F_zero_iff_cutoff_period.1 deriv_setDI3F_zero
 
 /-- **The set (e) input for the physical master `I₃`**, through the linear term. -/
