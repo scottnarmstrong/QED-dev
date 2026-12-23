@@ -36,7 +36,8 @@ rebuilt and its axioms checked.
 | P10 | d = 4 numerators of the counterterm graphs and their multipliers | running |
 | P4 pilot | f3h: d = 4 trace numerators equal the certificate target, by a kernel checker | running |
 | P5 pilot | f3h: bridge from the certificate masters to the LR96 masters | `f3h_bridge_of_den` (`SetEBridgeF3h.lean`) **proved for abstract values**, assuming the IBP, zero-sector and symmetry relations and the cross-family identities `f3hCrossHold`; the momentum substitutions behind the latter are kernel-checked on the integrands. The other bridges are estimated at about 800 lines: [SETE-BRIDGE-COSTS.md](SETE-BRIDGE-COSTS.md) |
-| P4, P5 for the other families | | held under D-67; the author let only the f3h pilots go ahead (2026-12-23) |
+| P5, other families | bridges for a, b, d, g, i, e, f | running; the author approved starting before the margin study (2026-12-23) |
+| P4, other families | | held under D-67 |
 | f3c value function | continued integrals of the family f3c with the relations the I₆ and I₇ certificates use; shared by A6 and A7b | running |
 | f3c low masters | I₁₀ and I₁₇ as values of the family f3c | running |
 | A6 | `I6Rel setEI6F` for the A0 masters | waits for the two f3c packets |
