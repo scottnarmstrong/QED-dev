@@ -21,7 +21,8 @@ rebuilt and its axioms checked.
 | --- | --- | --- |
 | A0 | concrete `SetEMasters`, identified with the certificate integrals | **done**: `setEPhysicalMasters`; I₆ and I₇ are proved to be continuations of their own convergent integrals. `tendsto_setECombination_physical_of_open_inputs` (`SetEMastersPhysicalExpansions.lean`) gives the set (e) value **conditionally** on six inputs: A1, the two A4 coefficients, A6, A7a, A7b |
 | A3 | `deriv setDI3F 0 = setEI3F1` | **proved**: `deriv_setDI3F_zero`, `hasTruncLaurent_setDMasterI3_setE` (`SetEMastersI3P1Final.lean`), no hypotheses, standard axioms, rebuilt by the orchestrator |
-| A4 | sizing and route decision for `i4P1`, `i4P2` | running |
+| A4, first coefficient | `iteratedDeriv 1 i4PInt 0 = i4P1` | **proved**: `iteratedDeriv_one_i4PInt_zero` (`SetEMastersI4PlanP1Value.lean`), no hypotheses, standard axioms, rebuilt by the orchestrator |
+| A4, second coefficient | `iteratedDeriv 2 i4PInt 0 / 2 = i4P2` | open: one pointwise identity left. Sizing: [SETE-I4-SIZING.md](SETE-I4-SIZING.md), 6,000-9,000 lines. P2c (endpoint expansions, the main risk) and P2a (density as words) running |
 | A7a | `deriv setEI7F 0 = setEI7F1` | **open; both D-67 sessions used, author decision pending**. Conditional on one fiber identity (`i7d1_deriv_setEI7F_zero_of_fiber`). No shorter route found; the known one is estimated at 4,500-7,000 lines. Report: [SETE-I7-ROUTES.md](SETE-I7-ROUTES.md) |
 | A1 | offline route for `i1PInt 0 = setELaurentI1 0`; no Lean yet | running |
 | Integrator | reflective evaluator, tested on `i4_integral_p1_hpl_density` | **done**: `HplCert.integral_eq` (`QED/Polylog/HPLCert.lean`), four tests to weight 5. On I₄ about 3-4 times smaller and faster than the hand proofs. Use it for new one-variable HPL integrals; no retrofit of A3 or A7a, and the open A4 identities have moving letters, which it does not cover |
@@ -30,6 +31,9 @@ rebuilt and its axioms checked.
 | P2 | mirror symmetry of the set (e) vertex | **proved**: `chargeConj_familyVertex_setE`, `isMirrorRel_setE` (`SetEMirror.lean`) |
 | P3 | enumeration of the set (e) graphs | **proved**: 122 classes (50 diagrams, 71 counterterm graphs, one tree), complete and unique (`existsUnique_rep_setE`); the vertex is their sum with coefficient one, at any parameters (`familyVertex_setE_eq_classes`, `SetEEnumVertex.lean`) |
 | P6 | jet value as the averaged projected trace; normalization | **proved** (generic glue): `tendsto_pauliAtCanonical_of_covariant_jet` (`SetEJetTraceCov.lean`). A family must supply little-group covariance of the vertex at rest, cyclic covariance of the jet, and boost covariance of the diagonal vertex. Normalization: [SETE-NORMALIZATION.md](SETE-NORMALIZATION.md), offline only, three-loop factor inferred |
+| P8 | the no-loop remainder splits its level-1 value over the inner two-loop classes | running |
+| P9 | the sum over graph classes becomes the sum over the ten families; toward `FixedLinkE` | running |
+| P10 | d = 4 numerators of the counterterm graphs and their multipliers | running |
 | P4 pilot | f3h: d = 4 trace numerators equal the certificate target, by a kernel checker | running |
 | P5 pilot | f3h: bridge from the certificate masters to the LR96 masters | `f3h_bridge_of_den` (`SetEBridgeF3h.lean`) **proved for abstract values**, assuming the IBP, zero-sector and symmetry relations and the cross-family identities `f3hCrossHold`; the momentum substitutions behind the latter are kernel-checked on the integrands. The other bridges are estimated at about 800 lines: [SETE-BRIDGE-COSTS.md](SETE-BRIDGE-COSTS.md) |
 | P4, P5 for the other families | | held under D-67; the author let only the f3h pilots go ahead (2026-12-23) |
