@@ -3,7 +3,16 @@
 [Campaign HQ](../../README.md) · [Decisions](DECISIONS.md) · [Findings](FINDINGS.md) ·
 [Progress ledger](progress.json)
 
-**As of 2026-11-18.** The one-loop result is complete (Phases 1 and 2 of the outline), and so is Phase 3 for the one-loop pilot. The headline theorem (H) proves F₂ → α/2π and g → 2(1 + α/2π) for both magnetic-moment definitions from the general Wick model with the model's own LSZ amplitude; it passes the Comparator challenge and an independent end-to-end audit (D-21). Phase 3 certifies the regulated Pauli form factor at three regulator points by kernel-checked interval quadrature and proves the CODATA 2022 contribution bound α/(2π) ∈ [0.0011614097319, 0.0011614097323] (D-34, D-35). Phase 4 (two loops, route A) has begun: the two-loop Wick model (packet T1) is frozen, and its three theorems, including that packet 6a is the special case through order 2nf + nA + 1, are proved and audited (D-36, D-37, D-38). Packets T2 (the target constant A₁⁽⁴⁾), T4 (the one-loop Ward identity) and T3 (the two-loop headline) are frozen and approved (D-39, D-40, D-41; approval D-43); (U₂) and (WI₁) are sealed. **Phase 5 Stage 0 is complete** (D-51): the two-loop headline with heavy leptons (HM₂), 16π⁴F₂/e⁴ → A₁⁽⁴⁾ + Σ_ℓ A₂⁽⁴⁾(mₑ/m_ℓ), is proved and sealed, with certified enclosures of A₂⁽⁴⁾ at the muon and tau mass ratios. Next: Stage 1a (sixth-order set (b)). **The two-loop headline (HV₃) is proved and sealed** (D-46): `QED.TwoLoop.isFormFactorPair_vertexOrderFive_pauli_limit`, 16π⁴F₂/e⁴ → A₁⁽⁴⁾ = 197/144 + π²/12 − (π²/2) ln 2 + (3/4)ζ(3) in the approved order of regulator limits, for the order-e⁵ 1PI vertex of the general two-loop Wick model with on-shell one-loop counterterms (scope: README and D-44). It is assembled from the five unit links (VP, L, X, S + C), each proved, with standard axioms only and an independent refute-first seal audit. Its companion (HV₀), that every term of the order-e⁵ vertex is a genuine integral, is sealed too (D-45). The two-loop Comparator challenge passes (D-47), and the fresh-checkout audit is clean (D-48): **the two-loop result is complete** in its stated scope. Phase 5 (higher loops) is in planning: [HIGHER-LOOP-PLAN.md](../HIGHER-LOOP-PLAN.md). Details: [TWO-LOOP-UNITS.md](../TWO-LOOP-UNITS.md) section 1 and the [ledger](progress.json). Exact statements and hypotheses are in [TWO-LOOP-DERIVATION.md](../TWO-LOOP-DERIVATION.md); corrections to the wording of the earlier records are in D-42.
+**As of 2026-12-23.**
+
+- **One loop: complete.** The headline (H) proves F₂ → α/2π and g → 2(1 + α/2π) from the general Wick model with its own LSZ amplitude (D-21). The one-loop numerical pilot (Phase 3) is complete (D-34, D-35).
+- **Two loops: complete** in its stated scope (D-44): the headline (HV₃), 16π⁴F₂/e⁴ → A₁⁽⁴⁾ = 197/144 + π²/12 − (π²/2) ln 2 + (3/4)ζ(3) (D-46 to D-48), and with heavy leptons (HM₂) (D-51).
+- **Three loops: in progress.** Sets (a), (b) and (c) are proved and sealed. All statements for sets (d), (e) and the total are frozen (D-59, D-64). Three draft anchors remain, all unproved: (HD₆), (HE₆) and (H₆).
+  - **Set (d).** (Sd₃), (MD₁), (MD₂), (HD₀) are sealed (D-61). The masters are proved, including I₂, I₃, I₅, I₁₂ (`hasTruncLaurent_setDMasterI2/I3/I5/I12`), and so is the master identification D8 (`d8MasterSum_eq_physicalCombination`). Of the model link, proved: the fixed-regulator link (`fixedLink_setD`), the photon limit (`tendsto_sdPauliFlavour`), the dimension-4 merged integral at unit mass (`ainf_one_eq_merged`, route β, D-66) and the limit of the regulated reduction (`tendsto_sdTargetSum_nonreal`). Open: domination and identification of the merged integral (D9), heavy-loop decay of `Ainf`, and the final assembly.
+  - **Set (e).** The five companions are sealed (D-65). Masters: I₁₇ and I₁₀ are proved; I₆ is conditional on its relation `I6Rel`; I₃ lacks the derivative value at 0 of its dotted integral; I₇ lacks that derivative value and its relation `I7Rel` is unproved; I₁ and I₄ are open. The model link goes by route K (D-67).
+  - **Total.** (H₆) is proved **conditionally** on (HD₆) and (HE₆) (`QED/TotalProof/Assembly.lean`, `isFormFactorPair_vertexOrderSeven_pauli_limit_of_sets`).
+
+Effort estimates are in [HQ](../../README.md#three-loop-effort-meter). Details of the earlier stages are in [DECISIONS.md](DECISIONS.md), the [ledger](progress.json), [TWO-LOOP-UNITS.md](../TWO-LOOP-UNITS.md) and [TWO-LOOP-DERIVATION.md](../TWO-LOOP-DERIVATION.md) (wording corrections: D-42).
 
 Milestones (see the [ledger](progress.json)):
 
@@ -23,6 +32,9 @@ Milestones (see the [ledger](progress.json)):
 | L2.RENORMALIZATION | done: the one-loop Ward identity δ₁ = δ₂ ((WI₁), D-40), the counterterm halves of the units in closed form, and the infrared cancellation in S + C (V_k + V_m + F₂⁽²⁾ = 0 at every photon mass) |
 | L2.COEFFICIENT | done: the five unit links proved and summed to A₁⁽⁴⁾ exactly; the enclosure −0.3285 < A₁⁽⁴⁾ < −0.3284 ((U₂), D-39) |
 | L2.ASSEMBLY | done: the headline (HV₃) proved, sealed and audited (D-46); the two-loop Comparator challenge passes con-ron, NanoDa and Lean's kernel (D-47); fresh-checkout rebuild clean, ABI 144/144, 51 axiom reports all standard (D-48) |
+| L3.LEPTONS, L3.MODEL, L3.SETA, L3.SETB, L3.SETC | done, on the evidence in the [ledger](progress.json) |
+| L3.SETD, L3.SETE, L3.ASSEMBLY | in progress: see the summary above |
+| L3.QUAD | planned |
 
 ## Reporting fields
 

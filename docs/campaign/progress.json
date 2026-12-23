@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-23",
   "history": [
     {
       "date": "2026-11-07",
@@ -793,6 +793,10 @@
     {
       "date": "2026-12-02",
       "change": "Set (c): the headline (HS6) sealed (D-62; independent seal audit: APPROVE), so L3.SETC is done. Author rulings (D-63): the 18 remaining provisional D-58 entries approved (no entry is provisional any more), so the graded counterterm model is approved with all its goals sealed and L3.MODEL is done; Laporta 2001 pinned."
+    },
+    {
+      "date": "2026-12-23",
+      "change": "Record of progress; no milestone done. Set (d): the masters I2, I3, I5, I12 and the master identification D8 are proved; the model link is proved at fixed regulators, in the photon limit and as far as the dimension-4 merged integral; open are its domination and identification (D9), the heavy-loop decay and the assembly of (HD6). Total: (H6) is proved conditionally on (HD6) and (HE6) (QED/TotalProof/Assembly.lean), so L3.ASSEMBLY moves to in_progress. Three draft anchors remain: (HD6), (HE6), (H6)."
     }
   ],
   "tracks": [
@@ -931,7 +935,10 @@
           "status": "in_progress",
           "evidence": [
             "QED/Frozen/ThreeLoop/VertexSetDPauliLimit.lean",
-            "QED/Frozen/ThreeLoop/A1SixSetDBounds.lean"
+            "QED/Frozen/ThreeLoop/A1SixSetDBounds.lean",
+            "QED/ThreeLoopD/SetDMastersD8PhysicalCombination.lean",
+            "QED/ChainProof/SetDFixedLink.lean",
+            "QED/ChainProof/SetDModelFinal.lean"
           ]
         },
         {
@@ -945,8 +952,8 @@
         {
           "id": "L3.ASSEMBLY",
           "title": "Three-loop coefficient: limit theorem and certified enclosure",
-          "status": "planned",
-          "evidence": []
+          "status": "in_progress",
+          "evidence": ["QED/TotalProof/Assembly.lean"]
         }
       ]
     },

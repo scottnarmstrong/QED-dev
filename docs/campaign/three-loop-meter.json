@@ -1,6 +1,6 @@
 {
  "unit": "worker-sessions (one bounded worker run, typically 500-1500 Lean lines)",
- "updated": "2026-12-02",
+ "updated": "2026-12-23",
  "items": [
   {
    "set": "a",
@@ -88,24 +88,24 @@
   },
   {
    "set": "d",
-   "item": "I2: P1 done (715f1e6); P2 reduction, chains, integrability landed; final value left",
+   "item": "I2: proved unconditionally (hasTruncLaurent_setDMasterI2)",
    "spent": 10,
-   "lo": 1,
-   "hi": 3
+   "lo": 0,
+   "hi": 0
   },
   {
    "set": "d",
-   "item": "I5: c0, c1 done (b21979d); c2 jet, kernel, radial, Tz, real parts landed; assembly left",
+   "item": "I5: proved unconditionally (hasTruncLaurent_setDMasterI5)",
    "spent": 10,
-   "lo": 1,
-   "hi": 2
+   "lo": 0,
+   "hi": 0
   },
   {
    "set": "d",
-   "item": "I12: r3, r4 (face T landed; bulk S closed forms; high-s part landed)",
+   "item": "I12: proved unconditionally (hasTruncLaurent_setDMasterI12)",
    "spent": 19,
-   "lo": 1,
-   "hi": 3
+   "lo": 0,
+   "hi": 0
   },
   {
    "set": "d",
@@ -116,10 +116,10 @@
   },
   {
    "set": "d",
-   "item": "I3: dotted certificate and I18 identification landed; the undotted I3 identification through val8 in progress",
+   "item": "I3: proved unconditionally (hasTruncLaurent_setDMasterI3)",
    "spent": 3,
-   "lo": 2,
-   "hi": 4
+   "lo": 0,
+   "hi": 0
   },
   {
    "set": "d",
@@ -137,10 +137,17 @@
   },
   {
    "set": "d",
-   "item": "DimReg (d): the full set (d) reduction at val8 proved (face certificate, local checker, all 27 symmetries); master identifications (D8): I18 done, the others left",
+   "item": "DimReg (d): the set (d) reduction at val8 and the master identification D8 proved (d8MasterSum_eq_physicalCombination)",
    "spent": 8,
-   "lo": 2,
-   "hi": 4
+   "lo": 0,
+   "hi": 0
+  },
+  {
+   "set": "d",
+   "item": "model link for set (d): fixed-regulator link, photon limit, dimension-4 merged integral and DR limit proved; open: heavy-loop decay of Ainf, domination and identification of the merged integral (D9), final assembly; range is the earlier (d) 27-46, not re-estimated (sessions spent are counted in the set (e) and total link row)",
+   "spent": 0,
+   "lo": 27,
+   "hi": 46
   },
   {
    "set": "e",
@@ -158,7 +165,7 @@
   },
   {
    "set": "e",
-   "item": "masters: I17, I10 done; I4 parts landed; I3 reduced to one period; I6 analytic, both coefficients reduced; I6/I7 relation certificates; I7 and I1 open",
+   "item": "masters: I17, I10 done; I6 conditional on its relation I6Rel (F(0), F'(0) proved); I3 lacks F'(0); I7 lacks F'(0) and its relation I7Rel; I4 and I1 open",
    "spent": 18,
    "lo": 25,
    "hi": 48
@@ -179,17 +186,17 @@
   },
   {
    "set": "asm",
-   "item": "frozen statements: (d) frozen (D-59); (e) design ruled (D-63); (e) and total drafts to elaborate, audit and approve",
+   "item": "frozen statements: (d) (D-59), (e) and the total (D-64) frozen; the five (e) companions sealed (D-65)",
    "spent": 2,
-   "lo": 1,
-   "hi": 2
+   "lo": 0,
+   "hi": 0
   },
   {
    "set": "asm",
-   "item": "model link: generic layers landed (Wick rotation, L-loop parametrization, crossed-ladder domination, links to the headline, Dirac traces); (d) 27-46 (D9 cancellation found); (e) 23-51; total 9-19",
+   "item": "model link for set (e) and the total: generic layers landed; (e) ladder bridge and the reduction of (HE6) to a fixed-regulator link and its limit landed (route K, D-67); (H6) proved from (HD6) and (HE6); range is the earlier (e) 23-51 plus total 9-19, not re-estimated",
    "spent": 15,
-   "lo": 59,
-   "hi": 116
+   "lo": 32,
+   "hi": 70
   },
   {
    "set": "asm",
@@ -220,13 +227,13 @@
   "d": {
    "name": "the light-by-light diagrams",
    "diagrams": 6,
-   "note": ": their exact Lean statements are frozen, four of their five goals are proved and sealed, most of their final integrals are proved equal to their published values, their reduction to master integrals is proved, and the link back to the model is being built",
+   "note": ": their exact Lean statements are frozen, four of their five goals are proved and sealed, all their master integrals are proved equal to their published values, and the link back to the model is partly proved",
    "verb": "are"
   },
   "e": {
    "name": "the diagrams without fermion loops",
    "diagrams": 50,
-   "note": ": their master integrals are being evaluated",
+   "note": ": their exact Lean statements are frozen, the five companion goals are proved and sealed, and their master integrals and link back to the model are in progress",
    "verb": "are"
   }
  }
