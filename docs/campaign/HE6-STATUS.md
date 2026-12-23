@@ -28,7 +28,7 @@ rebuilt and its axioms checked.
 | Track B | route K inventory for the ten families | done: [SETE-ROUTEK-INVENTORY.md](SETE-ROUTEK-INVENTORY.md) |
 | P1, P2 | regulator-limit assembly; mirror symmetry of the set (e) vertex | running |
 | P3 | enumeration of the set (e) graph classes (offline count: 122) | running |
-| P6 | jet value as the averaged projected trace; normalization | running |
+| P6 | jet value as the averaged projected trace; normalization | **proved** (generic glue): `tendsto_pauliAtCanonical_of_covariant_jet` (`SetEJetTraceCov.lean`). A family must supply little-group covariance of the vertex at rest, cyclic covariance of the jet, and boost covariance of the diagonal vertex. Normalization: [SETE-NORMALIZATION.md](SETE-NORMALIZATION.md), offline only, three-loop factor inferred |
 | P4 pilot | f3h: d = 4 trace numerators equal the certificate target, by a kernel checker | running |
 | P5 pilot | f3h: bridge from the certificate masters to the LR96 masters | running |
 | P4, P5 for the other families | | held under D-67; the author let only the f3h pilots go ahead (2026-12-23) |
