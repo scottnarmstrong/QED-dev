@@ -1,0 +1,31 @@
+# (HE₆) working status
+
+Branch `he6`, created 2026-12-23 from `hd6-local` at `9238001`. Launch prompt:
+[HE6-LAUNCH.md](HE6-LAUNCH.md). This file records what is running and what has landed on `he6`.
+It is not a proof record: a master or a family counts only when its target theorem is proved,
+rebuilt and its axioms checked.
+
+## Setup (2026-12-23)
+
+- Machine: 64 cores (128 threads), 251 GB RAM, no other load. Total Lean memory capped at 170 GB.
+- No earlier worktrees, workers, landing pipeline or `plans/` notes were found on this machine, so
+  `SETE-OUTLOOK.md` and `sete-notes/`, which the decisions cite, were not available. No partial
+  `d9-dom` or `sete-e6p0` work was found.
+- Mathlib at the pinned commit was copied from a local build (D-3); no rebuild.
+- At `main` (`9a2ed7b`) the frozen-anchor guard and the HQ check pass. At `9238001` the HQ check was
+  stale: Lean files had been added on `hd6-local` without refreshing the counts. Refreshed on `he6`.
+
+## Packets
+
+| Packet | Target | State |
+| --- | --- | --- |
+| A0 | concrete `SetEMasters`, identified with the certificate integrals | running |
+| A3 | `deriv setDI3F 0 = setEI3F1` | running |
+| A4 | sizing and route decision for `i4P1`, `i4P2` | running |
+| A7a | `deriv setEI7F 0 = setEI7F1` (session 1 of 2, D-67 stop rule) | running |
+| A1 | offline route for `i1PInt 0 = setELaurentI1 0`; no Lean yet | running |
+| Integrator | reflective evaluator, tested on `i4_integral_p1_hpl_density` | running |
+| Track B | route K inventory for the ten families | running |
+| A6 | `I6Rel setEI6F` for the A0 masters | waits for the A0 interface |
+| A7b | `I7Rel setEI7F` for the A0 masters | waits for the A0 interface |
+| Pilot family | first route K family | waits for `SETE-E6P0.md` |
