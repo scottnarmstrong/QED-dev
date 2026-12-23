@@ -171,6 +171,7 @@ theorem eval_zeta (c : ℚ) : eval j z p (zetaThree c) = c * zeta3 := value_zeta
 
 variable (hz : z ∈ Ioo 0 (1 / 2)) (hp : p ∈ Ioo (j.start.value z) (j.finish.value z))
 
+include hz in
 omit hp in
 private theorem ray_coordinate :
     z / (1 - z) ∈ Ioo (0 : ℝ) 1 ∧ z / (1 - z) / (1 + z / (1 - z)) = z := by
@@ -530,7 +531,7 @@ theorem eval_affineMomentZero (b : I4P2Slope) :
     eval j z p (affineMomentZero j b) = i4P2RatioMomentZero (b.value z p) 0 := by
   have nb := value_ne_zero j hz hp b
   rw [i4_p2_ratio_moment_zero (value_lt_one j hz hp b) nb zero_lt_one nb, zero_div,
-    i4_p2_ratio_prim_zero, i4_real_trilog_zero, sub_zero, div_one, affineMomentZero, eval_add,
+    i4_p2_ratio_prim_zero, i4_real_trilog_zero, sub_zero, sub_zero, div_one, affineMomentZero, eval_add,
     eval_zeta, eval_ratioPrim hz hp (slope_complement' b) (comp_value b)
       ((comp_value b).trans (one_mul _).symm)]
   push_cast
@@ -574,7 +575,7 @@ theorem eval_mixed (a b : I4P2Slope) :
   simp only [eval_sub, eval_add, eval_mul hz hp, eval_log hz hp,
     eval_dilog hz hp (affine_complement hba), eval_dilog hz hp (affine_ratio_complement hba), hx,
     I4P2Argument.value_mul _ _ j hz hp, comp_value, I4P2Argument.value_div _ _ j hz hp,
-    diff_value j hz hp hab, arg_value j hz hp, diff_value j hz hp hba, one_sub_div na]
+    diff_value j hz hp hab, arg_value j hz hp, one_sub_div na]
   ring
 
 theorem eval_sqAffine (a b c : I4P2Slope) :
