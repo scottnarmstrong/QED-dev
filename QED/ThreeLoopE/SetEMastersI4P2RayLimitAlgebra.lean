@@ -238,7 +238,8 @@ theorem i4_lim_exp_add (x y : R) (χ : α → R) (w : List α) :
     | nil => simp
     | cons a w ih => simp only [List.map_cons, List.prod_cons, ih, List.length_cons]; ring
   have h (F G : ℕ → R) (w : List α) :
-      i4LimConv (fun u => F u.length * (u.map χ).prod) (fun u => G u.length * (u.map χ).prod) w =
+      i4LimConv (fun u => F u.length * (u.map χ).prod)
+          (fun u => G u.length * (u.map χ).prod) w =
         (∑ i ∈ Finset.range (w.length + 1), F i * G (w.length - i)) * (w.map χ).prod := by
     induction w generalizing F with
     | nil => simp [i4LimConv]

@@ -141,7 +141,8 @@ theorem i4_lim_stage [DecidableEq β] {b₀ b₁ : β} (hb : b₀ ≠ b₁)
       (i4LimConv (i4LimLog (fun e => (k e).isLow) (((n + 1 : ℕ) : ℝ) + 1 / 2)) P w))
     (w : List α) :
     I4OuterLogExpansion (𝓝[>] 0) (fun z => F z w (z ^ n * √z))
-      (i4LimConv (i4LimLog (fun e => (k e).isNear) ((n : ℝ) + 1 / 2)) (i4LimStage b₀ b₁ n k P) w) := by
+      (i4LimConv (i4LimLog (fun e => (k e).isNear) ((n : ℝ) + 1 / 2))
+        (i4LimStage b₀ b₁ n k P) w) := by
   set p : α → ℝ := fun e => (k e).lowCoeff with hp
   set q : α → ℝ := fun e => (k e).negCoeff with hq
   set Q := i4LimConv (i4LimLog (fun e => (k e).isLow) ((n : ℝ) + 1)) P with hQ
@@ -197,7 +198,8 @@ theorem i4_lim_stage [DecidableEq β] {b₀ b₁ : β} (hb : b₀ ≠ b₁)
           fun u => C (i4OuterTwoRootEndpoint b₀ b₁ u))) Q w =
         i4LimConv (i4LimLog (fun e => (k e).isNear) ((n : ℝ) + 1 / 2))
           (i4LimStage b₀ b₁ n k P) w := by
-      rw [_root_.funext (i4_lim_pull_conv b₀ b₁ _ _ _ _), _root_.funext (i4_lim_pull_log_near b₀ b₁ hb k (1 / 2)),
+      rw [_root_.funext (i4_lim_pull_conv b₀ b₁ _ _ _ _),
+        _root_.funext (i4_lim_pull_log_near b₀ b₁ hb k (1 / 2)),
         i4LimStage, ← i4_lim_conv_assoc (i4LimLog (fun e => (k e).isNear) ((n : ℝ) + 1 / 2)),
         _root_.funext (i4_lim_log_add _ ((n : ℝ) + 1 / 2) (-((n : ℝ) + 1))), i4_lim_conv_assoc]
       congr 2
