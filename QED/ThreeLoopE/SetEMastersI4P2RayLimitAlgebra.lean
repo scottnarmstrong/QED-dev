@@ -240,7 +240,8 @@ theorem i4_lim_exp_add (x y : R) (χ : α → R) (w : List α) :
   have h (F G : ℕ → R) (w : List α) :
       i4LimConv (fun u => F u.length * (u.map χ).prod)
           (fun u => G u.length * (u.map χ).prod) w =
-        (∑ i ∈ Finset.range (w.length + 1), F i * G (w.length - i)) * (w.map χ).prod := by
+        (∑ i ∈ Finset.range (w.length + 1), F i * G (w.length - i)) *
+          (w.map χ).prod := by
     induction w generalizing F with
     | nil => simp [i4LimConv]
     | cons a w ih =>
@@ -266,7 +267,8 @@ theorem i4_lim_exp_add (x y : R) (χ : α → R) (w : List α) :
   have hq : (1 / (i.factorial : ℚ)) * (1 / ((w.length - i).factorial : ℚ)) =
       1 / (w.length.factorial : ℚ) * (w.length.choose i : ℚ) := by
     have h₁ : (i.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
-    have h₂ : ((w.length - i).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
+    have h₂ : ((w.length - i).factorial : ℚ) ≠ 0 :=
+      Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
     have h₃ : (w.length.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
     have h₄ := Nat.choose_mul_factorial_mul_factorial hi'
     have h₅ : (w.length.choose i : ℚ) * i.factorial * (w.length - i).factorial =
