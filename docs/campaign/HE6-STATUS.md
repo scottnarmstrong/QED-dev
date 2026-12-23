@@ -31,7 +31,7 @@ rebuilt and its axioms checked.
 | P2 | mirror symmetry of the set (e) vertex | **proved**: `chargeConj_familyVertex_setE`, `isMirrorRel_setE` (`SetEMirror.lean`) |
 | P3 | enumeration of the set (e) graphs | **proved**: 122 classes (50 diagrams, 71 counterterm graphs, one tree), complete and unique (`existsUnique_rep_setE`); the vertex is their sum with coefficient one, at any parameters (`familyVertex_setE_eq_classes`, `SetEEnumVertex.lean`) |
 | P6 | jet value as the averaged projected trace; normalization | **proved** (generic glue): `tendsto_pauliAtCanonical_of_covariant_jet` (`SetEJetTraceCov.lean`). A family must supply little-group covariance of the vertex at rest, cyclic covariance of the jet, and boost covariance of the diagonal vertex. Normalization: [SETE-NORMALIZATION.md](SETE-NORMALIZATION.md), offline only, three-loop factor inferred |
-| P8 | the no-loop remainder splits its level-1 value over the inner two-loop classes | running |
+| P8 | the no-loop remainder splits its level-1 value over the inner two-loop classes | **proved**: `exists_split`, `splitExists_reg` (`SetESplitMain.lean`), no limit assumed. The share of a family depends on the graph as well as the family, which corrects the inventory draft |
 | P9 | the sum over graph classes becomes the sum over the ten families; toward `FixedLinkE` | running |
 | P10 | d = 4 numerators of the counterterm graphs and their multipliers | running |
 | P4 pilot | f3h: d = 4 trace numerators equal the certificate target, by a kernel checker | running |
