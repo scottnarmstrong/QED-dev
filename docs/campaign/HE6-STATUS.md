@@ -20,12 +20,16 @@ rebuilt and its axioms checked.
 | Packet | Target | State |
 | --- | --- | --- |
 | A0 | concrete `SetEMasters`, identified with the certificate integrals | running |
-| A3 | `deriv setDI3F 0 = setEI3F1` | running |
+| A3 | `deriv setDI3F 0 = setEI3F1` | **proved**: `deriv_setDI3F_zero`, `hasTruncLaurent_setDMasterI3_setE` (`SetEMastersI3P1Final.lean`), no hypotheses, standard axioms, rebuilt by the orchestrator |
 | A4 | sizing and route decision for `i4P1`, `i4P2` | running |
 | A7a | `deriv setEI7F 0 = setEI7F1` (session 1 of 2, D-67 stop rule) | running |
 | A1 | offline route for `i1PInt 0 = setELaurentI1 0`; no Lean yet | running |
 | Integrator | reflective evaluator, tested on `i4_integral_p1_hpl_density` | running |
-| Track B | route K inventory for the ten families | running |
+| Track B | route K inventory for the ten families | done: [SETE-ROUTEK-INVENTORY.md](SETE-ROUTEK-INVENTORY.md) |
+| P1, P2 | regulator-limit assembly; mirror symmetry of the set (e) vertex | running |
+| P3 | enumeration of the set (e) graph classes (offline count: 122) | running |
+| P6 | jet value as the averaged projected trace; normalization | running |
+| P4, P5 | trace identities and LR bridges, f3h pilots | held: author to rule whether the D-67 gate applies |
 | A6 | `I6Rel setEI6F` for the A0 masters | waits for the A0 interface |
 | A7b | `I7Rel setEI7F` for the A0 masters | waits for the A0 interface |
 | Pilot family | first route K family | waits for `SETE-E6P0.md` |
