@@ -31,7 +31,7 @@ open QED.WickModel (Params Contraction IsOnePI)
 
 namespace QED.ChainProof.SetEMirror
 
-open QED.ChainProof.Conj QED.ChainProof.GradedMirror QED.ChainProof.CovFamily
+open QED.ChainProof.Conj QED.ChainProof.GradedMirror
 
 variable {N : ℕ} {κ : Fin N → Wick.VertexKind}
 
