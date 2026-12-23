@@ -181,6 +181,64 @@ private theorem integrable_rpow_pair {r s : ℝ} (hr : -1 < r) (hs : -1 < s) :
     (rpow_anti hx' (by linarith [hx.1]) (min_le_right _ _)) (Real.rpow_nonneg hx'.le _)
     (Real.rpow_nonneg hx.1.le _)
 
+/-- **Convergence of the joined bubbles**: with bounded or mildly singular bubble weights `f`, `g`
+the density `f(ρ) g(σ) (z(1 - z)) ^ (ε - 1) τ ^ (ε - 1)` is integrable for `0 < re ε < 1/2`. -/
+theorem integrableOn_i10Join {ε : ℂ} (h0 : 0 < ε.re) (h2 : ε.re < 1 / 2) {f g : ℝ → ℂ}
+    (hf : Measurable f) (hg : Measurable g)
+    (hf' : ∀ x ∈ Ioo (0 : ℝ) 1, ‖f x‖ ≤ 2 * (1 - x) ^ (-(1 / 2) : ℝ))
+    (hg' : ∀ x ∈ Ioo (0 : ℝ) 1, ‖g x‖ ≤ 2 * (1 - x) ^ (-(1 / 2) : ℝ)) :
+    IntegrableOn (fun q : ℝ × ℝ × ℝ => f q.2.1 * g q.2.2 * i10W ε q.1 *
+      ((i10Tau q.1 q.2.1 q.2.2 : ℝ) : ℂ) ^ (ε - 1))
+      (Ioo (0 : ℝ) 1 ×ˢ (Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1)) := by
+  set a := ε.re with ha
+  have hκ : -1 < -((1 - a / 2) * (1 - a)) := by nlinarith
+  have hA := integrableOn_mul_one_sub_rpow_Ioo
+    (show -1 < a - 1 - a / 2 * (1 - a) by nlinarith [mul_pos h0 h0])
+  have hB := integrable_rpow_pair hκ (show (-1 : ℝ) < -(1 / 2) by norm_num)
+  have hI : IntegrableOn (fun q : ℝ × ℝ × ℝ =>
+      8 * ((q.1 * (1 - q.1)) ^ (a - 1 - a / 2 * (1 - a)) *
+        ((q.2.1 ^ (-((1 - a / 2) * (1 - a))) * (1 - q.2.1) ^ (-(1 / 2) : ℝ)) *
+          (q.2.2 ^ (-((1 - a / 2) * (1 - a))) * (1 - q.2.2) ^ (-(1 / 2) : ℝ)))))
+      (Ioo (0 : ℝ) 1 ×ˢ (Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1)) := by
+    rw [IntegrableOn, volume_restrict_prod3]
+    exact (hA.mul_prod (hB.mul_prod hB)).const_mul 8
+  have hm : Measurable (fun q : ℝ × ℝ × ℝ => f q.2.1 * g q.2.2 * i10W ε q.1 *
+      ((i10Tau q.1 q.2.1 q.2.2 : ℝ) : ℂ) ^ (ε - 1)) := by
+    have h₁ : Measurable fun q : ℝ × ℝ × ℝ => f q.2.1 := hf.comp (by fun_prop)
+    have h₂ : Measurable fun q : ℝ × ℝ × ℝ => g q.2.2 := hg.comp (by fun_prop)
+    have h₃ : Measurable fun q : ℝ × ℝ × ℝ => i10W ε q.1 := by unfold i10W; fun_prop
+    have h₄ : Measurable fun q : ℝ × ℝ × ℝ =>
+        ((i10Tau q.1 q.2.1 q.2.2 : ℝ) : ℂ) ^ (ε - 1) := by unfold i10Tau; fun_prop
+    exact ((h₁.mul h₂).mul h₃).mul h₄
+  refine hI.mono' hm.aestronglyMeasurable (ae_restrict_of_forall_mem
+    (measurableSet_Ioo.prod (measurableSet_Ioo.prod measurableSet_Ioo)) fun q hq => ?_)
+  obtain ⟨z, ρ, σ⟩ := q
+  obtain ⟨hz, hρ, hσ⟩ := hq
+  change z ∈ Ioo (0 : ℝ) 1 at hz
+  change ρ ∈ Ioo (0 : ℝ) 1 at hρ
+  change σ ∈ Ioo (0 : ℝ) 1 at hσ
+  have hτ := i10Tau_mem hz hρ hσ
+  have hr : 0 < 1 - ρ := sub_pos.mpr hρ.2
+  have hs : 0 < 1 - σ := sub_pos.mpr hσ.2
+  have hc : 0 < z * (1 - z) := i9_c_pos hz
+  have n {t : ℝ} (ht : 0 < t) (e : ℝ) : 0 ≤ t ^ e := Real.rpow_nonneg ht.le e
+  have hW : ‖i10W ε z‖ = (z * (1 - z)) ^ (a - 1) := by
+    rw [i10W, norm_cpow_eq_rpow_re_of_pos hc, sub_re, one_re]
+  have hT : ‖((i10Tau z ρ σ : ℝ) : ℂ) ^ (ε - 1)‖ ≤
+      2 * ((z * (1 - z)) ^ (-(a / 2 * (1 - a))) *
+        (ρ ^ (-((1 - a / 2) * (1 - a))) * σ ^ (-((1 - a / 2) * (1 - a))))) := by
+    rw [norm_cpow_eq_rpow_re_of_pos hτ.1, sub_re, one_re, ← ha, show a - 1 = -(1 - a) by ring]
+    exact tau_bound hz hρ hσ ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
+  change ‖f ρ * g σ * i10W ε z * ((i10Tau z ρ σ : ℝ) : ℂ) ^ (ε - 1)‖ ≤ _
+  rw [norm_mul, norm_mul, norm_mul, hW]
+  refine (mul_le_mul (mul_le_mul_of_nonneg_right (mul_le_mul (hf' ρ hρ) (hg' σ hσ) (norm_nonneg _)
+    (mul_nonneg two_pos.le (n hr _))) (n hc _)) hT (norm_nonneg _)
+    (mul_nonneg (mul_nonneg (mul_nonneg two_pos.le (n hr _)) (mul_nonneg two_pos.le (n hs _)))
+      (n hc _))).trans_eq ?_
+  dsimp only
+  rw [show a - 1 - a / 2 * (1 - a) = (a - 1) + -(a / 2 * (1 - a)) by ring, Real.rpow_add hc]
+  ring
+
 theorem volume_restrict_i10FeynCube :
     (volume.restrict i10FeynCube : Measure (ℝ × ℝ × ℝ × ℝ)) =
       (volume.restrict (Ioo 0 1)).prod ((volume.restrict (Ioo 0 1)).prod
