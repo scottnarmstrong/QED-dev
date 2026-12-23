@@ -39,7 +39,7 @@ rebuilt and its axioms checked.
 | P5, other families | bridges for a, b, d, g, i, e, f | running; the author approved starting before the margin study (2026-12-23) |
 | P4, other families | | held under D-67 |
 | f3c value function | continued integrals of the family f3c with the relations the I₆ and I₇ certificates use; shared by A6 and A7b | running |
-| f3c low masters | I₁₀ and I₁₇ as values of the family f3c | running |
-| A6 | `I6Rel setEI6F` for the A0 masters | waits for the two f3c packets |
-| A7b | `I7Rel setEI7F` for the A0 masters | waits for the two f3c packets |
+| f3c low masters | I₁₀ and I₁₇ as values of the family f3c | **done, conditionally**: `setEMasterI10_eq_f3cNormalized`, `setEMasterI17_eq_f3cNormalized` each assume only the unit-value statement `F3cIsUnitValue`, which the f3c value function must supply |
+| A6 | `I6Rel setEI6F` for the A0 masters | waits for the f3c value function |
+| A7b | `I7Rel setEI7F` for the A0 masters | waits for the f3c value function |
 | Pilot family | first route K family | waits for `SETE-E6P0.md` |
