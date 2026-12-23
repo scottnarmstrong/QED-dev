@@ -78,6 +78,11 @@ def I4P2ZPart.index : I4P2ZPart → ℕ
 /-- Word combinations with rational prefactors. -/
 abbrev I4P2Density := List ((I4P2PPart × I4P2ZPart) × I4P2Words)
 
+/-- A literal term with coefficient `n / d`. -/
+def i4P2Term (pi zeta : ℕ) (ray : List I4P2RayLetter) (word : List I4OuterRoot) (n : ℤ)
+    (d : ℕ) : I4P2Key × ℚ :=
+  (⟨pi, zeta, ray, word⟩, mkRat n d)
+
 /-- The three coordinates of the section moments: `1`, `z / p` and `(1 - z) / p`. -/
 inductive I4P2Coordinate where
   | one
@@ -344,10 +349,16 @@ def addGroup (j : I4ReciprocalSector) (m : I4P2Group) (D : I4P2Density) : I4P2De
     (addTerm (i4P2PartialFractions m .left) (I4P2Words.sectionTerm j T .left)
       (addTerm (i4P2PartialFractions m .right) (I4P2Words.sectionTerm j T .right) D))
 
+/-- Remove the rational prefactors without terms. -/
+def prune : I4P2Density → I4P2Density
+  | [] => []
+  | (_, []) :: D => prune D
+  | (a, e :: E) :: D => (a, e :: E) :: prune D
+
 /-- The word density of the closed scale integral, computed from the scale moments. -/
 def compute (j : I4ReciprocalSector) : I4P2Density :=
-  addGroup j .main (addGroup j .pole (addGroup j .unit (addGroup j .prod
-    (addGroup j .left (addGroup j .right [])))))
+  prune (addGroup j .main (addGroup j .pole (addGroup j .unit (addGroup j .prod
+    (addGroup j .left (addGroup j .right []))))))
 
 section Value
 
@@ -390,6 +401,15 @@ theorem value_addTerm (r : List ((I4P2PPart × I4P2ZPart) × ℚ)) (E : I4P2Word
     rw [value_insert, ih, I4P2Words.eval_smul, List.map_cons, List.sum_cons]
     ring
 
+theorem value_prune : ∀ D : I4P2Density, value j z p (prune D) = value j z p D
+  | [] => rfl
+  | (a, []) :: D => by
+    have h : value j z p ((a, []) :: D) =
+        (a.1.value z p * a.2.value z) * I4P2Words.eval j z p [] + value j z p D := rfl
+    rw [prune, value_prune D, h, I4P2Words.eval_nil, mul_zero, zero_add]
+  | (a, e :: E) :: D => congrArg
+      ((a.1.value z p * a.2.value z) * I4P2Words.eval j z p (e :: E) + ·) (value_prune D)
+
 variable {j z p} (hz : z ∈ Ioo 0 (1 / 2)) (hp : p ∈ Ioo (j.start.value z) (j.finish.value z))
 
 include hz hp
@@ -405,7 +425,7 @@ theorem value_addGroup (m : I4P2Group) (D : I4P2Density) :
   ring
 
 theorem value_compute : value j z p (compute j) = i4P2ScaleClosed z p := by
-  rw [i4_p2_closed_eq_groups j hz hp, compute]
+  rw [i4_p2_closed_eq_groups j hz hp, compute, value_prune]
   simp only [value_addGroup hz hp]
   rw [show value j z p [] = 0 from rfl]
   ring
