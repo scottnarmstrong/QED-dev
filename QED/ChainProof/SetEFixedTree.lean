@@ -17,8 +17,8 @@ The tree `seTree` of one `gaugeCt` vertex at level `2` has no loop and no line, 
 
 * `contractionValue_seTree`: that value.
 * `treeVertex_eq`: with the `1/i` of the family vertex the tree is `e⁷ d₁(2) γ^μ`.
-* `covFamily_treeVertex`, `pauliAtCanonical_treeVertex`: it is a covariant family with zero canonical
-  Pauli projection (it contributes to `F₁` only).
+* `covFamily_treeVertex`, `pauliAtCanonical_treeVertex`: it is a covariant family with zero
+  canonical Pauli projection (it contributes to `F₁` only).
 -/
 
 @[expose] public section

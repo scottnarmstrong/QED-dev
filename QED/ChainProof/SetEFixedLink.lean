@@ -18,8 +18,8 @@ import QED.ChainProof.SetEMirror
 * **`fixedLinkE_of_families`** is **conditional** on both: they give
   `SetERegLink.FixedLinkE P₀ (fun mγ Λ => ∑ f, a f mγ Λ)`.
 
-Mirror symmetry is used once, for the whole set (e) vertex (`SetEMirror.isMirrorRel_setE`). It is not
-asked of a family: the mirror image exchanges the families b and e, and d and f.
+Mirror symmetry is used once, for the whole set (e) vertex (`SetEMirror.isMirrorRel_setE`). It is
+not asked of a family: the mirror image exchanges the families b and e, and d and f.
 -/
 
 @[expose] public section
@@ -34,7 +34,8 @@ open QED.ChainProof.SetESplit (InnerSplit IsInnerSplit)
 open QED.ChainProof.SetERegLink (FixedLinkE)
 
 /-- The `ε → 0⁺` limits of the vertex of family `f`, entry by entry, at the parameters `P` (the `ε`
-stored in `P` is replaced), the counterterms `D` and the split `x`: `V` is the limit at `(p', p)`. -/
+stored in `P` is replaced), the counterterms `D` and the split `x`; `V` is the limit at
+`(p', p)`. -/
 def FamLimit (P : Params) {F : Type} [Fintype F] [DecidableEq F] (Φ : Lepton.Flavors F)
     (D : Graded.Counterterms F) (x : InnerSplit) (f : Fin 10) (p' p : Fin 4 → ℝ)
     (V : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ) : Prop :=
@@ -53,7 +54,8 @@ def FamLimit (P : Params) {F : Type} [Fintype F] [DecidableEq F] (Φ : Lepton.Fl
   entries at the open line.
 * `x` is the split of the level-`1` counterterms by inner topology (`SetESplit.IsInnerSplit`). The
   family reads its share `x.share f k` in each of the five level-`1` graphs `k`. The
-  vacuum-polarization share `s` of `FixedLinkE` is not needed, since `IsInnerSplit` does not read it.
+  vacuum-polarization share `s` of `FixedLinkE` is not needed, since `IsInnerSplit` does not read
+  it.
 * The first conclusion: on the on-shell positive-energy pairs with `q² > 0` the family vertex
   `famVertex` has an `ε → 0⁺` limit, unique and covariant under the Lorentz maps with a spinor
   lift.

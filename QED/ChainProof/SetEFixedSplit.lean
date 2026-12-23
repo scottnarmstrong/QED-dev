@@ -14,9 +14,9 @@ import QED.TwoLoop.ClassLimitVP
 /-!
 # The set (e) vertex is the sum of the ten family vertices and the tree
 
-The 122 orbit values of `SetEEnum.familyVertex_setE_eq_classes` are regrouped by family. A graph with
-level-`0` counterterms goes to the family of its parent. The five level-`1` graphs are linear in the
-level-`1` data they read, so each is the sum of its values at the ten family shares
+The 122 orbit values of `SetEEnum.familyVertex_setE_eq_classes` are regrouped by family. A graph
+with level-`0` counterterms goes to the family of its parent. The five level-`1` graphs are linear
+in the level-`1` data they read, so each is the sum of its values at the ten family shares
 (`SetESplit.InnerSplit.sum_share`).
 
 * `contractionValue_congr_read`: a graded value depends only on the counterterm data its vertices

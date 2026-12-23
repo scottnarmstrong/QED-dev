@@ -13,20 +13,20 @@ public import QED.TwoLoop.ReflCovarianceClasses
 # Limits and covariance of the set (e) counterterm graphs known from two loops
 
 For any parameters `P` with `m_γ, Λ > 0`, flavours `Φ` with positive open-line mass and counterterms
-`D` (no renormalization condition), the entrywise `ε → 0⁺` limits of the following graded values form
-a covariant family (`CovFamily`). No split of the level-`1` data is involved.
+`D` (no renormalization condition), the entrywise `ε → 0⁺` limits of the following graded values
+form a covariant family (`CovFamily`). No split of the level-`1` data is involved.
 
 * `covFamily_seTwoG`: the 30 two-loop graphs with a level-`0` `gaugeCt`. The value is `δ₁` times
   that of the two-loop class `SetESplit.innerRep s j`.
-* `covFamily_seOneGF`: the 6 one-loop graphs with a level-`0` `gaugeCt` and `fermionCt`. The value is
-  `δ₁` times that of the class of the `fermionCt` alone.
+* `covFamily_seOneGF`: the 6 one-loop graphs with a level-`0` `gaugeCt` and `fermionCt`. The value
+  is `δ₁` times that of the class of the `fermionCt` alone.
 * `covFamily_seOneGG`: the 3 one-loop graphs with two level-`0` `gaugeCt`, `δ₁²` times the one-loop
   vertex.
 * `covFamily_sVal`: the 5 level-`1` graphs, at any level-`1` data, in particular at the shares of a
   family.
 * **`covFamily_famVertex_of_parts`**: hence the vertex of a family is a covariant family if its five
-  diagrams are, and its graphs with only `fermionCt` counterterms (`seTwoF`, `seOneFF`). The families
-  a, c, d, f and i have no such graph (`covFamily_famVertex_of_diag`).
+  diagrams are, and its graphs with only `fermionCt` counterterms (`seTwoF`, `seOneFF`). The
+  families a, c, d, f and i have no such graph (`covFamily_famVertex_of_diag`).
 -/
 
 @[expose] public section
@@ -300,8 +300,8 @@ theorem covFamily_seOneGG (v : Fin 3) :
       fun ε => cv₂ { { ctParamsLevel P Φ D 0 with δ₁ := 1 } with ε := ε } repD1At3 := by
     funext ε
     rw [cv₂_toGK _ cycle_repD1At3 repD1At3_isOnePI isOnePI_toGK_repD1At3 (Equiv.refl (Fin 3))
-      (fun _ => rfl) toGK_repD1At3_refl (loopCount_seOneGG v).2.symm, ctWK_ggC, ofReal_one, one_smul,
-      cv₂_gauge_congr _ 1 (toGK repD1At3) (by decide) (by decide +kernel)]
+      (fun _ => rfl) toGK_repD1At3_refl (loopCount_seOneGG v).2.symm, ctWK_ggC, ofReal_one,
+      one_smul, cv₂_gauge_congr _ 1 (toGK repD1At3) (by decide) (by decide +kernel)]
   rw [h]
   exact covFamily_ctClass { ctParamsLevel P Φ D 0 with δ₁ := 1 } hM hmγ hΛ .d1At3
 
