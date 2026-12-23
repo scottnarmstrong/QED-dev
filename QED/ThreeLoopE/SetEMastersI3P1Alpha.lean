@@ -10,6 +10,7 @@ import QED.TwoLoop.UnitXXiDeriv
 import QED.Polylog.Reflection
 import QED.Polylog.DilogPM
 import QED.Polylog.HPLCalculus
+import QED.Polylog.LiCalculus
 
 /-!
 # The `α`-integrals of the dotted I₃ period
@@ -71,7 +72,11 @@ private theorem weight_low (hz : z ∈ Ioo (0 : ℝ) 1) {a : ℝ} (ha : a ∈ Io
     have h2' := h2.ne'
     have h3 : (1 + z) ≠ 0 := by positivity
     have h4 : (1 + a) ≠ 0 := by positivity
-    field_simp
+    rw [div_add_div _ _ h4 (mul_ne_zero h3 h1'),
+      div_sub_div _ _ (mul_ne_zero h4 (mul_ne_zero h3 h1')) (mul_ne_zero h3 h2'),
+      ← mul_div_assoc, div_div_eq_mul_div, div_eq_div_iff
+        (mul_ne_zero h4 (mul_ne_zero h1' h2'))
+        (mul_ne_zero (mul_ne_zero h4 (mul_ne_zero h3 h1')) (mul_ne_zero h3 h2'))]
     ring
   · rw [i3p1Lam, hM, quad_eq hz, log_div (mul_pos h1 h2).ne' hz0.ne', log_mul h1.ne' h2.ne']
     ring
@@ -250,7 +255,7 @@ private theorem integral_of_lower {F f : ℝ → ℝ} {a b A B C : ℝ} (hab : a
     (h1.add ((hc b).mono_left nhdsWithin_le_nhds))
   have hi : IntervalIntegrable f volume a b :=
     (h.1.sub (intervalIntegrable_const (c := C))).congr
-      (Filter.Eventually.of_forall fun x _ => by simp)
+      (fun x _ => by simp)
   refine ⟨hi, ?_⟩
   have := h.2
   rw [intervalIntegral.integral_add hi intervalIntegrable_const, intervalIntegral.integral_const,
@@ -435,8 +440,10 @@ theorem i3p1_integral_Y (hz : z ∈ Ioo (0 : ℝ) 1) :
       nhdsWithin_le_nhds).add t3).add ((c0.const_mul (log z)).tendsto.mono_left
       nhdsWithin_le_nhds)).sub (c2.tendsto.mono_left nhdsWithin_le_nhds)
     convert h using 2
-    rw [e, one_div, inv_inv, log_inv, div_inv_eq_mul]
-    ring_nf
+    · rfl
+    · simp only [Pi.add_apply, Pi.pow_apply]
+      rw [e, one_div, inv_inv, log_inv, div_inv_eq_mul, ← sq]
+      ring
   have eH : ∀ a ∈ Ioo (i3p1Q z) ((1 - z) / z), 1 / (1 + a) *
       (2 * log a - log (1 - z - z * a) - log (a + 1 - z) + log z) =
       i3p1W (i3p1Q z) a * i3p1Lam (i3p1Q z) a := fun a ha => by
@@ -482,7 +489,7 @@ theorem i3p1_integral_Y (hz : z ∈ Ioo (0 : ℝ) 1) :
     i3p1Y]
   have h2' := h2.ne'
   field_simp
-  linear_combination (-(12 * (1 + z))) * five
+  linear_combination (-(72 * (1 + z))) * five
 
 end Fixed
 
