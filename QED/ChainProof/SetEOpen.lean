@@ -24,6 +24,7 @@ public import QED.ThreeLoopE.SetEI1Final
 public import QED.ThreeLoopE.SetEI1TabCorr
 public import QED.ThreeLoopE.SetEI1TabWB2
 import QED.ChainProof.SetEFinal
+import QED.ChainProof.SetELetterMassB
 import QED.ChainProof.SetELetterThree
 import QED.ThreeLoopE.SetECtDensCont
 import QED.ThreeLoopE.SetECtDensOneInt
@@ -36,8 +37,7 @@ import QED.ThreeLoopE.SetEI1Pieces
 `isFormFactorPair_vertexSetE_pauli_limit_of_open` is (HE₆) for the counterterm density `ctDens`.
 Besides `e ≠ 0` and `0 < m`, its hypotheses are the statements that are not proved yet:
 
-* two relations between functions of two photon parameters: `RelMassA`, `RelMassB`
-  (`SetELetterOk.lean`);
+* `RelMassA` (`SetELetterOk.lean`): a relation between functions of two photon parameters;
 * `I1H7` to `I1H11`: the open pieces of the master `I₁`.
 
 The values of the letters and of the six lower functions are `closedVals.W`; all of them are proved.
@@ -53,8 +53,8 @@ open QED.ChainProof.SetECtProj QED.ThreeLoopE.SetEShp
 
 namespace QED.ChainProof.SetECrossMaj
 
-/-- **The hypotheses of the deduction**, from the two open relations. -/
-theorem letterIds_of_rel (mA : RelMassA) (mB : RelMassB) :
+/-- **The hypotheses of the deduction**, from the open relation. -/
+theorem letterIds_of_rel (mA : RelMassA) :
     LetterIds ctDens termB termG closedVals.W where
   famA := famA rfl
   famB := famB rfl
@@ -70,12 +70,12 @@ theorem letterIds_of_rel (mA : RelMassA) (mB : RelMassB) :
   lowJ₂ := lowJ₂_eq rfl
   lowY₂ := lowY₂_eq rfl
   lowA₂ := lowA₂_eq rfl
-  alg := letterAlg_of_mass mA mB
+  alg := letterAlg_of_mass mA relMassB
 
 /-- **(HE₆), conditional on the statements that are still open.** -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_open
     {WB1 : ℝ → ℝ → ℝ → ℝ} {WB3gt WB3lt : ℝ → ℝ} {bGt bLt : ℝ} (P₀ : Params)
-    (mA : RelMassA) (mB : RelMassB)
+    (mA : RelMassA)
     (i7 : I1H7 WB1) (i8 : I1H8 WB1 i1TabWB2) (i9 : I1H9 i1TabWB2 WB3gt WB3lt)
     (i10 : I1H10 i1TabWB2 i1TabCorr) (i11 : I1H11 WB3gt WB3lt bGt bLt i1TabCorr)
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
@@ -125,7 +125,7 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_open
                   (QED.ThreeLoop.a1SixSetE : ℂ)‖ < η := by
   exact isFormFactorPair_vertexSetE_pauli_limit_of_ct P₀ (isCtDensity_ctDens P₀ he)
     tendsto_ctDens_irrNearNeg (crossB_dom_of_sum crossSum_bg_dom
-      (crossEq_of_letters (letterIds_of_rel mA mB)))
+      (crossEq_of_letters (letterIds_of_rel mA)))
     (i1PInt_zero_of_open_pieces i7 i8 i9 i10 i11) he hm η hη
 
 end QED.ChainProof.SetECrossMaj
