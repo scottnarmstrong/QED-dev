@@ -146,7 +146,7 @@ theorem logTailR_eq_zero (h : Integrable (logTailR P Q)) : P = 0 ∧ Q = 0 := by
   · refine fp_poly_eq_zero (.inl rfl) (Ici_mem_atTop 0) ?_
     exact h.integrableOn.congr_fun (fun s hs => ite_eq_right (not_lt.2 hs)) measurableSet_Ici
 
-/-- The polynomials and the value do not depend on the choice of the decomposition. -/
+/-- The value does not depend on the choice of the decomposition. -/
 theorem HasFPR.unique (h : HasFPR H a) (h' : HasFPR H b) : a = b := by
   obtain ⟨P, Q, hi, rfl⟩ := h
   obtain ⟨P', Q', hi', rfl⟩ := h'
@@ -274,7 +274,8 @@ theorem logTailR_translate (P Q : ℝ[X]) (a : ℝ) :
     Integrable (fun s => logTailR P Q (s + a) - logTailR (P.comp (X + C a)) (Q.comp (X + C a)) s) ∧
     ∫ s, (logTailR P Q (s + a) - logTailR (P.comp (X + C a)) (Q.comp (X + C a)) s) =
       ∫ u in (0)..a, (Q - P).eval u := by
-  have hc : Continuous fun s => (Q - P).eval (s + a) := (Q - P).continuous.comp (continuous_add_const a)
+  have hc : Continuous fun s => (Q - P).eval (s + a) :=
+    (Q - P).continuous.comp (continuous_add_const a)
   rcases le_total 0 a with ha | ha
   · have e : (fun s => logTailR P Q (s + a) -
         logTailR (P.comp (X + C a)) (Q.comp (X + C a)) s) =

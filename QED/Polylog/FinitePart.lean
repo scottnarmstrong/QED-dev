@@ -19,7 +19,8 @@ All integrals are taken against `dx / x` on `(0, ∞)`, which is the measure `dl
 
 * `HasFP f c`: after subtraction of a polynomial in `log x` on `(0, 1)` and of another one on
   `[1, ∞)`, the function `f` is integrable, and the integral of the difference is `c`. The two
-  polynomials and the value `c` are determined by `f` (`HasFP.unique` in `FinitePartLog`).
+  polynomials and the value `c` are determined by `f` (`logTailR_eq_zero` and `HasFP.unique` in
+  `FinitePartLog`).
 * `FPable f`: such a `c` exists. This is the class "E + L¹".
 * `FP f`: the value `c`. It has a meaning only for `FPable f`.
 * `ClassE f`: logarithmic polynomials at `0` and at `∞`, up to a power of `x`.
