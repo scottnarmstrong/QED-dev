@@ -1,8 +1,10 @@
 # (HE6) track B: inventory for route K (decision D-67)
 
-Updated 2026-12-23 by packet `inventory2`, against `he6` at `9cb2687`. This replaces the first
-version (branch `he6-trackb`, base `9238001`). It is a document packet: no Lean was added and
-nothing was built. **(HE₆) is OPEN.**
+Updated 2026-12-23 by packet `inventory2`, against `he6` at `9cb2687`; the master status was updated
+to `f834811` (the only change between the two in `QED/ChainProof/`, the certificates, traces,
+bridges and these notes is in `HE6-STATUS.md`). This replaces the first version (branch
+`he6-trackb`, base `9238001`). It is a document packet: no Lean was added and nothing was built.
+**(HE₆) is OPEN.**
 
 **All per-family packets are on hold** (Scott) until `docs/campaign/SETE-RESIDUAL.md` exists and
 Scott releases them. That file is not on this branch. Nothing below is a proposal to start one.
@@ -32,9 +34,10 @@ A conditional Lean theorem is [L] with its hypotheses named. The checks made for
    variables. `FamilyFixedLink` does not contain `hmodel` or `hDR`.
 4. [C] The margin study (`SETE-E6P0.md`) finds margin at least 1 for all ten families after nested
    subtractions, with two extra repairs in f3h. The residual cancellation is not settled [O].
-5. [F] There is no d-dimensional named numerator, no scaleless completion over ℤ[d] (except that
-   f3j needs none), no concrete dimensionally regularized integrals for the family topologies, and
-   on `he6` no Lean identity between the d = 4 trace and a certificate target.
+5. [F] There is no d-dimensional named numerator, no scaleless completion over ℤ[d] (except that f3j
+   needs none), no concrete dimensionally regularized integrals for the full family topologies (only
+   f3c values on six lines, for the masters), and on `he6` no Lean identity between the d = 4 trace
+   and a certificate target.
 6. [F] Certificates are connected to the LR96 masters for f3c, f3h and f3j only, for abstract
    integral values.
 
@@ -1098,7 +1101,7 @@ So besides the ten `FamilyFixedLink`, (HE₆) needs [O]:
 | `hDR` | dr f − res f(unitDR) → the same fin f | DR integrals (P7), L4 |
 | `hres` | ∑ res f = 0 identically | `SETE-RESIDUAL` |
 | `hasm` | ∑ dr f = N · `setECombination` | L7 |
-| `hM` | the master expansions | `setEPhysicalMasters_expansions_of_open_inputs` takes six inputs; `h4` is since proved (`iteratedDeriv_one_i4PInt_zero`), five are open: `h1`, `h4'`, `h6`, `h7`, `h7'` |
+| `hM` | the master expansions | at `f834811` [L, not on this branch]: `tendsto_setECombination_physical_of_three` (`SetEMastersPhysicalRemaining.lean`), three open inputs: `i1PInt 0 = setELaurentI1 0`, the second coefficient of `i4PInt`, `deriv setEI7F 0 = setEI7F1` |
 
 No packet is recorded as owning `hmodel` and `hDR` (section 8).
 
@@ -1183,7 +1186,7 @@ are needed for f3j too.
 | P4 d = 4 traces | **on hold**; nothing on `he6`. [U] `he6-p4`, partial (f3h) |
 | P5 bridges | f3h **done** [L]: `f3h_bridge_of_den` (abstract values). Others **on hold**. [U] `he6-p5`: a, b, d, g, and a never built i |
 | P6 jet trace | **done** [L]: `SetEJetTrace*.lean` |
-| P7 DR integrals | **not started** as far as the repository shows; per-family. The f3c value function worker concerns the masters (`HE6-STATUS.md`) |
+| P7 DR integrals | per-family; **not started** for the family topologies, as far as the repository shows. At `f834811` [L] there are f3c values for the masters only, `f3cI6` and `f3cI7`, with `IBPHoldsAt` at labels nonpositive off six lines (`SetEF3cValDef.lean`) |
 | P8 level-1 split | **done** [L]: `SetESplit*.lean` |
 | P9 fixed-link glue | **merged part done** [L]: `SetEFixed{Family,Split,Cov,Tree,Ct,Link}.lean`; conditional on the ten statements and `SplitLink`. [U] `he6-p9`: `SetEFixedMain.lean`, `SetEFixedPhysical.lean` |
 | P10 counterterm numerators | offline part **done** [C]; Lean [U] `he6-p10` (`SetECtNum*.lean`) |
@@ -1249,6 +1252,3 @@ Reported, not resolved.
    1 − dm. `SETE-COUNTERTERMS.md` writes +μ·V1 with μ = δm − δ₂, δm apparently being the Lean entry
    of `Wick.vertexFactor` (δ₂ p̸ + δm m). Neither note states the relation between its dm and
    the other's δm. Signs not checked here.
-8. **Count of open master inputs.** The docstring and `HE6-STATUS.md` say six. The theorem
-   `tendsto_setECombination_physical_of_open_inputs` still takes `h4`, which
-   `iteratedDeriv_one_i4PInt_zero` now proves.
