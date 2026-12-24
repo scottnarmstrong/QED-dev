@@ -185,6 +185,35 @@ Exact integer checks with the polynomials and atoms of the exported files, on th
 * Controls (`ctrl.py`, 40 random choices per family): cone removed or doubled, ray changed by 1, one ray of a cone exchanged: the cover test fails every time. Every changed polynomial (replaced, monomial added or dropped) changes the ray tables. (a)-(d) alone miss some, for example f3i with a monomial added: 20 of 26 seen; there the fan is still fine for the changed polynomial.
 * The data need fewer cells than the fan has: 3310 (f3g), 6540 (f3i), 5895 (f3b), 1062 (f3j) different combinations of minimal monomials and signs. Not checked whether these cells are convex or easier for a tree.
 
+## Two-loop pieces: j2 of f2a, y2 of f2a, glued a2 (folder `two/`)
+
+All [C] exact, d a variable, unless marked [N]. Nothing was run in Lean. No Lean definition of these densities was found on origin/he6 (c443abe7); the reference is `m3/densities.txt` (f3b0b1e3) and, for a2, SETE-A2-GLUING section 2 with `a2_tables.txt`.
+
+| file | scale | variables | P / atoms / terms / monomials | rays / cones / simplices | order < 0 | radius | largest δ for \|d−4\| ≤ 1/4 (`margOK 1 4 ..`) |
+|---|---|---|---|---|---|---|---|
+| `j2a.json` | 2 | 5 | 16 / 13 / 13 / 358 | 58 / 406 / 624 | none | 1/3 | 1/44 |
+| `y2a.json` | 1 | 5 | 14 / 9 / 6 / 30 | 42 / 272 / 392 | none | 1/2 | 1/14 |
+| `a2.json` | 4 | 5 | 20 / 17 / 10 / 348 | 72 / 420 / 810 | none | 1/3 | 1/52 |
+| `a2a.json` (g^a alone) | 4 | 5 | 13 / 9 / 3 / 220 | 37 / 212 / 330 | none | 1/2 | 1/14 |
+| `a2b.json` (g^b − J×F alone, no φ) | 4 | 4 | 10 / 7 / 7 / 128 | 22 / 57 / 79 | none | 1/3 | 1/36 |
+
+- `check.py` (unchanged): all checks pass. (F), groups, literal `coneOK`: 0 failures. Cover: 0 problems. Cones in `cones_*.json`, format as for f3i.
+- **Constants.** data = scale × density. No factor depending on d. In a2 the factor 1/N(d), N = 8(d−1)(d−2), divides every table exactly and is inside the coefficients. The factor 1/2 of f2b (1/Γ(3)) is inside too.
+- The scale of `y2a` and `j2a` contains no 1/4 and no 1/8: j2 = (∫f2a + ∫f2b)/8, y2 = (∫f2a + ∫f2b)/4.
+- **Glued a2 fits the format as it is.** φ = 1/(1+a5)² is the atom 1/(1+a5), squared; 1 + a5 has positive coefficients. The different powers of the prefactors are the atoms a3/a5 and 1/a5. δ = a1 a4/(a1+a4) goes into U = (a0+a3)(a1+a4) + a1 a4.
+- Section 5 repairs R1–R3 of AUDIT-A2 concern the DR side only. They do not change A_d, so nothing here depends on them.
+- Sign of r01: densities.txt has r01 = −a4/U. The atom must be a4/U (sign in the coefficients). With −a4/U the class test compares −1/s with 1/s and (V) fails on 2 rays.
+
+**Bare terms against Lean.** f2aV0tTarget, f2aS0Target, f2aV0pTarget, f2bV0pTarget: every label coefficient agrees with the own trace table for all d (S: own table = 2 × Lean). The missing labels are scaleless; for f2a, f2b (V0p) they equal ctF2aV0Rem, ctF2bV0Rem at d = 4. Mean by N(−∂/∂α) on U^{−d/2}e^{−F/U}: term 1 of j2 = + mean; term 1 of y2 = −2 × mean of the completed f2aS0Target; Xa = 1 ×, Xb = 1/2 × mean / N(d). The scaleless labels at d ≠ 4 rest on the own trace alone.
+
+**Not checked:** the letters themselves (that A, B, C, D, E, Ins and the product J×F are the right subtractions). (V) does not see a common factor of a class: JF and JS doubled together would pass on the UV ray.
+
+**Controls.** Altered term by 0, 2, −1: found for every term. A single altered monomial is found by (V) if and only if it has order 0 on some ray (a changed atom power sometimes also otherwise); the identity programs found every alteration, including a factor (d−3), which cannot be seen at d = 4 alone.
+
+**Numbers [N].** `a2.json`/4 against the author's `dens.py` at 6 values of d (one complex), 24 points, term by term: relative difference below 1e−57.
+
+Programs in `two/src/`: exp2.py, a2.py (builders), ident.py, ident_a2.py, bare.py (identities), cone.py, coneok.py, ctrl_cone.py, info.py, vctrl.py, num_a2.py, ref.cpp. Start with `PYTHONPATH=../site` from `two/`.
+
 ---
 (older section, label form only)
 
