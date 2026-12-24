@@ -78,8 +78,8 @@ theorem pCfg1_le (hν : ∀ e, 1 ≤ ν e) (hf : ∀ f ∈ facts, f.Holds N)
     ∃ C : ℝ, 0 ≤ C ∧ ∀ β d, PReg (pAct X.L (pBas X.L b)) b β → ‖d - 4‖ ≤ 1 / 50 →
       Real.exp (∑ e, (ν e : ℝ) * Real.log (β e.castSucc)) * ‖(X.term TX N).val d β‖ ≤
         C * Real.exp (-∑ e : Fin 8, 1 / 400 * |Real.log (β e.castSucc)|) := by
-  simp only [pCfg1, pEval_eq, pEval9_eq, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true]
-    at h
+  simp only [pCfg1, pEval_eq, pEval9_eq, pEvalL_eq, pEvalK_eq, Bool.and_eq_true, decide_eq_true_eq,
+    List.all_eq_true] at h
   obtain ⟨⟨⟨hB, hR⟩, hT⟩, hr⟩ := h
   change pDet (pBas X.L b) ^ 2 = 1 at hB
   change pChk (pAct X.L (pBas X.L b)) X.e b _ = true at hR
@@ -131,8 +131,8 @@ theorem pCfg2_le (hν : ∀ e, 1 ≤ ν e) (hf : ∀ f ∈ facts, f.Holds N)
         Real.exp (∑ e, (ν e : ℝ) * Real.log (β e.castSucc)) *
           ‖(X.term TX N).val d β - (X'.term (Y :: TX) N).val d β‖ ≤
         C * Real.exp (-∑ e : Fin 8, 1 / 400 * |Real.log (β e.castSucc)|) := by
-  simp only [pCfg2, pEval_eq, pEval9_eq, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true]
-    at h
+  simp only [pCfg2, pEval_eq, pEval9_eq, pEvalL_eq, pEvalK_eq, Bool.and_eq_true, decide_eq_true_eq,
+    List.all_eq_true] at h
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hB, hR⟩, hR'⟩, hT⟩, hY⟩, hcap⟩, hD⟩, r1⟩, r2⟩, r3⟩, r4⟩ := h
   refine ⟨_, _, rfl, rfl, ?_⟩
   change pDet (pBas X'.L b) ^ 2 = 1 at hB

@@ -87,16 +87,29 @@ theorem pEval_eq {α : Type*} (M : Fin 3 → Fin 3 → ℤ) (f : (Fin 3 → Fin 
   [![false, false, true], ![false, true, false], ![false, true, true], ![true, false, false],
     ![true, false, true], ![true, true, false], ![true, true, true]]
 
+/-- A condition for three indices, written for evaluation. -/
+@[expose] def pAll (p : Fin 3 → Bool) : Bool := p 0 && (p 1 && p 2)
+
+theorem pAll_iff {p : Fin 3 → Bool} : pAll p = true ↔ ∀ r, p r = true := by
+  simp [pAll, Fin.forall_fin_succ]
+
 /-- The substitution `C = f.A⁻¹ B` is allowed for the fact `f` and the weights `v`. -/
 @[expose] def pFits (f : PFact) (C : Fin 3 → Fin 3 → ℤ) (v : Fin 3 → Bool) : Bool :=
-  decide (∀ a r, C a r = 0 ∨
-    if f.up then (if v r then 1 else 0) ≤ f.w a else f.w a ≤ if v r then 1 else 0)
+  pAll fun r => pAll fun a => if v r = f.up then
+    decide (C a r = 0) || (if f.up then Nat.ble 1 (f.w a) else Nat.beq (f.w a) 0) else
+      f.up || decide (C a r = 0) || Nat.ble (f.w a) 1
+
+theorem pFits_iff {f : PFact} {C : Fin 3 → Fin 3 → ℤ} {v : Fin 3 → Bool}
+    (h : pFits f C v = true) (a r : Fin 3) : C a r = 0 ∨
+      if f.up then (if v r then 1 else 0) ≤ f.w a else f.w a ≤ if v r then 1 else 0 := by
+  have := pAll_iff.1 (pAll_iff.1 h r) a
+  cases hu : f.up <;> cases hv : v r <;> simp_all
 
 /-- The facts in the momenta `B`. -/
 @[expose] def pFacts (facts : List PFact) (B : Fin 3 → Fin 3 → ℤ) :
     List (PFact × (Fin 3 → Fin 3 → ℤ)) :=
   facts.filterMap fun f => pEval (pMu (pInvZ f.A) B) fun C =>
-    if decide (∀ a r, pMu f.A C a r = B a r) then some (f, C) else none
+    if pAll (fun a => pAll fun r => decide (pMu f.A C a r = B a r)) then some (f, C) else none
 
 /-- The bounds from the first fact that fits, for each weight. -/
 @[expose] def pCons (l : List (PFact × (Fin 3 → Fin 3 → ℤ))) (up : Bool) : List PIneq :=
@@ -130,10 +143,11 @@ theorem pCons_holds {facts : List PFact} {B : Fin 3 → Fin 3 → ℤ} {N : MvPo
   split_ifs at h2 with h3
   simp only [Option.some.injEq, Prod.mk.injEq] at h2
   obtain ⟨rfl, rfl⟩ := h2
-  rw [decide_eq_true_eq] at h3
-  have hB : pMul f'.A (pMu (pInvZ f'.A) B) = B := by rw [pMul_eq]; funext a r; exact h3 a r
-  simp only [Bool.and_eq_true, beq_iff_eq, pFits, decide_eq_true_eq] at h1
+  have hB : pMul f'.A (pMu (pInvZ f'.A) B) = B := by
+    rw [pMul_eq]; funext a r; exact of_decide_eq_true (pAll_iff.1 (pAll_iff.1 h3 a) r)
+  simp only [Bool.and_eq_true, beq_iff_eq] at h1
   obtain ⟨hu, h1⟩ := h1
+  have h1 := pFits_iff h1
   rw [← hB] at hm
   have l9 : (pWtV true v).length = 9 := rfl
   cases up
@@ -295,6 +309,45 @@ theorem pEval9_eq {α : Type*} (L : Fin 9 → Fin 3 → ℤ) (f : (Fin 9 → Fin
 @[expose] def pBas (L : Fin 9 → Fin 3 → ℤ) (b : Fin 3 → Fin 9) : Fin 3 → Fin 3 → ℤ :=
   pInvZ fun r => L (b r)
 
+/-- An index, evaluated first. -/
+@[expose] def pIdx {α : Type*} (x : Fin 3) (g : Fin 3 → α) : α :=
+  if x = 0 then g 0 else if x = 1 then g 1 else g 2
+
+theorem pIdx_eq {α : Type*} (x : Fin 3) (g : Fin 3 → α) : pIdx x g = g x := by
+  fin_cases x <;> rfl
+
+/-- A kind, evaluated first. -/
+@[expose] def pKd {α : Type*} (x : PKind) (g : PKind → α) : α :=
+  match x with
+  | .free => g .free
+  | .electron => g .electron
+  | .damped => g .damped
+  | .kill => g .kill
+
+theorem pKd_eq {α : Type*} (x : PKind) (g : PKind → α) : pKd x g = g x := by cases x <;> rfl
+
+/-- The smallest chords of the lines, evaluated first. -/
+@[expose] def pEvalL {α : Type*} (l : Fin 8 → Fin 3) (f : (Fin 8 → Fin 3) → α) : α :=
+  pIdx (l 0) fun a => pIdx (l 1) fun b => pIdx (l 2) fun c => pIdx (l 3) fun d =>
+  pIdx (l 4) fun a' => pIdx (l 5) fun b' => pIdx (l 6) fun c' => pIdx (l 7) fun d' =>
+    f ![a, b, c, d, a', b', c', d']
+
+theorem pEvalL_eq {α : Type*} (l : Fin 8 → Fin 3) (f : (Fin 8 → Fin 3) → α) : pEvalL l f = f l := by
+  simp only [pEvalL, pIdx_eq]
+  congr 1
+  funext e; fin_cases e <;> rfl
+
+/-- The kinds of the lines, evaluated first. -/
+@[expose] def pEvalK {α : Type*} (l : Fin 8 → PKind) (f : (Fin 8 → PKind) → α) : α :=
+  pKd (l 0) fun a => pKd (l 1) fun b => pKd (l 2) fun c => pKd (l 3) fun d =>
+  pKd (l 4) fun a' => pKd (l 5) fun b' => pKd (l 6) fun c' => pKd (l 7) fun d' =>
+    f ![a, b, c, d, a', b', c', d']
+
+theorem pEvalK_eq {α : Type*} (l : Fin 8 → PKind) (f : (Fin 8 → PKind) → α) : pEvalK l f = f l := by
+  simp only [pEvalK, pKd_eq]
+  congr 1
+  funext e; fin_cases e <;> rfl
+
 /-- The conditions for one term in the momenta `B`. -/
 @[expose] def pChk (M : Fin 9 → Fin 3 → ℤ) (e : Fin 9 → ℤ) (b : Fin 3 → Fin 9)
     (R : Fin 3 → Fin 3 → ℤ) : Bool :=
@@ -305,12 +358,13 @@ theorem pEval9_eq {α : Type*} (L : Fin 9 → Fin 3 → ℤ) (f : (Fin 9 → Fin
 @[expose] def pCfg1 (ν : Fin 8 → ℕ) (facts : List PFact) (n : ℕ) (X : PLine) (TX : List PBlk)
     (b : Fin 3 → Fin 9) : Bool :=
   pEval (pBas X.L b) fun B => pEval9 (pAct X.L B) fun M =>
+  pEvalL (pLev M) fun lv => pEvalK (pKind M X.e X.dm b) fun k =>
   let l := pFacts facts B
   let K := pCons l true
   decide (pDet B ^ 2 = 1) && pEval (pBas M b) (fun R => pChk M X.e b R) &&
   (TX.all fun Y => pBlkOk Y B && pCap K (pInn Y.J B) Y.n) &&
   pRays (pCand (pCd n) K (pCons l.reverse false) (TX.flatMap fun Y => pTops (pInn Y.J B) Y.n))
-    ν (pKind M X.e X.dm b) (pLev M) (fun _ => false) false 0 0
+    ν k lv (fun _ => false) false 0 0
 
 /-- The chords `r` with `p r`, the largest index. -/
 @[expose] def pLast (p : Fin 3 → Bool) : Fin 3 := if p 2 then 2 else if p 1 then 1 else 0
@@ -331,6 +385,8 @@ theorem pEval9_eq {α : Type*} (L : Fin 9 → Fin 3 → ℤ) (f : (Fin 9 → Fin
     (Y : PBlk) (cr : Fin 3 → Bool) (b : Fin 3 → Fin 9) : Bool :=
   pEval (pBas X'.L b) fun B => pEval9 (pAct X.L B) fun M =>
   pEval9 (pAct X'.L B) fun M' =>
+  pEvalL (pLev M) fun lv => pEvalK (pKind M X.e X.dm b) fun k =>
+  pEvalL (pLev M') fun lv' => pEvalK (pKind M' X'.e X'.dm b) fun k' =>
   let l := pFacts facts B
   let K := pCons l true
   let Lo := pCons l.reverse false
@@ -338,14 +394,13 @@ theorem pEval9_eq {α : Type*} (L : Fin 9 → Fin 3 → ℤ) (f : (Fin 9 → Fin
   let U := TX.flatMap fun Y => pTops (pInn Y.J B) Y.n
   let o := pLast (pOut M M' I)
   let i := pFst (pIns M M' I)
-  let k := pKind M X.e X.dm b
   decide (pDet B ^ 2 = 1) && pEval (pBas M b) (fun R => pChk M X.e b R) &&
   pEval (pBas M' b) (fun R => pChk M' X'.e b R) &&
   (TX.all fun Y => pBlkOk Y B && pCap K (pInn Y.J B) Y.n) && pBlkOk Y B && pCap K I Y.n &&
   pDiffOk M M' X.e X'.e X.dm X'.dm I (pOut M M' I) o i &&
-  pRays (pCand (pCd n) K Lo U) ν k (pLev M) cr true o i &&
-  pRays (pCand (pCd n) K Lo (pTops I Y.n ++ U)) ν (pKind M' X'.e X'.dm b) (pLev M') cr true o i &&
-  pRays (pCand (pCd n) K Lo (pLows I Y.n ++ U)) ν k (pLev M) cr false o i &&
-  pRays (pCand (pCd n) K Lo (((pMnW I).map Neg.neg, -1) :: U)) ν k (pLev M) cr false o i
+  pRays (pCand (pCd n) K Lo U) ν k lv cr true o i &&
+  pRays (pCand (pCd n) K Lo (pTops I Y.n ++ U)) ν k' lv' cr true o i &&
+  pRays (pCand (pCd n) K Lo (pLows I Y.n ++ U)) ν k lv cr false o i &&
+  pRays (pCand (pCd n) K Lo (((pMnW I).map Neg.neg, -1) :: U)) ν k lv cr false o i
 
 end QED.ThreeLoopE.SetEPC
