@@ -12,7 +12,7 @@ public import QED.ThreeLoopE.SetEF3gDatNum
 
 @[expose] public section
 
-namespace QED.ThreeLoopE.SetEF3g.R
+namespace QED.ThreeLoopE.SetEF3g.R.Bare
 
 open SetEGauss QED.ChainProof.SetDModel
 
@@ -28,7 +28,7 @@ def tabP : List (ℕ × DomPoly) := [(6, [(domVar 3, 2)]), (15, [(domVar 3, 2), 
 def us : List (ℕ × ℕ) := [(8, 0), (7, 0), (5, 0), (2, 0), (6, 0), (4, 0), (1, 0), (3, 0), (0, 0)]
 
 /-- The order of the denominators in the expansion. -/
-def vs : List (ℕ × ℕ) := [(5, 0), (8, 0), (7, 0), (4, 0), (6, 0), (3, 0), (1, 0), (2, 0), (0, 0)]
+def evs : List (ℕ × ℕ) := [(5, 0), (8, 0), (7, 0), (4, 0), (6, 0), (3, 0), (1, 0), (2, 0), (0, 0)]
 
 /-- The old loop momenta in the new ones. -/
 def bas : Fin 3 → Fin 3 → ℤ := ![![1, 0, 0], ![0, 1, 0], ![-1, -1, 1]]
@@ -41,11 +41,11 @@ def dens : List DomPoly := eDensS fgLine fgExt bas shi
 
 theorem deg : lDeg 6 fgLabels intg = true := by decide +kernel
 
-theorem e_0 : eOK dens fgLiftSign fgNuL fgLabels vs intg 0 = true := by decide +kernel
-theorem e_1 : eOK dens fgLiftSign fgNuL fgLabels vs intg 1 = true := by decide +kernel
-theorem e_2 : eOK dens fgLiftSign fgNuL fgLabels vs intg 2 = true := by decide +kernel
-theorem e_3 : eOK dens fgLiftSign fgNuL fgLabels vs intg 3 = true := by decide +kernel
-theorem e_4 : eOK dens fgLiftSign fgNuL fgLabels vs intg 4 = true := by decide +kernel
-theorem e_5 : eOK dens fgLiftSign fgNuL fgLabels vs intg 5 = true := by decide +kernel
+theorem e_0 : eOK dens fgLiftSign fgNuL fgLabels evs intg 0 = true := by decide +kernel
+theorem e_1 : eOK dens fgLiftSign fgNuL fgLabels evs intg 1 = true := by decide +kernel
+theorem e_2 : eOK dens fgLiftSign fgNuL fgLabels evs intg 2 = true := by decide +kernel
+theorem e_3 : eOK dens fgLiftSign fgNuL fgLabels evs intg 3 = true := by decide +kernel
+theorem e_4 : eOK dens fgLiftSign fgNuL fgLabels evs intg 4 = true := by decide +kernel
+theorem e_5 : eOK dens fgLiftSign fgNuL fgLabels evs intg 5 = true := by decide +kernel
 
-end QED.ThreeLoopE.SetEF3g.R
+end QED.ThreeLoopE.SetEF3g.R.Bare

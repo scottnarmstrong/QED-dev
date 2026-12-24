@@ -22,7 +22,7 @@ trusted: the kernel checks these relations.
 
 @[expose] public section
 
-namespace QED.ThreeLoopE.SetEF3g.R
+namespace QED.ThreeLoopE.SetEF3g.R.Bare
 
 open ThmR ThmR.El
 
@@ -45,4 +45,4 @@ run_cmd do
     mulO [(V 3, 1), (V 4, -1), (V 6, 1)]] [3, 4, 6] u
   addLit `nS (num 4 [(0, 0), (0, 0), (0, 0), (6, 2), (15, 2), (0, 0), (16, 2), (0, 0), (0, 0)] u)
 
-end QED.ThreeLoopE.SetEF3g.R
+end QED.ThreeLoopE.SetEF3g.R.Bare

@@ -12,10 +12,10 @@ public import QED.ThreeLoopE.SetEF3gDatM3
 
 public section
 
-namespace QED.ThreeLoopE.SetEF3g.R
+namespace QED.ThreeLoopE.SetEF3g.R.Bare
 
 open SetEGauss
 
 theorem m_28 : mOKP us tab tabP 4 intg_28 (nB_28 ++ nS) = true := by decide +kernel
 
-end QED.ThreeLoopE.SetEF3g.R
+end QED.ThreeLoopE.SetEF3g.R.Bare

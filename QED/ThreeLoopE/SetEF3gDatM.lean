@@ -15,7 +15,7 @@ public import QED.ThreeLoopE.SetEF3gDatM4
 
 @[expose] public section
 
-namespace QED.ThreeLoopE.SetEF3g.R
+namespace QED.ThreeLoopE.SetEF3g.R.Bare
 
 open SetEGauss
 
@@ -45,4 +45,4 @@ noncomputable def parts : List (QED.ChainProof.SetDModel.DomPoly × NumL) :=
 
 theorem m_last : mOKP us tab tabP 4 lastI (lastN ++ nS) = true := m_28
 
-end QED.ThreeLoopE.SetEF3g.R
+end QED.ThreeLoopE.SetEF3g.R.Bare

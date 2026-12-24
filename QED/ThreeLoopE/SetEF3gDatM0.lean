@@ -11,7 +11,7 @@ public import QED.ThreeLoopE.SetEF3gDatTab
 
 public section
 
-namespace QED.ThreeLoopE.SetEF3g.R
+namespace QED.ThreeLoopE.SetEF3g.R.Bare
 
 open SetEGauss
 
@@ -23,4 +23,4 @@ theorem m_4 : mOK us tab 4 intg_4 nB_4 = true := by decide +kernel
 theorem m_5 : mOK us tab 4 intg_5 nB_5 = true := by decide +kernel
 theorem m_6 : mOK us tab 4 intg_6 nB_6 = true := by decide +kernel
 
-end QED.ThreeLoopE.SetEF3g.R
+end QED.ThreeLoopE.SetEF3g.R.Bare
