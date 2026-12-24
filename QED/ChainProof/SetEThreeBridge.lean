@@ -8,6 +8,7 @@ module
 public import QED.ChainProof.SetEThreeConst
 public import QED.ThreeLoopE.SetEF3cLift
 public import QED.ThreeLoopE.SetEF3cSharpLimit
+import Mathlib.Tactic.FinCases
 
 /-!
 # The density of the link of f3c is the bare density
@@ -27,6 +28,11 @@ namespace QED.ChainProof.SetEThree
 
 /-- The weight of f3c: the Schwinger powers, without a coefficient. -/
 noncomputable def cW (α : Fin 8 → ℝ) : ℂ := ∏ i, (α i : ℂ) ^ (cNu i - 1)
+
+/-- The parametrization of f3c takes values in the domain of the Gaussian integral. -/
+theorem cExtend_mem {α : Fin 8 → ℝ} (hα : α ∈ cOrth) : cExtend α ∈ gaussDom :=
+  mem_gaussDom (fun i => by fin_cases i <;> first | exact (hα _).le | exact le_rfl)
+    fun c => by fin_cases c <;> exact hα _
 
 theorem gMat_lineCo_two (β : Fin 9 → ℝ) : gMat (lineCo 2) β = gMat cLine β := by
   have h : ∀ i a b, lineCo 2 i a * lineCo 2 i b = cLine i a * cLine i b := by decide
