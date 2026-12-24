@@ -41330,7 +41330,7 @@
         "module": "QED.Provider.ThreeLoop.VertexSetDPauliLimit",
         "export": "QED.Provider.ThreeLoop.isFormFactorPair_vertexSetD_pauli_limit"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "e97aaec0e355f043c52ab961f4a294743bb53f450994361a84647a9988650acc",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {

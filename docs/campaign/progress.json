@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "history": [
     {
       "date": "2026-11-07",
@@ -797,6 +797,10 @@
     {
       "date": "2026-12-23",
       "change": "Record of progress; no milestone done. Set (d): the masters I2, I3, I5, I12 and the master identification D8 are proved; the model link is proved at fixed regulators, in the photon limit and as far as the dimension-4 merged integral; open are its domination and identification (D9), the heavy-loop decay and the assembly of (HD6). Total: (H6) is proved conditionally on (HD6) and (HE6) (QED/TotalProof/Assembly.lean), so L3.ASSEMBLY moves to in_progress. Three draft anchors remain: (HD6), (HE6), (H6)."
+    },
+    {
+      "date": "2026-12-24",
+      "change": "Set (d): the headline (HD6) sealed (D-69; independent proof audit and independent seal audit, no blocker), so L3.SETD is done. D-68: route K for set (e) amended and the f3j pilot released (domination only). Two draft anchors remain: (HE6) and (H6)."
     }
   ],
   "tracks": [
@@ -932,7 +936,7 @@
         {
           "id": "L3.SETD",
           "title": "Set (d): light-by-light scattering, 6 diagrams",
-          "status": "in_progress",
+          "status": "done",
           "evidence": [
             "QED/Frozen/ThreeLoop/VertexSetDPauliLimit.lean",
             "QED/Frozen/ThreeLoop/A1SixSetDBounds.lean",
@@ -940,8 +944,11 @@
             "QED/ChainProof/SetDFixedLink.lean",
             "QED/ChainProof/SetDModelFinal.lean",
             "QED/ChainProof/SetDHeadline.lean",
-            "docs/campaign/HD6-AUDIT.md"
-          ]
+            "docs/campaign/HD6-AUDIT.md",
+            "QED/Provider/ThreeLoop/VertexSetDPauliLimit.lean",
+            "docs/campaign/DECISIONS.md"
+          ],
+          "validation": "docs/campaign/STATUS.md"
         },
         {
           "id": "L3.SETE",

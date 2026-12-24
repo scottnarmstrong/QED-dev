@@ -144,10 +144,10 @@
   },
   {
    "set": "d",
-   "item": "model link for set (d): complete and audited (2026-12-24, QED/ChainProof/SetDHeadline.lean); open: author approval, sealing and the seal checks (earlier link sessions are counted in the set (e) and total link row)",
-   "spent": 4,
-   "lo": 1,
-   "hi": 2
+   "item": "model link for set (d): complete; (HD6) sealed (D-69) (earlier link sessions are counted in the set (e) and total link row)",
+   "spent": 5,
+   "lo": 0,
+   "hi": 0
   },
   {
    "set": "e",
@@ -227,7 +227,7 @@
   "d": {
    "name": "the light-by-light diagrams",
    "diagrams": 6,
-   "note": ": their exact Lean statements are frozen, four of their five goals are proved and sealed, all their master integrals are proved equal to their published values, and the link back to the model is partly proved",
+   "note": "",
    "verb": "are"
   },
   "e": {
