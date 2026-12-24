@@ -244,4 +244,55 @@ theorem p1_corr (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu 
   simp (disch := positivity) only [mwordInf_singleton, log_div, log_mul, log_pow]
   ring
 
+/-- **The pair `i = 1`.** The `t` integral of `y₂ T(11,10;1) / (2 δ β²)` in the chart is a sum of
+words in `u` glued at the roots; behind `u_d` it is a principal value, and no `π ^ 2` occurs. -/
+theorem p1_value (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hD : D ≠ 0)
+    (hu : 0 < u) (hZ : u ∉ p1Z h D k) :
+    HasPVFP (fun t => let y := i1UChart (h / (D + k)) ((h + D) / k) t u;
+      t * (t * (1 + t) ^ 2 * (y 2 / (2 * (i1J3Alpha y - i1J3Beta y)) *
+        (i1J3T y 11 10 1 / i1J3Beta y ^ 2)))) |lkTd u h D k|
+      (p1Words.map fun w => -p1Coef h D k w * (lkPf u h D k 0 * p1V h D k u (1 :: w) +
+        lkPf u h D k 1 * p1V h D k u (5 :: w) -
+        (lkPf u h D k 0 + lkPf u h D k 1) * p1V h D k u (4 :: w) + lkPf u h D k 2 *
+          if w = [] then (lkTb h D)⁻¹ else (p1V h D k u w - p1V h D k u (4 :: w.tail)) /
+            (lkTb h D - (p1Rat h D k (w.headD 0)).val u))).sum := by
+  have hQ := lkQ_pos hh hH hG
+  have hne : u ≠ h * (h + D) / ((D + k) * k) ∧ u ≠ 1 ∧ u ≠ h * k / ((h + D) * (D + k)) ∧
+      u ≠ -(D * h / ((h + D) * (D + k))) := by simpa [p1Z, hu] using hZ
+  have hd : h * (h + D) - u * (D + k) * k ≠ 0 := fun e => hne.1 (by
+    rw [eq_div_iff (by positivity)]; linarith)
+  have c1 : (p1Rat h D k 1).val u = 1 := by sl_unfold [p1Rat]
+  have c4 : (p1Rat h D k 4).val u = lkTb h D := by sl_unfold [p1Rat, lkTb]
+  have c5 : (p1Rat h D k 5).val u = lkTd u h D k := by
+    rw [lkTd]; sl_unfold [p1Rat]; congr 1; ring
+  have p4 : 0 < lkTb h D := by unfold lkTb; positivity
+  have hc : lkTd u h D k ≠ 0 := div_ne_zero (by positivity) hd
+  have H := term_value (T := p1Tab) (c := fun i => (p1Rat h D k i).val) (d := 5) (e := 1) (m := 4)
+    (y := u) (fun w hw => p1_fib hh hH hG hk hD hu hZ hw) (lkPf u h D k 0) (lkPf u h D k 1)
+    (-(lkPf u h D k 0 + lkPf u h D k 1)) (lkPf u h D k 2) (fun w => -p1Coef h D k w) p1Words
+    (by unfold PvOk; decide) (fun i hi h5 => ?_) (c5 ▸ hc) c1 (by decide) (c4 ▸ p4) (by decide)
+    ?_ (fun hn => c5 ▸ p1_corr hh hH hG hk hu (by simpa [c5] using hn))
+  · simp only [c4, c5] at H
+    convert H.congr (b := 0) (abs_pos.2 hc) fun t ht hne _ => ?_ using 1
+    · exact congrArg List.sum (List.map_congr_left fun w _ => by ring)
+    · have h0 : t + lkTd u h D k ≠ 0 := fun h => hne (by
+        rw [← abs_neg, ← eq_neg_of_add_eq_zero_left h, abs_of_pos ht])
+      have e := lk_pf hu hh hD hH hG hk hd ht h0
+        (-i1J3T (i1UChart (h / (D + k)) ((h + D) / k) t u) 11 10 1)
+      simp only [neg_div, mul_neg, neg_neg] at e
+      exact (congrArg (t * ·) e).trans (by
+        rw [p1_words hh hH hG hk hu ht]
+        simp only [p1Words, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; ring)
+  · simp only [p1Tab, List.length_cons, List.length_nil] at hi
+    interval_cases i <;> first | exact absurd rfl h5 | (sl_unfold [p1Rat]; positivity)
+  · have e0 : ∀ w ∈ p1Words, ∀ x ∈ w.head?, x = 1 ∨ x = 2 ∨ x = 3 ∨ x = 6 ∨ x = 7 := by decide
+    intro w hw x hx
+    rw [c4]
+    rcases e0 w hw x hx with rfl | rfl | rfl | rfl | rfl <;> sl_unfold [p1Rat, lkTb] <;> intro e
+    · exact hD (by field_simp at e; linarith)
+    · field_simp at e; linarith
+    · field_simp at e; simp only [lkQ] at e; nlinarith
+    · exact hne.2.2.2 (by field_simp at e ⊢; first | linear_combination e | linear_combination -e)
+    · exact hne.2.2.1 (by field_simp at e ⊢; first | linear_combination e | linear_combination -e)
+
 end QED.ThreeLoopE
