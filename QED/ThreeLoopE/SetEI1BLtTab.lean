@@ -22,7 +22,7 @@ derivatives in `g` uses their derivatives and their limits for `g → 0`.
 
 open QED.Polylog QED.Polylog.MwordPacked
 
-namespace QED.ThreeLoopE
+namespace QED.ThreeLoopE.H9Lt
 
 /-- The moving words of the `s` step in the chart `lt`: derivatives and limits. -/
 def i1BLtW : Table := (.node 10241 .nil (.cons 2 1 0 .nil) (.node 10496001 .nil (.cons 7 1 0 .nil)
@@ -429,6 +429,6 @@ theorem i1BLtW_rows_127 : Table.rowsOk i1BLtT i1BLtG i1BLtW i1BLtA i1BLtW_127 = 
 
 theorem i1BLtW_letters : Table.lettersOk i1BLtT i1BLtW = true := by decide +kernel
 
-end QED.ThreeLoopE
+end QED.ThreeLoopE.H9Lt
 
 end

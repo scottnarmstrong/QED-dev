@@ -23,7 +23,7 @@ The letters `i1WB2SLt g` are `g ^ (-2)` times a quotient of polynomials with the
 
 open Set Real Filter QED.Polylog QED.Polylog.MwordPacked
 
-namespace QED.ThreeLoopE
+namespace QED.ThreeLoopE.H9Lt
 
 /-- Products of the words `[0, 9]`, `[0, 9, 9]` (rows `1`, `2` of `i1BLtW`) with the values
 `1, ζ(2), ζ(3), ζ(2)²`. -/
@@ -161,6 +161,6 @@ theorem i1BLt_family (B : ℝ) : MwordFamily i1BLtT B 0 i1BLtC i1BLtC' i1BKerX i
       field_simp
   atom := by simp [i1BLtT]
 
-end QED.ThreeLoopE
+end QED.ThreeLoopE.H9Lt
 
 end

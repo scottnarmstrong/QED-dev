@@ -18,7 +18,7 @@ equal to words in `g`, by the check of derivatives.
 
 open QED.Polylog QED.Polylog.MwordPacked
 
-namespace QED.ThreeLoopE
+namespace QED.ThreeLoopE.H9Lt
 
 /-- Input, a part. -/
 def i1BLt1E_38 : Sum := (.cons 24024973312 0 24 (.cons 31037849600 0 6 (.cons 30584864768 0 6
@@ -1200,6 +1200,6 @@ theorem i1BLt1_branch4 : along i1BLtW [4] i1BLt1E (fun E => check i1BLtW 5 E .ni
   true := by
   decide +kernel
 
-end QED.ThreeLoopE
+end QED.ThreeLoopE.H9Lt
 
 end
