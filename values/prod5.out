@@ -1,0 +1,6 @@
+integ4 S_c.txt 25 302 1e13 .5 .7 : value 364.528216 +- 0.470012 (MC 0.528657) largest/total-share 1.50e-05 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 2.94e-04
+integ4 S_c.txt 25 301 1e13 .5 .7 : value 364.949994 +- 0.499106 (MC 0.529407) largest/total-share 1.50e-05 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 2.93e-04
+integ4 S_d.txt 25 302 1e13 .5 .7 : value -228.283463 +- 0.506394 (MC 0.531020) largest/total-share 2.34e-04 zeroed 2.98e-08 of points, their |w| sum 2.15e-41 dd-share 2.05e-03
+integ4 S_d.txt 25 301 1e13 .5 .7 : value -228.493316 +- 0.630692 (MC 0.527705) largest/total-share 1.28e-04 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 2.05e-03
+integ4 S_f.txt 25 301 1e13 .5 .7 : value -228.421906 +- 0.468801 (MC 0.526519) largest/total-share 1.26e-04 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 2.00e-03
+integ4 S_f.txt 25 302 1e13 .5 .7 : value -229.580916 +- 0.539746 (MC 0.533806) largest/total-share 1.60e-04 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 2.01e-03

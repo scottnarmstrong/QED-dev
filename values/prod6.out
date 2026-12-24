@@ -1,0 +1,12 @@
+integ4 S_b.txt 25 401 1e13 .5 .7 : value -63.852193 +- 1.051084 (MC 1.062573) largest/total-share 1.81e-03 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 6.57e-03
+integ4 S_b.txt 25 402 1e13 .5 .7 : value -63.053281 +- 1.190263 (MC 1.123330) largest/total-share 3.29e-03 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 6.57e-03
+integ4 S_b.txt 25 404 1e13 .5 .7 : value -61.683914 +- 1.247657 (MC 1.088233) largest/total-share 2.40e-03 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 6.58e-03
+integ4 S_b.txt 25 403 1e13 .5 .7 : value -63.710670 +- 1.107030 (MC 1.077302) largest/total-share 1.94e-03 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 6.56e-03
+integ4 S_e.txt 25 401 1e13 .5 .7 : value -63.782651 +- 1.201044 (MC 1.081026) largest/total-share 3.04e-03 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 6.56e-03
+integ4 S_e.txt 25 402 1e13 .5 .7 : value -64.807217 +- 1.452889 (MC 1.203771) largest/total-share 8.23e-03 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 6.55e-03
+integ4 S_e.txt 25 404 1e13 .5 .7 : value -63.601372 +- 1.043252 (MC 1.092175) largest/total-share 2.91e-03 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 6.57e-03
+integ4 S_e.txt 25 403 1e13 .5 .7 : value -63.508375 +- 1.116053 (MC 1.051030) largest/total-share 1.39e-03 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 6.56e-03
+integ4 S_a.txt 25 404 1e13 .5 .7 : value -132.197108 +- 1.440410 (MC 1.231372) largest/total-share 5.69e-04 zeroed 5.96e-08 of points, their |w| sum 1.20e-27 dd-share 3.52e-03
+integ4 S_a.txt 25 401 1e13 .5 .7 : value -129.876156 +- 1.283686 (MC 1.230548) largest/total-share 5.07e-04 zeroed 8.94e-08 of points, their |w| sum 5.44e-32 dd-share 3.52e-03
+integ4 S_a.txt 25 402 1e13 .5 .7 : value -129.952405 +- 1.270182 (MC 1.220042) largest/total-share 5.40e-04 zeroed 0.00e+00 of points, their |w| sum 0.00e+00 dd-share 3.52e-03
+integ4 S_a.txt 25 403 1e13 .5 .7 : value -130.547892 +- 1.308355 (MC 1.236621) largest/total-share 5.23e-04 zeroed 5.96e-08 of points, their |w| sum 3.08e-36 dd-share 3.51e-03

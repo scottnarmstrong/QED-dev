@@ -1,0 +1,6 @@
+integ4 S_c.txt 25 301 1e13 .5 .7
+integ4 S_c.txt 25 302 1e13 .5 .7
+integ4 S_d.txt 25 301 1e13 .5 .7
+integ4 S_d.txt 25 302 1e13 .5 .7
+integ4 S_f.txt 25 301 1e13 .5 .7
+integ4 S_f.txt 25 302 1e13 .5 .7

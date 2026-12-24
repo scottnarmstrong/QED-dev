@@ -1,0 +1,12 @@
+integ4 S_b.txt 25 401 1e13 .5 .7
+integ4 S_b.txt 25 402 1e13 .5 .7
+integ4 S_b.txt 25 403 1e13 .5 .7
+integ4 S_b.txt 25 404 1e13 .5 .7
+integ4 S_e.txt 25 401 1e13 .5 .7
+integ4 S_e.txt 25 402 1e13 .5 .7
+integ4 S_e.txt 25 403 1e13 .5 .7
+integ4 S_e.txt 25 404 1e13 .5 .7
+integ4 S_a.txt 25 401 1e13 .5 .7
+integ4 S_a.txt 25 402 1e13 .5 .7
+integ4 S_a.txt 25 403 1e13 .5 .7
+integ4 S_a.txt 25 404 1e13 .5 .7
