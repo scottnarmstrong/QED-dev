@@ -153,11 +153,11 @@ def Data.margOK (S : Data) (p q a b : ℕ) (r : Ray) : Bool :=
 /-- Sizes, positive coefficients, and range of all indices. -/
 def Data.wfOK (S : Data) (n : ℕ) : Bool :=
   (S.nu.length == n) && (S.nu.all fun a => decide (1 ≤ a)) &&
-    (S.P.all fun p => p.all fun m => decide (0 < m.2)) && S.terms.all fun X =>
+    (S.P.all fun p => p.all fun m => decide (0 < m.2)) && decide (0 < S.P.length) &&
+    (S.atoms.all fun a => decide (a.2 < S.P.length)) && S.terms.all fun X =>
       decide (X.u < S.P.length) &&
       (X.ex.all fun e => decide (e.1 < S.P.length) && decide (e.2 < S.P.length)) &&
-      X.num.all fun m => m.2.all fun p =>
-        decide (p.1 < S.atoms.length) && decide ((S.at p.1).2 < S.P.length)
+      X.num.all fun m => m.2.all fun p => decide (p.1 < S.atoms.length)
 
 /-! ### Cones -/
 
