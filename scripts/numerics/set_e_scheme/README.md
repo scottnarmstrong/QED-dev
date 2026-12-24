@@ -4,7 +4,8 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 
 | file | content |
 |---|---|
-| `ROUTE-draft4.md` | written proof, draft 4, **current**: definitions (sections 1, 2), Proposition I (3a), margin table (5), the defect E and the true mass insertion (6a), cost of the pilots' damping (6b), gaps (7), answers to the audit (10) |
+| `ROUTE-draft5.md` | written proof, draft 5, **current**: draft 4 with the repairs from a second audit (sections 6b, 10). Its script names refer to files that are not in the repository |
+| `ROUTE-draft4.md` | written proof, draft 4: definitions (sections 1, 2), Proposition I (3a), margin table (5), the defect E and the true mass insertion (6a), cost of the pilots' damping (6b), gaps (7), answers to the audit (10) |
 | `ROUTE-draft3.md` | draft 3, superseded, kept for reference |
 | `ROUTE-B.md` | the infrared step and the deduction; list of all soft terms and of the missing inputs |
 | `sharp_margins.py` | ray margins with sharp damping, on top of the engine of `origin/set-e-study-scripts` |
