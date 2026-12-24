@@ -5,6 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
+public import QED.DimReg.IrrDim
 public import QED.ThreeLoopE.SetECtMasters
 public import QED.ThreeLoopE.SetEMastersPhysical
 public import QED.ThreeLoopE.SetECertF1aV0p
@@ -93,6 +94,10 @@ private theorem ctL_ne {d : ℂ} (hd : Irr d) : Poly.eval d ctL1 ≠ 0 ∧ Poly.
 private noncomputable def ctP (M : LinComb) (H : Poly) (i : ℕ) : Poly :=
   Poly.mul (M.getD i ([], [])).2 H
 
+/-- The three numerators of a two-loop target. -/
+private noncomputable def ctTwo (M M' : LinComb) (H H' : Poly) : Poly × Poly × Poly :=
+  (Poly.add (ctP M H 0) (ctP M' H' 1), Poly.add (ctP M H 1) (ctP M' H' 0), ctP M H 2)
+
 /-- One master value over the common denominator. -/
 private theorem ct_term {d : ℂ} {p q H L : Poly}
     (hc : Poly.isZero (Poly.add (Poly.mul q H) (Poly.neg L)) = true) (hL : Poly.eval d L ≠ 0) :
@@ -118,7 +123,8 @@ private theorem ct_one {d : ℂ} (hd : Irr d) {T M : LinComb} {q : Poly} (H : Po
     ring
 
 /-- A two-loop target of `f2a` and `f2b` over the common denominator. -/
-private theorem ct_two {d : ℂ} (hd : Irr d) {T M T' M' : LinComb} {q q' : Poly} (H H' : Poly)
+private theorem ct_two {d : ℂ} (hd : Irr d) {T M T' M' : LinComb} {q q' H H' : Poly}
+    {Y : Poly × Poly × Poly} (hY : Y = ctTwo M M' H H')
     (h : Poly.eval d q ≠ 0 → setETargetValue f2a T f2aVal d =
       (M.map fun m => Poly.eval d m.2 / Poly.eval d q * f2aVal (toVec f2a.nProp m.1) d).sum)
     (h' : Poly.eval d q' ≠ 0 → setETargetValue f2b T' f2bVal d =
@@ -128,9 +134,10 @@ private theorem ct_two {d : ℂ} (hd : Irr d) {T M T' M' : LinComb} {q q' : Poly
     (hc : Poly.isZero (Poly.add (Poly.mul q H) (Poly.neg ctL2)) = true)
     (hc' : Poly.isZero (Poly.add (Poly.mul q' H') (Poly.neg ctL2)) = true) :
     setETargetValue f2a T f2aVal d + setETargetValue f2b T' f2bVal d =
-      ((Poly.eval d (ctP M H 0) + Poly.eval d (ctP M' H' 1)) * ctTTFacet.one d
-        - (Poly.eval d (ctP M H 1) + Poly.eval d (ctP M' H' 0)) * ctS0Facet.one d
-        - Poly.eval d (ctP M H 2) * ctS3Facet.one d) / Poly.eval d ctL2 := by
+      (Poly.eval d Y.1 * ctTTFacet.one d
+        - Poly.eval d Y.2.1 * ctS0Facet.one d
+        - Poly.eval d Y.2.2 * ctS3Facet.one d) / Poly.eval d ctL2 := by
+  subst hY
   have hL := (ctL_ne hd).2
   rw [h (setEBridge_ne_zero d hc hL), h' (setEBridge_ne_zero d hc' hL)]
   match M, M', hM, hM' with
@@ -140,7 +147,7 @@ private theorem ct_two {d : ℂ} (hd : Irr d) {T M T' M' : LinComb} {q q' : Poly
     obtain ⟨rfl, rfl⟩ := hM'
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, f2aVal_TT hd,
       f2aVal_S0 hd, f2aVal_S3 hd, f2bVal_S0 hd, f2bVal_TT hd, ct_term hc hL, ct_term hc' hL, ctP,
-      List.getD_cons_zero, List.getD_cons_succ]
+      ctTwo, Poly.eval_add, List.getD_cons_zero, List.getD_cons_succ]
     ring
 
 /-! ### The final identity -/
@@ -155,10 +162,6 @@ private noncomputable def ctV0t : Poly := ctP f1aV0tMasters [-10, 2] 0
 private noncomputable def ctV1t : Poly := ctP f1aV1tMasters [2] 0
 private noncomputable def ctS0 : Poly := ctP f1aS0Masters [40, -18, 2] 0
 private noncomputable def ctS1 : Poly := ctP f1aS1Masters [-5, 1] 0
-
-/-- The three numerators of a two-loop target. -/
-private noncomputable def ctTwo (M M' : LinComb) (H H' : Poly) : Poly × Poly × Poly :=
-  (Poly.add (ctP M H 0) (ctP M' H' 1), Poly.add (ctP M H 1) (ctP M' H' 0), ctP M H 2)
 
 private noncomputable def ctYV0p : Poly × Poly × Poly :=
   ctTwo f2aV0pMasters f2bV0pMasters [-100, 140, -44, 4]
@@ -233,5 +236,160 @@ private theorem ct_algebra {t u v A B x₀ x₁ x₂ f f' s s' a₀ b₀ c₀ a�
   rw [k₁, k₂, k₃]
   field_simp
   ring
+
+/-! ### The counterterm -/
+
+/-- The value of the counterterm in the lower masters. -/
+private theorem setECtDR_value {d : ℂ} (hd : Irr d)
+    (hTT : ctTTFacet.one d = ctTFacet.one d * ctTFacet.one d) : setECtDR d =
+      Poly.eval d setEBridgeCtNum15 / Poly.eval d setEBridgeCtDen15 *
+          (ctTFacet.one d * ctS3Facet.one d)
+        + Poly.eval d setEBridgeCtNum16 / Poly.eval d setEBridgeCtDen16 *
+          (ctTFacet.one d * ctS0Facet.one d)
+        + Poly.eval d setEBridgeCtNum18 / Poly.eval d setEBridgeCtDen18 *
+          -(ctTFacet.one d * (ctTFacet.one d * ctTFacet.one d)) := by
+  have hI := f1aVal_ibpHolds hd
+  have hZ := f1aVal_zeroSectors hd
+  have hI' := f2aVal_ibpHolds hd
+  have hZ' := f2aVal_zeroSectors hd
+  have vV0p : setETargetValue f1a f1aV0pTarget f1aVal d =
+      -(Poly.eval d ctV0p * ctTFacet.one d) / Poly.eval d ctL1 :=
+    ct_one hd _ (fun hq => f1aV0p_reduction_of_den _ hq _ hI hZ) (by decide +kernel)
+      (by decide +kernel)
+  have vV1p : setETargetValue f1a f1aV1pTarget f1aVal d =
+      -(Poly.eval d ctV1p * ctTFacet.one d) / Poly.eval d ctL1 :=
+    ct_one hd _ (fun hq => f1aV1p_reduction_of_den _ hq _ hI hZ) (by decide +kernel)
+      (by decide +kernel)
+  have vV2p : setETargetValue f1a f1aV2pTarget f1aVal d =
+      -(Poly.eval d ctV2p * ctTFacet.one d) / Poly.eval d ctL1 :=
+    ct_one hd _ (fun hq => f1aV2p_reduction_of_den _ hq _ hI hZ) (by decide +kernel)
+      (by decide +kernel)
+  have vV0t : setETargetValue f1a f1aV0tTarget f1aVal d =
+      -(Poly.eval d ctV0t * ctTFacet.one d) / Poly.eval d ctL1 :=
+    ct_one hd _ (fun hq => f1aV0t_reduction_of_den _ hq _ hI hZ) (by decide +kernel)
+      (by decide +kernel)
+  have vV1t : setETargetValue f1a f1aV1tTarget f1aVal d =
+      -(Poly.eval d ctV1t * ctTFacet.one d) / Poly.eval d ctL1 :=
+    ct_one hd _ (fun hq => f1aV1t_reduction_of_den _ hq _ hI hZ) (by decide +kernel)
+      (by decide +kernel)
+  have vS0 : setETargetValue f1a f1aS0Target f1aVal d =
+      -(Poly.eval d ctS0 * ctTFacet.one d) / Poly.eval d ctL1 :=
+    ct_one hd _ (fun hq => f1aS0_reduction_of_den _ hq _ hI hZ) (by decide +kernel)
+      (by decide +kernel)
+  have vS1 : setETargetValue f1a f1aS1Target f1aVal d =
+      -(Poly.eval d ctS1 * ctTFacet.one d) / Poly.eval d ctL1 :=
+    ct_one hd _ (fun hq => f1aS1_reduction_of_den _ hq _ hI hZ) (by decide +kernel)
+      (by decide +kernel)
+  have wV0p := ct_two hd (Y := ctYV0p) rfl
+    (fun hq => f2aV0p_reduction_of_den _ hq _ hI' hZ' (f2aVal_symHoldsAt hd (by decide +kernel)))
+    (f2bV0p_value hd) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel)
+  have wV1p := ct_two hd (Y := ctYV1p) rfl
+    (fun hq => f2aV1p_reduction_of_den _ hq _ hI' hZ' (f2aVal_symHoldsAt hd (by decide +kernel)))
+    (f2bV1p_value hd) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel)
+  have wV0t := ct_two hd (Y := ctYV0t) rfl
+    (fun hq => f2aV0t_reduction_of_den _ hq _ hI' hZ' (f2aVal_symHoldsAt hd (by decide +kernel)))
+    (f2bV0t_value hd) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel)
+  have wS0 := ct_two hd (Y := ctYS0) rfl
+    (fun hq => f2aS0_reduction_of_den _ hq _ hI' hZ' (f2aVal_symHoldsAt hd (by decide +kernel)))
+    (f2bS0_value hd) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel)
+  have hL := ctL_ne hd
+  have hLL : Poly.eval d (Poly.mul ctL1 ctL2) ≠ 0 := by
+    rw [Poly.eval_mul]
+    exact mul_ne_zero hL.1 hL.2
+  have c₁ := setEBridge_eval_eq d ct_check15
+  have c₂ := setEBridge_eval_eq d ct_check16
+  have c₃ := setEBridge_eval_eq d ct_check18
+  simp only [ctQ, ctC, Poly.eval_mul, Poly.eval_add, Poly.eval_smul, Poly.eval_neg] at c₁ c₂ c₃
+  push_cast at c₁ c₂ c₃
+  unfold setECtDR
+  simp only [vV0p, vV1p, vV2p, vV0t, vV1t, vS0, vS1, wV0p, wV1p, wV0t, wS0, hTT]
+  exact ct_algebra hL.1 hL.2
+    (setEBridge_ne_zero d (c := [252000, -706200, 802240, -495016, 183920, -42472, 5984, -472, 16])
+      (by decide +kernel) hLL)
+    (setEBridge_ne_zero d (c := [-134400, 338560, -332496, 171072, -50688, 8736, -816, 32])
+      (by decide +kernel) hLL)
+    (setEBridge_ne_zero d (c := [560, -972, 512, -108, 8]) (by decide +kernel) hLL)
+    (by linear_combination c₁) (by linear_combination c₂) (by linear_combination c₃)
+
+/-- **The counterterm of set (e) is `setEBridgeCt`**, for each `J` whose values at `I₁₅, I₁₆, I₁₈`
+are the products of the lower masters. -/
+theorem setECtDR_eq {J : (Fin f3c.nProp → ℤ) → ℂ → ℂ} {d : ℝ} (hd : Irr d) (h : 2 < d)
+    (h15 : J (toVec f3c.nProp f3cLRI15) d = ctTS3Facet.one d)
+    (h16 : J (toVec f3c.nProp f3cLRI16) d = ctTS0Facet.one d)
+    (h18 : J (toVec f3c.nProp f3cLRI18) d = -ctTTTFacet.one d) :
+    setECtDR d = setEBridgeCt J d := by
+  rw [setECtDR_value hd (ctTT_eq hd h), setEBridgeCt, h15, h16, h18, ctTS3_eq hd h, ctTS0_eq hd h,
+    ctTTT_eq hd h, ctTT_eq hd h]
+
+/-- **The counterterm at the values of three physical masters.** The values of `J` at
+`I₁₅, I₁₆, I₁₈` are the only input; no value at `I₁` or `I₄` is used. -/
+theorem setECtDR_eventually {l : Filter ℂ} (hl : l ≤ irrNear)
+    {J : (Fin f3c.nProp → ℤ) → ℂ → ℂ}
+    (h15 : ∀ᶠ ε in l, J (toVec f3c.nProp f3cLRI15) (4 - 2 * ε) =
+      Gamma (1 + ε) ^ 3 * setDMasterI15 ε)
+    (h16 : ∀ᶠ ε in l, J (toVec f3c.nProp f3cLRI16) (4 - 2 * ε) =
+      Gamma (1 + ε) ^ 3 * setDMasterI16 ε)
+    (h18 : ∀ᶠ ε in l, J (toVec f3c.nProp f3cLRI18) (4 - 2 * ε) =
+      -(Gamma (1 + ε) ^ 3 * setDMasterI18 ε)) :
+    ∀ᶠ ε in l, setECtDR (4 - 2 * ε) = setEBridgeCt J (4 - 2 * ε) := by
+  have hr : ∀ᶠ ε : ℂ in irrNear, ∃ d : ℝ, 4 - 2 * ε = d ∧ Irr d ∧ 2 < d := by
+    refine eventually_map.2 ?_
+    filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds one_pos)]
+      with ε hε h1
+    exact ⟨4 - 2 * ε, by push_cast; ring, fun q hq => hε ⟨q, by exact_mod_cast hq.symm⟩,
+      by linarith [Set.mem_Iio.1 h1]⟩
+  have hl' := hl.trans irrNear_le
+  filter_upwards [h15, h16, h18, hl hr, hl' ctTS3_eq_I15, hl' ctTS0_eq_I16, hl' ctTTT_eq_I18]
+    with ε e15 e16 e18 ⟨d, hε, hd, h2⟩ m15 m16 m18
+  rw [hε] at e15 e16 e18 m15 m16 m18 ⊢
+  exact setECtDR_eq hd h2 (e15.trans (m15 hd).symm) (e16.trans (m16 hd).symm)
+    (by rw [e18, m18 hd])
+
+/-- **The counterterm in the physical masters**, without hypotheses. -/
+theorem setECtDR_eventually_masters : ∀ᶠ ε in irrNear, setECtDR (4 - 2 * ε) =
+    Gamma (1 + ε) ^ 3 *
+      (Poly.eval (4 - 2 * ε) setEBridgeCtNum15 / Poly.eval (4 - 2 * ε) setEBridgeCtDen15 *
+          setDMasterI15 ε
+        + Poly.eval (4 - 2 * ε) setEBridgeCtNum16 / Poly.eval (4 - 2 * ε) setEBridgeCtDen16 *
+          setDMasterI16 ε
+        - Poly.eval (4 - 2 * ε) setEBridgeCtNum18 / Poly.eval (4 - 2 * ε) setEBridgeCtDen18 *
+          setDMasterI18 ε) := by
+  let e (d : ℂ) : ℂ := (4 - d) / 2
+  have he (ε : ℂ) : e (4 - 2 * ε) = ε := by simp only [e]; ring
+  let J (n : Fin f3c.nProp → ℤ) (d : ℂ) : ℂ := Gamma (1 + e d) ^ 3 *
+    if n = toVec _ f3cLRI15 then setDMasterI15 (e d)
+    else if n = toVec _ f3cLRI16 then setDMasterI16 (e d) else -setDMasterI18 (e d)
+  have n1 : toVec f3c.nProp f3cLRI16 ≠ toVec f3c.nProp f3cLRI15 := by decide +kernel
+  have n2 : toVec f3c.nProp f3cLRI18 ≠ toVec f3c.nProp f3cLRI15 := by decide +kernel
+  have n3 : toVec f3c.nProp f3cLRI18 ≠ toVec f3c.nProp f3cLRI16 := by decide +kernel
+  filter_upwards [setECtDR_eventually le_rfl (J := J) (.of_forall fun ε => by simp [J, he])
+    (.of_forall fun ε => by simp [J, he, n1]) (.of_forall fun ε => by simp [J, he, n2, n3])]
+    with ε h
+  rw [h, setEBridgeCt]
+  simp only [J, he, n1, n2, n3, ite_true, ite_false]
+  ring
+
+/-- `hct` of `setEBridge_assembly` from the hypothesis `hM` of that theorem. -/
+theorem setECtDR_eventually_of_masters {l : Filter ℂ} (hl : l ≤ irrNear)
+    {J : (Fin f3c.nProp → ℤ) → ℂ → ℂ}
+    (hM : ∀ᶠ ε in l, SetEMasterValues setEPhysicalMasters (Gamma (1 + ε) ^ 3) J ε) :
+    ∀ᶠ ε in l, setECtDR (4 - 2 * ε) = setEBridgeCt J (4 - 2 * ε) :=
+  setECtDR_eventually hl (hM.mono fun _ h => h.I15) (hM.mono fun _ h => h.I16)
+    (hM.mono fun _ h => h.I18)
+
+/-- **The common filter** `ε < 0`, `4 - 2 ε` irrational. -/
+theorem setECtDR_eventually_neg {J : (Fin f3c.nProp → ℤ) → ℂ → ℂ}
+    (h15 : ∀ᶠ ε in irrNearNeg, J (toVec f3c.nProp f3cLRI15) (4 - 2 * ε) =
+      Gamma (1 + ε) ^ 3 * setDMasterI15 ε)
+    (h16 : ∀ᶠ ε in irrNearNeg, J (toVec f3c.nProp f3cLRI16) (4 - 2 * ε) =
+      Gamma (1 + ε) ^ 3 * setDMasterI16 ε)
+    (h18 : ∀ᶠ ε in irrNearNeg, J (toVec f3c.nProp f3cLRI18) (4 - 2 * ε) =
+      -(Gamma (1 + ε) ^ 3 * setDMasterI18 ε)) :
+    ∀ᶠ ε in irrNearNeg, setECtDR (4 - 2 * ε) = setEBridgeCt J (4 - 2 * ε) :=
+  setECtDR_eventually irrNearNeg_le_irrNear h15 h16 h18
 
 end QED.ThreeLoopE
