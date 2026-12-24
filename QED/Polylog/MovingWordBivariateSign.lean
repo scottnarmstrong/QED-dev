@@ -46,7 +46,8 @@ variable {D : BiData} {x y : ℝ}
 
 /-- No letter has a negative coefficient, no denominator is `0`, and a numerator is `[]` or not
 `0`. -/
-@[expose] def posOk (D : BiData) : Bool := D.lets.all fun a => (a.1.isEmpty || a.1.isPos) && a.2.isPos
+@[expose] def posOk (D : BiData) : Bool :=
+  D.lets.all fun a => (a.1.isEmpty || a.1.isPos) && a.2.isPos
 
 theorem posOk_get (h : D.posOk = true) (i : ℕ) : (D.lets.getD i ([], [])).1 = [] ∨
     (D.lets.getD i ([], [])).1.isPos = true ∧ (D.lets.getD i ([], [])).2.isPos = true := by

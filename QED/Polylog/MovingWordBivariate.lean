@@ -334,7 +334,8 @@ def letOk (a : BPoly × BPoly) (e : ℤ × ℕ) : Bool :=
   let l := D.lims.getD e.2 ([], [])
   a.1.isPos && (a.2.isPos && (l.1.isPos && (l.2.isPos && (a.2.low.isPos &&
     ((e.1 == (a.1.ord : ℤ) - a.2.ord) &&
-      IPoly.isZero (IPoly.add (IPoly.mul a.1.low l.2) (IPoly.smul (-1) (IPoly.mul a.2.low l.1))))))))
+      IPoly.isZero (IPoly.add (IPoly.mul a.1.low l.2)
+        (IPoly.smul (-1) (IPoly.mul a.2.low l.1))))))))
 
 /-- Check of all letters. -/
 def letsOk : List (BPoly × BPoly) → List (ℤ × ℕ) → Bool
