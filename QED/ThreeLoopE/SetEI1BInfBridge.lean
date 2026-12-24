@@ -46,15 +46,15 @@ theorem digs_eq {b : ℕ} (hb : 1 < b) (f n : ℕ) (h : n < b ^ f) : digs b f n 
     · rw [Nat.digits_def' hb (Nat.pos_of_ne_zero h0), ih]
       exact Nat.div_lt_of_lt_mul (by rwa [pow_succ, mul_comm] at h)
 
-/-- The constants as products of words at infinity. -/
-def constW : ℕ → List (List ℕ)
+/-- The constants as products of words at infinity; `o` is the index of the letter `1`. -/
+def constW (o : ℕ) : ℕ → List (List ℕ)
   | 0 => []
-  | 1 => [[0, 1]]
-  | 2 => [[0, 1, 1]]
-  | _ => [[0, 1], [0, 1]]
+  | 1 => [[0, o]]
+  | 2 => [[0, o, o]]
+  | _ => [[0, o], [0, o]]
 
-theorem constW_prod {S : ℕ → ℝ} (h0 : S 0 = 0) (h1 : S 1 = 1) (k : ℕ) :
-    ((constW k).map fun w => mwordInf (w.map S)).prod = i1WB2Const k := by
+theorem constW_prod {S : ℕ → ℝ} {o : ℕ} (h0 : S 0 = 0) (h1 : S o = 1) (k : ℕ) :
+    ((constW o k).map fun w => mwordInf (w.map S)).prod = i1WB2Const k := by
   match k with
   | 0 => simp [constW, i1WB2Const]
   | 1 => simp [constW, i1WB2Const, h0, h1, mwordInf_c01]
@@ -62,29 +62,37 @@ theorem constW_prod {S : ℕ → ℝ} (h0 : S 0 = 0) (h1 : S 1 = 1) (k : ℕ) :
   | _ + 3 => simp [constW, i1WB2Const, h0, h1, mwordInf_c01]; ring
 
 /-- One term of the table is a term of the packed sum, over the denominator `q`. -/
-noncomputable def keyOk (W : Table) (q : ℕ) (c : I1TabTerm) (key a b : ℕ) : Bool :=
+noncomputable def keyOk (o : ℕ) (W : Table) (q : ℕ) (c : I1TabTerm) (key a b : ℕ) : Bool :=
   decide (c.2.1 ≠ 0 ∧ c.2.1 ∣ q ∧ (a : ℤ) - b = c.1 * (q / c.2.1 : ℕ) ∧
     key / 16777216 < 4096 ^ 6 ∧ digs 64 4 (key % 16777216) = c.2.2.2.2.map (· + 1) ∧
     ∀ i ∈ c.2.2.2.2, i < 3) &&
   ((digs 4096 6 (key / 16777216)).map fun id => dec 5 (W.code id)).isPerm
-    (constW c.2.2.1 ++ if c.2.2.2.1 = [] then [] else [c.2.2.2.1])
+    (constW o c.2.2.1 ++ if c.2.2.2.1 = [] then [] else [c.2.2.2.1])
 
 /-- The word in `s` consists of zeros. -/
 def isZeros (v : List ℕ) : Bool := decide (v ≠ [] ∧ ∀ a ∈ v, a = 0)
 
 /-- The packed sum lists the terms of the table in their order, without the words of zeros. -/
-noncomputable def tabMatch (W : Table) (q : ℕ) : List I1TabTerm → Sum → Bool
+noncomputable def tabMatch (o : ℕ) (W : Table) (q : ℕ) : List I1TabTerm → Sum → Bool
   | [], .nil => true
   | [], .cons _ _ _ _ => false
-  | c :: T, .nil => isZeros c.2.2.2.1 && tabMatch W q T .nil
-  | c :: T, .cons key a b t => if isZeros c.2.2.2.1 then tabMatch W q T (.cons key a b t) else
-      keyOk W q c key a b && tabMatch W q T t
+  | c :: T, .nil => isZeros c.2.2.2.1 && tabMatch o W q T .nil
+  | c :: T, .cons key a b t => if isZeros c.2.2.2.1 then
+      tabMatch o W q T (.cons key a b t) else
+      keyOk o W q c key a b && tabMatch o W q T t
 
-variable {S G : ℕ → ℝ} {K : ℕ → ℝ → ℝ} {W : Table} {q : ℕ} {g : ℝ}
+variable {S G : ℕ → ℝ} {K : ℕ → ℝ → ℝ} {W : Table} {o q : ℕ} {g : ℝ}
 
 theorem tabInf_cons (c : I1TabTerm) (T : List I1TabTerm) : tabInf S G (c :: T) g =
     (c.1 : ℝ) / c.2.1 * i1WB2Const c.2.2.1 * mwordInf (c.2.2.2.1.map S) *
       mword (c.2.2.2.2.map G) g + tabInf S G T g := by simp [tabInf]
+
+theorem tabInf_congr {S' : ℕ → ℝ} {T : List I1TabTerm}
+    (h : ∀ c ∈ T, ∀ a ∈ c.2.2.2.1, S a = S' a) : tabInf S G T g = tabInf S' G T g := by
+  unfold tabInf
+  congr 1
+  refine List.map_congr_left fun c hc => ?_
+  rw [List.map_congr_left (h c hc)]
 
 theorem isZeros_inf (h0 : S 0 = 0) {v : List ℕ} (h : isZeros v = true) :
     mwordInf (v.map S) = 0 := by
@@ -98,8 +106,8 @@ theorem isZeros_inf (h0 : S 0 = 0) {v : List ℕ} (h : isZeros v = true) :
 def KerOk (K : ℕ → ℝ → ℝ) (G : ℕ → ℝ) : Prop :=
   ∀ i < 3, (i = 0 ↔ G i = 0) ∧ ∀ t, K i t = (t + G i)⁻¹
 
-theorem keyOk_val (h0 : S 0 = 0) (h1 : S 1 = 1) (hK : KerOk K G) {c : I1TabTerm} {key a b : ℕ}
-    (h : keyOk W q c key a b = true) :
+theorem keyOk_val (h0 : S 0 = 0) (h1 : S o = 1) (hK : KerOk K G) {c : I1TabTerm} {key a b : ℕ}
+    (h : keyOk o W q c key a b = true) :
     ((a : ℝ) - b) * keyVal (fun v => mwordK K 0 (v.map Nat.pred) g)
       (fun id => mwordInf ((dec 5 (W.code id)).map S)) key =
     q * ((c.1 : ℝ) / c.2.1 * i1WB2Const c.2.2.1 * mwordInf (c.2.2.2.1.map S) *
@@ -131,8 +139,8 @@ theorem keyOk_val (h0 : S 0 = 0) (h1 : S 1 = 1) (hK : KerOk K G) {c : I1TabTerm}
   field_simp
 
 /-- **Soundness of `tabMatch`.** -/
-theorem tabMatch_eval (h0 : S 0 = 0) (h1 : S 1 = 1) (hK : KerOk K G) {T : List I1TabTerm}
-    {E : Sum} (h : tabMatch W q T E = true) :
+theorem tabMatch_eval (h0 : S 0 = 0) (h1 : S o = 1) (hK : KerOk K G) {T : List I1TabTerm}
+    {E : Sum} (h : tabMatch o W q T E = true) :
     E.eval (keyVal (fun v => mwordK K 0 (v.map Nat.pred) g)
       fun id => mwordInf ((dec 5 (W.code id)).map S)) = q * tabInf S G T g := by
   induction T generalizing E with
@@ -198,7 +206,8 @@ theorem inf_four : mwordInf [1, 1, 1, 1] = 0 ∧ mwordInf [1, 0, 0, 0] = -7 * π
   have h := one_mul_inf [1, 0, 1] (by simp)
   have k := one_mul_inf [1, 1, 0] (by simp)
   simp only [shuffle, shuffleAux, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
-    List.cons_append, List.nil_append, mwordInf_c0111, mwordInf_c0011, mwordInf_c0101, mwordInf_c0001, mwordInf_c0010,
+    List.cons_append, List.nil_append, mwordInf_c0111,
+    mwordInf_c0011, mwordInf_c0101, mwordInf_c0001, mwordInf_c0010,
     mwordInf_c0100, mwordInf_c0110] at a b c d e f h k
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
 
