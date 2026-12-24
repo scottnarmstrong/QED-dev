@@ -46,7 +46,7 @@ theorem i1Id_ae_pq : ∀ᵐ x ∂i1fDlog2, x.2 ≠ x.1 ^ 2 ∧ x.2 ≠ x.1 ^ 2 -
 /-- **The conditions hold almost everywhere.** -/
 theorem i1Id_ae : ∀ᵐ x ∂i1fDlog2, ∃ h D k, i1BTri x.1 x.2 = (h, D, k) ∧ I1IdGen h D k ∧
     I1IdDom h D k √(k * (D + k)) ∧
-    ∀ᵐ u ∂dlogMeasure, I1BGen h D k u ∧ u ∉ i1IdZ h D k √(k * (D + k)) := by
+    ∀ᵐ u ∂dlogMeasure, I1BGen h D k u ∧ u ∉ i1IdL h D k √(k * (D + k)) := by
   filter_upwards [i1B_ae_pq, i1Id_ae_pq] with x ⟨hp, hq, h1, h2⟩ ⟨g1, g2, g3⟩
   obtain ⟨p, q⟩ := x
   obtain ⟨c, hc, e⟩ := i1BTri_eq hp hq h1
@@ -80,6 +80,29 @@ theorem i1Id_ae : ∀ᵐ x ∂i1fDlog2, ∃ h D k, i1BTri x.1 x.2 = (h, D, k) �
         √(c * (1 + p) * (c * (q - p) + c * (1 + p))), u ≠ r :=
       (ae_ball_iff (Finset.countable_toSet _)).2 fun r _ => i1B_ae_ne r
     filter_upwards [hg, hZ] with u hu hu'
-    exact ⟨hu, fun hm => hu' u hm rfl⟩
+    exact ⟨hu, fun hm => hu' u (i1IdL_mem_iff.1 hm) rfl⟩
+
+/-! ### The charts -/
+
+/-- The parameters in the chart `q < p`, with `s = q`. -/
+theorem i1BTri_gt {p q : ℝ} (hq : 0 < q) (h : q < p) :
+    let g := i1WB2Par ((1 + p) / (1 + q))
+    0 < g ∧ i1BTri p q = (q * (1 + g) ^ 2 + 2 * g + 1, -(2 * g + 1), (1 + g) ^ 2) ∧
+      √((1 + g) ^ 2 * (-(2 * g + 1) + (1 + g) ^ 2)) = (1 + g) * g := by
+  intro g
+  have hg : 0 < g := (i1BPar_sq ((one_lt_div (by positivity)).2 (by linarith))).1
+  refine ⟨hg, by rw [i1BTri, ite_eq_left h], ?_⟩
+  rw [show (1 + g) ^ 2 * (-(2 * g + 1) + (1 + g) ^ 2) = ((1 + g) * g) ^ 2 by ring,
+    Real.sqrt_sq (by positivity)]
+
+/-- The parameters in the chart `p < q`, with `s = p (1 + q) / (1 + p)`. -/
+theorem i1BTri_lt {p q : ℝ} (hp : 0 < p) (h : p < q) :
+    let g := i1WB2Par ((1 + q) / (1 + p))
+    0 < g ∧ i1BTri p q = (p * ((1 + q) / (1 + p)) * g ^ 2, 2 * g + 1, g ^ 2) ∧
+      √(g ^ 2 * (2 * g + 1 + g ^ 2)) = (1 + g) * g := by
+  intro g
+  have hg : 0 < g := (i1BPar_sq ((one_lt_div (by positivity)).2 (by linarith))).1
+  refine ⟨hg, by rw [i1BTri, ite_eq_right h.not_gt], ?_⟩
+  rw [show g ^ 2 * (2 * g + 1 + g ^ 2) = ((1 + g) * g) ^ 2 by ring, Real.sqrt_sq (by positivity)]
 
 end QED.ThreeLoopE
