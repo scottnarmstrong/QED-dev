@@ -1,0 +1,15 @@
+tops {'one': (98975, 12416), 'a': (673, 73), 'b': (673, 73), 'p': (1951, 221), 'pa': (144, 15), 'pb': (144, 15)}
+term 1    sign +1 {'Rphi': True, 'Rpsi': True, 'U': True, 'E': True, 'N': True} | data monomials 12416 core terms 98975 98975 core symbols ['d', 's', 'g', 'q22', 'q23', 'q33', 's2', 's3', 'q12', 'q13'] deg d 10  0.9 s
+term A    sign -1 {'Rphi': True, 'Rpsi': True, 'U': True, 'E': True, 'N': True} | data monomials 73 core terms 673 673 core symbols ['d', 's', 'g', 'q22', 'q33', 's2', 'q12'] deg d 10  0.9 s
+term B    sign -1 {'Rphi': True, 'Rpsi': True, 'U': True, 'E': True, 'N': True} | data monomials 73 core terms 673 673 core symbols ['d', 's', 'g', 'q22', 'q33', 's3', 'q13'] deg d 10  0.9 s
+term P    sign -1 {'Rphi': True, 'Rpsi': True, 'U': True, 'E': True, 'N': True} | data monomials 221 core terms 1809 1809 core symbols ['d', 's', 'g', 'Y2', 'Y3', 'q22', 'q23', 'q33'] deg d 10  0.9 s
+term PA   sign +1 {'Rphi': True, 'Rpsi': True, 'U': True, 'E': True, 'N': True} | data monomials 15 core terms 135 135 core symbols ['d', 's', 'g', 'Y2', 'q22', 'q33'] deg d 10  0.9 s
+term PB   sign +1 {'Rphi': True, 'Rpsi': True, 'U': True, 'E': True, 'N': True} | data monomials 15 core terms 135 135 core symbols ['d', 's', 'g', 'Y3', 'q22', 'q33'] deg d 10  0.9 s
+term C    sign -1 {'Rphi': True, 'Rpsi': True, 'U': True, 'E': True, 'N': True} | data monomials 909 core terms 5316 5316 core symbols ['d', 's', 'g', 'Y2', 'Y3', 'q22', 'q23', 'q33'] deg d 9  1.0 s
+term AC   sign +1 {'Rphi': True, 'Rpsi': True, 'U': True, 'E': True, 'N': True} | data monomials 12 core terms 96 96 core symbols ['d', 's', 'g', 'Y2', 'q22', 'q33'] deg d 9  1.0 s
+term BC   sign +1 {'Rphi': True, 'Rpsi': True, 'U': True, 'E': True, 'N': True} | data monomials 12 core terms 96 96 core symbols ['d', 's', 'g', 'Y3', 'q22', 'q33'] deg d 9  1.0 s
+term PC   sign +1 {'Rphi': True, 'Rpsi': True, 'U': True, 'E': True, 'N': True} | data monomials 87 core terms 660 660 core symbols ['d', 's', 'g', 'Y2', 'Y3', 'q22', 'q23', 'q33'] deg d 9  1.0 s
+term PAC  sign -1 {'Rphi': True, 'Rpsi': True, 'U': True, 'E': True, 'N': True} | data monomials 6 core terms 51 51 core symbols ['d', 's', 'g', 'Y2', 'q22', 'q33'] deg d 9  1.0 s
+term PBC  sign -1 {'Rphi': True, 'Rpsi': True, 'U': True, 'E': True, 'N': True} | data monomials 6 core terms 51 51 core symbols ['d', 's', 'g', 'Y3', 'q22', 'q33'] deg d 9  1.0 s
+ALL True | terms 12 | atoms used 40 of 40
+MB 152 1.0 s

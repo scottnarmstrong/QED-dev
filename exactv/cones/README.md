@@ -1,0 +1,1 @@
+The test of (F) cone by cone, in integers, for the exported data ../at/f3g_v2.json, f3i.json, f3b.json, f3j.json. cones_<x>.json: rs = ray numbers, 0-based as in the data file; gr = index into grs (groups of terms); sx = simplices of the cone (pulling triangulation, no new rays). cone.py: the test and the cover; coneok.py: transcription of coneOK and grpOK; ctrl.py: controls.

@@ -1,0 +1,4 @@
+f3i rays 240 cones 7426 | exported ray tables differing from recomputed: 0 | (a)-(d) violations: {} [] 1 s
+  facets verified and cones pointed True every listed ray on >= n-1 facets True | facets 29392 cover problems 0 [] 5 s
+  simplicial cones among the cones 3208 | simplices 26538 zero det 0 dets {1: 10831, 2: 7040, 4: 4776, 8: 2642, 16: 1002, 32: 209, 64: 34, 128: 4} verified True facets 92883 cover problems 0 max per cone 95 19 s
+  group lists: different 100 sizes of groups {1: 24614, 2: 13064, 3: 550, 4: 4092, 5: 88, 6: 1606, 7: 206, 8: 660, 9: 56, 10: 96, 11: 22, 12: 154}

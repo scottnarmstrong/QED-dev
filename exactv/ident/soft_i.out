@@ -1,0 +1,6 @@
+one n(soft) 0 terms; d/ds2 0 ; d/ds3 0 ; d/ds1 1772 ; d/dc11 2297 ; d/dc12 1260 ; soft order <=1 terms only from these
+a n(soft) 0 terms; d/ds2 0 ; d/ds3 0 ; d/ds1 32 ; d/dc11 50 ; d/dc12 24 ; soft order <=1 terms only from these
+b n(soft) 0 terms; d/ds2 0 ; d/ds3 0 ; d/ds1 32 ; d/dc11 50 ; d/dc12 0 ; soft order <=1 terms only from these
+p n(soft) 0 terms; d/ds2 0 ; d/ds3 0 ; d/ds1 220 ; d/dc11 254 ; d/dc12 70 ; soft order <=1 terms only from these
+pa n(soft) 0 terms; d/ds2 0 ; d/ds3 0 ; d/ds1 17 ; d/dc11 18 ; d/dc12 9 ; soft order <=1 terms only from these
+pb n(soft) 0 terms; d/ds2 0 ; d/ds3 0 ; d/ds1 17 ; d/dc11 18 ; d/dc12 0 ; soft order <=1 terms only from these

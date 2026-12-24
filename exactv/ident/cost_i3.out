@@ -1,0 +1,8 @@
+f3i expansion, coefficient of d^0: labels 849, terms 2678, steps 108564
+f3i expansion, coefficient of d^1: labels 1068, terms 4263, steps 161257
+f3i expansion, coefficient of d^2: labels 941, terms 4318, steps 163067
+f3i expansion, coefficient of d^3: labels 803, terms 4003, steps 145583
+f3i expansion, coefficient of d^4: labels 415, terms 2897, steps 96300
+f3i expansion, coefficient of d^5: labels 150, terms 1206, steps 37898
+total 712669 | one d, everything at once: expansion 171344 mean 1667084
+max degree of label coefficients 5

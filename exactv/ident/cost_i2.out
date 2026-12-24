@@ -1,0 +1,28 @@
+integrand k1,k12,k13 shift 1,1,1   terms  11517  monomials  2149  deg d  5  common factor 1
+   expansion steps d symbolic 506760 | terms per power of d [1799, 2126, 2125, 2115, 1942, 1410] | multidegrees 278
+mean                               terms  94633  monomials 11167  deg d 10  common factor [(x + (-2), 1), (x + (-1), 1)]
+   orders expansion [5, 1, 0, 7, 3, 8, 4, 2, 6] mean [8, 7, 5, 2, 6, 4, 1, 3, 0] | mean steps: d symbolic 7632213 largest 207459 | one d 1115160 largest 29962 | nodes deg+1 per component 11845770 | 11 nodes 12266760
+   half by k2<->k3 (valid when the basis is symmetric): components 157 steps 4699018 | largest component terms 1800 | empty components 0 degrees [(5, 4), (6, 16), (7, 37), (8, 61), (9, 78), (10, 82)]
+   checks of at most 207459 steps, half: 23
+   MB 66
+integrand k1,k12,k13 shift 0,0,0   terms  13098  monomials  3031  deg d  5  common factor 1
+   expansion steps d symbolic 406288 | terms per power of d [2272, 2952, 2982, 2642, 1702, 548] | multidegrees 201
+mean                               terms  82003  monomials 10598  deg d 10  common factor [(x + (-2), 1), (x + (-1), 1)]
+   orders expansion [5, 4, 6, 3, 7, 8, 1, 2, 0] mean [8, 7, 5, 2, 6, 4, 1, 3, 0] | mean steps: d symbolic 7637860 largest 207459 | one d 1252249 largest 29962 | nodes deg+1 per component 11536928 | 11 nodes 13774739
+   half by k2<->k3 (valid when the basis is symmetric): components 112 steps 4643283 | largest component terms 1800 | empty components 0 degrees [(2, 3), (3, 10), (4, 18), (5, 21), (6, 31), (7, 36), (8, 37), (9, 27), (10, 18)]
+   checks of at most 207459 steps, half: 23
+   MB 69
+integrand k1,k2,k3 shift 1,0,0     terms  15804  monomials  2961  deg d  5  common factor 1
+   expansion steps d symbolic 731997 | terms per power of d [2200, 2900, 2947, 2944, 2858, 1955] | multidegrees 329
+mean                               terms 110706  monomials 12847  deg d 10  common factor [(x + (-2), 1), (x + (-1), 1)]
+   orders expansion [5, 4, 6, 3, 7, 8, 1, 2, 0] mean [8, 7, 5, 2, 6, 4, 1, 3, 0] | mean steps: d symbolic 10273559 largest 224500 | one d 1477616 largest 32175 | nodes deg+1 per component 15805354 | 11 nodes 16253776
+   half by k2<->k3 (valid when the basis is symmetric): components 187 steps 6005716 | largest component terms 1808 | empty components 0 degrees [(5, 4), (6, 16), (7, 36), (8, 62), (9, 82), (10, 129)]
+   checks of at most 224500 steps, half: 27
+   MB 72
+integrand k1,k2,k3 shift 0,0,0     terms  19365  monomials  4399  deg d  5  common factor 1
+   expansion steps d symbolic 713693 | terms per power of d [2678, 4263, 4318, 4003, 2897, 1206] | multidegrees 268
+mean                               terms  98975  monomials 12416  deg d 10  common factor [(x + (-2), 1), (x + (-1), 1)]
+   orders expansion [5, 4, 6, 3, 7, 8, 1, 2, 0] mean [8, 7, 5, 2, 6, 4, 1, 3, 0] | mean steps: d symbolic 10215085 largest 224500 | one d 1628374 largest 32175 | nodes deg+1 per component 15383742 | 11 nodes 17912114
+   half by k2<->k3 (valid when the basis is symmetric): components 152 steps 5949417 | largest component terms 1808 | empty components 0 degrees [(2, 8), (3, 13), (4, 23), (5, 22), (6, 34), (7, 39), (8, 43), (9, 43), (10, 43)]
+   checks of at most 224500 steps, half: 27
+   MB 83

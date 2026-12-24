@@ -1,0 +1,6 @@
+{'W1': 6, 'W1m': 6, 'W2': 118}
+W1 = - S1d as integrands (same table before IBP): True
+W1m = - S1dm as integrands (same table before IBP): True
+W2 = - S2d as integrands (same table before IBP): True
+explicit gamma matrices, d 4 {'W1': np.float64(1.4631267872050697e-15), 'W1m': np.float64(1.3690313330335222e-13), 'W2': np.float64(8.477607133014811e-15)}
+explicit gamma matrices, d 6 {'W1': np.float64(4.520364330418156e-16), 'W1m': np.float64(9.858335993832348e-13), 'W2': np.float64(9.541542944743596e-16)}

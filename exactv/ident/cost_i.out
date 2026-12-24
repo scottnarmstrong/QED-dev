@@ -1,0 +1,10 @@
+basis k1,k12,k13 shift (1, 1, 1) | terms of D 28 | integrand at one d: terms 2133 steps 132308
+basis k1,k2,k123 shift (1, 0, 1) | terms of D 34 | integrand at one d: terms 2300 steps 246136
+basis k1,k12,k13 shift (0, 1, 1) | terms of D 34 | integrand at one d: terms 2795 steps 177251
+basis k1,k12,k13 shift (0, 0, 1) | terms of D 27 | integrand at one d: terms 2900 steps 123559
+basis k1,k12,k13 shift (0, 1, 0) | terms of D 27 | integrand at one d: terms 2900 steps 126028
+basis k1,k2,k3 shift (1, 0, 0) | terms of D 34 | integrand at one d: terms 2955 steps 159634
+basis k1,k12,k13 shift (0, 0, 0) | terms of D 24 | integrand at one d: terms 3008 steps 103004
+basis k1,k2,k123 shift (0, 0, 1) | terms of D 34 | integrand at one d: terms 3074 steps 257161
+basis k1,k12,k13 shift (1, 0, 1) | terms of D 31 | integrand at one d: terms 3302 steps 173961
+basis k1,k12,k13 shift (1, 1, 0) | terms of D 31 | integrand at one d: terms 3302 steps 173972

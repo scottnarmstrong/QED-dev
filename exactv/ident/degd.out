@@ -1,0 +1,22 @@
+a priori bound of the degree of fgNum in d, max over labels of (deg of coefficient + number of insertions): 12
+G1 integrand R                     terms   9715  monomials  2060  deg d  5  common factor 1
+    steps: d symbolic 588346  at one d 132044
+G2 mean T (affine basis)           terms  53161  monomials  6625  deg d 10  common factor [(x + (-2), 1), (x + (-1), 1)]
+    steps by multidegree: d symbolic 4329956  at one d 673766  -> interpolation with 11 nodes 7411426 ; nodes = degree+1 per component 6551535 ; degrees [(3, 4), (4, 10), (5, 14), (6, 18), (7, 22), (8, 26), (9, 26), (10, 27)]
+fgNum, original variables          terms  65973  monomials  8141  deg d 10  common factor [(x + (-2), 1), (x + (-1), 1)]
+G5 letter P                        terms    124  monomials    12  deg d 10  common factor [(x + 6, 1), (x + 2, 1), (x + (-1), 1), (x + 4, 1), (x + (-2), 4)]
+G8 letter A = d/dc33 of T          terms  11189  monomials  1311  deg d 10  common factor [(x + (-2), 1), (x + (-1), 1)]
+G9 Delta                           terms   2269  monomials   349  deg d  8  common factor [(x + (-2), 1), (x + (-1), 1)]
+G11 fgNumD                         terms   1396  monomials   296  deg d  7  common factor [(x + (-2), 1), (x + (-1), 1)]
+G11 E[D3 D4 D6]                    terms    132  monomials    74  deg d  3  common factor 1
+G9 steps: d symbolic 233193  at one d 48357
+data 1 deg d 10
+data P deg d 10
+data Q deg d 10
+data A deg d 10
+data A:os deg d 10
+data A:fw deg d 10
+data PA deg d 10
+data QA deg d 10
+data D deg d 7
+data AD deg d 7

@@ -1,0 +1,30 @@
+(a) mean in the basis k1,k2,k3 = iNum, sign + : True
+(a) mean in the basis k1,k2,k3 = iNum, sign (-1)^(number of s) : False
+(b) one coefficient of c11 at the soft point = d/2 times that of s1: False
+(b) a coefficient of c11 at the soft point = d/2 times that of s1: False
+(b) b coefficient of c11 at the soft point = d/2 times that of s1: False
+(b) p coefficient of c11 at the soft point = d/2 times that of s1: False
+(b) pa coefficient of c11 at the soft point = d/2 times that of s1: False
+(b) pb coefficient of c11 at the soft point = d/2 times that of s1: False
+(c) data coefficient * 2^(number of c) = 2 (-1)^(c12+c13+c23) * iNum coefficient, for every monomial: True | other power of 2: True
+(d) shift p 1951 -> 1809 steps 38414
+(d) shift pa 144 -> 135 steps 2409
+(d) shift pb 144 -> 135 steps 2409
+(d) soft row one terms 1772 -> times E[D3] 5316
+(e) soft row one                   terms   1772  monomials   303  deg d  8  common factor [(x + (-2), 1), (x + (-1), 1)]
+(d) soft row a terms 32 -> times E[D3] 96
+(e) soft row a                     terms     32  monomials     4  deg d  8  common factor [(x + (-1), 1), (x + 2, 1), (x + 4, 1), (x + (-2), 3)]
+(d) soft row b terms 32 -> times E[D3] 96
+(e) soft row b                     terms     32  monomials     4  deg d  8  common factor [(x + (-1), 1), (x + 2, 1), (x + 4, 1), (x + (-2), 3)]
+(d) soft row p terms 220 -> times E[D3] 660
+(e) soft row p                     terms    220  monomials    29  deg d  8  common factor [(x + (-1), 1), (x + 2, 1), (x + (-2), 2)]
+(d) soft row pa terms 17 -> times E[D3] 51
+(e) soft row pa                    terms     17  monomials     2  deg d  8  common factor [(x + (-1), 1), (x + 2, 1), (x + 4, 1), (x + (-2), 4)]
+(d) soft row pb terms 17 -> times E[D3] 51
+(e) soft row pb                    terms     17  monomials     2  deg d  8  common factor [(x + (-1), 1), (x + 2, 1), (x + 4, 1), (x + (-2), 4)]
+(e) top one                        terms  98975  monomials 12416  deg d 10  common factor [(x + (-2), 1), (x + (-1), 1)]
+(e) top a                          terms    673  monomials    73  deg d 10  common factor [(x + (-1), 1), (x + 2, 1), (x + 4, 1), (x + (-2), 3)]
+(e) top b                          terms    673  monomials    73  deg d 10  common factor [(x + (-1), 1), (x + 2, 1), (x + 4, 1), (x + (-2), 3)]
+(e) top p                          terms   1951  monomials   221  deg d 10  common factor [(x + (-1), 1), (x + 2, 1), (x + (-2), 1)]
+(e) top pa                         terms    144  monomials    15  deg d 10  common factor [(x + (-1), 1), (x + 2, 1), (x + 4, 1), (x + (-2), 3)]
+(e) top pb                         terms    144  monomials    15  deg d 10  common factor [(x + (-1), 1), (x + 2, 1), (x + 4, 1), (x + (-2), 3)]
