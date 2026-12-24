@@ -283,7 +283,7 @@ theorem PMat.mean_size (h : PMat K a M) (hV : ∀ q, |V q| ≤ K * a q) {E : ℝ
 
 end Vars
 
-private theorem ten_forall {p : Fin 10 → Prop} (h0 : ∀ r : Fin 3, p (![0, 1, 2] r))
+theorem ten_forall {p : Fin 10 → Prop} (h0 : ∀ r : Fin 3, p (![0, 1, 2] r))
     (h1 : ∀ r q : Fin 3, p ((![![3, 4, 5], ![4, 6, 7], ![5, 7, 8]] : Fin 3 → Fin 3 → Fin 10) r q))
     (h2 : p 9) : ∀ i, p i := fun i => by
   fin_cases i
