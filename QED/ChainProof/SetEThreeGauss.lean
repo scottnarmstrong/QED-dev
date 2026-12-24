@@ -220,10 +220,11 @@ theorem integral_gauss_three (f : Fin 10) {β : Fin 9 → ℝ} (hβ : β ∈ gau
   simp only [gaussMom, wickDen_eq]
   exact integral_gauss_lines _ _ (posDef_gMat f hβ)
 
-/-- Insertions of functions that are proportional on an open set. -/
-theorem gInsPow_congr {V : Set (Fin 9 → ℝ)} (hV : IsOpen V) {g h : (Fin 9 → ℝ) → ℂ} {z : ℂ}
-    (hgh : ∀ β ∈ V, g β = z * h β) (k : Fin 9 → ℕ) :
-    ∀ β ∈ V, gInsPow k g β = z * gInsPow k h β := by
+/-- Insertions, in any order, of functions that are proportional on an open set. -/
+theorem foldr_gIns_congr {V : Set (Fin 9 → ℝ)} (hV : IsOpen V) {g h : (Fin 9 → ℝ) → ℂ} {z : ℂ}
+    (hgh : ∀ β ∈ V, g β = z * h β) (k : Fin 9 → ℕ) (l : List (Fin 9)) :
+    ∀ β ∈ V, l.foldr (fun i g => (gIns i)^[k i] g) g β =
+      z * l.foldr (fun i g => (gIns i)^[k i] g) h β := by
   have h1 : ∀ (i : Fin 9) {g h : (Fin 9 → ℝ) → ℂ}, (∀ β ∈ V, g β = z * h β) →
       ∀ β ∈ V, gIns i g β = z * gIns i h β := fun i g h hgh β hβ => by
     have hc : Continuous fun t => Function.update β i t := continuous_const.update i continuous_id
@@ -231,14 +232,19 @@ theorem gInsPow_congr {V : Set (Fin 9 → ℝ)} (hV : IsOpen V) {g h : (Fin 9 �
         fun t => z * h (Function.update β i t) :=
       (hc.continuousAt.eventually (hV.mem_nhds (by simpa using hβ))).mono fun t ht => hgh _ ht
     simp only [gIns, hev.deriv_eq, deriv_const_mul_field, mul_neg]
-  unfold gInsPow
-  induction List.finRange 9 with
+  induction l with
   | nil => exact hgh
   | cons i l ih =>
     simp only [List.foldr_cons]
     induction k i with
     | zero => exact ih
     | succ n ihn => simp only [Function.iterate_succ_apply']; exact h1 i ihn
+
+/-- Insertions of functions that are proportional on an open set. -/
+theorem gInsPow_congr {V : Set (Fin 9 → ℝ)} (hV : IsOpen V) {g h : (Fin 9 → ℝ) → ℂ} {z : ℂ}
+    (hgh : ∀ β ∈ V, g β = z * h β) (k : Fin 9 → ℕ) :
+    ∀ β ∈ V, gInsPow k g β = z * gInsPow k h β :=
+  foldr_gIns_congr hV hgh k _
 
 /-- **The Gaussian integrations with insertions of the denominators** also give `π⁶`. -/
 theorem gInsPow_gaussMom (f : Fin 10) (k : Fin 9 → ℕ) {β : Fin 9 → ℝ} (hβ : β ∈ gaussDom) :

@@ -216,6 +216,18 @@ theorem gInsPow_gaussMom_eq_integral (f : Fin 10) (k : Fin 9 → ℕ) {β : Fin 
   simpa only [← List.ofFn_eq_map, List.prod_ofFn] using
     (foldr_gIns_integral f k (List.finRange 9)).2 β hβ
 
+/-- **The order of the insertions is irrelevant.** -/
+theorem foldr_gIns_eq_gInsPow (f : Fin 10) (k : Fin 9 → ℕ) {l : List (Fin 9)}
+    (hl : l.Perm (List.finRange 9)) {β : Fin 9 → ℝ} (hβ : β ∈ gaussDom) :
+    l.foldr (fun i g => (gIns i)^[k i] g) (gGauss (lineCo f) (extCo f) 4) β =
+      gInsPow k (gGauss (lineCo f) (extCo f) 4) β := by
+  have h : ∀ l' : List (Fin 9), _ := fun l' =>
+    foldr_gIns_congr isOpen_gaussDom (fun _ h => integral_gauss_three f h) k l' β hβ
+  have hπ : (Real.pi : ℂ) ^ 6 ≠ 0 := pow_ne_zero _ (ofReal_ne_zero.2 Real.pi_ne_zero)
+  refine mul_left_cancel₀ hπ ?_
+  rw [gInsPow, ← h l, ← h, (foldr_gIns_integral f k l).2 β hβ, (foldr_gIns_integral f k _).2 β hβ]
+  simp only [(hl.map _).prod_eq]
+
 end QED.ChainProof.SetEThree
 
 end
