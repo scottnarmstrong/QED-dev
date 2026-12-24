@@ -345,6 +345,30 @@ def PrefOk (D : ℝ) : List (ℝ × ℕ × ℕ × List I1B1Term) → List (ℝ �
         (Us.map fun u => u.1 * cv (u.2.headD []) x).sum) ∧
       PrefOk D R (Us.map fun u => (u.1, u.2.tail)) H.tail
 
+variable (U) in
+/-- `PrefOk` for the row number `i`. -/
+def RowOk (D : ℝ) (ρ : ℝ × ℕ × ℕ × List I1B1Term) (Us : List (ℝ × List (List (ℕ × ℕ × ℕ))))
+    (H : List (List ℕ)) (i : ℕ) : Prop :=
+  (ρ.2.2.1 = 1 ∨ ∀ x ∈ H.getD i [], U x ≠ U ρ.2.1) ∧
+    ∀ x ∈ H.getD i [], D * pf U ρ.1 ρ.2.1 ρ.2.2.1 x =
+      (Us.map fun u => u.1 * cv (u.2.getD i []) x).sum
+
+theorem prefOk_of {D : ℝ} {R : List (ℝ × ℕ × ℕ × List I1B1Term)}
+    {Us : List (ℝ × List (List (ℕ × ℕ × ℕ)))} {H : List (List ℕ)}
+    (h : ∀ i, (hi : i < R.length) → RowOk U D R[i] Us H i) : PrefOk U D R Us H := by
+  induction R generalizing Us H with
+  | nil => trivial
+  | cons ρ R ih =>
+    have e0 {α : Type} (l : List (List α)) : l.getD 0 [] = l.headD [] := by cases l <;> rfl
+    have e1 {α : Type} (l : List (List α)) (i : ℕ) : l.getD (i + 1) [] = l.tail.getD i [] := by
+      cases l <;> simp
+    have h0 := h 0 (Nat.succ_pos _)
+    simp only [RowOk, e0] at h0
+    refine ⟨h0.1, h0.2, ih fun i hi => ?_⟩
+    have h1 : RowOk U D R[i] Us H (i + 1) := h (i + 1) (Nat.succ_lt_succ hi)
+    simp only [RowOk, e1] at h1
+    simpa only [RowOk, List.map_map, Function.comp_def] using h1
+
 theorem sum_swap {α β : Type*} (l : List α) (m : List β) (f : α → β → ℝ) :
     (l.map fun a => (m.map (f a)).sum).sum = (m.map fun b => (l.map fun a => f a b).sum).sum := by
   induction l with
