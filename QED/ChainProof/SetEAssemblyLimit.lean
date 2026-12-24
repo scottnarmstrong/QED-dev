@@ -25,8 +25,9 @@ import QED.ChainProof.SetEFamilyLimits
   `tendsto_sum_a1SixSetE_of_families` together with the fixed link
   `QED.ChainProof.SetERegLink.FixedLinkE` give the conclusion of (HE₆).
 
-Both family theorems are **conditional**. The families and their remainders are variables here:
-none of them is defined yet, and none of the hypotheses about them is proved.
+Both family theorems are **conditional**. The families and their remainders are variables here, and
+nothing about them is proved in this file. The data for which the hypotheses are proved, and the
+names of the proofs, are in the docstring of `tendsto_sum_a1SixSetE_of_families`.
 
 The model-side remainder `rm f` and the dimensional remainder `rd f` are unrelated functions. Only
 the limits of their sums are compared, and the common value is not zero in general: with the
@@ -59,19 +60,27 @@ regularized value of the family and `rd f` its remainder, both functions of the 
 is a nontrivial filter of punctured `ε → 0`, with `d = 4 - 2ε`. `rm f` and `rd f` are unrelated
 functions.
 
-Each of the following hypotheses is an **open obligation**; none is proved for the intended
-objects:
-* `hmodel`: the ten model-side limits `a f - rm f → fin f` (HE6 packets `e6<f>-limits`);
-* `hDR`: the ten limits `dr f - rd f → fin f` along `l`, with the same `fin f` (same packets);
-* `hresM`: the sum of the `rm f` tends to a finite value `c` (scheme comparison, D-68.5; not yet
-  assigned to anybody);
-* `hresD`: the sum of the `rd f` tends along `l` to the same `c` (scheme comparison; not yet
-  assigned to anybody);
+Hypotheses:
+* `hmodel`: the ten model-side limits `a f - rm f → fin f`;
+* `hDR`: the ten limits `dr f - rd f → fin f` along `l`, with the same `fin f`;
+* `hresM`: the sum of the `rm f` tends to a finite value `c` (scheme comparison, D-68.5);
+* `hresD`: the sum of the `rd f` tends along `l` to the same `c` (scheme comparison);
 * `hasm`: the dimensionally regularized families assemble to the master combination, up to a
   normalization `N` continuous at `0` with `N 0 = 1`;
 * `hM`: the seventeen master expansions.
 
 The common value `c` is not zero in general.
+
+**Where they are proved.** `QED.ChainProof.SetEHeadline.isFormFactorPair_vertexSetE_pauli_limit`
+uses `fin = 0`, `rm f = a f` (the values `QED.ChainProof.SetEThree.aSetE` of the diagrams, the
+counterterm total added to the family `0`), `rd = dr` (the data
+`QED.ChainProof.SetECrossDom.crossDr`) and the physical masters. Then `hmodel` and `hDR` are
+trivial, and `hresM` and `hresD` follow from `QED.ChainProof.SetECross.tendsto_remainders_of_cross`
+with `QED.ChainProof.SetECrossDom.tendsto_cross`. `hasm` is
+`QED.ChainProof.SetECrossDom.crossDr_assembly`, and `hM` is
+`QED.ThreeLoopE.setEPhysicalMasters_expansions_of_I1` with `QED.ThreeLoopE.i1PInt_zero`.
+That the densities behind `crossDr` are the dimensionally regularized diagrams for `d ≠ 4` is not
+proved in Lean, and (HE₆) does not assume it.
 
 All the objects are variables, so the hypotheses carry content only for fixed definitions of them.
 For instance `M := SetEMasters.ofLaurent` satisfies `hM`, and then `hasm`, with `N` free, carries
@@ -103,12 +112,14 @@ theorem tendsto_sum_remainder_zero_of_sum_res_eq_zero {U : Type*} {res : Fin 10 
       Tendsto (fun ε : ℂ => ∑ f, res f (unitDR (4 - 2 * ε))) l (𝓝 0) := by
   simp only [hres, tendsto_const_nhds, and_self]
 
-/-- **(HE₆) from the ten families and the fixed link (conditional).** This lists the inputs still
-missing from (HE₆) on route K. Each of the following hypotheses is an **open obligation**:
-* `hfix`: the fixed link at the sum of the family coefficients;
+/-- **(HE₆) from the ten families and the fixed link (conditional).** Hypotheses:
+* `hfix`: the fixed link at the sum of the family coefficients, which follows by
+  `QED.ChainProof.SetEFixed.fixedLinkE_of_diagLinks` from the links of the diagrams
+  (`QED.ChainProof.SetEThree.familyDiagLink_aSetE`) and of the counterterm total
+  (`QED.ChainProof.SetECtProj.ctTotalLink`);
 * `hmodel`, `hDR`, `hresM`, `hresD`, `hasm`, `hM`: the inputs of
-  `tendsto_sum_a1SixSetE_of_families`, whose docstring describes them and the data. `hresM` and
-  `hresD` are not yet assigned to anybody, and their common value `c` is not zero in general.
+  `tendsto_sum_a1SixSetE_of_families`, whose docstring describes them and the data, and says where
+  they are proved. The common value `c` of `hresM` and `hresD` is not zero in general.
 
 The conclusion is that of `SetERegLink.isFormFactorPair_vertexSetE_pauli_limit_of_links`, hence of
 the frozen (HE₆). -/

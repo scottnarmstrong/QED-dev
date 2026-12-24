@@ -119,9 +119,11 @@ theorem isFamilyVertexLimit_eq_entryLim
 
 end Limit
 
-/-- **(B2) The fixed link of set (e) from the ten families (conditional).** The hypotheses are open
-obligations: `hsplit` is the split of the level-`1` counterterms (packet P8) and `h f` the statement
-of family `f`. -/
+/-- **(B2) The fixed link of set (e) from the ten families (conditional).** Hypotheses: `hsplit` is
+the split of the level-`1` counterterms, proved in `splitLink` (`SetEFixedMain.lean`), and `h f` is
+the statement of family `f`. The statements `h f` are not proved one by one:
+`QED.ChainProof.SetEHeadline.isFormFactorPair_vertexSetE_pauli_limit` uses `fixedLinkE_of_diagLinks`
+(`SetECtTotalLink.lean`), which takes the counterterms of all families together. -/
 theorem fixedLinkE_of_families (P₀ : Params) (he : P₀.e ≠ 0) (hsplit : SplitLink P₀)
     {a : Fin 10 → ℝ → ℝ → ℝ} (h : ∀ f, FamilyFixedLink P₀ f (a f)) :
     FixedLinkE P₀ fun mγ Λ => ∑ f, a f mγ Λ := by

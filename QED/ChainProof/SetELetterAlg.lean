@@ -15,14 +15,15 @@ public import QED.ThreeLoopE.SetECtDensOne
 /-!
 # The algebraic statement from the relations
 
-`letterAlg_of_rel` proves `LetterAlg ctDens` for the values `OpenVals.W`: every letter that is
-proved stands with its value, and the values of the open letters are arguments. Its hypotheses are
+`letterAlg_of_rel` proves `LetterAlg ctDens` for the values `OpenVals.W`: the values of four letters
+(`OpenVals`) are arguments, every other letter stands with its value. Its hypotheses are
 
 * `OpenVals.Ok`: what the values must satisfy in the mean over the photon names;
 * the relations of `SetELetterRel.lean`: `RelRows`, `RelVtxA`, `RelVtxB`, `RelVtxQ`, `RelVtxG`,
   `RelWardA`, `RelWardB`, `RelHardB`, `RelHardIA`, `RelHardIB`, `RelYP`.
 
-None of these hypotheses is proved here.
+None of these hypotheses is proved here. They are proved in other files for the values `closedVals`,
+and `letterAlg` (`SetELetterThree.lean`) has no hypotheses.
 
 The mean of a product does not depend on the order of its factors, so the statement is an identity
 between the means `S3` of products of three one-loop functions and the means `Q2` of products with
@@ -141,7 +142,8 @@ noncomputable def pRedJ : List LVal :=
     .two (fun d => -64 * (d - 1) * (d - 2) * (d - 3) / d) (cx fmFix) (vtxDamp j2bPq rbW),
     .two (fun d => -64 * (d - 1) * (d - 2) * (d - 3)) (cx fmFix) (vtxDamp j2bPq rbM)]
 
-/-- The values of the letters that are open: the terms `2` and `4` of f3h, `P` and `A` of f3j. -/
+/-- The values of four letters, which are arguments in this file: the terms `2` and `4` of f3h, `P`
+and `A` of f3j. The proved values are `closedVals` (`SetELetterOk.lean`). -/
 structure OpenVals where
   /-- f3h, term `2`. -/
   h₂ : List LVal
@@ -152,8 +154,8 @@ structure OpenVals where
   /-- f3j, `A`. -/
   jA : List LVal
 
-/-- The values of all letters and lower functions, with the open ones from `O`, in the form of the
-theorems `famH_of_open` and `famJ_of_open`. -/
+/-- The values of all letters and lower functions, with the four letters of `OpenVals` from `O`, in
+the form of the theorems `famH_of_open` and `famJ_of_open`. -/
 noncomputable def OpenVals.W (O : OpenVals) : LetterVals where
   a := aVals
   b := bVals

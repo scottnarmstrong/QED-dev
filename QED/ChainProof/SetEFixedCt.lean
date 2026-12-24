@@ -305,8 +305,10 @@ theorem covFamily_seOneGG (v : Fin 3) :
   rw [h]
   exact covFamily_ctClass { ctParamsLevel P Φ D 0 with δ₁ := 1 } hM hmγ hΛ .d1At3
 
-/-- **The covariant family of a family vertex from its parts.** Open inputs: the five diagrams, and
-the graphs with parent in `f` whose counterterms are all level-`0` `fermionCt`. -/
+/-- **The covariant family of a family vertex from its parts.** Hypotheses: the five diagrams, and
+the graphs with parent in `f` whose counterterms are all level-`0` `fermionCt`. The
+statements about the graphs are proved, see `covFamily_famVertex_of_diagrams`
+(`SetECtLineFamily.lean`). -/
 theorem covFamily_famVertex_of_parts (x : InnerSplit) (f : Fin 10)
     (hD : ∀ j, CovFamily (Φ.mass Φ.openLine) (EntryLim fun ε => clsVal { P with ε := ε } Φ D
       (seDiag f j) 0))
@@ -328,7 +330,8 @@ theorem covFamily_famVertex_of_parts (x : InnerSplit) (f : Fin 10)
   · exact covFamily_sum hM fun v =>
       covFamily_ite hM _ fun _ => covFamily_seOneGG P Φ D hM hmγ hΛ v
 
-/-- For the families a, c, d, f and i the only open inputs are the five diagrams. -/
+/-- For the families a, c, d, f and i the hypotheses are only about the five diagrams. For all ten
+families see `covFamily_famVertex_of_diagrams` (`SetECtLineFamily.lean`). -/
 theorem covFamily_famVertex_of_diag (x : InnerSplit) (f : Fin 10)
     (hf : f = 0 ∨ f = 2 ∨ f = 3 ∨ f = 5 ∨ f = 8)
     (hD : ∀ j, CovFamily (Φ.mass Φ.openLine) (EntryLim fun ε => clsVal { P with ε := ε } Φ D

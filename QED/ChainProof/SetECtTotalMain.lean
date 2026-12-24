@@ -161,8 +161,9 @@ variable {l : Filter ℂ} {a : Fin 10 → ℝ → ℝ → ℝ} {fin : Fin 10 →
 
 /-- **(HE₆) from the diagrams of the ten families, at the physical masters (conditional).** This is
 `isFormFactorPair_vertexSetE_pauli_limit_of_diagLinks` with the counterterm total proved
-(`ctTotalLink`) and its coefficient explicit. Open obligations: `hdiag`, `hmodel`, `hDR`, `hresM`
-(which contains `ctCoeff`), `hresD`, `hasm` and `h1`, as described there. -/
+(`ctTotalLink`) and its coefficient explicit. The other hypotheses are those of that theorem:
+`hdiag`, `hmodel`, `hDR`, `hresM` (which contains `ctCoeff`), `hresD`, `hasm` and `h1`. Its
+docstring describes them and says where they are proved. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_diagrams [l.NeBot]
     (hl : l ≤ 𝓝[≠] (0 : ℂ)) (P₀ : Params) (hdiag : ∀ f, FamilyDiagLink P₀ f (a f))
     (hmodel : ∀ f, Tendsto (fun r : ℝ × ℝ => (a f r.1 r.2 : ℂ) - rm f r.1 r.2)

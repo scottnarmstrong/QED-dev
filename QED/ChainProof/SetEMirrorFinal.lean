@@ -22,9 +22,10 @@ namespace QED.ChainProof.SetEMirror
 /-- **(HE₆), conditional, with the family hypotheses for eight families.** This is
 `isFormFactorPair_vertexSetE_pauli_limit_of_diagrams` with `hdiag`, `hmodel`, `hDR` asked only for
 `f ≠ 4, 5`; the data of f3e (`4`) and f3f (`5`) are those of f3b (`1`) and f3d (`3`). All other
-hypotheses are unchanged and open. **`hresM` must therefore use f3e and f3f in the labelling of f3b
-and f3d**: their remainders are those of f3b and f3d, which count twice. The same holds for `hresD`
-and `hasm`. -/
+hypotheses are unchanged; the docstring of `isFormFactorPair_vertexSetE_pauli_limit_of_diagLinks`
+says where they are proved. **`hresM` must therefore use f3e and f3f in the labelling of f3b and
+f3d**: their remainders are those of f3b and f3d, which count twice. The same holds for `hresD` and
+`hasm`. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_eight {l : Filter ℂ}
     {a : Fin 10 → ℝ → ℝ → ℝ} {fin : Fin 10 → ℝ} {rm : Fin 10 → ℝ → ℝ → ℂ}
     {rd dr : Fin 10 → ℂ → ℂ} {c : ℂ} {N : ℂ → ℂ} [l.NeBot]

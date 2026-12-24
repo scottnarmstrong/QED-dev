@@ -153,14 +153,20 @@ variable {l : Filter ℂ} {a : Fin 10 → ℝ → ℝ → ℝ} {aCt : ℝ → �
   {rm : Fin 10 → ℝ → ℝ → ℂ} {rd dr : Fin 10 → ℂ → ℂ} {c : ℂ} {N : ℂ → ℂ}
 
 /-- **(HE₆) from the diagrams of the ten families and the counterterm total, at the physical masters
-(conditional).** Open obligations:
+(conditional).** Hypotheses:
 * `hdiag`: the fixed link of the five diagrams of each family, whose coefficient is `a f`;
 * `hct`: the fixed link of the counterterm total, whose coefficient is `aCt`;
 * `hmodel`, `hDR`: the model-side limit of the diagrams of each family, and its dimensional limit;
 * `hresM`, `hresD`: the sum of the remainders `rm f` **plus the counterterm total**, and the sum of
   the remainders `rd f`, tend to one common finite value `c`, not zero in general;
 * `hasm`: the assembly identity, with the physical masters;
-* `h1`: the value at `0` of the finite master `I₁`. -/
+* `h1`: the value at `0` of the finite master `I₁`.
+
+They are proved in other files for the data of
+`QED.ChainProof.SetEHeadline.isFormFactorPair_vertexSetE_pauli_limit`: `hdiag` in
+`QED.ChainProof.SetEThree.familyDiagLink_aSetE`, `hct` in `QED.ChainProof.SetECtProj.ctTotalLink`,
+`h1` in `QED.ThreeLoopE.i1PInt_zero`; for the others see
+`SetEFam.tendsto_sum_a1SixSetE_of_families`. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_diagLinks [l.NeBot]
     (hl : l ≤ 𝓝[≠] (0 : ℂ)) (P₀ : Params) (hdiag : ∀ f, FamilyDiagLink P₀ f (a f))
     (hct : CtTotalLink P₀ aCt)

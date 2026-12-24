@@ -226,10 +226,12 @@ theorem jSharp_eq_first (d) {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) : jSharp 
 
 /-- **(HE₆), conditional, without hypotheses on the diagrams.** This is
 `SetECross.isFormFactorPair_vertexSetE_pauli_limit_of_cross` with `a` the values `aSetE P₀`, so that
-`ha` and `hdiag` are proved. **Open**, with the statements unchanged: `hmodel`, `hDR`, `hcross`,
-`hasm`, `h1`, and the choice of the data `fin`, `rm`, `rd`, `dr`, `N`, `l` with `hfin`, `hrm`,
-`hrd`, `hdr`, `hN`, `hN0`, `hl`. As there, `hcross` is as strong as the conclusion, given the other
-hypotheses. -/
+`ha` and `hdiag` are proved. The other hypotheses are unchanged: `hmodel`, `hDR`, `hcross`, `hasm`,
+`h1`, and the conditions `hfin`, `hrm`, `hrd`, `hdr`, `hN`, `hN0`, `hl` on the data `fin`, `rm`,
+`rd`, `dr`, `N`, `l`. As there, `hcross` is as strong as the conclusion, given the other hypotheses.
+The data are chosen in
+`QED.ChainProof.SetECrossDom.isFormFactorPair_vertexSetE_pauli_limit_of_dominated`; its docstring
+says where the hypotheses that remain there are proved. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_remainders {l : Filter ℂ}
     {fin : Fin 10 → ℝ} {rm : Fin 10 → ℝ → ℝ → ℂ} {rd dr : Fin 10 → ℂ → ℂ} {N : ℂ → ℂ} [l.NeBot]
     (hl : l ≤ 𝓝[≠] (0 : ℂ)) (P₀ : Params) (hfin : fin 4 = fin 1 ∧ fin 5 = fin 3)

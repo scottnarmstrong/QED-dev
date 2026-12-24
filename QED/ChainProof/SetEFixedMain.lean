@@ -19,7 +19,11 @@ import QED.ChainProof.SetESplitMain
   on the ten family statements and the regulator and assembly inputs of
   `SetEFam.isFormFactorPair_vertexSetE_pauli_limit_of_families`: the two limits `hmodel`, `hDR` of
   each family, the limits `hresM`, `hresD` of the summed remainders (one common value, not zero in
-  general; not yet assigned to anybody), the assembly identity and the master expansions.
+  general), the assembly identity and the master expansions.
+
+`QED.ChainProof.SetEHeadline.isFormFactorPair_vertexSetE_pauli_limit` does not use the two
+conditional theorems: it takes the counterterms of the ten families together
+(`isFormFactorPair_vertexSetE_pauli_limit_of_diagLinks`).
 -/
 
 public section
@@ -50,11 +54,12 @@ variable {l : Filter ℂ} {a : Fin 10 → ℝ → ℝ → ℝ} {fin : Fin 10 →
   {rm : Fin 10 → ℝ → ℝ → ℂ} {rd dr : Fin 10 → ℂ → ℂ} {c : ℂ}
   {M : QED.ThreeLoopE.SetEMasters} {N : ℂ → ℂ}
 
-/-- **(HE₆) from the ten family statements (conditional).** Open obligations:
-* `hfam`: the fixed link of each family, whose coefficient is `a f`;
+/-- **(HE₆) from the ten family statements (conditional).** Hypotheses:
+* `hfam`: the fixed link of each family, whose coefficient is `a f`; not proved family by family,
+  see the module docstring;
 * `hmodel`, `hDR`, `hresM`, `hresD`, `hasm`, `hM`: the inputs of
-  `SetEFam.tendsto_sum_a1SixSetE_of_families`, whose docstring describes them and the data. `hresM`
-  and `hresD` are not yet assigned to anybody, and their common value `c` is not zero in general.
+  `SetEFam.tendsto_sum_a1SixSetE_of_families`, whose docstring describes them and the data. The
+  common value `c` of `hresM` and `hresD` is not zero in general.
 
 The conclusion is that of the frozen (HE₆). -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_familyLinks [l.NeBot]
