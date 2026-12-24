@@ -8,6 +8,7 @@ module
 public import QED.ThreeLoopE.SetEBridgeSum
 public import QED.ThreeLoopE.SetEF3dMasters
 public import QED.ThreeLoopE.SetEMastersPhysical
+import QED.ThreeLoopE.SetEI4Families
 import QED.ThreeLoopE.SetEFamilyKit
 
 /-!
@@ -25,13 +26,9 @@ open QED.DimReg.TwoLoopSESector (Irr)
 
 namespace QED.ThreeLoopE
 
-/-- **The bridge of `f3d`** to any values `J` of `f3c` with the physical values at its masters.
-**Conditional**: the first hypothesis after `J` is the physical value of the master `I₄` of `f3d`.
-It is not proved here. -/
+/-- **The bridge of `f3d`** to any values `J` of `f3c` with the physical values at its masters. -/
 theorem f3dVal_bridge : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
     ∀ J : (Fin f3c.nProp → ℤ) → ℂ → ℂ,
-    f3dVal (toVec f3d.nProp [1, 1, 1, 0, 1, 1, 1, 0, 0]) (4 - 2 * ε) =
-      Gamma (1 + ε) ^ 3 * setEPhysicalMasters.I4 ε →
     J (toVec f3c.nProp f3cLRI16) (4 - 2 * ε) =
       Gamma (1 + ε) ^ 3 * setEPhysicalMasters.I16 ε →
     J (toVec f3c.nProp f3cLRI18) (4 - 2 * ε) =
@@ -67,9 +64,9 @@ theorem f3dVal_bridge : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
         J (toVec f3c.nProp m.1) (4 - 2 * ε)).sum := by
   filter_upwards [eventually_eval_ne_zero f3dDen_ne_zero,
     f3dVal_I16, f3dVal_I18, f3dVal_I14, f3dVal_I10, f3dVal_I12, f3dVal_I7, f3dVal_I15, f3dVal_I17,
-    f3dVal_I6, f3dVal_I9, f3dVal_I5, f3dVal_I2, f3dVal_I13, f3dVal_I8]
-    with ε hq h16 h18 h14 h10 h12 h7 h15 h17 h6 h9 h5 h2 h13 h8
-  intro hd J v4 j16 j18 j14 j10 j12 j7 j15 j17 j6 j9 j5 j4 j2 j13 j8
+    f3dVal_I6, f3dVal_I9, f3dVal_I5, f3dVal_I4, f3dVal_I2, f3dVal_I13, f3dVal_I8]
+    with ε hq h16 h18 h14 h10 h12 h7 h15 h17 h6 h9 h5 h4 h2 h13 h8
+  intro hd J j16 j18 j14 j10 j12 j7 j15 j17 j6 j9 j5 j4 j2 j13 j8
   rw [setETargetValue, f3dVal_reduction hd hq]
   have hl : f3dToLR = [
       ([0, 1, 1, 1, 0, 0, 1, 0, 0], f3cLRI16), ([0, 0, 0, 1, 0, 0, 1, 1, 0], f3cLRI18),
@@ -99,7 +96,7 @@ theorem f3dVal_bridge : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
     · exact (h6 hd).trans j6.symm
     · exact (h9 hd).trans j9.symm
     · exact (h5 hd).trans j5.symm
-    · exact v4.trans j4.symm
+    · exact (h4 hd).trans j4.symm
     · exact (h2 hd).trans j2.symm
     · exact (h13 hd).trans j13.symm
     · exact (h8 hd).trans j8.symm
