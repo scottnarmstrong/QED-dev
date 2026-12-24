@@ -176,10 +176,11 @@ theorem PvOk.hasDerivAt {T : MwordTable} {K : ℕ → ℝ → ℝ} {U : Set ℝ}
     have e (u : List ℕ) (y : ℝ) (hy : y ∈ U) : pvWords c d u y = mwordInf (u.map (c · y)) :=
       ite_eq_right fun h => h.2.not_gt (hn y hy)
     exact ((mwordInf_hasDerivAt hU (fun y _ => h0 y) (fun i hi h y hy => if e : i = d then
-      e ▸ hn y hy else hpos i (Nat.pos_of_ne_zero h) (hw.1 i hi) e y hy) (fun i hi => hd i (hl i hi))
-      (fun i hi => hc i (hl i hi)) (fun i _ j _ => hC i j) MwordFamily.gapValue_symm
-      (MwordFamily.gapValue_self 0) (fun y hy => (hp.imp (MwordFamily.gapValue_mul_of
-        (hg y hy) ·)).isChain) hy).congr_of_eventuallyEq (mem_of_superset (hU.mem_nhds hy) (e w))).congr_deriv
+      e ▸ hn y hy else hpos i (Nat.pos_of_ne_zero h) (hw.1 i hi) e y hy)
+      (fun i hi => hd i (hl i hi)) (fun i hi => hc i (hl i hi)) (fun i _ j _ => hC i j)
+      MwordFamily.gapValue_symm (MwordFamily.gapValue_self 0) (fun y hy =>
+        (hp.imp (MwordFamily.gapValue_mul_of (hg y hy) ·)).isChain) hy).congr_of_eventuallyEq
+      (mem_of_superset (hU.mem_nhds hy) (e w))).congr_deriv
       (mwordVar_congr _ 0 fun u _ _ => (e u y hy).symm)
   have hi := hw.mem hd0 hdT
   have gap (y) (hy : y ∈ U) :=
