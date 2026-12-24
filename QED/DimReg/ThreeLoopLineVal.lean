@@ -64,12 +64,23 @@ theorem meromorphicOn_Iline (m : Fin N → ℤ) (d₀ : ℂ) :
 
 /-! ### Continuity at positive labels -/
 
-theorem eval_lineNu_zero (f : AffForm) (m : Fin N → ℤ) (d₀ : ℂ) :
-    f.eval (lineNu F.w m 0) (lineD F.h d₀ 0) =
+theorem eval_line_zero (w : Fin N → ℕ) (h : ℕ) (f : AffForm) (m : Fin N → ℤ) (d₀ : ℂ) :
+    f.eval (lineNu w m 0) (lineD h d₀ 0) =
       ((f.1 + ∑ i : Fin N, f.2.1.getD i 0 * m i : ℤ) : ℂ) + f.2.2 * (d₀ / 2) := by
   simp only [AffForm.eval, lineNu, lineD, add_zero, mul_zero]
   push_cast
   ring
+
+theorem eval_lineNu_zero (f : AffForm) (m : Fin N → ℤ) (d₀ : ℂ) :
+    f.eval (lineNu F.w m 0) (lineD F.h d₀ 0) =
+      ((f.1 + ∑ i : Fin N, f.2.1.getD i 0 * m i : ℤ) : ℂ) + f.2.2 * (d₀ / 2) :=
+  eval_line_zero F.w F.h f m d₀
+
+end LineFamily
+
+namespace TreeFamily
+
+variable (F : TreeFamily N)
 
 theorem leafS_ne_neg {m : Fin N → ℤ} (hm : ∀ j, 1 ≤ m j) {d₀ : ℂ} (hd : Irr d₀)
     {T : Finset (Fin N)} {ps : List (Fin N × Fin N)} (hps : ps ∈ (F.S.tree T).paths)
@@ -77,7 +88,7 @@ theorem leafS_ne_neg {m : Fin N → ℤ} (hm : ∀ j, 1 ≤ m j) {d₀ : ℂ} (h
   have hdf := F.dfree hps k
   rw [leafS_eq]
   generalize leafForm F.S.D (flagsOf T) ps (F.S.leafMin T ps) k = f at hdf ⊢
-  rw [eval_lineNu_zero]
+  rw [LineFamily.eval_line_zero]
   set A : ℤ := f.1 + ∑ i : Fin N, f.2.1.getD i 0 * m i
   intro h
   rcases eq_or_ne f.2.2 0 with h0 | h0
@@ -101,6 +112,12 @@ theorem continuousAt_Jline_pos {m : Fin N → ℤ} (hm : ∀ j, 1 ≤ m j) {d₀
   (F.S.analyticAt_lpCont _ (differentiable_lineNu F.w m) (differentiable_lineD F.h d₀)
     (F.reGt_Kof m d₀ zero_mem_halfPlane)
     fun _ _ hps k j => F.leafS_ne_neg hm hd hps k j).continuousAt
+
+end TreeFamily
+
+namespace LineFamily
+
+variable (F : LineFamily N)
 
 theorem continuousAt_normF {m : Fin N → ℤ} {d₀ : ℂ} (hd : Irr d₀) :
     ContinuousAt (F.normF m d₀) 0 := by

@@ -51,7 +51,7 @@ theorem F7_w : F7.w = w7 := rfl
 theorem F7_Lp : F7.Lp = 4 := rfl
 
 theorem F7_G : (fun x : Fin 7 → ℝ => F7.S.G.eval x) = fun x => g7.eval x := by
-  rw [show F7.S = S7 from rfl, S7_G]
+  rw [show F7.S.G = S7.G from rfl, S7_G]
 
 theorem sum_getD_fin : ∀ (N : ℕ) (β : List ℕ), β.length ≤ N → ∑ b : Fin N, β.getD b 0 = β.sum
   | 0, β, h => by simp [List.length_eq_zero_iff.mp (Nat.le_zero.mp h)]
