@@ -5,8 +5,10 @@ level, but the last two-variable integral has two square roots that no tried cha
 The Laporta-Remiddi 1995 method is OPEN: the rejection in the A1b section below was withdrawn, because the
 square root it relied on was not shown to occur. The weight-3 function H1 it needs is not computed yet.**
 
-**A1c (last part of this file): an independent search over other integrands, masters, deformations,
-momentum and position space and integration orders found no other route.**
+**A1c (last two parts of this file).** The independent search found no other complete route; one idea it had
+first left out, a slicing in the last loop momentum, is open and unchecked. The Laporta-Remiddi route now
+looks the most promising: an argument, resting on two unverified assumptions, says that the troublesome
+square root cancels in the total H1. Its numerical basis is not checked yet.
 
 Offline notes (2026-12-23); the scripts named below are not in the repository. The target
 `i1PInt 0 = setELaurentI1 0` is open and no complete route is known yet.
@@ -333,11 +335,19 @@ four-stage hyperlogarithm route, and the fields Q(i sqrt3, sqrt5) would add to i
 `baseLam.py`, `baseMu.py` base charts; `tau.py`, `stokes1.py`, `stokes2.py` negative tests; `lr_cut.py`, `lr_letters.py`, `j0num.py`
 Laporta-Remiddi; `j3bad.c` non-finite points. `laporta-remiddi-1995.pdf` and `lr95/` must stay out of git.
 
-# Independent search A1c (offline, 2026-12-23): no other route found
+# Independent search A1c (offline, 2026-12-23)
 
 # A1c: a different route for I1(0) (working file, 2026-12-23)
 
 STATUS: STOPPED. VERDICT: NONE. No genuinely different route was found; every candidate is rejected with the evidence below.
+
+> **CORRECTION (a1c, follow-up, 2026-12-23).** "Every candidate is rejected with the evidence below" overstates what was done.
+> Candidate 4 was NOT fully tested. One slicing was derived by hand and never checked numerically or reported:
+> take K = k1+k2+k3 as the last loop. With e3 removed, the rest is a planar ladder DB(K) with rungs k1,k2,k3. It is dual conformal at d = 4 and depends only on
+> s = K^2 and B = K^2 - 2p.K. Its leading singularity 1/(sqrt(c^2-4)(B-s)R), with c = 2B-2-s and R^2 = (B-s)^2+4s, makes the outer
+> measure dlog B dlog t_c (c = t_c + 1/t_c), and for c < -2 the parametrization N = v+1/v, c-2 = -N^2 makes B, s and R rational in (v,w).
+> But I1 = J0[p.K] - 2 J0[p.k1] also needs 7-line integrals with e1 contracted, which may be elliptic at fixed K. STATUS: OPEN,
+> hand-derived, unchecked. This is a derivation, not a route.
 The parametric route of A1/A1b (two-root base function J5) remains the only live line.
 Target: `i1PInt 0 = 5 zeta(5) - pi^2 zeta(3)/2 = -0.747274275175038722934...`
 Scripts in this directory; run with `venv/bin/python <script>` (each < 1 min).
@@ -431,3 +441,77 @@ dual-conformal shortcut.
   (ii) the elliptic claim for the (m,mu,m,0) banana is expected, not computed; (iii) compatibility graphs can overstate letters.
 - Recommendation: do not open a new line from this packet. If the I1 effort continues, the cheapest remaining options are A1b's base
   split and, as a check of feasibility only, Laporta-Remiddi's H1 (A1b section 5).
+
+
+# Laporta-Remiddi route, first assessment (A1c, offline, 2026-12-23)
+
+# A1c: does the Laporta-Remiddi 1995 method work for I1? (working file, 2026-12-23)
+
+STATUS: STOPPED, INCOMPLETE. Step 1 was neither completed nor failed: there is no 8-digit check of a dispersive representation.
+VERDICT: UNDECIDED, but leaning positive on the deciding question (step 2). A derived argument, with one numerical ingredient and two
+assumptions, says sqrt(u(u-4)) does NOT survive in the TOTAL H1 (it is present in single cuts). Steps 3 and 4 were not started,
+apart from a size basis.
+Paper: `plans/a1b/laporta-remiddi-1995.pdf` (LR), read via pdftotext. Never put it in git.
+Run scripts with `venv/bin/python <script>` (each < 1 min).
+
+## 0. Set-up (derived; checked where marked)
+V = crossed two-loop vertex of LR eq. (4) with the numerator p.k (k is the middle photon). Lines: k2 = k, e2 = q-k, e3 = p-q-r+k,
+e4 = r-k, e5 = r, k3 = p-r. In Minkowski with m = 1: p^2 = 1, q^2 = -Q, P = p-q, P^2 = t, u = t+Q+1 = 2p.P, R^2 = u^2-4t = lambda(t,-q^2,1).
+- Parametric form (`vert_red.py`, derived, NOT yet checked numerically): V1 = Int delta(1-sum a) N/(U F^2), F = A s + C with s = -t
+  (Euclidean), A and U given in the script, N = N0 + N1 s.
+- Gram of the externals: G(p,q) = -R^2/4 (exact). So every cut of V carries the prefactor R^(-1+2eps) (Baikov).
+
+## 1. Step 1: dispersive representation. NOT COMPLETE
+- **Cuts in t (derived by hand):** (a) two-body {e3,e4} times a one-loop box (k2,e2,k3,e5) with the numerator; (b) three-body {e3,k2,e5}
+  is IR finite; (c) three-body {e2,k3,e4}. (a) and (c) are each IR divergent (soft k3 between two on-shell lines). This matches LR's
+  Fig. 4 and their remark that (a) and (c) diverge separately and need a photon mass lambda.
+- **Cut (a), derived:** proportional to (1/R) Int_{x-}^{x+} dx Box1(x), x = p.l2, x+- = u/4 +- R sqrt(t(t-4))/(4t). On the box's
+  quadruple cut p.k = 1-x, which cancels the double zero (x-1)^2 of the box Cayley determinant, i.e. the pole that gives the scalar its
+  1/sqrt(u(u-4)). With 2x-u = -(xi+1/xi) the measure is dxi/xi, and the endpoints are rational: xi = v/w or w/v, vw or 1/(vw) (`endpt.py`, exact).
+  Reduction: Box1 = (1-x) Box0 + Tri(no e5)/2 - Tri(no k3)/2 (derived).
+- **Parametric spectral form (derived, unchecked):** V1(s) = Int dnu [rho_a/(s+nu) + rho_b/(s+nu)^2], with rho_a, rho_b delta-function
+  integrals at C = nu A. So Im V1/pi = rho_a + d rho_b/dnu if the boundary terms vanish (not shown).
+- **Missing:** (b) and (c) with factors and signs; the IR cancellation; the 8-digit comparison with a direct evaluation of V1.
+
+## 2. Step 2: letters of H1. Derived argument; one ingredient numerical
+**Numerical (`baikov.py` exact; `maxcut_de.py`, agreement to 1e-14 and 1e-25 at (u,eps) = (7,0.13), (5.5,-0.21)):**
+- On the six-line cut the Baikov polynomial in z = p.k is z^2 (u+2z)(u+2z-4)/4. It is independent of t.
+- Put s = u+2z and K(m) = Int_0^4 (u-s)^(m-1-2eps) (s(4-s))^(-1/2-eps) ds (m = 1: numerator p.k; m = 0: scalar). Then
+  dK(1)/du = -2 eps K(0) and dK(0)/du = [4 eps K(1) - (u-2)(1+6eps) K(0)]/(u(u-4)), exactly in eps.
+- At eps = 0: K(1) = pi for every u, and K(0) = pi/sqrt(u(u-4)). So the maximal cut of V1 is pi/R with no sqrt(u(u-4)): the
+  prefactor is ABSENT (this confirms the brief). a1b's line "the cut is a logarithm containing sqrt(u(u-4))" used an incomplete
+  contour; on the closed cycle the cut is the constant pi.
+- Canonical form on the max cut: g1 = K(1), g2 = sqrt(u(u-4)) K(0) give dg1 = -2 eps g2 dlog xi, dg2 = eps (4 g1 dlog xi - 3 g2 dlog(u(u-4))),
+  with xi = (u-2+sqrt(u(u-4)))/2. So sqrt(u(u-4)) IS a letter of the family. It couples V1 to the scalar V0 only at relative order eps.
+
+**Derived argument (parity under sigma: sqrt(u(u-4)) -> -sqrt(u(u-4))):**
+1. V1 and V0 are finite at d = 4: no UV subdivergence, and a soft photon meets one eikonal line only. So in a common normalization eps^4,
+   g1 and g2 start at eps^4 (weight 4). The coupling eps*g2*dlog xi reaches g1 first at weight 5 (derived from the eps-exact DE above).
+2. IBP coefficients are rational. If sigma is odd ONLY on the scalar top master (normalization sqrt(u(u-4))), then the DE entries from
+   g1 to every lower master are sigma-invariant, so they are dlogs of letters free of sqrt(u(u-4)), and so are all lower masters.
+3. Then d(weight-4 part of V1) has no sqrt(u(u-4)), and neither has its discontinuity: H1 has weight 3 and its letters are free of
+   sqrt(u(u-4)). Individual cuts contain it (cut (a) has log s_b with s_b = (xi^2-(u-2)xi+1)/xi, roots xi+-), so it cancels in the TOTAL.
+**Assumptions:** (A) no master below the top sector has a leading singularity containing sqrt(u(u-4)). I checked only the 5-line Baikov
+cuts (`baikov.py`), and they are constant, 1/z, 1/(u-t+2z) or 1/sqrt(quadratic in z) without u(u-4). (B) The family has a dlog
+canonical form (no elliptic sector). Supporting evidence for both, read not computed: LR eq. (29) for the scalar, dH/dy = sum_i
+(dL_i/dy) D_i, where all odd letters L1..L3 sit in the last entry and the D_i have only the K1..K12 letters. That is exactly the
+parity structure of item 2 with an odd top master.
+**Not established:** that H1's letters are K1..K12. They are only free of sqrt(u(u-4)). LR's eq. (29) only constrains the letters.
+
+## 3. Step 3: not started
+Expected shape (derived, unchecked): the outer measures are dq^2/R = dw/w (with q^2+1+t = sqrt(t)(w+1/w)) and a dlog in v, so with
+rational letters each outer step is one mlib integration. Unknown: the letters in v after the w-integral, and whether they are positive
+on the range.
+
+## 4. Step 4: size, weak basis
+A Lean proof needs: (i) the dispersion as a real integral. Take the parametric pushforward nu = C/A, so no contour is needed; t is the
+ratio of the coefficients of s in F, as the brief says. (ii) H1 = rho as iterated integrals. That needs either the parametric DE in Lean
+or the integrals done chart by chart. (iii) two outer integrals, one mlib kernel check per group each (measured: 256 -> 112 terms, 35 s,
+5.2 GB). The basis I have: A1's 15,000 to 30,000 lines for a four-stage hyperlogarithm route. LR replaces two of its stages with mlib
+steps but adds (i) and (ii), for which I have no measured analogue. Estimate: 10,000 to 25,000 lines, low confidence.
+
+## 5. Next steps, in order
+1. Step 1 numerics: direct V1 at 3 Euclidean points (integrate a2, a3 analytically, 3-D double-exponential quadrature), then sum the
+   cuts with lambda > 0 (or rho_a + rho_b'), then the dispersion integral, to 8 digits.
+2. Check assumption (A) on all sectors: Baikov leading singularities of the 4- and 3-line sectors.
+3. H1 from the cut representation, Int dxi/xi of weight-2 functions, with its symbol; check K1..K12 and linearity in w with mlib's `gen.py`.
