@@ -8,8 +8,7 @@ module
 public import QED.ChainProof.SetELetterRel
 public import QED.ChainProof.SetEFamBG
 public import QED.ChainProof.SetELetFamH
-public import QED.ChainProof.SetELetF3iC
-public import QED.ChainProof.SetELetF3iOne
+public import QED.ChainProof.SetELetFamI
 public import QED.ChainProof.SetELetFamJ
 public import QED.ThreeLoopE.SetECtDensOne
 
@@ -19,7 +18,7 @@ public import QED.ThreeLoopE.SetECtDensOne
 `letterAlg_of_rel` proves `LetterAlg ctDens` for the values `OpenVals.W`: every letter that is
 proved stands with its value, and the values of the open letters are arguments. Its hypotheses are
 
-* `OpenVals.Ok`: what the open values must satisfy in the mean over the photon names;
+* `OpenVals.Ok`: what the values must satisfy in the mean over the photon names;
 * the relations of `SetELetterRel.lean`: `RelRows`, `RelVtxA`, `RelVtxB`, `RelVtxQ`, `RelVtxG`,
   `RelWardA`, `RelWardB`, `RelHardB`, `RelHardIA`, `RelHardIB`, `RelYP`.
 
@@ -142,57 +141,28 @@ noncomputable def pRedJ : List LVal :=
     .two (fun d => -64 * (d - 1) * (d - 2) * (d - 3) / d) (cx fmFix) (vtxDamp j2bPq rbW),
     .two (fun d => -64 * (d - 1) * (d - 2) * (d - 3)) (cx fmFix) (vtxDamp j2bPq rbM)]
 
-/-- The values of the letters that are open: `A`, `A:os`, `A:fw` of f3b and f3g, the terms `1` to
-`4` of f3h, `P` of f3i, and `P`, `A`, `D`, `A D` of f3j. -/
+/-- The values of the letters that are open: the terms `2` and `4` of f3h, `P` and `A` of f3j. -/
 structure OpenVals where
-  /-- f3b, `A`. -/
-  bA : List LVal
-  /-- f3b, `A:os`. -/
-  bAos : List LVal
-  /-- f3b, `A:fw`. -/
-  bAfw : List LVal
-  /-- f3g, `A`. -/
-  gA : List LVal
-  /-- f3g, `A:os`. -/
-  gAos : List LVal
-  /-- f3g, `A:fw`. -/
-  gAfw : List LVal
-  /-- f3h, term `1`. -/
-  h₁ : List LVal
   /-- f3h, term `2`. -/
   h₂ : List LVal
-  /-- f3h, term `3`. -/
-  h₃ : List LVal
   /-- f3h, term `4`. -/
   h₄ : List LVal
-  /-- f3i, `P`. -/
-  iP : List LVal
   /-- f3j, `P`. -/
   jP : List LVal
   /-- f3j, `A`. -/
   jA : List LVal
-  /-- f3j, `D`. -/
-  jD : List LVal
-  /-- f3j, `A D`. -/
-  jAD : List LVal
 
 /-- The values of all letters and lower functions, with the open ones from `O`, in the form of the
-theorems `fam…_of_open`. -/
+theorems `famH_of_open` and `famJ_of_open`. -/
 noncomputable def OpenVals.W (O : OpenVals) : LetterVals where
   a := aVals
-  b := (bLetters O.bA O.bAos O.bAfw).flatMap Prod.snd
+  b := bVals
   c := F3c.cPQL ++ F3c.cPQL
   d := dVals
-  g := (gLetters O.gA O.gAos O.gAfw).flatMap Prod.snd
-  h := O.h₁ ++ O.h₂ ++ O.h₃ ++ O.h₄ ++ F3h.val5 ++ F3h.val6 ++ F3h.val7 ++ F3h.val8
-  i := O.iP ++
-    [.two (fun d => 128 * (d - 2) ^ 2 * (d - 1) / d) (cx expSh) (massC [(1, 0), (1, 1)] F3i.AG0)] ++
-    [.two (fun d => 128 * (d - 2) ^ 2 * (d - 1) / d) (cx expSh) (massC [(1, 0), (1, 1)] F3i.BG0)] ++
-      F3i.valPA ++ F3i.valPA ++
-    [.two (fun d => 128 * (d - 1) * (d - 2)) (cx eikFix) (cx₂ crossFix)] ++ [] ++
-    [.three (fun d => -128 * (d - 1) * (d - 2) ^ 2 / d) (cx eikFix) (cx fFix) (cx expSh)] ++
-    [.three (fun d => -128 * (d - 1) * (d - 2) ^ 2 / d) (cx eikFix) (cx expSh) (cx fFix)]
-  j := O.jP ++ O.jA ++ F3j.jValPA ++ F3j.jValC ++ F3j.jValAC ++ O.jD ++ O.jAD ++ F3j.jValCD
+  g := gVals
+  h := F3h.val1 ++ O.h₂ ++ F3h.val1 ++ O.h₄ ++ F3h.val5 ++ F3h.val6 ++ F3h.val7 ++ F3h.val8
+  i := iVals
+  j := O.jP ++ O.jA ++ F3j.jValPA ++ F3j.jValC ++ F3j.jValAC ++ F3j.jValD ++ F3j.jValCD
   j₁ := lowJ₁
   F := lowF
   F' := lowF'
@@ -200,24 +170,22 @@ noncomputable def OpenVals.W (O : OpenVals) : LetterVals where
   y₂ := lowY₂
   a₂ := lowA₂
 
-/-- **What the open values must satisfy**, in the mean over the photon names: the letters of the
-rows of `A` and `D` are those of `R`, and the letters `P` of f3i and f3j have their reduced
-values. -/
+/-- **What the values must satisfy**, in the mean over the photon names: the letters of the rows
+of `A` and `D` are those of `R`, and the letter `P` of f3j has its reduced value. The fields `rowB`
+and `rowG` are conditions on `R` only. -/
 structure OpenVals.Ok (O : OpenVals) (R : RowVals) : Prop where
   /-- The rows of f3b. -/
   rowB : ∀ d : ℝ, 4 < d → d < 5 → ∀ a ∈ orth (Fin 3),
-    mean (O.bA ++ O.bAos ++ O.bAfw ++ bValD) d a = mean (R.rowB (cx fFix)) d a
+    mean (bValA ++ bValAos ++ bValAfw ++ bValD) d a = mean (R.rowB (cx fFix)) d a
   /-- The rows of f3g. -/
   rowG : ∀ d : ℝ, 4 < d → d < 5 → ∀ a ∈ orth (Fin 3),
-    mean (O.gA ++ O.gAos ++ O.gAfw ++ gValD) d a = mean (R.rowG (cx fFix)) d a
+    mean (gValA ++ gValAos ++ gValAfw ++ gValD) d a = mean (R.rowG (cx fFix)) d a
   /-- The rows of f3h. -/
   rowH : ∀ d : ℝ, 4 < d → d < 5 → ∀ a ∈ orth (Fin 3),
-    mean (O.h₁ ++ O.h₂ ++ O.h₃ ++ O.h₄) d a = mean (R.rowH (cx fFix)) d a
+    mean (F3h.val1 ++ O.h₂ ++ F3h.val1 ++ O.h₄) d a = mean (R.rowH (cx fFix)) d a
   /-- The rows of f3j. -/
   rowJ : ∀ d : ℝ, 4 < d → d < 5 → ∀ a ∈ orth (Fin 3),
-    mean (O.jA ++ O.jD ++ O.jAD) d a = mean (R.rowJ (cx fFix)) d a
-  /-- The letter `P` of f3i. -/
-  iP : ∀ d : ℝ, 4 < d → d < 5 → ∀ a ∈ orth (Fin 3), mean O.iP d a = mean pRedI d a
+    mean (O.jA ++ F3j.jValD) d a = mean (R.rowJ (cx fFix)) d a
   /-- The letter `P` of f3j. -/
   jP : ∀ d : ℝ, 4 < d → d < 5 → ∀ a ∈ orth (Fin 3), mean O.jP d a = mean pRedJ d a
 
@@ -458,6 +426,14 @@ theorem Q2_wardA (f : ℂ → ℝ → ℂ) (h4 : 4 < d) (h5 : d < 5) (ha : a ∈
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at h
   linear_combination h
 
+/-- The letter `P` of f3i. -/
+theorem mean_iP (h4 : 4 < d) (h5 : d < 5) (ha : a ∈ orth (Fin 3)) (H : RelWardA) :
+    mean F3i.valP d a = mean pRedI d a := by
+  have n : (d : ℂ) ≠ 0 := (den_ne h4 h5).1
+  simp only [F3i.valP, pRedI, mean_two, mean_nil, Q2_wardA _ h4 h5 ha H]
+  field_simp
+  ring
+
 /-- The rainbow block. -/
 theorem Q2_wardB (f : ℂ → ℝ → ℂ) (h4 : 4 < d) (h5 : d < 5) (ha : a ∈ orth (Fin 3))
     (H : RelWardB) :
@@ -531,12 +507,13 @@ theorem letterAlg_of_rel {O : OpenVals} {R : RowVals} (hO : O.Ok R) (hR : RelRow
   have w2 := Q2_wardB (cx fFix) h4 h5 ha wB
   have y := Q2_YP (cx fmFix) h4 h5 ha hY
   rw [mean_fam, mean_low O h4 h5 ha, mean_ct h4 h5 ha]
-  simp only [OpenVals.W, mean_append, hO.iP d h4 h5 a ha, hO.jP d h4 h5 a ha, bLetters, gLetters,
+  simp only [OpenVals.W, mean_append, mean_iP h4 h5 ha wA, hO.jP d h4 h5 a ha, bVals, gVals, iVals, bLetters, gLetters,
     List.flatMap_cons, List.flatMap_nil, List.append_nil] at r ⊢
   simp only [aVals, dVals, valNest, valCross, F3c.cPQL, F3a.aCo, bValP, bValB, bValPA, bValBA,
     bValBAos, bValBAfw, bValD, bValAD, bValE, bValAE, bValAEos, bValAEfw, bValBE, bValABE, bValDE,
     bValADE, gValP, gValQ, gValPA, gValQA, gValD, gValAD, F3h.val5, F3h.val6, F3h.val7, F3h.val8,
-    F3i.valPA, F3j.jValPA, F3j.jValC, F3j.jValAC, F3j.jValCD, pRedI, pRedJ, lowL1,
+    F3i.valPA, F3i.valA, F3i.valB, F3i.valC, F3i.valAC,
+    F3i.valBC, F3j.jValPA, F3j.jValC, F3j.jValAC, F3j.jValCD, pRedI, pRedJ, lowL1,
     lowL2, lowL3, ctL, ctL2, List.cons_append, List.nil_append, mean_three, mean_two,
     mean_nil, Q2_V0 (cx eikFix) h4 h5 ha, Q2_V0 (cx expSh) h4 h5 ha] at r ⊢
   simp only [

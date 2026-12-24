@@ -6,9 +6,11 @@ Authors: Scott Armstrong
 module
 
 public import QED.ChainProof.SetECrossDeduce
+public import QED.ChainProof.SetELetF3jA
 public import QED.ChainProof.SetELetF3jC
 public import QED.ChainProof.SetELetF3jD
 public import QED.ChainProof.SetELetF3jOne
+public import QED.ChainProof.SetELetF3jP
 public import QED.ThreeLoopE.SetEF3jSharpDom
 
 /-!
@@ -16,12 +18,14 @@ public import QED.ThreeLoopE.SetEF3jSharpDom
 
 * `famJ_of_letters`: **conditional** `FamJ` from the eleven letters of `jSharp`, with any values.
 * `famJ_of_open`: **conditional** `FamJ` with the proved letters. Open are `P`, `A`.
+* `famJ_of_A`: **conditional** `FamJ`; only the letter `A` is open.
+* `famJ`: `FamJ` for `W.j = jVals`; all eleven letters are proved.
 
 The proof shows that the eleven letters are all terms of `jSharp` besides the unsubtracted density.
 A letter carries its sign in `jSharp` and not the weight `1 / 4` of the family.
 -/
 
-public section
+@[expose] public section
 
 open MeasureTheory Set
 open QED.DimReg.DilVal QED.ThreeLoopE QED.ThreeLoopE.SetEF3j
@@ -69,7 +73,7 @@ theorem famJ_of_letters {W : LetterVals} {P A PA C PC AC PAC D AD CD ACD : List 
   simpa using h
 
 /-- The value of the letter `C`. -/
-@[expose] noncomputable def F3j.jValC : List LVal :=
+noncomputable def F3j.jValC : List LVal :=
   [.two (fun d => 32 * (d - 1) * (d - 2)) (cx J2aFix.eikFix) F3j.a2bBare]
 
 /-- The value of the letter `D`. -/
@@ -85,5 +89,22 @@ theorem famJ_of_open {W : LetterVals} {P A : List LVal}
   famJ_of_letters hP hA F3j.term_PA F3j.letter_C F3j.letter_PC F3j.term_AC F3j.term_PAC
     F3j.letter_D F3j.letter_AD F3j.term_CD F3j.term_ACD
     (by simp only [hW, F3j.jValC, F3j.jValD, List.append_nil])
+
+/-- **The family f3j** from the letter `A`. -/
+theorem famJ_of_A {W : LetterVals} {A : List LVal}
+    (hA : LetterEq (q := 3) (fun d α => -jsTerm .A d α) A)
+    (hW : W.j = F3j.jValP ++ A ++ F3j.jValPA ++ F3j.jValC ++ F3j.jValAC ++ F3j.jValD ++
+      F3j.jValCD) : FamJ W :=
+  famJ_of_open F3j.letter_P hA hW
+
+/-- The values of the letters of f3j; the second list is the value of the letter `A`. -/
+noncomputable def jVals : List LVal :=
+  F3j.jValP ++ [.two (fun _ => 1) (cx OneFix.m1Fix) (massC [(1, 0), (1, 1)] LetA.jMN),
+    .two (fun d => 16 * (d - 1) * (d - 2) ^ 2 / d) (cx expSh) F3j.a2bBare] ++
+    F3j.jValPA ++ F3j.jValC ++ F3j.jValAC ++ F3j.jValD ++ F3j.jValCD
+
+/-- **The family f3j.** -/
+theorem famJ {W : LetterVals} (hW : W.j = jVals) : FamJ W :=
+  famJ_of_A F3j.letter_A hW
 
 end QED.ChainProof.SetECrossMaj
