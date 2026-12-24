@@ -125,13 +125,15 @@ structure IsCtDensity (P₀ : Params) (ct : ℂ → (Fin 3 → ℝ) → ℂ) : P
 def HasValC (vc : ℂ → ℂ) : Prop :=
   ∀ d : ℝ, Irr (d : ℂ) → 4 < d → HasVal (eInt (q := 5) (cBare d)) (vc d)
 
-/-- **The hypothesis on `B_d`**: one integrable majorant for irrational `d ∈ (4, 4 + r)`, and
-`B_d → B_4` at each point, for `d = 4 - 2 ε → 4` along `irrNearNeg`. -/
+/-- **The hypothesis on `B_d`**: at almost every `a`, one integrable majorant for all irrational
+`d ∈ (4, 4 + r)`, and `B_d → B_4` for `d = 4 - 2 ε → 4` along `irrNearNeg`. The exceptional null
+set of the majorant does not depend on `d`. -/
 structure CrossDominated (ct : ℂ → (Fin 3 → ℝ) → ℂ) : Prop where
-  dom : ∃ r > 0, ∃ Q : (Fin 3 → ℝ) → ℝ, IntegrableOn Q (orth (Fin 3)) ∧ ∀ d : ℝ, Irr (d : ℂ) →
-    4 < d → d < 4 + r → ∀ a ∈ orth (Fin 3), ‖crossB ct d a‖ ≤ Q a
-  cont : ∀ a ∈ orth (Fin 3), Tendsto (fun ε : ℂ => crossB ct (4 - 2 * ε) a) irrNearNeg
-    (𝓝 (crossB ct 4 a))
+  dom : ∃ r > 0, ∃ Q : (Fin 3 → ℝ) → ℝ, IntegrableOn Q (orth (Fin 3)) ∧
+    ∀ᵐ a ∂volume.restrict (orth (Fin 3)), ∀ d : ℝ, Irr (d : ℂ) → 4 < d → d < 4 + r →
+      ‖crossB ct d a‖ ≤ Q a
+  cont : ∀ᵐ a ∂volume.restrict (orth (Fin 3)),
+    Tendsto (fun ε : ℂ => crossB ct (4 - 2 * ε) a) irrNearNeg (𝓝 (crossB ct 4 a))
 
 /-! ### Measurability -/
 
@@ -375,9 +377,10 @@ theorem tendsto_cross {P₀ : Params} (hm : 0 < P₀.m) {ct : ℂ → (Fin 3 →
   obtain ⟨r, hr, Q, hQ, hdom⟩ := hB.dom
   have hmeas (d : ℝ) : AEStronglyMeasurable (crossB ct d) (volume.restrict (orth (Fin 3))) :=
     (measurable_crossB (hct.meas d)).aestronglyMeasurable
-  have hdom4 : ∀ a ∈ orth (Fin 3), ‖crossB ct 4 a‖ ≤ Q a := fun a ha =>
-    le_of_tendsto (hB.cont a ha).norm <| (eventually_dim hr).mono fun ε ⟨d, e, hd, h4, h5⟩ => by
-      rw [e]; exact hdom d hd h4 h5 a ha
+  have hdom4 : ∀ᵐ a ∂volume.restrict (orth (Fin 3)), ‖crossB ct 4 a‖ ≤ Q a := by
+    filter_upwards [hdom, hB.cont] with a h hc
+    refine le_of_tendsto hc.norm <| (eventually_dim hr).mono fun ε ⟨d, e, hd, h4, h5⟩ => ?_
+    rw [e]; exact h d hd h4 h5
   have ae {p : (Fin 3 → ℝ) → Prop} (h : ∀ a ∈ orth (Fin 3), p a) :
       ∀ᵐ a ∂volume.restrict (orth (Fin 3)), p a :=
     (ae_restrict_iff' measurableSet_orth).2 (.of_forall h)
@@ -388,23 +391,24 @@ theorem tendsto_cross {P₀ : Params} (hm : 0 < P₀.m) {ct : ℂ → (Fin 3 →
         (volume.restrict (orth (Fin 3))) :=
     (measurable_ofReal.comp (QED.ThreeLoopE.SetEShp.measurable_setERegulator _ _ x)
       ).aestronglyMeasurable.mul hmeas4
-  have hRb (x : ℝ × ℝ) : ∀ a ∈ orth (Fin 3),
-      ‖(setERegulator Finset.univ P₀.m x a : ℂ) * crossB ct 4 a‖ ≤ Q a := fun a ha => by
+  have hRb (x : ℝ × ℝ) : ∀ᵐ a ∂volume.restrict (orth (Fin 3)),
+      ‖(setERegulator Finset.univ P₀.m x a : ℂ) * crossB ct 4 a‖ ≤ Q a := by
+    filter_upwards [hdom4, ae_restrict_mem measurableSet_orth] with a h ha
     rw [norm_mul, norm_real]
     exact (mul_le_of_le_one_left (norm_nonneg _) (QED.ThreeLoopE.SetEShp.norm_setERegulator_le _ _
-      _ fun i _ => mem_orth.1 ha i)).trans (hdom4 a ha)
+      _ fun i _ => mem_orth.1 ha i)).trans h
   -- the model side
   have hM : Tendsto (fun x : ℝ × ℝ => ∑ f, (aSetE P₀ f x.1 x.2 : ℂ) + ctCoeff P₀ x.1 x.2)
       (𝓝[>] 0 ×ˢ atTop) (𝓝 (setEConst 4 * ∫ a in orth (Fin 3), crossB ct 4 a)) := by
     have h := (tendsto_integral_filter_of_dominated_convergence (l := 𝓝[>] (0 : ℝ) ×ˢ atTop) Q
-      (.of_forall hR) (.of_forall fun x => ae (hRb x)) hQ (ae fun a ha => by
+      (.of_forall hR) (.of_forall fun x => hRb x) hQ (ae fun a ha => by
         simpa using ((continuous_ofReal.tendsto 1).comp
           (QED.ThreeLoopE.SetEShp.tendsto_setERegulator Finset.univ hm fun i _ =>
             mem_orth.1 ha i)).mul_const (crossB ct 4 a))).const_mul (setEConst 4)
     refine h.congr' ((eventually_reg hm).mono fun x ⟨h0, h1, h2⟩ => ?_)
     have h3 := hasVal_crossB (fun s a => by rw [reg_perm]) (hasVal_model hreg h0 h1 h2)
       (.of_integrableOn (hct.integrable _ _ h0 h1 h2))
-    rw [(HasVal.of_integrableOn (Integrable.mono' hQ (hR x) (ae (hRb x)))).unique h3, mul_add,
+    rw [(HasVal.of_integrableOn (Integrable.mono' hQ (hR x) (hRb x))).unique h3, mul_add,
       ← hct.model _ _ h0 h1 h2, ← Finset.mul_sum, setEConst_four, ← mul_assoc]
     norm_num
   -- the dimensional side
@@ -418,14 +422,15 @@ theorem tendsto_cross {P₀ : Params} (hm : 0 < P₀.m) {ct : ℂ → (Fin 3 →
       (tendsto_integral_filter_of_dominated_convergence (l := irrNearNeg) Q
         ((eventually_dim hr).mono fun ε ⟨d, e, _⟩ => by rw [e]; exact hmeas d)
         ((eventually_dim hr).mono fun ε ⟨d, e, hd, h4, h5⟩ => by
-          rw [e]; exact ae (hdom d hd h4 h5)) hQ (ae hB.cont))
+          rw [e]; exact hdom.mono fun a h => h d hd h4 h5) hQ hB.cont)
     refine h.congr' ((eventually_dim hr).mono fun ε ⟨d, e, hd, h4, h5⟩ => ?_)
     have h3 := hasVal_crossB (K := 1) (fun _ _ => rfl)
       (fun f => by simpa using hasVal_dim hc hd h4 f) (by simpa using hct.value d hd h4)
     simp only [Pi.one_apply, one_mul] at h3
     simp only [Function.comp_apply, e, crossDr, ← Finset.mul_sum, Finset.sum_add_distrib,
       Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-    rw [(HasVal.of_integrableOn (Integrable.mono' hQ (hmeas d) (ae (hdom d hd h4 h5)))).unique h3]
+    rw [(HasVal.of_integrableOn (Integrable.mono' hQ (hmeas d)
+      (hdom.mono fun a h => h d hd h4 h5))).unique h3]
   simpa using (hM.comp tendsto_fst).sub (hD.comp tendsto_snd)
 
 /-! ### The conditional final theorem -/

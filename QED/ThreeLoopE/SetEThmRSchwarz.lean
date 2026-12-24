@@ -20,7 +20,7 @@ import Mathlib.Tactic.Positivity
 
 public section
 
-open Metric Set Filter Asymptotics Function
+open Metric Set Filter Asymptotics Function Topology
 
 namespace QED.ThreeLoopE.ThmR
 
@@ -39,13 +39,15 @@ theorem Adm.update {I : Finset ι} {ρ : ℝ} {t z : ι → ℂ} (h : Adm I ρ t
   · have e : k ≠ i := by rintro rfl; exact hk hi
     simpa [update_of_ne e] using h.2 k hk
 
-/-- **The iterated Schwarz lemma.** -/
-theorem iterSchwarz {f : (ι → ℂ) → ℂ} {t : ι → ℂ} {I : Finset ι} {ρ C : ℝ} (hρ : 0 < ρ)
+/-- **The iterated Schwarz lemma**, for vanishing of order `σ i + 1` in the variable `i`. -/
+theorem iterSchwarz {f : (ι → ℂ) → ℂ} {t : ι → ℂ} {I : Finset ι} {ρ C : ℝ} (σ : ι → ℕ) (hρ : 0 < ρ)
     (hd : ∀ z, Adm I ρ t z → ∀ i ∈ I, DifferentiableOn ℂ (fun w => f (update z i w)) (ball 0 ρ))
     (h0 : ∀ z, Adm I ρ t z → ∀ i ∈ I, f (update z i 0) = 0)
+    (hv : ∀ z, Adm I ρ t z → ∀ i ∈ I, (fun w => f (update z i w)) =o[𝓝 0] fun w => ‖w‖ ^ σ i)
     (hb : ∀ z, Adm I ρ t z → ‖f z‖ ≤ C) (z : ι → ℂ) (hz : Adm I ρ t z) :
-    ‖f z‖ ≤ C * ∏ i ∈ I, (‖z i‖ / ρ) := by
-  suffices H : ∀ J ⊆ I, ∀ z, Adm I ρ t z → ‖f z‖ ≤ C * ∏ i ∈ J, (‖z i‖ / ρ) from H I subset_rfl z hz
+    ‖f z‖ ≤ C * ∏ i ∈ I, (‖z i‖ / ρ) ^ (σ i + 1) := by
+  suffices H : ∀ J ⊆ I, ∀ z, Adm I ρ t z → ‖f z‖ ≤ C * ∏ i ∈ J, (‖z i‖ / ρ) ^ (σ i + 1)
+    from H I subset_rfl z hz
   intro J
   induction J using Finset.induction_on with
   | empty => intro _ z hz; simpa using hb z hz
@@ -54,12 +56,13 @@ theorem iterSchwarz {f : (ι → ℂ) → ℂ} {t : ι → ℂ} {I : Finset ι} 
     have hjI := hJ (Finset.mem_insert_self j J)
     obtain ⟨-, hzj⟩ := hz.1 j hjI
     have hC : 0 ≤ C := (norm_nonneg _).trans (hb z hz)
-    have hprod : ∀ w, ∏ i ∈ J, (‖update z j w i‖ / ρ) = ∏ i ∈ J, (‖z i‖ / ρ) := fun w =>
+    have hprod : ∀ w, ∏ i ∈ J, (‖update z j w i‖ / ρ) ^ (σ i + 1) =
+        ∏ i ∈ J, (‖z i‖ / ρ) ^ (σ i + 1) := fun w =>
       Finset.prod_congr rfl fun i hi => by rw [update_of_ne (by rintro rfl; exact hj hi)]
-    have hP : 0 ≤ C * ∏ i ∈ J, (‖z i‖ / ρ) :=
+    have hP : 0 ≤ C * ∏ i ∈ J, (‖z i‖ / ρ) ^ (σ i + 1) :=
       mul_nonneg hC (Finset.prod_nonneg fun i _ => by positivity)
     have hm : MapsTo (fun w => f (update z j w)) (ball 0 ρ)
-        (closedBall (f (update z j 0)) (C * ∏ i ∈ J, (‖z i‖ / ρ))) := by
+        (closedBall (f (update z j 0)) (C * ∏ i ∈ J, (‖z i‖ / ρ) ^ (σ i + 1))) := by
       intro w hw
       rw [h0 z hz j hjI, mem_closedBall_zero_iff]
       rcases eq_or_ne w 0 with rfl | hw0
@@ -67,8 +70,9 @@ theorem iterSchwarz {f : (ι → ℂ) → ℂ} {t : ι → ℂ} {I : Finset ι} 
       · have := ih ((Finset.subset_insert _ _).trans hJ) _
           (hz.update hjI hw0 (mem_ball_zero_iff.1 hw))
         rwa [hprod] at this
-    have key := Complex.dist_le_div_mul_dist_of_mapsTo_ball (hd z hz j hjI) hm
-      (mem_ball_zero_iff.2 hzj)
+    have key := Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO (n := σ j)
+      (hd z hz j hjI) hm
+      (by simpa only [h0 z hz j hjI, sub_zero] using hv z hz j hjI) (mem_ball_zero_iff.2 hzj)
     rw [h0 z hz j hjI, update_eq_self, dist_zero_right, dist_zero_right] at key
     rw [Finset.prod_insert hj]
     calc _ ≤ _ := key
