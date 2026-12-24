@@ -69,7 +69,7 @@ become precise; changes to their scope must be recorded.
 | Higher loops toward five-loop QED | 0/4 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 5589. **Total lines of Lean code:** 1,551,363.
+**Tracked Lean source files:** 5590. **Total lines of Lean code:** 1,551,496.
 <!-- HQ:progress:end -->
 
 ### Three-loop effort meter
@@ -90,15 +90,15 @@ worker-sessions spent and a range for what is left, and
 | Set (c) | 87 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (d) | 133 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (e) | 102 | 28–88 | 64% | 54–78% | `█████████████░░░░░░░` |
-| Model link and assembly | 52 | 2–11 | 89% | 83–96% | `██████████████████░░` |
-| **Total** | 437 | 30–99 | **87%** | 82–94% | `█████████████████░░░` |
+| Model link and assembly | 53 | 2–10 | 90% | 84–96% | `██████████████████░░` |
+| **Total** | 438 | 30–98 | **87%** | 82–94% | `█████████████████░░░` |
 
 Open items (remaining range, part, item):
 
 - 21–63 (Set (e)): masters: all proved except the value of I1 (stages 1, 2 and the first terms of the t integration are proved); also left: the link of I1 and I4 to family values
 - 5–19 (Set (e)): analytic layer: data, bridges and sharp densities of all ten families, and the bounds of f3a, f3c, f3d, f3f, f3j are proved; left: the bounds of f3b (f3e), f3g, f3h, f3i, and the link of the family integrals to the masters (first step proved)
 - 2–6 (Set (e)): diagram expressions, projection and counterterms: proved at d = 4; left: the d-dimensional numerators for the scheme comparison
-- 2–11 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (reviewed on paper, first Lean test running) and the seal audit
+- 2–10 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (reviewed on paper, first Lean test running) and the seal audit
 <!-- HQ:threeloop:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters.
