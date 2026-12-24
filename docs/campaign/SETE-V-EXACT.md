@@ -90,6 +90,43 @@ itself) and (ii) a different count of "maximal cones" (vertices of a floating-po
 refinement). The second is not enough by itself: our own list gives 1086, not 872. This is settled only when he6's list is
 published. Low priority, left here.
 
+## f3g: exact (V) on all 196 rays, in he6's data format (`at/`)
+
+**This replaces the f3g conclusion further down.** The label form is not feasible. The collected form is: whole build and check take seconds.
+
+**Result (exact, d symbolic).** f3g as 10 terms in 44 atoms N/P. On each of the 196 rays of (F):
+* every numerator monomial of every non-flat term has order >= 0 (at d = 4, parameters included);
+* order 0 occurs on 14 rays, in 24 classes, and in each class the order-0 monomials sum to 0 in Q[d] after equal leading atoms are identified.
+So m >= 1 on every ray. There is no order -1 term and no first correction of an atom is needed: order 0 is enough for the Lean theorem.
+
+**Construction.**
+1. The 1009 labels are expanded to one polynomial in k_i.k_j, k_i.p, d (3188 monomials). The Gaussian mean is taken by Stein recursion (`mom.py`, `gauss.py`).
+2. Power counting is manifest: degree 10 in the loops of P and of Q (critical), one factor 1/U_A for A, soft degree 3 for D.
+3. Loop basis (k0, k1, q5). With photon momenta as basis one ray, (1,1,0,1,0,0,1), has 116 monomials of order -1; with this basis 13. Those 13 are rewritten with the two atoms r00+r01 and r01+r11. This is the only extra relation needed. All 80 rays where the label form needed cancellation between labels are settled this way, monomial by monomial.
+4. T_S for S = P, Q, A, PA, QA is the order-0 part of the full term's own presentation along u_S, with leading atoms, so partners match one to one. Signs of r01, m1, m2, e01, f1 are normalised, and y = a2/U_A is used in place of x.
+5. The insertion contributes only to forest A: its part vanishes in PA, QA (degree 7 instead of 8) and AD (soft degree 4 instead of 3).
+
+**Lift identity (B) for f3g: exact.** T_D N = c(y,1/U_A,d) (k0.p)(k1.p)((k0+k1).p), i.e. c times the leading part of D3 D4 D6 (factor -1/8); the same for AD. The lifted term is c E[D3 D4 D6], with no denominator lN.
+
+**Monomials:** 1: 6626, P: 4, Q: 8, A: 1311, A:os 2094, A:fw 698, PA: 2, QA: 2, D: 444, AD: 148; total 11337. Of the 6626 only 1482 are ever of order 0. 26 polynomials P. Non-flat (term, ray) pairs 637; monomial orders to evaluate 705470. Largest class: ray (0,0,1,0,0,1,0), 4314 order-0 monomials.
+
+**Radius:** max |kappa| = 10 and m = 1 give r < 1/5, proved. The value 1/3 (scan margins) stays evidence: it needs cancellation at order 1.
+
+**Same function as the scan: evidence mod p, not a proof.** The exported JSON equals the scan's complete `pieces()` (prefactors, exponents, signs) for all 8 forests at 3 random points for each of 3 values of d (`cmp_pieces.py`); the os and fw parts are compared per exponent. The statement (V) for the exported data does not depend on this.
+
+**Checks.** `check.py` is a separate transcription of wfOK, rayF, repOK, classOK, rayV of SetEThmRChk.lean, run on the JSON: all pass. Not run in Lean.
+
+**Controls (`ctrl_g.py`).** Leaving out any one of the 10 terms fails; doubling D, AD or A:os fails; each failure was confirmed as a nonzero function at a random point. **Not seen:** os+fw doubled together or left out together (the insertion coefficient, as in the scans), and most single coefficients of the full term: +1 was seen for 6 of 40 random monomials, because only monomials of order 0 on some ray are tested.
+
+**Export:** `at/f3g.json` (1.0 MB). Fields as in SetEThmRDefs: P, atoms [N, index of P], nu, terms {name,u,ex,num}, rays {v,oP,ms,oN,rep,cls}. Coefficients are integers, global factor `scale` = 4; the sign of the forest is inside num. cls is the finest partition of the non-flat terms (equal leading U and exponent). No cones, trees or groups.
+
+Rebuild: `cd at; PYTHONPATH=../site python3 terms_g.py && python3 export_g.py && python3 check.py f3g.json && python3 cmp_pieces.py f3g.json`.
+
+**Next families.** Collected momentum monomials: f3i 4399, f3j 1291 (f3g 3188). Atom forms for them are not built yet.
+
+---
+(older section, label form only)
+
 ## f3g: what is exact, what is evidence, measured cost
 
 **Exact (proved):** 110 of the 196 rays of (F), by the single-term order bound alone (`gx/gbound.py`, `gx/log/gb_g_*.txt`). No
@@ -111,7 +148,7 @@ u_Q−u_A, all at order 0 with m = 1. On the other 80 the single-term order itse
 E[N], which the label-basis bound cannot see. Example: ray (0,0,0,0,0,0,−1), forest P: proved bound −1, scan order ≥ 1. On all 86
 rays the margins come from the mod-p scans (REPORT-SHARP, REPORT-RAYS).
 
-**Radius for f3g:** evidence only (from the scan margins at random d; REVIEW: |d−4| < 1/3 in all ten families). It is not exact,
+**Radius for f3g (superseded: r < 1/5 is now exact, see above):** evidence only (from the scan margins at random d; REVIEW: |d−4| < 1/3 in all ten families). It is not exact,
 because the margins of the 86 rays are not exact.
 
 **Why the direct symbolic route fails (measured, `gx/cost.py`, `gx/log/cost_*.txt`).** E[N] is a sum over the label table. On the
@@ -155,7 +192,7 @@ plus the insertion parts, and 86 rays need it. That puts the direct route at day
 * f3b, f3e: not run. The export of the remainder lift (D after E) is not done in `gx/fam.py`.
 * f3c, f3d, f3f: not run.
 
-## B: lift identity: not done exactly
+## B: lift identity: not done exactly in the label form (for f3g now exact, see the f3g section in atom form above)
 
 The raw numerator of a soft lift is the forest lead term in the soft direction u_D, as a polynomial in all α. It is the same
 three-loop object as above, so B has the same cost problem. It is easy only when lN is a monomial (one-soft blocks: f3j (0,3), (1,4);
