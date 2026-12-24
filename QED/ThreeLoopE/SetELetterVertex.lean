@@ -131,8 +131,8 @@ def liftCert (T : Table) (V : CPoly) (l : List (ℕ × ℕ)) : LetterCert where
   prim := liftPrim T V l
   mult := []
 
-/-- The certificate of a sum of lifts: `l` lists factors, traces and steps. A block with its external
-vertex on several lines is such a sum. -/
+/-- The certificate of a sum of lifts: `l` lists factors, traces and steps. A block whose external
+vertex is on several lines is such a sum. -/
 def liftsCert (T : Table) (l : List (ℤ × CPoly × List (ℕ × ℕ))) : LetterCert where
   data := CPoly.sum (l.map fun p => smul p.1 (liftAll T p.2.1 p.2.2))
   kNum := [([], 1)]
