@@ -8,7 +8,11 @@ module
 public import QED.ThreeLoopE.SetEF3gDatTab
 public import QED.ThreeLoopE.SetEF3gDatM3
 
-/-! # The data of f3g for Theorem R: Gaussian mean of the last part (generated) -/
+/-!
+# The data of f3g for Theorem R: Gaussian mean of the last part
+
+Generated, and then edited by hand (the namespace `Bare`): do not run the generator over this file.
+-/
 
 public section
 

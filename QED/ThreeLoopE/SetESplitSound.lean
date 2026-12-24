@@ -322,15 +322,27 @@ theorem own_lt (h : C.linesOK = true) {b : ℕ} (hb : b < C.fs.length) :
   · have := List.mem_range.1 hi; unfold N; omega
   · exact (lines_lt h hb hi).2
 
+/-- A split that passes the check is valid. -/
+theorem Valid.of_check {D : ThmR.Data} {X : ThmR.Term} (h : C.check D X = true) : C.Valid D X := by
+  simp only [check, Bool.and_eq_true] at h
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := h
+  exact ⟨by simp only [Split.shape, h1, h2, h3, h4, h5, h6, h7, Bool.and_self], eval_of_eqvCode h8⟩
+
+theorem Valid.lines {D : ThmR.Data} {X : ThmR.Term} (h : C.Valid D X) : C.linesOK = true := by
+  have h := h.shape
+  rw [Split.shape, Bool.and_eq_true] at h
+  exact h.1
+
 /-- The term at a point is the sum of the products of the functions of the blocks. -/
-theorem letter_eq {D : ThmR.Data} {X : ThmR.Term} (h : C.check D X = true) (d : ℝ)
+theorem Valid.letter_eq {D : ThmR.Data} {X : ThmR.Term} (h : C.Valid D X) (d : ℝ)
     {a : Fin C.p → ℝ} (ha : ∀ i, 0 < a i) {y : Fin C.n → ℝ} (hy : ∀ i, 0 < y i)
     (hl : C.linesOK = true) : D.letter X d (Fin.append a y) =
       (Real.exp (-C.cst D X a) * (C.num.map fun Ns => ∏ b : Fin C.fs.length,
         ((Ns.getD b []).eval ((C.fac b).pt C.N (d / 2) a fun j => y (lineOf hl ⟨b, j⟩)) *
           (C.fac b).w (d / 2) a fun j => y (lineOf hl ⟨b, j⟩))).sum : ℝ) := by
-  simp only [check, Bool.and_eq_true] at h
-  obtain ⟨-, hU, hpos, hown, hex, hreps, -, hnum⟩ := h
+  obtain ⟨h, hnum⟩ := h
+  simp only [Split.shape, Bool.and_eq_true] at h
+  obtain ⟨-, hU, hpos, hown, hex, hreps, -⟩ := h
   have hpos : ∀ b < C.fs.length, CPoly.pos (C.fac b).U = true := fun b hb =>
     List.all_eq_true.1 hpos _ (fac_mem hb)
   have hown : ∀ b < C.fs.length, (C.fac b).own C.p C.N = true := fun b hb =>
@@ -348,7 +360,7 @@ theorem letter_eq {D : ThmR.Data} {X : ThmR.Term} (h : C.check D X = true) (d : 
       (X.num.map fun m => ThmR.evC m.1 (d : ℂ) * D.evA m.2 fun i => (v i : ℂ)).sum) =
       ((C.num.map fun Ns => ∏ b : Fin C.fs.length, (Ns.getD b []).eval
         ((C.fac b).pt C.N (d / 2) a fun j => y (lineOf hl ⟨b, j⟩))).sum : ℝ) := by
-    rw [← eval_numL hreps, eval_of_eqvCode hnum, eval_numR _ _ fun b hb =>
+    rw [← eval_numL hreps, hnum, eval_numR _ _ fun b hb =>
       eval_glob hb (hown b hb) _ (own_lt hl hb)]
     refine congrArg _ (congrArg _ (List.map_congr_left fun Ns _ =>
       Finset.prod_congr rfl fun b _ => congrArg _ (funext fun i => ?_)))
@@ -382,10 +394,16 @@ theorem letter_eq {D : ThmR.Data} {X : ThmR.Term} (h : C.check D X = true) (d : 
     Finset.sum_neg_distrib, neg_add, Real.exp_add, List.sum_map_mul_right]
   ring
 
-/-- **Soundness of the check.** -/
-theorem sound (C : Split) (D : ThmR.Data) (X : ThmR.Term) : C.Sound D X := by
-  intro h d a ha hi
-  have hl : C.linesOK = true := by rw [check, Bool.and_eq_true] at h; exact h.1
+/-- **The integral of a term with a valid split.** -/
+theorem Valid.sound {D : ThmR.Data} {X : ThmR.Term} (h : C.Valid D X) (d : ℝ)
+    (a : Fin C.p → ℝ) (ha : ∀ i, 0 < a i)
+    (hi : ∀ Ns ∈ C.num, ∀ b < C.fs.length, IntegrableOn (fun x => (Ns.getD b []).eval
+      ((C.fac b).pt C.N (d / 2) a x) * (C.fac b).w (d / 2) a x) (orth _)) :
+    IntegrableOn (fun y : Fin C.n → ℝ => D.letter X d (Fin.append a y)) (orth _) ∧
+      ∫ y in orth (Fin C.n), D.letter X d (Fin.append a y) =
+        (Real.exp (-C.cst D X a) * (C.num.map fun Ns =>
+          ∏ b : Fin C.fs.length, (C.fac b).val C.N (d / 2) a (Ns.getD b [])).sum : ℝ) := by
+  have hl : C.linesOK = true := h.lines
   set e := Equiv.ofBijective _ (lineOf_bijective hl)
   have H := fun Ns (hN : Ns ∈ C.num) => integral_blocks e (g := fun b x =>
     (Ns.getD b []).eval ((C.fac b).pt C.N (d / 2) a x) * (C.fac b).w (d / 2) a x)
@@ -409,11 +427,24 @@ theorem sound (C : Split) (D : ThmR.Data) (X : ThmR.Term) : C.Sound D X := by
       exact ⟨i1.add i2, by rw [integral_add i1 i2, e1, e2]; rfl⟩
   obtain ⟨i, e'⟩ := hs C.num fun _ h => h
   have hG : ∀ y ∈ orth (Fin C.n), D.letter X d (Fin.append a y) = _ :=
-    fun y hy => letter_eq h d ha (mem_orth.1 hy) hl
+    fun y hy => h.letter_eq d ha (mem_orth.1 hy) hl
   refine ⟨IntegrableOn.congr_fun (i.const_mul (Real.exp (-C.cst D X a))).ofReal
     (fun y hy => (hG y hy).symm) measurableSet_orth, ?_⟩
   rw [setIntegral_congr_fun measurableSet_orth hG, integral_complex_ofReal, integral_const_mul]
   exact congrArg _ (congrArg _ e')
+
+/-- The term at a point, for a split that passes the check. -/
+theorem letter_eq {D : ThmR.Data} {X : ThmR.Term} (h : C.check D X = true) (d : ℝ)
+    {a : Fin C.p → ℝ} (ha : ∀ i, 0 < a i) {y : Fin C.n → ℝ} (hy : ∀ i, 0 < y i)
+    (hl : C.linesOK = true) : D.letter X d (Fin.append a y) =
+      (Real.exp (-C.cst D X a) * (C.num.map fun Ns => ∏ b : Fin C.fs.length,
+        ((Ns.getD b []).eval ((C.fac b).pt C.N (d / 2) a fun j => y (lineOf hl ⟨b, j⟩)) *
+          (C.fac b).w (d / 2) a fun j => y (lineOf hl ⟨b, j⟩))).sum : ℝ) :=
+  (Valid.of_check h).letter_eq d ha hy hl
+
+/-- **Soundness of the check.** -/
+theorem sound (C : Split) (D : ThmR.Data) (X : ThmR.Term) : C.Sound D X :=
+  fun h => (Valid.of_check h).sound
 
 end Split
 
@@ -453,7 +484,7 @@ end Fac
 
 /-- **Soundness for blocks of the letter engine**: convergence is part of the blocks, and the
 factors are the values of the blocks. -/
-theorem Split.sound_block {C : Split} {D : ThmR.Data} {X : ThmR.Term} (h : C.check D X = true)
+theorem Split.Valid.sound_block {C : Split} {D : ThmR.Data} {X : ThmR.Term} (h : C.Valid D X)
     (d : ℝ) {a : Fin C.p → ℝ} (ha : ∀ i, 0 < a i) {T : Fin C.fs.length → Table}
     {S : ∀ b, Block (T b)} (hS : ∀ b : Fin C.fs.length, (C.fac b).IsBlock C.N (d / 2) a (S b)) :
     IntegrableOn (fun y : Fin C.n → ℝ => D.letter X d (Fin.append a y)) (orth _) ∧
@@ -462,13 +493,23 @@ theorem Split.sound_block {C : Split} {D : ThmR.Data} {X : ThmR.Term} (h : C.che
           ∏ b : Fin C.fs.length, (S b).val (Ns.getD b [])).sum : ℝ) := by
   have hu : ∀ Ns ∈ C.num, ∀ b < C.fs.length,
       (Ns.getD b []).usesOnly (List.range (C.fac b).atoms.length) = true := by
-    have h' := h
-    simp only [Split.check, Bool.and_eq_true] at h'
-    obtain ⟨-, -, -, -, -, -, hu, -⟩ := h'
+    have h' := h.shape
+    simp only [Split.shape, Bool.and_eq_true] at h'
+    obtain ⟨-, -, -, -, -, -, hu⟩ := h'
     exact fun Ns hN b hb => List.all_eq_true.1 (List.all_eq_true.1 hu Ns hN) b (List.mem_range.2 hb)
-  obtain ⟨i, e⟩ := Split.sound C D X h d a ha fun Ns hN b hb =>
+  obtain ⟨i, e⟩ := h.sound d a ha fun Ns hN b hb =>
     ((hS ⟨b, hb⟩).val_eq (hu Ns hN b hb)).1
   refine ⟨i, e.trans (congrArg _ (congrArg _ (congrArg _ (List.map_congr_left fun Ns hN =>
     Finset.prod_congr rfl fun b _ => ((hS b).val_eq (hu Ns hN b b.2)).2))))⟩
+
+/-- **Soundness for blocks of the letter engine**, for a split that passes the check. -/
+theorem Split.sound_block {C : Split} {D : ThmR.Data} {X : ThmR.Term} (h : C.check D X = true)
+    (d : ℝ) {a : Fin C.p → ℝ} (ha : ∀ i, 0 < a i) {T : Fin C.fs.length → Table}
+    {S : ∀ b, Block (T b)} (hS : ∀ b : Fin C.fs.length, (C.fac b).IsBlock C.N (d / 2) a (S b)) :
+    IntegrableOn (fun y : Fin C.n → ℝ => D.letter X d (Fin.append a y)) (orth _) ∧
+      ∫ y in orth (Fin C.n), D.letter X d (Fin.append a y) =
+        (Real.exp (-C.cst D X a) * (C.num.map fun Ns =>
+          ∏ b : Fin C.fs.length, (S b).val (Ns.getD b [])).sum : ℝ) :=
+  (Split.Valid.of_check h).sound_block d ha hS
 
 end QED.ThreeLoopE.Engine

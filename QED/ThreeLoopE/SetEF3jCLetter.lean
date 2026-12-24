@@ -94,13 +94,18 @@ theorem eval_lift (P : CPoly) (x : Fin 2 → ℝ) : (lift P).eval (fun j => at' 
     x 0 ^ 2 * x 1 * P.eval fun j => at' d a b j x := by
   rw [lift, CPoly.eval_mulT]; simp [Mono.eval, at']
 
-theorem eval_dataP (hb : 0 < b) {x : Fin 2 → ℝ} (hx : x ∈ orth (Fin 2)) :
-    dataP.eval (fun j => at' d a b j x) = x 0 ^ 2 * x 1 *
+/-- A combination of labels in the variables of the rainbow block, with the powers `p ^ 2 q`. -/
+@[expose] def labsP (l : LinComb) : CPoly := lift <| CPoly.sum <| l.map fun t => match t.1 with
+  | [i, j, _, a, _, b] => lab t.2 i.toNat j.toNat a.toNat b.toNat
+  | _ => []
+
+theorem eval_labsP (hb : 0 < b) {x : Fin 2 → ℝ} (hx : x ∈ orth (Fin 2)) (l : LinComb) :
+    (labsP l).eval (fun j => at' d a b j x) = x 0 ^ 2 * x 1 *
       LinComb.eval (lv (uF b (x 1)) (vF a b (x 0) (x 1)) (xF b (x 1)) (yF a b (x 0) (x 1))) d
-        (jpK jpN) := by
-  rw [dataP, eval_lift, CPoly.eval_sum, List.map_map]
+        l := by
+  rw [labsP, eval_lift, CPoly.eval_sum, List.map_map]
   congr 1
-  induction jpK jpN with
+  induction l with
   | nil => rfl
   | cons t l ih =>
     rw [List.map_cons, List.sum_cons, ih, LinComb.eval_cons]
@@ -113,13 +118,21 @@ theorem eval_dataP (hb : 0 < b) {x : Fin 2 → ℝ} (hx : x ∈ orth (Fin 2)) :
       rw [CPoly.eval_nil, lv, mul_zero]
       exact h
 
+theorem eval_dataP (hb : 0 < b) {x : Fin 2 → ℝ} (hx : x ∈ orth (Fin 2)) :
+    dataP.eval (fun j => at' d a b j x) = x 0 ^ 2 * x 1 *
+      LinComb.eval (lv (uF b (x 1)) (vF a b (x 0) (x 1)) (xF b (x 1)) (yF a b (x 0) (x 1))) d
+        (jpK jpN) := eval_labsP hb hx _
+
 /-! ### The numerator of the soft term as a product -/
 
-/-- The labels of the inner factor have no `w` and no `z`, and no negative exponents. -/
-theorem shape : ((jpK jpN).all fun t => match t.1 with
+/-- The labels have no `w` and no `z`, and no negative exponents. -/
+@[expose] def Shape (l : LinComb) : Prop := (l.all fun t => match t.1 with
     | [i, j, k, a, c, b] => Int.ble' 0 i && Int.ble' 0 j && intIsZero k && Int.ble' 0 a &&
         intIsZero c && Int.ble' 0 b
-    | _ => false) = true := by decide +kernel
+    | _ => false) = true
+
+/-- The labels of the inner factor have no `w` and no `z`, and no negative exponents. -/
+theorem shape : Shape (jpK jpN) := by unfold Shape; decide +kernel
 
 theorem jpJ_lab {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) {s t : List ℤ} (hs : s.length = 6)
     (ht : t.length = 6) : jpJ 1 0 α (jpLab s t) = jpJ 1 0 α s * jpJ 1 0 α t := by
@@ -189,14 +202,12 @@ theorem blk_eq (hb : 0 < b) {y : Fin 3 → ℝ} (hy : y ∈ orth (Fin 3)) :
   change (b + y 2) * _ = _
   field_simp
 
-theorem jpEv_K (hb : 0 < b) {y : Fin 3 → ℝ} (hy : y ∈ orth (Fin 3)) :
-    jpEv d 1 0 (par a₀ a b y) (jpK jpN) = (LinComb.eval (lv (uF b (y 2)) (vF a b (y 1) (y 2))
-      (xF b (y 2)) (yF a b (y 1) (y 2))) d (jpK jpN) : ℝ) := by
+theorem jpEv_L (hb : 0 < b) {y : Fin 3 → ℝ} (hy : y ∈ orth (Fin 3)) {l : LinComb}
+    (hs : Shape l) : jpEv d 1 0 (par a₀ a b y) l = (LinComb.eval (lv (uF b (y 2))
+      (vF a b (y 1) (y 2)) (xF b (y 2)) (yF a b (y 1) (y 2))) d l : ℝ) := by
   obtain ⟨e1, e2, e3, e4, -⟩ := blk_eq (a := a) (a₀ := a₀) hb hy
-  have hs := shape
-  rw [List.all_eq_true] at hs
+  rw [Shape, List.all_eq_true] at hs
   unfold jpEv
-  generalize jpK jpN = l at hs ⊢
   induction l with
   | nil => simp
   | cons t l ih =>
@@ -218,6 +229,10 @@ theorem jpEv_K (hb : 0 < b) {y : Fin 3 → ℝ} (hy : y ∈ orth (Fin 3)) :
       simp only [jpJ, jdMon, zpow_zero, mul_one, lv, e1, e2, e3, e4, z i hi, z j hj, z m hm,
         z l' hl]
     · cases h
+
+theorem jpEv_K (hb : 0 < b) {y : Fin 3 → ℝ} (hy : y ∈ orth (Fin 3)) :
+    jpEv d 1 0 (par a₀ a b y) (jpK jpN) = (LinComb.eval (lv (uF b (y 2)) (vF a b (y 1) (y 2))
+      (xF b (y 2)) (yF a b (y 1) (y 2))) d (jpK jpN) : ℝ) := jpEv_L hb hy shape
 
 /-- The soft factor of the numerator, for a line with share `z` and `w = 1 / T`. -/
 theorem jpEv_E {α : Fin 6 → ℝ} : jpEv d 1 0 α jpE = (4 * (α 3 / (α 0 + α 3)) -
@@ -286,7 +301,7 @@ theorem jTerm_C (ha₀ : 0 < a₀) (ha : 0 < a) (hb : 0 < b) {y : Fin 3 → ℝ}
     field_simp
     ring
   have hl : ∀ t ∈ jpK jpN, t.1.length = 6 := fun t ht => by
-    have h := List.all_eq_true.1 shape t ht
+    have h := List.all_eq_true.1 (show Shape _ from shape) t ht
     split at h
     · rename_i e; rw [e]; rfl
     · cases h
