@@ -88,6 +88,39 @@ theorem dilog_prod {C : ℝ} (h0 : C ≠ 0) (h1 : C ≠ 1) (D L : List (ℤ × �
   · simpa [Function.comp_def, hz] using mwordReg_of_hasDerivAt ((i1J3_hasDerivAt_dilogI
       (x := 1 - C * linProd L 0) (by simpa [hz] using h0)).comp 0 (hd 0 le_rfl))
 
+/-- **`T(P,Q;i)` as a product of logarithms and two dilogarithms of products.** The logarithm of
+`a_i = t ^ z A ∏` and the ratios `r_P / r_i = C ∏`, `r_Q / r_i = C' ∏` have constants `A`, `C`, `C'`
+of either sign. -/
+theorem t_split {y : Fin 8 → ℝ} {P Q i : Fin 14} {A C C' t : ℝ} (z : ℕ) (ht : 0 < t) (hA : A ≠ 0)
+    (h0 : C ≠ 0 ∧ C' ≠ 0) (h1 : C ≠ 1 ∧ C' ≠ 1) (La L L' M M' : List (ℤ × ℝ))
+    (hLa : ∀ p ∈ La, 0 < p.2) (hL : ∀ p ∈ L, 0 < p.2) (hL' : ∀ p ∈ L', 0 < p.2)
+    (hM : ∀ p ∈ M, 0 < p.2) (hM' : ∀ p ∈ M', 0 < p.2)
+    (ea : (i1LastAffine y i).1 = t ^ z * (A * linProd La t))
+    (eP : i1J3Ratio y P / i1J3Ratio y i = C * linProd L t)
+    (eQ : i1J3Ratio y Q / i1J3Ratio y i = C' * linProd L' t) (hi : i1J3Ratio y i ≠ 0)
+    (e : ∀ t, 0 ≤ t → 1 - C * linProd L t = (1 - C) * linProd M t)
+    (e' : ∀ t, 0 ≤ t → 1 - C' * linProd L' t = (1 - C') * linProd M' t) :
+    i1J3T y P Q i = (z * mword [0] t + (log A + (La.map fun p => (p.1 : ℝ) * mword [p.2] t).sum)) *
+        ((log C' + (L'.map fun p => (p.1 : ℝ) * mword [p.2] t).sum) -
+          (log C + (L.map fun p => (p.1 : ℝ) * mword [p.2] t).sum)) +
+      (dilogI (1 - C) - (M.map fun p => (p.1 : ℝ) *
+        (log C * mword [p.2] t + (L.map fun q => (q.1 : ℝ) * mword [p.2, q.2] t).sum)).sum) -
+      (dilogI (1 - C') - (M'.map fun p => (p.1 : ℝ) *
+        (log C' * mword [p.2] t + (L'.map fun q => (q.1 : ℝ) * mword [p.2, q.2] t).sum)).sum) := by
+  have n {C : ℝ} {L} (h : C ≠ 0) (hL : ∀ p ∈ L, 0 < p.2) : C * linProd L t ≠ 0 :=
+    mul_ne_zero h (linProd_facts hL ht.le).1.ne'
+  have eR : i1J3Ratio y Q / i1J3Ratio y P = C' * linProd L' t / (C * linProd L t) := by
+    rw [← eP, ← eQ, div_div_div_cancel_right₀ hi]
+  rw [i1J3T, ea, eP, eQ, eR, log_mul (by positivity) (n hA hLa), log_pow, ← mword_zero_log,
+    log_linProd hA _ hLa ht, log_div (n h0.2 hL') (n h0.1 hL), log_linProd h0.2 _ hL' ht,
+    log_linProd h0.1 _ hL ht, dilog_prod h0.1 h1.1 M L hM hL e ht,
+    dilog_prod h0.2 h1.2 M' L' hM' hL' e' ht]
+
+/-- A product of two one-letter words. -/
+theorem mword_mul_one {x y t : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (ht : 0 < t) :
+    mword [x] t * mword [y] t = mword [x, y] t + mword [y, x] t := by
+  simpa [HPL.shuffle, HPL.shuffleAux] using mword_mul [x] [y] (by simp [hx]) (by simp [hy]) ht
+
 variable {T : MwordTable} {c : ℕ → ℝ → ℝ} {d m : ℕ} {u a : ℝ} {V : List ℕ → ℝ} {h D k : ℝ}
 
 theorem hasPVFP_neg {φ : ℝ → ℝ} {v : ℝ} (H : HasPVFP φ a v) : HasPVFP (fun t => -φ t) a (-v) := by
