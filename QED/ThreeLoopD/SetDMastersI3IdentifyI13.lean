@@ -88,11 +88,17 @@ private theorem setDMasterI13_eq_bananaNormalized_convergent (ε : ℂ)
   have g : Gamma (4 - ε * 4) ≠ 0 := by rwa [mul_comm ε 4]
   simp only [mul_assoc, mul_inv_cancel₀ g, mul_one]
 
+/-- Near zero, at irrational dimensions, I₁₃ agrees with the checked normalized val8 value. -/
+theorem setDMasterI13_eq_val8Normalized_of_irr :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), TwoLoopSESector.Irr (4 - 2 * ε) →
+      setDMasterI13 ε = setDVal8Normalized SetDCertI3.sdM13.1 ε :=
+  bananaNormalized_of_meromorphic_of_irr true meromorphicAt_setDMasterI13_zero
+    meromorphicOn_setDMasterI13_positive setDMasterI13_eq_bananaNormalized_convergent
+
 /-- Near zero, at nonreal dimensions, I₁₃ agrees with the checked normalized val8 value. -/
 theorem setDMasterI13_eq_val8Normalized_of_nonreal :
     ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
       setDMasterI13 ε = setDVal8Normalized SetDCertI3.sdM13.1 ε :=
-  bananaNormalized_of_meromorphic true meromorphicAt_setDMasterI13_zero
-    meromorphicOn_setDMasterI13_positive setDMasterI13_eq_bananaNormalized_convergent
+  eventually_nonreal_of_irr setDMasterI13_eq_val8Normalized_of_irr
 
 end QED.ThreeLoopD

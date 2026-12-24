@@ -8,6 +8,7 @@ module
 public import QED.DimReg.ThreeLoopVal8BananaPoly
 public import QED.ThreeLoopD.SetDMastersI3Val8Wire
 public import QED.ThreeLoopD.SetDMastersI3Def
+public import QED.DimReg.IrrDim
 import QED.DimReg.ThreeLoopVal8SectorComparison
 
 /-!
@@ -86,7 +87,7 @@ private theorem bananaBase_reGt (vac : Bool) {ε : ℂ} (hε : ε ∈ bananaStri
     mul_nonneg (by linarith) (by linarith)
   nlinarith
 
-private theorem banana_regular (vac : Bool) {ε : ℂ} (him : ε.im ≠ 0)
+private theorem banana_regular_of_irr (vac : Bool) {ε : ℂ} (hd : Irr (4 - 2 * ε))
     (T : Finset (Fin 4)) (ps : List (Fin 4 × Fin 4)) (hp : ps ∈ ((bananaSector vac).tree T).paths)
     (k : Fin 4) (j : ℕ) :
     (bananaSector vac).leafS T ps (fun _ _ => 1) i3PhysDim ε k + j ≠ 0 := by
@@ -100,11 +101,13 @@ private theorem banana_regular (vac : Bool) {ε : ℂ} (him : ε.im ≠ 0)
     have hr := congrArg Complex.re he
     simp only [h, Int.cast_zero, zero_mul, sub_zero, add_re, intCast_re, natCast_re, zero_re] at hr
     linarith [Nat.cast_nonneg (α := ℝ) j]
-  · have hd : (f.2.2 : ℝ) ≠ 0 := by exact_mod_cast h
-    have hi := congrArg Complex.im he
-    simp only [add_im, sub_im, mul_im, intCast_im, intCast_re, natCast_im, zero_mul, add_zero,
-      zero_sub, zero_im, neg_eq_zero] at hi
-    exact (mul_ne_zero hd him) hi
+  · exact hd.exponent_ne_zero h j he
+
+private theorem banana_regular (vac : Bool) {ε : ℂ} (him : ε.im ≠ 0)
+    (T : Finset (Fin 4)) (ps : List (Fin 4 × Fin 4)) (hp : ps ∈ ((bananaSector vac).tree T).paths)
+    (k : Fin 4) (j : ℕ) :
+    (bananaSector vac).leafS T ps (fun _ _ => 1) i3PhysDim ε k + j ≠ 0 :=
+  banana_regular_of_irr vac (irr_dim him) T ps hp k j
 
 theorem meromorphicOn_bananaLP (vac : Bool) : MeromorphicOn (bananaLP vac) bananaStrip := by
   intro ε hε
@@ -151,9 +154,10 @@ theorem bananaLP_eq_integral (vac : Bool) {ε : ℂ}
     exact ((bananaSector vac).lpIntegral_eq_lpCont 3 (ν := fun _ _ => 1)
       differentiable_i3PhysDim hp).symm
 
-/-- At nonreal dimensions on the strip, val8 is the four-line sector
+/-- At irrational dimensions on the strip, val8 is the four-line sector
 continuation times its Lee–Pomeransky normalization. -/
-theorem val8_bananaLabel_eq (vac : Bool) {ε : ℂ} (he : ε ∈ bananaStrip) (him : ε.im ≠ 0) :
+theorem val8_bananaLabel_eq_of_irr (vac : Bool) {ε : ℂ} (he : ε ∈ bananaStrip)
+    (hd : Irr (4 - 2 * ε)) :
     val8 (toVec 9 (bananaLabel vac)) (i3PhysDim ε) =
       Gamma (i3PhysDim ε / 2) / Gamma (2 * i3PhysDim ε - 4) * bananaLP vac ε := by
   let n := toVec 9 (bananaLabel vac)
@@ -167,11 +171,6 @@ theorem val8_bananaLabel_eq (vac : Bool) {ε : ℂ} (he : ε ∈ bananaStrip) (h
     simp [H]
   have hlast (i : Fin 4) : g i ≠ 8 := by cases vac <;> fin_cases i <;> decide +kernel
   have hlin : face8HasLinearTerms (bananaLabel vac) = true := by cases vac <;> decide +kernel
-  have hd : Irr (i3PhysDim ε) := by
-    intro q hq
-    have H := congrArg Complex.im hq
-    norm_num [i3PhysDim, sub_im, mul_im] at H
-    exact him (by linarith)
   have hS (T : Finset (Fin 4)) (ps : List (Fin 4 × Fin 4))
       (hp : ps ∈ ((bananaSector vac).tree T).paths) (k : Fin 4) :
       1 ≤ slopeZ (fun _ : Fin 4 => 4) 5 (bananaLeafForm vac T ps k) := by
@@ -182,7 +181,7 @@ theorem val8_bananaLabel_eq (vac : Bool) {ε : ℂ} (he : ε ∈ bananaStrip) (h
   have hval := val8_eq_lpCont_active (bananaSector vac) (fun _ => 4) 5 (by decide)
     g σ hg n hn h8 ha (bananaPoly_eval vac) (bananaPoly_pos vac)
     (face8_linear_witness _ hlin _ ha) hS (ν := fun _ _ => 1) (d := i3PhysDim) (z := ε) 3 hν hd
-    (bananaBase_reGt vac he) (banana_regular vac him)
+    (bananaBase_reGt vac he) (banana_regular_of_irr vac hd)
   have hsum : ∑ i : Fin 9, (n i : ℂ) = 4 := by
     exact_mod_cast (show ∑ i : Fin 9, n i = 4 by cases vac <;> decide +kernel)
   have hmax : ∀ i : Fin 9, max 1 (n i) = 1 := by cases vac <;> decide +kernel
@@ -190,5 +189,12 @@ theorem val8_bananaLabel_eq (vac : Bool) {ε : ℂ} (he : ε ∈ bananaStrip) (h
   rw [hval]
   simp only [mellinActiveFactor8, hsum, hmax, Int.cast_one, Gamma_one, inv_one,
     Finset.prod_const_one, mul_one, div_eq_mul_inv, bananaLP]
+
+/-- At nonreal dimensions on the strip, val8 is the four-line sector
+continuation times its Lee–Pomeransky normalization. -/
+theorem val8_bananaLabel_eq (vac : Bool) {ε : ℂ} (he : ε ∈ bananaStrip) (him : ε.im ≠ 0) :
+    val8 (toVec 9 (bananaLabel vac)) (i3PhysDim ε) =
+      Gamma (i3PhysDim ε / 2) / Gamma (2 * i3PhysDim ε - 4) * bananaLP vac ε :=
+  val8_bananaLabel_eq_of_irr vac he (irr_dim him)
 
 end QED.ThreeLoopD

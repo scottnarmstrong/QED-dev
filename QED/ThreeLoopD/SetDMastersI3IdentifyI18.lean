@@ -8,6 +8,7 @@ module
 public import QED.ThreeLoopD.SetDMastersI3Val8Wire
 public import QED.ThreeLoopD.SetDMastersGamma
 public import QED.DimReg.ThreeLoopVal8Dirichlet
+public import QED.DimReg.IrrDim
 
 /-!
 # Identification of the I₁₈ value in the dotted I₃ certificate
@@ -251,14 +252,9 @@ theorem val8_sdM18_eq_tadpole {d : ℂ} (hd : Irr d) :
   field_simp [hD, hS']
 
 /-- The normalized continued value agrees with LR96's I₁₈ near the puncture. -/
-theorem setDMasterI18_eq_val8Normalized_of_nonreal {ε : ℂ}
-    (him : ε.im ≠ 0) :
+theorem setDMasterI18_eq_val8Normalized_of_irr {ε : ℂ}
+    (hd : Irr (4 - 2 * ε)) :
     setDMasterI18 ε = setDVal8Normalized SetDCertI3.sdM18.1 ε := by
-  have hd : Irr (4 - 2 * ε) := by
-    intro q hq
-    have h := congrArg Complex.im hq
-    norm_num [sub_im, mul_im] at h
-    exact him (by linarith)
   unfold setDMasterI18 setDVal8Normalized lr96I18 lr96C
   rw [val8_sdM18_eq_tadpole hd, lr96LoopFactor_four_sub]
   have ht : tadpole 1 1 (4 - 2 * ε) = Gamma (1 - (4 - 2 * ε) / 2) := by
@@ -266,5 +262,11 @@ theorem setDMasterI18_eq_val8Normalized_of_nonreal {ε : ℂ}
   rw [ht, mul_pow, mul_pow]
   exact mul_div_mul_left _ _ (pow_ne_zero _ (cpow_ne_zero_iff.mpr
     (Or.inl (ofReal_ne_zero.mpr Real.pi_ne_zero))))
+
+/-- The normalized continued value agrees with LR96's I₁₈ near the puncture. -/
+theorem setDMasterI18_eq_val8Normalized_of_nonreal {ε : ℂ}
+    (him : ε.im ≠ 0) :
+    setDMasterI18 ε = setDVal8Normalized SetDCertI3.sdM18.1 ε :=
+  setDMasterI18_eq_val8Normalized_of_irr (irr_dim him)
 
 end QED.ThreeLoopD

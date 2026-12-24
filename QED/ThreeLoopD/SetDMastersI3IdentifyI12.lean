@@ -116,16 +116,20 @@ private theorem i12CompareMaster_eq_bananaNormalized_convergent (ε : ℂ)
   have g : Gamma (4 - ε * 4) ≠ 0 := by rwa [mul_comm ε 4]
   simp only [mul_assoc, mul_inv_cancel₀ g, mul_one]
 
-/-- Near zero, at nonreal dimensions, I₁₂ agrees with the checked normalized val8 value. -/
-theorem setDMasterI12_eq_val8Normalized_of_nonreal :
-    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
+/-- Near zero, at irrational dimensions, I₁₂ agrees with the checked normalized val8 value. -/
+theorem setDMasterI12_eq_val8Normalized_of_irr :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), TwoLoopSESector.Irr (4 - 2 * ε) →
       setDMasterI12 ε = setDVal8Normalized SetDCertI3.sdM12.1 ε := by
   have h₀ := meromorphicAt_setDMasterI12_zero.congr
     (nhdsWithin_le_nhds i12CompareMaster_eq_source.symm)
-  have hL : setDMasterI12 =ᶠ[𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ)] i12CompareMaster :=
-    nhdsWithin_le_nhds i12CompareMaster_eq_source.symm
-  exact hL.trans
-    (bananaNormalized_of_meromorphic false h₀ meromorphicOn_i12CompareMaster
-      i12CompareMaster_eq_bananaNormalized_convergent)
+  filter_upwards [nhdsWithin_le_nhds i12CompareMaster_eq_source.symm,
+    bananaNormalized_of_meromorphic_of_irr false h₀ meromorphicOn_i12CompareMaster
+      i12CompareMaster_eq_bananaNormalized_convergent] with ε h₁ h₂ hd using h₁.trans (h₂ hd)
+
+/-- Near zero, at nonreal dimensions, I₁₂ agrees with the checked normalized val8 value. -/
+theorem setDMasterI12_eq_val8Normalized_of_nonreal :
+    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
+      setDMasterI12 ε = setDVal8Normalized SetDCertI3.sdM12.1 ε :=
+  eventually_nonreal_of_irr setDMasterI12_eq_val8Normalized_of_irr
 
 end QED.ThreeLoopD

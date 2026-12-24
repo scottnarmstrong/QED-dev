@@ -26,7 +26,7 @@ public section
 open Complex Filter Topology MeasureTheory Set QED.Algebra.IBPCert
 open QED.DimReg QED.DimReg.Sector QED.DimReg.ThreeLoop QED.DimReg.LineCont
 open QED.ThreeLoopD QED.ThreeLoopE.SetECert
-open QED.DimReg.TwoLoopSESector (atRe halfPlane eventually_re_gt)
+open QED.DimReg.TwoLoopSESector (atRe halfPlane eventually_re_gt Irr)
 
 namespace QED.ThreeLoopE
 
@@ -91,7 +91,7 @@ private theorem i17GammaLine_meromorphic (d : ℂ) : MeromorphicOn (i17GammaLine
     | apply MeromorphicAt.fun_inv
     | exact g (by fun_prop)
 
-private theorem i17GammaLine_continuous {d : ℂ} (hd : d.im ≠ 0) :
+private theorem i17GammaLine_continuous_of_irr {d : ℂ} (hd : Irr d) :
     ContinuousAt (i17GammaLine d) 0 := by
   have g {f : ℂ → ℂ} (hf : ContinuousAt f 0) (hn : ∀ k : ℕ, f 0 ≠ -(k : ℂ)) :
       ContinuousAt (fun z => Gamma (f z)) 0 :=
@@ -111,13 +111,15 @@ private theorem i17GammaLine_continuous {d : ℂ} (hd : d.im ≠ 0) :
       | have H := congrArg Complex.re hk
         norm_num [div_ofNat_re, add_re, sub_re, mul_re, neg_re] at H
         linarith [Nat.cast_nonneg (α := ℝ) k]
-      | have H := congrArg Complex.im hk
-        norm_num [div_ofNat_im, add_im, sub_im, mul_im] at H
-        exact hd (by linarith)
+      | exact hd.no_pole (-3 / 2) 4 hk | exact hd.no_pole 3 (-7) hk | exact hd.no_pole (-1) 3 hk
+      | exact hd.no_pole (-1 / 2) 2 hk | exact hd.no_pole (1 / 2) (-1) hk
 
-private theorem i17GammaLine_isLineValue {d : ℂ} (hd : d.im ≠ 0) :
+private theorem i17GammaLine_continuous {d : ℂ} (hd : d.im ≠ 0) :
+    ContinuousAt (i17GammaLine d) 0 := i17GammaLine_continuous_of_irr (irr_of_im_ne hd)
+
+private theorem i17GammaLine_isLineValue_of_irr {d : ℂ} (hd : Irr d) :
     IsLPLineValue f3cI17Active i17Shift 4 (fun _ => 1) d (i17GammaLine d 0) := by
-  refine ⟨i17GammaLine d, i17GammaLine_meromorphic d, i17GammaLine_continuous hd, rfl, ?_⟩
+  refine ⟨i17GammaLine d, i17GammaLine_meromorphic d, i17GammaLine_continuous_of_irr hd, rfl, ?_⟩
   filter_upwards [eventually_i17Integral 1 1 1 1 d] with l hl
   have he : lineNu i17Shift (fun _ => 1) l =
       ![1 + 4 * l, 1 + 3 * l, 1 + 3 * l, 1 + 3 * l] := by
@@ -126,19 +128,18 @@ private theorem i17GammaLine_isLineValue {d : ℂ} (hd : d.im ≠ 0) :
   rw [he]
   exact hl.2.symm
 
+private theorem i17GammaLine_isLineValue {d : ℂ} (hd : d.im ≠ 0) :
+    IsLPLineValue f3cI17Active i17Shift 4 (fun _ => 1) d (i17GammaLine d 0) :=
+  i17GammaLine_isLineValue_of_irr (irr_of_im_ne hd)
+
 /-- At unit powers the Beta product is the chain of one-loop closed forms. -/
-theorem f3cI17Product_unit {d : ℂ} (hd : d.im ≠ 0) :
+theorem f3cI17Product_unit_of_irr {d : ℂ} (hd : Irr d) :
     Gamma (d / 2) / Gamma (2 * d - 4) * f3cI17Product 1 1 1 1 (d / 2) =
       masslessBubbleCoeff 1 1 d * masslessBubbleCoeff 1 (2 - d / 2) d *
         OneLoopSchwinger.phi (3 - d) 1 d := by
-  have hG (x : ℂ) (hx : x.im ≠ 0) : Gamma x ≠ 0 := Gamma_ne_zero fun k hk => by
-    have H := congrArg Complex.im hk
-    simp at H
-    exact hx H
-  have him : (d / 2).im ≠ 0 := by rw [div_ofNat_im]; exact div_ne_zero hd (by norm_num)
-  have h₁ := hG (d / 2) him
-  have h₂ := hG (2 - d / 2) (by simpa [sub_im] using him)
-  have h₃ := hG (d - 2) (by simpa [sub_im] using hd)
+  have h₁ : Gamma (d / 2) ≠ 0 := hd.Gamma_ne_zero (1 / 2) 0 (by norm_num) (by push_cast; ring)
+  have h₂ : Gamma (2 - d / 2) ≠ 0 := hd.Gamma_ne_zero (-1 / 2) 2 (by norm_num) (by push_cast; ring)
+  have h₃ : Gamma (d - 2) ≠ 0 := hd.Gamma_ne_zero 1 (-2) one_ne_zero (by push_cast; ring)
   simp only [f3cI17Product, masslessBubbleCoeff, OneLoopSchwinger.phi, Gamma_one, inv_one, mul_one,
     one_mul, div_one]
   rw [show 1 + (1 + 1 - d / 2 + 1 - d / 2) - d / 2 = 3 - d + 1 - d / 2 by ring,
@@ -149,39 +150,54 @@ theorem f3cI17Product_unit {d : ℂ} (hd : d.im ≠ 0) :
     show (1 + 1 - d / 2 : ℂ) = 2 - d / 2 by ring, show d - 1 - 1 = d - 2 by ring]
   field_simp
 
+theorem f3cI17Product_unit {d : ℂ} (hd : d.im ≠ 0) :
+    Gamma (d / 2) / Gamma (2 * d - 4) * f3cI17Product 1 1 1 1 (d / 2) =
+      masslessBubbleCoeff 1 1 d * masslessBubbleCoeff 1 (2 - d / 2) d *
+        OneLoopSchwinger.phi (3 - d) 1 d := f3cI17Product_unit_of_irr (irr_of_im_ne hd)
+
 /-- **I₁₇, the Lee–Pomeransky value.** A unit value of f3c with the polynomial of I₁₇ is, in the
 normalization of the masters, `setEMasterI17`. -/
-theorem F3cIsUnitValue.eq_setEMasterI17 {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ} {n : List ℤ} {ε : ℂ}
-    (hv : F3cIsUnitValue f3cI17Active I n ε) (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0) :
+theorem F3cIsUnitValue.eq_setEMasterI17_of_irr {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ} {n : List ℤ}
+    {ε : ℂ}
+    (hv : F3cIsUnitValue f3cI17Active I n ε) (hε : |ε.re| < 1 / 2) (hd : Irr (4 - 2 * ε)) :
     f3cNormalized I n ε = setEMasterI17 ε := by
   have hb (T : Finset (Fin 4)) (ps : List (Fin 4 × Fin 4)) (hp : ps ∈ (f3cI17Sector.tree T).paths)
       (k : Fin 4) := f3cI17Sector_bounds hp k
-  have hd : (4 - 2 * ε).im ≠ 0 := by simp [sub_im, mul_im, him]
   have H : i17GammaLine (4 - 2 * ε) 0 = f3cI17Sector.lpCont 5 (fun _ _ => 1) d8UnitDim ε :=
     IsLPLineValue.eq_lpCont f3cI17Sector f3cI17Poly_eval f3cI17Active_pos (d := d8UnitDim) (z := ε)
-      (i17GammaLine_isLineValue hd) i17Converges 5 (by simp)
+      (i17GammaLine_isLineValue_of_irr hd) i17Converges 5 (by simp)
       (f3cUnit_reGt _ (fun T ps hp k => ⟨(hb T ps hp k).1, (hb T ps hp k).2.1⟩) hε)
-      (d8Unit_regular _ (fun T ps hp k => (hb T ps hp k).2.2) him)
-  rw [hv.eq_d8UnitVal f3cI17Sector f3cI17Poly_eval f3cI17Active_pos hb hε him, d8UnitVal, ← H]
+      (d8Unit_regular_of_irr _ (fun T ps hp k => (hb T ps hp k).2.2) hd)
+  rw [hv.eq_d8UnitVal_of_irr f3cI17Sector f3cI17Poly_eval f3cI17Active_pos hb hε hd, d8UnitVal,
+    ← H]
   have hz : i17GammaLine (4 - 2 * ε) 0 = f3cI17Product 1 1 1 1 ((4 - 2 * ε) / 2) := by
     simp [i17GammaLine, lineD]
   rw [hz]
   change Gamma ((4 - 2 * ε) / 2) / Gamma (2 * (4 - 2 * ε) - (4 : ℕ)) * _ / _ = _
   push_cast
-  rw [f3cI17Product_unit hd]
+  rw [f3cI17Product_unit_of_irr hd]
   unfold setEMasterI17 lr96I17 lr96C
   rw [lr96LoopFactor_four_sub, mul_pow]
   exact (mul_div_mul_left _ _ (pow_ne_zero _ (cpow_ne_zero_iff.mpr
     (Or.inl (ofReal_ne_zero.mpr Real.pi_ne_zero))))).symm
 
+theorem F3cIsUnitValue.eq_setEMasterI17 {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ} {n : List ℤ} {ε : ℂ}
+    (hv : F3cIsUnitValue f3cI17Active I n ε) (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0) :
+    f3cNormalized I n ε = setEMasterI17 ε := hv.eq_setEMasterI17_of_irr hε (irr_dim him)
+
+/-- **I₁₇** is the f3c value at its label, at irrational dimensions near four. -/
+theorem setEMasterI17_eq_f3cNormalized_of_irr {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ} :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) → F3cIsUnitValue f3cI17Active I f3cLRI17 ε →
+      setEMasterI17 ε = f3cNormalized I f3cLRI17 ε := by
+  filter_upwards [nhdsWithin_le_nhds
+    (Metric.ball_mem_nhds (0 : ℂ) (by norm_num : (0 : ℝ) < 1 / 2))] with ε hε hd hv
+  exact (hv.eq_setEMasterI17_of_irr ((abs_re_le_norm ε).trans_lt
+    (by simpa only [Metric.mem_ball, dist_zero_right] using hε)) hd).symm
+
 /-- **I₁₇** is the f3c value at its label. -/
 theorem setEMasterI17_eq_f3cNormalized {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ}
     (h : ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ), F3cIsUnitValue f3cI17Active I f3cLRI17 ε) :
     setEMasterI17 =ᶠ[𝓝[{z : ℂ | z.im ≠ 0}] 0] f3cNormalized I f3cLRI17 := by
-  filter_upwards [h, self_mem_nhdsWithin,
-    nhdsWithin_le_nhds (Metric.ball_mem_nhds (0 : ℂ) (by norm_num : (0 : ℝ) < 1 / 2))]
-    with ε hv him hε
-  exact (hv.eq_setEMasterI17 ((abs_re_le_norm ε).trans_lt
-    (by simpa only [Metric.mem_ball, dist_zero_right] using hε)) him).symm
+  exact h.mp (eventually_nonreal_of_irr setEMasterI17_eq_f3cNormalized_of_irr)
 
 end QED.ThreeLoopE

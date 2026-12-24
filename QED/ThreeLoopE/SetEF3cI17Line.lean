@@ -25,7 +25,7 @@ public section
 
 open Complex Filter Topology MeasureTheory Set QED.Algebra.IBPCert QED.DimReg QED.DimReg.Sector
 open QED.DimReg.ThreeLoop QED.DimReg.LineCont QED.ThreeLoopE.SetECert
-open QED.DimReg.TwoLoopSESector (atRe halfPlane exists_open_of_atRe zero_mem_halfPlane)
+open QED.DimReg.TwoLoopSESector (atRe halfPlane exists_open_of_atRe zero_mem_halfPlane Irr)
 
 namespace QED.ThreeLoopE
 
@@ -138,6 +138,24 @@ theorem f3cUnit_reGt (S : LPSectorData N)
   push_cast
   linarith [(abs_lt.mp H).2]
 
+/-- **A unit value of f3c is the sector value** of its polynomial, at irrational dimensions. -/
+theorem F3cIsUnitValue.eq_d8UnitVal_of_irr (S : LPSectorData N) {P : (Fin N → ℝ) → ℝ}
+    (hP : ∀ x, P x = S.G.eval x) (hpos : ∀ x ∈ posOrthant N, 0 < P x)
+    (bounds : ∀ T ps, ps ∈ (S.tree T).paths → ∀ k,
+      let f := d8UnitForm S T ps k
+      (-2 : ℤ) ≤ d8UnitBase (N := N) f ∧ |f.2.2| ≤ 6 ∧
+        (f.2.2 = 0 → 1 ≤ d8UnitBase (N := N) f))
+    {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ} {n : List ℤ} {ε : ℂ} (hv : F3cIsUnitValue P I n ε)
+    (hε : |ε.re| < 1 / 2) (hd : Irr (4 - 2 * ε)) :
+    f3cNormalized I n ε = d8UnitVal S ε / Gamma (1 + ε) ^ 3 := by
+  obtain ⟨w, h, v, -, hbase, hl, he⟩ := hv
+  have H : v = S.lpCont 5 (fun _ _ => 1) d8UnitDim ε :=
+    IsLPLineValue.eq_lpCont S hP hpos (d := d8UnitDim) (z := ε) hl hbase 5 (by simp)
+      (f3cUnit_reGt S (fun T ps hp k => ⟨(bounds T ps hp k).1, (bounds T ps hp k).2.1⟩) hε)
+      (d8Unit_regular_of_irr S (fun T ps hp k => (bounds T ps hp k).2.2) hd)
+  rw [f3cNormalized, he, H]
+  rfl
+
 /-- **A unit value of f3c is the sector value** of its polynomial, at nonreal `ε`. -/
 theorem F3cIsUnitValue.eq_d8UnitVal (S : LPSectorData N) {P : (Fin N → ℝ) → ℝ}
     (hP : ∀ x, P x = S.G.eval x) (hpos : ∀ x ∈ posOrthant N, 0 < P x)
@@ -147,13 +165,7 @@ theorem F3cIsUnitValue.eq_d8UnitVal (S : LPSectorData N) {P : (Fin N → ℝ) �
         (f.2.2 = 0 → 1 ≤ d8UnitBase (N := N) f))
     {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ} {n : List ℤ} {ε : ℂ} (hv : F3cIsUnitValue P I n ε)
     (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0) :
-    f3cNormalized I n ε = d8UnitVal S ε / Gamma (1 + ε) ^ 3 := by
-  obtain ⟨w, h, v, -, hbase, hl, he⟩ := hv
-  have H : v = S.lpCont 5 (fun _ _ => 1) d8UnitDim ε :=
-    IsLPLineValue.eq_lpCont S hP hpos (d := d8UnitDim) (z := ε) hl hbase 5 (by simp)
-      (f3cUnit_reGt S (fun T ps hp k => ⟨(bounds T ps hp k).1, (bounds T ps hp k).2.1⟩) hε)
-      (d8Unit_regular S (fun T ps hp k => (bounds T ps hp k).2.2) him)
-  rw [f3cNormalized, he, H]
-  rfl
+    f3cNormalized I n ε = d8UnitVal S ε / Gamma (1 + ε) ^ 3 :=
+  hv.eq_d8UnitVal_of_irr S hP hpos bounds hε (irr_dim him)
 
 end QED.ThreeLoopE

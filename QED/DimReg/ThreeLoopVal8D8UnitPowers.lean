@@ -7,6 +7,7 @@ module
 
 public import QED.DimReg.ThreeLoopVal8SectorComparison
 public import QED.DimReg.ThreeLoopVal8D8Schwinger
+public import QED.DimReg.IrrDim
 
 /-!
 # Continuation of checked faces with unit powers
@@ -81,11 +82,11 @@ theorem d8Unit_reGt (S : LPSectorData N)
   change (-5 : ℝ) < (d8UnitBase (N := N) f : ℝ) - (f.2.2 : ℝ) * ε.re
   linarith [(abs_lt.mp H).2]
 
-theorem d8Unit_regular (S : LPSectorData N)
+theorem d8Unit_regular_of_irr (S : LPSectorData N)
     (bounds : ∀ T ps, ps ∈ (S.tree T).paths → ∀ k,
       let f := d8UnitForm S T ps k
       f.2.2 = 0 → 1 ≤ d8UnitBase (N := N) f)
-    {ε : ℂ} (him : ε.im ≠ 0) (T : Finset (Fin N)) (ps : List (Fin N × Fin N))
+    {ε : ℂ} (hd : Irr (4 - 2 * ε)) (T : Finset (Fin N)) (ps : List (Fin N × Fin N))
     (hp : ps ∈ (S.tree T).paths) (k : Fin N) (j : ℕ) :
     S.leafS T ps (fun _ _ => 1) d8UnitDim ε k + j ≠ 0 := by
   rw [d8UnitLeafS]
@@ -97,11 +98,16 @@ theorem d8Unit_regular (S : LPSectorData N)
     have hr := congrArg Complex.re he
     simp only [h, Int.cast_zero, zero_mul, sub_zero, add_re, intCast_re, natCast_re, zero_re] at hr
     linarith [Nat.cast_nonneg (α := ℝ) j]
-  · have hB : (f.2.2 : ℝ) ≠ 0 := by exact_mod_cast h
-    have hi := congrArg Complex.im he
-    simp only [add_im, sub_im, mul_im, intCast_im, intCast_re, natCast_im, zero_mul, add_zero,
-      zero_sub, zero_im, neg_eq_zero] at hi
-    exact (mul_ne_zero hB him) hi
+  · exact hd.exponent_ne_zero h j he
+
+theorem d8Unit_regular (S : LPSectorData N)
+    (bounds : ∀ T ps, ps ∈ (S.tree T).paths → ∀ k,
+      let f := d8UnitForm S T ps k
+      f.2.2 = 0 → 1 ≤ d8UnitBase (N := N) f)
+    {ε : ℂ} (him : ε.im ≠ 0) (T : Finset (Fin N)) (ps : List (Fin N × Fin N))
+    (hp : ps ∈ (S.tree T).paths) (k : Fin N) (j : ℕ) :
+    S.leafS T ps (fun _ _ => 1) d8UnitDim ε k + j ≠ 0 :=
+  d8Unit_regular_of_irr S bounds (irr_dim him) T ps hp k j
 
 /-- The physical sector value with the Lee–Pomeransky Gamma prefactor. -/
 noncomputable def d8UnitVal (S : LPSectorData N) (ε : ℂ) : ℂ :=

@@ -20,6 +20,7 @@ positive strip to a small ball on which the source function is meromorphic.
 
 open Complex Filter Metric Set Topology QED.Algebra.IBPCert QED.DimReg
 open QED.DimReg.ThreeLoop
+open QED.DimReg.TwoLoopSESector (Irr)
 
 namespace QED.ThreeLoopD
 
@@ -27,14 +28,18 @@ namespace QED.ThreeLoopD
 noncomputable def bananaNormalized (vac : Bool) (ε : ℂ) : ℂ :=
   Gamma (2 - ε) / Gamma (4 - 4 * ε) / Gamma (1 + ε) ^ 3 * bananaLP vac ε
 
-theorem bananaNormalized_eq_val8 (vac : Bool) {ε : ℂ} (hε : ε ∈ bananaStrip)
-    (him : ε.im ≠ 0) : bananaNormalized vac ε = setDVal8Normalized (bananaLabel vac) ε := by
+theorem bananaNormalized_eq_val8_of_irr (vac : Bool) {ε : ℂ} (hε : ε ∈ bananaStrip)
+    (hd : Irr (4 - 2 * ε)) : bananaNormalized vac ε = setDVal8Normalized (bananaLabel vac) ε := by
   unfold bananaNormalized setDVal8Normalized
   change _ = val8 (toVec 9 (bananaLabel vac)) (i3PhysDim ε) / Gamma (1 + ε) ^ 3
-  rw [val8_bananaLabel_eq vac hε him,
+  rw [val8_bananaLabel_eq_of_irr vac hε hd,
     show i3PhysDim ε / 2 = 2 - ε by unfold i3PhysDim; ring,
     show 2 * i3PhysDim ε - 4 = 4 - 4 * ε by unfold i3PhysDim; ring]
   ring
+
+theorem bananaNormalized_eq_val8 (vac : Bool) {ε : ℂ} (hε : ε ∈ bananaStrip)
+    (him : ε.im ≠ 0) : bananaNormalized vac ε = setDVal8Normalized (bananaLabel vac) ε :=
+  bananaNormalized_eq_val8_of_irr vac hε (irr_dim him)
 
 private theorem bananaNormalized_meromorphic (vac : Bool) :
     MeromorphicOn (bananaNormalized vac) bananaStrip := by
@@ -65,12 +70,12 @@ private theorem bananaSmallMeromorphicBall {J : ℂ → ℂ} (h : MeromorphicAt 
   exact ⟨r,hr,fun _ hz => (hR hz).1,fun _ hz => (hR hz).2⟩
 
 /-- A meromorphic source representation agreeing on the convergence strip
-gives the nonreal normalized certificate values near zero. -/
-theorem bananaNormalized_of_meromorphic (vac : Bool) {J : ℂ → ℂ}
+gives the irrational-dimension normalized certificate values near zero. -/
+theorem bananaNormalized_of_meromorphic_of_irr (vac : Bool) {J : ℂ → ℂ}
     (h₀ : MeromorphicAt J 0)
     (hpos : MeromorphicOn J {z : ℂ | 0 < z.re ∧ z.re < 1})
     (hEq : ∀ ε : ℂ, 3 / 4 < ε.re → ε.re < 19 / 25 → J ε = bananaNormalized vac ε) :
-    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
       J ε = setDVal8Normalized (bananaLabel vac) ε := by
   let P : Set ℂ := {z | 0 < z.re ∧ z.re < 1}
   obtain ⟨r, hr, hSub, hBall⟩ := bananaSmallMeromorphicBall h₀
@@ -98,11 +103,17 @@ theorem bananaNormalized_of_meromorphic (vac : Bool) {J : ℂ → ℂ}
       (hz.elim (hSub ·) fun hp' => ⟨by linarith [hp'.1], hp'.2⟩)
   have he := eventuallyEq_nhdsNE_of_meromorphicOn hJ hn hU hVu hVo hVn
     (fun z hz => hEq z hz.1 hz.2) (Or.inl (mem_ball_self hr))
-  have hs : {z : ℂ | z.im ≠ 0} ⊆ {(0 : ℂ)}ᶜ := by
-    intro z hz h
-    exact hz (by simpa only [mem_singleton_iff.mp h] using zero_im)
-  filter_upwards [he.filter_mono (nhdsWithin_mono _ hs),
-    nhdsWithin_le_nhds (Metric.ball_mem_nhds _ hr), self_mem_nhdsWithin] with z hz hb hIm
-  exact hz.trans (bananaNormalized_eq_val8 vac (hSub hb) hIm)
+  filter_upwards [he, nhdsWithin_le_nhds (Metric.ball_mem_nhds _ hr)] with z hz hb hd
+  exact hz.trans (bananaNormalized_eq_val8_of_irr vac (hSub hb) hd)
+
+/-- A meromorphic source representation agreeing on the convergence strip
+gives the nonreal normalized certificate values near zero. -/
+theorem bananaNormalized_of_meromorphic (vac : Bool) {J : ℂ → ℂ}
+    (h₀ : MeromorphicAt J 0)
+    (hpos : MeromorphicOn J {z : ℂ | 0 < z.re ∧ z.re < 1})
+    (hEq : ∀ ε : ℂ, 3 / 4 < ε.re → ε.re < 19 / 25 → J ε = bananaNormalized vac ε) :
+    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
+      J ε = setDVal8Normalized (bananaLabel vac) ε :=
+  eventually_nonreal_of_irr (bananaNormalized_of_meromorphic_of_irr vac h₀ hpos hEq)
 
 end QED.ThreeLoopD
