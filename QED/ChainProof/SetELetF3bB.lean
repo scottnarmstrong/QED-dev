@@ -92,7 +92,7 @@ theorem B_v0 (d b : ℝ) (h4 : 4 < d) (hb : 0 < b) :
   ring
 
 /-- **The letter `B` of f3b.** -/
-theorem letter_B : LetterEq (q := 4) (dataLetter (1 / 4 : ℝ) SetEF3b.R.data 2)
+theorem letter_B : LetterEq (q := 4) (dataLetter (fun _ => ((1 / 4 : ℝ) : ℂ)) SetEF3b.R.data 2)
     [.two (fun d => 128 * (d - 2) ^ 2 * (d - 1) / d) (cx expSh)
       (massC [(1, 0), (1, 1)] BG0)] :=
   letterEq_mass₁ 1 B_check (by decide +kernel) (by decide) rfl (by decide)

@@ -67,7 +67,7 @@ theorem p_lift : liftEq bPq bPV [(2, 1), (1, 2), (0, 1)] [([], 1)] [([1], 1)] pN
   decide +kernel
 
 /-- **The letter `P` of f3b.** -/
-theorem letter_P : LetterEq (q := 4) (dataLetter (1 / 4 : ℝ) SetEF3b.R.data 1)
+theorem letter_P : LetterEq (q := 4) (dataLetter (fun _ => ((1 / 4 : ℝ) : ℂ)) SetEF3b.R.data 1)
     [.two (fun d => -4 * (d - 1) * (d - 2) / d) (cx fFix) (vtxDamp bPq bPV)] :=
   letterEq_vtx (1) p_check (by decide +kernel) (by decide) (by decide) rfl
     (by decide) (by decide) bPCert_value p_lift fun d b h4 _ => by
