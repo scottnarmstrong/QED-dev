@@ -94,7 +94,7 @@ def mkRay (S : Data) (v : List ℤ) (cls : List (List ℕ)) : Ray :=
     S.atoms.map fun a => mn a.1, [], cls⟩
   { r with rep := (List.range S.atoms.length).map fun a =>
       if peq (S.lN r a) (S.lP r (S.at a).2) then 0 else
-        ((List.range a).find? (S.feq r a)).getD a + 1 }
+        ((List.range a).find? fun b => S.oA r a == S.oA r b && S.feq r a b).getD a + 1 }
 
 /-- The simplex `s` with its groups of terms. -/
 def mkCone (S : Data) (R : List Ray) (s : List ℕ) : Cone :=

@@ -130,7 +130,7 @@ def pb (s t : Bool) : ThmR.Poly := pmul (pmul (pB s 1) (pB t 2)) (al 3) ++
   if t then pmul (pmul (al 2) (al 5)) (pB s 1) else []
 
 /-- The pairs `(s, t)`. -/
-def bts : List (Bool × Bool) := [(true, true), (true, false), (false, true), (false, false)]
+def bts : List (Bool × Bool) := [(false, false), (true, false), (false, true), (true, true)]
 
 /-- For each pair: `U`, the numerator of `α₀ + b`, and the exponent; then the exponents of the
 blocks. -/
@@ -145,12 +145,12 @@ def atoms : List (ThmR.Poly × ℕ) :=
   [(pB false 0, 16), (al 4, 16), (pB false 0, 17), (al 5, 17), (pmul (al 1) (al 4), 16),
     (pmul (al 2) (al 5), 17)] ++ (bts.zipIdx.flatMap fun b =>
     [(pmul (pB b.1.1 1) (pB b.1.2 2), 4 * b.2 + 1), (pb b.1.1 b.1.2, 4 * b.2 + 1)]) ++
-  [(pmul (al 3) (al 3), 13)]
+  [(pmul (al 3) (al 3), 1)]
 
 /-- The nine terms: the pair, and which blocks are on shell. -/
-def kinds : List (ℕ × Bool × Bool) := [(0, true, true), (1, true, true), (1, true, false),
-  (2, true, true), (2, false, true), (3, true, true), (3, true, false), (3, false, true),
-  (3, false, false)]
+def kinds : List (ℕ × Bool × Bool) := [(3, true, true), (1, true, true), (1, true, false),
+  (2, true, true), (2, false, true), (0, true, true), (0, true, false), (0, false, true),
+  (0, false, false)]
 
 /-- The certificate data, as computed. -/
 def dataD : Data := ⟨polys.map col, atoms.map fun a => (col a.1, a.2), [1, 1, 1, 4, 2, 2],
