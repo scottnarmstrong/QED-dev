@@ -5,7 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ThreeLoopE.SetEPCCfgLe
+public import QED.ThreeLoopE.SetEPCCfgG
 import Mathlib.Data.List.Sections
 import Mathlib.Data.List.Sort
 import Mathlib.Tactic.FinCases
@@ -70,10 +70,10 @@ abbrev PPiece (X Y : Type) := X × Option Y
 /-- The critical rays. -/
 @[expose] def pfCr (c : ℕ) : Fin 3 → Bool := ![false, c.testBit 9, c.testBit 10]
 
-/-- The last outer chord on a changed line. -/
+/-- The chord from which a difference gains. -/
 @[expose] def pfO (c : ℕ) : Fin 3 := Fin.ofNat 3 ((c >>> 11) % 4)
 
-/-- The first inner chord on a changed line. -/
+/-- The chord up to which a difference gains. -/
 @[expose] def pfI (c : ℕ) : Fin 3 := Fin.ofNat 3 ((c >>> 13) % 4)
 
 /-- The chord `r` may lie on the circuit of the line `e`. -/
@@ -93,15 +93,13 @@ variable {X Y : Type} (F : PFam X Y)
 
 /-- **The check of one configuration** of the piece `(x, y)`. -/
 @[expose] def pfCfg (x : X) : Option Y → ℕ → Bool
-  | none, c => pCfg1 F.ν F.facts F.n (F.line x) (F.tops x) (pfB c) &&
+  | none, c => pCfgG1 F.ν F.facts F.n (F.line x) (F.tops x) (pfB c) &&
       pEval (pBas (F.line x).L (pfB c)) fun B => pfMsk c (pAct (F.line x).L B)
   | some y, c =>
-      pCfg2 F.ν F.facts F.n (F.line x) (F.line (F.join x y)) (F.tops x) (F.blk y) (pfCr c)
-        (pfB c) &&
+      pCfgG2 F.ν F.facts F.n (F.line x) (F.line (F.join x y)) (F.tops x) (F.blk y) (pfCr c)
+        (pfO c) (pfI c) (pfB c) &&
       pEval (pBas (F.line (F.join x y)).L (pfB c)) fun B =>
-        pEval9 (pAct (F.line x).L B) fun M => pEval9 (pAct (F.line (F.join x y)).L B) fun M' =>
-          pfMsk c M && pfMsk c M' && decide (pfO c = pLast (pOut M M' (pInn (F.blk y).J B))) &&
-            decide (pfI c = pFst (pIns M M' (pInn (F.blk y).J B)))
+        pfMsk c (pAct (F.line x).L B) && pfMsk c (pAct (F.line (F.join x y)).L B)
 
 /-- The representative of the line `e`: the element of `s` in its class. -/
 @[expose] def pfRep (G : List (List (Fin 8))) (s : List (Fin 8)) (e : Fin 8) : Fin 8 :=
@@ -168,6 +166,11 @@ two sides of the region with the chords `t`; if `q = q'`, no region is used. -/
 @[expose] def pfRun (G : List (List (Fin 8))) (s : List (Fin 8)) : List (List (Fin 8)) → ℕ → Bool
   | [], _ => true
   | o :: l, h => pfOrd F tab pats G s o (h % 524288) && pfRun G s l (h / 524288)
+
+/-- A large number from its digits to the base `10 ^ 90`, the lowest digit first. -/
+@[expose] def pfNum : List ℕ → ℕ
+  | [] => 0
+  | a :: l => a + 10 ^ 90 * pfNum l
 
 end Defs
 

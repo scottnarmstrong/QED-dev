@@ -26,8 +26,8 @@ This file is independent of the family.
 * `PfOk` collects the checks: the facts about the numerator, the configurations and the orders.
 * `PfOk.sum_le`: a density which is the signed sum of the pieces of every pattern is bounded by a
   constant times the majorant `pMaj (1 / 400)`, uniformly for `|d - 4| ≤ 1 / 50`.
-* `sepDom_of_le`, `integrableOn_of_sepDom`, `continuousOn_integral_of_sepDom`: domination, integrability,
-  and continuity of the integral.
+* `sepDom_of_le`, `integrableOn_of_sepDom`, `continuousOn_integral_of_sepDom`: domination,
+  integrability, and continuity of the integral.
 -/
 
 public section
@@ -245,19 +245,16 @@ theorem PfOk.bd (H : PfOk F N tab pats G) (p : PPiece X Y) (c : ℕ) (hc : c ∈
   have h := List.all_eq_true.1 (H.cfg p.1 p.2) c hc
   obtain ⟨x, _ | y⟩ := p
   · simp only [pfCfg, Bool.and_eq_true, pEval_eq] at h
-    obtain ⟨C, hC, hb⟩ := pCfg1_le H.ν_pos H.facts H.cDeg h.1
+    obtain ⟨C, hC, hb⟩ := pCfgG1_le H.ν_pos H.facts H.cDeg h.1
     refine ⟨C, hC, fun α d hα hd ha => ?_⟩
     have := hb (pPad α) d (reg_of_at hα ha h.2) hd
     simp only [pPad_castSucc] at this
     exact this
-  · simp only [pfCfg, Bool.and_eq_true, pEval_eq, pEval9_eq, decide_eq_true_eq] at h
-    obtain ⟨h1, ⟨⟨m1, m2⟩, ho⟩, hi⟩ := h
-    obtain ⟨o, i, eo, ei, C, hC, hb⟩ := pCfg2_le H.ν_pos H.facts H.cDeg h1
-    have eo' : o = pfO c := eo.trans ho.symm
-    have ei' : i = pfI c := ei.trans hi.symm
+  · simp only [pfCfg, Bool.and_eq_true, pEval_eq] at h
+    obtain ⟨h1, m1, m2⟩ := h
+    obtain ⟨C, hC, hb⟩ := pCfgG2_le H.ν_pos H.facts H.cDeg h1
     refine ⟨C, hC, fun α d hα hd ha => ?_⟩
     have := hb (pPad α) d (reg_of_at hα ha m1) (reg_of_at hα ha m2) (by
-      rw [eo', ei']
       have := ha.crit
       simpa only [pfB, pPad_castSucc] using this) hd
     simp only [pPad_castSucc] at this
