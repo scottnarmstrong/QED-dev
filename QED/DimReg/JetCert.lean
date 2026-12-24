@@ -51,17 +51,17 @@ def jetTerm : JetTerm K → Term
   | some (c, a, none) => ⟨Family.shiftVec K a K, 0, 0, a, c⟩
 
 /-- The checks of the relations `(i, j)`, `j < F.nMom`: `jetTerms` gives the template, and the
-relation holds between `P` and its first derivatives. -/
-def jetIbpOk (F : Family) (P : ZPoly) (i : ℕ) : Bool :=
+relation holds between `P` and its first derivatives. `L` is `Lp`, the number of loops plus one. -/
+def jetIbpOk (F : Family) (L : ℕ) (P : ZPoly) (i : ℕ) : Bool :=
   (List.range F.nMom).all fun j =>
     termsEq (F.template i j) ((jetTerms F i j).map jetTerm) &&
-      ZPoly.isZeroB ((jetTerms F i j).flatMap fun t => t.zpoly 2 4 P)
+      ZPoly.isZeroB ((jetTerms F i j).flatMap fun t => t.zpoly 2 L P)
 
 /-- The check of the scaleless sectors: for each of them a line of the face in which the face
 polynomial is homogeneous of degree one. -/
-def jetZeroOk (F : Family) (g : Fin N → Fin F.nProp) (G : NPoly) : Bool :=
+def jetZeroOk (F : Family) (L : ℕ) (g : Fin N → Fin F.nProp) (G : NPoly) : Bool :=
   F.zeroSectors.all fun S => (List.finRange N).any fun c =>
-    jetScaleless N 4 G (((List.finRange N).filter fun a => S.contains (g a : ℕ)).map Fin.val) c
+    jetScaleless N L G (((List.finRange N).filter fun a => S.contains (g a : ℕ)).map Fin.val) c
 
 /-- The check that the packed label `c` is nonpositive at the positions `off`. -/
 noncomputable def offOk (K B o : ℕ) (off : List ℕ) (c : ℕ) : Bool :=
@@ -119,14 +119,15 @@ theorem certVal_jetTerm (A : JetFamily N K) (n : Fin K → ℤ) (d : ℂ) (t : J
     ring
 
 /-- **The integration-by-parts relations** at labels nonpositive off the face. -/
-theorem certVal_ibpHoldsAt {F : Family} (A : JetFamily N F.nProp) {P : ZPoly}
-    (h : ∀ i < F.nLoop, jetIbpOk F P i = true) (hP : A.P = jetPoly F.nProp P) (hL : A.F.Lp = 4)
+theorem certVal_ibpHoldsAt {F : Family} (A : JetFamily N F.nProp) {L : ℕ} {P : ZPoly}
+    (h : ∀ i < F.nLoop, jetIbpOk F L P i = true) (hP : A.P = jetPoly F.nProp P)
+    (hL : A.F.Lp = L)
     {i j : ℕ} (hi : i < F.nLoop) (hj : j < F.nMom) {n : Fin F.nProp → ℤ} (hn : A.Off n) {d : ℂ}
     (hd : Irr d) : F.IBPHoldsAt A.certVal d i j n := by
   have hij := List.all_eq_true.1 (h i hi) j (List.mem_range.2 hj)
   rw [Bool.and_eq_true] at hij
   have h0 := A.jetVal_ibp 2 (jetTerms F i j)
-    (by rw [hP, hL]; exact jetPoly_ibp 2 4 P _ hij.2) hn hd
+    (by rw [hP, hL]; exact jetPoly_ibp 2 L P _ hij.2) hn hd
   unfold Family.IBPHoldsAt
   rw [eq_of_termsEq hij.1, List.map_map]
   refine Eq.trans ?_ (mul_eq_zero_of_right ((-1 : ℂ) ^ (∑ b, n b)) h0)
@@ -137,9 +138,10 @@ theorem certVal_ibpHoldsAt {F : Family} (A : JetFamily N F.nProp) {P : ZPoly}
 /-! ### Scaleless sectors -/
 
 /-- **The scaleless sectors vanish** at labels nonpositive off the face. -/
-theorem certVal_eq_zero {F : Family} (A : JetFamily N F.nProp) (hL : A.F.Lp = 4) {G : NPoly}
+theorem certVal_eq_zero {F : Family} (A : JetFamily N F.nProp) {L : ℕ} (hL : A.F.Lp = L)
+    {G : NPoly}
     (hG : A.F.S.G = G) (hG' : ∀ i x, A.F.G' i x = ZPoly.eval (ZPoly.diff i (ZPoly.ofN G)) x)
-    (h : jetZeroOk F A.g G = true) {n : Fin F.nProp → ℤ} {S : List ℕ} (hS : S ∈ F.zeroSectors)
+    (h : jetZeroOk F L A.g G = true) {n : Fin F.nProp → ℤ} {S : List ℕ} (hS : S ∈ F.zeroSectors)
     (hν : ∀ a ∈ S, vecGet n a ≤ 0) {d : ℂ} (hd : Irr d) : A.certVal n d = 0 := by
   obtain ⟨c, -, hc⟩ := List.any_eq_true.1 (List.all_eq_true.1 h S hS)
   let S' : Finset (Fin N) := Finset.univ.filter fun a => S.contains (A.g a : ℕ) = true
@@ -169,11 +171,12 @@ theorem off_of_offOk (A : JetFamily N K) {off : List ℕ}
 
 /-- **The local hypotheses of `gcert_reduction_at`** for the values of a jet family: the relations
 at the seeds of the certificate, and the vanishing at its zero labels. -/
-theorem certVal_local {F : Family} (A : JetFamily N F.nProp) {P : ZPoly}
-    (h : ∀ i < F.nLoop, jetIbpOk F P i = true) (hP : A.P = jetPoly F.nProp P) (hL : A.F.Lp = 4)
+theorem certVal_local {F : Family} (A : JetFamily N F.nProp) {L : ℕ} {P : ZPoly}
+    (h : ∀ i < F.nLoop, jetIbpOk F L P i = true) (hP : A.P = jetPoly F.nProp P)
+    (hL : A.F.Lp = L)
     {G : NPoly} (hG : A.F.S.G = G)
     (hG' : ∀ i x, A.F.G' i x = ZPoly.eval (ZPoly.diff i (ZPoly.ofN G)) x)
-    (h0 : jetZeroOk F A.g G = true) {off : List ℕ}
+    (h0 : jetZeroOk F L A.g G = true) {off : List ℕ}
     (hoff : ∀ b : Fin F.nProp, b ∉ Set.range A.g → (b : ℕ) ∈ off) {C : Ctx} {p qe Yb : ℕ}
     {nf : List ℕ} {zs : List (List (ℕ × ℕ))} {bs : List GBlock}
     (hzs : zs = F.zeroSectors.map fun S => S.map fun a => (a, C.B ^ a))
