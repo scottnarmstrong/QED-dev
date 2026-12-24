@@ -25,11 +25,11 @@ open Real QED.Polylog
 namespace QED.ThreeLoopE
 
 /-- A term: coefficient, number of the constant (`i1WB2Const`), words in `u`, `s` and `g`. -/
-abbrev I1BTerm := ℤ × ℕ × List ℕ × List ℕ × List ℕ
+abbrev I1B1Term := ℤ × ℕ × List ℕ × List ℕ × List ℕ
 
 /-- Value of a list of terms at `(u, s, g)`. The words in `u` have the letters `U` and are glued at
 the roots `Z`; the words in `s` and `g` have the letters `S` and `G`. -/
-noncomputable def i1BSum (Z : Finset ℝ) (U S G : ℕ → ℝ) (T : List I1BTerm) (u s g : ℝ) : ℝ :=
+noncomputable def i1B1Sum (Z : Finset ℝ) (U S G : ℕ → ℝ) (T : List I1B1Term) (u s g : ℝ) : ℝ :=
   (T.map fun c => (c.1 : ℝ) * i1WB2Const c.2.1 *
     mwordGlues 0 (Z.sort (· ≤ ·)) (c.2.2.1.map U) u * mword (c.2.2.2.1.map S) s *
       mword (c.2.2.2.2.map G) g).sum

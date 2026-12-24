@@ -87,12 +87,12 @@ noncomputable def i1BDGt (s g : ℝ) : ℕ → ℝ
   | _ => 2 * s * (g + 1) ^ 2 * (s + 1) ^ 2 * (s * g ^ 2 + 2 * s * g + s + 2 * g + 1) ^ 2
 
 /-- Row `i` of the chart `gt`, with the pole `(u + i1BUGt s g j) ^ k` and the words `T`. -/
-noncomputable def i1BRowGt (s g u : ℝ) (i j k : ℕ) (T : List I1BTerm) : ℝ :=
+noncomputable def i1BRowGt (s g u : ℝ) (i j k : ℕ) (T : List I1B1Term) : ℝ :=
   i1BNGt s g i / i1BDGt s g i / (u + i1BUGt s g j) ^ k *
-    i1BSum (i1BZGt s g) (i1BUGt s g) (i1BSGt g) i1BGGt T u s g
+    i1B1Sum (i1BZGt s g) (i1BUGt s g) (i1BSGt g) i1BGGt T u s g
 
 /-- Side B after `t` in the chart `gt`, without the factor `u * p * q`. -/
-noncomputable def i1BGt (s g u : ℝ) : ℝ :=
+noncomputable def i1B1Gt (s g u : ℝ) : ℝ :=
   i1BRowGt s g u 1 0 1 i1BGt1 + i1BRowGt s g u 2 14 1 i1BGt2 + i1BRowGt s g u 3 3 1 i1BGt3 +
     i1BRowGt s g u 4 3 1 i1BGt4 + i1BRowGt s g u 5 3 1 i1BGt5 + i1BRowGt s g u 6 3 1 i1BGt6 +
     i1BRowGt s g u 7 3 1 i1BGt7 + i1BRowGt s g u 8 3 1 i1BGt8 + i1BRowGt s g u 9 3 1 i1BGt9 +
@@ -157,12 +157,12 @@ noncomputable def i1BDLt (s g : ℝ) : ℕ → ℝ
   | _ => 2 * g ^ 2 * s ^ 2 * (s * g ^ 2 + 2 * g + 1) * (s * g ^ 2 + g ^ 2 + 2 * g + 1) ^ 2
 
 /-- Row `i` of the chart `lt`, with the pole `(u + i1BULt s g j) ^ k` and the words `T`. -/
-noncomputable def i1BRowLt (s g u : ℝ) (i j k : ℕ) (T : List I1BTerm) : ℝ :=
+noncomputable def i1BRowLt (s g u : ℝ) (i j k : ℕ) (T : List I1B1Term) : ℝ :=
   i1BNLt s g i / i1BDLt s g i / (u + i1BULt s g j) ^ k *
-    i1BSum (i1BZLt s g) (i1BULt s g) (i1BSLt g) i1BGLt T u s g
+    i1B1Sum (i1BZLt s g) (i1BULt s g) (i1BSLt g) i1BGLt T u s g
 
 /-- Side B after `t` in the chart `lt`, without the factor `u * p * q`. -/
-noncomputable def i1BLt (s g u : ℝ) : ℝ :=
+noncomputable def i1B1Lt (s g u : ℝ) : ℝ :=
   i1BRowLt s g u 1 0 1 i1BLt1 + i1BRowLt s g u 2 3 1 i1BLt2 + i1BRowLt s g u 3 3 1 i1BLt3 +
     i1BRowLt s g u 4 3 1 i1BLt4 + i1BRowLt s g u 5 3 1 i1BLt5 + i1BRowLt s g u 6 3 1 i1BLt6 +
     i1BRowLt s g u 7 3 1 i1BLt7 + i1BRowLt s g u 8 3 1 i1BLt8 + i1BRowLt s g u 9 3 1 i1BLt9 +
@@ -174,8 +174,8 @@ noncomputable def i1BLt (s g u : ℝ) : ℝ :=
 
 /-- **The table `WB1`.** -/
 noncomputable def i1TabWB1 (p q u : ℝ) : ℝ :=
-  if q < p then u * p * q * i1BGt q (i1WB2Par ((1 + p) / (1 + q))) u
-  else u * p * q * i1BLt (p * ((1 + q) / (1 + p))) (i1WB2Par ((1 + q) / (1 + p))) u
+  if q < p then u * p * q * i1B1Gt q (i1WB2Par ((1 + p) / (1 + q))) u
+  else u * p * q * i1B1Lt (p * ((1 + q) / (1 + p))) (i1WB2Par ((1 + q) / (1 + p))) u
 
 end QED.ThreeLoopE
 
