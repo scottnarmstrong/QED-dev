@@ -85,4 +85,76 @@ theorem rat_fib {T : MwordTable} {r : ℕ → RatLetter} {R Λ : ℕ → ℝ} {d
         hdn i hl y (hb.trans hy.1).le fun _ => hy.1.ne')
       (fun p hp y hy => gap y (hb.trans hy.1) hy.1.ne' p hp) hw ⟨h, by linarith⟩
 
+/-- **The integral over `t` of a term.** The prefactor has simple poles at the letters `e = 1`, `d`
+and `m` and a double pole at `m`; the coefficients of the words `W` are `κ`, and `V` is the value of
+a word at infinity. The `π ^ 2` terms of the pole `d` have to cancel in the sum (`hA`). -/
+theorem term_value {T : MwordTable} {c : ℕ → ℝ → ℝ} {d e m : ℕ} {y : ℝ} {V : List ℕ → ℝ}
+    (hV : ∀ w, PvOk T d w → pvWords c d w y = V w) (A₁ A₂ B₁ B₂ : ℝ) (κ : List ℕ → ℝ)
+    (W : List (List ℕ)) (hW : ∀ w ∈ W, PvOk T d (e :: w) ∧ PvOk T d (d :: w) ∧ PvOk T d (m :: w))
+    (h0 : ∀ i < T.lead.length, i ≠ d → 0 ≤ c i y) (hd : c d y ≠ 0) (he : c e y = 1)
+    (hed : e ≠ d) (hm : 0 < c m y) (hmd : m ≠ d) (hmW : ∀ w ∈ W, ∀ x ∈ w.head?, c x y ≠ c m y)
+    (hA : c d y < 0 → (W.map fun w => κ w * pvCorr (-c d y) (w.map (c · y))).sum = 0) :
+    HasPVFP (fun t => t * (A₁ * (t + 1)⁻¹ + A₂ * (t + c d y)⁻¹ + B₁ * (t + c m y)⁻¹ +
+      B₂ * ((t + c m y) ^ 2)⁻¹) * (W.map fun w => κ w * mword (w.map (c · y)) t).sum) |c d y|
+        (W.map fun w => κ w * (A₁ * V (e :: w) + A₂ * V (d :: w) + B₁ * V (m :: w) +
+          B₂ * if w = [] then (c m y)⁻¹ else
+            (V w - V (m :: w.tail)) / (c m y - c (w.headD 0) y))).sum := by
+  have hn (w : List ℕ) (hw : w ∈ W) : d ∉ w := (hW w hw).2.1.2.2.1
+  have hJ (w : List ℕ) (hw : PvOk T d w) (h : d ∉ w) : mwordInf (w.map (c · y)) = V w :=
+    (ite_eq_right fun h1 => h (List.mem_of_mem_head? h1.1)).symm.trans (hV w hw)
+  have H := hasPVFP_words hd hm A₁ A₂ B₁ B₂ (W.map fun w => (κ w, w.map (c · y))) (by
+    simp only [List.forall_mem_map]
+    exact fun w hw i hi => h0 i ((hW w hw).1.1 i (by simp [hi])) fun e => hn w hw (e ▸ hi))
+  simp only [List.map_map, Function.comp_def] at H
+  have hsum (f g : List ℕ → ℝ) (h : ∀ w ∈ W, f w = g w + A₂ * (if c d y < 0 then π ^ 2 / 2 else 0) *
+      (κ w * pvCorr (-c d y) (w.map (c · y)))) : (W.map f).sum = (W.map g).sum := by
+    rw [List.map_congr_left h, List.sum_map_add, List.sum_map_mul_left]
+    split_ifs with h
+    · rw [hA h, mul_zero, add_zero]
+    · rw [mul_zero, zero_mul, add_zero]
+  refine Eq.mp (congrArg _ (hsum _ _ fun w hw => ?_)) H
+  have h2 : mwordInfPV (c d y) (w.map (c · y)) = V (d :: w) +
+      (if c d y < 0 then π ^ 2 / 2 else 0) * pvCorr (-c d y) (w.map (c · y)) := by
+    rw [← hV _ (hW w hw).2.1, pvWords]
+    split_ifs with h3 h4 h4
+    · simp
+    · exact absurd h3.2 h4
+    · exact absurd ⟨rfl, h4⟩ h3
+    · simp [mwordInfPV, not_lt.1 h4]
+  have h3 : mwordPole 1 (c m y) (w.map (c · y)) = if w = [] then (c m y)⁻¹ else
+      (V w - V (m :: w.tail)) / (c m y - c (w.headD 0) y) := by
+    match w, hW w hw, hn w hw, hmW w hw with
+    | [], _, _, _ => simp [mwordPole, mwordPoles]
+    | x :: v, h, h4, h5 =>
+      have h6 := hJ _ (h.2.2.sublist (.cons_cons m (List.sublist_cons_self x v)))
+        (by simpa [hmd.symm] using fun h => h4 (by simp [h]))
+      have h7 := hJ _ (h.2.2.sublist (List.sublist_cons_self m _)) h4
+      have h8 : mwordPoles (c m y) (v.map (c · y)) 0 = mwordInf (c m y :: v.map (c · y)) := by
+        cases v <;> rfl
+      simp only [List.map_cons] at h6 h7
+      simp [mwordPole, mwordPoles, mwordPoleStep, h5 x (by simp), h8, h6, h7]
+  have h4 := hJ _ (hW w hw).1 (by simpa [hed.symm] using hn w hw)
+  have h5 := hJ _ (hW w hw).2.2 (by simpa [hmd.symm] using hn w hw)
+  simp only [List.map_cons, he] at h4 h5
+  rw [h2, h3, h4, h5]; ring
+
+/-- **A dilogarithm as a sum of words.** -/
+theorem dilog_words {X : ℝ → ℝ} {l v : ℝ} (D L : List (ℝ × ℝ)) (hD : ∀ p ∈ D, 0 ≤ p.2)
+    (hL : ∀ p ∈ L, 0 ≤ p.2) (hX : ∀ t > 0, HasDerivAt X (X t * (D.map fun p =>
+      p.1 * (t + p.2)⁻¹).sum) t) (h1 : ∀ t > 0, X t ≠ 0 ∧ X t ≠ 1)
+    (hl : ∀ t > 0, log (1 - X t) = l + (L.map fun p => p.1 * mword [p.2] t).sum)
+    (h0 : MwordReg (𝓝[>] 0) (fun t => dilogI (X t)) v) {t : ℝ} (ht : 0 < t) :
+    dilogI (X t) = v - (D.map fun p => p.1 * (l * mword [p.2] t +
+      (L.map fun q => q.1 * mword [p.2, q.2] t).sum)).sum := by
+  have hD' (t : ℝ) (ht : 0 < t) (D : List (ℝ × ℝ)) (hD : ∀ p ∈ D, 0 ≤ p.2) (f : ℝ → ℝ → ℝ)
+      (f' : ℝ → ℝ) (hf : ∀ x ≥ 0, HasDerivAt (f x) ((t + x)⁻¹ * f' x) t) :
+      HasDerivAt (fun t => (D.map fun p => p.1 * f p.2 t).sum)
+        (D.map fun p => p.1 * ((t + p.2)⁻¹ * f' p.2)).sum t := by
+    induction D with
+    | nil => simpa using hasDerivAt_const t (0 : ℝ)
+    | cons p D ih =>
+      simp only [List.map_cons, List.sum_cons]
+      exact ((hf _ (hD p (by simp))).const_mul _).add (ih fun q hq => hD q (by simp [hq]))
+  sorry
+
 end QED.ThreeLoopE

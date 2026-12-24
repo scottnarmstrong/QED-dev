@@ -134,6 +134,11 @@ theorem PvPole.pvWords_match (h : PvPole c q b d S) (h0 : 0 ∈ S) (hw : PvShape
 def PvOk (T : MwordTable) (d : ℕ) (w : List ℕ) : Prop := (∀ i ∈ w, i < T.lead.length) ∧
   okWord T (w ++ [0]) = true ∧ d ∉ w.tail ∧ (d ∈ w → w.length ≤ 3)
 
+theorem PvOk.sublist {T : MwordTable} {u : List ℕ} (hw : PvOk T d w) (hu : u.Sublist w) :
+    PvOk T d u := ⟨fun i hi => hw.1 i (hu.subset hi),
+  MwordFamily.okWord_iff.2 ((MwordFamily.okWord_iff.1 hw.2.1).sublist (hu.append_right [0])),
+  fun hi => hw.2.2.1 (hu.tail.subset hi), fun hi => hu.length_le.trans (hw.2.2.2 (hu.subset hi))⟩
+
 /-- **Principal values are the glued fibration** where the letter `d = q / (b - y)` is negative. -/
 theorem pvWords_fib {T : MwordTable} {B s : ℝ} {R Λ : ℕ → ℝ} (hb : 0 < b) (hR0 : R 0 = 0)
     (hR : ∀ k, 0 < k → 0 < R k ∨ R k = -b) (hT : T.ok = true)
@@ -151,10 +156,7 @@ theorem pvWords_fib {T : MwordTable} {B s : ℝ} {R Λ : ℕ → ℝ} (hb : 0 < 
   have hn (y : ℝ) (hy : y ∈ Ioo b B) : 0 < -c d y :=
     neg_pos.2 (hq y ▸ div_neg_of_pos_of_neg (hq0 y ⟨hy.1.le, hy.2⟩) (sub_neg.2 hy.1))
   refine h.fib_eq_of h₀ hb hT (hl.mono fun y hy => (h1 y hy).1) (H := pvWords c d) (P := PvOk T d)
-    (fun w hw => ⟨hw.1, fun u hu => ⟨fun i hi => hw.1 i (hu.subset hi),
-      MwordFamily.okWord_iff.2 ((MwordFamily.okWord_iff.1 hw.2.1).sublist (hu.append_right [0])),
-      fun hi => hw.2.2.1 (hu.tail.subset hi), fun hi => hu.length_le.trans (hw.2.2.2
-        (hu.subset hi))⟩⟩) (fun y _ => by simp [pvWords]) (fun w hw => ?_) (fun w hw y hy => ?_) _
+    (fun w hw => ⟨hw.1, fun u hu => hw.sublist hu⟩) (fun y _ => by simp [pvWords]) (fun w hw => ?_) (fun w hw y hy => ?_) _
     (fun m _ w h2 hw => hl.mono fun y hy => (ite_eq_right fun h => h.2.not_gt
       (h₀.pos d hd0 hdT y hy)).trans ((h1 y hy).2 m w h2 hw.1 hw.2.1)) w le_rfl hw y hy
   all_goals
