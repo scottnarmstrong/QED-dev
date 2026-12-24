@@ -17,12 +17,12 @@ This file is independent of the family.
 
 **Grading.** Give the loop momentum `k_a` a weight `ω a`; then `s_a` has weight `ω a`, `c_ab` has
 weight `ω a + ω b` and `d` has weight `0` (`gWt ω`). The Gaussian mean `gE` preserves this weight
-(`gE_support`). Degree bounds of the Gaussian mean therefore follow from the degrees of the integrand
-in the loop momenta, before integration.
+(`gE_support`). Degree bounds of the Gaussian mean therefore follow from the degrees of the
+integrand in the loop momenta, before integration.
 
-**Change of loop momenta.** `gPhi A` is the substitution `k_a = Σ_b A a b k'_b`. It commutes with the
-Gaussian mean (`gPhi_gE`), and it turns the integrand for the lines `L` into the one for the lines
-`gAct L A` (`gPhi_gScal`).
+**Change of loop momenta.** `gPhi A` is the substitution `k_a = Σ_b A a b k'_b`. It commutes with
+the Gaussian mean (`gPhi_gE`), and it turns the integrand for the lines `L` into the one for
+the lines `gAct L A` (`gPhi_gScal`).
 -/
 
 @[expose] public section

@@ -62,7 +62,8 @@ theorem domDigit_sub : ∀ (v m : ℕ), domDigit v m ≠ 0 → ∀ k,
     rw [domDigit_zero] at h ⊢; rw [domDigit_zero, show domVar 0 = 1 from rfl]; simp; omega
   | 0, m, h, k + 1 => by
     rw [domDigit_zero] at h
-    rw [domDigit_succ, domDigit_succ, show domVar 0 = 1 from rfl, show (m - 1) / 32 = m / 32 by omega]
+    rw [domDigit_succ, domDigit_succ, show domVar 0 = 1 from rfl,
+      show (m - 1) / 32 = m / 32 by omega]
     simp
   | v + 1, m, h, 0 => by
     have h1 : 32 * domVar v ≤ m := by

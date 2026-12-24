@@ -71,7 +71,8 @@ theorem coeff_eRec (ω : Fin 3 → ℕ) (P : MvPolynomial (Fin 10) ℤ) (m : Fin
   induction P using MvPolynomial.induction_on' with
   | monomial n c =>
     rw [eRec_monomial, coeff_monomial, coeff_monomial]; simp only [(eEmb_injective ω).eq_iff]
-  | add p q hp hq => rw [map_add, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+  | add p q hp hq =>
+    rw [map_add, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
       Finsupp.add_apply, hp, hq]
 
 /-! ### The packed integrand -/
@@ -145,7 +146,7 @@ theorem eVal_eDen (v : Fin 3 → ℤ) (e : ℤ) {ω : Fin 3 → ℕ} (hω : ∀ 
 /-! ### The labels -/
 
 /-- A polynomial in `d`. -/
-noncomputable def eDimP (p : Poly) : ERing := p.foldr (fun a q => (a : ERing) + X 9 * q) 0
+@[expose] noncomputable def eDimP (p : Poly) : ERing := p.foldr (fun a q => (a : ERing) + X 9 * q) 0
 
 theorem eRec_gDim (ω : Fin 3 → ℕ) (p : Poly) : eRec ω (gDim p) = eDimP p := by
   induction p with

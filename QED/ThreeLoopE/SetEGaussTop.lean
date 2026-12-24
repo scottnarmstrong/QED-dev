@@ -378,8 +378,8 @@ theorem eShift_exact {k : ℕ} {c : ℤ} (hk : domSmall k = true) {l : DomPoly}
   have := eShift_val (keep := fun _ => true) (S := ⊥) (c := c) (fun _ _ h => by cases h) hk hl
   exact (sub_eq_zero.1 (AddSubgroup.mem_bot.1 this)).symm
 
-/-- **The part of top weight in the Gaussian mean.** It is `q`, up to monomials containing one of the
-variables `ks`. -/
+/-- **The part of top weight in the Gaussian mean.** It is `q`, up to monomials containing one of
+the variables `ks`. -/
 theorem eTop_sound {L : Fin 9 → Fin 3 → ℤ} {e : Fin 9 → ℤ} {ω : Fin 3 → ℕ}
     (hω : ∀ a, ω a < 8) {sg : List ℤ → ℤ} {ν : List ℤ} {T : LinComb} {vs us : List (ℕ × ℕ)}
     {N : ℕ} {ks : List ℕ} {q : DomPoly} (h : eTop L e sg ν T ω N vs ks us q = true) :
@@ -520,7 +520,8 @@ theorem eContr_sound {R : DomPoly} (h : eContr R = true) :
     X 9 * gE (eFor (eVal R)) ∈ eIdl [0, 1, 2] := by
   simp only [eContr, List.all_cons, List.all_nil, Bool.and_eq_true, and_true,
     List.zipWith_cons_cons, List.zipWith_nil_left] at h
-  obtain ⟨⟨⟨a1, a2⟩, ⟨b1, b2⟩, ⟨c1, c2⟩, ⟨d1, d2⟩, ⟨e1, e2⟩, ⟨f1, f2⟩, ⟨g1, g2⟩⟩, ⟨z1, z2, z3⟩, h⟩ := h
+  obtain ⟨⟨⟨a1, a2⟩, ⟨b1, b2⟩, ⟨c1, c2⟩, ⟨d1, d2⟩, ⟨e1, e2⟩, ⟨f1, f2⟩, ⟨g1, g2⟩⟩, ⟨z1, z2, z3⟩, h⟩ :=
+    h
   have h0 := congrArg (fun l => eFor (eVal l)) (List.isEmpty_iff.1 h)
   have sm : ∀ k < 11, domSmall (domVar k) = true := domVar_small
   simp only [eVal_tree, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,

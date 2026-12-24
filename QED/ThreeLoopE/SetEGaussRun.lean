@@ -12,8 +12,8 @@ public import QED.Algebra.IBPCertSector
 # Truncated expansions for the Gaussian mean: the kernel functions
 
 This file is independent of the family. Polynomials are packed lists (`DomPoly`): the digits `0`–`8`
-are the scalar products `u_a`, `q_ab` or, after integration, `s_a`, `c_ab`; the digit `9` is `d`, and
-the digit `10` records the weight of the monomial, so that a truncation reads one digit.
+are the scalar products `u_a`, `q_ab` or, after integration, `s_a`, `c_ab`; the digit `9` is `d`,
+and the digit `10` records the weight of the monomial, so that a truncation reads one digit.
 
 * `eRun` evaluates a polynomial in letters, one letter at a time by the Horner scheme, and drops
   monomials which a test `keep` does not keep.
