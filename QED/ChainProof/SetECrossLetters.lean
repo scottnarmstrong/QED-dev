@@ -15,8 +15,8 @@ The identity `crossB ct d a = (crossSum b g).val d a` at fixed photon parameters
 independent statements. **This file has only definitions; none of the statements is proved here.**
 
 * `LetterEq T L`: the electron integral of one letter `T` converges and is the finite sum `L`.
-* `FamEq T w B L`: for one family, the electron integral of the term `T` of `crossSum` minus `w` times
-  that of the unsubtracted density `B` is `w` times `L`, after the mean over the photon names.
+* `FamEq T w B L`: for one family, the electron integral of the term `T` of `crossSum` minus `w`
+  times that of the unsubtracted density `B` is `w` times `L`, after the mean over the photon names.
   `FamA`, ..., `FamJ` are the eight families.
 * `LowJ₁`, ..., `LowA₂`: the values of the six lower functions in the products `crossProd`.
 * `LetterAlg`: the algebraic statement. The letters of all families plus the products are the
