@@ -178,8 +178,9 @@ theorem exists_block {B : Blk} (hB : B.ok p N = true) (hpN : p ≤ N) {d : ℝ} 
     · have e := eval_U (N := N) true hk hn hp (a := a) x
       have e' := eval_F (N := N) (k := k) hn hp (a := a) x
       change massW d (ph a k) x =
-        CPoly.eval (Blk.fac N ⟨k, ls, true⟩).U (place a ls x) ^ (-(d / 2)) * Real.exp (-(CPoly.eval (Blk.fac N ⟨k, ls, true⟩).F (place a ls x) /
-          CPoly.eval (Blk.fac N ⟨k, ls, true⟩).U (place a ls x)))
+        CPoly.eval (Blk.fac N ⟨k, ls, true⟩).U (place a ls x) ^ (-(d / 2)) *
+          Real.exp (-(CPoly.eval (Blk.fac N ⟨k, ls, true⟩).F (place a ls x) /
+            CPoly.eval (Blk.fac N ⟨k, ls, true⟩).U (place a ls x)))
       rw [e, e']
       rfl
 
@@ -235,7 +236,8 @@ theorem letter_one {D : ThmR.Data} {X : ThmR.Term} {p n : ℕ} {Bs : List Blk} {
     have hb : (b : ℕ) < Bs.length := hl ▸ b.2
     simp [Split.fac, split, List.getD_eq_getElem?_getD, hb]
   choose S hS hv using fun b : Fin (split p n Bs ex reps num).fs.length =>
-    exists_block (a := a) (h3 (Bs[(b : ℕ)]'(hl ▸ b.2)) (List.getElem_mem _)) (Nat.le_add_right p n) hd ha
+    exists_block (a := a) (h3 (Bs[(b : ℕ)]'(hl ▸ b.2)) (List.getElem_mem _))
+      (Nat.le_add_right p n) hd ha
   obtain ⟨i, e⟩ := Split.sound_block h1 d ha (S := S) fun b => by rw [hf]; exact hS b
   refine ⟨i, e.trans ?_⟩
   have hc : (split p n Bs ex reps num).cst D X a = (ks.map (ph a)).sum := cst_eq h2 a
