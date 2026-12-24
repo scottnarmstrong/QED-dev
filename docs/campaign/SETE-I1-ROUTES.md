@@ -4,9 +4,11 @@
 parametric route is carried out at function level (A1e, version 1): the parts add up to the target to 50 digits,
 nothing fitted; a few parts have numerical values only. The worker's estimate at the rate of I₇ is about 180,000
 lines. A cheaper version (A1f) starts with one integration by parts, J3 = I1 - div(K v), to weight one
-(checked independently by the orchestrator at seven points, 56 digits), and then splits exactly into three
-absolutely convergent pieces, int J3 = int C0 + int I1' + 2 int B3. None of the three is integrated exactly
-yet; with them the estimate is about 15,000 lines.
+(checked independently by the orchestrator at seven
+points, 56 digits), so int J3 = int I1 + 2 int B3. The boundary term B3 is done: three absolutely convergent
+pieces, no gluing, value to 130 digits. In I1 only one of eleven logarithms, log a_6, needs a chart of its own;
+a convergent split is being sought. (An exact split with an extra piece C0 was dropped: it creates seven more
+nonlinear dilogarithms.) With I1 done the estimate is about 15,000 lines.
 
 **Update 2026-12-23 (A1b, below).** The gluing in the inner integral holds, now also numerically at two base
 points. The parametric route with its last integral split in two charts is viable in principle and is the
@@ -758,6 +760,28 @@ No golden-ratio constants.
 Status words: DERIVED (exact computation), NUMERICAL (digits given), ASSUMED. No constant is fitted here.
 
 ## 0. Checked improvements, newest first
+- **(N-8) EXACT OBSTRUCTION for I1' = I1 - C0 after its convergent t-step (third task; `ip1.py`..`ip7.py`, data `data/ip1.pkl`, `data/ip6_RZ.pkl`).**
+  * t-step, chart ut, y=(ut,p(1+t),1,t,q(1+t)): 37 -> 882 terms, 170 words (weight 2, plus zeta(2)); prefactors have simple poles only.
+    CHECKED: the result F(u,p,q) at (0.7,1.9,0.45) equals direct quadrature over t to 20 digits (0.01043905316233687881; `ipchk.py`, a1e's `ev.py`).
+  * F = sum_{k=1..9} R_k Li2(1-z_k) + rest. Nine letters are quadratic in u; each occurs ONLY in the words z_k (x) L_k of one dilogarithm with ONE rational
+    coefficient R_k (DERIVED: all words of each L_k proportional). z_k are ratios of linear letters (N=u+p+q+1, M=upq+pq+pu+qu, p+u, p+u+1, u+1, p+q, pq+p+q, p, q, p+1, q+1):
+      k  L_k (1-z_k = +-L_k/den)                      z_k                                   interior poles of R_k     divergent rays (of 120)
+      1  u^2pq+u^2p+u^2q+2upq-p^2-pq-q^2-p-q   (p+1)(p+q)(q+1)(u+1)/(N M)               u=1, uq=p, up=q           64
+      2  u^2pq+u^2p+u^2q+3upq+uq^2+up-p^2+uq   p(p+q)(q+1)(u+1)/(N M)                   uq=p                      20
+      3  u^2pq+u^2p+u^2q+p^2                   (p+1)M/((p+u)(u+1)(pq+p+q))              u=1, uq=p                  5
+      4  u^2+up+2u+2p+q+1                      (p+u+1)N/((p+q)(p+u))                    none                       6
+      5  u^2pq+u^2p+u^2q+upq+up+p^2+uq+pq      pM/((p+u)(u+1)(pq+p+q))                  none                      27
+      6  (cubic in u)                          (p+u+1)N M/((p+1)(p+q)(p+u)(q+1)(u+1))   none                       3
+      7  (quadratic, 18 terms)                 pN M/((p+1)(p+q)(p+u)(q+1)(u+1))         none                      27
+      8  (quadratic, 18 terms)                 qN M/((p+1)(p+q)(q+1)^2(u+1))            none                      15
+      9  (quadratic, 20 terms)                 (pq+p+q)N M/(p(p+1)(p+q)(q+1)^2(u+1))    none                      68
+    Z1, Z2 are a1e's two; Z3..Z9 are NEW and come from the t-integral of R_{a0} log(a6/(a2 a4)), the part of C0 that a1e's partition did not have.
+  * Every R_k Li2(1-z_k) diverges (log or log^2: slopes 0 and -0.07) on the rays listed, and their sum D diverges on 82 of 120 rays and has nonzero residues at
+    u=1, uq=p, up=q (NUMERICAL, `ip6.py`, `ip7.py`). So no split "dilogarithms + rational rest" is convergent as it stands.
+  * No functional equation removes an L_k (each appears in one symbol term z_k (x) L_k only), so a convergent version needs AT LEAST nine subtractions W_k,
+    each matching Li2(1-z_k) on its rays and poles. In the a6 chart Z1 becomes linear (1-z1 = c(xy-1)/(xy-c)), but other letters of F are quadratic in all of x, y, c (`ip3.py`).
+  * Restrictions useful for W_k: on uq=p: z1 = q(p+1)/(p(q+1)), z2 = q/(q+1), z3 = q(p+1)/(pq+p+q); on up=q: z1 = p(q+1)/(q(p+1)); on u=1: z1 = 2(p+1)(p+q)(q+1)/((p+q+2)(2pq+p+q)),
+    z3 = (2pq+p+q)/(2(pq+p+q)). All products of linear letters, so the POLE part of each subtraction is u-independent and cheap; the RAY part is the open work.
 - **(I-7) a_0 is absorbed by an absolutely convergent piece: I1 = C0 + I1'.** (task: every part absolutely convergent)
   C0 = R_{a0} log(a0 a6/(a2 a4)), because **a0 a6 - a2 a4 = a8^2** (DERIVED, sympy; a2 = the cubic letter, a4 = (y0+y1+y2)(y2+y3+y4)(y0+y1+y3+y4)).
   So C0 = R_{a0} log(1 + a8^2/(a2 a4)): the pole of R_{a0} at a8 = 0 (= uq-p in the ut chart) is removed exactly, and power counting on all 720 primitive
@@ -769,8 +793,9 @@ Status words: DERIVED (exact computation), NUMERICAL (digits given), ASSUMED. No
 - **(N-7) Negative results for the new task** (all exact linear algebra on leading forms, `ct1.py`..`ct5.py`):
   * No product counterterm h (library of 52 letters: I1 letters and poles, all subset sums, factors of the v-table, binomials) gives log(a6/h) -> 0 on all
     70 divergent rays of R_{a6} AND on a8 = 0. Minimal conflict: rays (1,0,0,0,1), (0,2,2,2,1), (2,1,1,2,0) together with a8 = 0. Rays alone: solvable.
-  * For a0 WITHOUT a6 there is none either, even without the surface: minimal conflict (0,2,2,2,1), (1,2,0,0,2), (2,1,1,2,0). With a6 the solution is unique: C0 above.
-  * Idea 1: all eleven letters in the a6 chart fail at the first step in every order (regions A, B; fibre ut; `xyc2.py`); a_0 is the obstruction.
+  * For a0 WITHOUT a6 there is none either, even without the surface: minimal conflict (0,2,2,2,1), (1,2,0,0,2), (2,1,1,2,0). With a6 there is the solution C0 above (its uniqueness in this library is NOT checked; an earlier version claimed it).
+  * Idea 1: all eleven letters in the a6 chart: the scan `xyc2.py` was stopped after 45 of 192 jobs; all 45 fail at the first step. (C0, which contains a_0 and a_6, was scanned
+    completely, 192 jobs, `sp1.py`, and always fails at the first step.) CORRECTED: an earlier version said 'every order'.
   * Idea 2, rational potential: R_{a6} = v(phi) with phi rational is impossible: R_{a6} on the v-line has nonzero residues, also at roots of quadratic factors (`phi6n.py`).
     The general freedom is w -> w + w', w'^i = eps^{ijklm} d_j y2 d_k delta d_l beta d_m psi (divergence free, tangent), one free function psi; killing log a6 is a
     first-order PDE for psi. Not pursued.
@@ -829,3 +854,106 @@ Status words: DERIVED (exact computation), NUMERICAL (digits given), ASSUMED. No
 Not found. Settled: idea 1 (negative), idea 3 (negative for a6; positive for a0 = I-7), idea 4 (negative in principle), idea 2 (rational potential negative;
 psi-freedom not pursued). Open: idea 5 (weight-2 subtraction after t) for I1', AND an integration chart for C0. In the a6 chart the poles of R1 are
 x=1 (up=q), y=1 (uq=p), x+y=2 (u=1); W1 = Li2(c(y-1)/(y-c)) + Li2(c(x-1)/(x-c)) equals Z1 on x=1 and y=1 but not on x+y=2 (there xy-1 = -(x-1)^2).
+
+
+# The cheaper version, continued: the boundary term B3 and the two dilogarithms (A1e, offline, 2026-12-23)
+
+# A1e, version 2: I1 through a1f's I-6 (working file, 2026-12-23). Version 1 (complete, total to 41-50 digits): ROUTE-v1.md
+
+Status words: DERIVED (exact computation), NUMERICAL (digits given), OPEN. No constant is fitted.
+
+## 0. Status
+Not complete overall. New exact results: E-1 (section 1), the domain check (section 2), and B3 DONE (section 3c: an absolutely convergent split, value to 130 digits). Open: the Z part (section 4, a1f).
+
+## 1. (E-1) After t, everything except TWO dilogarithms is rational (DERIVED, `z1.py`, `z2.py`)
+Chart ut, density I1 without the letter a_0, t integrated at fixed (u,p,q) (log t := 0 at the ends). Collected by WORD the result has 112 weight-2 words and zeta(2); all coefficients have simple poles.
+Every quadratic letter sits in one of two terms R1 Z1, R2 Z2, one rational coefficient each (all 12 words checked to be proportional):
+- Z1 = Li2(1-z1), z1 = (p+1)(q+1)(p+q)(u+1)/(N M);   Z2 = Li2(1-z2), z2 = z1 p/(p+1);   N=u+p+q+1, M=u(pq+p+q)+pq.
+- R1 = L13 (..)/(2(p+1)(q+1)(u-1)(uq-p)(up-q) N M),  R2 = L' (..)/(2u(p+1)(q+1)(p+q)(uq-p) N M);  L13, L' = numerators of 1-z1, 1-z2 (`Zcoef.pkl`).
+- In a1f's coordinates p+1=x/c, q+1=y/c, u+1=(x+y-2c)/(1-c):  **1-z1 = c(xy-1)/(xy-c),  1-z2 = c(xy+y-cy-1)/(xy-c)**: linear in each of x, y, c.
+So a_6 needs the new chart only for this 3-dimensional weight-2 term (2 dilogarithms), not for a 4-dimensional one.
+- All divergent rays of R1 Z1 and R2 Z2 in (u,p,q) have slope 0 (logarithmic); on every one of them z1, z2 become a product of LINEAR letters, 1 or 0 (`z2.py`).
+  Hence a subtraction by weight-2 functions of linear letters is possible in principle (more freedom than logs times R in 4 dimensions). OPEN; interior poles u=1, uq=p, up=q also need it.
+
+## 2. Domain (DERIVED)
+c=(u+1)/(u+1+p+q) in (0,1), x=c(p+1), y=c(q+1) is one to one from (0,oo)^3 onto {0<c<1, x>c, y>c, x+y>1+c}; region A = {y>1} = {uq>p}, region B = {y<1} = {uq<p}: disjoint, together everything
+except the null set uq=p. In A (y=1+e, c=1/(1+g), x=c+f): p=f(1+g), q=e+g+eg, u=(f+e)(1+g)/g.  In B (y=1/(1+e), c=y/(1+g), x=1+c-y+f): q=g, p=(1+g)(e+f(1+e)), u=f(1+e)(1+g)/(e+g+eg).
+- Z part in a1f's chart, after t (`z3.py`; (terms, words, prefactors) after each step; regions with x first): A, order f,g,e: 25 -> 463 -> 80, or g,f,e: 25 -> 334 -> 95; last letters e, e+-1.
+  B, order g,f,e: 34 -> 799 -> 171, or f,g,e 34 -> 816 -> 174 (y first: 45 -> 918 -> 116); last letters e, e+1, 2e+1, e^2+e+1. Other orders fail (quadratic letter).
+- The RATIONAL rest (10 letters after t minus R1 Z1 - R2 Z2) does NOT integrate in that chart (`x2.py`: 3 (A) or 5 (B) letters nonlinear in f, g or e in all six orders;
+  in x,y,c they are u+p+1 -> x-c-c^2+cy and up+u+p -> c^2-2cx-c+x^2+xy). It does integrate in the plain chart. So the two pieces live in different charts.
+
+## 3. The boundary term B3 (3-dim, weight 2): chart obstruction (`b3l.py`, `b3c.py`, `b3m.py`, `b3n.py`)
+y2=1, y4=0, (a,b,c)=(y0,y1,y3). Input 96 terms, 60 words, 17 letters; one quadratic letter, linear only in b. After b (230 terms, 150 words) three bad letters remain,
+in projective (y0:y2:y3): C1 = y0y3+y0y2-y2^2, C2 = y0y3+y3^2+y0y2, Q2 = y0y3(y0+y3)+y2(y0^2+y0y3+y3^2) (cubic, double point [0:1:0]).
+No chart of a family of 55 rational maps (monomial maps composed with a/(1+c), a c/(1+c), a(1+c), ...) or the pencil through [0:1:0] or [1:0:0] (common point of C1, C2, Q2)
+makes all three linear in one variable: always exactly one stays quadratic. OPEN: a Cremona map, or splitting B3 by words (then gluing).
+
+## 3b. B3 at function level after the b-step (coordinator's idea 4: SETTLED) (`b4.py`, `b5.py`, `b9.py`, `b16.py`)
+Variables y2=1, y4=0, (a,b,c)=(y0,y1,y3); the engine density is 2 B3 (2 int B3 = -2.3600539300221826, a1f's quadrature).
+- After b (230 terms, 150 words): **G = W1/(a c (c+1)) + W2/(a (c+1)(ac+a-c))**, with W1, W2 PURE weight 3 (plus zeta(2) times weight 1); 103 and 99 words. DERIVED.
+- Q2 = a^2c+ac^2+a^2+ac+c^2 enters ONLY through one dilogarithm: Q2 = (a+1)(c+1)(a+c) - (ac+a+c), so zeta-1 = Q2/(ac+a+c) with
+  **zeta = (a+1)(c+1)(a+c)/(ac+a+c)**; all Q2 words are [x (x) Q2 (x) g] with x running over the letters of zeta (16 words in W1 and in W2).
+- C1 = ac+a-1 = a(c+1)-1 sits only in the middle slot (4 words in W1, 8 in W2): the dilogarithm of xi = a(c+1). C2 = ac+c^2+a only in the last slot (16 words, W2), a log.
+  No word contains both Q2 and C1, and none contains both C1 and C2.
+- Checks: the input density against a1f's B3 at two points (20 digits); G against direct b-quadrature at (a,c) = (0.7,0.4), (2.1,1.7) (20 digits).
+  G is regular on the pole curve ac+a-c=0 of W2 (numerical, both sides).
+- Chart a=l, c=l t: words WITHOUT C1 (P1) integrate l first (159 -> 61 terms; then the letters are t, t+-1, 2t+1, t^2+t+1); the C1 words (P2, 15 terms) integrate t first.
+  So each piece has an integration order, but the two orders differ, and each piece diverges alone (P1: up to log^4 at t->0, log^3 at l->oo).
+- GLUING NOT RESOLVED. The swap lemma gives ZERO correction at all four corners at 0/oo and at the points where the pole curve l t+1-t=0 meets t=1 and t=oo (`b8.py`, `b11.py`).
+  The first sum was invalid: the engine places a root by its sign at the base point, and the l-root (t-1)/t changes sign at t=1 (P1 had a spurious pole there, imaginary part 25).
+  With splits at t=1 (P1) and l=1 (P2) the four pieces are -0.630511153680770228, -8.374478139945569469 (P1) and -5.220184643657643836, 14.876813896466189457 (P2),
+  sum 0.651639959182205924 against -2.360053930022183: a missing -3.0116938892 (no small rational combination of zeta values). One check fails:
+  P2 after t at l=1.5 gives 1.244 from the engine and about 5.59 from quadrature, though the quadrature has not converged. OPEN; the next step is a fast density evaluator to test each 1-step function.
+Ideas 1-3 of the coordinator (second integration by parts, freedom in I-6, combination with I1) were NOT attempted.
+
+## 3c. B3 DONE: an absolutely convergent split, total to 130 digits (`c1.py`, `c2h.py`, `c3.py`, `c4.py`, `c5.py`)
+**2 int B3 = -2.36005393002218263095461310126167495556603745154194995484375014745194826358357310878151570878215235426847176389818814147330296922 (+-3e-130)**,
+against a1f's quadrature -2.3600539300221826 (17 digits). No constant fitted; nothing glued; every piece converges absolutely.
+- Why 3b failed (DIAGNOSED, `c0.py`): the words after b are based at a<<c; the substitution a=l, c=l t was read at the base point t->0, i.e. a>>c, without transporting
+  the base. All four pieces disagree with direct evaluation at one point (e.g. P2<: 4.3618 against 2.6480). Not an order or gluing effect.
+- Step 1, b first (230 terms, 150 words): G = W1/(a c (c+1)) + W2/(a (c+1)(ac+a-c)) (section 3b).
+- Step 2, by parts in a at fixed c, with w = a(c+1): W1 da/(a c(c+1)) and W2 da/(a(c+1)(ac+a-c)) = dlog(w/c) W1/(c(c+1)), dlog((w-c)/w) W2/(c(c+1)) (sign included). No boundary terms:
+  W1(oo)=0, and log(w/c), log|1-c/w| vanish where W1, W2 do not. Integrand: -1/(c(c+1)) [log(w/c) dW1 + log|1-c/w| dW2], weight 3 with simple poles.
+- The Q2 dependence is EXACTLY T = Li2(1-zeta) * Lam,  zeta=(a+1)(c+1)(a+c)/(ac+a+c),
+  Lam = -1/(c(c+1)) [ (1/a + 1/(a+c)) log(w/c) + (2/a + (c+1)/(ac+c^2+a)) log|1-c/w| ]   (coefficients n_g read off the words, DERIVED).
+- Counterterm S = Li2(1-(1+a+c)) * Lam = Li2(-(a+c)) * Lam. zeta = 1+a+c - ac/(ac+a+c), so zeta - (1+a+c) -> 0 on every divergent ray of the quadrant:
+  T-S is absolutely convergent (numerical power counting over all rays with entries -3..3: no slope < 0.5, `c4.py`).
+- R = (integrand) - T + S: all letters linear in w; w first: 1140 -> 109 terms (one-variable letters c, c+-1, c+2, 2c+1, c^2-c-1, c^2+3c+1; prefactors 1/c, 1/(c+1)).
+  T-S: chart a=l, c=l t, t split by the sign on the ACTUAL range (t<1: t=g/(1+g); t>1: t=(1+g)/g); l first: 322 -> 495 and 322 -> 538 terms
+  (letters g, g+-1, g+2, 2g+1, 3g+1, 3g+2, g^2-g-1, g^2+3g+1, 3g^2+3g+1).
+- All end-log coefficients of the three final one-variable integrals are ZERO (exact): no regulator is used anywhere. Pieces: R = -7.5973693831934498810,
+  T-S (t<1) = 6.0187901108875344484, T-S (t>1) = -0.7814746577162671984.
+- Checks of the one-step functions against quadrature without the engine (`c4.py`, `c5.py`): T-S after l at t=0.6 and 1.8: 0.217767235655178863, -0.478917924446941961 (18 digits);
+  R after w at c=0.4, 1.7: engine -3.9900487577470, -0.7006559549030; quadrature of G - (T-S) -3.9900487573, -0.7006559548 (10 digits, limited by the nested b quadrature, step h=0.08).
+- Closed form: NOT identified (PSLQ against small bases with zeta5, zeta2 zeta3, level-3 Clausen values and golden-ratio polylogarithms finds nothing).
+  The final letters carry golden-ratio and sixth-root constants; they must cancel against I1, since int I1 + 2 int B3 is the target.
+- Lean cost of B3: 3 steps of at most 1,140 terms, then three one-variable integrals of 109, 495, 538 terms; one by-parts step in a (one dimension);
+  NEW: constants with letters c^2-c-1, c^2+3c+1, 3g^2+3g+1 (golden ratio, cube roots of unity), unless the final sum is first reduced.
+
+## 4. Gluing for version 2: what is needed (not done)
+Pieces: (i) a_0 (needs t NOT first: chart ut order u,p,t,q, or x order u,p,q,t); (ii) the rational rest of the other ten letters (t first, plain chart);
+(iii) R1 Z1 + R2 Z2 (t first, a1f's chart, regions A, B); (iv) B3. Each of (i)-(iii) diverges logarithmically (Z1 alone: 57 rays with entries in -2..2, `z2.py`).
+- (i) against (ii): same chart up to fibre scalings, so the swap lemma (v1 `swap.py`) and a rescaling lemma (FP of int du/u under u -> s u changes by sum_k c_k log^(k+1) s/(k+1)) suffice. Computable.
+- (iii) against (ii): the charts are not monomially related (c = (u+1)/(u+p+q+1)); the regulator difference is spread over the faces of the 3-dim fan (all divergent rays above).
+  No exact formula yet. The clean alternative is a counterterm G_i of weight 2 with letters linear in BOTH charts and Z_i - G_i -> 0 on every divergent ray
+  (on each ray z_i tends to a product of linear letters, 0 or 1, so G_i exists ray by ray; a global G_i is not constructed). That is a1f's "no regulated pieces" task.
+So version 2 has NO total yet. Version 1 (ROUTE-v1.md) stays the only complete derivation.
+
+## 5. Lean plan (for version 1, the only complete one; version 2 sizes for comparison)
+Basis of the estimates: I7 took 18 files, 3,054 lines for three integration steps of at most 256 terms; a 256 -> 112 term step costs 35 s and 5.2 GB in the kernel.
+That is about 5 lines per term of the input to a step. Term = (rational prefactor, word, coefficient) in the engine; mword objects were not counted.
+| step | library theorem | terms in -> out | check |
+| --- | --- | --- | --- |
+| input = J3 on each chart | new: chart lemma (change of variables, the J3 table) | A 30; B> 293, B< 328 | ring identity |
+| A: u,p,q,t | MwordFamily.expand_eq, MwordSum.integral, mwordInf_hasDerivAt per step | 30 -> 199 -> 130 -> 44 | small |
+| S1, S2 (swap t,p and t,q) | NEW: swap lemma for regularized iterated integrals (one mixed ray each) | 17, 1 | small |
+| B>, B<: t, u, s | same; the u step needs the PV pole u=p/q (NEW: principal-value step) | 293 -> 7,833 -> 7,483 -> 1,047; 328 -> 6,959 -> 8,306 -> 778 | 30x the I7 step: must be cut into ~30 chunks of 256 |
+| corrections E1', C3, C4', C6' | NEW: cut-off change lemma (edge coefficients, MwordFamily.limit_reg) | 75, 18, 36, 162 words | small |
+| last 1-dim integrals | mword_integral, hpl_eq_mwordK | 44 + 17 + 18 + 36 + 865 + 1,047 + 778 + 75 | |
+Constants Lean needs: MZVs on letters {0,-1} up to weight 5 (the library has weight 4), alternating sums with letters {0,1,-1} up to weight 5 (Li4(1/2), Li5(1/2), log 2: they cancel),
+and ONE unproved relation: B> + B< + E1' + C6' = -63/4 z5 + 6 z2 z3 over 555 words with letters {0,1,-1,1+y^2} (true to 40 digits; shuffle, inversion, y -> y^2 and the alternating
+table do not prove it). No golden-ratio constants.
+Estimate: about 36,000 terms in all, 5 lines per term: about 180,000 lines, of which 165,000 for the two B charts. The kernel memory of the B steps is the real limit.
+Version 2 (if the gluing of section 4 is found): ten letters 38 -> 470 -> 531 -> 40 (a1f), Z part 25 -> 334 -> 95 and 34 -> 799 -> 171, so about 2,500 terms plus B3 and the gluing:
+about 15,000 lines, steps all below 1,000 terms (4 chunks at most). New constants then: letters e^2+e+1 (sixth roots of unity) at weight <= 4 in region B.
