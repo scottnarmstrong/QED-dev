@@ -5,9 +5,10 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ChainProof.SetELetterMass
-public import QED.ChainProof.SetELetF3bBE
-public import QED.ThreeLoopE.SetEF3iCCert
+public import QED.ChainProof.SetELetF3iCSplit
+public import QED.ChainProof.SetELetF3ad
+public import QED.ThreeLoopE.SetECrossLink
+import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -17,33 +18,27 @@ import Mathlib.Tactic.Ring
 The term `6` of the data of f3i (four times the density): the soft photon `0` with the line `3`,
 and the crossed two-loop block of the photons `1, 2` with the lines `4, 5, 6` on the mass shell.
 
-* `letter_C`: its value is `16 (d - 1) (d - 2) eikFix` times the value `massTwo mom valueP` of the
-  bare term of the two-loop function `a₂`.
-* `bare_a2a`: that value is the electron integral of the term `0` of the data of `a₂` in the
-  family f2a.
+* `bare_a2a`: the block with the numerator `valueP` is the electron integral of the term `0` of the
+  data of `a₂` in the family f2a, so its value is `8 crossFix`.
+* `letter_C`: the value of the letter is `128 (d - 1) (d - 2) eikFix crossFix`.
 -/
 
 @[expose] public section
 
 open MeasureTheory
 open QED.DimReg.DilVal QED.ThreeLoopE J2aFix Engine OneBlock OneLetter
+open GaussLetter (crossFix)
 
 namespace QED.ChainProof.SetECrossMaj.F3i
 
 open SetEF3i.LetC
 
-/-- The atoms of the data in the symbols: `1 / V`, `x₃ / V`, and `R₀₀, R₁₁, S₁, S₀, R₀₁`. -/
-def cR : List (ℕ × CPoly) :=
-  [(21, CPoly.var 8), (22, [([0, 0, 0, 0, 1, 0, 0, 0, 1], 1)]), (25, CPoly.var 9),
-    (27, CPoly.var 10), (37, CPoly.var 11), (36, CPoly.var 12), (26, CPoly.smul (-1) (CPoly.var 13))]
+theorem cE_red : combOk (massTab 1) massBasis₁ [[([], -2)]] cE [([], 1)]
+    [(0, [([0, 0, 0, 1], 1)])] [] = true := by decide +kernel
 
-theorem c_check : (massSplit ⟨0, [3], true⟩ 1 2 4 mom [4, 5, 6] [[0], [1]] cR F3b.beE dataP).check
-    SetEF3i.R.data (SetEF3i.R.data.terms.getD 6 ⟨0, [], []⟩) = true := by decide +kernel
-
-/-- **Control**: with one changed coefficient the check fails. -/
-theorem c_control : (massSplit ⟨0, [3], true⟩ 1 2 4 mom [4, 5, 6] [[0], [1]] cR
-    (([], 1) :: F3b.beE) dataP).check
-    SetEF3i.R.data (SetEF3i.R.data.terms.getD 6 ⟨0, [], []⟩) = false := by decide +kernel
+theorem cE_val {d b : ℝ} (h4 : 4 < d) (hb : 0 < b) : oneVal true 1 d b cE = -2 * eikFix d b := by
+  rw [mass_one h4 hb cE_red (by simp [CPoly.eval, Mono.eval])]
+  simp [CPoly.eval, Mono.eval, massVals]
 
 theorem mom_pos : ∀ k ∈ mom, 0 ≤ k.1 ∧ 0 ≤ k.2 ∧ 0 < k.1 + k.2 := by decide
 
@@ -61,16 +56,6 @@ theorem massVal_dataP {d a b : ℝ} (hd : 4 < d) (ha : 0 < a) (hb : 0 < b) :
   push_cast
   ring
 
-/-- **The letter `C` of f3i.** -/
-theorem letter_C : LetterEq (q := 4) (dataLetter (1 / 2 : ℝ) SetEF3i.R.data 6)
-    [.two (fun d => 16 * (d - 1) * (d - 2)) (cx eikFix) (massTwo mom valueP)] :=
-  letterEq_mass 1 (m := true) (ks := [3]) c_check (by decide +kernel) (by decide) rfl (by decide)
-    (by decide) mom_pos (fun d a b h4 ha hb => massVal_dataP h4 ha hb) fun d b h4 hb => by
-      have h := mass_one h4 hb F3b.be_E (by simp [CPoly.eval, Mono.eval])
-      rw [show [3].length = 1 from rfl, h]
-      simp [CPoly.eval, Mono.eval, massVals]
-      ring
-
 /-- The atoms of the data of `a₂` in the symbols of the block. -/
 def aR : List (ℕ × CPoly) :=
   [(4, CPoly.var 6), (2, CPoly.var 7), (1, CPoly.var 8), (0, CPoly.var 9),
@@ -81,8 +66,33 @@ theorem bare_a2a {d : ℝ} (hd : 0 < d) {a : Fin 2 → ℝ} (ha : ∀ i, 0 < a i
     IntegrableOn (fun y : Fin 3 → ℝ => ThmR.A2a.data.letter (ThmR.A2a.data.tm 0) d
       (Fin.append a y)) (orth _) ∧
     ∫ y in orth (Fin 3), ThmR.A2a.data.letter (ThmR.A2a.data.tm 0) d (Fin.append a y) =
-      massTwo mom valueP d (a 0) (a 1) :=
+      (massVal mom valueP d (a 0) (a 1) : ℝ) :=
   letter_mass (q := mom) (ls := [2, 3, 4]) (reps := aR) (by decide +kernel) rfl (by decide)
     (by decide) mom_pos hd ha
+
+/-- The block with the numerator `valueP` in the notation of the letters of f3a. -/
+theorem massVal_valueP {d a b : ℝ} (hd : 0 < d) (ha : 0 < a) (hb : 0 < b) :
+    massVal mom valueP d a b = 8 * crossFix d a b := by
+  have hp : ∀ i : Fin 2, 0 < ![a, b] i := by
+    intro i; fin_cases i <;> simpa
+  have h := (bare_a2a hd hp).2.symm.trans (GaussLetter.crossFix_eq hd.le hp).2
+  exact Complex.ofReal_injective h
+
+/-- **The letter `C` of f3i.** -/
+theorem letter_C : LetterEq (q := 4) (dataLetter (fun _ => 1 / 2) SetEF3i.R.data 6)
+    [.two (fun d => 128 * (d - 1) * (d - 2)) (cx eikFix) (cx₂ crossFix)] := by
+  have h := letterEq_mass (w := fun _ => 1 / 2) (fun _ => 1 / 2) (fun d => by push_cast; ring)
+    1 (m := true) (ks := [3]) c_check (by decide +kernel) (by decide) rfl (by decide)
+    (by decide) mom_pos (V := valueP) (fun d a b h4 ha hb => massVal_dataP h4 ha hb)
+    (c := fun d => 16 * (d - 1) * (d - 2)) (f := eikFix) fun d b h4 hb => by
+      rw [show [3].length = 1 from rfl, cE_val h4 hb]
+      simp only [Bool.cond_true]
+      push_cast
+      ring
+  exact h.congr_val fun d a h4 ha => by
+    simp only [lsum, LVal.val, List.map_cons, List.map_nil, List.sum_singleton, massTwo, cx₂,
+      Complex.ofReal_re, massVal_valueP (by linarith : 0 < d) (ha 1) (ha 2)]
+    push_cast
+    ring
 
 end QED.ChainProof.SetECrossMaj.F3i

@@ -8,6 +8,7 @@ module
 public import QED.ChainProof.SetELetterSplit
 public import QED.ThreeLoopE.SetEMassFac
 public import QED.ThreeLoopE.SetEEnginePack
+import QED.ChainProof.SetECrossDeduce
 import Mathlib.Data.List.GetD
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
@@ -50,6 +51,14 @@ theorem massVal_cert {q : List (ℤ × ℤ)} {C : LetterCert} {p : Pack.Par}
   (LetterCert.packedCheck_sound p _ C
     (massTwoBlock q a b (d / 2) ha hb (by linarith) hq) h x₀ hx hD).2
 
+/-- `LetterEq` with another form of the value. -/
+theorem LetterEq.congr_val {q : ℕ} {T : ℂ → (Fin (3 + q) → ℝ) → ℂ} {L L' : List LVal}
+    (h : LetterEq T L) (e : ∀ (d : ℝ) (a : Fin 3 → ℝ), 4 < d → (∀ i, 0 < a i) →
+      lsum L d a = lsum L' d a) : LetterEq T L' := by
+  refine ⟨h.1, h.2.mono₂ (phAll_of (P := fun d a => photonSym (lsum L d) a =
+    photonSym (lsum L' d) a) fun d h4 _ a ha => ?_) fun d a _ k k' => k.trans k'⟩
+  exact photonSym_congr fun s => e d _ h4 fun i => ha _
+
 /-- The split into a one-loop block and a massive two-loop block with the photons `j`, `k`. -/
 def massSplit (B : OneLetter.Blk) (j k n : ℕ) (q : List (ℤ × ℤ)) (ls : List ℕ)
     (ex : List (List ℕ)) (reps : List (ℕ × CPoly)) (P Q : CPoly) : Split :=
@@ -64,7 +73,8 @@ theorem usesOnly_of_check {C : Split} {D : ThmR.Data} {X : ThmR.Term} (h : C.che
 
 /-- **`LetterEq` for a letter with a massive two-loop block.** The one-loop block has the photon
 `t 0`; it is massive for `m = true`, and else sharp with the damping of its photon. -/
-theorem letterEq_mass {w : ℝ} {D : ThmR.Data} {r : ℕ} (t : Equiv.Perm (Fin 3)) {m : Bool} {n : ℕ}
+theorem letterEq_mass {w : ℂ → ℂ} (v : ℝ → ℝ) (hw : ∀ d : ℝ, w d = v d) {D : ThmR.Data} {r : ℕ}
+    (t : Equiv.Perm (Fin 3)) {m : Bool} {n : ℕ}
     {q : List (ℤ × ℤ)} {ks ls : List ℕ} {ex : List (List ℕ)} {reps : List (ℕ × CPoly)}
     {P Q V : CPoly}
     (h : (massSplit ⟨t 0, ks, m⟩ (t 1) (t 2) n q ls ex reps P Q).check D
@@ -76,10 +86,10 @@ theorem letterEq_mass {w : ℝ} {D : ThmR.Data} {r : ℕ} (t : Equiv.Perm (Fin 3
     (hq : ∀ k ∈ q, 0 ≤ k.1 ∧ 0 ≤ k.2 ∧ 0 < k.1 + k.2) {κ : ℝ → ℝ}
     (hQ : ∀ d a b : ℝ, 4 < d → 0 < a → 0 < b → massVal q Q d a b = κ d * massVal q V d a b)
     {c : ℂ → ℂ} {f : ℝ → ℝ → ℝ}
-    (hP : ∀ d b : ℝ, 4 < d → 0 < b → ((w * ((bif m then 1 else Real.exp (-b)) *
+    (hP : ∀ d b : ℝ, 4 < d → 0 < b → ((v d * ((bif m then 1 else Real.exp (-b)) *
       (OneLetter.oneVal m ks.length d b P * κ d)) : ℝ) : ℂ) = c d * f d b) :
     LetterEq (q := n) (dataLetter w D r) [.two c (cx f) (massTwo q V)] := by
-  refine letterEq_split t (fun _ => w) (fun _ _ _ => rfl) h hc
+  refine letterEq_split t w (fun _ _ _ => rfl) h hc
     (fun d a => [[OneLetter.oneVal m ks.length d (a (t 0)) P,
       massVal q Q d (a (t 1)) (a (t 2))]]) (fun d h4 _ a ha => ?_) fun d h4 _ a ha => ?_
   · refine .cons (fun b => ?_) .nil
@@ -97,7 +107,7 @@ theorem letterEq_mass {w : ℝ} {D : ThmR.Data} {r : ℕ} (t : Equiv.Perm (Fin 3
         bif m then 1 else Real.exp (-(a (t 0))) := by
       cases m <;> simp [OneLetter.ph]
     have e := hP d (a (t 0)) h4 (ha _)
-    rw [hs, List.map_cons, List.map_nil, List.sum_singleton]
+    rw [hw, hs, List.map_cons, List.map_nil, List.sum_singleton]
     change _ * ((_ * ∏ b : Fin 2, _ : ℝ) : ℂ) = _
     rw [Fin.prod_univ_two, lsum, List.map_cons, List.map_nil, List.sum_singleton]
     simp only [LVal.val, cx, massTwo, Complex.ofReal_re, Function.comp_apply]
