@@ -21,7 +21,7 @@ The proof shows that the eleven letters are all terms of `jSharp` besides the un
 A letter carries its sign in `jSharp` and not the weight `1 / 4` of the family.
 -/
 
-public section
+@[expose] public section
 
 open MeasureTheory Set
 open QED.DimReg.DilVal QED.ThreeLoopE QED.ThreeLoopE.SetEF3j
@@ -69,7 +69,7 @@ theorem famJ_of_letters {W : LetterVals} {P A PA C PC AC PAC D AD CD ACD : List 
   simpa using h
 
 /-- The value of the letter `C`. -/
-@[expose] noncomputable def F3j.jValC : List LVal :=
+noncomputable def F3j.jValC : List LVal :=
   [.two (fun d => 32 * (d - 1) * (d - 2)) (cx J2aFix.eikFix) F3j.a2bBare]
 
 /-- The value of the letter `D`. -/
