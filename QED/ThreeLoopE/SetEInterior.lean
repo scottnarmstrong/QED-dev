@@ -191,9 +191,11 @@ end SetEInterior
 `(e² / (16 π²))³ (4 π) ^ (3 (2 - d / 2))`, and `64 π⁶ / e⁶` times `(e² / (16 π²))³` is `1 / 64`.
 
 For one and two loops the factor `e² / (2 π)⁴` per loop is in Lean (`linkOneK`, `linkTwoK` of
-`QED.ChainProof.SetECtNumLink`, with `I` per loop from the contour). The value for three loops is an
-offline derivation (`docs/campaign/SETE-NORMALIZATION.md`). **It is not verified in
-Lean**, and the theorems of this file do not depend on it. -/
+`QED.ChainProof.SetECtNumLink`, with `I` per loop from the contour). For three loops, the value at
+`d = 4` is in Lean: `familyDiagLink_aSetE` (`QED.ChainProof.SetEThreeLinks`) gives the values of the
+diagrams of the ten families with the factor `setEConst 4`. Only `d = 4` matters for the
+normalization. For other `d` the factor is an offline derivation
+(`docs/campaign/SETE-NORMALIZATION.md`); the theorems of this file do not depend on it. -/
 noncomputable def setEConst (d : ℂ) : ℂ :=
   ((4 * Real.pi : ℝ) : ℂ) ^ (3 * (2 - d / 2)) / (512 * (d - 1) * (d - 2))
 
