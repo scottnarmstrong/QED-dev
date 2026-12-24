@@ -315,8 +315,11 @@ theorem FamEq.of_letters {q : ℕ} {c : ℂ → ℂ} {f B : ℂ → (Fin (3 + q)
   ring
 
 /-- The term with the number `k` of the data of Theorem R, with the powers of the parameters. -/
-noncomputable def dterm (S : ThmR.Data) {n : ℕ} (k : ℕ) (d : ℂ) (α : Fin n → ℝ) : ℂ :=
+@[expose] noncomputable def dterm (S : ThmR.Data) {n : ℕ} (k : ℕ) (d : ℂ) (α : Fin n → ℝ) : ℂ :=
   (∏ i : Fin n, (α i : ℂ) ^ (S.nu.getD i 0 - 1)) * S.tval (S.tm k) d (ThmR.ext α)
+
+theorem dterm_eq (S : ThmR.Data) {n : ℕ} (k : ℕ) (d : ℂ) (α : Fin n → ℝ) : dterm S k d α =
+    (∏ i : Fin n, (α i : ℂ) ^ (S.nu.getD i 0 - 1)) * S.tval (S.tm k) d (ThmR.ext α) := rfl
 
 /-- The density is the sum of its terms. -/
 theorem dens_eq_sum (S : ThmR.Data) {n : ℕ} (d : ℂ) (α : Fin n → ℝ) :
