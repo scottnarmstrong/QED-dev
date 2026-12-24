@@ -18,11 +18,13 @@ open QED.Polylog
 namespace QED.ThreeLoopE
 
 theorem i7Fib_checkLow :
-    (i7FibTabLow.okInput i7FibInLow && MwordSum.equal (i7FibTabLow.expand i7FibInLow) i7FibOutLow) = true := by
+    (i7FibTabLow.okInput i7FibInLow &&
+      MwordSum.equal (i7FibTabLow.expand i7FibInLow) i7FibOutLow) = true := by
   decide +kernel
 
 theorem i7Fib_checkHigh :
-    (i7FibTabHigh.okInput i7FibInHigh && MwordSum.equal (i7FibTabHigh.expand i7FibInHigh) i7FibOutHigh) = true := by
+    (i7FibTabHigh.okInput i7FibInHigh &&
+      MwordSum.equal (i7FibTabHigh.expand i7FibInHigh) i7FibOutHigh) = true := by
   decide +kernel
 
 theorem i7Fib_tabHigh_ok : i7FibTabHigh.ok = true := by decide +kernel

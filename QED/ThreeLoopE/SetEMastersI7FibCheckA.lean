@@ -18,7 +18,8 @@ open QED.Polylog
 namespace QED.ThreeLoopE
 
 theorem i7Fib_checkA :
-    (i7FibTabA.okInput i7FibInA && MwordSum.equal (i7FibTabA.expand i7FibInA) i7FibOutA) = true := by
+    (i7FibTabA.okInput i7FibInA &&
+      MwordSum.equal (i7FibTabA.expand i7FibInA) i7FibOutA) = true := by
   decide +kernel
 
 theorem i7Fib_tabA_ok : i7FibTabA.ok = true := by decide +kernel

@@ -26,10 +26,11 @@ def i7FibScale (p : List ℤ) (F : MwordTable.Input) : MwordTable.Input :=
   F.map fun q => (MwordSum.polyMul p q.1, q.2)
 
 /-- Rename the letters of a sum after an integration. The new pole `r` and the letters of the
-word in the current variable are renamed by `τ`, the letters of the constants by `σ`. -/
+word in the current variable are renamed by `τ`, the letters of the constants by `σ`. Letters
+outside the lists go to letter `1`, which has value `1` in every table. -/
 def i7FibLift (τ σ : List ℕ) (r : ℕ) (G : MwordSum) : MwordTable.Input :=
-  G.map fun p => (p.2, ((r :: p.1.headD []).map fun i => τ.getD i 0) ::
-    p.1.tail.map fun w => w.map fun i => σ.getD i 0, [])
+  G.map fun p => (p.2, ((r :: p.1.headD []).map fun i => τ.getD i 1) ::
+    p.1.tail.map fun w => w.map fun i => σ.getD i 1, [])
 
 /-- Reverse linear coefficients, for the substitution `s = 1 / t`. -/
 def i7FibRev (G : MwordSum) : MwordSum := G.map fun p => (p.1, [p.2.getD 1 0, p.2.getD 0 0])
