@@ -3432,7 +3432,8 @@ in force except as made precise here.
    denominators and exponentials: T_DC := T_C(T_D N). The product of the two leading coefficients is not allowed:
    it leaves a logarithm in f3h and in the two-loop F1 function.
 5. **Releases** (author approval, 2026-12-24, on `he6`). f3d is released as the first of the eight families, and
-   its cost is reported before others start. The bound of f3c is to be adapted to sharp damping. f3a, f3b/f3e,
+   its cost is reported before others start. The bound of f3c is to be adapted to sharp damping. So is the bound of f3j,
+   after an independent check of its new definition (author approval, 2026-12-24). f3a, f3b/f3e,
    f3g, f3h, f3i stay on hold until the numerical test of the finite parts, the audit of the rewritten soft-term
    proof, the scan of the two-loop F1 function and the final family statement are done. f3f, the mirror image of
    f3d, waits for the cost report.
