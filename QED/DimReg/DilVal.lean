@@ -319,4 +319,158 @@ theorem sum_val_eq_integral {β : Type*} {s : Finset β} {ρ : β → (ι → �
     ∑ k ∈ s, c k * v k = ∫ a in orth ι, ∑ k ∈ s, c k * ρ k a :=
   (HasVal.finset_sum s fun k hk => (h k hk).const_mul (c k)).unique (.of_integrableOn hL)
 
+/-! ### Renaming, products and partial integration -/
+
+section Sum
+
+variable {P Q E : Type*} [Fintype P] [Fintype Q] [Fintype E]
+
+namespace HasVal
+
+theorem comp_equiv (e : ι ≃ κ) {g : (ι → ℝ) → ℂ} {v : ℂ} (h : HasVal g v) :
+    HasVal (fun y : κ → ℝ => g (y ∘ e)) v := by
+  obtain ⟨A, hA, hv⟩ := h
+  let f : Dil ι → Dil κ := fun p => ⟨p.μ ∘ e.symm, p.t, p.c, p.pos, p.ne_one⟩
+  have happ : ∀ A : List (Dil ι),
+      app (A.map f) (fun y : κ → ℝ => g (y ∘ e)) = fun y => app A g (y ∘ e) := fun A => by
+    induction A with
+    | nil => rfl
+    | cons p A ih =>
+      funext y
+      simp only [List.map_cons, app, ih, dil]
+      simp only [f, Function.comp_def, Equiv.symm_apply_apply, Equiv.sum_comp e.symm p.μ]
+  have hm := (volume_measurePreserving_piCongrLeft (fun _ : κ => ℝ) e).symm
+  have hs : (MeasurableEquiv.piCongrLeft (fun _ : κ => ℝ) e).symm ⁻¹' orth ι = orth κ := by
+    ext y
+    rw [mem_preimage, mem_orth, mem_orth]
+    exact e.forall_congr_right (q := fun j => 0 < y j)
+  have hm' := hm.restrict_preimage_emb (MeasurableEquiv.measurableEmbedding _) (orth ι)
+  rw [hs] at hm'
+  refine ⟨A.map f, ?_, ?_⟩
+  · rw [happ]
+    exact (hm'.integrable_comp_emb (MeasurableEquiv.measurableEmbedding _)).2 hA
+  · rw [happ, show fac (A.map f) = fac A by simp [fac, f, Function.comp_def], ← hv]
+    exact hm'.integral_comp (MeasurableEquiv.measurableEmbedding _) (app A g)
+
+end HasVal
+
+theorem measurePreserving_sum : MeasurePreserving
+    (MeasurableEquiv.sumPiEquivProdPi fun _ : P ⊕ E => ℝ).symm
+    ((volume.restrict (orth P)).prod (volume.restrict (orth E)))
+    (volume.restrict (orth (P ⊕ E))) := by
+  have h := (volume_measurePreserving_sumPiEquivProdPi_symm fun _ : P ⊕ E => ℝ
+    ).restrict_preimage_emb (MeasurableEquiv.measurableEmbedding _) (orth (P ⊕ E))
+  have hs : (MeasurableEquiv.sumPiEquivProdPi fun _ : P ⊕ E => ℝ).symm ⁻¹' orth (P ⊕ E) =
+      orth P ×ˢ orth E := by
+    ext p
+    simp only [mem_preimage, mem_orth, mem_prod, Sum.forall]
+    rfl
+  rwa [hs, Measure.volume_eq_prod, ← Measure.prod_restrict] at h
+
+omit [Fintype P] [Fintype E] in
+theorem sumPiEquivProdPi_symm_apply (p : (P → ℝ) × (E → ℝ)) :
+    (MeasurableEquiv.sumPiEquivProdPi fun _ : P ⊕ E => ℝ).symm p = Sum.elim p.1 p.2 := by
+  funext i
+  cases i <;> rfl
+
+theorem integrableOn_sum {f : (P ⊕ E → ℝ) → ℂ} : IntegrableOn f (orth (P ⊕ E)) ↔
+    Integrable (fun p : (P → ℝ) × (E → ℝ) => f (Sum.elim p.1 p.2))
+      ((volume.restrict (orth P)).prod (volume.restrict (orth E))) := by
+  simp only [← sumPiEquivProdPi_symm_apply]
+  exact (measurePreserving_sum.integrable_comp_emb (MeasurableEquiv.measurableEmbedding _)).symm
+
+theorem integral_sum (f : (P ⊕ E → ℝ) → ℂ) : ∫ x in orth (P ⊕ E), f x =
+    ∫ p, f (Sum.elim p.1 p.2) ∂(volume.restrict (orth P)).prod (volume.restrict (orth E)) := by
+  simp only [← sumPiEquivProdPi_symm_apply]
+  exact (measurePreserving_sum.integral_comp (MeasurableEquiv.measurableEmbedding _) f).symm
+
+/-- The operators on the partial integral. -/
+theorem app_proj {g : (P ⊕ E → ℝ) → ℂ}
+    (hi : ∀ a ∈ orth P, IntegrableOn (fun y => g (Sum.elim a y)) (orth E))
+    (A : List (Dil (P ⊕ E))) : ∀ a ∈ orth P,
+      IntegrableOn (fun y => app A g (Sum.elim a y)) (orth E) ∧
+        app (A.map fun p => ⟨p.μ ∘ Sum.inl, p.t, p.c, p.pos, p.ne_one⟩)
+          (fun a => ∫ y in orth E, g (Sum.elim a y)) a =
+            ∫ y in orth E, app A g (Sum.elim a y) := by
+  induction A with
+  | nil => exact fun a ha => ⟨hi a ha, rfl⟩
+  | cons p A ih =>
+    intro a ha
+    obtain ⟨h1, h1'⟩ := ih a ha
+    obtain ⟨h2, h2'⟩ := ih _ ((scale_mem_orth (p.μ ∘ Sum.inl) p.pos).2 ha)
+    have ht : (p.t : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 p.pos.ne'
+    have he : ∀ y : E → ℝ, dil p.μ p.t (app A g) (Sum.elim a y) =
+        (p.t : ℂ) ^ (∑ i, p.μ (Sum.inl i)) * dil (p.μ ∘ Sum.inr) p.t (fun y => app A g
+          (Sum.elim (fun i => p.t ^ (p.μ ∘ Sum.inl) i * a i) y)) y := fun y => by
+      simp only [dil, Fintype.sum_sum_type, zpow_add₀ ht, mul_assoc, Function.comp_apply]
+      congr 3
+      funext i
+      cases i <;> rfl
+    have h3 := Integrable.const_mul (integrableOn_dil (p.μ ∘ Sum.inr) p.pos h2)
+      ((p.t : ℂ) ^ (∑ i, p.μ (Sum.inl i)))
+    have h4 := Integrable.const_mul h1 p.c
+    simp only [app, he, List.map_cons]
+    refine ⟨Integrable.sub h3 h4, ?_⟩
+    rw [integral_sub h3 h4, integral_const_mul, integral_const_mul, integral_dil _ p.pos, ← h1',
+      ← h2']
+    simp only [dil, Function.comp_apply]
+
+namespace HasVal
+
+/-- **Partial integration** keeps the value. -/
+theorem proj {g : (P ⊕ E → ℝ) → ℂ} {v : ℂ} (h : HasVal g v)
+    (hi : ∀ a ∈ orth P, IntegrableOn (fun y => g (Sum.elim a y)) (orth E)) :
+    HasVal (fun a => ∫ y in orth E, g (Sum.elim a y)) v := by
+  obtain ⟨A, hA, hv⟩ := h
+  rw [integrableOn_sum] at hA
+  rw [integral_sum, integral_prod _ hA] at hv
+  refine ⟨A.map fun p => ⟨p.μ ∘ Sum.inl, p.t, p.c, p.pos, p.ne_one⟩, ?_, ?_⟩
+  · exact IntegrableOn.congr_fun hA.integral_prod_left
+      (fun a ha => (app_proj hi A a ha).2.symm) measurableSet_orth
+  · rw [setIntegral_congr_fun measurableSet_orth fun a ha => (app_proj hi A a ha).2, hv]
+    simp [fac, Function.comp_def]
+
+/-- **The value of a product** in separate variables. -/
+theorem prod {f : (P → ℝ) → ℂ} {g : (Q → ℝ) → ℂ} {v w : ℂ} (h : HasVal f v) (h' : HasVal g w) :
+    HasVal (fun x : P ⊕ Q → ℝ => f (x ∘ Sum.inl) * g (x ∘ Sum.inr)) (v * w) := by
+  obtain ⟨A, hA, hv⟩ := h
+  obtain ⟨B, hB, hw⟩ := h'
+  let l : Dil P → Dil (P ⊕ Q) := fun p => ⟨Sum.elim p.μ 0, p.t, p.c, p.pos, p.ne_one⟩
+  let r : Dil Q → Dil (P ⊕ Q) := fun p => ⟨Sum.elim 0 p.μ, p.t, p.c, p.pos, p.ne_one⟩
+  have hr : ∀ B : List (Dil Q), app (B.map r)
+      (fun x : P ⊕ Q → ℝ => f (x ∘ Sum.inl) * g (x ∘ Sum.inr)) =
+        fun x => f (x ∘ Sum.inl) * app B g (x ∘ Sum.inr) := fun B => by
+    induction B with
+    | nil => rfl
+    | cons p B ih =>
+      funext x
+      simp only [List.map_cons, app, ih, dil]
+      simp only [r, Function.comp_def, Fintype.sum_sum_type,
+        Sum.elim_inl, Sum.elim_inr, Pi.zero_apply, Finset.sum_const_zero, zpow_zero, one_mul,
+        zero_add]
+      ring
+  have hl : ∀ (h : (Q → ℝ) → ℂ) (A : List (Dil P)), app (A.map l)
+      (fun x : P ⊕ Q → ℝ => f (x ∘ Sum.inl) * h (x ∘ Sum.inr)) =
+        fun x => app A f (x ∘ Sum.inl) * h (x ∘ Sum.inr) := fun h A => by
+    induction A with
+    | nil => rfl
+    | cons p A ih =>
+      funext x
+      simp only [List.map_cons, app, ih, dil]
+      simp only [l, Function.comp_def, Fintype.sum_sum_type,
+        Sum.elim_inl, Sum.elim_inr, Pi.zero_apply, Finset.sum_const_zero, zpow_zero, one_mul,
+        add_zero]
+      ring
+  have hfac : fac (A.map l ++ B.map r) = fac A * fac B := by
+    rw [fac_append]
+    simp [fac, l, r, Function.comp_def]
+  refine ⟨A.map l ++ B.map r, ?_, ?_⟩ <;> rw [app_append, hr, hl]
+  · exact integrableOn_sum.2 (Integrable.mul_prod hA hB)
+  · rw [integral_sum, hfac]
+    exact (integral_prod_mul (app A f) (app B g)).trans (by rw [hv, hw]; ring)
+
+end HasVal
+
+end Sum
+
 end QED.DimReg.DilVal
