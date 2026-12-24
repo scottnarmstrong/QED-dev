@@ -28,10 +28,11 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   five groups. Four groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
   the chain of two one-loop bubbles (1 diagram), the vacuum-polarization insertion in the two-loop
   vertex (12 diagrams) and the light-by-light diagrams (6 diagrams). The diagrams without fermion
-  loops (50 diagrams) are about 26% done: their exact Lean statements are frozen, the five
-  companion goals are proved and sealed, and their master integrals and link back to the model are
-  in progress. Overall, about 71% of the estimated work is done
-  ([meter](#three-loop-effort-meter)).
+  loops (50 diagrams) are about 59% done: the exact Lean statements are frozen, all master
+  integrals but one (I1) are proved, and so are the limits of the diagrams; the last master
+  integral, the bounds of five of the ten diagram families, and the comparison with dimensional
+  regularisation are in progress (this work is on the branch `he6` and not yet merged into
+  `main`). Overall, about 84% of the estimated work is done ([meter](#three-loop-effort-meter)).
   <!-- HQ:tlstatus:end -->
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
@@ -88,16 +89,16 @@ worker-sessions spent and a range for what is left, and
 | Set (b) | 10 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (c) | 87 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (d) | 133 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Set (e) | 31 | 59–115 | 26% | 21–34% | `█████░░░░░░░░░░░░░░░` |
-| Model link and assembly | 17 | 32–70 | 25% | 20–35% | `█████░░░░░░░░░░░░░░░` |
-| **Total** | 331 | 91–185 | **71%** | 64–78% | `██████████████░░░░░░` |
+| Set (e) | 94 | 32–97 | 59% | 49–75% | `████████████░░░░░░░░` |
+| Model link and assembly | 38 | 9–22 | 71% | 63–81% | `██████████████░░░░░░` |
+| **Total** | 415 | 41–119 | **84%** | 78–91% | `█████████████████░░░` |
 
 Open items (remaining range, part, item):
 
-- 25–48 (Set (e)): masters: I17, I10 done; I6 conditional on its relation I6Rel (F(0), F'(0) proved); I3 lacks F'(0); I7 lacks F'(0) and its relation I7Rel; I4 and I1 open
-- 25–49 (Set (e)): analytic layer: generic layer, per-family data, identifications with the masters (plan 2026-12-02)
-- 9–18 (Set (e)): diagram expressions, projection, counterterms in d dims (plan 2026-12-02)
-- 32–70 (Model link and assembly): model link for set (e) and the total: generic layers landed; (e) ladder bridge and the reduction of (HE6) to a fixed-regulator link and its limit landed (route K, D-67); (H6) proved from (HD6) and (HE6); range is the earlier (e) 23-51 plus total 9-19, not re-estimated
+- 22–64 (Set (e)): masters: all proved except the value of I1 (stages 1, 2 and the first terms of the t integration are proved); also left: the link of I1 and I4 to family values
+- 8–27 (Set (e)): analytic layer: data, bridges and sharp densities of all ten families, and the bounds of f3a, f3c, f3d, f3f, f3j are proved; left: the bounds of f3b (f3e), f3g, f3h, f3i, and the link of the family integrals to the masters (first step proved)
+- 2–6 (Set (e)): diagram expressions, projection and counterterms: proved at d = 4; left: the d-dimensional numerators for the scheme comparison
+- 9–22 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (reviewed on paper, first Lean test running) and the seal audit
 <!-- HQ:threeloop:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters.

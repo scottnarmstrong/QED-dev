@@ -165,24 +165,24 @@
   },
   {
    "set": "e",
-   "item": "masters: I17, I10 done; I6 conditional on its relation I6Rel (F(0), F'(0) proved); I3 lacks F'(0); I7 lacks F'(0) and its relation I7Rel; I4 and I1 open",
-   "spent": 18,
-   "lo": 25,
-   "hi": 48
+   "item": "masters: all proved except the value of I1 (stages 1, 2 and the first terms of the t integration are proved); also left: the link of I1 and I4 to family values",
+   "spent": 38,
+   "lo": 22,
+   "hi": 64
   },
   {
    "set": "e",
-   "item": "analytic layer: generic layer, per-family data, identifications with the masters (plan 2026-12-02)",
-   "spent": 0,
-   "lo": 25,
-   "hi": 49
+   "item": "analytic layer: data, bridges and sharp densities of all ten families, and the bounds of f3a, f3c, f3d, f3f, f3j are proved; left: the bounds of f3b (f3e), f3g, f3h, f3i, and the link of the family integrals to the masters (first step proved)",
+   "spent": 30,
+   "lo": 8,
+   "hi": 27
   },
   {
    "set": "e",
-   "item": "diagram expressions, projection, counterterms in d dims (plan 2026-12-02)",
-   "spent": 0,
-   "lo": 9,
-   "hi": 18
+   "item": "diagram expressions, projection and counterterms: proved at d = 4; left: the d-dimensional numerators for the scheme comparison",
+   "spent": 13,
+   "lo": 2,
+   "hi": 6
   },
   {
    "set": "asm",
@@ -193,10 +193,10 @@
   },
   {
    "set": "asm",
-   "item": "model link for set (e) and the total: generic layers landed; (e) ladder bridge and the reduction of (HE6) to a fixed-regulator link and its limit landed (route K, D-67); (H6) proved from (HD6) and (HE6); range is the earlier (e) 23-51 plus total 9-19, not re-estimated",
-   "spent": 15,
-   "lo": 32,
-   "hi": 70
+   "item": "model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (reviewed on paper, first Lean test running) and the seal audit",
+   "spent": 36,
+   "lo": 9,
+   "hi": 22
   },
   {
    "set": "asm",
@@ -206,7 +206,7 @@
    "hi": 0
   }
  ],
- "note": "Effort-weighted estimate, not a milestone count. Each item has worker-sessions spent and a lo-hi range for the remaining effort; completion = spent / (spent + midpoint remaining). Estimates are judgements and change as work reveals scope.",
+ "note": "Effort-weighted estimate, not a milestone count. Each item has worker-sessions spent and a lo-hi range for the remaining effort; completion = spent / (spent + midpoint remaining). Estimates are judgements and change as work reveals scope. Set (e) and assembly re-estimated on 2026-12-24: spent = earlier entries plus one session per packet merged on he6 since 2026-12-23; remaining = current line estimates at about 1,000 hand-written lines per session, plus one session per 10,000 generated lines of I1. Paper work is not counted. The largest uncertainty is I1.",
  "sets": {
   "a": {
    "name": "the two-loop vacuum-polarization insertion",
@@ -233,7 +233,7 @@
   "e": {
    "name": "the diagrams without fermion loops",
    "diagrams": 50,
-   "note": ": their exact Lean statements are frozen, the five companion goals are proved and sealed, and their master integrals and link back to the model are in progress",
+   "note": ": the exact Lean statements are frozen, all master integrals but one (I1) are proved, and so are the limits of the diagrams; the last master integral, the bounds of five of the ten diagram families, and the comparison with dimensional regularisation are in progress (this work is on the branch `he6` and not yet merged into `main`)",
    "verb": "are"
   }
  }
