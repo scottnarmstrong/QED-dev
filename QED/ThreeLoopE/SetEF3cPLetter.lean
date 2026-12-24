@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.ThreeLoopE.SetEEngineLift
+public import QED.ThreeLoopE.SetELetterVertex
 public import QED.ThreeLoopE.SetEEngineSharp
 public import QED.ThreeLoopE.SetEF3cPBlock
 public import QED.ThreeLoopE.SetEF3cDefs
@@ -210,11 +211,11 @@ theorem f3cP_val {d : ℝ} (hd : 4 < d) (ha : 0 < a) (hb : 0 < b) :
   have hs : (pBlock ha hb).s₀ < d / 2 := by simp only [pBlock]; linarith
   set S := (pBlock ha hb).toEngine hs
   set D := xrBlock ha hb (d / 2)
-  set V1 := subst vNum fun i => t1 1 (ren i)
+  set V1 := CPoly.subst (fun i => t1 1 (ren i)) vNum
   have hD : ∀ x ∈ orth (Fin 4), 0 < S.w x := fun x hx => D.w_pos x hx
   have hP : ∀ x ∈ orth (Fin 4), V1.eval ((S.toD hD).pt x) = vNum.eval (D.pt x) := by
     intro x hx
-    rw [eval_subst]
+    rw [CPoly.eval_subst]
     refine eval_of_usesOnly (l := [4, 5, 6, 7]) (by decide) fun i hi => ?_
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
     rw [eval_t1, Int.cast_one, one_mul]
