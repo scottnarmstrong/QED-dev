@@ -1,0 +1,337 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.ThreeLoopE.SetEThmRFastTree
+import Mathlib.Data.List.GetD
+import QED.ThreeLoopE.SetEThmRVan
+
+/-!
+# A fast check of the cancellation on a ray
+
+`rayVF` replaces `rayV`. It reads the numerators of a class once: the order of every monomial is
+tested, and the monomials of order `0` go into a binary tree, which collects equal monomials.
+The tree is ordered by a hash, a hit is confirmed by equality of the exponents, and the soundness
+`rayV_of_rayVF` uses no property of the hash.
+-/
+
+@[expose] public section
+
+namespace QED.ThreeLoopE.ThmR.Fast
+
+/-! ### Definitions -/
+
+/-- A search tree of monomials with coefficient lists; `k` is the hash. -/
+inductive BT where
+  | nil
+  | nd (l : BT) (k : ℕ) (m : List ℕ) (c : List ℤ) (r : BT)
+
+/-- Apply `f` to a tree whose first constructor is evaluated. -/
+noncomputable def BT.strict {β : Type} (t : BT) (f : BT → β) : β :=
+  BT.rec (motive := fun _ => β) (f .nil) (fun l k m c r _ _ => f (.nd l k m c r)) t
+
+/-- Insert a monomial and collect. -/
+noncomputable def BT.ins (k : ℕ) (m : List ℕ) (c : List ℤ) (t : BT) : BT :=
+  BT.rec (motive := fun _ => BT) (.nd .nil k m c .nil) (fun l k' m' c' r il ir =>
+    Bool.rec
+      (Bool.rec (ir.strict fun u => .nd l k' m' c' u) (il.strict fun u => .nd u k' m' c' r)
+        (Nat.blt k k'))
+      (Bool.rec (ir.strict fun u => .nd l k' m' c' u) (.nd l k' m' (cadd c c') r)
+        (decide (m = m'))) (Nat.beq k k')) t
+
+/-- All coefficients vanish. -/
+noncomputable def BT.zero (t : BT) : Bool :=
+  BT.rec (motive := fun _ => Bool) true
+    (fun _ _ _ c _ a b => (c.all fun x => x == 0) && (a && b)) t
+
+/-- A hash of an exponent list. -/
+noncomputable def hs (m : List ℕ) : ℕ :=
+  Nat.mod (Nat.mul (List.rec (motive := fun _ => ℕ) 0 (fun a _ s => Nat.add a (Nat.mul 256 s)) m)
+    11400714819323198485) 2305843009213693951
+
+/-- Read a list of monomials of the term `X`: `none` if an order is below `-k`; the monomials of
+order `-k` are inserted. -/
+noncomputable def pass (S : Data) (r : Ray) (k : ℕ) (X : Term)
+    (l : List (List ℤ × List (ℕ × ℕ))) : BT → Option BT :=
+  List.rec (motive := fun _ => BT → Option BT) (fun t => some t) (fun q _ ih t =>
+    is (S.oM r X q.2 + k) fun o => Int.rec (motive := fun _ => Option BT)
+      (fun n => Nat.rec (motive := fun _ => Option BT)
+        (fc (symM r q.2) fun m => ns (hs m) fun h => (BT.ins h m q.1 t).strict ih)
+        (fun _ _ => ih t) n) (fun _ => none) o) l
+
+/-- The fast check of a class at order `-k`. -/
+noncomputable def classF (S : Data) (r : Ray) (k : ℕ) (c : List ℕ) : Bool :=
+  match c.foldl (fun t i => t.bind fun t => pass S r k (S.tm i) (S.tm i).num t) (some BT.nil) with
+  | none => false
+  | some .nil => true
+  | some t => (c.all fun i => S.sameExp r (S.tm i) (S.tm (c.headD 0))) && t.zero
+
+/-- **The fast check of (V) for one ray.** -/
+noncomputable def rayVF (S : Data) (r : Ray) : Bool :=
+  (r.rep.length == S.atoms.length) &&
+    ((List.range S.terms.length).all fun i => r.flat (S.tm i) || r.cls.any fun c => c.contains i) &&
+    S.repOK r 0 r.rep && r.cls.all (classF S r 0)
+
+/-! ### Collected coefficients -/
+
+/-- The coefficient of `d ^ k` at the monomial `m`, summed over a list. -/
+def cf (k : ℕ) (m : List ℕ) (l : List (List ℕ × List ℤ)) : ℤ :=
+  (l.map fun a => if a.1 = m then a.2.getD k 0 else 0).sum
+
+/-- The same for a tree. -/
+def BT.cf (k : ℕ) (m : List ℕ) : BT → ℤ
+  | .nil => 0
+  | .nd l _ m' c r => l.cf k m + (if m' = m then c.getD k 0 else 0) + r.cf k m
+
+theorem getD_cadd (a b : List ℤ) (k : ℕ) : (cadd a b).getD k 0 = a.getD k 0 + b.getD k 0 := by
+  induction a, b using cadd.induct generalizing k with
+  | case1 a m b v ih =>
+    cases k with
+    | zero => rfl
+    | succ k => exact ih k
+  | case2 v => simp [cadd]
+  | case3 m h => cases m <;> simp [cadd]
+
+theorem all_zero {c : List ℤ} : (c.all fun x => x == 0) = true ↔ ∀ k, c.getD k 0 = 0 := by
+  rw [List.all_eq_true]
+  refine ⟨fun h k => getD_prop (p := (· = 0)) (fun x hx => beq_iff_eq.1 (h x hx)) rfl k,
+    fun h x hx => ?_⟩
+  obtain ⟨k, hk, rfl⟩ := List.getElem_of_mem hx
+  rw [← List.getD_eq_getElem _ 0 hk, h k]; rfl
+
+theorem BT.strict_eq {β : Type} (t : BT) (f : BT → β) : t.strict f = f t := by cases t <;> rfl
+
+theorem BT.ins_nd (h : ℕ) (m : List ℕ) (c : List ℤ) (l r : BT) (h' : ℕ) (m' : List ℕ)
+    (c' : List ℤ) : (BT.nd l h' m' c' r).ins h m c = .nd (l.ins h m c) h' m' c' r ∨
+      (BT.nd l h' m' c' r).ins h m c = .nd l h' m' c' (r.ins h m c) ∨
+      m = m' ∧ (BT.nd l h' m' c' r).ins h m c = .nd l h' m' (cadd c c') r := by
+  have e : (BT.nd l h' m' c' r).ins h m c = Bool.rec (motive := fun _ => BT) (Bool.rec (motive := fun _ => BT)
+      ((r.ins h m c).strict fun u => .nd l h' m' c' u)
+      ((l.ins h m c).strict fun u => .nd u h' m' c' r) (Nat.blt h h'))
+    (Bool.rec (motive := fun _ => BT) ((r.ins h m c).strict fun u => .nd l h' m' c' u)
+      (.nd l h' m' (cadd c c') r) (decide (m = m'))) (Nat.beq h h') := rfl
+  rw [BT.strict_eq, BT.strict_eq] at e
+  rw [e]
+  cases Nat.beq h h'
+  · cases Nat.blt h h'
+    exacts [.inr (.inl rfl), .inl rfl]
+  · by_cases hm : m = m'
+    · exact .inr (.inr ⟨hm, by rw [decide_eq_true hm]⟩)
+    · exact .inr (.inl (by rw [decide_eq_false hm]))
+
+theorem BT.cf_ins (k : ℕ) (m₀ : List ℕ) (h : ℕ) (m : List ℕ) (c : List ℤ) (t : BT) :
+    (t.ins h m c).cf k m₀ = t.cf k m₀ + if m = m₀ then c.getD k 0 else 0 := by
+  induction t with
+  | nil => exact (add_zero _).trans rfl
+  | nd l h' m' c' r il ir =>
+    rcases BT.ins_nd h m c l r h' m' c' with e | e | ⟨rfl, e⟩ <;> rw [e] <;> simp only [BT.cf]
+    · rw [il]; ring
+    · rw [ir]; ring
+    · rw [getD_cadd]; split_ifs <;> ring
+
+theorem BT.ins_ne_nil (h : ℕ) (m : List ℕ) (c : List ℤ) (t : BT) : t.ins h m c ≠ .nil := by
+  cases t with
+  | nil => exact BT.noConfusion
+  | nd l h' m' c' r =>
+    rcases BT.ins_nd h m c l r h' m' c' with e | e | ⟨_, e⟩ <;> rw [e] <;> exact BT.noConfusion
+
+theorem BT.cf_zero {t : BT} (h : t.zero = true) (k : ℕ) (m : List ℕ) : t.cf k m = 0 := by
+  induction t with
+  | nil => rfl
+  | nd l _ m' c r il ir =>
+    change ((c.all fun x => x == 0) && (l.zero && r.zero)) = true at h
+    rw [Bool.and_eq_true, Bool.and_eq_true] at h
+    rw [BT.cf, il h.2.1, ir h.2.2, all_zero.1 h.1 k, ite_self, add_zero, add_zero]
+
+/-! ### The collected list of the landed check -/
+
+theorem cf_append (k : ℕ) (m : List ℕ) (l l' : List (List ℕ × List ℤ)) :
+    cf k m (l ++ l') = cf k m l + cf k m l' := by simp [cf]
+
+theorem cf_cons (k : ℕ) (m : List ℕ) (a : List ℕ × List ℤ) (l : List (List ℕ × List ℤ)) :
+    cf k m (a :: l) = (if a.1 = m then a.2.getD k 0 else 0) + cf k m l := by simp [cf]
+
+theorem ins_spec (m : List ℕ) (c : List ℤ) (l : List (List ℕ × List ℤ))
+    (hl : (l.map Prod.fst).Nodup) : ((ins cadd m c l).map Prod.fst).Nodup ∧
+      (∀ x ∈ (ins cadd m c l).map Prod.fst, x = m ∨ x ∈ l.map Prod.fst) ∧
+      ∀ k m₀, cf k m₀ (ins cadd m c l) = (if m = m₀ then c.getD k 0 else 0) + cf k m₀ l := by
+  induction l with
+  | nil => exact ⟨by simp [ins], by simp [ins], fun k m₀ => cf_cons k m₀ (m, c) []⟩
+  | cons a l ih =>
+    have e : ins cadd m c (a :: l) = if m = a.1 then (m, cadd c a.2) :: l else
+      fc (ins cadd m c l) fun u => a :: u := rfl
+    rw [List.map_cons, List.nodup_cons] at hl
+    obtain ⟨h1, h2, h3⟩ := ih hl.2
+    rw [e, fc_eq]
+    by_cases hm : m = a.1
+    · rw [ite_eq_left hm]
+      refine ⟨by rw [List.map_cons, List.nodup_cons, hm]; exact hl, fun x hx =>
+        (List.mem_cons.1 hx).imp id (List.mem_cons_of_mem _), fun k m₀ => ?_⟩
+      rw [cf_cons, cf_cons, getD_cadd, ← hm]; split_ifs <;> ring
+    · rw [ite_eq_right hm]
+      refine ⟨List.nodup_cons.2 ⟨fun h => ?_, h1⟩, fun x hx => ?_, fun k m₀ => ?_⟩
+      · exact (h2 _ h).elim (fun h => hm h.symm) hl.1
+      · rcases List.mem_cons.1 hx with h | h
+        · exact .inr (h ▸ List.mem_cons_self)
+        · exact (h2 _ h).imp id (List.mem_cons_of_mem _)
+      · rw [cf_cons, cf_cons, h3]; ring
+
+theorem colS_spec (l : List (List ℕ × List ℤ)) : ∀ t : List (List ℕ × List ℤ),
+    (t.map Prod.fst).Nodup → ((colS cadd l t).map Prod.fst).Nodup ∧
+      ∀ k m, cf k m (colS cadd l t) = cf k m l + cf k m t := by
+  induction l with
+  | nil => exact fun t ht => ⟨ht, fun k m => by simp [colS, cf]⟩
+  | cons a l ih =>
+    intro t ht
+    have e : colS cadd (a :: l) t = fc (ins cadd a.1 a.2 t) (colS cadd l) := rfl
+    obtain ⟨h1, -, h2⟩ := ins_spec a.1 a.2 t ht
+    rw [e, fc_eq]
+    exact ⟨(ih _ h1).1, fun k m => by rw [(ih _ h1).2, h2, cf_cons]; ring⟩
+
+theorem cf_nodup (k : ℕ) {a : List ℕ × List ℤ} {l : List (List ℕ × List ℤ)}
+    (hl : (l.map Prod.fst).Nodup) (ha : a ∈ l) : cf k a.1 l = a.2.getD k 0 := by
+  induction l with
+  | nil => cases ha
+  | cons b l ih =>
+    rw [List.map_cons, List.nodup_cons] at hl
+    have h0 : ∀ m ∉ l.map Prod.fst, cf k m l = 0 := fun m hm => List.sum_eq_zero fun x hx => by
+      obtain ⟨b, hb, rfl⟩ := List.mem_map.1 hx
+      have h : b.1 ≠ m := fun h => hm (h ▸ List.mem_map_of_mem hb)
+      exact ite_eq_right h
+    rw [cf_cons]
+    rcases List.mem_cons.1 ha with rfl | ha
+    · rw [ite_eq_left rfl, h0 _ hl.1, add_zero]
+    · have h : b.1 ≠ a.1 := fun h => hl.1 (h ▸ List.mem_map_of_mem ha)
+      rw [ite_eq_right h, zero_add, ih hl.2 ha]
+
+/-- **If all sums of coefficients vanish, then the landed check succeeds.** -/
+theorem vanC_of_cf {l : List (List ℕ × List ℤ)} (h : ∀ k m, cf k m l = 0) : vanC l = true := by
+  have hf : ∀ (p : List ℕ → Bool) k m, cf k m (l.filter fun a => p a.1) = 0 := fun p k m => by
+    have : cf k m (l.filter fun a => p a.1) = if p m then cf k m l else 0 := by
+      clear h
+      induction l with
+      | nil => simp [cf]
+      | cons a l ih =>
+        rw [List.filter_cons, cf_cons]
+        by_cases hm : a.1 = m
+        · subst hm; cases hp : p a.1 <;> simp [hp, cf_cons, ih]
+        · cases hp : p a.1 <;> simp [cf_cons, ih, hm]
+    rw [this, h, ite_self]
+  rw [vanC, colB, List.all_flatMap, List.all_eq_true]
+  refine fun j _ => List.all_eq_true.2 fun a ha => all_zero.2 fun k => ?_
+  obtain ⟨h1, h2⟩ := colS_spec _ [] List.nodup_nil
+  rw [← cf_nodup k h1 ha, h2, hf fun m => m.foldr (fun a s => a + 7 * s) 0 %
+    (l.length / 32 + 1) == j]
+  rfl
+
+/-! ### Soundness -/
+
+/-- The tree `t` collects the list `l`. -/
+def Col (l : List (List ℕ × List ℤ)) (t : BT) : Prop :=
+  (∀ k m, t.cf k m = cf k m l) ∧ (t = .nil → l = [])
+
+/-- The monomials of order `-k` of a term, in the leading atoms. -/
+def critS (S : Data) (r : Ray) (k : ℕ) (X : Term) (l : List (List ℤ × List (ℕ × ℕ))) :
+    List (List ℕ × List ℤ) :=
+  (l.filter fun m => S.oM r X m.2 + k == 0).map fun m => (symM r m.2, m.1)
+
+theorem pass_spec {S : Data} {r : Ray} {k : ℕ} {X : Term} (l : List (List ℤ × List (ℕ × ℕ))) :
+    ∀ {L : List (List ℕ × List ℤ)} {t t' : BT}, Col L t → pass S r k X l t = some t' →
+      (∀ q ∈ l, 0 ≤ S.oM r X q.2 + k) ∧ Col (L ++ critS S r k X l) t' := by
+  induction l with
+  | nil =>
+    rintro L t t' hL h
+    obtain rfl : t = t' := Option.some.inj h
+    simpa [critS] using hL
+  | cons q l ih =>
+    intro L t t' hL h
+    change is (S.oM r X q.2 + k) (fun o => Int.rec (motive := fun _ => Option BT)
+      (fun n => Nat.rec (motive := fun _ => Option BT)
+        (fc (symM r q.2) fun m => ns (hs m) fun h => (BT.ins h m q.1 t).strict (pass S r k X l))
+        (fun _ _ => pass S r k X l t) n) (fun _ => none) o) = some t' at h
+    rw [is_eq] at h
+    rcases ho : S.oM r X q.2 + k with (_ | n) | n <;> rw [ho] at h
+    · change fc (symM r q.2) (fun m => ns (hs m) fun h =>
+        (BT.ins h m q.1 t).strict (pass S r k X l)) = some t' at h
+      rw [fc_eq, ns_eq, BT.strict_eq] at h
+      obtain ⟨h1, h2⟩ := ih (L := L ++ [(symM r q.2, q.1)]) ⟨fun j m => by
+        rw [BT.cf_ins, hL.1, cf_append, cf_cons]; simp [cf], fun h => (BT.ins_ne_nil _ _ _ _ h).elim⟩ h
+      refine ⟨List.forall_mem_cons.2 ⟨ho.ge, h1⟩, ?_⟩
+      have e : critS S r k X (q :: l) = (symM r q.2, q.1) :: critS S r k X l := by
+        have h0 : S.oM r X q.2 + k = 0 := ho
+        rw [critS, List.filter_cons, h0]; rfl
+      rw [e, List.append_cons]; exact h2
+    · obtain ⟨h1, h2⟩ := ih hL h
+      refine ⟨List.forall_mem_cons.2 ⟨by rw [ho]; exact Int.natCast_nonneg _, h1⟩, ?_⟩
+      have e : critS S r k X (q :: l) = critS S r k X l := by
+        rw [critS, List.filter_cons, ite_eq_right (by rw [ho]; simp; omega)]; rfl
+      rw [e]; exact h2
+    · cases h
+
+/-- **The fast check of a class is sound.** -/
+theorem classOK_of_classF {S : Data} {r : Ray} {k : ℕ} {c : List ℕ}
+    (h : classF S r k c = true) :
+    S.classOK r k c = true ∧ ∀ i ∈ c, ∀ m ∈ (S.tm i).num, 0 ≤ S.oM r (S.tm i) m.2 + k := by
+  have key : ∀ (c : List ℕ) (L : List (List ℕ × List ℤ)) (t t' : BT), Col L t →
+      c.foldl (fun t i => t.bind fun t => pass S r k (S.tm i) (S.tm i).num t) (some t) = some t' →
+      (∀ i ∈ c, ∀ m ∈ (S.tm i).num, 0 ≤ S.oM r (S.tm i) m.2 + k) ∧
+        Col (L ++ c.flatMap fun i => critS S r k (S.tm i) (S.tm i).num) t' := by
+    intro c
+    induction c with
+    | nil =>
+      intro L t t' hL h
+      obtain rfl : t = t' := Option.some.inj h
+      simpa using hL
+    | cons i c ih =>
+      intro L t t' hL h
+      rw [List.foldl_cons, Option.bind_some] at h
+      cases h' : pass S r k (S.tm i) (S.tm i).num t with
+      | none =>
+        rw [h'] at h
+        have : ∀ c : List ℕ, c.foldl (fun t i => t.bind fun t =>
+            pass S r k (S.tm i) (S.tm i).num t) none = none := fun c => by
+          induction c <;> simp_all
+        rw [this] at h; cases h
+      | some u =>
+        rw [h'] at h
+        obtain ⟨h1, h2⟩ := pass_spec _ hL h'
+        obtain ⟨h3, h4⟩ := ih _ _ _ h2 h
+        exact ⟨List.forall_mem_cons.2 ⟨h1, h3⟩, by rwa [List.flatMap_cons, ← List.append_assoc]⟩
+  rw [classF] at h
+  cases h' : c.foldl (fun t i => t.bind fun t => pass S r k (S.tm i) (S.tm i).num t)
+    (some BT.nil) with
+  | none => rw [h'] at h; cases h
+  | some t =>
+    rw [h'] at h
+    obtain ⟨h1, h2⟩ := key c [] .nil t ⟨fun _ _ => rfl, fun _ => rfl⟩ h'
+    refine ⟨?_, h1⟩
+    rw [List.nil_append] at h2
+    rw [Data.classOK, Bool.or_eq_true, Bool.and_eq_true]
+    cases t with
+    | nil =>
+      refine .inl (List.all_eq_true.2 fun i hi => ?_)
+      have := List.map_eq_nil_iff.1 (List.flatMap_eq_nil_iff.1 (h2.2 rfl) i hi)
+      rw [Data.crit, this]; rfl
+    | nd l h m d r' =>
+      rw [Bool.and_eq_true] at h
+      refine .inr ⟨h.1, ?_⟩
+      rw [List.map_flatMap]
+      exact vanC_of_cf fun j m => (h2.1 j m).symm.trans (BT.cf_zero h.2 j m)
+
+/-- **The fast check of (V) is sound.** -/
+theorem rayV_of_rayVF {S : Data} {r : Ray} (h : rayVF S r = true) : S.rayV r = true := by
+  simp only [rayVF, Bool.and_eq_true, List.all_eq_true, List.mem_range, Bool.or_eq_true,
+    List.any_eq_true, List.contains_iff_mem] at h
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
+  simp only [Data.rayV, Bool.and_eq_true, List.all_eq_true, Bool.or_eq_true, decide_eq_true_eq]
+  refine ⟨⟨⟨fun X hX => ?_, h1⟩, h3⟩, fun c hc => (classOK_of_classF (h4 c hc)).1⟩
+  obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hX
+  have e : S.tm i = S.terms[i] := List.getD_eq_getElem _ _ hi
+  rw [← e]
+  refine (h2 i hi).imp id fun ⟨c, hc, hic⟩ m hm => ?_
+  simpa using (classOK_of_classF (h4 c hc)).2 i hic m hm
+
+end QED.ThreeLoopE.ThmR.Fast
