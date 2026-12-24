@@ -61,6 +61,28 @@ def idot : List ℕ → List ℤ → ℤ
   | a :: m, b :: v => (a : ℤ) * b + idot m v
   | _, _ => 0
 
+/-- The part of order `o` on the ray `v`. -/
+def lead (v : List ℤ) (o : ℤ) (p : Poly) : Poly := p.filter fun m => decide (idot m.1 v = o)
+
+/-- The order of an exponent piece `A / B` on a ray. -/
+def Ray.pc (r : Ray) (e : ℕ × ℕ) : ℤ := r.oP.getD e.1 0 - r.oP.getD e.2 0
+
+/-- The term is flat on the ray: a piece of its exponent has negative order. -/
+def Ray.flat (r : Ray) (X : Term) : Bool := X.ex.any fun e => decide (r.pc e < 0)
+
+/-- The polynomial with a given number. -/
+def Data.p (S : Data) (k : ℕ) : Poly := S.P.getD k []
+
+/-- The numerator and the number of the denominator of an atom. -/
+def Data.at (S : Data) (a : ℕ) : Poly × ℕ := S.atoms.getD a ([], 0)
+
+/-- The order of an atom on a ray. -/
+def Data.oA (S : Data) (r : Ray) (a : ℕ) : ℤ := r.oN.getD a 0 - r.oP.getD (S.at a).2 0
+
+/-- The order of a numerator monomial of a term on a ray, at `d = 4`, parameters included. -/
+def Data.oM (S : Data) (r : Ray) (X : Term) (m : List (ℕ × ℕ)) : ℤ :=
+  m.foldr (fun p s => (p.2 : ℤ) * S.oA r p.1 + s) (idot S.nu r.v - 2 * r.oP.getD X.u 0)
+
 /-! ### Values -/
 
 /-- The value of a monomial. -/
@@ -75,12 +97,6 @@ noncomputable def ev (p : Poly) (x : ℕ → ℂ) : ℂ := (p.map fun m => (m.2 
 noncomputable def evC : List ℤ → ℂ → ℂ
   | [], _ => 0
   | a :: c, d => a + d * evC c d
-
-/-- The polynomial with a given number. -/
-def Data.p (S : Data) (k : ℕ) : Poly := S.P.getD k []
-
-/-- The numerator and the number of the denominator of an atom. -/
-def Data.at (S : Data) (a : ℕ) : Poly × ℕ := S.atoms.getD a ([], 0)
 
 /-- The value of a monomial in the atoms. -/
 noncomputable def Data.evA (S : Data) (m : List (ℕ × ℕ)) (x : ℕ → ℂ) : ℂ :=
