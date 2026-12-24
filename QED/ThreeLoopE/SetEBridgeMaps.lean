@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.Algebra.IBPCertFamily
+public import QED.Algebra.IBPCertSym
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.Tactic.FieldSimp
@@ -31,6 +32,8 @@ products are `bridgeGram T s`.
 * `QED.ThreeLoopE.SetECert.bridgeCornerOk`, `bridgePermOk`: the checks that `T` carries the
   lines of a corner integral of `F` onto those of one of `G`, and all nine denominators of `F`
   onto a permutation of those of `G`.
+* `QED.ThreeLoopE.SetECert.bridgePerm_sound`: if `bridgePermOk F G σ T` holds then the
+  integrand of `F` at any index vector `ν`, after `q ↦ T q`, is that of `G` at `permLabel σ ν`.
 * `QED.ThreeLoopE.SetECert.bridgeRel_sound`: if `bridgeRelOk F G ν T rows rhs` holds then the
   integrand of `F` at the index vector `ν`, after `q ↦ T q`, equals the combination `rhs` of
   integrands of `G`. This covers numerators.
@@ -433,6 +436,42 @@ theorem bridgeRel_sound {K : Type*} [Field K] [CharZero K] {F G : Family} {ν : 
   have hi : i.1 < 9 := by simpa using i.2
   simp only [List.getElem_range, finCongr_apply, Fin.val_cast]
   exact hfac _ hi
+
+/-- **A checked permutation is an identity of integrands.** If `bridgePermOk F G σ T` holds,
+then at any symmetric scalar products `s` the integrand `∏_a D_a^F(T q)^(-ν_a)` of `F` equals the
+integrand `∏_b D_b^G(q)^(-(σ·ν)_b)` of `G`, where `σ·ν = permLabel σ ν`. -/
+theorem bridgePerm_sound {K : Type*} [Field K] [CharZero K] {F G : Family} {σ : List ℕ}
+    {T : List (List ℤ)} (h : bridgePermOk F G σ T = true) (ν : List ℤ) (s : ℕ → ℕ → K)
+    (hs : ∀ u v, s u v = s v u) :
+    ∏ a ∈ Finset.range 9, bridgeProp F a (bridgeGram T s) ^ (-ν.getD a 0) =
+      ∏ b ∈ Finset.range 9, bridgeProp G b s ^ (-(permLabel σ ν).getD b 0) := by
+  simp only [bridgePermOk, Bool.and_eq_true, beq_iff_eq, List.all_eq_true, List.mem_range] at h
+  obtain ⟨⟨⟨_, hlen⟩, hmem⟩, hline⟩ := h
+  have hperm : (List.range 9).Perm σ :=
+    (List.subperm_of_subset List.nodup_range fun c hc =>
+      by simpa using hmem c (List.mem_range.1 hc)).perm_of_length_le (by simp [hlen])
+  have hσ : (List.range 9).map (fun b => σ.getD b 0) = σ := by
+    refine List.ext_getElem (by simp [hlen]) fun i _ hi => ?_
+    simp [List.getD_eq_getElem?_getD, hi]
+  have hprod : ∀ f : ℕ → K, ∏ b ∈ Finset.range 9, f (σ.getD b 0) = ∏ a ∈ Finset.range 9, f a := by
+    intro f
+    have hl : ∀ g : ℕ → K, ∏ a ∈ Finset.range 9, g a = ((List.range 9).map g).prod := by
+      intro g
+      simp [Finset.prod_range_succ, List.range_succ, mul_assoc]
+    rw [hl, hl]
+    have : (List.range 9).map (fun b => f (σ.getD b 0)) = σ.map f := by
+      conv_rhs => rw [← hσ]
+      rw [List.map_map]
+      rfl
+    rw [this]
+    exact (hperm.map f).prod_eq.symm
+  rw [← hprod fun a => bridgeProp F a (bridgeGram T s) ^ (-ν.getD a 0)]
+  refine Finset.prod_congr rfl fun b hb => ?_
+  have hb' : b < 9 := Finset.mem_range.1 hb
+  have hν : (permLabel σ ν).getD b 0 = ν.getD (σ.getD b 0) 0 := by
+    have hbσ : b < σ.length := by omega
+    simp [permLabel, List.getD_eq_getElem?_getD, hbσ]
+  rw [bridgeLineMaps_sound (hline b hb') s hs, hν]
 
 /-! ### Rewriting the masters -/
 
