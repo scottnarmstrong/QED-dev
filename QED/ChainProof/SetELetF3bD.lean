@@ -51,7 +51,8 @@ run_cmd do
   let l ← Lean.Elab.Command.liftTermElabM (El.rdNum (Lean.mkConst ``SetEF3b.R.n10))
   let R ← Lean.Elab.Command.liftTermElabM (El.rdReps (Lean.mkConst ``DR))
   let r := El.symb l R [1, 1, 1, 2, 2, 3, 2]
-  ThmR.El.addList `DG0 500 (El.row r 7 2 [6] 0 1 [3, 4, 5] 3 [3, 1] [2048, -8192, 10240, -4096])
+  ThmR.El.addList `DG0 500
+    (El.row r 7 2 [6] 0 1 [3, 4, 5] 3 [3, 1] [2048, -8192, 10240, -4096])
 
 theorem D_check : Split.check ⟨3, 4,
     massFs 7 2 0 1 true [6] [(1, 0), (1, 1), (0, 1)] [3, 4, 5], [[1], [0]], DR,
@@ -112,8 +113,8 @@ theorem D_v0 (d b : ℝ) (h4 : 4 < d) (hb : 0 < b) :
 theorem letter_D : LetterEq (q := 4) (dataLetter (1 / 4 : ℝ) SetEF3b.R.data 10)
     [.two (fun d => -128 * (d - 2) * (d - 1)) (cx fFix)
       (massC [(1, 0), (1, 1), (0, 1)] DG0)] :=
-  letterEq_mass₁ rot D_check (by decide +kernel) (by decide) rfl (by decide) (by decide)
-    (by decide) (by decide +kernel) D_v0
+  letterEq_mass₁ rot D_check (by decide +kernel) (by decide) rfl (by decide)
+    (by decide) (by decide) (by decide +kernel) D_v0
 
 /-! ### `AD` of f3b -/
 
@@ -134,7 +135,8 @@ run_cmd do
   let l ← Lean.Elab.Command.liftTermElabM (El.rdNum (Lean.mkConst ``SetEF3b.R.n11))
   let R ← Lean.Elab.Command.liftTermElabM (El.rdReps (Lean.mkConst ``ADR))
   let r := El.symb l R [1, 1, 1, 2, 2, 3, 2]
-  ThmR.El.addList `ADG0 500 (El.row r 7 2 [6] 0 1 [3, 4, 5] 1 [0, 1] [2048, -10240, 18432, -14336, 4096])
+  ThmR.El.addList `ADG0 500
+    (El.row r 7 2 [6] 0 1 [3, 4, 5] 1 [0, 1] [2048, -10240, 18432, -14336, 4096])
 
 theorem AD_check : Split.check ⟨3, 4,
     massFs 7 2 0 1 false [6] [(1, 0), (1, 1), (0, 1)] [3, 4, 5], [[], [1]], ADR,
@@ -170,14 +172,15 @@ theorem AD_o0_control : combOk (sharpTab 1) [shP₁]
   decide +kernel
 
 theorem AD_v0 : ∀ d b : ℝ, 4 < d → 0 < b →
-    oneVal false 1 d b ADP0 = 0 := fun d b h4 hb => by
+    oneVal false 1 d b ADP0 = 0 := by
+  intro d b h4 hb
   rw [sharp_one h4 hb AD_o0 (by simp [CPoly.eval, Mono.eval])]
   simp [CPoly.eval]
 
 /-- **The letter `AD` of f3b.** -/
 theorem letter_AD : LetterEq (q := 4) (dataLetter (1 / 4 : ℝ) SetEF3b.R.data 11)
     [] :=
-  letterEq_mass₀ rot AD_check (by decide +kernel) (by decide) rfl (by decide) (by decide)
-    (by decide) (by decide +kernel) AD_v0
+  letterEq_mass₀ rot AD_check (by decide +kernel) (by decide) rfl (by decide)
+    (by decide) (by decide) (by decide +kernel) AD_v0
 
 end QED.ChainProof.SetECrossMaj.F3b

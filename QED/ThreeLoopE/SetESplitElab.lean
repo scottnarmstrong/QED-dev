@@ -88,8 +88,8 @@ def quo (c : List ℤ) : ℕ → List ℤ → List ℤ
 
 /-- The coefficient of the monomial `w ^ e * ∏ x ^ f` of a one-loop block with the photon `i` and
 the lines `l₁` (`w = 1 / V`; the parameters in the symbols, `f` starts with the power of the photon
-parameter), divided by `c`. The result is in the atoms of the massive two-loop block with the photons
-`j, k` and the lines `l₂`; there are `N` parameters. -/
+parameter), divided by `c`. The result is in the atoms of the massive two-loop block with the
+photons `j, k` and the lines `l₂`; there are `N` parameters. -/
 def row (r : Hp) (N i : ℕ) (l₁ : List ℕ) (j k : ℕ) (l₂ : List ℕ) (e : ℕ) (f : List ℕ)
     (c : List ℤ) : CPoly :=
   let vs := (l₂ ++ [j, k]).map (· + 1) ++ (List.range 5).map (N + 2 + ·)

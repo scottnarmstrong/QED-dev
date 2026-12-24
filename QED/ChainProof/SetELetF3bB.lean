@@ -47,7 +47,8 @@ run_cmd do
   let l ← Lean.Elab.Command.liftTermElabM (El.rdNum (Lean.mkConst ``SetEF3b.R.n2))
   let R ← Lean.Elab.Command.liftTermElabM (El.rdReps (Lean.mkConst ``BR))
   let r := El.symb l R [1, 1, 1, 2, 2, 3, 2]
-  ThmR.El.addList `BG0 500 (El.row r 7 0 [3, 4] 1 2 [5, 6] 3 [0, 1, 1] [2048, -7168, 4096, 8192, -8192, -1024, 2048])
+  ThmR.El.addList `BG0 500
+    (El.row r 7 0 [3, 4] 1 2 [5, 6] 3 [0, 1, 1] [2048, -7168, 4096, 8192, -8192, -1024, 2048])
 
 theorem B_check : Split.check ⟨3, 4,
     massFs 7 0 1 2 false [3, 4] [(1, 0), (1, 1)] [5, 6], [[], [1]], BR,
@@ -94,7 +95,7 @@ theorem B_v0 (d b : ℝ) (h4 : 4 < d) (hb : 0 < b) :
 theorem letter_B : LetterEq (q := 4) (dataLetter (1 / 4 : ℝ) SetEF3b.R.data 2)
     [.two (fun d => 128 * (d - 2) ^ 2 * (d - 1) / d) (cx expSh)
       (massC [(1, 0), (1, 1)] BG0)] :=
-  letterEq_mass₁ 1 B_check (by decide +kernel) (by decide) rfl (by decide) (by decide)
-    (by decide) (by decide +kernel) B_v0
+  letterEq_mass₁ 1 B_check (by decide +kernel) (by decide) rfl (by decide)
+    (by decide) (by decide) (by decide +kernel) B_v0
 
 end QED.ChainProof.SetECrossMaj.F3b
