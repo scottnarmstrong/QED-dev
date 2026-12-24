@@ -38,18 +38,19 @@ def slCodeG (z o h : ℕ) : ℕ → List ℕ
   | 9 => [z, z, z, z] | 10 => [z, z] | 11 => [o, o] | _ => []
 
 /-- The principal value of a word in `u` divided by `u - a`. -/
-def slJ (x : List ℕ) : WordSum := symGlue slRootB (symGlue slRootA symInf) (16 :: x)
+def slJ (x : List ℕ) : WordSum :=
+  symPrune 1 (symGlue slRootB (fun v => symPrune 1 (symGlue slRootA symInf v)) (16 :: x))
 
 /-- A word in `s` times products of words at infinity, as a formal sum. -/
 def slTerm (m : ℤ) (y : List ℕ) (S : WordSum) : MwordSum :=
-  S.map fun t => (y :: (t.2.filter fun w => !w.isEmpty).foldr insAtom [], [m * t.1])
+  S.map fun t => (y :: t.2.foldr insAtom [], [m * t.1])
 
 /-- The value as a formal sum in words at infinity. -/
 def slRaw : MwordSum :=
   slWords.flatMap fun a => (splits a.1.reverse).flatMap fun p =>
     (pathWords slCodeU p.1).flatMap fun x => (splits p.2).flatMap fun q =>
       (pathWords slCodeS q.1).flatMap fun y => (pathWords (slCodeG 0 1 23) q.2).flatMap fun z =>
-        slTerm (-a.2) y (symMul (symAt slRootG z) (slJ x))
+        slTerm (-a.2) y (symMul (symPrune 1 (symAt slRootG z)) (slJ x))
 
 /-- A formal sum as an input for the expansion. -/
 def slInput (S : MwordSum) : MwordTable.Input := S.map fun p => (p.2, p.1.tail, p.1.headD [])

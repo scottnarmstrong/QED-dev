@@ -79,6 +79,12 @@ def symAt (T : RootTable) : List ℕ → WordSum :=
 def symGlue (T : RootTable) (V : List ℕ → WordSum) : List ℕ → WordSum :=
   symConv (fun x => V (x.map T.shift)) (symAt T)
 
+/-- Remove empty words, which have the value `1`, and products with a word in the letter `o` only,
+which vanish if `o = 1`. -/
+def symPrune (o : ℕ) (S : WordSum) : WordSum :=
+  S.filterMap fun p => bif p.2.any (fun w => !w.isEmpty && w.all (Nat.beq o)) then none else
+    some (p.1, p.2.filter fun w => !w.isEmpty)
+
 /-- A word at infinity. -/
 def symInf (w : List ℕ) : WordSum := [(1, [w])]
 
@@ -135,6 +141,35 @@ theorem mwordInf_replicate {a : ℝ} (ha : 0 < a) (n : ℕ) :
     have h2 : ((n.factorial : ℕ) : ℝ) ≠ 0 := by positivity
     field_simp at h
     linarith
+
+theorem symPrune_value {o : ℕ} (ho : L o = 1) (S : WordSum) :
+    symVal L (symPrune o S) = symVal L S := by
+  have h1 (l : List (List ℕ)) : ((l.filter fun w => !w.isEmpty).map fun w =>
+      mwordInf (w.map L)).prod = (l.map fun w => mwordInf (w.map L)).prod := by
+    induction l with
+    | nil => rfl
+    | cons w l ih => cases w <;> simp [ih]
+  induction S with
+  | nil => rfl
+  | cons p S ih =>
+    have e : symVal L (p :: S) = p.1 * (p.2.map fun w => mwordInf (w.map L)).prod + symVal L S := by
+      simp [symVal]
+    rw [symPrune, List.filterMap_cons, e, ← ih, symPrune]
+    cases hb : p.2.any fun w => !w.isEmpty && w.all (Nat.beq o) with
+    | false => simp [symVal, h1]
+    | true =>
+      obtain ⟨w, hw, h2⟩ := List.any_eq_true.1 hb
+      rw [Bool.and_eq_true, List.all_eq_true] at h2
+      have h3 : w.map L = List.replicate w.length 1 := by
+        rw [List.eq_replicate_iff]
+        refine ⟨by simp, fun r hr => ?_⟩
+        obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr
+        rw [← Nat.eq_of_beq_eq_true (h2.2 i hi), ho]
+      have h4 : w.length ≠ 0 := fun h => by simp [List.length_eq_zero_iff.1 h] at h2
+      have h5 : (p.2.map fun w => mwordInf (w.map L)).prod = 0 := by
+        refine List.prod_eq_zero (List.mem_map.2 ⟨w, hw, ?_⟩)
+        rw [h3, mwordInf_replicate one_pos, log_one, neg_zero, zero_pow h4, zero_div]
+      simp [h5]
 
 /-- The table is correct for the letters in `S`. -/
 structure RootTable.Ok (T : RootTable) (L : ℕ → ℝ) (S : List ℕ) : Prop where

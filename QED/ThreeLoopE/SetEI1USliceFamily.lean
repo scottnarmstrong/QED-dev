@@ -148,7 +148,7 @@ theorem sl_familyG (B : ℝ) : MwordFamily slTabG B 0
     interval_cases i <;> simp [MwordTable.leadOf, slTabG]
   · simp only [slTabG, List.length_cons, List.length_nil] at hi
     interval_cases i <;> simp [MwordTable.leadOf, slTabG, slRatG]
-  · simp [slTabG, mwordInf_c1, mwordInf_c10, mwordInf_c01, MwordSum.keyValue]
+  · simp [slTabG, mwordInf_c1, mwordInf_c11, mwordInf_c10, mwordInf_c01, MwordSum.keyValue]
 
 /-! ### Numbered letters -/
 
