@@ -32,7 +32,8 @@ products of these operators applied to `1`. Expanded, it has about 240,000 terms
 
 **Subtractions.** `P = {1, 2, 4, 5, 6, 7}` and `Q = {0, 1, 3, 4, 5, 6}` are the two-loop vertex
 blocks. `cTermP` is the leading term of `cBare` when the parameters of `P` tend to zero together;
-`cTermQ` is its mirror image under `cSwap`. This file contains only definitions. That `cMeanP` is the leading
+`cTermQ` is its mirror image under `cSwap`. This file contains only definitions. That `cMeanP` is
+the leading
 coefficient of `cNum` was checked by computer algebra and is not proved here. At `d ≠ 4`
 the numerator uses `QED.ThreeLoopE.SetETrace.f3cScalelessCompletion`, a table from computer algebra;
 its relation to a trace is not proved in Lean.
