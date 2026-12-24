@@ -22,7 +22,8 @@ has the same value after the mean over the photon names.
 @[expose] public section
 
 open MeasureTheory Set
-open QED.DimReg.DilVal QED.ThreeLoopE QED.ThreeLoopE.Engine QED.ThreeLoopE.SetEF3c QED.ChainProof.SetECrossDom
+open QED.DimReg.DilVal QED.ThreeLoopE QED.ThreeLoopE.Engine QED.ThreeLoopE.SetEF3c
+open QED.ChainProof.SetECrossDom
 
 namespace QED.ChainProof.SetECrossMaj.F3c
 
