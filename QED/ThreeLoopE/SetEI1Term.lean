@@ -20,7 +20,7 @@ The letters, the table and the prefactor are data.
 @[expose] public section
 
 open Set Filter Real Topology QED.Polylog QED.Polylog.MwordTable
-open QED.TwoLoop.UnitXClose (dilogI dilogKer)
+open QED.TwoLoop.UnitXClose (dilogI dilogKer dilogI_zero)
 
 namespace QED.ThreeLoopE
 
@@ -29,8 +29,8 @@ denominator `κ * (b - u)`, and all other nonzero letters are positive. -/
 theorem rat_fib {T : MwordTable} {r : ℕ → RatLetter} {R Λ : ℕ → ℝ} {d : ℕ} {b κ : ℝ} (hb : 0 < b)
     (hR0 : R 0 = 0) (hR : ∀ k, 0 < k → 0 < R k ∨ R k = -b) (hT : T.ok = true) (hd0 : 0 < d)
     (hdT : d < T.lead.length) (h0 : (r 0).P = []) (hκ : 0 < κ)
-    (hden : ∀ y, (r d).den y = κ * (b - y)) (hnum : ∀ y ≥ 0, 0 < (r d).num y)
-    (hpos : ∀ i, 0 < i → i < T.lead.length → i ≠ d → ∀ y ≥ 0, 0 < (r i).num y ∧ 0 < (r i).den y)
+    (hden : ∀ y, (r d).den y = κ * (b - y)) (hnum : ∀ y > 0, 0 < (r d).num y)
+    (hpos : ∀ i, 0 < i → i < T.lead.length → i ≠ d → ∀ y > 0, 0 < (r i).num y ∧ 0 < (r i).den y)
     (hq : (r 0).Q = [1] ∧ (r 0).n = 0)
     (gap : ∀ y > 0, y ≠ b → ∀ p ∈ T.gaps, SlGap (fun k y => (y + R k)⁻¹) r y p)
     (lim_zero : Λ 0 = 0) (lim_pos : ∀ i < T.lead.length, 0 < i → 0 < Λ (T.leadOf i).2)
@@ -39,7 +39,7 @@ theorem rat_fib {T : MwordTable} {r : ℕ → RatLetter} {R Λ : ℕ → ℝ} {d
     {y : ℝ} (hy : 0 < y) (hyb : y ≠ b) {w : List ℕ} (hw : PvOk T d w) :
     pvWords (fun i => (r i).val) d w y =
       (fib T w.length w).value 0 Λ fun w => mwordGlue b mword (w.map R) y := by
-  have hdn (i : ℕ) (hi : i < T.lead.length) (y : ℝ) (hy : 0 ≤ y) (hyb : i = d → y ≠ b) :
+  have hdn (i : ℕ) (hi : i < T.lead.length) (y : ℝ) (hy : 0 < y) (hyb : i = d → y ≠ b) :
       (r i).den y ≠ 0 := by
     rcases i.eq_zero_or_pos with rfl | h
     · simp [RatLetter.den, hq, listPoly]
@@ -47,7 +47,7 @@ theorem rat_fib {T : MwordTable} {r : ℕ → RatLetter} {R Λ : ℕ → ℝ} {d
     · rw [e, hden]; exact mul_ne_zero hκ.ne' (sub_ne_zero.2 (hyb e).symm)
     · exact (hpos i h hi e y hy).2.ne'
   have hdpos (y : ℝ) (hy : y ∈ Ioo 0 b) : 0 < (r d).val y :=
-    div_pos (hnum y hy.1.le) (hden y ▸ mul_pos hκ (sub_pos.2 hy.2))
+    div_pos (hnum y hy.1) (hden y ▸ mul_pos hκ (sub_pos.2 hy.2))
   have h₀ : MwordFamily T b 0 (fun i => (r i).val) (fun i => (r i).val')
       (fun k y => (y + R k)⁻¹) Λ :=
     { zero := fun y => by simp [RatLetter.val, RatLetter.num, h0, listPoly]
@@ -56,10 +56,10 @@ theorem rat_fib {T : MwordTable} {r : ℕ → RatLetter} {R Λ : ℕ → ℝ} {d
       pos := fun i hi hl y hy => by
         by_cases e : i = d
         · exact e ▸ hdpos y hy
-        · exact (hpos i hi hl e y hy.1.le).elim div_pos
-      deriv := fun i _ hl y hy => RatLetter.val_hasDerivAt (hdn i hl y hy.1.le fun _ => hy.2.ne)
+        · exact (hpos i hi hl e y hy.1).elim div_pos
+      deriv := fun i _ hl y hy => RatLetter.val_hasDerivAt (hdn i hl y hy.1 fun _ => hy.2.ne)
       cont := fun i _ hl => RatLetter.val'_continuousOn fun y hy =>
-        hdn i hl y hy.1.le fun _ => hy.2.ne
+        hdn i hl y hy.1 fun _ => hy.2.ne
       good := fun k => by
         have hG := mwordGood_real (B := b) (r := R k)
           (k.eq_zero_or_pos.elim (fun h => .inl (h ▸ hR0.ge)) fun h =>
@@ -78,11 +78,11 @@ theorem rat_fib {T : MwordTable} {r : ℕ → RatLetter} {R Λ : ℕ → ℝ} {d
   · exact pvWords_fib (B := y + 1) (q := fun y => (r d).num y / κ) hb hR0 hR hT h₀
       (fun y => by rw [RatLetter.val, hden, div_div])
       ((RatLetter.num_hasDerivAt b).differentiableAt.div_const κ)
-      (fun y hy => div_pos (hnum y (hb.le.trans hy.1)) hκ) hd0 hdT
-      (fun i hi hl e y hy => (hpos i hi hl e y (hb.le.trans hy.1)).elim div_pos)
-      (fun i hl y hy e => RatLetter.val_hasDerivAt (hdn i hl y (hb.le.trans hy.1) e))
+      (fun y hy => div_pos (hnum y (hb.trans_le hy.1)) hκ) hd0 hdT
+      (fun i hi hl e y hy => (hpos i hi hl e y (hb.trans_le hy.1)).elim div_pos)
+      (fun i hl y hy e => RatLetter.val_hasDerivAt (hdn i hl y (hb.trans_le hy.1) e))
       (fun i hl => RatLetter.val'_continuousOn fun y hy =>
-        hdn i hl y (hb.trans hy.1).le fun _ => hy.1.ne')
+        hdn i hl y (hb.trans hy.1) fun _ => hy.1.ne')
       (fun p hp y hy => gap y (hb.trans hy.1) hy.1.ne' p hp) hw ⟨h, by linarith⟩
 
 /-- **The integral over `t` of a term.** The prefactor has simple poles at the letters `e = 1`, `d`
@@ -177,5 +177,32 @@ theorem dilog_words {X : ℝ → ℝ} {l v : ℝ} (D L : List (ℝ × ℝ)) (hD 
       (((z [p.2] (by simpa using hD p hp) (by simp)).const_mul l).add (mwordReg_sum L fun q hq =>
         (z [p.2, q.2] (by simp [hD p hp, hL q hq]) (by simp)).const_mul q.1)).const_mul p.1)
     simpa using h2
+
+/-- A dilogarithm as a word at infinity. -/
+theorem dilog_inf {c : ℝ} (hc : 0 < c) : dilogI (1 - c) = -mwordInf [1, c] := by
+  rcases eq_or_ne c 1 with rfl | h
+  · rw [sub_self, dilogI_zero, mwordInf_c11, neg_zero]
+  have hX {t : ℝ} (ht : 0 < t) : 1 - (1 - c) * (t + 1)⁻¹ = c * (t / c + 1) / (t + 1) := by
+    field_simp; ring
+  have key {t : ℝ} (ht : 0 < t) := dilog_words (X := fun t => (1 - c) * (t + 1)⁻¹) (l := log c)
+    (v := dilogI (1 - c)) [(-1, 1)] [(1, c), (-1, 1)] (by simp) (by simp [hc.le]) (fun t ht =>
+      ((((hasDerivAt_id t).add_const 1).inv (by simp; positivity)).const_mul _).congr_deriv
+        (by simp; field_simp)) (fun t ht => ⟨mul_ne_zero (sub_ne_zero.2 h.symm) (by positivity),
+          fun h => by have := hX ht; rw [h, sub_self] at this; exact absurd this (by positivity)⟩)
+    (fun t ht => by
+      rw [hX ht, log_div (by positivity) (by positivity), log_mul hc.ne' (by positivity),
+        lk_log hc ht, show t + 1 = t / 1 + 1 by simp, lk_log one_pos ht]; simp; ring)
+    (by simpa [Function.comp_def] using mwordReg_of_hasDerivAt (((i1J3_hasDerivAt_dilogI (x := (1 - c) * (0 + 1)⁻¹)
+      (by simpa using hc.ne')).comp 0 ((((hasDerivAt_id (0 : ℝ)).add_const 1).inv
+        (by simp)).const_mul (1 - c))))) ht
+  have r (w : List ℝ) (hw : ∀ x ∈ w, 0 ≤ x) := mword_reg_atTop hw
+  have h1 := ((((r [1] (by simp)).const_mul (log c)).add (r [1, c] (by simp [hc.le]))).sub
+    (r [1, 1] (by simp))).add (mwordReg_const atTop (dilogI (1 - c)))
+  have h2 : Tendsto (fun t : ℝ => dilogI ((1 - c) * (t + 1)⁻¹)) atTop (𝓝 0) := by
+    simpa [dilogI_zero, Function.comp_def] using (i1J3_continuous_dilogI.tendsto _).comp
+      ((tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_right _ 1 tendsto_id)).const_mul (1 - c))
+  have h3 := (h1.congr ((eventually_gt_atTop 0).mono fun t ht => ?_)).eq_of_tendsto_atTop h2
+  · rw [mwordInf_c1, mwordInf_c11] at h3; linarith
+  · rw [key ht]; simp; ring
 
 end QED.ThreeLoopE
