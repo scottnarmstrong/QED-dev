@@ -192,7 +192,8 @@ end SetEInterior
 
 For one and two loops the factor `e² / (2 π)⁴` per loop is in Lean (`linkOneK`, `linkTwoK` of
 `QED.ChainProof.SetECtNumLink`, with `I` per loop from the contour). The value for three loops is an
-offline derivation (`docs/campaign/SETE-NORMALIZATION.md`). **It is not verified in Lean**, and the theorems of this file do not depend on it. -/
+offline derivation (`docs/campaign/SETE-NORMALIZATION.md`). **It is not verified in
+Lean**, and the theorems of this file do not depend on it. -/
 noncomputable def setEConst (d : ℂ) : ℂ :=
   ((4 * Real.pi : ℝ) : ℂ) ^ (3 * (2 - d / 2)) / (512 * (d - 1) * (d - 2))
 

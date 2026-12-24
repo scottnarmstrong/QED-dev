@@ -20,12 +20,12 @@ remainders `cRm`, `cRd` and the finite part `cFin`, the hypotheses `hmodel` and 
 (`cSharp_hmodel`, `cSharp_hDR`), for every value of the diagrams on the two sides.
 
 **Normalization, not verified in Lean.** The integral of `cBare d` is the certificate combination of
-f3c in the convention `d^d k / (i π ^ (d / 2))` per loop: the Wick rotation cancels `i`, the signs of
-the Minkowski denominators are in `cLiftSign`, the Gaussian integral cancels `π ^ (3 d / 2)`, and
-the Schwinger factors are `1 / Γ(1)³ Γ(2)⁵ = 1`. The factor `setEConst` turns it into the
-coefficient of `(α/π)³`; it is `1 / 3072 = 1 / 64 · 1 / 48` at `d = 4`. At `d = 4` the factor `1 / 48`
-of the trace is proved in `QED.ThreeLoopE.SetETrace.f3c_trace_identity`; the rest is offline. A wrong
-factor would not be detected by the theorems here.
+f3c in the convention `d^d k / (i π ^ (d / 2))` per loop: the Wick rotation cancels `i`, the signs
+of the Minkowski denominators are in `cLiftSign`, the Gaussian integral cancels `π ^ (3 d / 2)`, and
+the Schwinger factors are `1 / (Γ(1)³ Γ(2)⁵) = 1`. The factor `setEConst` turns it into the
+coefficient of `(α/π)³`; it is `1 / 3072 = 1 / 64 · 1 / 48` at `d = 4`. There the `1 / 48` of the
+trace is proved, up to scaleless terms, in `QED.ThreeLoopE.SetETrace.f3c_trace_identity`; the rest
+is offline. A wrong factor would not be detected by the theorems here.
 -/
 
 @[expose] public section
