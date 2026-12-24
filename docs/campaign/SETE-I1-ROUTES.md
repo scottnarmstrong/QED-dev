@@ -1,8 +1,8 @@
 # Set (e): the integral I₁, archive of the offline work
 
 Date: 2026-12-24. **Offline computations and arguments, not Lean proofs.** The Lean target is open.
-This file replaces the running worker reports formerly kept here; they are in git history (last version:
-commit `7e1ad13`). Scripts and data named in those reports are not in the repository, apart from the two
+The earlier running worker reports are kept unchanged in [SETE-I1-ROUTES-LOG.md](SETE-I1-ROUTES-LOG.md);
+where the two differ, this file is right. Scripts and data named in those reports are not in the repository, apart from the two
 certificates in `scripts/numerics/set_e_i1_certificates/`.
 
 Marks: **[L]** proved in Lean; **[E]** exact offline computation (rational or symbolic arithmetic); **[N]**
