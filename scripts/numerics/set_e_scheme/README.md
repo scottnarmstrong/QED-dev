@@ -18,3 +18,13 @@ instead of the on-shell row; `DIMD` is the dimension, but the power of U stays -
 **Limits of the runs so far.** The mass row was the study's lifted on-shell row or the sharp mass, never the true mass
 insertion. f3h with soft terms was not run. All runs except one for f3j are at d = 4. The only control that fails as it
 should has a photon mass; the runs with soft terms have no failing control yet.
+
+**`sharp_margins.py` does not implement the true mass insertion.** Its choice `M` is the row M with weight M/2, its choice `N` is
+N times the non-mass shape only, and that shape is the old one, 3x - 2, which is right only at d = 4. For the definition in
+section 6a of draft 4, with c = (d-2)^2/(4(d-1)) and G the reduced graph in the parent lift:
+
+- choice `M`: replace M/2 by Ins = M/2 + c G; block A keeps its on-shell exponential;
+- choice `N`: N s_d - c f_d G with s_d = (d+2)x - 4; block A carries exp(-a) of its photon.
+
+For f3j, G is f2b with the powers (1,1,3,3) on the lines 0, 1, 3, 4. In the nested term {P, A} the other photon of P carries
+exp(-a) for both choices.
