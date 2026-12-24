@@ -7,7 +7,9 @@ module
 
 public import QED.ChainProof.SetECrossDeduce
 public import QED.ChainProof.SetELetF3hT1
+public import QED.ChainProof.SetELetF3hT2
 public import QED.ChainProof.SetELetF3hT3
+public import QED.ChainProof.SetELetF3hT4
 public import QED.ChainProof.SetELetF3hT5
 public import QED.ChainProof.SetELetF3hT6
 public import QED.ChainProof.SetELetF3hT7
@@ -17,13 +19,12 @@ public import QED.ChainProof.SetELetF3hT8
 # The family f3h from its terms
 
 The data of f3h have eight terms besides the unsubtracted one. The terms `5`, `6`, `7`, `8` have
-only one-loop blocks and are proved. The terms `1`, `2`, `3`, `4` have a two-loop block; `1`
-and `3` are proved.
+only one-loop blocks; the terms `1`, `2`, `3`, `4` have a two-loop block.
 
-* `F3h.val5`, `F3h.val6`, `F3h.val7`, `F3h.val8`: the values of the proved terms.
-* `F3h.val1`: the value of the proved terms `1` and `3`.
-* `famH_of_open`: **conditional** family f3h; the terms `2` and `4`, with any values, are
-  hypotheses.
+* `F3h.val1`: the value of the terms `1` and `3`; `F3h.val2`: that of the terms `2` and `4`.
+* `F3h.val5`, `F3h.val6`, `F3h.val7`, `F3h.val8`: the values of the other terms.
+* `famH_of_open`: **conditional** family f3h, with any values of the terms `2` and `4`.
+* `famH`: `FamH` for `W.h = hVals`; all eight terms are proved.
 -/
 
 @[expose] public section
@@ -106,5 +107,18 @@ theorem famH_of_open {W : LetterVals} {L₂ L₄ : List LVal}
   rcases hl with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   exacts [c F3h.letter_1, c h₂, c F3h.letter_3, c h₄, c F3h.letter_5, c F3h.letter_6,
     c F3h.letter_7, c F3h.letter_8]
+
+/-- The value of the terms `2` and `4` of f3h. -/
+noncomputable def F3h.val2 : List LVal :=
+  [.two (fun d => 12 * (d - 2) / d) (cx expSh)
+    (ctTwoB 3 2 (SetECert.f2bV0pTarget ++ ctF2bV0pRem))]
+
+/-- The values of the terms of f3h. -/
+noncomputable def hVals : List LVal :=
+  F3h.val1 ++ F3h.val2 ++ F3h.val1 ++ F3h.val2 ++ F3h.val5 ++ F3h.val6 ++ F3h.val7 ++ F3h.val8
+
+/-- **The family f3h.** -/
+theorem famH {W : LetterVals} (hW : W.h = hVals) : FamH W :=
+  famH_of_open F3h.letter_2 F3h.letter_4 hW
 
 end QED.ChainProof.SetECrossMaj
