@@ -1,0 +1,456 @@
+> **Draft 4 of 2026-12-24 by worker `scheme`, with the repairs of the independent audit. Section 6b is not audited. Not a ruling and not a Lean result.**
+> Paths and script names without a file here refer to local work directories of the he6 session.
+
+# Scheme comparison for set (e): the large-Λ part
+
+Packet `scheme`, stage 1. **Draft 4, 2026-12-24**: repaired after the audit `plans/schemeaudit/AUDIT.md` (answers in section 10); new section 6b. No Lean. Not refereed.
+The infrared step and the deduction of `hresM` and `hresD` belong to packet `schemeB`. **(HE₆), `hresM` and `hresD` are open.**
+
+Marks: **[P]** proved on paper here; **[X]** computed exactly (computer algebra); **[N]** numerical;
+**[S]** taken from the study `SETE-RESIDUAL.md`, not re-derived; **[H]** hypothesis, not proved by anybody.
+
+## 0. Summary
+
+1. **Theorem A** replaces the large-Λ part of section 9c. In both schemes one subtracts the *same* zero-momentum constants
+   V♯, W♯, Q♯, computed with massless electrons and an extra photon mass 1. V♯ = W♯ holds for every photon
+   propagator, so on-shell renormalization cancels them exactly at finite regulators. What is left is a convergent integral
+   with one integrand for both schemes; the "soft region bound" is then dominated convergence.
+2. **(I) is now proved** (Proposition I, section 3a): at fixed photon parameters every subtraction term is absolutely integrable in the
+   electron parameters, for 3 < d < 5, all ten families and both lower orders. It is no longer a hypothesis.
+3. Theorem A is still **conditional** on UV majorants at fixed λ > 0 (UV_λ) [H] and on a mild photon-side input (I′). It is for **fixed λ > 0**, with
+   a constant depending on λ, and does not give the joint limit in `hresM` (section 6).
+4. **With sharp damping, f3a, f3c, f3d, f3f contribute nothing to the defect E** [P, given (I′)]. They have no self-energy block. With the true mass insertion,
+   E of the other six is exactly the defect of the soft sums, which is open (section 6a).
+   **The Lean pilots f3c and f3j do not use the sharp damping.** For them E changes by the finite numbers
+   E_f3c = 32.9978291 and E_f3j = −176.9416386 (units of a₃; section 6b) [N].
+5. Two loops: the residual is exactly −67/3 with the damped soft terms and −127/3 with the undamped ones, in both schemes [X].
+6. The proof uses bare quantities and full sums only. It does not use the face-by-face pairing of
+   `SETE-RESIDUAL.md` 9b.2, which fails in DR for f3j (`plans/f3jcoef/NOTE.md`).
+
+## 1. Quantities and normalization
+
+- Regulator `u = (d, λ, Λ)`: d near 4, photon mass λ = m_γ, Pauli–Villars mass Λ ≤ ∞, electron mass 1.
+  Photon propagator (Euclidean, Feynman gauge) `Δ_u(k²) = 1/(k²+λ²) − 1/(k²+Λ²)`; the second term is absent for Λ = ∞.
+  In the photon Schwinger parameters a_i this is the factor
+  `R_u = ∏_i (e^{−λ²a_i} − e^{−Λ²a_i})`, and 0 ≤ R_u ≤ 1.
+- **Model**: `(4, λ, Λ)`, Λ < ∞. **DR(λ)**: `(d, λ, ∞)`, d ≠ 4. Massless DR: `(d, 0, ∞)`, by continuation.
+- Loop measure `d^dk/π^{d/2}`, so x counts (α/4π) per loop. At d ≠ 4 a factor Γ(1+ε)ⁿ is removed,
+  d = 4 − 2ε; it does not change limits of finite quantities.
+- `F_i,n(u; h)`, i = 1, 2: n-loop unrenormalized form factors at q → 0 of the open electron line, no fermion
+  loop, external momentum on the shell of mass 1, internal lines of bare mass 1 + h.
+  `F̂_i(x; h) = Σ xⁿ F_i,n(u; h)`.
+- `h(x) = h₁x + h₂x² + …` is the on-shell shift of the bare mass. **Sign:** the study's `m_n` and its
+  insertion F′ both carry the opposite sign: `h_n = −m_n` and `F_{2,1}′ = −∂_h F_{2,1}` [X, one loop].
+- `a(x) = F̂₂(x; h(x)) / (1 + F̂₁(x; h(x))) = Σ xⁿ a_n(u)`, which is the study's formula for a₃ [S; `ring4.py` rerun].
+- To the frozen normalization: `64π⁶F₂/e⁶ = a₃/64`. The three-loop factor is inferred, not checked
+  (`SETE-NORMALIZATION.md`).
+
+## 2. The subtraction constants
+
+**Definition.** For a photon propagator Δ let Δ♯(k²) = Δ(k² + 1). With massless electrons and Δ♯, the 1PI
+self-energy and vertex at zero momentum, to first order in p and m, are
+`Σ♯ = W♯ p̸ + Q♯ m`, `Γ♯^μ = V♯ γ^μ`, with `V♯ = Σ xⁿ V♯_n(u)`, and so on.
+They are infrared finite: every photon is massive, and the massless electron lines are integrable at this order.
+
+**Lemma 1 (V♯ = W♯) [P].** Let d = 4 and Λ < ∞. Then V♯_n = W♯_n for every n, for each self-energy graph and the sum of its
+vertex insertions. *Proof.* Route p along the electron line. ∂S(k+p)/∂p_μ is, up to the common factor, the
+insertion of γ^μ at zero momentum on that line. Hence ∂Σ♯/∂p_μ = Γ♯^μ(p, p) as an identity in p; put p = 0. Another
+routing gives the same Σ♯ by translating the loop momenta, which is allowed because the regulated photon falls like k⁻⁴ and all
+(sub)integrals converge absolutely. ∎ The proof does not use the form of the photon propagator.
+
+For DR only n ≤ 2 is needed, and there V♯ = W♯ is the exact computation below [X]: V♯_n(d, λ, ∞) = (1+λ²)^{−nε} V_n(d).
+(Three-loop constants never enter: they multiply F_{2,0} = 0, or belong to order x⁴.)
+
+**Closed forms [X]** (`ward_symbolic.py`; symbolic d; W computed with a different routing, partly through the
+photons, so V = W is a real check). Photon mass 1, weight +1 for each photon, loops not divided by Γ(1+ε)ⁿ:
+
+    g₁ = Γ(2−d/2),   g_A = Γ(d/2)Γ(2−d/2)Γ(4−d),   g_B = Γ(2−d/2)²
+    V₁ = W₁ = 2(d−2)/d · g₁                 Q₁ = 2d/(d−2) · g₁
+    both photons massive:
+      V₂ = W₂ = [4(d²−5d+10) g_A + 2(d³−11d²+40d−52) g_B] / (d(d−2)(d−3))
+      Q₂ = 4(d²−5d+2)/((d−2)(d−3)) g_A + 2(d³−5d²+14d−20)/((d−2)²(d−3)) g_B
+    first / second photon massive, the other massless (g_A only), here already with the PV sign −1:
+      V₂ = W₂ = −2(d³−10d²+28d−20)/(d(d−2)(d−3)),   Q₂ = 2(d²−8d+8)/((d−2)(d−3))
+      V₂ = W₂ = −2(2d³−15d²+34d−20)/(d(d−2)(d−3)),  Q₂ = −2(d²−6d+4)/(d−3)
+
+- V₂ = W₂ holds in each of the three assignments and for the rainbow and crossed graphs separately.
+- For photon mass M multiply V_n, W_n, Q_n by M^{−2nε}. Section 9c uses these with M = Λ (V₁, W₁, Q₁ then carry −1);
+  here only the first two-loop line and the one-loop line are used, with M² = 1 + λ².
+- Model, one loop, exact at finite λ, Λ: V♯₁ = T, Q♯₁ = 4T, `T = ln((1+Λ²)/(1+λ²))` [X].
+
+## 3. The exact identity
+
+Define y by `1 + h = (1 + y)(1 + W♯)/(1 + Q♯)` and
+
+    R₂(x; y) = F̂₂(x; h) / (1 + V♯),     1 + R₁(x; y) = (1 + F̂₁(x; h)) / (1 + V♯).
+
+**Lemma 2 [P].** For every regulator u, exactly, `a = R₂(x; y)/(1 + R₁(x; y))`, where y(x) is the value at
+the on-shell h(x). *Proof.* The factor 1 + V♯ cancels. ∎
+
+**Lemma 3 (R is the subtracted integral).** *Multiplicative part [P].* Give every internal vertex the factor (1+V♯)⁻¹ and every
+k̸ the factor (1+W♯)⁻¹. A graph with n photons has 2n internal vertices and 2n internal lines, so by Lemma 1 these factors
+cancel and x is not rescaled. This is the only place where V♯ = W♯ is used, and it is essential. The factor
+left in R belongs to the external vertex. Since 1/(1+V♯) times (1+V♯) is 1, R is the function whose vertex and
+self-energy subgraphs are subtracted at the sharp point: the forest sum over the operators T_γ below.
+
+*Parametric part.* Let D_i be the denominators, ν the parent powers, N the merged numerator (a polynomial in the D_i), so that the
+density is ∏ α_i^{ν_i−1}/Γ(ν_i) times the Gaussian integral of N e^{−Σα_iD_i}. For a vertex or self-energy block γ put ω = 0 or 1.
+- *External momenta of a block.* For a self-energy block these are its line momentum k **and the momentum q of the external field**. The F₂ projector takes one derivative in q, and
+  d/dq acts on the term linear in k + q/2, which has the leading order ω = 1. This term belongs to T_γ. T_γ is always taken from the full merged density, which contains it.
+- *T_γ is the leading coefficient* [P]. Scale α_i → s²α_i on γ and the loop momenta ℓ of γ by 1/s. The integrand becomes a power of s
+  times the integrand with the external momenta (k, and q) and the masses of γ multiplied by s. So the critical coefficient along γ, the
+  one the study subtracts, is the Taylor coefficient of order ω in (k, q, m), Gaussian-integrated over ℓ. (For ω = 1 the order-0 term is odd in ℓ and drops.)
+  T_γ is this coefficient times exp(−Σ_{photons of γ} a_i).
+- *Its integral is constant × reduced graph* [P]. At fixed photon parameters this is Proposition I(c) below; there is no contact term.
+  Then integrate over the photon parameters with R_u, on {a_i > η}, and let η → 0. This uses
+  **(I′)**: each regulated bare or lower-loop function is the limit of its cut-off integral, electrons integrated first.
+- For real d ≠ 4 use the Gram-matrix measure of the loop momenta, positive for d > 3; then continue in d.
+
+*Checks.* At two loops the vertex and self-energy faces equal V♯₁F_{2,1} each, and W♯₁F_{2,1} plus the mass insertion, exactly in ε and in the model [X].
+At three loops schemeB reports the same for the blocks A and PA of f3j to 25 digits, and for P to quadrature accuracy [N].
+
+## 3a. Proposition I: integrability in the electron parameters
+
+Setting: a graph of F₁, F₂ with n ≤ 3 photons, or of the self-energy with n ≤ 2; S a forest of vertex and self-energy blocks; T_S its iterated leading term.
+Photon parameters a_i > 0 are **fixed**; α_e ≥ 0 are the electron parameters. The parent power of every photon is 1 (true in all ten families), so
+no photon line is lifted.
+
+**Input (N).** The merged numerator is, as a polynomial in the momenta, the trace projector of the graph. Hence each electron numerator enters once, and
+by Cauchy–Schwarz the unlifted numerator is at most C∏_e(|ℓ_e| + m). For the ten families this is the statement that labels plus completion are the full d-dimensional trace.
+It is a **checked input** at every d, not proved in Lean: computed for all ten families, confirmed by a second computation with d symbolic (`SETE-MARGINS-D.md` section 1) and by explicit matrices in
+dimensions 11, 12, 13 (audit, item 8). It is still an assumption for F₁ and the self-energy of f2a, f2b at d ≠ 4, which enter j₂, y₂ and (UV_λ).
+
+**Proposition I [P, given (N)].** Let 3 < d < 5.
+(a) T_S is a finite sum of products ∏_γ B_γ(α_γ, a_γ) · C(α_out, a_out), over the blocks of the forest and the reduced graph.
+(b) ∫|T_S| ∏dα_e < ∞. On {a_i ≥ η} it is bounded by a polynomial in the a_i.
+(c) ∫T_S ∏dα_e = (zero-momentum constant of each block, with photon functions e^{−a_i k²}) × (reduced graph with fixed photon parameters).
+
+*Proof of (a).* By the scaling statement of Lemma 3, T_γ is the Taylor coefficient of order ω in the momenta k entering γ and in the masses of γ. It is a polynomial in k,
+so the Gaussian integral over the momenta of γ separates. Iterate over the forest. For the sharp terms the order does not matter (they are Taylor coefficients in independent scalings).
+For the on-shell mass density see the definition of T_{PA} in section 6a; it is a product of the same form, so (b) and (c) hold for it as well: its block factor contains e^{−Vx²}
+and is integrable in α_e by the bound on Φ.
+
+*Proof of (b), reduced factor C.* U ≥ ∏a_i > 0, because U = det(diag(a) + a positive semidefinite matrix). So C is a polynomial in α, over a power of U, times e^{−Φ}.
+Let photon i carry ℓ_i away from the electron line between its two ends. Then D_e = ℓ_e² − 2p·ℓ_e with ℓ_e = Σ_{i covers e} ℓ_i, and p² = −1 gives
+
+    Φ = sup over real ℓ of 2Σ_e α_e v_e·ℓ − Σ_i a_iℓ_i² − Σ_e α_e (v_e·ℓ)²,      v_e·ℓ = Σ_{i covers e} ℓ_i.
+
+Put all ℓ_i = τ/n with 0 < τ ≤ 1. Each electron is covered by 1 to n photons, so u = v_e·ℓ ∈ [τ/n, 1] and 2u − u² ≥ u. Hence Φ ≥ (τ/n)Σα_e − (τ/n)²Σa_i, and the best τ gives
+
+    Φ ≥ min( (Σα_e)² / (4Σa_i),  Σα_e / (2n) ).
+
+So C decays exponentially in α_out at fixed a, and its integral grows at most polynomially in a. An electron outside γ is covered by a photon outside γ, since a photon of γ covers only
+electrons of γ. So the bound applies to the reduced graph. Mass insertions only add powers of α_e.
+
+*Proof of (b), block factor B_γ.* Here Tonelli is used in the momenta. In γ the electrons are massless and the external momenta zero, so e^{−α_eℓ_e²} ≥ 0 and
+
+    ∫∏_{e∈γ} (α_e^{ν_e−1}/Γ(ν_e)) |B_γ| dα_e ≤ ∫ |F_γ(ℓ)| e^{−Σa_iℓ_i²} dℓ,    |F_γ| ≤ C ∏_e|ℓ_e|^{−1} · (Σ_e|ℓ_e|^{−1})^ω.
+
+The lift is harmless: ∫α^{ν−1}e^{−αD}/Γ(ν) = D^{−ν} cancels the extra factors of D in N, and in the order-ω term a derivative falls on N, or on e^{−αD}
+and gives a factor α∂D. Each is at most a constant times |ℓ_e|^{−1} times the order-0 bound. The Gaussians control large ℓ. It remains to look at ℓ_e → 0.
+- *One loop.* A vertex has 2 electrons, a self-energy 1 and ω = 1. Both give |ℓ|^{−2}, integrable for d > 2.
+- *Two loops.* Every ℓ_e is ±ℓ₁, ±ℓ₂ or ±(ℓ₁ ± ℓ₂) for one fixed sign, according to the photons that cover e. Let c_j be the exponent of class j. In each case Σc_j = 4 < 2d: a vertex has
+  4 electrons, a self-energy 3 and ω = 1. Moreover c_j ≤ 3 < d. Indeed, not all electrons lie in one class, because each photon covers an electron and
+  the two photons have different end points. So a class holds at most 3 of the 4 electrons, or 2 of the 3, plus one from ω.
+  These two conditions suffice: the two larger of the three |ℓ| are comparable. In the region where class j is the smallest, integrate first over it
+  (c_j < d), then over the other momentum (Σc_j < 2d).
+- *Nested blocks.* The inner block has the one-loop bound with k = ℓ₁ and a factor |ℓ₁|^{ω}. This replaces the electrons it removes, so the outer integral is again |ℓ₁|^{−2}.
+- *External vertex inside a self-energy block.* It adds an electron and lowers ω to 0; the count is the same. *The q-derivative inside a self-energy block* replaces the factor from ω
+  = 1; the count is again the same, and the term is kept.
+- *External vertex or q-derivative inside a vertex block.* Two more powers of the scale: subleading, absent from T_γ (the audit confirms s⁶ against s⁴ for f3c P).
+For non-integer d split ℓ into its part along the outer vectors (at most 3 for one-loop blocks, 2 for two-loop blocks) and the rest. The Gram measure is positive for d > 3, and the
+powers are the same. ∎
+
+*Proof of (c).* For B_γ the bound allows Fubini in (ℓ, α_e), and the α-integral at fixed ℓ restores the propagators. By rotation and Dirac
+algebra the result is Vγ^μ, or W times the slashed line momentum (including its q-part) plus Qm. For C the lift is undone line by line. Let G(α) be the Gaussian integral of X e^{−ΣαD}, so that inserting D_e^r is
+(−∂/∂α_e)^r G. Let the parent power be ν and the label power n = ν − r. Integrating by parts in ∫α^{ν−1}/Γ(ν) (−∂)^r G dα, with G and its derivatives decaying at infinity by the bound on Φ:
+- n ≥ 1: no boundary term, and the result is ∫α^{n−1}/Γ(n) G dα;
+- n = 0: **the result is the boundary term** G(α_e = 0), the reduced integral with line e contracted, which is what the label means;
+- n < 0: it is (−∂)^{|n|}G at α_e = 0, the contracted integral with D_e^{|n|} in the numerator, again the meaning of the label.
+All these values are finite, because U ≥ ∏a_i > 0 also at α_e = 0. ∎
+
+*Remark.* The proof fails if the photon parameters are not held fixed first: the bound is not uniform as a_i → 0. That is where the ultraviolet problem sits, and it is left to (UV_λ).
+**Status of (I′), and the order of limits.** The block constants converge absolutely in the model (photon ~ ℓ⁻⁴), and in DR for 3 < d < 4 if the block has no self-energy inside.
+
+| regulator | (I′) term by term |
+|---|---|
+| model, 0 < λ < Λ < ∞ | argued: every block has negative degree, and Φ with e^{−λ²Σa} controls large parameters |
+| DR, λ > 0, d slightly below 4 | argued: linear divergences vanish after the Gaussian mean, the rest converges for d < 4 |
+| DR, λ = 0, f3a, f3c, f3d, f3f | argued for d slightly below 4: no soft letter |
+| DR, λ = 0, f3b, f3e, f3g, f3h, f3i, f3j | **false**: the infrared needs d > 4, the ultraviolet d < 4 |
+
+So on the DR side every identity of this file is used at **λ > 0, d < 4 fixed**. The order is: identity at λ > 0; then λ → 0 at fixed d, for the *subtracted* functions only; then d → 4.
+The step a₃(d, λ, ∞) → a₃(d, 0, ∞) (massless DR) is **not proved**. A route [A]: for fixed non-integer d each bare function has an expansion Σ_k λ^{k(d−4)}h_k(d) + o(λ^{1/2}), k ≥ 0,
+with h₀ the massless DR value. In a₃ the terms k ≥ 1 diverge as λ → 0 for d < 4. If a₃ has a finite limit (admissibility), they cancel, since their exponents are different, and the limit is the
+polynomial in the h₀, that is massless DR. The expansion needs a proof.
+
+**Checks** (`integrability_check.py`, `vertex_faces.py`)
+- Class counts of every UV block of the ten families: at most 3, and 3 occurs only in f3b, f3e, f3g [X]. These are electron counts; with ω = 1 included, 3 also occurs in P of f3j. The bound on Φ holds at 4,000 random points per family; the
+  least ratio is 2.4 [N].
+- For f3a, f3c, f3d every one-letter face, and every nested or product face AB, PA, QB (f3a), PA, QA (f3d), equals block × … × lower graph at random points mod 2⁶¹ − 1, with the full lifted
+  densities at d = 4 [X mod p]. The one-loop block is 24/(a+α+α′)⁵ in the variables of the parent lift; its integral with weight αα′ is exactly 1/a, which is V₁ at fixed a.
+- Two-loop vertex blocks at **fixed photon parameters, without a regulator**. Left: the face density from the Lean labels, integrated over the electron parameters. Right: the vertex
+  constant from an own radial integration of the trace strings of `heavy2.py` [N].
+
+| block | photons (a₁, a₂) | face integral | vertex constant | ∫\|·\| |
+|---|---|---|---|---|
+| f3a P | (1, 1); (1, 2.7); (1, 0.1) | 0.7725887222; 0.2175310098; 9.6823955695 | the same | equal to the value |
+| f3a Q | (1, 1); (1, 2.7); (1, 0.1) | 0.7725887222; 0.3315997451; 3.2753696002 | the same | equal to the value |
+| f3c P, Q | (1, 1); (1, 2.7); (1, 0.1) | −0.7725887222; −0.2483603977; −3.8578265065 | the same | 0.909; 0.293; 4.599 |
+| f3d P | (1, 1); (1, 2.7); (1, 0.1) | 0.9314718056; 0.2936539842; 9.9851507477 | the same | equal to the value |
+| f3d Q | (1, 1); (1, 2.7); (1, 0.1) | 0.7725887222; 0.2175310098; 9.6823955695 | the same | equal to the value |
+
+  Photons are listed by line number. Agreement is to 9 or more digits (the accuracy of the quadrature), including sign and normalization.
+
+## 4. Theorem A
+
+Write `𝓡I(d; α)` for the density of a function in Schwinger parameters, for R_u = 1, after this subtraction.
+
+**Hypothesis (UV_λ) [H].** For the coefficients of x³ in R₂ and of x^n, n ≤ 2, in R₁, R₂ and the on-shell self-energy, with
+the y-derivatives that occur (at most two), and for each λ > 0, there are r > 0, δ > 0 and G_λ with
+
+    |𝓡I(d; α)| e^{−λ²Σa_i} ≤ G_λ(α)  for |d−4| < r,    ∫ G_λ (1 + Σ_i a_i^{−δ}) dα < ∞,
+
+𝓡I is measurable in α and analytic in d. Nobody has built such a majorant; the evidence is in section 5. (I′) is assumed as well.
+
+**Theorem A (large Λ at fixed λ). Conditional on (UV_λ) and (I′).** Fix λ > 0. Then
+1. a₃(d, λ, ∞), defined for real d < 4 near 4, extends analytically to a neighbourhood of d = 4. In
+   particular its poles cancel. Call the value a₃^{DR}(λ).
+2. `|a₃(4, λ, Λ) − a₃^{DR}(λ)| ≤ C(λ) Λ^{−2δ}` for Λ ≥ 2 + λ.
+
+*Order of limits:* λ is fixed; on the model side d = 4 and Λ → ∞; on the DR side Λ = ∞ and d → 4. **Nothing is claimed about
+C(λ) as λ → 0**; this proof gives no uniform bound, since G_λ keeps the infrared singularities of the unsubtracted soft regions.
+The same statement holds for a₁ and a₂.
+
+*Proof [P, given (UV_λ), (I′)].* Every coefficient r(u) of R₁, R₂ and of the subtracted self-energy equals
+`∫ R_u 𝓡I(d; α) dα`. At Λ = ∞ the integrand is dominated by G_λ and analytic in d, so r(d, λ, ∞) is analytic near 4.
+At d = 4, `0 ≤ e^{−λ²Σa} − R_u ≤ e^{−λ²Σa} Σ_i e^{−(Λ²−λ²)a_i}` and `e^{−ca} ≤ C_δ (ca)^{−δ}`, so
+`|r(4, λ, Λ) − r(4, λ, ∞)| ≤ C Λ^{−2δ}`. The shell condition for y is `y_n = polynomial in subtracted
+self-energy coefficients of order ≤ n and y_j, j < n`; so y₁, y₂ have the same two properties. By Lemma 2, a₃ is one
+fixed polynomial in these numbers. ∎
+
+**Corollary (the form of section 9c) [P, given (UV_λ), (I′)].** With `Z = (1 + V♯_{mod})/(1 + V♯_{DR})`, the model functions
+at (4, λ, Λ) and the DR functions at (d, λ, ∞), at mass parameters h with equal y, satisfy
+`F̂₂^{mod} = Z F̂₂^{DR} + (1+V♯_{mod})·o(1)` and `1 + F̂₁^{mod} = Z(1 + F̂₁^{DR}) + (1+V♯_{mod})·o(1)`, coefficient by coefficient.
+The o(1) is that of R_i before multiplication by the divergent constants. The insertion is δ₁ = δ₂ = Z − 1 with a mass
+insertion. The ratio a does not see Z. The claim "bare = bare + O(1/Λ)" is therefore safe only for R_i and a, not for the bare F_i.
+
+## 5. Checks
+
+**Values**
+
+| check | result | mark |
+|---|---|---|
+| two-loop residual, undamped soft term, study's damping e^{−Vx²}, DR | a rational function of ε, regular, value **−127/3** at ε = 0 | [X] |
+| same, model, limit (λ, 1/Λ) → 0 | ln Λ² and ln λ² cancel, **−127/3** | [X] |
+| damped minus undamped soft faces, both schemes | exactly +20, so the original residual is **−67/3** | [X] |
+| sharp damping, sharp mass, both schemes | **−15** | [X] |
+| sharp damping, true mass insertion on shell | **−9** = −15 + (3/2)·4 | [P] |
+| sharp damping, study's lifted on-shell row M | **−10** = −15 + (3/2)(10/3); found by schemeB. M is 2·(mass insertion) − (2/3)·(graph), not the pure insertion | [P] |
+| Theorem A for the one-loop numbers of a₂ (`thmA_twoloop_check.py`): E = y₁∂_hF_{2,1} − R_{1,1}F_{2,1} at λ = 0.5 | DR 2.0421128385234602921262…; model differs by −9.6e−5, −2.0e−10, −4.0e−22 at Λ = 10³, 10⁶, 10¹² | [N] |
+| two-loop mass shift y₂ with the one-loop mass on shell, DR | both poles cancel; −14.05853560044257721549…, fitted by (39 − 37π² − 72ζ(3) + 48π² ln 2)/6 | [N], with m₂ from [S] |
+| the same number by quadrature at d = 4 without regulator (`mu2_quad.py`, `work/qc.py`) | −(20.174007 − 6.115474) = −14.058533 | [N], 6 digits |
+
+The last two rows are the first test of a *two-loop* scheme constant: the DR limit equals the d = 4 integral to which the model converges by R_u ≤ 1.
+A complete a₂ or a₃ at finite (λ, Λ) was not computed.
+
+**Ray margins, sharp damping** (`sharp_margins.py`, mod p; the study's order engine and data, new code for the exponents) [N]
+
+Mass rows. *none*: the family has no one-loop self-energy block. *sharp*: mass part subtracted at the sharp point like the k̸ part (Q♯).
+*M*: the study's lifted on-shell row. **The true mass insertion was not tested in any run.** Two-loop self-energy blocks (P of f3i, f3j) always have the sharp mass.
+"Bound" is the largest ray entry enumerated. All runs in the table are complete.
+
+| family | forest | λ | d | mass row | vectors | bound | min margin |
+|---|---|---|---|---|---|---|---|
+| f3a | UV | > 0 | 4 | none | 108 | 1 | 1 |
+| f3a | all letters (UV only) | 0 | 4 | none | 126 | 1 | 1 |
+| f3b (f3e mirror) | UV | > 0 | 4 | sharp | 114 | 2 | 1 |
+| f3b | all letters | 0 | 4 | M | 1543 | 2 | 1 |
+| f3c | UV | > 0 | 4 | none | 82 | 2 | 1 |
+| f3c | all letters (UV only) | 0 | 4 | none | 109 | 3 | 1 |
+| f3d (f3f mirror) | UV | > 0 | 4 | none | 143 | 2 | 1 |
+| f3d | all letters (UV only) | 0 | 4 | none | 90 | 1 | 1 |
+| f3g | UV | > 0 | 4 | sharp | 107 | 2 | 1 |
+| f3g | all letters | 0 | 4 | M | 1286 | 2 | 1 |
+| f3h | UV | > 0 | 4 | sharp | 60 | 4 | 1 |
+| f3h | all letters | 0 | – | – | not run | – | C₂ must be recomputed first |
+| f3i | UV | > 0 | 4 | none | 116 | 2 | 1 |
+| f3i | all letters | 0 | 4 | none | 337 | 2 | 1 |
+| f3j | UV | > 0 | 4 | sharp | 58 | 4 | 1 |
+| f3j | UV | > 0 | random mod p | sharp | 55 | 3 | 1 |
+| f3j | all letters | 0 | 4 | M | 679 | 3 | 1 |
+| f2a: F₂; F₂ + mass insertion; self-energy | UV | > 0 | 4 | none | 60; 60; 60 | 4 | 1 |
+| f2a: F₁ | UV | > 0 | 4 | none | 58 | 3 | 1 |
+| f2b: F₂; F₂ + mass insertion | UV | > 0 | 4 | sharp | 27; 27 | 4 | 1 |
+| f2b: F₁; self-energy | UV | > 0 | 4 | sharp | 26; 26 | 3 | 1 |
+
+| control | result |
+|---|---|
+| f3h, UV, λ > 0, sharp mass, **B terms left out**, bound 2 | margin 0 on 1 of 35 vectors: **fails, as it should** |
+| f3j, all letters, λ = 0, row M, **D terms left out**, bound 2 | **inconclusive**: 102 of the 104 vectors of one third done, no failure; the rest not run |
+| f3j with the study's damping e^{−Φ}, row M, λ = 0, bound 2 | margin 1, but only 121 of 157 vectors done |
+
+So the λ = 0 rows have no failing control yet. f3e and f3f were not run; they rest on the mirror symmetry. At random d the engine keeps the power U⁻² of d = 4.
+Margins on rays are not a majorant. For the study's damping, `SETE-MARGINS-D.md` section 4 now has complete scans at random d for all ten families, minimum margin 1, with controls that fail. **Further scans (f3h with soft terms, the true mass insertion) are on hold by instruction.**
+
+## 6. What Theorem A does not give: the joint limit
+
+`hresM` is a limit along `𝓝[>] 0 ×ˢ atTop`: m_γ and Λ are independent. Theorem A together with "a₃^{DR}(λ) → massless
+value" gives only the iterated limit (Λ first). The joint limit needs in addition, for example, that
+`a₃(4, λ, Λ) → a₃(4, 0+, Λ)` as λ → 0 **uniformly in Λ ≥ Λ₀**. A bare remainder like λ^s ln Λ would not suffice. This gap is also in
+section 9c.
+
+**A form that would give it (schemeB's part).** Keep the study's soft subtractions, with the sharp damping and the one-loop mass on shell. Then
+
+    a₃ = J₃ − j₁ a₂ − j₂ F_{2,1} + y₂ ∂_hF_{2,1} + E(u),     a₂ = J₂ − j₁ F_{2,1} + E₂(u),
+
+with J, j the subtracted integrals and y₂ as above. Each is an integral of R_u times one density. With a majorant at λ = 0, uniform for d near 4,
+its limit is joint in (λ, 1/Λ), because R_u ≤ 1, and equals the d → 4 limit.
+- E and E₂ are the defects of the subtraction against true counterterm insertions; see section 6a.
+- **The mass insertion is defined through row M.** With the non-mass shape s_d(x) = (d+2)x − 4 write the leading part of a one-loop self-energy block as (M/2)f_d + N s_d,
+  f_d = 2 + (d²−4)x/2. Put `Ins := M/2 + (d−2)²/(4(d−1)) · G`, with G the density of the reduced graph. For λ > 0 its integral is F′ (at two loops), and Ins has the powers of the parent lift.
+  The plain mass derivative is **not** admissible: at λ = 0 its x-integrand is identically 0, while its value tends to 4. Ins gives 10/3 + 2/3 = 4 directly at λ = 0.
+  F′ in the formula above always means ∫Ins.
+- So row M and the insertion differ by a density times the reduced graph, with coefficient (d−2)²/(4(d−1)), and the margins above should carry over [argued, not tested]. With the old shape 3x − 2 this is false at d ≠ 4.
+- This form needs, beyond the family packets, majorants for j₂ and y₂. The study reports margin 1 for its versions [S].
+
+**Remark on `hresD` [P].** Given `hDR`, `hasm`, `hM`, `hN` and `hN0`, `hresD` holds automatically with
+c = a1SixSetE − Σ fin f, since Σ rd = Σ dr − Σ(dr − rd). So the content of the comparison is that `hresM` holds with this same c. This does
+not prove `hresM`, and using (HE₆) for that would be circular.
+
+## 6a. The defect E with the true mass insertion
+
+Take the sharp damping in every UV block. For a one-loop self-energy block A with photon a and leading part (M/2)f_d + N s_d define
+
+    T_A := [(M/2) f_d + N s_d] V^{-1} e^{−a}  +  Ins · { [f_d V^{-1} + ρ_d] e^{−Vx²} − f_d V^{-1} e^{−a} },     ρ_d = x(2−x)(2+(d−2)x),
+
+up to the common weight. The first term is the whole sharp leading part. The bracket is the density of −y₁ (integral 3/2 at d = 4): the on-shell mass minus the sharp value of the
+**insertion** coefficient Q♯ − W♯ (not Q♯). *No contact term* means ∫s_d = 0 at fixed a; this holds for every d with s_d = (d+2)x − 4.
+
+*Nested term of f3j.* **T_{PA} := T_A applied to T_P N**: first the leading part of the reduced outer block, then T_A with its on-shell density kept whole. The opposite reading, the
+leading part along P of the on-shell density, would drop e^{−Vx²} and ρ_d and leave the divergent defect Q♯₁y₁F′ (audit, item 1). In f3b, f3e, f3g the mass row of A is subleading along the vertex block P, and
+in f3h the blocks are disjoint, so there the order does not matter.
+
+Write K_f for the resulting UV-subtracted family f (no soft letters), and I_f for the interior integral. By definition J₃ is the x³ coefficient of K₂/S.
+
+**Proposition E [P, given (I′) and (N)].** For λ > 0, with d = 4, Λ < ∞, or 3 < d < 4, Λ = ∞ (at λ = 0 only as a limit, section 3a):
+1. Σ_f K_f is the x³ coefficient of R₂(x; y₁x). The UV part of the defect vanishes, family by family and not only in the sum.
+2. **For f3a, f3c, f3d, f3f: I_f = K_f if the family packet uses the sharp damping, so they contribute 0 to E**, whatever mass row is chosen elsewhere.
+3. `E(u) = Σ_{f ∈ b,e,g,h,i,j} (soft terms of f) − S₁J₂ − S₂F_{2,1}`, where "soft terms of f" is Σ(−1)^{|S|+1}T̂_S over the forests with a soft letter.
+
+*Proof.* (1) By Proposition I(c), each T̂_S is a product of the constants V♯, W♯, Q♯ of its blocks, or y₁'s one-loop on-shell value, and the reduced graph. This is the same product that the expansion
+of R₂(x; y₁x) assigns to that forest (Lemma 3, multiplicative part; the audit confirms the sum over all forests symbolically, `bphz.py`). (2) The letter lists of these four families contain no soft letter, so I_f is the UV-subtracted integral K_f. All their
+blocks are vertex blocks (two electrons for one loop, four for two), hence there is no mass row. (3) From K₂/S,
+J₃ = K_{2,3} − S₁J₂ − S₂F_{2,1}, with K_{2,3} = Σ K_f, and I_f = K_f − (soft terms of f). ∎
+
+- *Checks for (2)*: the exact factorizations and the table in section 3a, at d = 4, for all faces of f3a, f3c, f3d; f3f by mirror symmetry. The remaining integral over the photon
+  parameters is the same on both sides, so the check does not depend on λ or Λ. At d ≠ 4 the audit checked f3c P numerically (d = 3.3, 3.7, 4.6).
+- **"E = 0 at three loops" is therefore equivalent to the soft-sum identity** Σ soft terms = S₁J₂ + S₂F_{2,1}. This is **open**: it is schemeB's input (b), including the 30 one-soft terms of f3b, f3e,
+  f3h, f3i. schemeB's numerical checks for the C group of f3j use the sharp mass, not the true insertion.
+- The bare one-soft faces of f3h C₂, f3b E, f3e E are now known at d = 7, 9, 11 (`SETE-MARGINS-D.md` section 3). That does not close the identity: the values use row M, and the nested terms are not covered.
+
+## 6b. What the pilots' damping costs
+
+The Lean definitions of f3c (`cTermP`, `cTermQ`) and f3j (`jTerm`) damp a block with e^{−F_γ/U_γ}, and f3j uses row M. Put `E_f := I_f(sharp, true insertion) − I_f(pilot)`, with the same soft letters. Then
+
+    E(u) = [soft-sum defect of the sharp system] + Σ_f E_f(u).
+
+**General identity [P].** Let T, T′ be the two systems of UV operators.
+- f3c: `E_f3c = 2 κ_P(u) F_{2,1}(u)`, with `κ_P(u) = ∫ R_u B_P (e^{−F_P/U_P} − e^{−a₁−a₂})`. This is exact at every regulator, by the factorization T_P = B_P × F_{2,1}. P and Q are mirror images [X, d = 4].
+- f3j: its forests are (1−A)(1−P−D)(1−C), and T_C commutes with T_A, T_P. Hence
+
+      E_f3j = − (A′−A)(1−P′−D)(1−C) N − (1−A)(P′−P)(1−C) N.
+
+  Each term is a **convergent block difference times a subtracted lower graph**.
+
+**f3c, value [N].** With α = a₁+s₁, β = a₂+s₂, s = s₃ (electron sums per momentum class) B_P depends only on (α, β, s). At d = 4 κ_P is a 4-dimensional projective integral, −∫B_P[ln(F_P/U_P) − ln(a₁+a₂)]:
+
+    κ_P = 8.249457270,     **E_f3c = 4κ_P = 32.997829081**     (0.515591079 in the Lean unit a₃/64).
+
+The audit has 8.24946 from separate code and the Lean table. I found no reliable closed form.
+
+**f3j, value [N].** Integrate A′−A over its block at d = 4. The one-loop constants are ∫(on-shell − sharp mass) = 3/2 and ∫s₄V^{-1}(e^{−a} − e^{−Vx²}) = 4/3, both exact. With c = 1/3 this gives
+
+    E_f3j = − (4/3)·n♯ − (1/2)·g♯ − b
+    n♯ = 62.106315023 = (480 + 8π²)/9 (fit, 10 digits)   contact function N of A, with (1−P′−D)(1−C)
+    g♯ = 8.000000000                                     f2b with sharp subtractions and sharp mass
+    b  = 90.133218560                                    (1−A)(P′−P)(1−C)N
+    **E_f3j = −176.941638590**                           (−2.764713103 in the Lean unit)
+
+- *Checks* (`e_f3j.py`, `work/e_checks.py`). The other ordering, −(A′−A)(1−P−D)(1−C) − (1−A′)(P′−P)(1−C), uses different integrals and gives the same number to 11 digits. The same code gives 29 for f2b with the
+  study's damping and K mass, which is the study's value. At two loops it gives the contact integral 26/3 exactly, so f2b goes from 131/9 (pilot terms) to 131/9 − 1 − (4/3)(26/3) = 2; independently 8 − (3/2)·4 = 2.
+- *Soft letters on G*: T_C acts on G as on N. T_D G = 0 in the unlifted form of G, and the insertion coefficient of T_D N is 0 as well (its A-part is pure contact), so D enters only n♯.
+- *Shared input*: the polynomials of f3j and f2b in `plans/f3jdom`. The f3j branch now uses s_d; at d = 4 both shapes agree, so the number does not depend on this.
+- Together the two pilots shift e* by −143.943809509 (−2.249122024 in the Lean unit). This is not small, so it must not be forgotten in (DEF).
+
+**Is the value the same in both schemes?** Yes, **if each difference is admissible** (schemeB, Lemma 3): then E_f(u) = ∫R_u × one density, R_u ≤ 1, and the limit along the model path (λ, 1/Λ) → 0 and along d → 4 is the
+same d = 4 integral. This does not use (HE₆). Without the majorants, equality is only expected. I did not compute E_f at d ≠ 4 or at finite (λ, Λ).
+
+**What a bridge lemma needs.**
+
+| | f3c | f3j |
+|---|---|---|
+| face identity | T_P = B_P × F_{2,1} density, for d near 4 (exact at d = 4; numerical at d ≠ 4, audit) | product form of A, P, PA; T_C commutes with T_A, T_P (checked exactly in d) |
+| block majorant | \|B_P\| \|e^{−F_P/U_P} − e^{−a₁−a₂}\| integrable, uniformly for d near 4 | the same for the one-loop A′−A and for (1−A)(P′−P), where A removes the inner divergence |
+| lower-graph majorant | one-loop F_{2,1}: elementary | the densities n♯ and g♯, two loops, with soft terms C, D, at λ = 0 |
+| size | one four-electron block | the larger part: about that of a two-loop family |
+
+- *f3c block, sketch [A].* After the scale integral one needs ∫\|B_P\|(1 + \|ln(F_P/U_P)\| + \|ln(a₁+a₂)\|) over the simplex. Section 3a gives min((Σα)²/(4Σa), Σα/4) ≤ F_P/U_P ≤ Σα, so
+  the logarithms are bounded by logarithms of Σa and Σα. B_P has no divergent subgraph, so the strict inequalities of the power count leave room for them.
+- *Consequence.* The pilots need not be redone. For f3c the bridge is cheap. For f3j compare its cost with a second domination run for the sharp density: if n♯, g♯ and b need three separate majorants, the rerun may be cheaper. For the **eight
+  other families** the sharp damping avoids the bridge altogether.
+
+## 7. Gaps, for the referee
+
+1. **(UV_λ) is a hypothesis**; Theorem A rests on it. (I′) is assumed, and (N) is a checked input for the ten families but an assumption for F₁ and the self-energy of f2a, f2b at d ≠ 4. (I) is proved in section 3a.
+2. **Attack first:** section 6b (new, not audited): the identity for E_f3j, the operator order, and the claim that the pilot terms are those of `jTerm`. Then the λ → 0 step of section 3a.
+3. The step from bare d < 4 integrals to the merged density uses continuation label by label; the merged density is what (UV_λ) bounds.
+4. Not proved here: that a₃(4, λ, Λ) is the model sum of `SetEAssemblyLimit.lean` (up to the factor 64), and that massless DR is `setECombination`.
+   These belong to `FamilyFixedLink` and `hasm`.
+5. The joint limit, λ → 0 and the soft-sum identity (section 6a) are open here.
+6. The closed forms and V₂ = W₂ use the study's trace builder (`heavy2.py`) for the integrands. The Gamma-function reduction is new code.
+7. y₂ in DR uses the closed form of m₂ from the study.
+
+**Where section 9c needs correction.** (a) It gives no bound uniform in λ, so it yields the iterated limit and not the joint one.
+(b) "Equal up to O(1/Λ)" is safe for a₃ and for the subtracted functions; for bare functions the error is multiplied by divergent constants.
+(c) Its bare comparison needs three-loop UV majorants at λ > 0, in addition to the family majorants, unless the latter imply them.
+
+## 8. Lean targets, if the proof survives review
+
+    sharp_ward_one, sharp_ward_two      V♯_n = W♯_n, n = 1, 2: d = 4 with Pauli–Villars, and DR from the closed forms
+    ratio_eq_sharp_ratio                Lemma 2 as a polynomial identity through x³ (ring)
+    phi_lower_bound                     Φ ≥ min((Σα)²/(4Σa), Σα/(2n)): elementary, reusable for the family majorants
+    sharpFace_integrable                Proposition I(b)
+    sharpFace_eq (per block)            Proposition I(c)
+    pilotBridge_f3c, pilotBridge_f3j    section 6b: E_f has the same limit on both paths
+    exists_dom_sharp (per object)       (UV_λ): ten families (seven up to mirror), and F₁, F₂, ∂_hF₂, self-energy of f2a, f2b
+    tendsto_a3_model, tendsto_a3_DR     Theorem A, from dominated convergence (`SETE-FAMILY-LIMITS.md`, `interior_limits`)
+
+- *Who defines the faces:* `rm f` and `rd f` should be "value minus interior integral" for the subtraction used by the family packet, in both schemes.
+- *Existing material* (statements read, not rebuilt): `QED.GradedProof.WI2.d₁_eq_d₂_one'` is the two-loop Ward identity on shell in the
+  model, not at zero momentum; `tendsto_ladderLabelCombination_closed` is the DR ladder limit; `exists_dom_xTermS` is a majorant for the crossed graph.
+- *Size.* The two-loop ladder bridge is about 3,600 lines, the crossed bridge about 3,200 (with certificates), the WI2 files 8,800. By that
+  measure the eight two-loop objects are of the order of 10,000 to 25,000 lines. The three-loop majorants cannot be sized before the f3j pilot reports.
+- *Alternatives.* Section 9c as written needs the same majorants plus an expansion by regions. Comparing the 12 + 2 two-loop blocks one by one needs each
+  finite part in both schemes. The e^{−Φ} damping needs about eight two-loop conversion integrals that the sharp damping avoids.
+
+## 9. Scripts
+
+`two_loop_exact.py`, `damped_exact.py`, `two_loop_sharp.py`, `ward_symbolic.py`, `mu2_check.py`, `mu2_quad.py`, `thmA_twoloop_check.py`,
+`vertex_faces.py`, `integrability_check.py`, `e_f3j.py`, `kappa_f3c.py`, `work/e_checks.py`, `sharp_margins.py` (`LAM=1 FULLM=1` for the rows with λ > 0); outputs in `work/`. `study/` is a copy of `origin/set-e-study-scripts`; the label data are read from the Lean files.
+
+## 10. Answers to the audit
+
+| item | answer |
+|---|---|
+| 1 nested {P, A} of f3j | **accepted**; T_{PA} := T_A(T_P N) with the on-shell density kept (section 6a). "Mass part" is Q♯ − W♯, the insertion coefficient |
+| 2 q-derivative in a self-energy block | **accepted**; q is an external momentum of the block (Lemma 3, section 3a) |
+| 3 pilots' damping | **accepted**; summary corrected, values and bridge in section 6b |
+| 4 shape at d ≠ 4 | **accepted**; s_d = (d+2)x − 4 and c = (d−2)²/(4(d−1)) used throughout. Row M is used in the margin table only at d = 4 |
+| 5 boundary terms | **accepted**; argument replaced (section 3a, proof of (c)) |
+| 6 F′ as one density | **accepted**; the insertion is defined through row M plus the graph (section 6) |
+| 7 (I′) at λ = 0 | **accepted**; order of limits stated, λ → 0 at fixed d < 4 is open (section 3a) |
+| 8 (N) | **weakened** as proposed |
+| 9 schemeB's citations of (I) and draft 2 | belongs to schemeB |
+
+No item was refuted. Numbers that change: none of the constants at d = 4.
