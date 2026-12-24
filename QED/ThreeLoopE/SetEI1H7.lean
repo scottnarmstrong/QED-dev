@@ -6,7 +6,9 @@ Authors: Scott Armstrong
 module
 
 public import QED.ThreeLoopE.SetEI1BValues
+public import QED.ThreeLoopE.SetEI1Pair2
 public import QED.ThreeLoopE.SetEI1Pair5
+public import QED.ThreeLoopE.SetEI1ChartFubini
 public import QED.ThreeLoopE.SetEI1TabWB1
 public import QED.ThreeLoopE.SetEI1H2
 public import QED.ThreeLoopE.SetEI1Terms
@@ -19,7 +21,7 @@ public import QED.ThreeLoopE.SetEI1Terms
 parameters `i1BTri p q`.
 
 * `i1J3GroupRest_eq_sum`: the density of side B is the sum of the 29 terms of `i1J3_terms`.
-* `i1H7_sum`: `I1H7` for `u p q` times the sum of the 29 values. The 23 proved terms are put in;
+* `i1H7_sum`: `I1H7` for `u p q` times the sum of the 29 values. The 24 proved terms are put in;
   the 6 open terms are hypotheses.
 * `i1H7_of_open`: `I1H7 i1TabWB1`. One more hypothesis is open, the identity of this sum with the
   table.
@@ -245,7 +247,12 @@ theorem I1H7Term.neg (h : I1H7Term F v) :
   · ring
   · ring
 
-/-! ### The 23 proved terms -/
+/-! ### The 24 proved terms -/
+
+theorem i1H7_d2 : I1H7Term (fun y => -i1BTD 10 12 2 y) i1BValG2 :=
+  .of_point g2Z fun G hZ => by
+    convert g2_value G.hh G.hH G.hG G.hk G.hD G.hu hZ using 2 with t
+    simp only [i1BTD]; ring
 
 theorem i1H7_d4 : I1H7Term (i1BTD 11 13 4) i1BValG4 :=
   .of_point g4Z fun G hZ => g4_value G.hh G.hH G.hG G.hk G.hD G.hN G.hu hZ
@@ -320,8 +327,8 @@ theorem i1H7_n135 : I1H7Term (fun y => -i1BTN 3 13 5 y) i1BValN135 :=
 
 /-- The sum of the 29 values. The arguments are the values of the terms that are still open, with
 their signs. -/
-noncomputable def i1BVal29 (d2 d6 r6 n86 n126 n136 : ℝ → ℝ → ℝ → ℝ → ℝ) (h D k u : ℝ) : ℝ :=
-  d2 h D k u + i1BValG4 h D k u + d6 h D k u + i1BValP1 h D k u + i1BValP3 h D k u +
+noncomputable def i1BVal29 (d6 r6 n86 n126 n136 : ℝ → ℝ → ℝ → ℝ → ℝ) (h D k u : ℝ) : ℝ :=
+  i1BValG2 h D k u + i1BValG4 h D k u + d6 h D k u + i1BValP1 h D k u + i1BValP3 h D k u +
     i1BValG7 h D k u + i1BValG5 h D k u +
   i1BValR8122 h D k u + i1BValR8114 h D k u + r6 h D k u + i1BValR1191 h D k u +
     i1BValR1293 h D k u + i1BValR1195 h D k u + i1BValR1297 h D k u +
@@ -330,16 +337,15 @@ noncomputable def i1BVal29 (d2 d6 r6 n86 n126 n136 : ℝ → ℝ → ℝ → ℝ
     i1BValN122 h D k u + i1BValN127 h D k u + i1BValN123 h D k u + n126 h D k u +
     i1BValN134 h D k u + i1BValN137 h D k u + i1BValN135 h D k u + n136 h D k u
 
-variable {d2 d6 r6 n86 n126 n136 : ℝ → ℝ → ℝ → ℝ → ℝ}
+variable {d6 r6 n86 n126 n136 : ℝ → ℝ → ℝ → ℝ → ℝ}
 
 /-- The value of the sum of the 29 terms, as a principal value at the pole of `δ`. -/
-theorem i1H7_terms (hd2 : I1H7Term (fun y => -i1BTD 10 12 2 y) d2)
-    (hd6 : I1H7Term (fun y => -i1BTD 12 13 6 y) d6)
+theorem i1H7_terms (hd6 : I1H7Term (fun y => -i1BTD 12 13 6 y) d6)
     (hr6 : I1H7Term (fun y => -i1BTR 8 12 6 y) r6) (hn86 : I1H7Term (i1BTN 0 8 6) n86)
     (hn126 : I1H7Term (fun y => -i1BTN 2 12 6 y) n126)
     (hn136 : I1H7Term (fun y => -i1BTN 3 13 6 y) n136) :
-    I1H7Term i1BSum29 (i1BVal29 d2 d6 r6 n86 n126 n136) :=
-  hd2.add i1H7_d4 |>.add hd6 |>.add i1H7_d1 |>.add i1H7_d3 |>.add i1H7_d7 |>.add i1H7_d5
+    I1H7Term i1BSum29 (i1BVal29 d6 r6 n86 n126 n136) :=
+  i1H7_d2.add i1H7_d4 |>.add hd6 |>.add i1H7_d1 |>.add i1H7_d3 |>.add i1H7_d7 |>.add i1H7_d5
     |>.add i1H7_r2 |>.add i1H7_r4 |>.add hr6 |>.add i1H7_r1 |>.add i1H7_r3 |>.add i1H7_r5
     |>.add i1H7_r7 |>.add hn86 |>.add i1H7_n82 |>.add i1H7_n84 |>.add (i1H7_n9 0)
     |>.add (i1H7_n9 2) |>.add (i1H7_n9 1).neg |>.add i1H7_n95 |>.add i1H7_n122 |>.add i1H7_n127
@@ -347,9 +353,9 @@ theorem i1H7_terms (hd2 : I1H7Term (fun y => -i1BTD 10 12 2 y) d2)
 
 /-- **From the sum of the terms to the density.** Integrability of the fibre gives a finite part in
 `t` of the whole density; it is the principal value of the sum. -/
-theorem i1H7_of_term {v : ℝ → ℝ → ℝ → ℝ → ℝ} (h1 : I1H1) (hv : I1H7Term i1BSum29 v) :
+theorem i1H7_of_term {v : ℝ → ℝ → ℝ → ℝ → ℝ} (hv : I1H7Term i1BSum29 v) :
     I1H7 fun p q u => u * p * q * v (i1BTri p q).1 (i1BTri p q).2.1 (i1BTri p q).2.2 u := by
-  filter_upwards [h1.2.2, i1B_ae_pq, hv] with x hi ⟨hp, hq, hne, hN⟩ hvx
+  filter_upwards [i1H1.2.2, i1B_ae_pq, hv] with x hi ⟨hp, hq, hne, hN⟩ hvx
   obtain ⟨-, -, b, -, hb, -, -⟩ := h2_fibre_split hp hq hi
   obtain ⟨h, D, k, e, -, -, hg⟩ := i1B_ae_gen hp hq hne hN
   filter_upwards [hb, hvx, hg, i1B_ae_ne (x.1 / x.2)] with u hbu hvu hgu hu
@@ -370,30 +376,28 @@ theorem i1H7_of_term {v : ℝ → ℝ → ℝ → ℝ → ℝ} (h1 : I1H1) (hv :
   have h4 := i1f_hasPVFP_congr_ae (hvu.const_mul (u * x.1 * x.2)) hE.symm
   exact i1f_hasPVFP_unique (h2_hasPVFP_of_hasFP ha hbu) h4 ▸ hbu
 
-/-- **`I1H7` for the sum of the 29 values.** Six terms are hypotheses. -/
-theorem i1H7_sum (h1 : I1H1) (hd2 : I1H7Term (fun y => -i1BTD 10 12 2 y) d2)
-    (hd6 : I1H7Term (fun y => -i1BTD 12 13 6 y) d6)
+/-- **`I1H7` for the sum of the 29 values.** Five terms are hypotheses. -/
+theorem i1H7_sum (hd6 : I1H7Term (fun y => -i1BTD 12 13 6 y) d6)
     (hr6 : I1H7Term (fun y => -i1BTR 8 12 6 y) r6) (hn86 : I1H7Term (i1BTN 0 8 6) n86)
     (hn126 : I1H7Term (fun y => -i1BTN 2 12 6 y) n126)
     (hn136 : I1H7Term (fun y => -i1BTN 3 13 6 y) n136) :
-    I1H7 fun p q u => u * p * q * i1BVal29 d2 d6 r6 n86 n126 n136
+    I1H7 fun p q u => u * p * q * i1BVal29 d6 r6 n86 n126 n136
       (i1BTri p q).1 (i1BTri p q).2.1 (i1BTri p q).2.2 u :=
-  i1H7_of_term h1 (i1H7_terms hd2 hd6 hr6 hn86 hn126 hn136)
+  i1H7_of_term (i1H7_terms hd6 hr6 hn86 hn126 hn136)
 
 /-- The identity of the sum of the 29 values with the table `i1TabWB1`, almost everywhere. -/
 def I1H7Table (v : ℝ → ℝ → ℝ → ℝ → ℝ) : Prop :=
   ∀ᵐ x ∂i1fDlog2, ∀ᵐ u ∂dlogMeasure, u * x.1 * x.2 *
     v (i1BTri x.1 x.2).1 (i1BTri x.1 x.2).2.1 (i1BTri x.1 x.2).2.2 u = i1TabWB1 x.1 x.2 u
 
-/-- **`I1H7` for the table `i1TabWB1`**, from the six open terms and the identity of the sum of
+/-- **`I1H7` for the table `i1TabWB1`**, from the five open terms and the identity of the sum of
 the values with the table. -/
-theorem i1H7_of_open (h1 : I1H1) (hd2 : I1H7Term (fun y => -i1BTD 10 12 2 y) d2)
-    (hd6 : I1H7Term (fun y => -i1BTD 12 13 6 y) d6)
+theorem i1H7_of_open (hd6 : I1H7Term (fun y => -i1BTD 12 13 6 y) d6)
     (hr6 : I1H7Term (fun y => -i1BTR 8 12 6 y) r6) (hn86 : I1H7Term (i1BTN 0 8 6) n86)
     (hn126 : I1H7Term (fun y => -i1BTN 2 12 6 y) n126)
     (hn136 : I1H7Term (fun y => -i1BTN 3 13 6 y) n136)
-    (hT : I1H7Table (i1BVal29 d2 d6 r6 n86 n126 n136)) : I1H7 i1TabWB1 := by
-  filter_upwards [i1H7_sum h1 hd2 hd6 hr6 hn86 hn126 hn136, hT] with x hx hTx
+    (hT : I1H7Table (i1BVal29 d6 r6 n86 n126 n136)) : I1H7 i1TabWB1 := by
+  filter_upwards [i1H7_sum hd6 hr6 hn86 hn126 hn136, hT] with x hx hTx
   filter_upwards [hx, hTx] with u hu hTu
   exact hTu ▸ hu
 
