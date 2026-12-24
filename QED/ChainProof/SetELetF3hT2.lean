@@ -23,10 +23,11 @@ import Mathlib.Tactic.Ring
 # The term `2` (`10ES`) of the data of f3h
 
 The electron line `5` with the photon `2` is a sharp one-loop block; the lines `3`, `4` with the
-photons `0`, `1` are the two-loop block of f2b. The numerator is `w (A + x B)`, where `w`, `x` belong
-to the one-loop block and `A`, `B` to the two-loop block. The integral over the line `5` replaces `x`
-by `4 / (d + 2)`, and `A + 4 B / (d + 2)` is `d - 2` times the numerator of the labels of the two-loop
-form factor, lifted to the powers `(4, 2)` (`t2_eqv`, `t2_ct`, checked by the kernel).
+photons `0`, `1` are the two-loop block of f2b. The numerator is `w (A + x B)`, where `w`, `x`
+belong to the one-loop block and `A`, `B` to the two-loop block. The integral over the line `5`
+replaces `x` by `4 / (d + 2)`, and `A + 4 B / (d + 2)` is `d - 2` times the numerator of the labels
+of the two-loop form factor, lifted to the powers `(4, 2)` (`t2_eqv`, `t2_ct`, checked by the
+kernel).
 
 * `letter_2`: the value is `12 (d - 2) / d * expSh * ctTwoB 3 2` with the labels of `V₀`.
 -/
@@ -187,7 +188,8 @@ theorem integral_outI {d a b : ℝ} (hd : 0 ≤ d) (ha : 0 < a) (hb : 0 < b) :
   rw [← ctTwoB_lift_fst 2 (by decide +kernel) (by simpa using hd) ha hb, ctTwoB, ← mul_assoc,
     show (6 : ℂ) * ctFac [4, 2] = 1 by simp [ctFac, Nat.factorial], one_mul, eInt,
     ← integral_complex_ofReal]
-  exact setIntegral_congr_fun measurableSet_orth fun x hx => (ctInt_eq t2_ct t2_atoms' t2_low ha hb hx).symm
+  exact setIntegral_congr_fun measurableSet_orth fun x hx =>
+    (ctInt_eq t2_ct t2_atoms' t2_low ha hb hx).symm
 
 /-! ### The data -/
 
@@ -322,7 +324,8 @@ theorem data_eq {d a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) {y : Fin 
   rw [dataLetter, ThmR.Data.letter, hP, ThmR.Data.tval]
   change _ * (_ * ((List.map (fun m => ThmR.evC m.1 (d : ℂ) * (m.2.map fun p =>
     (ThmR.ev (data.at p.1).1 z / ThmR.ev (data.p (data.at p.1).2) z) ^ p.2).prod)
-      (data.tm 2).num).sum * ThmR.ev (data.p (data.tm 2).u) z ^ (-(d : ℂ) / 2) * Complex.exp (-(List.map _ (data.tm 2).ex).sum))) = _
+      (data.tm 2).num).sum * ThmR.ev (data.p (data.tm 2).u) z ^ (-(d : ℂ) / 2) *
+        Complex.exp (-(List.map _ (data.tm 2).ex).sum))) = _
   rw [hN, hE, hu, q4, show (-(d : ℂ) / 2) =
     ((-(d / 2) : ℝ) : ℂ) by push_cast; ring, ← Complex.ofReal_cpow (mul_pos hS hT).le,
     mul_rpow hS.le hT.le, ← Complex.ofReal_neg, ← Complex.ofReal_exp, neg_add, Real.exp_add]
