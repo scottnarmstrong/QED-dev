@@ -5,10 +5,19 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ChainProof.SetECrossDeduce
 public import QED.ChainProof.SetECrossBG
+public import QED.ChainProof.SetECrossDeduce
+public import QED.ChainProof.SetECtDensModel
+public import QED.ChainProof.SetELetFamAD
+public import QED.ChainProof.SetELetFamC
+public import QED.ChainProof.SetELowA2
+public import QED.ChainProof.SetELowJ2
+public import QED.ChainProof.SetELowOne
+public import QED.ChainProof.SetELowY2
 public import QED.ThreeLoopE.SetECtDensInt
 public import QED.ThreeLoopE.SetEI1Final
+public import QED.ThreeLoopE.SetEI1TabCorr
+public import QED.ThreeLoopE.SetEI1TabWB2
 import QED.ChainProof.SetEFinal
 import QED.ThreeLoopE.SetECtDensCont
 import QED.ThreeLoopE.SetECtDensOneInt
@@ -18,15 +27,16 @@ import QED.ThreeLoopE.SetEI1Pieces
 /-!
 # Everything that is still open for (HE₆)
 
-`isFormFactorPair_vertexSetE_pauli_limit_of_open` is (HE₆) for the counterterm density `ctDens`. Its
-hypotheses are the statements that are not proved yet, and nothing else:
+`isFormFactorPair_vertexSetE_pauli_limit_of_open` is (HE₆) for the counterterm density `ctDens`.
+Besides `e ≠ 0` and `0 < m`, its hypotheses are the statements that are not proved yet:
 
-* `CtTwoOpen P₀`: the four two-loop factors of `ctDens` at `d = 4` are integrable against the
-  regulator;
-* `CtModelOpen P₀`: the regulated integral of `ctDens` at `d = 4` is the counterterm total of the
-  model;
-* `LetterIds ctDens termB termG W`: the values of the letters and the algebraic statement;
-* `I1H2`, `I1H4` to `I1H11`: the open pieces of the master `I₁`.
+* `FamB`, `FamG`, `FamH`, `FamI`, `FamJ`: the values of the letters of five families;
+* `LetterAlg`: the algebraic statement;
+* `I1H7` to `I1H11`: the open pieces of the master `I₁`.
+
+`openW` is the choice of the values with everything that is proved put in: the families f3a, f3c,
+f3d
+and the six lower functions. Its arguments are the values that are open.
 -/
 
 public section
@@ -39,34 +49,55 @@ open QED.ChainProof.SetECtProj QED.ThreeLoopE.SetEShp
 
 namespace QED.ChainProof.SetECrossMaj
 
-/-- **Open.** The two-loop factors of `ctDens` at `d = 4` are integrable against the regulator. -/
-@[expose] def CtTwoOpen (P₀ : Params) : Prop :=
-  ∀ mγ Λ : ℝ, 0 < mγ → mγ < Λ → mγ < 2 * P₀.m →
-    ∀ g ∈ [ctF₂ 4, ctS₂ 4, ctV0Two 4, ctV1Two 4], CtTwoInt (mγ / P₀.m) (Λ / P₀.m) g
+/-- The values, from those of the open families f3b, f3g, f3h, f3i, f3j. -/
+@[expose] noncomputable def openW (b g h i j : List LVal) : LetterVals where
+  a := aVals
+  b := b
+  c := F3c.cPQL ++ F3c.cPQL
+  d := dVals
+  g := g
+  h := h
+  i := i
+  j := j
+  j₁ := lowJ₁
+  F := lowF
+  F' := lowF'
+  j₂ := lowJ₂
+  y₂ := lowY₂
+  a₂ := lowA₂
 
-/-- **Open.** The regulated integral of `ctDens` at `d = 4` is the counterterm total of the model;
-the field `model` of `IsCtDensity`. -/
-@[expose] def CtModelOpen (P₀ : Params) : Prop :=
-  ∀ mγ Λ : ℝ, 0 < mγ → mγ < Λ → mγ < 2 * P₀.m → (ctCoeff P₀ mγ Λ : ℂ) = setEConst 4 *
-    ∫ a in orth (Fin 3), (setERegulator Finset.univ P₀.m (mγ, Λ) a : ℂ) * ctDens 4 a
-
-/-- `ctDens` is a counterterm density, from the two open statements about it. -/
-theorem isCtDensity_ctDens {P₀ : Params} (hm : 0 < P₀.m) (h2 : CtTwoOpen P₀)
-    (hM : CtModelOpen P₀) : IsCtDensity P₀ ctDens where
-  meas d := measurable_ctDens d
-  integrable mγ Λ h0 h1 h3 := integrableOn_ctDens
-    (ctOneInt_factors (div_pos h0 hm) (div_lt_div_of_pos_right h1 hm)) (h2 mγ Λ h0 h1 h3)
-  model := hM
-  value _ hd h4 := CtVal.hasVal_ctDens hd h4
+/-- The hypotheses of the deduction, from the open ones. -/
+theorem letterIds_of_open {b g h i j : List LVal}
+    (hB : FamB termB (openW b g h i j)) (hG : FamG termG (openW b g h i j))
+    (hH : FamH (openW b g h i j)) (hI : FamI (openW b g h i j))
+    (hJ : FamJ (openW b g h i j))
+    (hAlg : LetterAlg ctDens (openW b g h i j)) :
+    LetterIds ctDens termB termG (openW b g h i j) where
+  famA := famA rfl
+  famB := hB
+  famC := famC rfl
+  famD := famD rfl
+  famG := hG
+  famH := hH
+  famI := hI
+  famJ := hJ
+  lowJ₁ := lowJ₁_eq rfl
+  lowF := lowF_eq rfl
+  lowF' := lowF'_eq rfl
+  lowJ₂ := lowJ₂_eq rfl
+  lowY₂ := lowY₂_eq rfl
+  lowA₂ := lowA₂_eq rfl
+  alg := hAlg
 
 /-- **(HE₆), conditional on the statements that are still open.** -/
-theorem isFormFactorPair_vertexSetE_pauli_limit_of_open {W : LetterVals}
-    {WA2 : ℝ → ℝ → ℝ} {WA3 : ℝ → ℝ} {WB1 : ℝ → ℝ → ℝ → ℝ} {WB2 : ℝ → ℝ → ℝ}
-    {WB3gt WB3lt : ℝ → ℝ} {bGt bLt corr : ℝ} (P₀ : Params)
-    (hTwo : CtTwoOpen P₀) (hModel : CtModelOpen P₀) (hLetters : LetterIds ctDens termB termG W)
-    (i2 : I1H2) (i4 : I1H4 WA2) (i5 : I1H5 WA2 WA3) (i6 : I1H6) (i7 : I1H7 WB1)
-    (i8 : I1H8 WB1 WB2) (i9 : I1H9 WB2 WB3gt WB3lt) (i10 : I1H10 WB2 corr)
-    (i11 : I1H11 WB3gt WB3lt bGt bLt corr)
+theorem isFormFactorPair_vertexSetE_pauli_limit_of_open {b g h i j : List LVal}
+    {WB1 : ℝ → ℝ → ℝ → ℝ} {WB3gt WB3lt : ℝ → ℝ} {bGt bLt : ℝ} (P₀ : Params)
+    (hB : FamB termB (openW b g h i j)) (hG : FamG termG (openW b g h i j))
+    (hH : FamH (openW b g h i j)) (hI : FamI (openW b g h i j))
+    (hJ : FamJ (openW b g h i j))
+    (hAlg : LetterAlg ctDens (openW b g h i j))
+    (i7 : I1H7 WB1) (i8 : I1H8 WB1 i1TabWB2) (i9 : I1H9 i1TabWB2 WB3gt WB3lt)
+    (i10 : I1H10 i1TabWB2 i1TabCorr) (i11 : I1H11 WB3gt WB3lt bGt bLt i1TabCorr)
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
     ∃ RM : ℝ, ∀ M₁ M₂ c₁ c₂ : ℝ, P₀.m < M₁ → P₀.m < M₂ → RM < M₁ → RM < M₂ →
       1 + c₁ + c₂ = 0 → P₀.m ^ 2 + c₁ * M₁ ^ 2 + c₂ * M₂ ^ 2 = 0 →
@@ -112,8 +143,9 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_open {W : LetterVals}
               ∀ F : ℂ × ℂ, QED.OneLoop.IsFormFactorPair P₀.e P₀.m p' p V F →
                 ‖64 * (Real.pi : ℂ) ^ 6 * F.2 / (P₀.e : ℂ) ^ 6 -
                   (QED.ThreeLoop.a1SixSetE : ℂ)‖ < η := by
-  exact isFormFactorPair_vertexSetE_pauli_limit_of_ct P₀ (isCtDensity_ctDens hm hTwo hModel)
-    tendsto_ctDens_irrNearNeg (crossB_dom_of_sum crossSum_bg_dom (crossEq_of_letters hLetters))
-    (i1PInt_zero_of_open_pieces i2 i4 i5 i6 i7 i8 i9 i10 i11) he hm η hη
+  exact isFormFactorPair_vertexSetE_pauli_limit_of_ct P₀ (isCtDensity_ctDens P₀ he)
+    tendsto_ctDens_irrNearNeg (crossB_dom_of_sum crossSum_bg_dom
+      (crossEq_of_letters (letterIds_of_open hB hG hH hI hJ hAlg)))
+    (i1PInt_zero_of_open_pieces i7 i8 i9 i10 i11) he hm η hη
 
 end QED.ChainProof.SetECrossMaj

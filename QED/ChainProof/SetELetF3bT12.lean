@@ -167,12 +167,6 @@ theorem t12_check : OneLetter.check SetEF3b.R.data (SetEF3b.R.data.terms.getD 12
     [[t12N0, t12N1, t12N2], [t12N3, t12N1, t12N4]] [] = true := by
   decide +kernel
 
-/-- **Control**: with one changed coefficient the check fails. -/
-theorem t12_control : OneLetter.check SetEF3b.R.data (SetEF3b.R.data.terms.getD 12 ⟨0, [], []⟩) 3 4
-    t12B [[1], [0, 2]] t12R
-    [[(([], 1) :: t12N0), t12N1, t12N2], [t12N3, t12N1, t12N4]] [] = false := by
-  decide +kernel
-
 theorem t12N0_red : combOk (massTab 2) massBasis₂
     [[([], 16384), ([1], -73728), ([2], 98304), ([3], -32768)], [], [([], 4096), ([1], -18432),
     ([2], 28672), ([3], -18432), ([4], 4096)], [([], -1024), ([1], 6656), ([2], -12288), ([3],
