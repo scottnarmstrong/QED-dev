@@ -140,7 +140,8 @@ theorem at_val (h : ∀ i, 0 < α i) (d : ℂ) {a : ℕ} (ha : a < 9) :
   have hU : (gU bLine (bPad α) : ℂ) ≠ 0 := mod_cast (gU_bLine_pos h).ne'
   rw [h0, geoU, ev_pU, div_eq_iff hU]
   interval_cases a <;>
-    simp only [zD, zS, gPt, gS, gC, bTab, List.getD_cons_zero, List.getD_cons_succ, Matrix.cons_val] <;>
+    simp only [zD, zS, gPt, gS, gC, bTab, List.getD_cons_zero, List.getD_cons_succ,
+      Matrix.cons_val] <;>
     push_cast <;> field_simp <;>
     simp only [gU, mat_eq, vec_eq, Matrix.adjugate_fin_three, Matrix.det_fin_three, Matrix.mulVec,
       dotProduct, Fin.sum_univ_three] <;>
