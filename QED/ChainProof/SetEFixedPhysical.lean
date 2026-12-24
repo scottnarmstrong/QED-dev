@@ -6,16 +6,15 @@ Authors: Scott Armstrong
 module
 
 public import QED.ChainProof.SetEFixedMain
-public import QED.ThreeLoopE.SetEMastersPhysicalExpansions
-public import QED.ThreeLoopE.SetEMastersI4PlanP1Value
+public import QED.ThreeLoopE.SetEMastersPhysicalRemaining
 
 /-!
 # (HE₆) from the ten family statements at the physical masters (route K, conditional)
 
 `isFormFactorPair_vertexSetE_pauli_limit_of_physicalMasters` is
 `isFormFactorPair_vertexSetE_pauli_limit_of_familyLinks` at `QED.ThreeLoopE.setEPhysicalMasters`.
-The seventeen expansions are replaced by the five inputs about these masters that are still open.
-The first Taylor coefficient of `I₄` is `QED.ThreeLoopE.iteratedDeriv_one_i4PInt_zero`.
+The seventeen expansions are replaced by the three inputs about these masters that are still open
+(`QED.ThreeLoopE.setEPhysicalMasters_expansions_of_three`).
 -/
 
 public section
@@ -39,8 +38,7 @@ obligations:
   `SetEFam.tendsto_sum_a1SixSetE_of_families`;
 * `hasm`: the assembly identity, with the physical masters;
 * `h1`: the value at `0` of the finite master `I₁`;
-* `h4'`: the second Taylor coefficient of the finite factor of `I₄`;
-* `h6`, `h7'`: the integration-by-parts relations of `I₆`, `I₇`;
+* `h4`: the second Taylor coefficient of the finite factor of `I₄`;
 * `h7`: the derivative at `0` of the dotted companion of `I₇`. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_physicalMasters [l.NeBot]
     (hl : l ≤ 𝓝[≠] (0 : ℂ)) (P₀ : Params) (hfam : ∀ f, FamilyFixedLink P₀ f (a f))
@@ -52,10 +50,8 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_physicalMasters [l.NeBot]
     (hasm : ∀ᶠ ε in l, ∑ f, dr f (4 - 2 * ε) =
       N ε * QED.ThreeLoopE.setECombination setEPhysicalMasters ε)
     (h1 : QED.ThreeLoopE.i1PInt 0 = QED.ThreeLoopE.setELaurentI1 0)
-    (h4' : iteratedDeriv 2 QED.ThreeLoopE.i4PInt 0 / 2 = QED.ThreeLoopE.i4P2)
-    (h6 : setEPhysicalMasters.I6Rel QED.ThreeLoopE.setEI6F)
+    (h4 : iteratedDeriv 2 QED.ThreeLoopE.i4PInt 0 / 2 = QED.ThreeLoopE.i4P2)
     (h7 : deriv QED.ThreeLoopE.setEI7F 0 = QED.ThreeLoopE.setEI7F1)
-    (h7' : setEPhysicalMasters.I7Rel QED.ThreeLoopE.setEI7F)
     (hN : ContinuousAt N 0) (hN0 : N 0 = 1)
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
     ∃ RM : ℝ, ∀ M₁ M₂ c₁ c₂ : ℝ, P₀.m < M₁ → P₀.m < M₂ → RM < M₁ → RM < M₂ →
@@ -103,8 +99,7 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_physicalMasters [l.NeBot]
                 ‖64 * (Real.pi : ℂ) ^ 6 * F.2 / (P₀.e : ℂ) ^ 6 -
                   (QED.ThreeLoop.a1SixSetE : ℂ)‖ < η :=
   isFormFactorPair_vertexSetE_pauli_limit_of_familyLinks hl P₀ hfam hmodel hDR hres hasm
-    (QED.ThreeLoopE.setEPhysicalMasters_expansions_of_open_inputs h1
-      QED.ThreeLoopE.iteratedDeriv_one_i4PInt_zero h4' h6 h7 h7') hN hN0 he hm η hη
+    (QED.ThreeLoopE.setEPhysicalMasters_expansions_of_three h1 h4 h7) hN hN0 he hm η hη
 
 end QED.ChainProof.SetEFixed
 
