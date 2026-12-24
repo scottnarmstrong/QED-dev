@@ -95,7 +95,8 @@ private theorem ctF2aV0_value (hD : ∀ i, seCtDen2 0 k₁ k₂ i ≠ 0) :
       -((-2 : ℤ) : ℂ) *
         (LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 f2aV0pTarget +
           LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 ctF2aV0Rem) :=
-  (ctItems_sound ctKinA_ok k₁ k₂ [0, 1, 3, 4, 5] (ctUse2 (s := 0) hD) _ _ ctF2aV0_pre ctF2aV0_checks).trans
+  (ctItems_sound ctKinA_ok k₁ k₂ [0, 1, 3, 4, 5] (ctUse2 (s := 0) hD) _ _
+    ctF2aV0_pre ctF2aV0_checks).trans
     (ctFinal_sound _ _ _ (ctEmbF2a_eq k₁ k₂) _ _ _ _ ctF2aV0_final)
 
 private theorem ctF2bV0_value (hD : ∀ i, seCtDen2 1 k₁ k₂ i ≠ 0) :
@@ -103,7 +104,8 @@ private theorem ctF2bV0_value (hD : ∀ i, seCtDen2 1 k₁ k₂ i ≠ 0) :
       -((-2 : ℤ) : ℂ) *
         (LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 f2bV0pTarget +
           LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 ctF2bV0Rem) :=
-  (ctItems_sound ctKinH_ok k₁ k₂ [0, 1, 3, 4, 6] (ctUse2 (s := 1) hD) _ _ ctF2bV0_pre ctF2bV0_checks).trans
+  (ctItems_sound ctKinH_ok k₁ k₂ [0, 1, 3, 4, 6] (ctUse2 (s := 1) hD) _ _
+    ctF2bV0_pre ctF2bV0_checks).trans
     (ctFinal_sound _ _ _ (ctEmbF2b_eq k₁ k₂) _ _ _ _ ctF2bV0_final)
 
 private theorem ctF2aV1_value (hD : ∀ i, seCtDen2 0 k₁ k₂ i ≠ 0) :
@@ -111,7 +113,8 @@ private theorem ctF2aV1_value (hD : ∀ i, seCtDen2 0 k₁ k₂ i ≠ 0) :
       -((2 : ℤ) : ℂ) *
         (LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 f2aV1pTarget +
           LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 ctF2aV1Rem) :=
-  (ctItems_sound ctKinA_ok k₁ k₂ [0, 1, 3, 4, 5] (ctUse2 (s := 0) hD) _ _ ctF2aV1_pre ctF2aV1_checks).trans
+  (ctItems_sound ctKinA_ok k₁ k₂ [0, 1, 3, 4, 5] (ctUse2 (s := 0) hD) _ _
+    ctF2aV1_pre ctF2aV1_checks).trans
     (ctFinal_sound _ _ _ (ctEmbF2a_eq k₁ k₂) _ _ _ _ ctF2aV1_final)
 
 private theorem ctF2bV1_value (hD : ∀ i, seCtDen2 1 k₁ k₂ i ≠ 0) :
@@ -119,7 +122,8 @@ private theorem ctF2bV1_value (hD : ∀ i, seCtDen2 1 k₁ k₂ i ≠ 0) :
       -((2 : ℤ) : ℂ) *
         (LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 f2bV1pTarget +
           LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 ctF2bV1Rem) :=
-  (ctItems_sound ctKinH_ok k₁ k₂ [0, 1, 3, 4, 6] (ctUse2 (s := 1) hD) _ _ ctF2bV1_pre ctF2bV1_checks).trans
+  (ctItems_sound ctKinH_ok k₁ k₂ [0, 1, 3, 4, 6] (ctUse2 (s := 1) hD) _ _
+    ctF2bV1_pre ctF2bV1_checks).trans
     (ctFinal_sound _ _ _ (ctEmbF2b_eq k₁ k₂) _ _ _ _ ctF2bV1_final)
 
 /-- **The two-loop skeletons without insertion.** -/
