@@ -14,8 +14,9 @@ public import QED.ThreeLoopE.SetEF3iVal
 # The numerator master of `f3i` as a value of `f3c`
 
 The numerator master of `f3i` is `∫ k₂² / (D₁ D₅ D₆ D₇)`. The change of the loop momenta
-`k₁ ↦ k₃`, `k₂ ↦ k₂`, `k₃ ↦ k₁ - k₃` (`f3iNumMap`) carries the lines 1, 5, 6, 7 of `f3i` to the lines
-3, 7, 5, 4 of `f3c` and `k₂² = D₂` to `k₂² = D₂`, so the master is `∫ k₂² / (D₃ D₄ D₅ D₇)` of `f3c`.
+`k₁ ↦ k₃`, `k₂ ↦ k₂`, `k₃ ↦ k₁ - k₃` (`f3iNumMap`) carries the lines 1, 5, 6, 7 of `f3i` to the
+lines 3, 7, 5, 4 of `f3c` and `k₂² = D₂` to `k₂² = D₂`. So the master is `∫ k₂² / (D₃ D₄ D₅ D₇)`
+of `f3c`.
 For the values this is `f3iVal_numMaster`: no momenta occur in the proof, only the polynomials of
 the two families and their first derivatives on the face.
 -/
