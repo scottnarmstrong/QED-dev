@@ -1,0 +1,56 @@
+
+== lambda=0.846154 Lambda=3.076923 n=32
+d1                                         -0.981295468986
+d2                                         -0.981295469085
+dm                                         -6.154689088361
+D1                                         -1.517010048938
+D2                                         -1.517010055687
+DM                                         14.788757291023
+F22                                        4.266154390841
+h1                                         -5.173393619276
+h2                                         11.229139629327
+z1                                         -0.981295468986
+z2                                         -1.517010048739
+a2A                                        -1.086797726121
+a2B                                        -1.086797725960
+ctA                                        0.542335844479
+ctB                                        0.542335844228
+TOT-M terms                                0.542335844228
+Lean ctW                                   0.542335844170
+ctl factor 1/2 dropped                     -0.211764194270
+ctl dm2 at unshifted mass                  0.215862536558
+ctl z1*h1 cross term dropped               0.466257509078
+ctl Z1=1, Z2 kept (graphs)                 0.687494697999
+ctl vertex ct kept, Z2 line ct dropped     0.508019200035
+ctl 2-loop mass ct without insertions      0.139784201648
+ctl 2-loop: a2 without Z1                  0.086592614967
+rel diff ct A-B 4.6e-10  a2 A-B 1.5e-10  Z1-Z2: one loop -1.0e-10 two loop -4.4e-09
+time 47
+
+== lambda=0.400000 Lambda=6.000000 n=40
+d1                                         -1.464538909659
+d2                                         -1.464538982474
+dm                                         -11.924013325886
+D1                                         -5.838196150479
+D2                                         -5.838195604067
+DM                                         56.286075378207
+F22                                        18.373630387269
+h1                                         -10.459474343411
+h2                                         46.805964611273
+z1                                         -1.464538909659
+z2                                         -5.838196363174
+a2A                                        -3.446192211783
+a2B                                        -3.446192006946
+ctA                                        8.270919804322
+ctB                                        8.270918986707
+TOT-M terms                                8.270918986707
+Lean ctW                                   8.270918952041
+ctl factor 1/2 dropped                     -2.227565034563
+ctl dm2 at unshifted mass                  5.620446726134
+ctl z1*h1 cross term dropped               7.800377986318
+ctl Z1=1, Z2 kept (graphs)                 9.282807124649
+ctl vertex ct kept, Z2 line ct dropped     7.930424115701
+ctl 2-loop mass ct without insertions      5.149906517238
+ctl 2-loop: a2 without Z1                  0.325687513201
+rel diff ct A-B 9.9e-08  a2 A-B 5.9e-08  Z1-Z2: one loop -5.0e-08 two loop 9.4e-08
+time 84

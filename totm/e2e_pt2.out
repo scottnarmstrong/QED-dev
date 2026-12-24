@@ -1,0 +1,28 @@
+
+== lambda=0.400000 Lambda=6.000000 n=32
+d1                                         -1.464538909659
+d2                                         -1.464538982474
+dm                                         -11.924013325886
+D1                                         -5.838195854606
+D2                                         -5.838195441375
+DM                                         56.286075526247
+F22                                        18.373630298540
+h1                                         -10.459474343411
+h2                                         46.805964596620
+z1                                         -1.464538909659
+z2                                         -5.838196067301
+a2A                                        -3.446192300511
+a2B                                        -3.446192095675
+ctA                                        8.270919641426
+ctB                                        8.270918811365
+TOT-M terms                                8.270918811365
+Lean ctW                                   8.270918774912
+ctl factor 1/2 dropped                     -2.227565209906
+ctl dm2 at unshifted mass                  5.620446550791
+ctl z1*h1 cross term dropped               7.800377810975
+ctl Z1=1, Z2 kept (graphs)                 9.282806939693
+ctl vertex ct kept, Z2 line ct dropped     7.930423967396
+ctl 2-loop mass ct without insertions      5.149906354341
+ctl 2-loop: a2 without Z1                  0.325687424472
+rel diff ct A-B 1.0e-07  a2 A-B 5.9e-08  Z1-Z2: one loop -5.0e-08 two loop 7.1e-08
+time 47
