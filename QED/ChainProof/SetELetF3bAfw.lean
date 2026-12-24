@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.ChainProof.SetELetterMass
+public import QED.ThreeLoopE.SetESplitFast
 public import QED.ThreeLoopE.SetEF3bRNum
 public meta import QED.ThreeLoopE.SetESplitElab
 import Mathlib.Tactic.FieldSimp
@@ -49,11 +50,24 @@ run_cmd do
   ThmR.El.addList `AfwG0 500
     (El.row r 7 2 [6] 0 1 [3, 4, 5] 2 [1, 1] [-512, 1536, -512, -1536, 1024])
 
-theorem Afw_check : Split.check ⟨3, 4,
+theorem Afw_fast : Split.numFast ⟨3, 4,
     massFs 7 2 0 1 false [6] [(1, 0), (1, 1), (0, 1)] [3, 4, 5], [[], [1]], AfwR,
-    [[AfwP0, AfwG0]]⟩ SetEF3b.R.data
+    [[AfwP0, AfwG0]]⟩ ⟨96, 1, 2, 24⟩ SetEF3b.R.data
     (SetEF3b.R.data.terms.getD 5 ⟨0, [], []⟩) = true := by
   decide +kernel
+
+/-- **Control**: with one changed coefficient the comparison fails. -/
+theorem Afw_control : Split.numFast ⟨3, 4,
+    massFs 7 2 0 1 false [6] [(1, 0), (1, 1), (0, 1)] [3, 4, 5], [[], [1]], AfwR,
+    [[([], 1) :: AfwP0, AfwG0]]⟩ ⟨96, 1, 2, 24⟩ SetEF3b.R.data
+    (SetEF3b.R.data.terms.getD 5 ⟨0, [], []⟩) = false := by
+  decide +kernel
+
+theorem Afw_check : Split.Valid ⟨3, 4,
+    massFs 7 2 0 1 false [6] [(1, 0), (1, 1), (0, 1)] [3, 4, 5], [[], [1]], AfwR,
+    [[AfwP0, AfwG0]]⟩ SetEF3b.R.data
+    (SetEF3b.R.data.terms.getD 5 ⟨0, [], []⟩) :=
+  .of_fast (by decide +kernel) _ Afw_fast
 
 theorem Afw_o0 : combOk (sharpTab 1) [shP₁]
     [[([], -512), ([1], 2048), ([2], -2048)]]
@@ -97,7 +111,7 @@ theorem Afw_v0 (d b : ℝ) (h4 : 4 < d) (hb : 0 < b) :
 theorem letter_Afw : LetterEq (q := 4) (dataLetter (fun _ => ((1 / 4 : ℝ) : ℂ)) SetEF3b.R.data 5)
     [.two (fun d => -256 * (d - 1) ^ 2 / d) (cx expSh)
       (massC [(1, 0), (1, 1), (0, 1)] AfwG0)] :=
-  letterEq_mass₁ rot Afw_check (by decide +kernel) (by decide) rfl (by decide)
+  letterEq_mass₁V rot Afw_check (by decide +kernel) (by decide) rfl (by decide)
     (by decide) (by decide) (by decide +kernel) Afw_v0
 
 end QED.ChainProof.SetECrossMaj.F3b

@@ -600,6 +600,20 @@ theorem eval_num_of_fast {p : Fast.Par} (h : C.numFast p D X = true) (v : ℕ �
     rw [List.sum_map_mul_left]
     simp
 
+/-- A split is valid if its structure is right and the fast comparison passes. -/
+theorem Valid.of_fast (hs : C.shape D X = true) (p : Fast.Par) (h : C.numFast p D X = true) :
+    C.Valid D X := ⟨hs, eval_num_of_fast h⟩
+
 end Split
+
+/-- `N = c₁ G₁ + c₂ G₂`, compared by one packed value. -/
+theorem eval_comb_of_isZero {N c₁ G₁ c₂ G₂ : CPoly} (p : Pack.Par)
+    (h : Pack.isZero p [(N, [(none, [([], -1)])]), (G₁, [(none, c₁)]), (G₂, [(none, c₂)])] = true)
+    (v : ℕ → ℝ) : N.eval v = c₁.eval v * G₁.eval v + c₂.eval v * G₂.eval v := by
+  have := Pack.isZero_sound h v
+  simp only [Pack.Prods.eval, Pack.der, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+    CPoly.eval_cons, CPoly.eval_nil, Mono.eval_nil] at this
+  push_cast at this
+  linarith
 
 end QED.ThreeLoopE.Engine

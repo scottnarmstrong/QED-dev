@@ -7,9 +7,15 @@ module
 
 public import QED.ChainProof.SetECrossBG
 public import QED.ChainProof.SetECrossDeduce
+public import QED.ChainProof.SetELetF3bA
+public import QED.ChainProof.SetELetF3bAfw
+public import QED.ChainProof.SetELetF3bAos
 public import QED.ChainProof.SetELetF3bB
 public import QED.ChainProof.SetELetF3bD
 public import QED.ChainProof.SetELetF3bP
+public import QED.ChainProof.SetELetF3gA
+public import QED.ChainProof.SetELetF3gAfw
+public import QED.ChainProof.SetELetF3gAos
 public import QED.ChainProof.SetELetF3gD
 public import QED.ChainProof.SetELetF3gPQ
 public import QED.ChainProof.SetELetF3bT12
@@ -27,15 +33,16 @@ public import QED.ChainProof.SetELetF3bT9
 public import QED.ChainProof.SetELetF3gT6
 public import QED.ChainProof.SetELetF3gT7
 import QED.ThreeLoopE.SetEF3bDataBare
+import QED.ThreeLoopE.SetEF3gDatEq
 
 /-!
 # The families f3b and f3g from their letters
 
 * `FamEq.of_dataLetters`: one family from its data, with every term a letter of its own.
-* `famB_of_open`: **conditional** `FamB termB`. Open is the letter `A` (the terms 3, 4, 5).
-  The other sixteen terms are proved letters.
-* `famG_of_open`: **conditional** `FamG termG`. Open are the first term of the data (`h0`) and
-  the letter `A` (the terms 3, 4, 5).
+* `famB_of_open`: **conditional** `FamB termB` with any values of the terms 3, 4, 5.
+* `famB`: `FamB termB` for `W.b = bVals`; all nineteen letters are proved.
+* `famG_of_open`: **conditional** `FamG termG` with any values of the terms 3 and 4.
+* `famG`: `FamG termG` for `W.g = gVals`; all nine letters are proved.
 
 The kernel checks that the numbers of the letters, with the term `0`, are all terms of the data.
 -/
@@ -209,6 +216,28 @@ theorem famB_of_open {W : LetterVals} {LA LAos LAfw : List LVal}
       F3b.letter_AE_fw, F3b.letter_BE, F3b.letter_ABE, F3b.letter_DE, F3b.letter_ADE,
       List.forall_mem_nil _⟩
 
+/-- The value of the letter `A` of f3b. -/
+noncomputable def bValA : List LVal :=
+  [.two (fun d => 256 * (d - 1) / d) (cx expSh) (massC [(1, 0), (1, 1), (0, 1)] F3b.AN)]
+
+/-- The value of the letter `A_os` of f3b. -/
+noncomputable def bValAos : List LVal :=
+  [.two (fun d => 16 * (d - 2) * (d - 1)) (cx m1Fix)
+    (massC [(1, 0), (1, 1), (0, 1)] F3b.AosG0)]
+
+/-- The value of the letter `A_fw` of f3b. -/
+noncomputable def bValAfw : List LVal :=
+  [.two (fun d => -256 * (d - 1) ^ 2 / d) (cx expSh)
+    (massC [(1, 0), (1, 1), (0, 1)] F3b.AfwG0)]
+
+/-- The values of the letters of f3b. -/
+noncomputable def bVals : List LVal := (bLetters bValA bValAos bValAfw).flatMap Prod.snd
+
+/-- **The family f3b.** -/
+theorem famB {W : LetterVals} (hW : W.b = bVals) : FamB termB W :=
+  famB_of_open hW (const_letter F3b.letter_A) (const_letter F3b.letter_Aos)
+    (const_letter F3b.letter_Afw)
+
 /-! ### f3g -/
 
 /-- The value of the letter `P` of f3g. -/
@@ -235,14 +264,19 @@ noncomputable def gValPA : List LVal :=
 noncomputable def gValQA : List LVal :=
   [(.three (fun d => -64 * (d - 1) * (d - 2) ^ 3 / d ^ 2) (cx expSh) (cx fFix) (cx expSh))]
 
+/-- The value of the letter `A_fw` of f3g. -/
+noncomputable def gValAfw : List LVal :=
+  [.two (fun d => -256 * (d - 1) ^ 2 / d) (cx expSh)
+    (massC [(1, 0), (1, 1), (0, 1)] F3g.AfwG0)]
+
 /-- The letters of f3g with their values; the arguments are the values of the open letters. -/
-noncomputable def gLetters (LA LAos LAfw : List LVal) : List (ℕ × List LVal) :=
-  [(1, gValP), (2, gValQ), (3, LA), (4, LAos), (5, LAfw), (6, gValPA), (7, gValQA), (8, gValD),
+noncomputable def gLetters (LA LAos : List LVal) : List (ℕ × List LVal) :=
+  [(1, gValP), (2, gValQ), (3, LA), (4, LAos), (5, gValAfw), (6, gValPA), (7, gValQA), (8, gValD),
     (9, gValAD)]
 
 /-- **The list is complete**: with the term `0` it has every term of the data once. -/
-theorem g_perm (LA LAos LAfw : List LVal) :
-    (0 :: (gLetters LA LAos LAfw).map Prod.fst).Perm
+theorem g_perm (LA LAos : List LVal) :
+    (0 :: (gLetters LA LAos).map Prod.fst).Perm
       (List.range SetEF3g.R.data.terms.length) := by
   have h : SetEF3g.R.data.terms.length = 10 := by decide +kernel
   rw [h]
@@ -250,22 +284,38 @@ theorem g_perm (LA LAos LAfw : List LVal) :
   decide
 
 /-- **f3g from its open letters**: `FamG` for every `W` with these values. -/
-theorem famG_of_open {W : LetterVals} {LA LAos LAfw : List LVal}
-    (hW : W.g = (gLetters LA LAos LAfw).flatMap Prod.snd)
-    (h0 : ∀ (d : ℂ) (α : Fin 7 → ℝ), (∀ i, 0 < α i) →
-      dterm SetEF3g.R.data 0 d α = 4 * SetEF3g.fgTerm .one d α)
+theorem famG_of_open {W : LetterVals} {LA LAos : List LVal}
+    (hW : W.g = (gLetters LA LAos).flatMap Prod.snd)
     (hA : LetterEq (q := 4) (dataLetter (fun _ => 1 / 4) SetEF3g.R.data 3) LA)
-    (hAos : LetterEq (q := 4) (dataLetter (fun _ => 1 / 4) SetEF3g.R.data 4) LAos)
-    (hAfw : LetterEq (q := 4) (dataLetter (fun _ => 1 / 4) SetEF3g.R.data 5) LAfw) :
+    (hAos : LetterEq (q := 4) (dataLetter (fun _ => 1 / 4) SetEF3g.R.data 4) LAos) :
     FamG termG W := by
   rw [FamG, hW]
   refine FamEq.of_dataLetters (c := fun _ => 1 / 8) (v := fun _ => 1 / 4)
     (by norm_num : (1 / 2 : ℂ) ≠ 0) (fun _ => by norm_num) _
     (PhAll.of_pMaj (by norm_num) (by norm_num) SetEF3g.R.data_le) (fun d α h => ?_) (g_perm ..) ?_
-  · linear_combination 1 / 8 * h0 d α h
+  · have := SetEF3g.R.bare_eq d h
+    rw [dterm]
+    linear_combination 1 / 8 * this
   · simp only [gLetters, List.forall_mem_cons]
-    exact ⟨const_letter F3g.letter_P, const_letter F3g.letter_Q, hA, hAos, hAfw, F3g.letter_PA,
+    exact ⟨const_letter F3g.letter_P, const_letter F3g.letter_Q, hA, hAos,
+      const_letter F3g.letter_Afw, F3g.letter_PA,
       F3g.letter_QA, const_letter F3g.letter_D, const_letter F3g.letter_AD,
       List.forall_mem_nil _⟩
+
+/-- The value of the letter `A` of f3g. -/
+noncomputable def gValA : List LVal :=
+  [.two (fun d => 256 * (d - 1) / d) (cx expSh) (massC [(1, 0), (1, 1), (0, 1)] F3g.AN)]
+
+/-- The value of the letter `A_os` of f3g. -/
+noncomputable def gValAos : List LVal :=
+  [.two (fun d => 16 * (d - 2) * (d - 1)) (cx m1Fix)
+    (massC [(1, 0), (1, 1), (0, 1)] F3g.AosG0)]
+
+/-- The values of the letters of f3g. -/
+noncomputable def gVals : List LVal := (gLetters gValA gValAos).flatMap Prod.snd
+
+/-- **The family f3g.** -/
+theorem famG {W : LetterVals} (hW : W.g = gVals) : FamG termG W :=
+  famG_of_open hW (const_letter F3g.letter_A) (const_letter F3g.letter_Aos)
 
 end QED.ChainProof.SetECrossMaj
