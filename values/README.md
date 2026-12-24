@@ -1,0 +1,1 @@
+Independent values of f3c, f3d, f3f (docs/campaign/SETE-SOFT-AUDIT.md on hd6-local, last section): gen.py writes the densities T_*.txt from its own traces, integ.cpp is the Monte Carlo, r_*.out the results. No table or program of the project is used.
