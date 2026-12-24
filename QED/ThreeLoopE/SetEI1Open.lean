@@ -39,7 +39,8 @@ structure I1Open : Prop where
 
 /-- **The first set (e) master, conditionally on the open statements about side B.** -/
 theorem i1PInt_zero_of_open (h : I1Open) : i1PInt 0 = setELaurentI1 0 :=
-  i1PInt_zero_of_open_pieces (i1H7_of_table (i1H7Table_of_rows i1IdBridges_all h.h7_gtSum i1IdLtSum))
+  i1PInt_zero_of_open_pieces
+    (i1H7_of_table (i1H7Table_of_rows i1IdBridges_all h.h7_gtSum i1IdLtSum))
     (i1H8_of h8SecondGt h8SecondLt h.h8_valueGt h.h8_valueLt)
 
 end QED.ThreeLoopE
