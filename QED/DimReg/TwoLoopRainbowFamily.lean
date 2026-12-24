@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.DimReg.ThreeLoopLineRel
+public import QED.DimReg.ThreeLoopFace8MellinLine
 import QED.DimReg.ThreeLoopSector7
 import Mathlib.Tactic.Linarith
 
@@ -144,8 +145,8 @@ private theorem rainbowRaise_spec (i : Fin 4) : ∀ t ∈ ZPoly.toML (N := 4) (r
   obtain ⟨h1, h2⟩ := h i s hs
   exact ⟨h1, by rw [← sum_map_finRange]; exact h2⟩
 
-/-- The continued rainbow family along the direction `((8, 11, 3, 6), 11)`. -/
-noncomputable def rainbowFamily : LineFamily 4 where
+/-- The certified sector trees of `rainbowFamily`. -/
+noncomputable def rainbowTreeFamily : TreeFamily 4 where
   S := rainbowSector
   w := rainbowWeight
   one_le_w := by decide
@@ -164,17 +165,22 @@ noncomputable def rainbowFamily : LineFamily 4 where
   raise_spec := rainbowRaise_spec
   line T := (rainbowCheck_box T).2
 
+/-- The continued rainbow family along the direction `((8, 11, 3, 6), 11)`. -/
+noncomputable def rainbowFamily : LineFamily 4 := rainbowTreeFamily.toLineFamily
+
+@[no_expose] noncomputable instance : rainbowFamily.Tree := ⟨rainbowTreeFamily, rfl⟩
+
 /-- Positivity of the rainbow Lee–Pomeransky polynomial on the open orthant. -/
 theorem rainbowFamily_pos (x : Fin 4 → ℝ) (hx : x ∈ posOrthant 4) :
     0 < rainbowFamily.S.G.eval x :=
   rainbowFamily.pos x hx
 
 theorem rainbowFamily_poly : rainbowFamily.S.G = rainbowPoly := by
-  simp only [rainbowFamily, rainbowSector]
+  simp only [rainbowFamily, TreeFamily.toLineFamily, rainbowTreeFamily, rainbowSector]
 
 theorem rainbowFamily_direction :
     rainbowFamily.w = ![8, 11, 3, 6] ∧ rainbowFamily.h = 11 ∧ rainbowFamily.Lp = 3 := by
-  simp only [rainbowFamily, rainbowWeight, and_self]
+  simp only [rainbowFamily, TreeFamily.toLineFamily, rainbowTreeFamily, rainbowWeight, and_self]
 
 /-- The distinct affine exponent forms of the rainbow sectors. -/
 @[expose] def rainbowLeafForms : List AffForm :=
