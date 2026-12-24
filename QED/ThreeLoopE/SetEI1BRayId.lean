@@ -64,7 +64,7 @@ def i1BLtHQ : List (List (ℚ × ℕ) × ℕ × List I1TabTerm) :=
     ([(6, 2)], 0, i1CorrHLtT0_3), ([(6, 1)], 1, i1CorrHLtT1_1),
     ([(12, 1), (6, 0)], 1, i1CorrHLtT1_2), ([(6, 2)], 1, i1CorrHLtT1_3)]
 
-theorem i1BLtH_check : rayZero (WTrie.add
+theorem i1BLtHRay_check : rayZero (WTrie.add
     (rayTrieL i1BLtBig i1BLtTau i1InfSwap 1 (-1) true i1BLtHP) (rayTrieR i1BLtHQ)) = true := by
   decide +kernel
 
@@ -78,7 +78,7 @@ theorem i1BLtH_id (V Z : ℝ) :
         V ^ 2 * i1CorrSum i1CorrHLtT0_3 V) +
       6 * Z * (V * i1CorrSum i1CorrHLtT1_1 V + (2 * V + 1) * i1CorrSum i1CorrHLtT1_2 V +
         V ^ 2 * i1CorrSum i1CorrHLtT1_3 V) := by
-  have h := rayId_eq (by decide +kernel) i1BLtH_check V Z
+  have h := rayId_eq (by decide +kernel) i1BLtHRay_check V Z
   simp only [i1BLtHP, i1BLtHQ, rayIdL, rayIdR, rayPoly, List.map_cons,
     List.map_nil, List.sum_cons, List.sum_nil] at h
   push_cast at h
