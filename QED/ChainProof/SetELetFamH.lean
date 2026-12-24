@@ -6,6 +6,8 @@ Authors: Scott Armstrong
 module
 
 public import QED.ChainProof.SetECrossDeduce
+public import QED.ChainProof.SetELetF3hT1
+public import QED.ChainProof.SetELetF3hT3
 public import QED.ChainProof.SetELetF3hT5
 public import QED.ChainProof.SetELetF3hT6
 public import QED.ChainProof.SetELetF3hT7
@@ -15,10 +17,12 @@ public import QED.ChainProof.SetELetF3hT8
 # The family f3h from its terms
 
 The data of f3h have eight terms besides the unsubtracted one. The terms `5`, `6`, `7`, `8` have
-only one-loop blocks and are proved. The terms `1`, `2`, `3`, `4` have a two-loop block.
+only one-loop blocks and are proved. The terms `1`, `2`, `3`, `4` have a two-loop block; `1`
+and `3` are proved.
 
 * `F3h.val5`, `F3h.val6`, `F3h.val7`, `F3h.val8`: the values of the proved terms.
-* `famH_of_open`: the family for any values of the terms `1`, `2`, `3`, `4`, which are hypotheses.
+* `F3h.val1`: the value of the proved terms `1` and `3`.
+* `famH_of_open`: **conditional** family f3h; the terms `2` and `4`, with any values, are hypotheses.
 -/
 
 @[expose] public section
@@ -26,6 +30,10 @@ only one-loop blocks and are proved. The terms `1`, `2`, `3`, `4` have a two-loo
 open QED.ThreeLoopE OneFix OneBlock J2aFix
 
 namespace QED.ChainProof.SetECrossMaj
+
+/-- The value of the terms `1` and `3` of f3h. -/
+noncomputable def F3h.val1 : List LVal :=
+  [.two (fun _ => 1) (cx m1Fix) (cx₂ F3h.hM), .two (fun _ => 1) (cx fFix) (cx₂ F3h.hD)]
 
 /-- The value of the term `5` of f3h. -/
 noncomputable def F3h.val5 : List LVal :=
@@ -78,13 +86,11 @@ theorem F3h.dataLetter_eq (k : ℕ) (d : ℂ) (α : Fin (3 + 3) → ℝ) :
     List.sum_cons, List.sum_nil, add_zero]
   ring
 
-/-- **The family f3h** from its four terms with a two-loop block. -/
-theorem famH_of_open {W : LetterVals} {L₁ L₂ L₃ L₄ : List LVal}
-    (h₁ : LetterEq (q := 3) (dataLetter (fun d => (d - 2) / 2) SetEF3h.R.data 1) L₁)
+/-- **The family f3h** from its terms `2` and `4`. -/
+theorem famH_of_open {W : LetterVals} {L₂ L₄ : List LVal}
     (h₂ : LetterEq (q := 3) (dataLetter (fun d => (d - 2) / 2) SetEF3h.R.data 2) L₂)
-    (h₃ : LetterEq (q := 3) (dataLetter (fun d => (d - 2) / 2) SetEF3h.R.data 3) L₃)
     (h₄ : LetterEq (q := 3) (dataLetter (fun d => (d - 2) / 2) SetEF3h.R.data 4) L₄)
-    (hW : W.h = L₁ ++ L₂ ++ L₃ ++ L₄ ++ F3h.val5 ++ F3h.val6 ++ F3h.val7 ++ F3h.val8) :
+    (hW : W.h = F3h.val1 ++ L₂ ++ F3h.val1 ++ L₄ ++ F3h.val5 ++ F3h.val6 ++ F3h.val7 ++ F3h.val8) :
     FamH W := by
   have c {k : ℕ} {L : List LVal}
       (h : LetterEq (q := 3) (dataLetter (fun d => (d - 2) / 2) SetEF3h.R.data k) L) :
@@ -92,11 +98,12 @@ theorem famH_of_open {W : LetterVals} {L₁ L₂ L₃ L₄ : List LVal}
         ([k].map fun k => dterm SetEF3h.R.data k d α).sum) L :=
     (funext₂ (F3h.dataLetter_eq k) : dataLetter _ _ _ = _) ▸ h
   have n : SetEF3h.R.data.terms.length = 9 := by decide +kernel
-  refine famH_of_letters [([1], L₁), ([2], L₂), ([3], L₃), ([4], L₄), ([5], F3h.val5),
+  refine famH_of_letters [([1], F3h.val1), ([2], L₂), ([3], F3h.val1), ([4], L₄), ([5], F3h.val5),
     ([6], F3h.val6), ([7], F3h.val7), ([8], F3h.val8)] (by simp [hW])
     (n ▸ .refl (List.range 9)) fun l hl => ?_
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hl
   rcases hl with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  exacts [c h₁, c h₂, c h₃, c h₄, c F3h.letter_5, c F3h.letter_6, c F3h.letter_7, c F3h.letter_8]
+  exacts [c F3h.letter_1, c h₂, c F3h.letter_3, c h₄, c F3h.letter_5, c F3h.letter_6, c F3h.letter_7,
+    c F3h.letter_8]
 
 end QED.ChainProof.SetECrossMaj
