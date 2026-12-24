@@ -20,6 +20,8 @@ Run from inside this folder. `LIM` is the time limit in seconds, `DIMD` the dime
 | `python3 twoloop.py dr 1/1000000` | two-loop check |
 | `python3 c2_compact.py 4` | f3h C2 as one polynomial, in units of 768 |
 | `python3 soft1.py 7` | one-soft faces at odd d |
+| `KIND=S DIMD=4 python3 scan2.py 2b 3 0/1` | two-loop mass shift y2 (`2a`, `2b`) |
+| `DIMD=4 python3 scan_j2.py 2b 3 0/1` | two-loop F1 with soft letters (`CTRL=1`: controls) |
 | `python3 tree.py` | tree value of the F1 trace |
 
 `scan_summary.txt` is the merged summary of the full scans on the day of the commit; `t1_*` rows are reruns with the
