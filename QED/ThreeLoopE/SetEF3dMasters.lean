@@ -319,7 +319,7 @@ theorem f3dVal_I5 : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
   rw [show f3cLRI5.sum = 6 by decide +kernel]
   ring
 
-/-! ### `I₄`: no value theorem here. Where its value is needed, it is an explicit hypothesis.
+/-! ### `I₄`: the value is `f3dVal_I4` in `QED.ThreeLoopE.SetEI4Families`.
 Lines [0, 1, 2, 4, 5, 6], face polynomial of 48 terms. -/
 
 /-! ### `I₂` -/
