@@ -167,30 +167,42 @@ theorem mul (hg : S2Eq g g') (hh : S2Eq h h') :
     linarith
 
 /-- Functions of `t` and `q` with the rate of `s2_ray_word`. -/
+theorem of_rate' {f f' : ℝ → ℝ → ℝ} (h : ∀ b, 0 < b → WexpRateAt 1 1 b fun X Y =>
+      f X Y - f' (X + 1 * Y) Y) {T : ℝ} (h' : S2Eq (f' T) (f' T)) :
+    S2Eq (fun Y => f (T - Y) Y) (f' T) := by
+  refine ⟨h'.1, fun a _ ha => ?_⟩
+  obtain ⟨C, hC, h1⟩ := h (1 / 4) (by norm_num) (1 / 2) (by norm_num) (by norm_num)
+  refine ⟨C * exp (1 / 2 * T), by positivity, fun Y hY => ?_⟩
+  have := h1 (T - Y) Y hY
+  simp only [show T - Y + 1 * Y = T by ring] at this
+  refine this.trans ?_
+  rw [mul_assoc C, ← exp_add]
+  exact mul_le_mul_of_nonneg_left (exp_le_exp.2 (by nlinarith)) hC
+
+@[inherit_doc of_rate']
 theorem of_rate {f f' : ℝ → ℝ → ℝ} (h : ∀ b, 0 < b → WexpRateAt 1 1 b fun X Y =>
       f X Y - f' (X + 1 * Y) Y) (h' : ∀ b, 0 < b → WexpFam b fun X Y => f' (X + 1 * Y) Y) (T : ℝ) :
-    S2Eq (fun Y => f (T - Y) Y) fun Y => f' T Y := by
-  have e (Y : ℝ) : T - Y + 1 * Y = T := by ring
-  constructor
-  · intro a ha
-    obtain ⟨C, hC, h1⟩ := (h' _ (half_pos ha)).grow _ (half_pos ha)
-    refine ⟨C * exp (a / 2 * |T|), by positivity, fun Y hY => ?_⟩
-    have := h1 (T - Y) Y hY
-    simp only [e] at this
-    refine this.trans ?_
-    rw [mul_assoc, ← exp_add]
-    refine mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) hC
-    have h3 := abs_sub T Y
-    rw [abs_of_nonneg hY] at h3
-    nlinarith
-  · intro a _ ha
-    obtain ⟨C, hC, h1⟩ := h (1 / 4) (by norm_num) (1 / 2) (by norm_num) (by norm_num)
-    refine ⟨C * exp (1 / 2 * T), by positivity, fun Y hY => ?_⟩
-    have := h1 (T - Y) Y hY
-    simp only [e] at this
-    refine this.trans ?_
-    rw [mul_assoc C, ← exp_add]
-    exact mul_le_mul_of_nonneg_left (exp_le_exp.2 (by nlinarith)) hC
+    S2Eq (fun Y => f (T - Y) Y) (f' T) := by
+  refine of_rate' h ⟨fun a ha => ?_, fun a _ _ => ⟨0, le_rfl, fun Y _ => by simp⟩⟩
+  obtain ⟨C, hC, h1⟩ := (h' _ (half_pos ha)).grow _ (half_pos ha)
+  refine ⟨C * exp (a / 2 * |T|), by positivity, fun Y hY => ?_⟩
+  have := h1 (T - Y) Y hY
+  simp only [show T - Y + 1 * Y = T by ring] at this
+  refine this.trans ?_
+  rw [mul_assoc, ← exp_add]
+  refine mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) hC
+  have h3 := abs_sub T Y
+  rw [abs_of_nonneg hY] at h3
+  nlinarith
+
+theorem tendsto (hg : S2Eq g g') : Tendsto (fun Y => g Y - g' Y) atTop (𝓝 0) := by
+  obtain ⟨C, _, h⟩ := hg.2 (1 / 8) (by norm_num) (by norm_num)
+  have h0 := (tendsto_exp_neg_atTop_nhds_zero.comp
+    (tendsto_id.const_mul_atTop (show (0 : ℝ) < 1 / 8 by norm_num))).const_mul C
+  rw [mul_zero] at h0
+  refine squeeze_zero_norm' ?_ h0
+  filter_upwards [eventually_ge_atTop 0] with Y hY
+  simpa using h Y hY
 
 end S2Eq
 
