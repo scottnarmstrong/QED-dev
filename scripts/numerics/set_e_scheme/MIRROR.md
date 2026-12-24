@@ -2,7 +2,7 @@
 
 Packet `scheme`, 2026-12-24. Paper and scripts, no Lean. d is a symbol throughout.
 Marks: [P] proof here; [X] exact check at random points modulo 2^61 − 1 or in ℚ; [CA] exact polynomial identity; [L] in Lean.
-Used in `plans/schemeB/ASSEMBLY-GAP-v5.md` §2, "Mirror families". It answers G3 of `plans/iprime/AUDIT-V5.md`.
+Used in `plans/schemeB/ASSEMBLY-GAP-v6.md` §2, "Mirror families". It answers G3 of `plans/iprime/AUDIT-V5.md`.
 
 ## 1. Statement
 
@@ -56,8 +56,8 @@ The forest lists are carried to each other with their signs: 14 terms for f3b an
 ## 4. What the deduction uses [P]
 
 - **Regulator.** R(a) = ∏(e^{−λ²a_i} − e^{−Λ²a_i}) is symmetric in the photons, so R∘β = R. For every integrable term g, ∫R·g∘β = ∫R·g. This gives equal a, rm and fin.
-- **Dimensional side.** The regions a_i ≷ 1 are permuted. The exponents δ_i are permuted with the photons ((D3) of v5): for δ of the mirror, the partner has (δ2, δ0, δ1). At δ = 0 and after the sum over the regions, DR[J], DR[letters], and hence dr and rd, are equal.
-- **Counterterm shares.** v5 puts all of CT_DR in one of a, c, g, h, i, j. So ct_b = ct_e = ct_d = ct_f = 0, and dr₄ = dr₁, dr₅ = dr₃ hold without a statement about counterterm graphs. Any other choice would need ct_e = ct_b and ct_f = ct_d.
+- **Dimensional side.** The regions a_i ≷ 1 are permuted. The exponents δ_i are permuted with the photons ((D3) of v6 §4): for δ of the mirror, the partner has (δ2, δ0, δ1). At δ = 0 and after the sum over the regions, DR[J], DR[letters], and hence dr and rd, are equal.
+- **Counterterm shares.** v6 §2 puts all of CT_DR in f3c. So ct_b = ct_e = ct_d = ct_f = 0, and dr₄ = dr₁, dr₅ = dr₃ hold without a statement about counterterm graphs. Any other choice would need ct_e = ct_b and ct_f = ct_d.
 - **Caution.** The identity holds after the renaming, not at the same α. A pointwise cancellation in the photon parameters (E = 0) must use f3e in the names of f3b, or symmetrize (PS-v6 §5).
 
 ## 5. Lean densities

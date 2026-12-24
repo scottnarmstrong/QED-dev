@@ -1,78 +1,172 @@
 # The DR side of the cross statement: the simplest form for Lean
 
-schemeB, 2026-12-24. Paper and offline checks only; no Lean, no commit. **Lemma E (§1) has had no second reader. The laptop session's proof of B.6 (`LAPTOP-LOWER-REVIEW.md`) is checked in §3.**
+schemeB, 2026-12-24, second version, after `auditE/AUDIT-E.md`. Paper and offline checks only; no Lean, no commit, and no statement below has been type-checked.
+**Read by a second person:** Theorem E′ and Lemma M (they are the auditor's; read here). **Not read:** §1.3 to §1.6, the table of §2, the estimates.
 Marks: [P] argued here on paper; [CA] exact offline computation; [N] numerical; [L] in Lean (statement read); [E] estimate by reading, not measured; [O] open.
-GAP = `ASSEMBLY-GAP-v5.md`; HP, G0 = `plans/hasm/PLAN.md`, `GATE0.md`. Scripts and outputs: `plans/schemeB/drside/`.
+GAP = `ASSEMBLY-GAP-v6.md`; HP, G0, ST = `PLAN.md`, `GATE0.md`, `STEP1.md` of the hasm packet; AE = `auditE/AUDIT-E.md`; LOWER, ROUTE = the scheme packet; PS = `PROOF-SOFT-v6.md`. Scripts: `drside/`, `formE/`.
 
 ## 0. Recommendation
 
-1. **dr as in HP, choice D:** dr_f = setEConst·(V_f + ct_f), with V_f the line-continued value, built from the facets of the Newton polytope (G0 §4).
-2. **Real irrational d near 4**, with the filter of G0 §5. No condition on the sign of d − 4 is needed.
-3. **On paper: B.6 holds,** by the laptop session's uniqueness argument. I tried to refute it and could not; one reason in it is wrong and is repaired in §3. So GAP §4 stands with the regional value, and choice D is legitimate now.
-4. **In Lean: drop the regional functional** and prove GAP §4 for the line value itself. The facet relations, applied to the subtracted density, do this. It is **Lemma E** (§1): if a finite sum of terms is integrable, the sum of their line values is its integral. (D1) and the comparison B.6 then disappear, and no continuation in several variables occurs.
+1. **The short route holds: yes.** Every step of GAP §4 that involves a letter is an identity at every fixed a > 0, after the electron integration (§2). So the new lemma is applied **once, to bare terms only**. No letter needs a facet list.
+2. **One list of rows serves both forms.** The rows of the hasm packet for P = U + F also drive the recursion for the Schwinger density U^{−K}e^{−F/U}, with the same slacks (§1.4). No separate facets, no polar rays and no condition on non-polar rays are needed.
+3. **Filter:** real irrational d with **d > 4**. This is finer than the filter of the hasm packet, so its theorems apply unchanged. It makes one Gamma integral converge (§1.5); otherwise it is not needed.
+4. dr as before, choice D: dr_f = setEConst·(V_f + ct_f), with V_f in `jetVal`.
 
-Cost of this step [E]: 2,600–6,100 lines by hand, 500–2,000 generated, besides G0 and the parts shared with the model side.
+Cost [E]: **2,400–4,600 lines by hand** (before: 2,600–6,100) and 100–300 generated (before: 500–2,000), without the trace data (§5).
 
-Weakest points: the facet lists of the letters, and convergence for terms with an exponential (§4).
+## 1. The lemma in the form for Lean
 
-## 1. Lemma E
+### 1.1 Dilations and val
 
-**Terms.** A term is g(a, x) = c·(monomial)·∏_i P_i^{−s_i}·e^{−Φ} in photon parameters a ∈ (0,∞)³ and electron parameters x. The P_i have positive coefficients, Φ = 0 or a sum of quotients F/U and photon parameters. All bare densities, UV letters, exact soft labels and their products should be finite sums of terms; the on-shell rows have still to be compared with this form [O, finite].
-Two terms may have different polynomials and different electron variables. Only the photon variables are common.
+X = (0,∞)^ι with Lebesgue measure, ι finite. For μ ∈ ℤ^ι and t > 0 let
 
-- For a ray μ = (p, q), p the photon part, let E_μ be the dilation field and |μ| the sum of its entries.
-- The *slack* σ_μ(g) is the exponent of g on that ray, measure included.
-- ρ_g(a) = ∫g dx. It is assumed to converge absolutely at each a > 0.
-- val(g) is the line value.
+    (T_{μ,t}g)(x) = t^{|μ|}·g(t^{μ_i}x_i),   |μ| = Σμ_i.
 
-**Hypotheses on each term.**
-- (E-i) *Facets:* a finite list of rays such that all slacks > 0 implies absolute convergence.
-- (E-ii) *Euler:* (E_μ + |μ|)g = σ_μ g + r. Here r is a finite sum of terms whose slack on μ is larger by at least 1, and no other slack is smaller. (This is (F1), (F2) of G0.)
-- (E-iii) No slack on a ray with p ≠ 0 is 0 or a negative integer. For irrational d this means: a ray with d-coefficient 0 has slack > 0.
+T_{μ,t} preserves L¹ and the integral, and all T commute.
+- **Reg(ι):** measurable g for which there is a finite list of (μ_j, t_j, c_j), t_j > 0, c_j ∈ ℂ, **c_j ≠ 1**, with ∏_j(T_{μ_j,t_j} − c_j)g ∈ L¹.
+- **val g** := ∫∏_j(T_{μ_j,t_j} − c_j)g / ∏_j(1 − c_j).
 
-**Lemma E [P].** Let g_1, …, g_n be terms with R := Σ_k ρ_{g_k} ∈ L¹(da). Then Σ_k val(g_k) = ∫R da.
+**Theorem E′ (AE §4) [P].**
+1. val does not depend on the list. Reg is a vector space and val is linear. On L¹ it is the integral.
+2. val(g∘π) = val(g) for a bijection π of the variables; val(g₁⊗g₂) = val(g₁)val(g₂).
+3. *Projection.* Let ι = photons ⊔ electrons, g ∈ Reg(ι), and ∫|g|dx < ∞ for almost every a. Then ρ_g(a) := ∫g(a,x)dx is in Reg(photons), and val(ρ_g) = val(g).
 
-*Proof.*
-1. *Operators on photon densities.* Integration by parts in x gives (E_p + |p|)ρ_g = ∫(E_{(p,q)} + |p| + |q|)g dx for every q. So a dilation of the photons can be computed on each term with any electron part.
-2. Let Λ be the finite multiset of pairs (p, s): p the photon part of a listed ray of some term, s a nonpositive value that the slack takes there, or takes after steps of (E-ii). Take one copy for each listed ray, since two rays of one term can have the same p. By (E-iii) every s ≠ 0. Put A := ∏_{(p,s) ∈ Λ}(s − E_p − |p|). The factors commute.
-3. *Each Aρ_{g_k} is in L¹.* On a ray μ of g_k use the factors with its p, with the electron part of μ. The factor with s = σ_μ removes the leading part, the next ones remove what is left, until the slack is positive. All other factors never lower a slack, by (E-ii). Then use (E-i).
-4. *Line values.* val satisfies the relation ∫(E_μ + |μ|)g = 0 in the form val((E_μ + |μ|)g) = 0. So ∫Aρ_{g_k} = val(Ag_k) = (∏s)·val(g_k).
-5. *The sum.* R is only in L¹, so it cannot be differentiated. Take a smooth ψ with compact support on the group of photon dilations and put R_ψ = ∫ψ(t)·(∏t_i)R(t·a)d^×t. Then R_ψ ∈ L¹, ∫(E_p + |p|)R_ψ = 0, and ∫AR_ψ = (∏s)·∫ψ·∫R.
-6. Termwise ∫(Aρ_{g_k})_ψ = ∫ψ·∫Aρ_{g_k}, by Tonelli and step 3. Sum over k, use step 4, and divide by ∏s·∫ψ ≠ 0. ∎
+*Proof.* 1: (T − c) maps L¹ to L¹ with ∫(T − c)h = (1 − c)∫h. For two lists A, A′: ∏(1−c′)∫Ag = ∫A′Ag = ∫AA′g = ∏(1−c)∫A′g. For a sum use AA′. 2: conjugate the list by π; use A₁⊗A₂. 3: substitution in x gives ρ_{T_{(p,q),t}g} = T_{p,t}ρ_g, so Aρ_g is the electron integral of Ag. If p = 0 the factor is the number 1 − c ≠ 0. ∎
 
-**Remarks.**
-- No bound on derivatives of J_f is needed, only J_f ∈ L¹.
-- Nested soft pairs, UV subdivergences and the order −1 of f3h need no separate treatment. They only add pairs to Λ.
-- The lemma works for UV and soft divergences together. A single photon cut-off does not: its UV and soft powers cancel in products unless d < 4.
+**Lemma E is part 1:** if Σ_kρ_k ∈ L¹, then Σ_kval(ρ_k) = ∫Σ_kρ_k. Line values, derivatives and averaging are gone.
 
-**Exact example.** g = x(a+x)^{−d/2}e^{−x²/(a+x)}. One step on the ray (2, 1) gives (d−4)^{−1} times a convergent Beta integral, and that is the known value Γ(3−d/2)Γ(d−4)/Γ(d−3).
-**[N]** `e_one.out`: ρ_1 − Mρ_M, two terms with different masses. Neither converges, the difference does. Integral and line values agree to 7 digits at d = 3.7, 3.9, 4.1, 4.3 and M = 2, 3.
+### 1.2 Lemma M (one step)
 
-## 2. GAP §4 with the line value
+Let σ ≠ 0 be real, g continuous, and suppose that for every x the function u ↦ u^{−σ}(T_{μ,u}g)(x) has the derivative u^{−σ−1}(T_{μ,u}g′)(x), g′ continuous. If g′ ∈ Reg, then g ∈ Reg and **val(g) = −val(g′)/σ**.
+*Proof.* With t = 2: (T_{μ,2} − 2^σ)g = 𝒦g′, 𝒦h := ∫₁²(2/u)^σT_{μ,u}h du/u. 𝒦 maps L¹ to L¹, commutes with every T, and ∫𝒦h = ((2^σ − 1)/σ)∫h. Apply the list of g′. ∎
 
-Read DR[·] := val(·). The steps become:
+### 1.3 Theorem C: val is the fixed word of the hasm packet
 
-| GAP §4 | now |
-|---|---|
-| (D1) regularity | (E-iii), a finite check on rays |
-| (D2) products | the steps can be done in each factor separately, and the convergent integrals factorize |
-| (D3) renaming | relabelling of variables |
-| (D4) integrable densities | Lemma E |
-| step 1: V_f = ∫J_f + Σval(letters of f) | Lemma E for the terms of b_f − Σletters, with R = ∫J_f dx |
-| step 2: Σletters = P(d)(F_{2,3} − J₃) | Prop. I(c), W1 and Theorem S are identities at fixed photon parameters. Lemma E with R = 0 turns them into identities of values |
-| step 3: Lemma W2 | the same, R = 0 |
-| (L3) of GAP §5 | Lemma E for the terms of q_d |
+Let F be a `FacetFamily` (ST §2.1), G its polynomial, d > 0 real and irrational, n ≥ 1 integer labels, and g_{n,d}(x) := ∏x_i^{n_i−1}G(x)^{−d/2}. Let L be a word in the rows with slack_u(n,d) + (number of u in L) > 0 for every row u. Then
 
-So additivity, products, renaming and (D4) all hold, and **no common direction is needed**, because the value does not depend on the line.
+    g_{n,d} ∈ Reg   and   val g_{n,d} = F.cont L n d.
 
-**Why a common line would not do it.**
-- The letter identities hold after the electron integration. A weight on the electrons destroys them for λ ≠ 0.
-- A weight on the photons alone has no convergent point: with d = d₀ + 2hλ and photon weight w, one-loop UV needs w > h and one-soft needs h > w. `dir.out` confirms this for all eight polynomials.
-- Lemma E avoids the problem, because it uses the identities at λ = 0 only.
+*Proof.* Induction on L.
+- *L empty:* all slacks are > 0, so (F3) gives convergence, and both sides are `lpIntegral`.
+- *L = u :: L′, u = (μ, −m), σ = slack_u(n,d) = ⟨μ,n⟩ − md/2.* σ ≠ 0 by `NonRes`. Explicitly
 
-**What B.6 still contains.** b_f is written in Schwinger form on the parent lines; V_f is the sum over certificate labels. Needed: val of the Schwinger terms = Lee–Pomeransky value, and labels + completion = trace at real d (input 5 of GAP). Both are algebra plus the relation for the unit rays; the completion labels are scaleless, so their value is 0.
+      u^{−σ}T_{μ,u}g_{n,d} = ∏x_i^{n_i−1}·(Σ_αc_αu^{⟨μ,α⟩−m}x^α)^{−d/2}.
+
+  Its derivative has the form of Lemma M with g′ = −(d/2)Σ_α(⟨μ,α⟩ − m)c_αg_{n+α,d+2}. So val g = (d/2)/σ·Σ_α(⟨μ,α⟩ − m)c_α·val g_{n+α,d+2}. **This is the definition of `cont`.** Terms with ⟨μ,α⟩ = m drop out; the others gain at least 1 on u and lose nothing on another row. ∎
+
+With L = word(Kof): val g_{n,d} = Jline n d 0, hence for n ≥ 1
+
+    F.val n d = Γ(d/2)/(Γ(L_pd/2 − |n|)∏Γ(n_i))·val g_{n,d}.
+
+No line, no meromorphic function and no identity theorem occurs on the side of val.
+
+### 1.4 The Schwinger density: the same rows
+
+g^S_{n,K} := ∏x_i^{n_i−1}U^{−K}e^{−F/U}, K = d/2 + k, n ≥ 1. For **every** row u = (μ, −m) of P = U + F, the row −(1,…,1) included, with σ = ⟨μ,n⟩ − mK:
+
+    σ·val g^S_{n,K} = K Σ_β(⟨μ,β⟩−m)u_β·val g^S_{n+β,K+1} + Σ_α(⟨μ,α⟩−m)f_α·val g^S_{n+α,K+1}
+                      − Σ_{α,β}(⟨μ,β⟩−m)f_αu_β·val g^S_{n+α+β,K+2}.                                  (1)
+
+*Proof.* u^{−σ}T_{μ,u}g^S = ∏x_i^{n_i−1}·(U_u)^{−K}e^{−F_u/U_u} with U_u = Σu_βu^{⟨μ,β⟩−m}x^β, and F_u likewise. Differentiate and use Lemma M. ∎
+- All monomials of U and of F are monomials of P, so every ⟨μ,·⟩ − m is ≥ 0. Each term gains the integer in front of it on the row u and loses nothing on another row.
+- This settles the objection of AE §2 to (E-ii): the loss on non-polar rays appears only if one uses the minima of U and F separately. With the row of P there is none.
+
+**Membership.** g^S_{n,K} ∈ Reg for all n ≥ 1 and irrational d: the induction of §1.3 with (1).
+*Base:* all slacks > 0, among them L_pK − |n|. Then x^{n−1}P^{−K} ∈ L¹ by (F3), and by Tonelli for positive functions
+
+    ∫x^{n−1}P^{−K} = Γ(L_pK−|n|)/Γ(K)·∫g^S_{n,K},
+
+so g^S_{n,K} ∈ L¹.
+
+**Hypotheses on the bare densities: all of them.** For the eight families a, b, c, d, g, h, i, j (e, f by renaming) and the lower graphs f1, f2a, f2b:
+1. the `FacetFamily` data of P = U + F: needed for hasm anyway for the eight; new for f1, f2a, f2b;
+2. Σ_β, Σ_α as lists: U has the terms of degree L, F those of degree L + 1, coefficients ≥ 1;
+3. convergence at fixed a, from the finite check
+
+       c(F + (Σ_ia_i)U) − (Σ_ex_e)U has no negative coefficient, c = 1 to 4,        [CA, `formE/data.out`, all 13 graphs]
+
+   that is F/U ≥ Σx_e/c − Σa_i. Together with U ≥ ∏a_i it gives ∫|g|dx < ∞ at every a > 0, for every monomial and every d;
+4. (N): b_f = labels + completion, d real.
+
+### 1.5 From the Schwinger form to Lee–Pomeransky, for whole labels
+
+Let n be a label with n_b ≤ 0 off the parent lines, ν ≥ 1 with ν_i ≥ n_i, K = d/2, and
+
+    L_n := ∏x_i^{ν_i−1}/Γ(ν_i)·∏_i(−∂_i)^{ν_i−n_i}∏_b(−∂_b)^{−n_b}[U^{−K}e^{−F/U}] at x_b = 0;   Λ_n: the same with P^{−K}.
+
+b_f is a sum of c_n(d)L_n, with ν the powers of the parent lines (photons: ν = 1).
+
+**Lemma S.** If s := L_pK − Σn > 0, then val(Λ_n) = Γ(s)/Γ(K)·val(L_n).
+*Proof.* L_n has one scaling behaviour, so with T_u := T_{(1,…,1),u}
+
+    Λ_n = Γ(K)⁻¹∫₀^∞u^{s−1}e^{−u}T_uL_n du,
+
+pointwise convergent: the integrand behaves like u^{K−1} at 0. The operator maps L¹ to L¹ because s > 0, commutes with every T, and multiplies integrals by Γ(s)/Γ(K). L_n ∈ Reg by §1.4, since it is a finite sum of g^S with n ≥ 1. ∎
+- *s > 0 means d > 4.* The largest Σn is 8 for all ten families, completion included, 6 for the two-loop and 4 for the one-loop functions that occur in CT [CA, `formE/data.out`]. L_pK is 2d, 3d/2, d.
+- For d < 4 one extra factor (T_{(1,…,1),2} − 2^{−s}) would do. With d > 4 it is not needed.
+
+### 1.6 Labels with powers ≤ 0: the unit rows
+
+**Lemma J.** For d > 4 irrational and s > 0 as above: **val(L_n) = `jetVal` n d.** Entries ≤ 0 on photons and electrons and off the parent lines are allowed.
+*Proof.* By Lemma S and the prefactor in `jetVal` it is enough that val(Λ_n) = Γ(s)/Γ(K)·jetVal n d. Λ_n is a finite sum of g_{m,d+2j} with m ≥ 1, so Theorem C applies to each term.
+1. *The unit row e_i in Theorem C* says val(−∂_i(x_ih)) = 0 for each such monomial h. So one derivative and one power of x_i/ν_i can be removed together:
+
+       val(x_i^m/m!·(−∂_i)h) = val(x_i^{m−1}/(m−1)!·h),   m ≥ 1.
+
+   This brings ν_i down to max(n_i, 1).
+2. *An entry n_i ≤ 0.* What is left is x_i⁰(−∂_i)(−∂_i)^{|n_i|}(…). Expand (−∂_i)^{|n_i|}(…) in monomials. Those with a factor x_i vanish by 1; in `jetVal` they carry poch(0, α_i) = 0. For a monomial without x_i the remaining −∂_i gives the **raised sum**, and that is F.val at the label with entry 0:
+
+       F.val m d = Σ_γc_γγ_i·(ratio of the normalizations)·F.val(m+γ, d+2).
+
+   In Lean: `val_eq_raised_sum` (`DimReg/ThreeLoopFace8Direction.lean:106`), private at present. Its proof uses only the facts 1–5 of ST, so it holds for facet families.
+3. *Off the parent lines* both sides take the same derivatives at x_b = 0 on the polynomial. The constants agree by GAP, Lemma 4, step 6. ∎
+
+**The same on densities (unit-ray lemma) [P].** Not needed for the route above; it answers point 1 of AE §7 directly. Let H(a_i, a′) be continuous on a_i ≥ 0, absolutely continuous in a_i, with H → 0 as a_i → ∞, for almost every a′. If −∂_iH ∈ Reg, then H(0,·) ∈ Reg in one variable less, and val(−∂_iH) = val(H(0,·)).
+*Proof.* T_{μ,t}(−∂_iH) = −∂_i(T′H), where T′ dilates all variables but has the factor t^{|μ|−μ_i}. So A(−∂_iH) = −∂_i(A′H), and its integral over a_i is (A′H)(0,·) = A″(H(0,·)), with A″ the list A without the entry μ_i. Integrate over a′. The numbers c_j are the same. ∎
+
+**Tests.** `formE/closed.out`: (1) for 124 valid rows at random s, K, 60 digits; Lemma J on a two-loop family with a numerator, 144 labels at each of two d, 50 digits. `formE/oneloop_neg.out` [N]: val computed from finite dilations for photon powers 1, 0, −1, −2, d = 3.8 and 4.2: agrees with the closed form of `jetVal` to 4–6 digits.
+
+## 2. GAP §4 step by step: is it an identity at fixed a?
+
+Fix d real, irrational, near 4, and a ∈ (0,∞)³. "Fixed a" means: after the electron integration, before any functional in a. Sym is the average over the names of the photons. Symmetrized densities of products in separate photon variables form a commutative ring, graded by the number of photons.
+
+| step | at fixed a? | source, remark |
+|---|---|---|
+| b_f = J_f + Σletters | **yes**, before the x-integration | definition. The x-integrals of whole letters converge: Prop. I(b), PS §8 Step 0 |
+| UV letters = block constants ⊗ reduced graph | **yes** | Prop. I(c) is stated at fixed a |
+| W1, V♯ = W♯ | **yes**, for each skeleton | LOWER §1, identity (1): the extra term is ∂_α of an electron parameter |
+| forest sum = R₂ | **yes, with Sym** | algebra in the ring; ROUTE, Lemma 3 |
+| on-shell mass row, ∂_h | **yes** | F′ comes from the mass derivative by a total α-derivative at fixed a, PS §10 |
+| Theorem S, with S₂ and the nested terms | **yes, with Sym** | PS §0, level 1: "at every fixed positive value of all photon parameters". The proof uses no integration by parts in a (PS §12) |
+| lower functions: letters of f2a, f2b; j₂, y₂ | **yes, with Sym** | LOWER, Theorem L and Corollary: "no integration over a was used" |
+| a₂ | **yes** | gluing note §3, step 1: all faces at fixed photon parameters |
+| products, 1/S, K at truncated y, h = h(x) | **yes** | ring operations |
+| W2, Z₂(1 + F̂₁) = 1 | **yes**, for each skeleton | LOWER §1: total α-derivative; ∂_μ at fixed a; the slope at the shell is algebra. Mass 1 + h: as a power series in h. [N] at h = 0 only |
+| ring identity (R) | **yes** | formal |
+| (N), b_f = labels + completion | **yes** | identity of integrands |
+| renaming | no | val(ρ∘π) = val(ρ) |
+| sum over the ten families | **yes** | finite sum; f3e, f3f by MIRROR |
+| V_f = Σc_n·val(L_n) | no | Lemma J, for bare terms only |
+
+**Result: confirmed.** No step uses an integration in a. So for every a > 0
+
+    Sym Σ_fρ_{b_f} + P(d)·Sym ρ_CT = Sym Σ_f∫J_f dx + P(d)·Sym ρ_G,                                   (2)
+
+ρ_CT the density of a₃ − F_{2,3} = [F̂₂/(1+F̂₁)]_{x³} − F_{2,3}, ρ_G that of −j₁a₂ − j₂F + y₂F′ (q_d for each factor).
+
+**Deduction of (D).**
+1. The right side of (2) is in L¹: (FAM), and (L1) for the factors of ρ_G.
+2. The left side has only bare terms, all in Reg by §1.4 and the projection. Theorem E′ gives Σ_fval(ρ_{b_f}) + P·val(ρ_CT) = Σ_f∫J_f + P·G(d), with G(d) := −∫j₁·∫a₂ − ∫j₂·∫F + ∫y₂·∫F′.
+3. val(ρ_{b_f}) = V_f and P·val(ρ_CT) = CT_DR, by Lemma J, products, and vanishing of the scaleless completion labels (`jetVal_eq_zero`).
+4. Multiply by setEConst. ∎
+
+(L3) of GAP §5 is no longer a step: G(d) is a polynomial in the ∫q_d, and (L1) gives its limit. Lemmas 2, 3 and 4 of GAP are not used in this route.
+
+**What (2) needs in Lean** is the same set of identities as the model side: Prop. I, W1, Theorem S, Theorem L, a₂. Only W2 is extra.
 
 ## 3. The laptop session's proof of B.6
+
+*(First version; superseded for GAP v6 by `SETE-VALUE-UNIQUE.md` and `AUDIT-UNIQUE.md`. Kept as a record.)*
 
 *Claim:* line value = regional value, because the continuation in free exponents s of all parameters is unique. **Holds [P], with one repair and two additions.**
 
@@ -80,7 +174,7 @@ So additivity, products, renaming and (D4) all hold, and **no common direction i
 |---|---|
 | step 1, "the cone is pointed, so the domain is non-empty" | **the reason is wrong.** The rays (1,0), (0,1) and (−2,−1) of one photon and one electron have a positive combination equal to 0. The domain is non-empty because of d: the conditions are ν_a, ν_x > 0, ν_a + ν_x > d/2, 2ν_a + ν_x < d. *Repair:* for real d > 0 every interior point of (d/2 + m)·Newt(U + F) lies in the domain (G0 (F3)) |
 | rays that the cut a_i = 1 adds, h = 0 | no pole. For x_l = t^{v_l}, t → 0, the mixed-face lemma (`DR1-v2.md` §1) also holds in the cut fan: v⁺ and v⁻ lie in the same cone as v, so no ray has mixed signs. If v ≤ 0 and h = 0, then v = 0. If v ≥ 0 and h = 0, the slack is at least Σν_lv_l ≥ 1 for every numerator monomial |
-| the same, by enumeration [CA], `cutrays_*.out` | eight families (e, f are mirrors), ray entries ≤ 2 (f3h, f3j also ≤ 3): the cut adds 7 to 11 rays, none with mixed signs. The only new ray with h = 0 has 1 on every electron and 0 on every photon |
+| the same, by enumeration [CA], `cutrays_*.out` | eight families (e, f are mirrors), ray entries ≤ 2 (f3h, f3j also ≤ 3): the cut adds 7 to 11 rays, none with mixed signs. The only new ray with h = 0 has 1 on every electron and 0 on every photon. (This is the fan of Newt(U) + Newt(F), which is finer than the fan of Newt(U+F) in `SETE-VALUE-UNIQUE.md`; so the lists differ. Both have slack ≥ 1 there.) |
 | labels with ν_b ≤ 0 on parent lines | Γ(ν_b)^{-1} times the integral is regular there: its pole on the ray e_b is simple, and all other hyperplanes have h ≠ 0. The lift by parts, Γ(s_b)^{-1}∫x_b^{s_b−1}f = −Γ(s_b+1)^{-1}∫x_b^{s_b}∂_bf, is an identity of meromorphic functions. **Must be added to the proof** |
 | the irreducible numerator | `jetVal` takes −∂ at x₉ = 0, which acts on the polynomial before any integral. The same Schwinger monomials result. **Must be added** |
 | 1/∏Γ(ν_e) constant in one value, ν + λw in the other | both are regular at the point, so only the value at λ = 0 matters |
@@ -95,39 +189,43 @@ So additivity, products, renaming and (D4) all hold, and **no common direction i
 
 ## 4. Checks, and what is open
 
-- **(E-iii), bare densities [CA]** (`line.out`, from `dr1/`): every ray with d-coefficient 0 is a unit vector with slack ≥ 1, all ten families.
-- **(E-iii), UV words, each alone [CA mod p, d = 4, ray entries ≤ 2]** (`words_dlt4_*.out`): on every ray where the slack at d = 4 is ≤ 0, it is 0 there with nonzero d-coefficient. Done: all words of a, c, d; 1, P, B of b; 1, P, Q of g; 1, P, A, B of i; 1, P, A, PA of j. Added later the same day (`w2_*.out`, `collect.out`): the remaining UV words of b, g, i; all 16 words of h; all soft words of b, g, i, j. 0 failures. The least slack at d = 4 is 0, for h −1 (ray (−2,0,0,−1,0,0), d-coefficient not 0). So every word of the eight families is done; e and f follow by reflection. In a, c, d no word has a soft ray of slack ≤ 0.
-- **Facet lists [CA]** (`facets.out`): 17 to 27 facets for the bare families; the m = 0 facets are unit vectors. The integer double description closes on the monomials of G. G0 has the same counts from its own run.
-- **[N, d = 4]** (`grp_uv_*.out`): soft terms summed over their compatible UV letters have UV margin ≥ 1, for b, g, h, i. Not needed for Lemma E. f3j was not run.
+- Tests of §1: end of §1.6. Constants and rows: `formE/data.out`.
+- The scans of single letters (`words_dlt4_*.out`, `w2_*.out`, `line.out`, `grp_uv_*.out`) stay valid, but **nothing depends on them now**.
+- AE §3.3 found one monomial of the f3b letter P whose electron integral diverges for d < 4 at fixed a. With (2) only the whole letter matters, and it converges.
 
 Open:
-1. (E-i) for terms with an exponential and several polynomials. The bare case can be reduced to Lee–Pomeransky form by the overall scale. A letter is a product of a block, a reduced graph and labels, each with 2 to 5 variables; the reduction has to be done for each kind.
-2. (E-ii) with the exponential: E_μe^{−Φ} brings down E_μΦ, which is bounded by a constant times Φ. On rays with Φ → ∞ the exponential must absorb it. Sketched only.
-3. (E-iii) for the soft words and two-soft labels; and for monomials of a density one by one, whose slacks can be lower than that of the sum.
-4. Convergence of ρ_g for single monomials of the massless blocks.
+1. A second reader for §1.3–§1.6 and for the table of §2.
+2. W2 at h ≠ 0: proved as a power series, not tested numerically.
+3. Facet certificates for f1, f2a, f2b (3, 13 and 10 facets, floating-point hull) are not made.
+4. (2) itself rests on the inputs of GAP §6: (H1)–(H3) are exact modulo a prime in part; (FAM) is open for b, g, h, i.
 
 ## 5. The options compared
 
 | option | what must be proved | in Lean now | where the difficulty goes | lines [E] |
 |---|---|---|---|---|
-| (a) dr_f := setEConst·∫J_f + a share of κ(d)G | Σ∫J_f + G-terms = N·masters, inside `hasm` | certificates, bridges | the same Lemma E, moved from `hcross` to `hasm`. Honest, but `hasm` would then depend on the letters | as (b′) |
-| (b) IBP on J_f for every seed | subtraction and majorant for up to 7,348 labels per family | – | not feasible | – |
-| **(b′) only the facet relations on J_f: Lemma E** | §1 | `lpIntegral_annihilator`, `jetVal`, `SetEInterior` | facet data of the letters | **2,600–6,100 + 500–2,000 generated** |
-| (c) one line for bare terms and letters | common strip, a majorant of the subtracted density along the line, each letter evaluated | two-loop model `LadderBridge*`, 3,572 lines for one graph | eight new majorants | 8,000–20,000 |
-| regional functional (GAP v5) | (D1)–(D4), and B.6 by §3 | nothing | continuation on cut regions, uniqueness in all exponents | not estimated |
+| (a) dr_f := setEConst·∫J_f + a share of κ(d)G | Σ∫J_f + G-terms = N·masters, inside `hasm` | certificates, bridges | the same lemma, moved from `hcross` to `hasm`, which would then depend on the letters | as (b″) |
+| (b) IBP on J_f for every seed | subtraction and majorant for thousands of labels | – | not feasible | – |
+| (b′) first version: Lemma E for every letter | facets, slacks and convergence of all letters | – | data of the letters | 2,600–6,100 + 500–2,000 generated |
+| **(b″) bare terms only, finite dilations** | §1 and (2) | `lpIntegral_annihilator`, `jetVal`, `val_relation`; ST once written | the identities (2), shared with the model side | **2,400–4,600 + 100–300 generated** |
+| (c) one line for bare terms and letters | a majorant along the line for each family | two-loop model `LadderBridge*` | eight new majorants | 8,000–20,000 |
+| regional functional (GAP v6) | Lemmas 2–4 there | nothing | continuation on cut regions | not estimated |
 
-**Cost of (b′) [E].**
+**Cost of (b″) [E].**
 
-| part | by hand | generated |
-|---|---|---|
-| Lemma E, generic (dilations, averaging, induction on slacks) | 600–1,300 | – |
-| (E-i), (E-ii) for terms with exponentials; Schwinger = Lee–Pomeransky value | 500–1,300 | – |
-| UV words, soft labels, lower functions as terms; their facets | 700–1,800 | 500–2,000 |
-| b_f = labels + completion as terms, eight families | 300–700 | not estimated |
-| Lemma W2 and assembly of (D) | 500–1,000 | – |
-| **sum** | **2,600–6,100** | **500–2,000** plus the trace data |
+| part | first version | by hand now | generated |
+|---|---|---|---|
+| T, Reg, val, Theorem E′ with products and projection; Lemma M | 600–1,300 | 550–1,000 | – |
+| Theorem C (150–250); (1) and membership (300–500); Lemma S (200–350); Lemma J (300–600) | 500–1,300 | 950–1,700 | – |
+| UV words, soft labels as terms with facets | 700–1,800 | **0** | 0 (before 500–2,000) |
+| f1, f2a, f2b: certificates, insertions, CT as a polynomial in values | in the row above | 300–600 | 100–300 |
+| b_f = labels + completion as densities, eight families; check 3 of §1.4 | 300–700 | 200–500 | not estimated |
+| W2 at fixed a; the ring with Sym; assembly of (D) | 500–1,000 | 400–800 | – |
+| **sum** | **2,600–6,100** | **2,400–4,600** | **100–300** plus the trace data |
 
-Not included: G0 §4 (1,200–2,500 lines), the rest of HP, (FAM), and Prop. I, W1, Theorem S, which the model side needs too.
+- The upper end falls by a quarter, the lower end hardly. The real gain is that no hypothesis on letters is left, and that the only new certificates are three small ones.
+- Largest uncertainty: Lemma J (jets with several derivatives) and the trace data with d symbolic.
+- Not included: ST and the rest of G0 and HP, (FAM), and the identities at fixed a that the model side needs too.
+- **Dependence:** Theorem C and Lemma J need ST §2 finished, and the edits of ST §5 (or `LineCore`), because `jetVal` and `val_eq_raised_sum` are stated for tree families today. §1.1, §1.2, (1) and Lemma S need only (F3).
 
 ## 6. Strictness
 
@@ -138,18 +236,21 @@ Not included: G0 §4 (1,200–2,500 lines), the rest of HP, (FAM), and Prop. I, 
 
 ## 7. Effect on the inputs of GAP §6
 
+These changes concern the Lean route only. GAP v6 stays as it is.
+
 | input | change |
 |---|---|
-| 12, 13 (D1) | replaced by (E-iii); on paper they stay valid |
-| 14 (D4) | replaced by Lemma E |
-| 15 (FAM) | real d near 4 is enough |
-| 5, 6 (N) | real d |
-| 7, 9, 10, 11 | unchanged; used at fixed photon parameters and real d |
-| 20 (L3) | follows from Lemma E and 16–18 |
-| B.6 | paper: §3. Lean: Lemma E and the end of §2. Under choice D it is an input of hcross |
+| 12, 13, 14, 24 | replaced by §1 |
+| 20 (L3) | not needed |
+| 22 | only: whole letters converge at fixed a |
+| 5, 6 (N) | real d > 4 |
+| 7, 9, 10, 11, 21, 23 | unchanged, used at fixed a in (2) |
+| 15 (FAM), 16–18 (L1) | unchanged |
+| filter | real irrational d > 4, the same in hDR, hcross, hasm |
 
 ## 8. Next steps, with stop rules
 
-1. **Second reader for Lemma E,** steps 3 to 6, tried on f3b (nested pair) and f3h (order −1). Stop if some Aρ_{g_k} is not in L¹; the fallback for that family is (c).
-2. **Offline, f3h complete:** list all terms, their facets, slacks and the set Λ; check (E-i) to (E-iii). Stop if a slack is an integer ≤ 0.
-3. **Lean, only after approval:** G0's pilot (F1)–(F4) first, then generic Lemma E in the Lee–Pomeransky case. Cap 1,000 lines.
+1. **Second reader** for §1.3–§1.6 and §2. Stop if (1) or Lemma J fails for a label.
+2. **Lean, only after approval, and independent of ST:** §1.1 and §1.2. Cap 1,000 lines.
+3. After ST: Theorem C and (1) for f3h. Stop at 600 lines without membership of the bare density.
+4. Lemma J for f3h before any other family.

@@ -13,7 +13,7 @@ Let G := −j₁a₂ − j₂F + y₂F′ (lower-loop functions, §2). Then
     (D)  Σ_f rd_f(d) = κ(d)·G(d, 0, ∞),  κ(d) = (4π)^{3(2−d/2)}/64    for real irrational d, |d − 4| < ρ,
     (L)  G(4, λ, Λ) → G* and G(d, 0, ∞) → G*, with the same G*.
 
-Here ρ ≤ 1/7 is the radius of (FAM); its size does not matter, because the filter goes to d = 4. Since κ(4) = 1/64, hcross follows. On the model side there is **no cut-off, no (I′) and no (FAM)**, by Proposition C (SOFT). (FAM) is used on the D side. No value of c, G*, a₂, j₂ or y₂ is needed. Neither hdiag nor any master integral is used.
+Here ρ = 1/50, to match the bounds in Lean; the size does not matter, because the filter goes to d = 4. Since κ(4) = 1/64, hcross follows. On the model side there is **no cut-off, no (I′) and no (FAM)**, by Proposition C (SOFT). (FAM) is used on the D side. No value of c, G*, a₂, j₂ or y₂ is needed. Neither hdiag nor any master integral is used.
 
 ## 1. The statement and the filter
 
@@ -34,7 +34,7 @@ Lean: `isFormFactorPair_vertexSetE_pauli_limit_of_cross`, hypothesis
 - **The same l stands in hDR, hcross and hasm.**
 - So every statement on the D side is needed for real irrational d only. No identity theorem in d is used in (D). Prop. I, whose proof uses a positive measure of dimension d, is available for real d.
 
-The deduction of (HE₆) from hcross and the other hypotheses is a theorem in Lean (`SetECrossFinal.lean`). The other hypotheses stay: hdiag, hmodel, hDR, hasm, h1, hN, hN0.
+The deduction of (HE₆) from hcross and the other hypotheses is a theorem in Lean (`SetECrossFinal.lean`). The newest form is `isFormFactorPair_vertexSetE_pauli_limit_of_remainders` (`SetEThreeLinks.lean`), with the same hcross. There a_f is the explicit value `aSetE P₀ f`, and **hdiag is proved, no longer a hypothesis**. Open are hmodel, hDR, hcross, hasm and h1, and the choice of fin, rm, rd, dr, N, l with their side conditions (hN, hN0, hl and the mirror equations).
 Each of the two parts converges by itself along its own filter. So the difference tends to 0 on the product filter, and no limits are exchanged.
 
 ## 2. Definitions
@@ -63,7 +63,7 @@ That a Lean density is J_f of `H3-v4.md` is known by reading and by evaluation a
 
 | | definition |
 |---|---|
-| a_f | setEConst(4)·∫R b_f(4) (hdiag says that this is the diagrams' value; not used here) |
+| a_f | setEConst(4)·∫R b_f(4) (`aSetE P₀ f` in Lean; that this is the diagrams' value is the theorem `familyDiagLink_aSetE`; not used here) |
 | rm_f | a_f − setEConst(4)·∫R J_f(4) |
 | fin_f | setEConst(4)·∫J_f(4) |
 | dr_f(d) | setEConst(d)·(V_f(d) + ct_f(d)) |
@@ -113,9 +113,9 @@ The sum contains f3e and f3f themselves. Their letters are those of f3b and f3d 
 
 ## 4. The DR side: (D)
 
-Fix a **real irrational** d with |d − 4| < ρ. (In Lean the radius of (FAM) is 1/50 for a, d, j and 1/48 for c.)
+Fix a **real irrational** d with |d − 4| < ρ. (ρ = 1/50. In Lean the radius of (FAM) is 1/50 for a, d, j and 1/48 for c.)
 
-**Terms.** A *term* is one numerator monomial over a power of the U-polynomials, times ∏α^{ν−1}/Γ(ν), ∏U^{−d/2} and the exponential. For the sharp two-loop block constants the numerator is first combined over a power of U. Every bare density, letter and lower function is a finite sum of terms.
+**Terms.** A *term* is one numerator monomial over a power of the U-polynomials, times ∏α^{ν−1}/Γ(ν), ∏U^{−d/2} and the exponential. For the sharp two-loop block constants the numerator is first combined over a power of U, also when the block stands inside a three-loop letter; single monomials need not converge there. Every bare density, letter and lower function is a finite sum of terms.
 
 **Lemma 1 (electron integrals) [P: PS §8 Step 0, Prop. I(b), LOWER §5].** For real 3 < d < 5 and every a ∈ (0, ∞)³ the electron integral of each term converges absolutely. It is bounded by C∏max(a_i, 1/a_i)^M.
 
@@ -130,7 +130,7 @@ Fix a **real irrational** d with |d − 4| < ρ. (In Lean the radius of (FAM) is
 
 *The factors of letters* are not covered by VU (its §10). The same proof applies, with these remarks:
 1. A mass insertion, a soft label or a derivative in h is a one- or two-loop term with higher powers and a polynomial numerator. It has the form treated in VU, or is a product of such terms in separate parameters.
-2. A sharp block constant has the exponent Σa_i over its photons instead of F/U. It is bounded along r exactly if r_i ≥ 0 on the photons; then the same holds for r⁺ = max(r, 0) and r⁻ = min(r, 0). U is the same matroid polynomial, so h_r = h_{r⁺} + h_{r⁻}, and one monomial of U is minimal for r, r⁺ and r⁻. So the three lie in one cone, and a ray has one sign. If r ≤ 0 and r ≠ 0, then h_r < 0. So h_r = 0 gives r ≥ 0 and o_r ≥ Σr_l ≥ 1.
+2. A sharp block constant has the exponent Σa_i over its photons instead of F/U. It is bounded along r exactly if r_i ≥ 0 on the photons; then the same holds for r⁺ = max(r, 0) and r⁻ = min(r, 0). U is the same matroid polynomial, so h_r = h_{r⁺} + h_{r⁻}, and one monomial of U is minimal for r, r⁺ and r⁻. So the three lie in one cone, and a ray has one sign. If r ≤ 0 and r ≠ 0, then h_r < 0. So h_r = 0 gives r ≥ 0 and o_r ≥ Σr_l ≥ 1. On the rays with photon entries 0 the regulators δ do not help; there the integral converges for d > 2 (Lemma 1 has d > 3), so the continuation in δ has a starting point.
 3. In a nested block constant the inner block and the reduced graph have separate parameters. The term is a product, and (D2) applies.
 
 In words: the order of the U-power is never 0 on a ray of order ≤ 0. ∎
@@ -164,10 +164,15 @@ In words: the order of the U-power is never 0 on a ray of order ≤ 0. ∎
 3. *The line.* All l_r have slope ≥ 1 along the Lean line, so it lies in Ω for large Re λ, and the normalized integral is J there. By 2 its limit at λ = 0 is J(n, d/2), for every allowed direction.
 4. *Powers ≤ 0 on parent lines.* The l_r are homogeneous in (s, K). So for each T the set {Re l_r > T for all r} is not empty, and finitely many shifted terms converge there together. There J(s − ke_i, K) is the integral of x^{s−1}(−∂_i)^kP^{−K}, normalized with Γ(s_i) and with |s| − k in place of |s|. At s_i = ν_i this is the lifted density; for s_i → 0 only the terms without x_i remain. Both are the value of the same J.
 5. *The numerator, off the parent lines.* D_b^k in the momentum integral is (−∂_b)^k at x_b = 0 of U^{−K}e^{−F/U}, with U, F in all nine variables. Integrate over the common scale first: the factor between the two forms of the integral is Γ(K)/Γ(L_pK − Σn), which does not depend on x_b. In the derivatives F/U is bounded on the rays that matter, so 4 applies. Negative coefficients in x_b do no harm.
-6. *Constants.* In front of J(n⁺+α, K+j) one finds (−1)^j·poch(L_pd/2 − Σn, L_pj − |α| − |n⁻|)·∏poch(n_i⁺, α_i), where n⁻ are the orders of the derivatives. With (−1)^{|n⁻|} this is the definition of `jetVal`, term by term. The difference L_pj − |α| − |n⁻| is ≥ 0, since a derivative of P^{−K−j} has degree at most L_p − 1. So the truncated subtraction in Lean does no harm.
+6. *Constants.* In front of J(n⁺+α, K+j) one finds (−1)^j·poch(L_pd/2 − Σn, L_pj − |α| − |n⁻|)·∏poch(n_i⁺, α_i), where n⁻ are the orders of the derivatives. With (−1)^{|n⁻|} this is the definition of `jetVal`, term by term. All monomials satisfy |α| ≤ L_pj − |n⁻|: each derivative either lowers |α| by 1, or raises j by 1 and |α| by at most L_p − 1. So the truncated subtraction in Lean does no harm.
 7. *Regions.* By 4 and 5 the value is the sum of the lifted terms Z(s₀, d/2 + k) with all entries of s₀ ≥ 1. For each of these VU, Theorem 5, part 1 gives Z(s₀) = DR. The functional there is the one of this section: δ = tσ_Q, electrons first. ∎
 
-Letters need no comparison: none occurs in V_f, and step 1 below computes their DR with (D2). CT contains line values of bare one- and two-loop integrals only. The completion labels of input 5 are scaleless; their line value is 0.
+Letters need no comparison: none occurs in V_f, and step 1 below computes their DR with (D2). CT contains line values of bare one- and two-loop integrals only. 
+
+*The completion labels of input 5 have line value 0.* Let S be the set of lines with positive power in such a label. The label is scaleless: P restricted to S (all other variables 0) is homogeneous, P|_S(t^r·x) = t^gP|_S(x), for some integer vector r on S with g ≠ 0.
+- In the formula of 6 only monomials x^α without a line outside S survive, since a line of power 0 gives poch(0, α_i) = 0. So it is enough to treat J at labels m with m_i ≥ 1 on S and m_i = 0 elsewhere, at K = d/2 + j.
+- Integrate by parts along r. This is an identity of meromorphic functions, and at m it reads (r·m − gK)·J = 0: every monomial of P with a line of power 0 carries a vanishing Pochhammer factor, and on the others r·γ = g.
+- r·m − gK is irrational, hence not 0. So J = 0. ∎
 
 *Checks [N].* The formula of 6 against exact values: one loop, 432 labels (AU); two loops with a numerator that has negative coefficients, 375 labels at each of two irrational d, 135 of them not 0, to 57 digits (own program). The identity of 2 at 200 random points, to 58 digits.
 
@@ -214,7 +219,7 @@ Used in: M = §3, D = §4, L = §5. "Read by" names a reader who is not the auth
 | # | input | used | proof, read by | computer evidence | open |
 |---|---|---|---|---|---|
 | 1 | TOT-M: ctCoeff = (a₃ − F_{2,3})/64; m > 0, e ≠ 0, 0 < λ < Λ, λ < 2 | M | [P]; read by the laptop session | ring algebra exact | Lean; δ₁ = δ₂ (`total_ward`) and the split are [L] |
-| 2 | values of `onePv`, `twoPv` = lower functions | M | [P] INPUTS §§1–2; parts read (A1 §§5, 6) | – | the rest unread |
+| 2 | values of `onePv`, `twoPv` = lower functions | M | [P] INPUTS §1; Lemma 0 and step 4 of §1.2 read (A1 §5) | integrands exact, own program of the author; [N] at 60 points by the audit of TOT-M | **unread: see below the table** |
 | 3 | Propositions A, B | M, L | [P]; read, repairs R1, R2, R6 of A1 | – | – |
 | 4 | Proposition C and the splitting lemma; given 3, 5–8 | M, L | [P]; both read (A1 §4, AV); repairs of AV in SOFT | rank and ray tests numerical | – |
 | 5 | (N), three loops: labels + completion = full trace, for d near 4 | M (d = 4), D | – | two programs in exact arithmetic for ten families, traces in the integer dimensions 4 to 13; a third program with random d, mod p | in Lean at d = 4 only |
@@ -223,27 +228,34 @@ Used in: M = §3, D = §4, L = §5. "Read by" names a reader who is not the auth
 | 8 | (H1)–(H3): sharp letters of ten families, and O12 for f2a, f2b | M, D, L | definitions and O2, O6 (in part) [P]; read by the laptop session | **O3 to O6 and O12: mod p** at two values of d. Row identities of O2: exact | an exact version of the mod-p items |
 | 9 | Theorem S (Theorems 1, 2, nested terms, S₂); given 8 | M, D, L | [P] PS; read by the laptop session | labels exact | – |
 | 10 | Lemma W1 | M, D, L | [P] by the reader of A5; read by the scheme worker | two loops numerical | – |
-| 11 | Lemma W2 | D | [P] by the reader of A5; read by the scheme worker | two loops numerical, h = 0 only | h ≠ 0 not tested |
+| 11 | Lemma W2 | D | [P] by the reader of A5; read by the scheme worker and the laptop session | h ≠ 0 tested at one loop [N]; two loops at h = 0 [N], and no more is needed: the x² coefficient contains F_{1,2} at h = 0 only | – |
 | 12 | Lemma 2 for the bare families | D | [P] VU (laptop session); read by AU | fans and cut fans exact, complete, by two programs | – |
-| 13 | Lemma 2 for the factors: lower functions, insertions, soft labels, sharp constants | D, L | LOWER §5; read by the laptop session. Written argument of §4 for irrational d: new, **unread** | fans exact, complete | a reader for the written argument |
-| 14 | Lemma 3 and steps 1, 2 of §4 | D, L | version for complex d: [P] A5, read by the scheme worker. **Form printed here: new, unread** | – | a reader |
+| 13 | Lemma 2 for the factors: lower functions, insertions, soft labels, sharp constants | D, L | LOWER §5; written argument of §4 for irrational d; both read by the laptop session | fans exact, complete; sharp two-loop constants again by the laptop session | – |
+| 14 | Lemma 3 and steps 1, 2 of §4 | D, L | [P]; read by the laptop session. Version for complex d: A5, read by the scheme worker | – | – |
 | 15 | (FAM): J_f(d) dominated for real d near 4 | D | **a, c, d, j: [L]** (f by 23) | complete fans of all ten families, margin ≥ 1: mod p | **b (e), g, h, i** |
 | 16 | (L1) for F, F′, j₁ | L | [P] PS §10; read by the laptop session | – | – |
 | 17 | (L1) for j₂, y₂ | L | [P] `M3.md`; read by the laptop session | exact certificates | – |
-| 18 | (L1) for a₂ | L | [P] by the laptop session; read by the a₂ audit | exact identities; linear programs in floating point | – |
+| 18 | (L1) for a₂ | L | [P] by the laptop session; read by the a₂ audit | exact: identities, and the certificate in integers on complete lists of 1,124 and 2,972 rays; linear programs in floating point as a separate check | – |
 | 19 | (L2) | L | a₂: laptop session, read by the a₂ audit. F, F′, j₁, j₂, y₂: LOWER §4, read by the laptop session | exact | – |
 | 20 | (L3) | L | a₂: as 19, with repairs R1–R3 of that audit. The others: LOWER §5, read by the laptop session, four repairs made | values at d = 3.9, 4.1 numerical | – |
 | 21 | ring identity (R) | M, D | ROUTE; read in A5 | exact | – |
 | 22 | Lemma 1: electron integrals at fixed a > 0, 3 < d < 5, and the bounds that start the continuation of I_Q | D, L | [P] PS §8 Step 0, Prop. I(b), LOWER §5; named as missing in AV | two loops: exact margins | a proof in one place |
-| 23 | mirror identities f3e = f3b, f3f = f3d for bare densities, UV letters and soft letters: MIRROR §1 | M, D | [P] MIRROR §§2–4 (scheme worker) | traces mod p at random d; full letters at d = 4 exact at points; Lean numerator tables exact | a second reader |
-| 24 | Lemma 4 (line value = regional value) | D | [P] VU (laptop session), read by AU; the continuation in (s, K) jointly and the constants of `jetVal`: AU §1, read by me | one and two loops against exact values [N] | no three-loop value tested; for the facet families `jetVal` is still to be set up in Lean |
+| 23 | mirror identities f3e = f3b, f3f = f3d for bare densities, UV letters and soft letters: MIRROR §1 | M, D | [P] MIRROR §§2–4 (scheme worker); read by the laptop session | bare: traces mod p at random d, and separate traces at d = 4, 6; all letters, with soft letters and mass row, at one point for d = 4 and two random d; Lean numerator tables exact | – |
+| 24 | Lemma 4 (line value = regional value) | D | [P] VU (laptop session), read by AU; the continuation in (s, K) and the constants of `jetVal`: AU §1, read by me; the whole lemma as printed here read by the laptop session | one and two loops against exact values [N]; ten labels of f2b at d = 3.9, 4.1 by the laptop session, to 10⁻⁸ [N] | no three-loop value tested; for the facet families `jetVal` is still to be set up in Lean |
 | 25 | the Lean densities are the J_f of `H3-v4.md`, with the constants of §2 | D (through 15) | by reading, in the audits of the definitions | evaluation at points for b, g, h, i, j (AV §1) | no Lean theorem says it |
 
-**Not inputs of hcross:** hdiag, the diagram meaning of F_{2,3}, hmodel, hasm, h1, CT = `setEBridgeCt`, (I′), Lemma R_η, any numerical value.
+**The unread part of row 2.** The statement is Theorem (i) of INPUTS §1: m⁴`onePv`(1,0,0), (0,1,0), (0,0,1) = i e x·(F_{2,1}, ∂_hF_{2,1}, ½∂_h²F_{2,1}), and m⁸`twoPv`_s(1,0), (0,1) = i e x²·(F^s_{2,2}, ∂_hF^s_{2,2}). A reader has to check:
+1. *INPUTS §1.1:* the five Lean statements are quoted correctly, with their graphs, level, V, and arbitrary D: `tendsto_twoG`, `tendsto_twoF` (`SetECtProjTwoPv.lean:459, 472`), `tendsto_levelOneG`, `tendsto_levelOneF`, `tendsto_oneFF` (`SetECtProjOnePv.lean:351, 338, 297`).
+2. *INPUTS §1.2, step 1:* D arbitrary gives every value of δ₁, δ₂, δm, for e ≠ 0. *Step 2:* the choices δ₁ = 1/5 and 1/3 give the bare sums (`toGK_seTwoG`, `cv₂_toGK`, `seCtTwoG_eq`, `seCtOneG_eq`). *Step 3:* δ₂ = 0, δm = 1 gives the insertions on each line once, and the three words with two insertions.
+3. *INPUTS §1.2, step 5:* the factor i e xⁿ, from `oneP`, `twoP`, the measure and the factor I^L of `integral_eq_pvL`.
+
+Already read: Lemma 0 and step 4 (A1 §5); the factor e xⁿ was found independently in the audit of TOT-M, before INPUTS was written. INPUTS §1.3 (`exact.py`) is a second check; the proof does not depend on it. INPUTS §2 belongs to row 1.
+
+**Not inputs of hcross:** the link of a_f to the diagrams (now a Lean theorem), the diagram meaning of F_{2,3}, hmodel, hasm, h1, CT = `setEBridgeCt`, (I′), Lemma R_η, any numerical value.
 
 **No circularity.** §§3–5 use neither (HE₆) nor hresM, hresD, hasm or a1SixSetE. The numerical test of Σ fin_f is not used.
 
-**The weakest points now:** 15 (five families, four proofs), 8 (evidence mod p), and the pieces without a finished second reading: 13, 14, 23.
+**The weakest points now:** 15 (five families, four proofs), 8 (evidence mod p), and the unread part of 2.
 
 ## 7. For the Lean plan
 
@@ -273,7 +285,7 @@ It would replace Lemmas 2, 3 and 4 by one lemma about the facet relations that a
 
 | # | change | asked by |
 |---|---|---|
-| 1 | Filter: real ε with 4 − 2ε irrational, the same l in hDR, hcross, hasm; (D) stated for real irrational d and |d − 4| < ρ ≤ 1/7 | laptop session, coordinator |
+| 1 | Filter: real ε with 4 − 2ε irrational, the same l in hDR, hcross, hasm; (D) stated for real irrational d and |d − 4| < ρ (now 1/50) | laptop session, coordinator |
 | 2 | dr with the line value; comparison of values is Lemma 4, from VU and AU | coordinator; laptop session |
 | 3 | (D1) is Lemma 2: VU for bare families, a written argument for the factors of letters. No common domain and no Farkas step is needed, because each region is regular by itself for irrational d | laptop session; LLR repair 1 |
 | 4 | (D4) is Lemma 3. The split is done at large t for the sum over the ten families; regularity of single letters is not used | LLR repair 2 |
@@ -287,3 +299,5 @@ It would replace Lemmas 2, 3 and 4 by one lemma about the facet relations that a
 | 12 | Lemma E as an appendix | coordinator |
 
 **Corrections after publication (same day).** Lemma 4: VU fixes K = d/2, but the Lean line moves d. The proof now continues in (s, K) jointly (AU §1); it also covers the labels with powers ≤ 0, the numerator and the constants of `jetVal`. Rows 12, 23, 24 updated. No other statement has changed.
+
+**After the review of version 6 by the laptop session (same day).** Verdict there: the deduction holds, given its inputs; rows 13, 14, 23, 24 have their reader. Its eight findings, all low, are put in: proof that the completion labels have line value 0; ρ = 1/50; sharp two-loop blocks inside three-loop letters (§4, Terms); d > 2 on electron-only rays (Lemma 2); the degree bound in Lemma 4, item 6; row 11; hdiag is proved in the newest Lean form (§1); the version cited in MIRROR. Row 18 is exact. The unread part of row 2 is named.
