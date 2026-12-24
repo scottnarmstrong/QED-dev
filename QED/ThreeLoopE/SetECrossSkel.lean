@@ -18,6 +18,8 @@ vertex block of `f3a` or `f3d` is contracted: a polynomial in the means `s₁, s
 
 @[expose] public section
 
+open MeasureTheory QED.DimReg.DilVal
+
 namespace QED.ThreeLoopE.GaussLetter
 
 open Engine
@@ -344,5 +346,86 @@ def crossA (m : Mono) : Mono :=
 `c₁₁ ^ 3`. -/
 def crossB (m : Mono) : Mono :=
   [0, m.getD 0 0, m.getD 1 0, 3, 0, 0, m.getD 2 0, m.getD 3 0, m.getD 4 0, m.getD 5 0]
+
+/-- All monomials of `crossP` have six exponents. -/
+theorem crossP_length : crossP.all (fun t => Nat.beq t.1.length 6) = true := by decide +kernel
+
+/-- The numerator in other variables. -/
+def crossMap (f : Mono → Mono) (P : CPoly) : CPoly := P.map fun t => (f t.1, t.2)
+
+theorem eval_crossMap {f : Mono → Mono} {v w : ℕ → ℝ} {k : ℝ}
+    (h : ∀ a₁ a₂ a₃ a₄ a₅ a₆, (f [a₁, a₂, a₃, a₄, a₅, a₆]).eval v =
+      k * Mono.eval [a₁, a₂, a₃, a₄, a₅, a₆] w) :
+    ∀ P : CPoly, P.all (fun t => Nat.beq t.1.length 6) = true →
+      (crossMap f P).eval v = k * P.eval w
+  | [], _ => by simp [crossMap]
+  | t :: P, hP => by
+    simp only [List.all_cons, Bool.and_eq_true] at hP
+    obtain ⟨a₁, a₂, a₃, a₄, a₅, a₆, h6⟩ : ∃ a₁ a₂ a₃ a₄ a₅ a₆, t.1 = [a₁, a₂, a₃, a₄, a₅, a₆] := by
+      have := Nat.eq_of_beq_eq_true hP.1
+      match t.1, this with
+      | [a₁, a₂, a₃, a₄, a₅, a₆], _ => exact ⟨a₁, a₂, a₃, a₄, a₅, a₆, rfl⟩
+    have ih := eval_crossMap h P hP.2
+    simp only [crossMap, List.map_cons, CPoly.eval_cons] at ih ⊢
+    rw [ih, h6, h]
+    ring
+
+theorem eval_crossA (v : ℕ → ℝ) : (crossMap crossA crossP).eval v =
+    v 8 ^ 3 * crossP.eval (ptl [v 0, v 1, v 3, v 4, v 6, v 9]) :=
+  eval_crossMap (fun a₁ a₂ a₃ a₄ a₅ a₆ => by
+    simp [crossA, Mono.eval, ptl]; ring) _ crossP_length
+
+theorem eval_crossB (v : ℕ → ℝ) : (crossMap crossB crossP).eval v =
+    v 3 ^ 3 * crossP.eval (ptl [v 1, v 2, v 6, v 7, v 8, v 9]) :=
+  eval_crossMap (fun a₁ a₂ a₃ a₄ a₅ a₆ => by
+    simp [crossB, Mono.eval, ptl]; ring) _ crossP_length
+
+theorem eval_crossK (v : ℕ → ℝ) : crossK.eval v =
+    16 * (v 9 - 2) ^ 3 * (v 9 - 1) * (v 9 + 2) * (v 9 + 4) := by
+  simp [crossK, Mono.eval]; ring
+
+theorem eval_crossA' (s₁ s₂ s₃ c₁₁ c₁₂ c₁₃ c₂₂ c₂₃ c₃₃ d : ℝ) :
+    (crossMap crossA crossP).eval (ptl [s₁, s₂, s₃, c₁₁, c₁₂, c₁₃, c₂₂, c₂₃, c₃₃, d]) =
+      c₃₃ ^ 3 * crossP.eval (ptl [s₁, s₂, c₁₁, c₁₂, c₂₂, d]) := eval_crossA _
+
+theorem eval_crossB' (s₁ s₂ s₃ c₁₁ c₁₂ c₁₃ c₂₂ c₂₃ c₃₃ d : ℝ) :
+    (crossMap crossB crossP).eval (ptl [s₁, s₂, s₃, c₁₁, c₁₂, c₁₃, c₂₂, c₂₃, c₃₃, d]) =
+      c₁₁ ^ 3 * crossP.eval (ptl [s₂, s₃, c₂₂, c₂₃, c₃₃, d]) := eval_crossB _
+
+theorem eval_crossK' (s₁ s₂ s₃ c₁₁ c₁₂ c₁₃ c₂₂ c₂₃ c₃₃ d : ℝ) :
+    crossK.eval (ptl [s₁, s₂, s₃, c₁₁, c₁₂, c₁₃, c₂₂, c₂₃, c₃₃, d]) =
+      16 * (d - 2) ^ 3 * (d - 1) * (d + 2) * (d + 4) := eval_crossK _
+
+/-- The determinant of the crossed two-loop graph with the photons `b₁, b₂`. The line `x 1`
+carries both loop momenta. -/
+def crossU (b₁ b₂ : ℝ) (x : Fin 3 → ℝ) : ℝ :=
+  (b₁ + x 0 + x 1) * (b₂ + x 1 + x 2) - x 1 ^ 2
+
+/-- The exponent of the crossed two-loop graph, times its determinant. -/
+def crossE (b₁ b₂ : ℝ) (x : Fin 3 → ℝ) : ℝ :=
+  (b₂ + x 1 + x 2) * (x 0 + x 1) ^ 2 - 2 * x 1 * (x 0 + x 1) * (x 1 + x 2) +
+    (b₁ + x 0 + x 1) * (x 1 + x 2) ^ 2
+
+/-- The means, the covariances and `d` for the crossed two-loop graph. -/
+noncomputable def crossV (d b₁ b₂ : ℝ) (x : Fin 3 → ℝ) : ℕ → ℝ :=
+  ptl [((b₂ + x 1 + x 2) * (x 0 + x 1) - x 1 * (x 1 + x 2)) / crossU b₁ b₂ x,
+    ((b₁ + x 0 + x 1) * (x 1 + x 2) - x 1 * (x 0 + x 1)) / crossU b₁ b₂ x,
+    (b₂ + x 1 + x 2) / (2 * crossU b₁ b₂ x), -x 1 / (2 * crossU b₁ b₂ x),
+    (b₁ + x 0 + x 1) / (2 * crossU b₁ b₂ x), d]
+
+/-- **The integrand of the crossed two-loop graph** on the mass shell, its lines with power two. -/
+noncomputable def crossF (d b₁ b₂ : ℝ) (x : Fin 3 → ℝ) : ℝ :=
+  x 0 * x 1 * x 2 * crossP.eval (crossV d b₁ b₂ x) * crossU b₁ b₂ x ^ (-(d / 2)) *
+    Real.exp (-(crossE b₁ b₂ x / crossU b₁ b₂ x))
+
+/-- The value of the crossed two-loop graph at fixed photon parameters. -/
+noncomputable def crossFix (d b₁ b₂ : ℝ) : ℝ := ∫ x in orth (Fin 3), crossF d b₁ b₂ x
+
+theorem crossU_pos {b₁ b₂ : ℝ} (h₁ : 0 < b₁) (h₂ : 0 < b₂) {x : Fin 3 → ℝ} (h : ∀ i, 0 < x i) :
+    0 < crossU b₁ b₂ x := by
+  have := h 0; have := h 1; have := h 2
+  have e : crossU b₁ b₂ x = (b₁ + x 0) * (b₂ + x 1 + x 2) + x 1 * (b₂ + x 2) := by
+    rw [crossU]; ring
+  rw [e]; positivity
 
 end QED.ThreeLoopE.GaussLetter
