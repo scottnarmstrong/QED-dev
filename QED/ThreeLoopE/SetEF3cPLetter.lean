@@ -241,4 +241,58 @@ theorem f3cP_val {d : ℝ} (hd : 4 < d) (ha : 0 < a) (hb : 0 < b) :
   rw [show S.pt x = (S.toD hD).pt x from rfl, hP x hx]
   rfl
 
+/-! ### The polynomial `gPoly` and the landed `cG` -/
+
+theorem eval_polyIn2h_aux (v : ℕ → ℝ) : ∀ (p : List ℤ) (n : ℕ),
+    CPoly.eval ((p.zipIdx n).map fun t => (List.replicate 7 0 ++ [t.2], t.1 * 2 ^ t.2)) v =
+      (2 * v 7) ^ n * QED.Algebra.IBPCert.Poly.eval (2 * v 7) p
+  | [], n => by simp [QED.Algebra.IBPCert.Poly.eval]
+  | a :: p, n => by
+    rw [List.zipIdx_cons, List.map_cons, eval_cons, eval_polyIn2h_aux v p (n + 1),
+      Mono.eval_replicate]
+    simp only [Mono.eval_cons, Mono.eval_nil, QED.Algebra.IBPCert.Poly.eval_cons]
+    push_cast
+    ring
+
+theorem eval_polyIn2h (p : List ℤ) (v : ℕ → ℝ) :
+    (polyIn2h p).eval v = QED.Algebra.IBPCert.Poly.eval (2 * v 7) p := by
+  rw [polyIn2h, eval_norm, eval_polyIn2h_aux, pow_zero, one_mul]
+
+theorem cGTable_deg : ∀ r ∈ SetEF3c.cGTable, r.1 + r.2.1 + r.2.2.1 = 6 := by decide
+
+theorem poly_eval_ofReal (x : ℝ) : ∀ p : List ℤ,
+    ((QED.Algebra.IBPCert.Poly.eval x p : ℝ) : ℂ) = QED.Algebra.IBPCert.Poly.eval (x : ℂ) p
+  | [] => by simp
+  | a :: p => by simp [poly_eval_ofReal x p]
+
+theorem gPoly_aux (v : ℕ → ℝ) : ∀ L : List (ℕ × ℕ × ℕ × List ℤ),
+    (∀ r ∈ L, r.1 + r.2.1 + r.2.2.1 = 6) →
+    ((((L.map fun r => mul (polyIn2h r.2.2.2) [([0, 0, 0, 0, r.1, r.2.1, r.2.2.1], 1)]).map
+      fun P => P.eval v).sum : ℝ) : ℂ) =
+      64 * (L.map fun r => QED.Algebra.IBPCert.Poly.eval ((2 * v 7 : ℝ) : ℂ) r.2.2.2 *
+        (((v 4 / 2 : ℝ) : ℂ) ^ r.1 * ((v 5 / 2 : ℝ) : ℂ) ^ r.2.1 *
+          ((v 6 / 2 : ℝ) : ℂ) ^ r.2.2.1)).sum
+  | [], _ => by simp
+  | r :: L, h => by
+    simp only [List.map_cons, List.sum_cons, Complex.ofReal_add]
+    rw [gPoly_aux v L fun r hr => h r (List.mem_cons_of_mem _ hr), mul_add]
+    congr 1
+    rw [eval_mul, eval_polyIn2h, Complex.ofReal_mul, poly_eval_ofReal]
+    have hr := h r List.mem_cons_self
+    simp only [eval_cons, eval_nil, Mono.eval_cons, Mono.eval_nil, Int.cast_one, one_mul,
+      add_zero, pow_zero, mul_one]
+    push_cast
+    rw [div_pow, div_pow, div_pow]
+    have h64 : (64 : ℂ) = 2 ^ r.1 * 2 ^ r.2.1 * 2 ^ r.2.2.1 := by
+      rw [← pow_add, ← pow_add, hr]; norm_num
+    rw [h64]
+    field_simp
+
+/-- **`gPoly` is the landed coefficient `cG`**: `gPoly = 64 cG(d; r₀/2, r₁/2, r₂/2)` with
+`d = 2 h`, at any value of the atoms `4, 5, 6, 7 = r₀, r₁, r₂, h`. -/
+theorem gPoly_eval (v : ℕ → ℝ) :
+    ((gPoly.eval v : ℝ) : ℂ) = 64 * SetEF3c.cG (2 * v 7 : ℝ) (v 4 / 2 : ℝ) (v 5 / 2 : ℝ)
+      (v 6 / 2 : ℝ) := by
+  rw [gPoly, eval_sum, gPoly_aux v _ cGTable_deg, SetEF3c.cG]
+
 end QED.ThreeLoopE.F3cP
