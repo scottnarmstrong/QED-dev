@@ -166,7 +166,8 @@ theorem f1_parts {d : ℝ} (hd : 0 < d) {a : Fin 1 → ℝ} (ha : a ∈ orth (Fi
   have e1 := integral_add ((i1.sub i2).sub i3) i4
   have e2 := integral_sub (i1.sub i2) i3
   simp only [Pi.sub_apply] at e1 e2
-  rw [e1, e2, integral_sub i1 i2, integral_const_mul, integral_const_mul, show f1Fn 1 2 d (a 0) 0 = 0 by simp [f1Fn]] at h1
+  rw [e1, e2, integral_sub i1 i2, integral_const_mul, integral_const_mul,
+    show f1Fn 1 2 d (a 0) 0 = 0 by simp [f1Fn]] at h1
   simp only [f1_rho]
   exact_mod_cast (by linarith : (_ : ℝ) = _)
 
@@ -178,6 +179,47 @@ theorem f1_slack {n : Fin 2 → ℤ} {d : ℝ} (h1 : 0 < d - 2 * n 0 - n 1)
   simp only [f1Facet, f1FacetU, List.mem_cons, List.not_mem_nil, or_false] at hu
   rcases hu with rfl | rfl | rfl | rfl | rfl <;>
     simp [slackR, Fin.sum_univ_two] <;> first | linarith | linarith [hn 0, hn 1]
+
+/-- For `4 < d` the density of the label `(1, 1)` is not integrable. -/
+theorem f1_not_integrable {d : ℝ} (h4 : 4 < d) :
+    ¬ IntegrableOn (f1Split.rho f1E ![1, 1] d) (orth (Fin 1)) := fun h => by
+  have hrho : f1Split.rho f1E ![1, 1] d =
+      fun a => ((∫ x in Ioi 0, f1Fn 1 1 d (a 0) x : ℝ) : ℂ) := funext (f1_rho 1 1 d)
+  rw [hrho] at h
+  have h1 := (IntegrableOn.mono_set ((f1_integrableOn_one (g := fun a =>
+    ((∫ x in Ioi 0, f1Fn 1 1 d a x : ℝ) : ℂ))).1 h)
+      (t := Ioi 0) (s := Ioo 0 1) Ioo_subset_Ioi_self).norm
+  have hC : 0 < (2 : ℝ) ^ (-(d / 2)) * Real.exp (-1) := by positivity
+  have hle : ∀ a ∈ Ioo (0 : ℝ) 1, 2 ^ (-(d / 2)) * Real.exp (-1) * a ^ (1 - d / 2) ≤
+      ∫ x in Ioi 0, f1Fn 1 1 d a x := fun a ha => by
+    have hi := f1_integrable le_rfl (q := 1) (by simp) (by linarith : 0 < d) ha.1
+    have hsub : Ioc 0 a ⊆ Ioi (0 : ℝ) := Ioc_subset_Ioi_self
+    have h2 : ∫ _x in Ioc 0 a, (2 * a) ^ (-(d / 2)) * Real.exp (-1) ≤
+        ∫ x in Ioc 0 a, f1Fn 1 1 d a x :=
+      setIntegral_mono_on (integrableOn_const (by simp)) (hi.mono_set hsub) measurableSet_Ioc
+        fun x hx => by
+          have hs : 0 < a + x := add_pos ha.1 hx.1
+          simp only [f1Fn, sub_self, zpow_zero, one_mul]
+          refine mul_le_mul (Real.rpow_le_rpow_of_nonpos hs (by linarith [hx.2]) (by linarith))
+            (Real.exp_le_exp.2 (neg_le_neg ((div_le_one hs).2 ?_))) (Real.exp_pos _).le
+            (Real.rpow_pos_of_pos hs _).le
+          nlinarith [hx.1, hx.2, ha.1, ha.2]
+    refine le_trans (le_of_eq ?_) (h2.trans (setIntegral_mono_set hi ?_ hsub.eventuallyLE))
+    · rw [setIntegral_const, Measure.real, Real.volume_Ioc, sub_zero,
+        ENNReal.toReal_ofReal ha.1.le, Real.mul_rpow two_pos.le ha.1.le, sub_eq_add_neg,
+        Real.rpow_add ha.1, Real.rpow_one, smul_eq_mul]
+      ring
+    · filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
+      have := add_pos ha.1 hx.out
+      simp only [f1Fn, sub_self, zpow_zero, one_mul, Pi.zero_apply]
+      positivity
+  have h3 : IntegrableOn (fun a : ℝ => a ^ (1 - d / 2)) (Ioo 0 1) := by
+    refine Integrable.mono' (h1.const_mul (2 ^ (-(d / 2)) * Real.exp (-1))⁻¹)
+      (measurable_id.pow_const _).aestronglyMeasurable ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with a ha
+    rw [Real.norm_of_nonneg (Real.rpow_pos_of_pos ha.1 _).le, le_inv_mul_iff₀ hC, Complex.norm_real]
+    exact (hle a ha).trans (le_abs_self _)
+  linarith [(intervalIntegral.integrableOn_Ioo_rpow_iff one_pos).1 h3]
 
 /-- **The lemma for bare densities, at one loop.** Both densities on the right are divergent at
 `a = 0`; the integral of their combination is the combination of the continued values. -/
