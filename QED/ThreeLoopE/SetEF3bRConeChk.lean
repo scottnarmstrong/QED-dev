@@ -6,7 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.ThreeLoopE.SetEF3bRTree
-public import QED.ThreeLoopE.SetEThmRJoin
+public import QED.ThreeLoopE.SetEThmRElabTree
 public meta import QED.ThreeLoopE.SetEThmRElabTree
 
 /-!

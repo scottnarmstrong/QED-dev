@@ -12,7 +12,7 @@ public import QED.ThreeLoopE.SetEF3bRV3
 public import QED.ThreeLoopE.SetEF3bRV4
 public import QED.ThreeLoopE.SetEF3bRTreeChk
 public import QED.ThreeLoopE.SetEF3bRConeChk
-public import QED.ThreeLoopE.SetEThmRJoin
+public import QED.ThreeLoopE.SetEThmRElabTree
 
 /-!
 # The bound for the data of f3b by Theorem R
@@ -25,7 +25,7 @@ public section
 
 namespace QED.ThreeLoopE.SetEF3b.R
 
-open ThmR ThmR.Fast
+open ThmR ThmR.El ThmR.Fast
 
 /-- **(V) on all rays.** -/
 theorem ray_ok : rays.all data.rayV = true := by
