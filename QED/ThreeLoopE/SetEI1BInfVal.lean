@@ -174,21 +174,21 @@ theorem ker_ok : KerOk ker i1WB2GGt := by
 
 /-- **From an accepted check to the value zero.** -/
 theorem infZero_of_check {T : List I1TabTerm} {q fuel : ℕ} (hq : q ≠ 0) {E m : Sum} {F : Target}
-    (h : check b1 fuel E m F = true) (hT : tabMatch b1 q T E = true)
+    (h : check b1 fuel E m F = true) (hT : tabMatch 1 b1 q T E = true)
     (hm : m.eval (digitProd (atomV limL a1)) = 0) (hF : AllZero (atomV limL a1) F) :
     I1BInfZero T := by
   intro g hg
   have h1 := (i1B_family (g + 1)).packed_eq tab_ok (Gaps.good_of_ok gaps_ok) row1
     (Table.wordOk words_ok) h (y := g) ⟨hg, by linarith⟩
-  rw [hm, hF.value, tabMatch_eval (S := i1WB2SGt g) (G := i1WB2GGt) rfl rfl ker_ok hT,
+  rw [hm, hF.value, tabMatch_eval (S := i1WB2SGt g) (G := i1WB2GGt) (o := 1) rfl rfl ker_ok hT,
     add_zero] at h1
   exact (mul_eq_zero.1 h1).resolve_left (by exact_mod_cast hq)
 
 /-! ### The constants -/
 
 /-- The value of a limit word. -/
-theorem atomV_eq {i : ℕ} {w : List ℕ} (h : atomWord a1 i = w) :
-    atomV limL a1 i = mwordInf (w.map limL) := by rw [atomV, h]
+theorem atomV_eq {At : Table} {i : ℕ} {w : List ℕ} (h : atomWord At i = w) :
+    atomV limL At i = mwordInf (w.map limL) := by rw [atomV, h]
 
 /-- The values of the `26` limit words, with `ζ(4) = 2 / 5 ζ(2) ^ 2`. -/
 noncomputable def atomVal (i : ℕ) : ℝ :=
@@ -199,14 +199,16 @@ noncomputable def atomVal (i : ℕ) : ℝ :=
     -9 / 10 * i1WB2Const 1 ^ 2, -6 / 5 * i1WB2Const 1 ^ 2, 7 / 10 * i1WB2Const 1 ^ 2,
     6 / 5 * i1WB2Const 1 ^ 2, -2 / 5 * i1WB2Const 1 ^ 2, 0].getD i 1
 
-theorem atomWord_list : (List.range 27).map (atomWord a1) =
-    [[], [1], [0, 1], [1, 0], [1, 1], [0, 0, 1], [0, 1, 0], [0, 1, 1], [1, 0, 0], [1, 0, 1],
-      [1, 1, 0], [1, 1, 1], [0, 0, 0, 1], [0, 0, 1, 0], [0, 0, 1, 1], [0, 1, 0, 0], [0, 1, 0, 1],
-      [0, 1, 1, 0], [0, 1, 1, 1], [1, 0, 0, 0], [1, 0, 0, 1], [1, 0, 1, 0], [1, 0, 1, 1],
-      [1, 1, 0, 0], [1, 1, 0, 1], [1, 1, 1, 0], [1, 1, 1, 1]] := by decide +kernel
+/-- The `26` limit words, after the empty word. -/
+def limWords : List (List ℕ) :=
+  [[], [1], [0, 1], [1, 0], [1, 1], [0, 0, 1], [0, 1, 0], [0, 1, 1], [1, 0, 0], [1, 0, 1],
+    [1, 1, 0], [1, 1, 1], [0, 0, 0, 1], [0, 0, 1, 0], [0, 0, 1, 1], [0, 1, 0, 0], [0, 1, 0, 1],
+    [0, 1, 1, 0], [0, 1, 1, 1], [1, 0, 0, 0], [1, 0, 0, 1], [1, 0, 1, 0], [1, 0, 1, 1],
+    [1, 1, 0, 0], [1, 1, 0, 1], [1, 1, 1, 0], [1, 1, 1, 1]]
 
-theorem atomV_val {i : ℕ} (hi : i < 27) : atomV limL a1 i = atomVal i := by
-  have h := congrArg (·[i]?) atomWord_list
+theorem atomV_val_of {At : Table} (hA : (List.range 27).map (atomWord At) = limWords) {i : ℕ}
+    (hi : i < 27) : atomV limL At i = atomVal i := by
+  have h := congrArg (·[i]?) hA
   simp only [List.getElem?_map, List.getElem?_range hi, Option.map_some] at h
   obtain ⟨t1, t2, t3, t4⟩ := inf_three
   obtain ⟨f1, f2, f3, f4, f5, f6, f7, f8⟩ := inf_four
@@ -217,13 +219,16 @@ theorem atomV_val {i : ℕ} (hi : i < 27) : atomV limL a1 i = atomVal i := by
       mwordInf_c0001, mwordInf_c0010, mwordInf_c0011, mwordInf_c0100, mwordInf_c0101,
       mwordInf_c0110, mwordInf_c0111, t1, t2, t3, t4, f1, f2, f3, f4, f5, f6, f7, f8] <;> ring
 
-theorem matchE00 : tabMatch b1 1 i1BE00 eE00_1 = true := by decide +kernel
+theorem atomV_val {i : ℕ} (hi : i < 27) : atomV limL a1 i = atomVal i :=
+  atomV_val_of (by decide +kernel) hi
 
-theorem matchE0 : tabMatch b1 1 i1BE0 eE0_1 = true := by decide +kernel
+theorem matchE00 : tabMatch 1 b1 1 i1BE00 eE00_1 = true := by decide +kernel
 
-theorem matchE1 : tabMatch b1 1 i1BE1 eE1_1 = true := by decide +kernel
+theorem matchE0 : tabMatch 1 b1 1 i1BE0 eE0_1 = true := by decide +kernel
 
-theorem matchA : tabMatch b1 5 i1BA eA_1 = true := by decide +kernel
+theorem matchE1 : tabMatch 1 b1 1 i1BE1 eE1_1 = true := by decide +kernel
+
+theorem matchA : tabMatch 1 b1 5 i1BA eA_1 = true := by decide +kernel
 
 theorem infE00 : I1BInfZero i1BE00 := by
   refine infZero_of_check one_ne_zero chkE00 matchE00 ?_ ?_
