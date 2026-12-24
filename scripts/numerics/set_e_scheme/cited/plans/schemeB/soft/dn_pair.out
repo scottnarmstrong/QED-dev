@@ -1,0 +1,4 @@
+d 4 modes of T_A D {('S', 'F'): 8, ('S', 'S'): 4, ('F', 'F'): 20, ('F', 'S'): 10}  D,A minus D,C,A = {}
+   control, same for D without A: {('K', 'F'): 24, ('K', 'S'): 12, ('F', 'F'): 32, ('F', 'S'): 16}
+d 823746551237 modes of T_A D {('S', 'F'): 8, ('S', 'S'): 4, ('F', 'F'): 20, ('F', 'S'): 10}  D,A minus D,C,A = {}
+   control, same for D without A: {('K', 'F'): 24, ('K', 'S'): 12, ('F', 'F'): 32, ('F', 'S'): 16}

@@ -1,0 +1,7 @@
+seed 33 NEG True
+P-term reduced graph: soft over tree (mu on soft line)  raw nonzero coefficients: 0
+P-term reduced graph: soft over unit insertion  raw nonzero coefficients: 0
+P-term reduced graph: soft over two unit insertions  raw nonzero coefficients: 3
+bare+true mass: structures [(-1, 0, 3), (0, 0, 2)]  reduced (LHS - 4 RHS): 9
+sharp one-loop letters: power faces []  log face minus 4 RHS nonzero: 0  raw structures [(0, 0, 2)]
+P, PA, PB terms: reduced graphs have no F2 face (above), and on the right side the tree has no F2: both 0.

@@ -1,0 +1,22 @@
+computed 25s
+h bare orders [-2, -1, 0]
+h A->I orders [-2, -1, 0]
+h B->I orders [-2, -1, 0]
+h AB->I orders [-2, -1, 0]
+b bare orders [-1, 0]
+b A->I orders [-1, 0]
+e bare orders [-1, 0]
+e A->I orders [-1, 0]
+family h log face, reduced, #keys: 9  power faces nonzero: []
+family b log face, reduced, #keys: 9  power faces nonzero: []
+family e log face, reduced, #keys: 9  power faces nonzero: []
+TOTAL order 0 : reduced ZERO
+TOTAL order -1 : reduced ZERO
+TOTAL order -2 : reduced ZERO
+TOTAL order -3 : reduced ZERO
+raw nonzero structures of total: []
+unsymmetrised total zero (raw): False
+b E == e E (reduced, same mass roles): True
+h group / [F2_1(M2) C2F1f2b(M1) + F2_1(M1) C2F1f2b(M2)]: ((-2017612633061982207, 'Q'), True)
+b group / [F2_1(M2) CF1f2a(M1)]: ((-2017612633061982207, 'Q'), True)
+C2F1f2b(M) / CF1f2a(M): ((-1, ''), True)   tree F1 soft face: {(): 2058513837906518294}

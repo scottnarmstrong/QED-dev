@@ -1,0 +1,22 @@
+computed 25s
+h bare orders [-2, -1, 0]
+h A->I orders [-2, -1, 0]
+h B->I orders [-2, -1, 0]
+h AB->I orders [-2, -1, 0]
+b bare orders [-1, 0]
+b A->I orders [-1, 0]
+e bare orders [-1, 0]
+family h log face, reduced, #keys: 9  power faces nonzero: []
+family b log face, reduced, #keys: 9  power faces nonzero: []
+family e log face, reduced, #keys: 9  power faces nonzero: []
+TOTAL order 0 : reduced {((300734492871662410, 0), (2112024940759048612, 0)): 1455430846031894753, ((300734492871662410, 0), (2112024940759048612, 2)): 1799380345047720718, ((300734492871662410, 1), (2112024940759048612, 0)): 770851415072586208, ((300734492871662410, 1), (2112024940759048612, 2)): 731773144402066975, ((300734492871662410, 2), (2112024940759048612, 0)): 1526321680824383588, ((300734492871662410, 2), (2112024940759048612, 2)): 468718878391466973, ((300734492871662410, 0), (2112024940759048612, 1)): 467399348534999691, ((300734492871662410, 1), (2112024940759048612, 1)): 1498115958761834098, ((300734492871662410, 2), (2112024940759048612, 1)): 1913078036872019856}
+TOTAL order -1 : reduced ZERO
+TOTAL order -2 : reduced ZERO
+TOTAL order -3 : reduced ZERO
+raw nonzero structures of total: [(0, 0, 2)]
+unsymmetrised total zero (raw): False
+Traceback (most recent call last):
+  File "QED-he6/plans/schemeB/soft/hbe_test.py", line 40, in <module>
+    b_=defaultdict(lambda:defaultdict(int)); e_=defaultdict(lambda:defaultdict(int)); vadd(b_,A['b bare']);vadd(b_,A['b A->I']);vadd(e_,A['e bare']);vadd(e_,A['e A->I'])
+                                                                                                                                                             ~^^^^^^^^^^
+KeyError: 'e A->I'

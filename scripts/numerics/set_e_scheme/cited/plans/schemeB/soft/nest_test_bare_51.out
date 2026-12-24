@@ -1,0 +1,16 @@
+seed 51 NEG 0
+a raw nonzero nested F2 coefficients: 0
+b raw nonzero nested F2 coefficients: 3
+c raw nonzero nested F2 coefficients: 0
+d raw nonzero nested F2 coefficients: 0
+e raw nonzero nested F2 coefficients: 3
+f raw nonzero nested F2 coefficients: 0
+g raw nonzero nested F2 coefficients: 0
+h raw nonzero nested F2 coefficients: 6
+i raw nonzero nested F2 coefficients: 0
+j raw nonzero nested F2 coefficients: 3
+P-d2': F2 nested faces of f2a+f2b (both orders), raw nonzero: 0
+BARE True F1 nested structures (nonzero): [((-1, 0, 0, 0, -3, -1, 0), 256), ((0, 0, 0, 0, -2, -2, 0), 128)]
+  match at (0, 0) masters 3
+  match at (-1, 0) masters 3
+P-d3: structures 2  mismatches 0

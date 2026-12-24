@@ -1,0 +1,14 @@
+seed 42
+P-d0: F1 tree soft face reduced {(): 32}  expected 32 -> 32
+a raw nonzero F2 two-soft coefficients: 0
+b raw nonzero F2 two-soft coefficients: 6
+c raw nonzero F2 two-soft coefficients: 0
+d raw nonzero F2 two-soft coefficients: 0
+e raw nonzero F2 two-soft coefficients: 6
+f raw nonzero F2 two-soft coefficients: 0
+g raw nonzero F2 two-soft coefficients: 3
+h raw nonzero F2 two-soft coefficients: 6
+i raw nonzero F2 two-soft coefficients: 0
+j raw nonzero F2 two-soft coefficients: 6
+P-d2: F2 two-soft faces of f2a+f2b, raw nonzero: 0
+P-d1: structures 32  mismatches 0

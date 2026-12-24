@@ -1,0 +1,3 @@
+seed 5  C F1[f2a] / (sigma F1_1): ('4/1', True)   C2 F1[f2b]+mass / (sigma F1_1): ('-4/1', True)
+seed 6  C F1[f2a] / (sigma F1_1): ('4/1', True)   C2 F1[f2b]+mass / (sigma F1_1): ('-4/1', True)
+tree F1 trace tr((p+1)g^mu(p+1)g_mu) = 8

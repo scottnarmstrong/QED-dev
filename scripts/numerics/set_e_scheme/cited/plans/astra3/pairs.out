@@ -1,0 +1,38 @@
+prime, seed, d, b, alpha: 2305843009213693951 812743 1806704215984221505 899287111210565828 1977718380574813474
+orders {'a': '010212', 'b': '010221', 'e': '011202', 'h': '011220', 'c': '012012', 'd': '012021', 'f': '012102', 'i': '012120', 'g': '012201', 'j': '012210'}
+tree (1, 0)
+hard one-loop F1, F2 (Gaussian scalar stripped): 784985124135916916 2216360951796583981
+soft mass rows: off
+counts, F1 and F2: {'placements': 12, 'variants': 12, 'kept': 12} {'placements': 300, 'variants': 348, 'kept': 156}
+a joint / F {} nested / F {}
+b joint / F {(1, 2, 1, 0): 16, (2, 1, 1, 0): 16} nested / F {(2, 2): 16}
+e joint / F {(2, 1, 1, 0): 16, (1, 2, 1, 0): 16} nested / F {(2, 2): 16}
+h joint / F {(3, 0, 1, 0): 32, (0, 3, 1, 0): 32} nested / F {(3, 1): 32, (2, 2): 2305843009213693919}
+c joint / F {} nested / F {}
+d joint / F {} nested / F {}
+f joint / F {} nested / F {}
+i joint / F {} nested / F {}
+g joint / F {(1, 1, 2, 0): 32} nested / F {}
+j joint / F {(2, 0, 2, 0): 16, (0, 2, 2, 0): 16} nested / F {(2, 2): 16}
+P-d2 and P-d2-prime {'a': {}, 'b': {}}
+joint F1 (tree = 1) {(0, 2, 2, 0): 16, (0, 3, 1, 0): 32, (1, 1, 2, 0): 32, (1, 2, 1, 0): 32, (2, 0, 2, 0): 16, (2, 1, 1, 0): 32, (3, 0, 1, 0): 32}
+nested F1 (tree = 1) {(2, 2): 16, (3, 1): 32}
+P-d1 True P-d3 True
+soft mass rows: on
+counts, F1 and F2: {'placements': 12, 'variants': 16, 'kept': 16} {'placements': 300, 'variants': 462, 'kept': 196}
+a joint / F {} nested / F {}
+b joint / F {(1, 2, 1, 0): 16, (2, 1, 1, 0): 16} nested / F {(2, 2): 16}
+e joint / F {(2, 1, 1, 0): 16, (1, 2, 1, 0): 16} nested / F {(2, 2): 16}
+h joint / F {(3, 0, 1, 0): 32, (3, 1, 0, 0): 2305843009213693919, (0, 3, 1, 0): 32, (1, 3, 0, 0): 2305843009213693919} nested / F {(2, 2): 2305843009213693919}
+c joint / F {} nested / F {}
+d joint / F {} nested / F {}
+f joint / F {} nested / F {}
+i joint / F {} nested / F {}
+g joint / F {(1, 1, 2, 0): 32} nested / F {}
+j joint / F {(2, 0, 2, 0): 16, (0, 2, 2, 0): 16} nested / F {(2, 2): 16}
+P-d2 and P-d2-prime {'a': {}, 'b': {}}
+joint F1 (tree = 1) {(0, 2, 2, 0): 16, (0, 3, 1, 0): 32, (1, 1, 2, 0): 32, (1, 2, 1, 0): 32, (1, 3, 0, 0): 2305843009213693919, (2, 0, 2, 0): 16, (2, 1, 1, 0): 32, (3, 0, 1, 0): 32, (3, 1, 0, 0): 2305843009213693919}
+nested F1 (tree = 1) {(2, 2): 16}
+P-d1 True P-d3 True
+negative controls caught: omit soft rows only on F2, flip e (nested), flip g (joint)
+OK

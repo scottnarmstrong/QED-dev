@@ -4,7 +4,7 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 
 | file | content |
 |---|---|
-| `PROOF-SOFT-v2.md` | written proof that the soft terms cancel (E = 0), at fixed photon parameters, under the hypotheses (H1) to (H3) stated there. Second version: an independent audit found errors in the first, which is not published here. This version is **not yet audited**. Its script and file names refer to files that are not in the repository |
+| `PROOF-SOFT-v2.md` | written proof that the soft terms cancel (E = 0), at fixed photon parameters, under the hypotheses (H1) to (H3) stated there. Second version: an independent audit found errors in the first, which is not published here. This version is **not yet audited**. The files it cites are in `cited/` |
 | `FIN.md` | numerical test of the predicted constant; so far only the prediction, written before any run |
 | `ASSEMBLY.md` | the assembly of `hresM` and `hresD` in the shape of the Lean theorem: value of the constant, lower-loop functions with their own soft letters (section 3.2: j2), rule for nested soft terms and the common family statement (section 4). Not audited. Its script names refer to files that are not in the repository |
 | `ROUTE-draft5.md` | written proof, draft 5, **current**: draft 4 with the repairs from a second audit (sections 6b, 10). Its script names refer to files that are not in the repository |

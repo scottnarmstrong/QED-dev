@@ -1,0 +1,6 @@
+completed f3b and mirrored f3e agree. 909 labels. parent (1, 1, 1, 2, 2, 3, 2, 0, 0)
+hard UV 0 nested 0 candidates 0 sum at nonpositive powers of z: 0
+hard UV 0 nested 1 candidates 0 sum at nonpositive powers of z: 0
+hard UV 1 nested 0 candidates 0 sum at nonpositive powers of z: 0
+hard UV 1 nested 1 candidates 14 sum at nonpositive powers of z: 0
+deleting one candidate breaks this zero
