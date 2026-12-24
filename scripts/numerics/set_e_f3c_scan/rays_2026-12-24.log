@@ -1,0 +1,5 @@
+P4.pkl 1PQ entries<= 4 vectors 1500 min margin 1 count 15 nonpositive [] at min [(-2, -2, -2, -1, -1, -1, -1, -1), (0, 0, 1, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 1), (0, 0, 1, 0, 0, 1, 1, 1)]
+Pd987654321.pkl 1PQ entries<= 3 vectors 1200 min margin 1 count 18 nonpositive [] at min [(-2, -2, -2, -1, -1, -1, -1, -1), (0, 0, 1, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 1), (0, 0, 1, 0, 0, 1, 1, 1)]
+P4.pkl 1Q entries<= 1 vectors 255 min margin 0 count 1 nonpositive [(0, (0, 1, 1, 0, 1, 1, 1, 1))] at min [(0, 1, 1, 0, 1, 1, 1, 1)]
+P4.pkl 1P entries<= 1 vectors 255 min margin 0 count 1 nonpositive [(0, (1, 1, 0, 1, 1, 1, 1, 0))] at min [(1, 1, 0, 1, 1, 1, 1, 0)]
+P4.pkl 1 entries<= 1 vectors 255 min margin 0 count 2 nonpositive [(0, (0, 1, 1, 0, 1, 1, 1, 1)), (0, (1, 1, 0, 1, 1, 1, 1, 0))] at min [(0, 1, 1, 0, 1, 1, 1, 1), (1, 1, 0, 1, 1, 1, 1, 0)]
