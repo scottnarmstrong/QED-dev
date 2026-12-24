@@ -11,8 +11,8 @@ public import QED.ChainProof.SetECrossDeduce
 /-!
 # Tools for the lower functions of two photons
 
-* `phAll_sepDom`: a dominated density is integrable over the electrons for almost every photon point,
-  for any number of photons.
+* `phAll_sepDom`: a dominated density is integrable over the electrons for almost every photon
+  point, for any number of photons.
 * `integrableOn_letter_of`: a letter of data converges, if the density and the
   other letters do.
 * `lowEq₂_of`: `LowEq₂` from the equality at almost every photon point.
