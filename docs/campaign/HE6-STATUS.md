@@ -39,7 +39,9 @@ rebuilt and its axioms checked.
 | P4 pilot | f3h: d = 4 trace numerators equal the certificate target, by a kernel checker | **proved**: `f3h_trace_identity` (`SetETraceF3h.lean`), assuming only nonzero denominators; compiled from source by the orchestrator |
 | P5 pilot | f3h: bridge from the certificate masters to the LR96 masters | `f3h_bridge_of_den` (`SetEBridgeF3h.lean`) **proved for abstract values**, assuming the IBP, zero-sector and symmetry relations and the cross-family identities `f3hCrossHold`; the momentum substitutions behind the latter are kernel-checked on the integrands. The other bridges are estimated at about 800 lines: [SETE-BRIDGE-COSTS.md](SETE-BRIDGE-COSTS.md) |
 | P5, other families | bridges to the Laporta-Remiddi masters | **a, b, d, g, i proved** for abstract values (`f3a_bridge_of_den` etc., `SetEBridgeF3*.lean`), under the same kind of hypotheses as f3h; compiled from source by the orchestrator. e and f (mirrors of b and d) open; released by Scott on 2026-12-24 |
-| P4, other families | d = 4 trace identities | released by Scott on 2026-12-24; f3j is done with the pilot |
+| P4, other families | d = 4 trace identities | released by Scott on 2026-12-24; f3j is done with the pilot; all remaining families in progress |
+| f3c pilot | second domination pilot, next to f3j | in progress; started early with Scott's approval of 2026-12-24 (D-68.6 would have waited for f3j's cost); domination theorem only |
+| d-dependent completions | full trace numerators for d near 4 (D-68.5) | in progress offline, two independent methods with f3h as the common check; approved by Scott on 2026-12-24 |
 | f3c value function | continued integrals of the family f3c with the relations the I₆ and I₇ certificates use | **proved** (`QED/DimReg/F3cJet*.lean`, `QED/ThreeLoopE/SetEF3cVal*.lean`) |
 | f3c low masters | I₁₀ and I₁₇ as values of the family f3c | **proved**; the value function supplies the unit-value hypotheses |
 | A6 | `I6Rel setEI6F` for the A0 masters | **proved**: `setEPhysicalMasters_I6Rel` (`SetEMastersI6Rel.lean`), no hypotheses. Hence `hasTruncLaurent_setEMasterI6`: I₆ is done |
