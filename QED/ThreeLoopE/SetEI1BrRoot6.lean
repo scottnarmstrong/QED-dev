@@ -78,6 +78,15 @@ theorem lk6N_mem (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hm
   i1IdL_mem.2 ⟨⟨14, by norm_num, by rw [i1IdKer_lk6N hh hH hG hm hm2, neg_neg]⟩,
     lk6N_pos hh hH hG hk hm hm2⟩
 
+/-- The words `[0]` and `[0, 0]` of the common table vanish; they do not occur in the rows. -/
+theorem i1IdH_zeros (L : List ℝ) (h D k m u : ℝ) :
+    i1IdH L h D k m u [0] = 0 ∧ i1IdH L h D k m u [0, 0] = 0 := by
+  have h1 : equal (i1IdT.fib 1 [0]) [] = true := by decide +kernel
+  have h2 : equal (i1IdT.fib 2 [0, 0]) [] = true := by decide +kernel
+  constructor
+  · rw [i1IdH, List.length_singleton, value_eq_of_equal h1, value_nil]
+  · rw [i1IdH, show [0, 0].length = 2 from rfl, value_eq_of_equal h2, value_nil]
+
 /-- The rational kernels of the four terms, in the form of their root functions. -/
 theorem i1IdKer_rat (h D k m : ℝ) :
     i1IdKer h D k m 2 = h * (h + D) / lkQ h D k ∧
