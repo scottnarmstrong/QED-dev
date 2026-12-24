@@ -122,7 +122,7 @@ private theorem i14GammaLine_meromorphic (d : ℂ) : MeromorphicOn (i14GammaLine
     | apply MeromorphicAt.fun_inv
     | exact hG (by fun_prop)
 
-private theorem i14GammaLine_continuous {d : ℂ} (hd : Irr d) :
+private theorem i14GammaLine_continuous_of_irr {d : ℂ} (hd : Irr d) :
     ContinuousAt (i14GammaLine d) 0 := by
   have hG {f : ℂ → ℂ} (hf : ContinuousAt f 0) (hn : ∀ k : ℕ, f 0 ≠ -(k : ℂ)) :
       ContinuousAt (fun z => Gamma (f z)) 0 :=
@@ -142,11 +142,12 @@ private theorem i14GammaLine_continuous {d : ℂ} (hd : Irr d) :
           | have H := congrArg Complex.re hk
             norm_num [div_ofNat_re, add_re, sub_re, mul_re, neg_re] at H
             linarith [Nat.cast_nonneg (α := ℝ) k]
-          | exact hd.ne_neg_nat (-1 / 2) 2 (by norm_num) (by push_cast; ring1) k hk
-          | exact hd.ne_neg_nat (-1) 3 (by norm_num) (by push_cast; ring1) k hk
-          | exact hd.ne_neg_nat (-3 / 2) 4 (by norm_num) (by push_cast; ring1) k hk
-          | exact hd.ne_neg_nat 2 (-4) (by norm_num) (by push_cast; ring1) k hk
-          | exact hd.ne_neg_nat (1 / 2) (-1) (by norm_num) (by push_cast; ring1) k hk
+          | exact hd.no_pole (-1 / 2) 2 hk | exact hd.no_pole (-1) 3 hk
+          | exact hd.no_pole (-3 / 2) 4 hk | exact hd.no_pole 2 (-4) hk
+          | exact hd.no_pole (1 / 2) (-1) hk
+
+private theorem i14GammaLine_continuous {d : ℂ} (hd : d.im ≠ 0) :
+    ContinuousAt (i14GammaLine d) 0 := i14GammaLine_continuous_of_irr (irr_of_im_ne hd)
 
 private theorem i14GammaLine_eventually_eq (d : ℂ) :
     ∀ᶠ l in atRe, i14GammaLine d l =
@@ -161,7 +162,7 @@ private theorem i14GammaLine_eventually_eq (d : ℂ) :
   rw [he]
   exact hl.2.symm
 
-/-- At nonreal dimensions the I₁₄ certificate label gives LR96's bubble times vacuum. -/
+/-- At irrational dimensions the I₁₄ certificate label gives LR96's bubble times vacuum. -/
 theorem val8_sdM14_eq_bubble_vacuum_of_irr {d : ℂ} (hd : Irr d) :
     val8 (toVec 9 SetDCertI3.sdM14.1) d = masslessBubble d * vacuumTwoMass (2 - d / 2) d := by
   let n := toVec 9 SetDCertI3.sdM14.1
@@ -187,7 +188,7 @@ theorem val8_sdM14_eq_bubble_vacuum_of_irr {d : ℂ} (hd : Irr d) :
   have hJ := tendsto_nhds_unique
     ((hCont.tendsto.mono_left nhdsWithin_le_nhds).congr'
       (eventuallyEq_nhdsNE_of_atRe hMer (i14GammaLine_meromorphic d) hEq zero_mem_halfPlane))
-    ((i14GammaLine_continuous hd).tendsto.mono_left nhdsWithin_le_nhds)
+    ((i14GammaLine_continuous_of_irr hd).tendsto.mono_left nhdsWithin_le_nhds)
   have he : ∑ i : Fin 9, (n i : ℂ) = 4 := by
     exact_mod_cast (show ∑ i : Fin 9, n i = 4 by decide +kernel)
   have hmax : ∀ i : Fin 9, max 1 (n i) = 1 := by decide +kernel
@@ -206,6 +207,7 @@ theorem val8_sdM14_eq_bubble_vacuum_of_irr {d : ℂ} (hd : Irr d) :
   ring_nf at h1 h2 h3 ⊢
   field_simp [h1, h2, h3]
 
+/-- At nonreal dimensions the I₁₄ certificate label gives LR96's bubble times vacuum. -/
 theorem val8_sdM14_eq_bubble_vacuum {d : ℂ} (hd : d.im ≠ 0) :
     val8 (toVec 9 SetDCertI3.sdM14.1) d = masslessBubble d * vacuumTwoMass (2 - d / 2) d :=
   val8_sdM14_eq_bubble_vacuum_of_irr (irr_of_im_ne hd)
@@ -218,8 +220,9 @@ theorem setDMasterI14_eq_val8Normalized_of_irr {ε : ℂ}
   exact mul_div_mul_left _ _ (pow_ne_zero _ (cpow_ne_zero_iff.mpr
     (Or.inl (ofReal_ne_zero.mpr Real.pi_ne_zero))))
 
+/-- The normalized continued value agrees with LR96's I₁₄. -/
 theorem setDMasterI14_eq_val8Normalized_of_nonreal {ε : ℂ}
     (him : ε.im ≠ 0) : setDMasterI14 ε = setDVal8Normalized SetDCertI3.sdM14.1 ε :=
-  setDMasterI14_eq_val8Normalized_of_irr (irr_dim_of_im_ne him)
+  setDMasterI14_eq_val8Normalized_of_irr (irr_dim him)
 
 end QED.ThreeLoopD

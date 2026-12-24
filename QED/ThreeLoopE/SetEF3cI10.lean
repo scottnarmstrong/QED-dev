@@ -233,7 +233,6 @@ theorem setEMasterI10_eq_f3cNormalized_of_irr {I : (Fin f3c.nProp → ℤ) → �
 theorem setEMasterI10_eq_f3cNormalized {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ}
     (h : ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ), F3cIsUnitValue f3cI10Active I f3cLRI10 ε) :
     setEMasterI10 =ᶠ[𝓝[{z : ℂ | z.im ≠ 0}] 0] f3cNormalized I f3cLRI10 := by
-  filter_upwards [h, eventually_nonreal_of_irr setEMasterI10_eq_f3cNormalized_of_irr]
-    with ε hv he using he hv
+  exact h.mp (eventually_nonreal_of_irr setEMasterI10_eq_f3cNormalized_of_irr)
 
 end QED.ThreeLoopE

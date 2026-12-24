@@ -44,8 +44,7 @@ theorem f3cIsLineValue_f3cI7_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
       exact Or.inl (div_eq_mul_inv _ _).symm)
 
 theorem f3cIsLineValue_f3cI7 {ε : ℂ} (him : ε.im ≠ 0) :
-    F3cIsLineValue i7SixLine false f3cI7 f3cLRI7 ε :=
-  f3cIsLineValue_f3cI7_of_irr (irr_four_sub_two_mul him)
+    F3cIsLineValue i7SixLine false f3cI7 f3cLRI7 ε := f3cIsLineValue_f3cI7_of_irr (irr_dim him)
 
 /-- The value of the dotted `I₇` for `f3cI7`. -/
 theorem f3cIsLineValue_f3cI7_dot_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
@@ -63,8 +62,7 @@ theorem f3cIsLineValue_f3cI7_dot_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
       exact Or.inl (div_eq_mul_inv _ _).symm)
 
 theorem f3cIsLineValue_f3cI7_dot {ε : ℂ} (him : ε.im ≠ 0) :
-    F3cIsLineValue i7SixLine true f3cI7 f3cDotI7 ε :=
-  f3cIsLineValue_f3cI7_dot_of_irr (irr_four_sub_two_mul him)
+    F3cIsLineValue i7SixLine true f3cI7 f3cDotI7 ε := f3cIsLineValue_f3cI7_dot_of_irr (irr_dim him)
 
 /-! ### `I₁₀` -/
 
@@ -98,8 +96,7 @@ theorem f3cIsUnitValue_I7_I10_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
     (by decide +kernel) (by decide +kernel) unitPoly10 hd
 
 theorem f3cIsUnitValue_I7_I10 {ε : ℂ} (him : ε.im ≠ 0) :
-    F3cIsUnitValue f3cI10Active f3cI7 f3cLRI10 ε :=
-  f3cIsUnitValue_I7_I10_of_irr (irr_four_sub_two_mul him)
+    F3cIsUnitValue f3cI10Active f3cI7 f3cLRI10 ε := f3cIsUnitValue_I7_I10_of_irr (irr_dim him)
 
 /-! ### `I₁₆` -/
 
@@ -130,8 +127,7 @@ theorem f3cIsUnitValue_I7_I16_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
     (by decide +kernel) (by decide +kernel) unitPoly16 hd
 
 theorem f3cIsUnitValue_I7_I16 {ε : ℂ} (him : ε.im ≠ 0) :
-    F3cIsUnitValue d8I16Poly f3cI7 f3cLRI16 ε :=
-  f3cIsUnitValue_I7_I16_of_irr (irr_four_sub_two_mul him)
+    F3cIsUnitValue d8I16Poly f3cI7 f3cLRI16 ε := f3cIsUnitValue_I7_I16_of_irr (irr_dim him)
 
 /-! ### `I₁₄` -/
 
@@ -163,8 +159,7 @@ theorem f3cIsUnitValue_I7_I14_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
     (by decide +kernel) (by decide +kernel) unitPoly14 hd
 
 theorem f3cIsUnitValue_I7_I14 {ε : ℂ} (him : ε.im ≠ 0) :
-    F3cIsUnitValue i14ActivePoly f3cI7 f3cLRI14 ε :=
-  f3cIsUnitValue_I7_I14_of_irr (irr_four_sub_two_mul him)
+    F3cIsUnitValue i14ActivePoly f3cI7 f3cLRI14 ε := f3cIsUnitValue_I7_I14_of_irr (irr_dim him)
 
 /-! ### `I₁₂` -/
 
@@ -189,7 +184,7 @@ theorem f3cIsUnitValue_I7_I12_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
 
 theorem f3cIsUnitValue_I7_I12 {ε : ℂ} (him : ε.im ≠ 0) :
     F3cIsUnitValue (fun x : Fin 4 → ℝ => (bananaPoly false).eval x) f3cI7 f3cLRI12 ε :=
-  f3cIsUnitValue_I7_I12_of_irr (irr_four_sub_two_mul him)
+  f3cIsUnitValue_I7_I12_of_irr (irr_dim him)
 
 /-! ### `I₁₈` -/
 
@@ -219,7 +214,6 @@ theorem f3cIsUnitValue_I7_I18_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
     (by decide +kernel) (by decide +kernel) unitPoly18 hd
 
 theorem f3cIsUnitValue_I7_I18 {ε : ℂ} (him : ε.im ≠ 0) :
-    F3cIsUnitValue tadpoleCubePoly f3cI7 f3cLRI18 ε :=
-  f3cIsUnitValue_I7_I18_of_irr (irr_four_sub_two_mul him)
+    F3cIsUnitValue tadpoleCubePoly f3cI7 f3cLRI18 ε := f3cIsUnitValue_I7_I18_of_irr (irr_dim him)
 
 end QED.ThreeLoopE

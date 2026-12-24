@@ -107,7 +107,7 @@ theorem d8Unit_regular (S : LPSectorData N)
     {ε : ℂ} (him : ε.im ≠ 0) (T : Finset (Fin N)) (ps : List (Fin N × Fin N))
     (hp : ps ∈ (S.tree T).paths) (k : Fin N) (j : ℕ) :
     S.leafS T ps (fun _ _ => 1) d8UnitDim ε k + j ≠ 0 :=
-  d8Unit_regular_of_irr S bounds (irr_dim_of_im_ne him) T ps hp k j
+  d8Unit_regular_of_irr S bounds (irr_dim him) T ps hp k j
 
 /-- The physical sector value with the Lee–Pomeransky Gamma prefactor. -/
 noncomputable def d8UnitVal (S : LPSectorData N) (ε : ℂ) : ℂ :=

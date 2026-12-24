@@ -98,7 +98,7 @@ private theorem d8I16GammaLine_meromorphic (d : ℂ) :
     | apply MeromorphicAt.fun_inv
     | exact g (by fun_prop)
 
-private theorem d8I16GammaLine_continuous {d : ℂ} (hd : Irr d) :
+private theorem d8I16GammaLine_continuous_of_irr {d : ℂ} (hd : Irr d) :
     ContinuousAt (d8I16GammaLine d) 0 := by
   have g {f : ℂ → ℂ} (hf : ContinuousAt f 0) (hn : ∀ k : ℕ, f 0 ≠ -(k : ℂ)) :
       ContinuousAt (fun z => Gamma (f z)) 0 :=
@@ -118,12 +118,12 @@ private theorem d8I16GammaLine_continuous {d : ℂ} (hd : Irr d) :
       | have H := congrArg Complex.re hk
         norm_num [div_ofNat_re, add_re, sub_re, mul_re, neg_re] at H
         linarith [Nat.cast_nonneg (α := ℝ) k]
-      | exact hd.ne_neg_nat (-1 / 2) 1 (by norm_num) (by push_cast; ring1) k hk
-      | exact hd.ne_neg_nat 2 (-4) (by norm_num) (by push_cast; ring1) k hk
-      | exact hd.ne_neg_nat (-1) 3 (by norm_num) (by push_cast; ring1) k hk
-      | exact hd.ne_neg_nat 2 (-5) (by norm_num) (by push_cast; ring1) k hk
-      | exact hd.ne_neg_nat (-1 / 2) 2 (by norm_num) (by push_cast; ring1) k hk
-      | exact hd.ne_neg_nat (1 / 2) (-1) (by norm_num) (by push_cast; ring1) k hk
+      | exact hd.no_pole (-1 / 2) 1 hk | exact hd.no_pole 2 (-4) hk | exact hd.no_pole (-1) 3 hk
+      | exact hd.no_pole 2 (-5) hk | exact hd.no_pole (-1 / 2) 2 hk
+      | exact hd.no_pole (1 / 2) (-1) hk
+
+private theorem d8I16GammaLine_continuous {d : ℂ} (hd : d.im ≠ 0) :
+    ContinuousAt (d8I16GammaLine d) 0 := d8I16GammaLine_continuous_of_irr (irr_of_im_ne hd)
 
 private theorem d8I16GammaLine_eventually_eq (d : ℂ) :
     ∀ᶠ l in atRe, d8I16GammaLine d l =
@@ -139,7 +139,7 @@ private theorem d8I16GammaLine_eventually_eq (d : ℂ) :
   rw [he]
   exact hl.2.symm
 
-private theorem d8I16GammaLine_zero {d : ℂ} (hd : Irr d) :
+private theorem d8I16GammaLine_zero_of_irr {d : ℂ} (hd : Irr d) :
     Gamma (d / 2) / Gamma (2 * d - 4) * d8I16GammaLine d 0 =
       tadpole 1 1 d * masslessBubble d * OneLoopSchwinger.phi (2 - d / 2) 1 d := by
   have hd₁ : Gamma (d / 2) ≠ 0 := hd.Gamma_ne_zero (1 / 2) 0 (by norm_num) (by push_cast; ring)
@@ -154,6 +154,11 @@ private theorem d8I16GammaLine_zero {d : ℂ} (hd : Irr d) :
     (Gamma (1 + d * (-1 / 2)) * Gamma (3 - d) * Gamma (-5 + d * 2) *
       Gamma (2 + d * (-1 / 2)) * Gamma (-1 + d * (1 / 2)) ^ 2 *
       (Gamma (-3 + d * (3 / 2)))⁻¹ * (Gamma (-2 + d))⁻¹) * (mul_inv_cancel₀ hd₁)
+
+private theorem d8I16GammaLine_zero {d : ℂ} (hd : d.im ≠ 0) :
+    Gamma (d / 2) / Gamma (2 * d - 4) * d8I16GammaLine d 0 =
+      tadpole 1 1 d * masslessBubble d * OneLoopSchwinger.phi (2 - d / 2) 1 d :=
+  d8I16GammaLine_zero_of_irr (irr_of_im_ne hd)
 
 /-- At the I₁₆ label, the continued value is a tadpole times the massless-bubble
 coefficient and the remaining on-shell one-loop integral. -/
@@ -183,7 +188,7 @@ theorem val8_sdM16_eq_tadpole_bubble_of_irr {d : ℂ} (hd : Irr d) :
   have hJ := tendsto_nhds_unique
     ((hCont.tendsto.mono_left nhdsWithin_le_nhds).congr'
       (eventuallyEq_nhdsNE_of_atRe hMer (d8I16GammaLine_meromorphic d) hEq zero_mem_halfPlane))
-    ((d8I16GammaLine_continuous hd).tendsto.mono_left nhdsWithin_le_nhds)
+    ((d8I16GammaLine_continuous_of_irr hd).tendsto.mono_left nhdsWithin_le_nhds)
   have he : ∑ i : Fin 9, (n i : ℂ) = 4 := by
     exact_mod_cast (show ∑ i : Fin 9, n i = 4 by decide +kernel)
   have hmax : ∀ i : Fin 9, max 1 (n i) = 1 := by decide +kernel
@@ -191,7 +196,7 @@ theorem val8_sdM16_eq_tadpole_bubble_of_irr {d : ℂ} (hd : Irr d) :
   rw [hVal, hJ, mellinActiveFactor8, he]
   simp only [Option.toList_none, List.length_nil, pow_zero, one_mul, hmax, Int.cast_one,
     Gamma_one, inv_one, Finset.prod_const_one, mul_one]
-  exact d8I16GammaLine_zero hd
+  exact d8I16GammaLine_zero_of_irr hd
 
 theorem val8_sdM16_eq_tadpole_bubble {d : ℂ} (hd : d.im ≠ 0) :
     val8 (toVec 9 sdM16.1) d =

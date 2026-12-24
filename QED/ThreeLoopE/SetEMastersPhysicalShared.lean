@@ -94,10 +94,11 @@ theorem F3cIsUnitValue.eq_val8Normalized {M : ℕ} {P : (Fin M → ℝ) → ℝ}
     (hP : ∀ x, lpPoly.eval (mellinZeroExtend g x) = P x)
     (hpos : ∀ x ∈ posOrthant M, 0 < P x) :
     f3cNormalized I n ε = setDVal8Normalized m ε :=
-  hv.eq_val8Normalized_of_irr (irr_dim_of_im_ne him) m g hg ha h1 h0 hmax hsum hlin hP hpos
+  hv.eq_val8Normalized_of_irr (irr_dim him) m g hg ha h1 h0 hmax hsum hlin hP hpos
 
 variable {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ}
 
+/-- **I₁₂** is the f3c value at its label, at irrational dimensions near four. -/
 theorem setDMasterI12_eq_f3cNormalized_of_irr : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
     F3cIsUnitValue (fun x : Fin 4 → ℝ => (bananaPoly false).eval x) I f3cLRI12 ε →
       setDMasterI12 ε = f3cNormalized I f3cLRI12 ε := by
@@ -112,14 +113,12 @@ theorem setDMasterI12_eq_f3cNormalized
     (h : ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
       F3cIsUnitValue (fun x : Fin 4 → ℝ => (bananaPoly false).eval x) I f3cLRI12 ε) :
     setDMasterI12 =ᶠ[𝓝[{z : ℂ | z.im ≠ 0}] 0] f3cNormalized I f3cLRI12 := by
-  filter_upwards [h, eventually_nonreal_of_irr setDMasterI12_eq_f3cNormalized_of_irr]
-    with ε hv he using he hv
+  exact h.mp (eventually_nonreal_of_irr setDMasterI12_eq_f3cNormalized_of_irr)
 
+/-- **I₁₄** is the f3c value at its label, at irrational dimensions near four. -/
 theorem setDMasterI14_eq_f3cNormalized_of_irr : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
-    F3cIsUnitValue i14ActivePoly I f3cLRI14 ε →
-      setDMasterI14 ε = f3cNormalized I f3cLRI14 ε := by
-  refine Eventually.of_forall fun ε hd hv => ?_
-  exact (setDMasterI14_eq_val8Normalized_of_irr hd).trans
+    F3cIsUnitValue i14ActivePoly I f3cLRI14 ε → setDMasterI14 ε = f3cNormalized I f3cLRI14 ε := by
+  refine Eventually.of_forall fun ε hd hv => (setDMasterI14_eq_val8Normalized_of_irr hd).trans
     (hv.eq_val8Normalized_of_irr hd _ i14ActiveEmb i14ActiveEmb_ne_last i14ActiveEmb_label
       i14Label_active (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) i14ActivePoly_eq i14ActivePoly_pos).symm
@@ -128,12 +127,11 @@ theorem setDMasterI14_eq_f3cNormalized_of_irr : ∀ᶠ ε in 𝓝[≠] (0 : ℂ)
 theorem setDMasterI14_eq_f3cNormalized
     (h : ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ), F3cIsUnitValue i14ActivePoly I f3cLRI14 ε) :
     setDMasterI14 =ᶠ[𝓝[{z : ℂ | z.im ≠ 0}] 0] f3cNormalized I f3cLRI14 := by
-  filter_upwards [h, eventually_nonreal_of_irr setDMasterI14_eq_f3cNormalized_of_irr]
-    with ε hv he using he hv
+  exact h.mp (eventually_nonreal_of_irr setDMasterI14_eq_f3cNormalized_of_irr)
 
+/-- **I₁₆** is the f3c value at its label, at irrational dimensions near four. -/
 theorem setDMasterI16_eq_f3cNormalized_of_irr : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
-    F3cIsUnitValue d8I16Poly I f3cLRI16 ε →
-      setDMasterI16 ε = f3cNormalized I f3cLRI16 ε := by
+    F3cIsUnitValue d8I16Poly I f3cLRI16 ε → setDMasterI16 ε = f3cNormalized I f3cLRI16 ε := by
   filter_upwards [setDMasterI16_eq_val8Normalized_of_irr] with ε he hd hv
   exact (he hd).trans (hv.eq_val8Normalized_of_irr hd _ d8I16Emb d8I16Emb_ne_last d8I16Emb_label
     d8I16Label_active (by decide +kernel) (by decide +kernel) (by decide +kernel)
@@ -143,8 +141,7 @@ theorem setDMasterI16_eq_f3cNormalized_of_irr : ∀ᶠ ε in 𝓝[≠] (0 : ℂ)
 theorem setDMasterI16_eq_f3cNormalized
     (h : ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ), F3cIsUnitValue d8I16Poly I f3cLRI16 ε) :
     setDMasterI16 =ᶠ[𝓝[{z : ℂ | z.im ≠ 0}] 0] f3cNormalized I f3cLRI16 := by
-  filter_upwards [h, eventually_nonreal_of_irr setDMasterI16_eq_f3cNormalized_of_irr]
-    with ε hv he using he hv
+  exact h.mp (eventually_nonreal_of_irr setDMasterI16_eq_f3cNormalized_of_irr)
 
 /-- The Lee–Pomeransky polynomial of three unit tadpoles. -/
 def tadpoleCubePoly (x : Fin 3 → ℝ) : ℝ := x 0 * x 1 * x 2 * (1 + x 0 + x 1 + x 2)
@@ -181,11 +178,11 @@ private theorem tadpoleCubePoly_eq (x : Fin 3 → ℝ) :
   norm_num [tadpoleCubePoly, h0, h1, h2]
   ring
 
+/-- **I₁₈** is the f3c value at its label, at irrational dimensions near four. -/
 theorem setDMasterI18_eq_f3cNormalized_of_irr : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
     F3cIsUnitValue tadpoleCubePoly I f3cLRI18 ε →
       setDMasterI18 ε = f3cNormalized I f3cLRI18 ε := by
-  refine Eventually.of_forall fun ε hd hv => ?_
-  refine (setDMasterI18_eq_val8Normalized_of_irr hd).trans
+  refine Eventually.of_forall fun ε hd hv => (setDMasterI18_eq_val8Normalized_of_irr hd).trans
     (hv.eq_val8Normalized_of_irr hd _ tadpoleCubeEmb (by decide +kernel) tadpoleCubeEmb_label
       (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) tadpoleCubePoly_eq fun x hx => ?_).symm
@@ -200,7 +197,6 @@ theorem setDMasterI18_eq_f3cNormalized_of_irr : ∀ᶠ ε in 𝓝[≠] (0 : ℂ)
 theorem setDMasterI18_eq_f3cNormalized
     (h : ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ), F3cIsUnitValue tadpoleCubePoly I f3cLRI18 ε) :
     setDMasterI18 =ᶠ[𝓝[{z : ℂ | z.im ≠ 0}] 0] f3cNormalized I f3cLRI18 := by
-  filter_upwards [h, eventually_nonreal_of_irr setDMasterI18_eq_f3cNormalized_of_irr]
-    with ε hv he using he hv
+  exact h.mp (eventually_nonreal_of_irr setDMasterI18_eq_f3cNormalized_of_irr)
 
 end QED.ThreeLoopE

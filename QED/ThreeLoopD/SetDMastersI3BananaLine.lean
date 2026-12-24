@@ -87,7 +87,7 @@ private theorem bananaBase_reGt (vac : Bool) {ε : ℂ} (hε : ε ∈ bananaStri
     mul_nonneg (by linarith) (by linarith)
   nlinarith
 
-private theorem banana_regular (vac : Bool) {ε : ℂ} (hd : Irr (4 - 2 * ε))
+private theorem banana_regular_of_irr (vac : Bool) {ε : ℂ} (hd : Irr (4 - 2 * ε))
     (T : Finset (Fin 4)) (ps : List (Fin 4 × Fin 4)) (hp : ps ∈ ((bananaSector vac).tree T).paths)
     (k : Fin 4) (j : ℕ) :
     (bananaSector vac).leafS T ps (fun _ _ => 1) i3PhysDim ε k + j ≠ 0 := by
@@ -103,6 +103,12 @@ private theorem banana_regular (vac : Bool) {ε : ℂ} (hd : Irr (4 - 2 * ε))
     linarith [Nat.cast_nonneg (α := ℝ) j]
   · exact hd.exponent_ne_zero h j he
 
+private theorem banana_regular (vac : Bool) {ε : ℂ} (him : ε.im ≠ 0)
+    (T : Finset (Fin 4)) (ps : List (Fin 4 × Fin 4)) (hp : ps ∈ ((bananaSector vac).tree T).paths)
+    (k : Fin 4) (j : ℕ) :
+    (bananaSector vac).leafS T ps (fun _ _ => 1) i3PhysDim ε k + j ≠ 0 :=
+  banana_regular_of_irr vac (irr_dim him) T ps hp k j
+
 theorem meromorphicOn_bananaLP (vac : Bool) : MeromorphicOn (bananaLP vac) bananaStrip := by
   intro ε hε
   unfold bananaLP
@@ -113,8 +119,7 @@ theorem analyticAt_bananaLP (vac : Bool) {ε : ℂ} (hε : ε ∈ bananaStrip) (
     AnalyticAt ℂ (bananaLP vac) ε := by
   unfold bananaLP
   exact (bananaSector vac).analyticAt_lpCont 3 (fun _ => differentiable_const _)
-    differentiable_i3PhysDim (bananaBase_reGt vac hε)
-    (banana_regular vac (irr_dim_of_im_ne him))
+    differentiable_i3PhysDim (bananaBase_reGt vac hε) (banana_regular vac him)
 
 private theorem banana_reGt_converges (vac : Bool) {ε : ℂ}
     (hε : 3 / 4 < ε.re) (hε' : ε.re < 19 / 25) :
@@ -149,7 +154,7 @@ theorem bananaLP_eq_integral (vac : Bool) {ε : ℂ}
     exact ((bananaSector vac).lpIntegral_eq_lpCont 3 (ν := fun _ _ => 1)
       differentiable_i3PhysDim hp).symm
 
-/-- At nonreal dimensions on the strip, val8 is the four-line sector
+/-- At irrational dimensions on the strip, val8 is the four-line sector
 continuation times its Lee–Pomeransky normalization. -/
 theorem val8_bananaLabel_eq_of_irr (vac : Bool) {ε : ℂ} (he : ε ∈ bananaStrip)
     (hd : Irr (4 - 2 * ε)) :
@@ -176,7 +181,7 @@ theorem val8_bananaLabel_eq_of_irr (vac : Bool) {ε : ℂ} (he : ε ∈ bananaSt
   have hval := val8_eq_lpCont_active (bananaSector vac) (fun _ => 4) 5 (by decide)
     g σ hg n hn h8 ha (bananaPoly_eval vac) (bananaPoly_pos vac)
     (face8_linear_witness _ hlin _ ha) hS (ν := fun _ _ => 1) (d := i3PhysDim) (z := ε) 3 hν hd
-    (bananaBase_reGt vac he) (banana_regular vac hd)
+    (bananaBase_reGt vac he) (banana_regular_of_irr vac hd)
   have hsum : ∑ i : Fin 9, (n i : ℂ) = 4 := by
     exact_mod_cast (show ∑ i : Fin 9, n i = 4 by cases vac <;> decide +kernel)
   have hmax : ∀ i : Fin 9, max 1 (n i) = 1 := by cases vac <;> decide +kernel
@@ -185,9 +190,11 @@ theorem val8_bananaLabel_eq_of_irr (vac : Bool) {ε : ℂ} (he : ε ∈ bananaSt
   simp only [mellinActiveFactor8, hsum, hmax, Int.cast_one, Gamma_one, inv_one,
     Finset.prod_const_one, mul_one, div_eq_mul_inv, bananaLP]
 
+/-- At nonreal dimensions on the strip, val8 is the four-line sector
+continuation times its Lee–Pomeransky normalization. -/
 theorem val8_bananaLabel_eq (vac : Bool) {ε : ℂ} (he : ε ∈ bananaStrip) (him : ε.im ≠ 0) :
     val8 (toVec 9 (bananaLabel vac)) (i3PhysDim ε) =
       Gamma (i3PhysDim ε / 2) / Gamma (2 * i3PhysDim ε - 4) * bananaLP vac ε :=
-  val8_bananaLabel_eq_of_irr vac he (irr_dim_of_im_ne him)
+  val8_bananaLabel_eq_of_irr vac he (irr_dim him)
 
 end QED.ThreeLoopD

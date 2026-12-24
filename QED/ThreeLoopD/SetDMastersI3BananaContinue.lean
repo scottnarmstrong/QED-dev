@@ -39,7 +39,7 @@ theorem bananaNormalized_eq_val8_of_irr (vac : Bool) {ε : ℂ} (hε : ε ∈ ba
 
 theorem bananaNormalized_eq_val8 (vac : Bool) {ε : ℂ} (hε : ε ∈ bananaStrip)
     (him : ε.im ≠ 0) : bananaNormalized vac ε = setDVal8Normalized (bananaLabel vac) ε :=
-  bananaNormalized_eq_val8_of_irr vac hε (irr_dim_of_im_ne him)
+  bananaNormalized_eq_val8_of_irr vac hε (irr_dim him)
 
 private theorem bananaNormalized_meromorphic (vac : Bool) :
     MeromorphicOn (bananaNormalized vac) bananaStrip := by
@@ -103,8 +103,7 @@ theorem bananaNormalized_of_meromorphic_of_irr (vac : Bool) {J : ℂ → ℂ}
       (hz.elim (hSub ·) fun hp' => ⟨by linarith [hp'.1], hp'.2⟩)
   have he := eventuallyEq_nhdsNE_of_meromorphicOn hJ hn hU hVu hVo hVn
     (fun z hz => hEq z hz.1 hz.2) (Or.inl (mem_ball_self hr))
-  filter_upwards [he,
-    nhdsWithin_le_nhds (Metric.ball_mem_nhds _ hr)] with z hz hb hd
+  filter_upwards [he, nhdsWithin_le_nhds (Metric.ball_mem_nhds _ hr)] with z hz hb hd
   exact hz.trans (bananaNormalized_eq_val8_of_irr vac (hSub hb) hd)
 
 /-- A meromorphic source representation agreeing on the convergence strip

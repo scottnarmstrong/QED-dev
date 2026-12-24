@@ -166,6 +166,6 @@ theorem F3cIsUnitValue.eq_d8UnitVal (S : LPSectorData N) {P : (Fin N → ℝ) �
     {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ} {n : List ℤ} {ε : ℂ} (hv : F3cIsUnitValue P I n ε)
     (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0) :
     f3cNormalized I n ε = d8UnitVal S ε / Gamma (1 + ε) ^ 3 :=
-  hv.eq_d8UnitVal_of_irr S hP hpos bounds hε (irr_dim_of_im_ne him)
+  hv.eq_d8UnitVal_of_irr S hP hpos bounds hε (irr_dim him)
 
 end QED.ThreeLoopE

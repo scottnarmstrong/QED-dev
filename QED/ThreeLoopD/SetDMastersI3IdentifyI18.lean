@@ -263,9 +263,10 @@ theorem setDMasterI18_eq_val8Normalized_of_irr {ε : ℂ}
   exact mul_div_mul_left _ _ (pow_ne_zero _ (cpow_ne_zero_iff.mpr
     (Or.inl (ofReal_ne_zero.mpr Real.pi_ne_zero))))
 
+/-- The normalized continued value agrees with LR96's I₁₈ near the puncture. -/
 theorem setDMasterI18_eq_val8Normalized_of_nonreal {ε : ℂ}
     (him : ε.im ≠ 0) :
     setDMasterI18 ε = setDVal8Normalized SetDCertI3.sdM18.1 ε :=
-  setDMasterI18_eq_val8Normalized_of_irr (irr_dim_of_im_ne him)
+  setDMasterI18_eq_val8Normalized_of_irr (irr_dim him)
 
 end QED.ThreeLoopD

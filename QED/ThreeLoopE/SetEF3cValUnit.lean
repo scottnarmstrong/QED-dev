@@ -5,6 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
+public import QED.DimReg.IrrDim
 public import QED.ThreeLoopE.SetEF3cValSym
 public import QED.ThreeLoopE.SetEMastersPhysicalFace
 public import QED.ThreeLoopE.SetEMastersPhysicalShared
@@ -108,8 +109,7 @@ theorem f3cVal_exists_lineValue (A : JetFamily 6 9) (T : List (List ℤ × List 
       (-1) ^ n.sum * f3cVal A T (toVec 9 n) (4 - 2 * ε) =
         Gamma ((4 - 2 * ε) / 2) * (Gamma (2 * (4 - 2 * ε) - ∑ i, (q i : ℂ)))⁻¹ *
           (∏ i, (Gamma (q i : ℂ))⁻¹) * v :=
-  f3cVal_exists_lineValue_of_irr A T hLp hG n p hn hp q hq hq1 w h hh hbase
-    (irr_four_sub_two_mul him)
+  f3cVal_exists_lineValue_of_irr A T hLp hG n p hn hp q hq hq1 w h hh hbase (irr_dim him)
 
 /-- **A unit value from a face of the six lines.** The label `n` has the representative `p`, with
 powers `q` on the six lines, `g` lists the lines present and `B` certifies the convergence. -/
@@ -163,7 +163,6 @@ theorem f3cIsUnitValue_of_face {M : ℕ} (A : JetFamily 6 9) (T : List (List ℤ
     (hlin : lineFaceHasLinearTerms 6 G q = true) {P : (Fin M → ℝ) → ℝ}
     (hP : ∀ x, G.eval (mellinZeroExtend g x) = P x) {ε : ℂ} (him : ε.im ≠ 0) :
     F3cIsUnitValue P (f3cVal A T) n ε :=
-  f3cIsUnitValue_of_face_of_irr A T hLp hG n p hn hp q hq g ha h1 hsum B hB hlin hP
-    (irr_four_sub_two_mul him)
+  f3cIsUnitValue_of_face_of_irr A T hLp hG n p hn hp q hq g ha h1 hsum B hB hlin hP (irr_dim him)
 
 end QED.ThreeLoopE
