@@ -29,26 +29,30 @@ namespace QED.ThreeLoopE.ThmR
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The conditions on a group of terms on a simplicial cone with rays `R`: `J` are the flat faces,
+/-- The conditions on a group of terms on a simplicial cone with rays `R`: `-σ` are the lowest orders
+(`0` or `-1`; for `-1` the first derivative vanishes as well), `J` are the flat faces,
 `κ` the orders of `U`, `V` the lengths of the rays, `r` the radius in `d`. -/
-structure Grp (S : Data) (R : ι → Ray) (ρ r δ : ℝ) (V : ι → ℝ) (h : ρ ≤ 1) (G : List Term)
+structure Grp (S : Data) (R : ι → Ray) (σ : ι → ℕ) (ρ r δ : ℝ) (V : ι → ℝ) (h : ρ ≤ 1) (G : List Term)
     (J : ι → Bool) (κ : ι → ℤ) : Prop where
-  good : ∀ X ∈ G, Good S R X
+  good : ∀ X ∈ G, Good S R σ X
   flat : ∀ X ∈ G, ∀ j, (R j).flat X = J j
   kap : ∀ X ∈ G, ∀ j, (R j).oP.getD X.u 0 = κ j
   marg : ∀ j, J j = false → δ * V j + |(κ j : ℝ)| * r / 2 ≤ 1
   van : ∀ (d : ℂ) (z : ι → ℂ) (i : ι), J i = false → (∀ j, j ≠ i → z j ≠ 0) →
-    (∀ j, z j ∈ near ρ h) → (G.map fun X => S.rtm R X d (Function.update z i 0)).sum = 0
+    (∀ j, z j ∈ near ρ h) → (G.map fun X => S.rtm R σ X d (Function.update z i 0)).sum = 0
+  der : ∀ (d : ℂ) (z : ι → ℂ) (i : ι), J i = false → (∀ j, j ≠ i → z j ≠ 0) →
+    (∀ j, z j ∈ near ρ h) → σ i = 0 ∨ σ i = 1 ∧
+      HasDerivAt (fun w => (G.map fun X => S.rtm R σ X d (Function.update z i w)).sum) 0 0
 
-variable {S : Data} {R : ι → Ray} {ρ r δ : ℝ} {V : ι → ℝ} {G : List Term} {J : ι → Bool} {κ : ι → ℤ}
+variable {S : Data} {R : ι → Ray} {σ : ι → ℕ} {ρ r δ : ℝ} {V : ι → ℝ} {G : List Term} {J : ι → Bool} {κ : ι → ℤ}
 
 /-- **The bound of a group.** -/
-theorem group_bound (g : Geo S R ρ) (hG : Grp S R ρ r δ V g.h1 G J κ) (A : ℝ) (N : ℕ) :
+theorem group_bound (g : Geo S R ρ) (hG : Grp S R σ ρ r δ V g.h1 G J κ) (A : ℝ) (N : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ d : ℂ, ‖d‖ ≤ A → ∀ t : ι → ℝ, (∀ j, 0 < t j ∧ t j ≤ 1) →
-      ‖(G.map fun X => S.rtm R X d fun j => t j).sum‖ ≤
-        C * ∏ j, if J j = true then t j ^ N else t j := by
+      ‖(G.map fun X => S.rtm R σ X d fun j => t j).sum‖ ≤
+        C * ∏ j, if J j = true then t j ^ N else t j ^ (σ j + 1) := by
   have sup : ∃ C : ℝ, 0 ≤ C ∧ ∀ d : ℂ, ‖d‖ ≤ A → ∀ z, Reg J ρ g.h1 z →
-      ‖(G.map fun X => S.rtm R X d z).sum‖ ≤ C * ∏ j with J j = true, ‖z j‖ ^ N := by
+      ‖(G.map fun X => S.rtm R σ X d z).sum‖ ≤ C * ∏ j with J j = true, ‖z j‖ ^ N := by
     have h1 := hG.good
     have h2 := hG.flat
     clear hG
@@ -65,7 +69,7 @@ theorem group_bound (g : Geo S R ρ) (hG : Grp S R ρ r δ V g.h1 G J κ) (A : �
       simpa only [congrFun e] using this
   obtain ⟨C, hC, H⟩ := sup
   have hρ := g.h0
-  refine ⟨C * ∏ _j : ι, ρ⁻¹, by positivity, fun d hd t ht => ?_⟩
+  refine ⟨C * ∏ j : ι, ρ⁻¹ ^ (σ j + 1), by positivity, fun d hd t ht => ?_⟩
   set I : Finset ι := {j | J j = false ∧ t j < ρ}
   have reg : ∀ z, Adm I ρ (fun j => (t j : ℂ)) z → Reg J ρ g.h1 z ∧ ∀ j, z j ≠ 0 := by
     intro z hz
@@ -79,19 +83,27 @@ theorem group_bound (g : Geo S R ρ) (hG : Grp S R ρ r δ V g.h1 G J κ) (A : �
       · exact (hz.1 j hj).1
       · rw [h j hj]; exact_mod_cast (ht j).1.ne'
   have hI : ∀ {j}, j ∈ I → J j = false ∧ t j < ρ := fun hj => (mem_filter.1 hj).2
-  have key := iterSchwarz (f := fun z => (G.map fun X => S.rtm R X d z).sum)
-    (C := C * ∏ j with J j = true, t j ^ N) hρ (I := I) (t := fun j => (t j : ℂ))
-    (fun z hz i hi => by
-      have h1 := hG.good
-      have h2 := hG.flat
-      clear hG H
-      induction G with
-      | nil => simp
-      | cons X G ih =>
-        simp only [List.map_cons, List.sum_cons]
-        exact ((h1 X (by simp)).diff g (reg z hz).1.1 ((h2 X (by simp) i).trans (hI hi).1) d).add
-          (ih (fun Y hY => h1 Y (by simp [hY])) fun Y hY => h2 Y (by simp [hY])))
+  have dif : ∀ z, Adm I ρ (fun j => (t j : ℂ)) z → ∀ i ∈ I, DifferentiableOn ℂ
+      (fun w => (G.map fun X => S.rtm R σ X d (Function.update z i w)).sum) (Metric.ball 0 ρ) := by
+    intro z hz i hi
+    have h1 := hG.good
+    have h2 := hG.flat
+    clear hG H
+    induction G with
+    | nil => simp
+    | cons X G ih =>
+      simp only [List.map_cons, List.sum_cons]
+      exact ((h1 X (by simp)).diff g (reg z hz).1.1 ((h2 X (by simp) i).trans (hI hi).1) d).add
+        (ih (fun Y hY => h1 Y (by simp [hY])) fun Y hY => h2 Y (by simp [hY]))
+  have key := iterSchwarz (f := fun z => (G.map fun X => S.rtm R σ X d z).sum) σ
+    (C := C * ∏ j with J j = true, t j ^ N) hρ (I := I) (t := fun j => (t j : ℂ)) dif
     (fun z hz i hi => hG.van d z i (hI hi).1 (fun j _ => (reg z hz).2 j) (reg z hz).1.1)
+    (fun z hz i hi => by
+      have h0 := hG.van d z i (hI hi).1 (fun j _ => (reg z hz).2 j) (reg z hz).1.1
+      rcases hG.der d z i (hI hi).1 (fun j _ => (reg z hz).2 j) (reg z hz).1.1 with h | ⟨h, h'⟩
+      · have := ((dif z hz i hi).differentiableAt (Metric.ball_mem_nhds 0 hρ)).continuousAt.tendsto
+        simpa [h, h0, Asymptotics.isLittleO_one_iff] using this
+      · simpa [h, h0] using (hasDerivAt_iff_isLittleO.1 h').norm_right)
     (fun z hz => by
       refine (H d hd z (reg z hz).1).trans (le_of_eq ?_)
       congr 1
@@ -110,11 +122,14 @@ theorem group_bound (g : Geo S R ρ) (hG : Grp S R ρ r δ V g.h1 G J κ) (A : �
   · have h1 := (ht j).1
     have h2 : 1 ≤ ρ⁻¹ := (one_le_inv₀ hρ).2 g.h1
     cases hj : J j with
-    | true => simpa using le_mul_of_one_le_left (by positivity : 0 ≤ t j ^ N) h2
+    | true =>
+      have h5 := le_mul_of_one_le_left (pow_pos h1 N).le (one_le_pow₀ h2 (n := σ j + 1))
+      simpa using h5
     | false =>
       by_cases h4 : t j < ρ
-      · simp [h4, div_eq_inv_mul, abs_of_pos h1]
-      · simpa [h4] using (one_le_inv_mul₀ hρ).2 (not_lt.1 h4)
+      · simp [h4, div_eq_inv_mul, abs_of_pos h1, mul_pow]
+      · simpa [h4, mul_pow] using
+          one_le_pow₀ (n := σ j + 1) ((one_le_inv_mul₀ hρ).2 (not_lt.1 h4))
 
 /-! ### The density in the coordinates of the cone -/
 
@@ -143,6 +158,12 @@ theorem mon_split {z : ι → ℂ} (h0 : ∀ j, z j ≠ 0) (X : Term) (m : List 
     linear_combination ((∏ j, z j ^ S.oA (R j) p.1) ^ p.2 *
       (N p.1 / P (S.at p.1).2) ^ p.2) * ih
 
+/-- The shift of the orders is a factor. -/
+theorem prod_shift {ι : Type*} [Fintype ι] {z : ι → ℂ} (h0 : ∀ j, z j ≠ 0) (e : ι → ℤ) (σ : ι → ℕ) :
+    ∏ j, z j ^ (e j + σ j) = (∏ j, z j ^ σ j) * ∏ j, z j ^ e j := by
+  rw [← prod_mul_distrib]
+  exact prod_congr rfl fun j _ => by rw [zpow_add₀ (h0 j), zpow_natCast, mul_comm]
+
 section chart
 
 variable {t : ι → ℝ} (ht : ∀ j, 0 < t j)
@@ -151,12 +172,12 @@ include ht
 
 omit [DecidableEq ι] in
 theorem rmon_chart (X : Term) (m : List (ℕ × ℕ)) :
-    S.rmon R X m (fun j => t j) = (∏ j, (t j : ℂ) ^ (idot S.nu (R j).v -
+    S.rmon R σ X m (fun j => t j) = (∏ j, (t j : ℂ) ^ σ j) * (∏ j, (t j : ℂ) ^ (idot S.nu (R j).v -
       2 * (R j).oP.getD X.u 0)) * S.evA m (pt (fun j => (R j).v) fun j => t j) := by
   have h0 : ∀ j, (t j : ℂ) ≠ 0 := fun j => Complex.ofReal_ne_zero.2 (ht j).ne'
-  rw [Data.rmon, mon_split h0 X m (fun a => S.rN R a fun j => t j) fun k => S.rP R k fun j => t j,
+  rw [Data.rmon, prod_shift h0, mul_assoc, mul_assoc, mon_split h0 X m (fun a => S.rN R a fun j => t j) fun k => S.rP R k fun j => t j,
     Data.evA]
-  congr 2
+  congr 3
   refine List.map_congr_left fun p _ => ?_
   rw [ev_pt h0 _ fun j => (R j).oN.getD p.1 0, ev_pt h0 _ fun j => (R j).oP.getD (S.at p.1).2 0]
   rfl
@@ -164,9 +185,9 @@ theorem rmon_chart (X : Term) (m : List (ℕ × ℕ)) :
 omit [DecidableEq ι] in
 /-- One term with all its factors, in the coordinates. -/
 theorem term_chart (g : Geo S R ρ) {X : Term} (h : S.Wf X) (h1 : ∀ j, t j ≤ 1) (d : ℂ) :
-    evM S.nu (pt (fun j => (R j).v) fun j => t j) * S.tval X d (pt (fun j => (R j).v) fun j => t j)
-      = ((∏ j, t j ^ (R j).oP.getD X.u 0 : ℝ) : ℂ) ^ (-(d - 4) / 2) *
-        S.rtm R X d fun j => t j := by
+    (∏ j, (t j : ℂ) ^ σ j) * (evM S.nu (pt (fun j => (R j).v) fun j => t j) *
+      S.tval X d (pt (fun j => (R j).v) fun j => t j)) = ((∏ j, t j ^ (R j).oP.getD X.u 0 : ℝ) : ℂ) ^ (-(d - 4) / 2) *
+        S.rtm R σ X d fun j => t j := by
   have h0 : ∀ j, (t j : ℂ) ≠ 0 := fun j => by exact_mod_cast (ht j).ne'
   have hn : ∀ j, (t j : ℂ) ∈ near ρ g.h1 := fun j => near_ofReal (ht j).le (h1 j)
   set T : ℝ := ∏ j, t j ^ (R j).oP.getD X.u 0
@@ -190,17 +211,18 @@ theorem term_chart (g : Geo S R ρ) {X : Term} (h : S.Wf X) (h1 : ∀ j, t j ≤
       mul_div_mul_comm, ← prod_div_distrib, Data.rex]
     congr 1
     exact prod_congr rfl fun j _ => (zpow_sub₀ (h0 j) _ _).symm
-  have eM : (X.num.map fun m => evC m.1 d * S.rmon R X m.2 fun j => t j).sum =
-      evM S.nu (pt (fun j => (R j).v) fun j => t j) * (T : ℂ) ^ (-2 : ℤ) *
+  have eW : ∏ j, (t j : ℂ) ^ (idot S.nu (R j).v - 2 * (R j).oP.getD X.u 0) =
+      evM S.nu (pt (fun j => (R j).v) fun j => t j) * (T : ℂ) ^ (-2 : ℤ) := by
+    rw [evM_pt h0, eT, ← prod_zpow (fun j => (t j : ℂ) ^ (R j).oP.getD X.u 0), ← prod_mul_distrib]
+    refine prod_congr rfl fun j _ => ?_
+    rw [← zpow_mul, ← zpow_add₀ (h0 j)]; congr 1; ring
+  have eM : (X.num.map fun m => evC m.1 d * S.rmon R σ X m.2 fun j => t j).sum =
+      (∏ j, (t j : ℂ) ^ σ j) * evM S.nu (pt (fun j => (R j).v) fun j => t j) * (T : ℂ) ^ (-2 : ℤ) *
         (X.num.map fun m => evC m.1 d * S.evA m.2 (pt (fun j => (R j).v) fun j => t j)).sum := by
     rw [← List.sum_map_mul_left]
     congr 1
     refine List.map_congr_left fun m _ => ?_
-    rw [rmon_chart ht, evM_pt h0, eT,
-      ← prod_zpow (fun j => (t j : ℂ) ^ (R j).oP.getD X.u 0), ← prod_mul_distrib, mul_left_comm]
-    congr 1
-    refine prod_congr rfl fun j _ => ?_
-    rw [← zpow_mul, ← zpow_add₀ (h0 j)]; congr 1; ring
+    rw [rmon_chart ht, eW]; ring
   rw [Data.tval, Data.rtm, List.map_congr_left eE, eU, eM]
   ring
 
@@ -254,16 +276,16 @@ theorem pMaj_ge {n : ℕ} {v : ι → List ℤ} (hδ : 0 ≤ δ) (hV : ∀ j, �
 theorem cone_bound {n : ℕ} (g : Geo S R ρ) (hδ : 0 ≤ δ) (hn : S.nu.length = n)
     (hnu : ∀ a ∈ S.nu, 1 ≤ a) (hl : ∀ j, (R j).v.length ≤ n)
     (hV : ∀ j, ∑ i : Fin n, |((R j).v.getD i 0 : ℝ)| ≤ V j) (Gs : List (List Term))
-    (hp : Gs.flatten.Perm S.terms) (hG : ∀ G ∈ Gs, ∃ J κ, Grp S R ρ r δ V g.h1 G J κ) :
+    (hp : Gs.flatten.Perm S.terms) (hG : ∀ G ∈ Gs, ∃ J κ, Grp S R σ ρ r δ V g.h1 G J κ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ d : ℂ, ‖d - 4‖ ≤ r → ∀ α : Fin n → ℝ, (∀ i, 0 < α i) → ∀ s : ι → ℝ,
       (∀ j, 0 ≤ s j) → (∀ i : Fin n, -Real.log (α i) = ∑ j, s j * (R j).v.getD i 0) →
       ‖S.dens d α‖ ≤ C * SetEPC.pMaj δ α := by
-  have grp : ∀ G J κ, Grp S R ρ r δ V g.h1 G J κ → ∃ C : ℝ, 0 ≤ C ∧ ∀ d : ℂ, ‖d - 4‖ ≤ r →
+  have grp : ∀ G J κ, Grp S R σ ρ r δ V g.h1 G J κ → ∃ C : ℝ, 0 ≤ C ∧ ∀ d : ℂ, ‖d - 4‖ ≤ r →
       ∀ t : ι → ℝ, (∀ j, 0 < t j ∧ t j ≤ 1) →
       ‖(G.map fun X => evM S.nu (pt (fun j => (R j).v) fun j => t j) *
         S.tval X d (pt (fun j => (R j).v) fun j => t j)).sum‖ ≤ C * ∏ j, t j ^ (δ * V j) := by
     intro G J κ hG
-    obtain ⟨N, hN⟩ := exists_nat_ge (∑ j, |δ * V j + |(κ j : ℝ)| * r / 2|)
+    obtain ⟨N, hN⟩ := exists_nat_ge (∑ j, |δ * V j + |(κ j : ℝ)| * r / 2 + σ j|)
     obtain ⟨C, hC, H⟩ := group_bound g hG (4 + r) N
     refine ⟨C, hC, fun d hd t ht => ?_⟩
     have hd' : ‖d‖ ≤ 4 + r := by
@@ -271,34 +293,38 @@ theorem cone_bound {n : ℕ} (g : Geo S R ρ) (hδ : 0 ≤ δ) (hn : S.nu.length
       rw [sub_add_cancel] at this
       have h4 : ‖(4 : ℂ)‖ = 4 := by simp
       linarith
-    have e : (G.map fun X => evM S.nu (pt (fun j => (R j).v) fun j => t j) *
-        S.tval X d (pt (fun j => (R j).v) fun j => t j)).sum =
+    have hσ : 0 < ∏ j, t j ^ σ j := prod_pos fun j _ => pow_pos (ht j).1 _
+    have e : ((∏ j, t j ^ σ j : ℝ) : ℂ) * (G.map fun X => evM S.nu (pt (fun j => (R j).v)
+        fun j => t j) * S.tval X d (pt (fun j => (R j).v) fun j => t j)).sum =
         ((∏ j, t j ^ κ j : ℝ) : ℂ) ^ (-(d - 4) / 2) *
-          (G.map fun X => S.rtm R X d fun j => t j).sum := by
-      rw [← List.sum_map_mul_left]
+          (G.map fun X => S.rtm R σ X d fun j => t j).sum := by
+      rw [← List.sum_map_mul_left, ← List.sum_map_mul_left]
       congr 1
       refine List.map_congr_left fun X hX => ?_
-      rw [term_chart (fun j => (ht j).1) g (hG.good X hX).wf fun j => (ht j).2]
+      rw [show ((∏ j, t j ^ σ j : ℝ) : ℂ) = ∏ j, (t j : ℂ) ^ σ j by push_cast; rfl, term_chart (fun j => (ht j).1) g (hG.good X hX).wf fun j => (ht j).2]
       simp only [hG.kap X hX]
-    rw [e, norm_mul]
+    refine le_of_mul_le_mul_left ?_ hσ
+    rw [← Real.norm_of_nonneg hσ.le, ← Complex.norm_real, ← norm_mul, e, norm_mul, Complex.norm_real,
+      Real.norm_of_nonneg hσ.le]
     refine (mul_le_mul (norm_kap_le (fun j => (ht j).1) (fun j => (ht j).2) κ hd) (H d hd' t ht)
       (norm_nonneg _) (prod_nonneg fun j _ => Real.rpow_nonneg (ht j).1.le _)).trans ?_
-    rw [mul_left_comm, ← prod_mul_distrib]
+    rw [mul_left_comm, mul_left_comm _ C, ← prod_mul_distrib, ← prod_mul_distrib]
     refine mul_le_mul_of_nonneg_left (prod_le_prod₀ (fun j _ => ?_) fun j _ => ?_) hC
     · have := (ht j).1; split_ifs <;> positivity
     · have h0 := (ht j).1
       cases hj : J j with
       | true =>
-        rw [ite_eq_left rfl, ← Real.rpow_natCast, ← Real.rpow_add h0]
+        rw [ite_eq_left rfl, ← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_add h0,
+          ← Real.rpow_add h0]
         refine Real.rpow_le_rpow_of_exponent_ge h0 (ht j).2 ?_
-        have := single_le_sum (f := fun j => |δ * V j + |(κ j : ℝ)| * r / 2|)
+        have := single_le_sum (f := fun j => |δ * V j + |(κ j : ℝ)| * r / 2 + σ j|)
           (fun _ _ => abs_nonneg _) (mem_univ j)
-        linarith [le_abs_self (δ * V j + |(κ j : ℝ)| * r / 2)]
+        linarith [le_abs_self (δ * V j + |(κ j : ℝ)| * r / 2 + σ j)]
       | false =>
         rw [ite_eq_right (by simp)]
-        nth_rw 2 [← Real.rpow_one (t j)]
-        rw [← Real.rpow_add h0]
-        exact Real.rpow_le_rpow_of_exponent_ge h0 (ht j).2 (by linarith [hG.marg j hj])
+        rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_add h0, ← Real.rpow_add h0]
+        refine Real.rpow_le_rpow_of_exponent_ge h0 (ht j).2 ?_
+        push_cast; linarith [hG.marg j hj]
   have all : ∃ C : ℝ, 0 ≤ C ∧ ∀ d : ℂ, ‖d - 4‖ ≤ r → ∀ t : ι → ℝ, (∀ j, 0 < t j ∧ t j ≤ 1) →
       ‖(Gs.flatten.map fun X => evM S.nu (pt (fun j => (R j).v) fun j => t j) *
         S.tval X d (pt (fun j => (R j).v) fun j => t j)).sum‖ ≤ C * ∏ j, t j ^ (δ * V j) := by

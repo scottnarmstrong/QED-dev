@@ -69,26 +69,77 @@ theorem ev_pmul (p q : Poly) (x : ℕ → ℂ) : ev (pmul p q) x = ev p x * ev q
     rw [e, ev_append, ih, e2]
     simp only [ev, List.map_cons, List.sum_cons]; ring
 
-theorem ev_isZero {p : Poly} (h : isZero p = true) (x : ℕ → ℂ) : ev p x = 0 := by
-  have h1 : ∀ m c (q : Poly), ev (ins m c q) x = c * evM m x + ev q x := by
-    intro m c q
+/-! ### Collected sums -/
+
+section col
+
+variable {γ : Type} {add : γ → γ → γ} {φ : γ → ℂ} (h : ∀ a b, φ (add a b) = φ a + φ b) (x : ℕ → ℂ)
+
+/-- The value of a list of monomials whose coefficients have the values `φ`. -/
+@[expose] noncomputable def evG (φ : γ → ℂ) (x : ℕ → ℂ) (l : List (List ℕ × γ)) : ℂ :=
+  (l.map fun a => φ a.2 * evM a.1 x).sum
+
+theorem fc_eq {β γ : Type} (l : List β) (f : List β → γ) : fc l f = f l := by cases l <;> rfl
+
+include h
+
+theorem evG_ins (m : List ℕ) (c : γ) (l : List (List ℕ × γ)) :
+    evG φ x (ins add m c l) = φ c * evM m x + evG φ x l := by
+  induction l with
+  | nil => simp [ins, evG]
+  | cons a q ih =>
+    have e : ins add m c (a :: q) = if m = a.1 then (m, add c a.2) :: q else
+      fc (ins add m c q) fun u => a :: u := rfl
+    rw [e, fc_eq]
+    split_ifs with e
+    · simp only [evG, List.map_cons, List.sum_cons, e, h]; ring
+    · simp only [evG, List.map_cons, List.sum_cons] at ih ⊢; rw [ih]; ring
+
+theorem evG_colS (l : List (List ℕ × γ)) : ∀ t, evG φ x (colS add l t) = evG φ x l + evG φ x t := by
+  induction l with
+  | nil => intro t; simp [colS, evG]
+  | cons a q ih =>
+    intro t
+    have e : colS add (a :: q) t = fc (ins add a.1 a.2 t) (colS add q) := rfl
+    rw [e, fc_eq, ih, evG_ins h]; simp only [evG, List.map_cons, List.sum_cons]; ring
+
+theorem evG_colB (l : List (List ℕ × γ)) : evG φ x (colB add l) = evG φ x l := by
+  have H : ∀ (f : List ℕ × γ → ℕ) (K : ℕ), (∀ a, f a < K) → ∀ q : List (List ℕ × γ),
+      evG φ x ((List.range K).flatMap fun j => colS add (q.filter fun a => f a == j) []) =
+        evG φ x q := by
+    intro f K hK q
+    have e1 : evG φ x ((List.range K).flatMap fun j => colS add (q.filter fun a => f a == j) []) =
+        ∑ j ∈ range K, evG φ x (q.filter fun a => f a == j) := by
+      change _ = ((List.range K).map fun j => evG φ x (q.filter fun a => f a == j)).sum
+      induction List.range K with
+      | nil => rfl
+      | cons j L ih =>
+        have := evG_colS h x (q.filter fun a => f a == j) []
+        rw [List.flatMap_cons, List.map_cons, List.sum_cons, ← ih]
+        simp only [evG, List.map_append, List.sum_append, List.map_nil, List.sum_nil] at this ⊢
+        rw [this, add_zero]
+    rw [e1]
+    clear e1
     induction q with
-    | nil => simp [ins, ev]
+    | nil => simp [evG]
     | cons a q ih =>
-      rw [ins]
-      split_ifs with e
-      · simp only [ev, List.map_cons, List.sum_cons, e]; push_cast; ring
-      · simp only [ev, List.map_cons, List.sum_cons] at ih ⊢; rw [ih]; ring
-  have h2 : ∀ q : Poly, ev (q.foldr (fun a r => ins a.1 a.2 r) []) x = ev q x := by
-    intro q
-    induction q with
-    | nil => rfl
-    | cons a q ih => rw [List.foldr_cons, h1, ih]; simp [ev]
-  rw [← h2, ev]
+      have e2 : ∀ j, evG φ x ((a :: q).filter fun a => f a == j) =
+          (if f a = j then φ a.2 * evM a.1 x else 0) + evG φ x (q.filter fun a => f a == j) := by
+        intro j; by_cases e : f a = j <;> simp [evG, e]
+      simp only [e2, sum_add_distrib, ih, sum_ite_eq, mem_range, hK a, ite_true]
+      simp [evG]
+  exact H _ _ (fun a => Nat.mod_lt _ (Nat.succ_pos _)) l
+
+end col
+
+theorem ev_col (p : Poly) (x : ℕ → ℂ) : ev (col p) x = ev p x :=
+  evG_colB (add := Int.add) (φ := fun c => (c : ℂ)) (fun a b => Int.cast_add a b) x p
+
+theorem ev_isZero {p : Poly} (h : isZero p = true) (x : ℕ → ℂ) : ev p x = 0 := by
+  rw [← ev_col, ev]
   refine List.sum_eq_zero fun y hy => ?_
   obtain ⟨a, ha, rfl⟩ := List.mem_map.1 hy
-  have := List.all_eq_true.1 h a ha
-  simp [eq_of_beq this]
+  simp [eq_of_beq (List.all_eq_true.1 h a ha)]
 
 theorem ev_peq {p q : Poly} (h : peq p q = true) (x : ℕ → ℂ) : ev p x = ev q x := by
   have := ev_isZero h x
@@ -107,20 +158,6 @@ theorem evM_addAt (i k : ℕ) : ∀ (l : List ℕ) (x : ℕ → ℂ),
     | cons a l => simp only [addAt, evM]; ring
   | succ i ih => intro l x; cases l <;> (simp only [addAt, evM, ih]; ring)
 
-/-- The value of a collected sum. -/
-@[expose] noncomputable def evL (l : List (List ℕ × List ℤ)) (w : ℕ → ℂ) (d : ℂ) : ℂ :=
-  (l.map fun a => evC a.2 d * evM a.1 w).sum
-
-theorem evL_insC (m : List ℕ) (c : List ℤ) (w : ℕ → ℂ) (d : ℂ) (p : List (List ℕ × List ℤ)) :
-    evL (insC m c p) w d = evC c d * evM m w + evL p w d := by
-  induction p with
-  | nil => simp [insC, evL]
-  | cons a q ih =>
-    rw [insC]
-    split_ifs with e
-    · simp only [evL, List.map_cons, List.sum_cons, e, evC_cadd]; ring
-    · simp only [evL, List.map_cons, List.sum_cons] at ih ⊢; rw [ih]; ring
-
 theorem evC_zero {c : List ℤ} (h : c.all (fun x => x == 0) = true) (d : ℂ) : evC c d = 0 := by
   induction c with
   | nil => rfl
@@ -128,8 +165,16 @@ theorem evC_zero {c : List ℤ} (h : c.all (fun x => x == 0) = true) (d : ℂ) :
     simp only [List.all_cons, Bool.and_eq_true] at h
     simp [evC, ih h.2, eq_of_beq h.1]
 
+/-- A list that passes `vanC` has the value zero. -/
+theorem vanC_eq {l : List (List ℕ × List ℤ)} (h : vanC l = true) (x : ℕ → ℂ) (d : ℂ) :
+    (l.map fun a => evC a.2 d * evM a.1 x).sum = 0 := by
+  refine (evG_colB (φ := fun c => evC c d) (fun a b => evC_cadd a b d) x l).symm.trans ?_
+  refine List.sum_eq_zero fun y hy => ?_
+  obtain ⟨a, ha, rfl⟩ := List.mem_map.1 hy
+  exact mul_eq_zero_of_left (evC_zero (List.all_eq_true.1 h a ha) d) _
+
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {S : Data} {R : ι → Ray}
-  {ρ : ℝ} {z : ι → ℂ} {i : ι}
+  {σ : ι → ℕ} {ρ : ℝ} {z : ι → ℂ} {i : ι}
 
 /-- The point where the leading parts are evaluated. -/
 @[expose] noncomputable def xl (R : ι → Ray) (z : ι → ℂ) (i : ι) : ℕ → ℂ :=
@@ -181,11 +226,11 @@ theorem ex_face (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ j
     obtain ⟨h1, h2⟩ := ih fun e he => hl e (by simp [he])
     have h3 := ev_lP_ne g hz hn (hl e (by simp))
     have e1 : exFrac S (R i) (e :: l) = if (R i).pc e = 0 then
-      (pmul (exFrac S (R i) l).1 (S.lP (R i) e.2) ++ pmul (S.lP (R i) e.1) (exFrac S (R i) l).2,
-        pmul (exFrac S (R i) l).2 (S.lP (R i) e.2)) else exFrac S (R i) l := rfl
+      (col (pmul (exFrac S (R i) l).1 (S.lP (R i) e.2) ++ pmul (S.lP (R i) e.1)
+        (exFrac S (R i) l).2), col (pmul (exFrac S (R i) l).2 (S.lP (R i) e.2))) else exFrac S (R i) l := rfl
     rw [e1, List.map_cons, List.sum_cons, h2, Data.rex, prod_face]
     split_ifs with h
-    · simp only [ev_append, ev_pmul]
+    · simp only [ev_col, ev_append, ev_pmul]
       refine ⟨mul_ne_zero h1 h3, ?_⟩
       have h4 : (∏ j, Function.update z i 1 j ^ (R j).pc e) *
           (S.rP R e.1 (Function.update z i 0) / S.rP R e.2 (Function.update z i 0)) =
@@ -227,36 +272,39 @@ theorem rep_val (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ j
       refine ih (a + 1) ?_ k (by simpa using hk)
       cases c <;> simp only [Data.repOK, Bool.and_eq_true] at h <;> exact h.2
 
-/-- The numerator on the face: only the monomials of order `0` remain. -/
+/-- The product of leading atoms, in the representatives. -/
+theorem sym_val (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ j, z j ∈ near ρ g.h1)
+    (hA : ∀ a, (S.at a).2 < S.P.length) (hr : S.repOK (R i) 0 (R i).rep = true)
+    (m : List (ℕ × ℕ)) (h : ∀ p ∈ m, p.1 < (R i).rep.length) :
+    (m.map fun p => S.al R z i p.1 ^ p.2).prod = evM (symM (R i) m) (S.al R z i) := by
+  induction m with
+  | nil => simp [symM, evM]
+  | cons p m ih =>
+    have h1 := rep_val g hz hn hA _ 0 hr p.1 (h p (by simp))
+    rw [zero_add] at h1
+    rw [List.map_cons, List.prod_cons, ih fun q hq => h q (by simp [hq]), h1]
+    simp only [symM, List.foldr_cons]
+    cases (R i).rep.getD p.1 0 with
+    | zero => simp
+    | succ b => simp only [evM_addAt]
+
+/-- The numerator on the face: only the monomials of order `-σ i` remain. -/
 theorem num_face (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ j, z j ∈ near ρ g.h1)
     (hA : ∀ a, (S.at a).2 < S.P.length) (hr : S.repOK (R i) 0 (R i).rep = true) (X : Term)
     (hX : ∀ m ∈ X.num, ∀ p ∈ m.2, p.1 < (R i).rep.length) (d : ℂ) :
-    (X.num.map fun m => evC m.1 d * S.rmon R X m.2 (Function.update z i 0)).sum =
-      (∏ j, Function.update z i 1 j ^ (idot S.nu (R j).v - 2 * (R j).oP.getD X.u 0)) *
-        ((S.crit (R i) X).map fun m => evC m.1 d * evM (symM (R i) m.2) (S.al R z i)).sum := by
-  have sym : ∀ m : List (ℕ × ℕ), (∀ p ∈ m, p.1 < (R i).rep.length) →
-      (m.map fun p => S.al R z i p.1 ^ p.2).prod = evM (symM (R i) m) (S.al R z i) := by
-    intro m
-    induction m with
-    | nil => intro _; simp [symM, evM]
-    | cons p m ih =>
-      intro h
-      have h1 := rep_val g hz hn hA _ 0 hr p.1 (h p (by simp))
-      rw [zero_add] at h1
-      rw [List.map_cons, List.prod_cons, ih fun q hq => h q (by simp [hq]), h1]
-      simp only [symM, List.foldr_cons]
-      cases (R i).rep.getD p.1 0 with
-      | zero => simp
-      | succ b => simp only [evM_addAt]
+    (X.num.map fun m => evC m.1 d * S.rmon R σ X m.2 (Function.update z i 0)).sum =
+      (∏ j, Function.update z i 1 j ^ (idot S.nu (R j).v - 2 * (R j).oP.getD X.u 0 + σ j)) *
+        ((S.crit (R i) (σ i) X).map fun m => evC m.1 d * evM (symM (R i) m.2) (S.al R z i)).sum := by
   have one : ∀ m : List (ℕ × ℕ), (∀ p ∈ m, p.1 < (R i).rep.length) →
-      S.rmon R X m (Function.update z i 0) = if S.oM (R i) X m = 0 then
-        (∏ j, Function.update z i 1 j ^ (idot S.nu (R j).v - 2 * (R j).oP.getD X.u 0)) *
+      S.rmon R σ X m (Function.update z i 0) = if S.oM (R i) X m + σ i = 0 then
+        (∏ j, Function.update z i 1 j ^ (idot S.nu (R j).v - 2 * (R j).oP.getD X.u 0 + σ j)) *
           evM (symM (R i) m) (S.al R z i) else 0 := by
     intro m hm
-    rw [Data.rmon, prod_face fun j => S.oM (R j) X m]
+    rw [Data.rmon, prod_face fun j => S.oM (R j) X m + σ j]
     split_ifs with h
-    · rw [mon_split (upd_ne hz) X m (fun a => S.rN R a _) fun k => S.rP R k _, ← sym m hm]
-      congr 2
+    · rw [prod_shift (upd_ne hz), prod_shift (upd_ne hz), mul_assoc, mul_assoc,
+        mon_split (upd_ne hz) X m (fun a => S.rN R a _) fun k => S.rP R k _, ← sym_val g hz hn hA hr m hm]
+      congr 3
       refine List.map_congr_left fun p _ => ?_
       rw [Data.al, ev_lP g hz, ev_lN g hz]
     · rw [zero_mul]
@@ -266,22 +314,63 @@ theorem num_face (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ 
   | nil => simp
   | cons m l ih =>
     rw [List.map_cons, List.sum_cons, ih fun m hm => hX m (by simp [hm]), one _ (hX m (by simp))]
-    by_cases h : S.oM (R i) X m.2 = 0
+    by_cases h : S.oM (R i) X m.2 + σ i = 0
     · rw [List.filter_cons_of_pos (by simp [h]), List.map_cons, List.sum_cons, ite_eq_left h]; ring
     · rw [List.filter_cons_of_neg (by simp [h]), ite_eq_right h]; ring
+
+/-- Only the places where two lists differ matter for the difference of sums. -/
+theorem zip_diff (f : ℕ × ℕ → ℂ) : ∀ l l' : List (ℕ × ℕ), (l.map f).sum +
+    ((((l.zip l').filter fun e => e.1 != e.2).map Prod.snd ++ l'.drop l.length).map f).sum =
+      (l'.map f).sum +
+        ((((l.zip l').filter fun e => e.1 != e.2).map Prod.fst ++ l.drop l'.length).map f).sum
+  | [], l' => by simp
+  | a :: l, [] => by simp
+  | a :: l, b :: l' => by
+    have ih := zip_diff f l l'
+    by_cases e : a = b
+    · simp [e] at ih ⊢; linear_combination ih
+    · simp [e] at ih ⊢; linear_combination ih
+
+/-- The common factor of a class on the face. -/
+theorem same_face (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ j, z j ∈ near ρ g.h1)
+    {X Y : Term} (h : S.sameExp (R i) X Y = true) (hX : ∀ e ∈ X.ex, e.2 < S.P.length)
+    (hY : ∀ e ∈ Y.ex, e.2 < S.P.length)
+    (hκ : ∀ j, (R j).oP.getD X.u 0 = (R j).oP.getD Y.u 0) :
+    S.rP R X.u (Function.update z i 0) = S.rP R Y.u (Function.update z i 0) ∧
+      (X.ex.map fun e => S.rex R e (Function.update z i 0)).sum =
+        (Y.ex.map fun e => S.rex R e (Function.update z i 0)).sum := by
+  simp only [Data.sameExp, Bool.and_eq_true] at h
+  obtain ⟨h4, h5⟩ := h
+  replace h4 := ev_peq h4 (xl R z i)
+  rw [ev_lP g hz, ev_lP g hz] at h4
+  simp only [hκ] at h4
+  replace h5 := ev_peq h5 (xl R z i)
+  rw [ev_pmul, ev_pmul] at h5
+  have m1 : ∀ e ∈ (X.ex.zip Y.ex).filter fun e => e.1 != e.2, e.1 ∈ X.ex ∧ e.2 ∈ Y.ex :=
+    fun e he => List.of_mem_zip (List.mem_of_mem_filter he)
+  obtain ⟨n1, e1⟩ := ex_face g hz hn (((X.ex.zip Y.ex).filter fun e => e.1 != e.2).map Prod.fst ++
+    X.ex.drop Y.ex.length) fun e he => (List.mem_append.1 he).elim (fun he => by
+      obtain ⟨u, hu, rfl⟩ := List.mem_map.1 he; exact hX _ (m1 u hu).1) fun he => hX _ (List.mem_of_mem_drop he)
+  obtain ⟨n2, e2⟩ := ex_face g hz hn (((X.ex.zip Y.ex).filter fun e => e.1 != e.2).map Prod.snd ++
+    Y.ex.drop X.ex.length) fun e he => (List.mem_append.1 he).elim (fun he => by
+      obtain ⟨u, hu, rfl⟩ := List.mem_map.1 he; exact hY _ (m1 u hu).2) fun he => hY _ (List.mem_of_mem_drop he)
+  refine ⟨mul_left_cancel₀ (prod_ne_zero_iff.2 fun j _ => zpow_ne_zero _ (upd_ne hz j)) h4, ?_⟩
+  have h6 := zip_diff (fun e => S.rex R e (Function.update z i 0)) X.ex Y.ex
+  rw [e1, e2, (div_eq_div_iff n1 n2).2 h5] at h6
+  exact add_right_cancel h6
 
 /-- **(V) implies vanishing**, for one class. -/
 theorem class_van (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ j, z j ∈ near ρ g.h1)
     (hA : ∀ a, (S.at a).2 < S.P.length) (hr : S.repOK (R i) 0 (R i).rep = true) (c : List ℕ)
-    (hc : S.classOK (R i) c = true) (hw : ∀ k ∈ c, (∀ e ∈ (S.tm k).ex, e.2 < S.P.length) ∧
+    (hc : S.classOK (R i) (σ i) c = true) (hw : ∀ k ∈ c, (∀ e ∈ (S.tm k).ex, e.2 < S.P.length) ∧
       ∀ m ∈ (S.tm k).num, ∀ p ∈ m.2, p.1 < (R i).rep.length)
     (κ : ι → ℤ) (hκ : ∀ k ∈ c, ∀ j, (R j).oP.getD (S.tm k).u 0 = κ j) (d : ℂ) :
-    (c.map fun k => S.rtm R (S.tm k) d (Function.update z i 0)).sum = 0 := by
-  set W := ∏ j, Function.update z i 1 j ^ (idot S.nu (R j).v - 2 * κ j)
-  set M : ℕ → ℂ := fun k => ((S.crit (R i) (S.tm k)).map fun m =>
+    (c.map fun k => S.rtm R σ (S.tm k) d (Function.update z i 0)).sum = 0 := by
+  set W := ∏ j, Function.update z i 1 j ^ (idot S.nu (R j).v - 2 * κ j + σ j)
+  set M : ℕ → ℂ := fun k => ((S.crit (R i) (σ i) (S.tm k)).map fun m =>
     evC m.1 d * evM (symM (R i) m.2) (S.al R z i)).sum
   have num : ∀ k ∈ c, ((S.tm k).num.map fun m =>
-      evC m.1 d * S.rmon R (S.tm k) m.2 (Function.update z i 0)).sum = W * M k := fun k hk => by
+      evC m.1 d * S.rmon R σ (S.tm k) m.2 (Function.update z i 0)).sum = W * M k := fun k hk => by
     rw [num_face g hz hn hA hr _ (hw k hk).2]; simp only [hκ k hk, W, M]
   rw [Data.classOK, Bool.or_eq_true, Bool.and_eq_true] at hc
   rcases hc with h | ⟨h1, h2⟩
@@ -292,40 +381,23 @@ theorem class_van (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀
   cases c with
   | nil => simp
   | cons k₀ c =>
-    have hP : ∏ j, Function.update z i 1 j ^ κ j ≠ 0 :=
-      prod_ne_zero_iff.2 fun j _ => zpow_ne_zero _ (upd_ne hz j)
     have k0 : k₀ ∈ k₀ :: c := by simp
-    have same : ∀ k ∈ k₀ :: c, S.rtm R (S.tm k) d (Function.update z i 0) = W *
+    have same : ∀ k ∈ k₀ :: c, S.rtm R σ (S.tm k) d (Function.update z i 0) = W *
         S.rP R (S.tm k₀).u (Function.update z i 0) ^ (-d / 2) *
         Complex.exp (-((S.tm k₀).ex.map fun e => S.rex R e (Function.update z i 0)).sum) * M k := by
       intro k hk
-      have h3 := List.all_eq_true.1 h1 k hk
-      simp only [Data.sameExp, List.headD_cons, Bool.and_eq_true] at h3
-      have h4 := ev_peq h3.1 (xl R z i)
-      rw [ev_lP g hz, ev_lP g hz] at h4
-      simp only [hκ k hk, hκ k₀ k0] at h4
-      have h5 := ev_peq h3.2 (xl R z i)
-      rw [ev_pmul, ev_pmul] at h5
-      obtain ⟨n1, e1⟩ := ex_face g hz hn _ (hw k hk).1
-      obtain ⟨n2, e2⟩ := ex_face g hz hn _ (hw k₀ k0).1
-      rw [Data.rtm, num k hk, mul_left_cancel₀ hP h4, e1, e2, (div_eq_div_iff n1 n2).2 h5]
-      ring
-    have fold : ∀ l : List (List ℤ × List (ℕ × ℕ)),
-        evL (l.foldr (fun m p => insC (symM (R i) m.2) m.1 p) []) (S.al R z i) d =
-          (l.map fun m => evC m.1 d * evM (symM (R i) m.2) (S.al R z i)).sum := by
-      intro l
-      induction l with
-      | nil => simp [evL]
-      | cons m l ih => rw [List.foldr_cons, evL_insC, ih]; simp
-    have flat : ∀ l : List ℕ, (l.map M).sum = ((l.flatMap fun k => S.crit (R i) (S.tm k)).map
+      obtain ⟨e1, e2⟩ := same_face g hz hn (List.all_eq_true.1 h1 k hk) (hw k hk).1 (hw k₀ k0).1
+        fun j => (hκ k hk j).trans (hκ k₀ k0 j).symm
+      rw [Data.rtm, num k hk, e1, e2, List.headD_cons]; ring
+    have flat : ∀ l : List ℕ, (l.map M).sum = ((l.flatMap fun k => S.crit (R i) (σ i) (S.tm k)).map
         fun m => evC m.1 d * evM (symM (R i) m.2) (S.al R z i)).sum := by
       intro l
       induction l with
       | nil => simp
       | cons k l ih => simp [ih, M]
-    rw [List.map_congr_left same, List.sum_map_mul_left, flat, ← fold, evL]
-    refine mul_eq_zero_of_right _ (List.sum_eq_zero fun y hy => ?_)
-    obtain ⟨a, ha, rfl⟩ := List.mem_map.1 hy
-    rw [evC_zero (List.all_eq_true.1 h2 a ha), zero_mul]
+    have h3 := vanC_eq h2 (S.al R z i) d
+    rw [List.map_map] at h3
+    rw [List.map_congr_left same, List.sum_map_mul_left, flat]
+    exact mul_eq_zero_of_right _ h3
 
 end QED.ThreeLoopE.ThmR

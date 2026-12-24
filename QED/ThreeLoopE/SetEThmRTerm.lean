@@ -37,18 +37,19 @@ variable {ι : Type*} [Fintype ι]
 @[expose] noncomputable def Data.rN (S : Data) (R : ι → Ray) (a : ℕ) (z : ι → ℂ) : ℂ :=
   red (fun j => (R j).v) (fun j => (R j).oN.getD a 0) (S.at a).1 z
 
-/-- A monomial of the numerator, with all powers of the coordinates. -/
-@[expose] noncomputable def Data.rmon (S : Data) (R : ι → Ray) (X : Term) (m : List (ℕ × ℕ))
+/-- A monomial of the numerator, with all powers of the coordinates, raised by `σ`. -/
+@[expose] noncomputable def Data.rmon (S : Data) (R : ι → Ray) (σ : ι → ℕ) (X : Term) (m : List (ℕ × ℕ))
     (z : ι → ℂ) : ℂ :=
-  (∏ j, z j ^ S.oM (R j) X m) * (m.map fun p => (S.rN R p.1 z / S.rP R (S.at p.1).2 z) ^ p.2).prod
+  (∏ j, z j ^ (S.oM (R j) X m + σ j)) * (m.map fun p => (S.rN R p.1 z / S.rP R (S.at p.1).2 z) ^ p.2).prod
 
 /-- A piece of the exponent. -/
 @[expose] noncomputable def Data.rex (S : Data) (R : ι → Ray) (e : ℕ × ℕ) (z : ι → ℂ) : ℂ :=
   (∏ j, z j ^ (R j).pc e) * (S.rP R e.1 z / S.rP R e.2 z)
 
-/-- The term in the coordinates of the cone. -/
-@[expose] noncomputable def Data.rtm (S : Data) (R : ι → Ray) (X : Term) (d : ℂ) (z : ι → ℂ) : ℂ :=
-  (X.num.map fun m => evC m.1 d * S.rmon R X m.2 z).sum * S.rP R X.u z ^ (-d / 2) *
+/-- The term in the coordinates of the cone, times `∏ z j ^ σ j`. -/
+@[expose] noncomputable def Data.rtm (S : Data) (R : ι → Ray) (σ : ι → ℕ) (X : Term) (d : ℂ)
+    (z : ι → ℂ) : ℂ :=
+  (X.num.map fun m => evC m.1 d * S.rmon R σ X m.2 z).sum * S.rP R X.u z ^ (-d / 2) *
     Complex.exp (-(X.ex.map fun e => S.rex R e z).sum)
 
 /-- Property (F) for the rays `R`, with a radius `ρ` for the discs. -/
@@ -66,11 +67,11 @@ structure Geo (S : Data) (R : ι → Ray) (ρ : ℝ) : Prop where
   X.u < S.P.length ∧ (∀ e ∈ X.ex, e.1 < S.P.length ∧ e.2 < S.P.length) ∧
     ∀ m ∈ X.num, ∀ p ∈ m.2, (S.at p.1).2 < S.P.length
 
-/-- The term has nonnegative orders where it is not flat, and pieces with one sign. -/
-structure Good (S : Data) (R : ι → Ray) (X : Term) : Prop where
+/-- The term has orders at least `-σ` where it is not flat, and pieces with one sign. -/
+structure Good (S : Data) (R : ι → Ray) (σ : ι → ℕ) (X : Term) : Prop where
   wf : S.Wf X
   sgn : ∀ e ∈ X.ex, (∀ j, 0 ≤ (R j).pc e) ∨ ∀ j, (R j).pc e ≤ 0
-  ord : ∀ j, (R j).flat X = false → ∀ m ∈ X.num, 0 ≤ S.oM (R j) X m.2
+  ord : ∀ j, (R j).flat X = false → ∀ m ∈ X.num, 0 ≤ S.oM (R j) X m.2 + σ j
 
 /-- The points for one term or a group of terms with flat faces `J`. -/
 @[expose] def Reg (J : ι → Bool) (ρ : ℝ) (h : ρ ≤ 1) (z : ι → ℂ) : Prop :=
@@ -81,7 +82,7 @@ theorem pc_nonneg {r : Ray} {X : Term} (h : r.flat X = false) {e : ℕ × ℕ} (
   simp only [Ray.flat, List.any_eq_false, decide_eq_true_eq, not_lt] at h
   exact h e he
 
-variable {S : Data} {R : ι → Ray} {ρ : ℝ} {X : Term} {z : ι → ℂ}
+variable {S : Data} {R : ι → Ray} {σ : ι → ℕ} {ρ : ℝ} {X : Term} {z : ι → ℂ}
 
 theorem Geo.unit (g : Geo S R ρ) {k : ℕ} (hk : k < S.P.length) (hz : ∀ j, z j ∈ near ρ g.h1) :
     3 / 4 ≤ (S.rP R k z).re ∧ |(S.rP R k z).im| ≤ 1 / 4 :=
@@ -140,7 +141,7 @@ theorem flat_pow {J : ι → Bool} {h : ρ ≤ 1} (hz : Reg J ρ h z) {e : ι �
     rw [← mul_prod_erase univ _ (mem_univ j)]
     exact le_mul_of_one_le_right (zero_le_one.trans (h1 j)) (one_le_prod₀ fun i _ => h1 i)
 
-theorem Good.rex_re (h : Good S R X) (g : Geo S R ρ) :
+theorem Good.rex_re (h : Good S R σ X) (g : Geo S R ρ) :
     ∃ B c : ℝ, 0 ≤ B ∧ 0 < c ∧ ∀ z, Reg (fun j => (R j).flat X) ρ g.h1 z → ∀ e ∈ X.ex,
       -B ≤ (S.rex R e z).re ∧ ∀ j, (R j).pc e < 0 → c * ‖z j‖⁻¹ ≤ (S.rex R e z).re := by
   set A : ℝ := 1 + ∑ k ∈ range S.P.length, cs (S.p k)
@@ -174,7 +175,7 @@ theorem Good.rex_re (h : Good S R X) (g : Geo S R ρ) :
     exact mul_le_mul (T2 j hj) q3 q0.le (by linarith)
 
 /-- **Decay on the flat faces.** -/
-theorem Good.exp_le (h : Good S R X) (g : Geo S R ρ) :
+theorem Good.exp_le (h : Good S R σ X) (g : Geo S R ρ) :
     ∃ B c : ℝ, 0 ≤ B ∧ 0 < c ∧ ∀ z, Reg (fun j => (R j).flat X) ρ g.h1 z →
       ‖Complex.exp (-(X.ex.map fun e => S.rex R e z).sum)‖ ≤
         B * ∏ j with (R j).flat X = true, Real.exp (-(c * ‖z j‖⁻¹)) := by
@@ -267,9 +268,9 @@ theorem mon_le {J : ι → Bool} {h : ρ ≤ 1} {e : ι → ℤ} {K : ℕ}
     rw [norm_zpow, h5, Complex.norm_real, Real.norm_of_nonneg h3.le, ← zpow_natCast, ← zpow_neg]
     exact zpow_le_zpow_right_of_le_one₀ h3 h4 (h2 j)
 
-theorem Good.num_le (h : Good S R X) (g : Geo S R ρ) (A : ℝ) :
+theorem Good.num_le (h : Good S R σ X) (g : Geo S R ρ) (A : ℝ) :
     ∃ (C : ℝ) (K : ℕ), 0 ≤ C ∧ ∀ d : ℂ, ‖d‖ ≤ A → ∀ z, Reg (fun j => (R j).flat X) ρ g.h1 z →
-      ‖(X.num.map fun m => evC m.1 d * S.rmon R X m.2 z).sum‖ ≤
+      ‖(X.num.map fun m => evC m.1 d * S.rmon R σ X m.2 z).sum‖ ≤
         C * ∏ j with (R j).flat X = true, (‖z j‖ ^ K)⁻¹ := by
   have ho := h.ord
   have hw := h.wf.2.2
@@ -281,10 +282,10 @@ theorem Good.num_le (h : Good S R X) (g : Geo S R ρ) (A : ℝ) :
       fun q hq => hw q (by simp [hq])
     obtain ⟨D, hD, HD⟩ := norm_evC_le m.1 A
     obtain ⟨E, hE, HE⟩ := g.atoms_le m.2 (hw m (by simp))
-    set L : ℕ := K + ∑ j, (S.oM (R j) X m.2).natAbs
+    set L : ℕ := K + ∑ j, (S.oM (R j) X m.2 + σ j).natAbs
     refine ⟨D * E + C, L, by positivity, fun d hd z hz => ?_⟩
-    have hL : ∀ j, -(L : ℤ) ≤ S.oM (R j) X m.2 := fun j => by
-      have := single_le_sum (f := fun j => (S.oM (R j) X m.2).natAbs) (fun _ _ => Nat.zero_le _)
+    have hL : ∀ j, -(L : ℤ) ≤ S.oM (R j) X m.2 + σ j := fun j => by
+      have := single_le_sum (f := fun j => (S.oM (R j) X m.2 + σ j).natAbs) (fun _ _ => Nat.zero_le _)
         (mem_univ j)
       simp only [L] at this ⊢; lia
     have hP : ∏ j with (R j).flat X = true, (‖z j‖ ^ K)⁻¹ ≤
@@ -336,9 +337,9 @@ theorem Geo.cpow_le (g : Geo S R ρ) {k : ℕ} (hk : k < S.P.length) (A : ℝ) :
   gcongr
 
 /-- **Bound of one term**, with any power on the flat faces. -/
-theorem Good.bound (h : Good S R X) (g : Geo S R ρ) (A : ℝ) (N : ℕ) :
+theorem Good.bound (h : Good S R σ X) (g : Geo S R ρ) (A : ℝ) (N : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ d : ℂ, ‖d‖ ≤ A → ∀ z, Reg (fun j => (R j).flat X) ρ g.h1 z →
-      ‖S.rtm R X d z‖ ≤ C * ∏ j with (R j).flat X = true, ‖z j‖ ^ N := by
+      ‖S.rtm R σ X d z‖ ≤ C * ∏ j with (R j).flat X = true, ‖z j‖ ^ N := by
   obtain ⟨C, K, hC, H1⟩ := h.num_le g A
   obtain ⟨D, hD, H2⟩ := g.cpow_le h.wf.1 A
   obtain ⟨B, c, hB, hc, H3⟩ := h.exp_le g
@@ -373,9 +374,9 @@ theorem near_update {h : ρ ≤ 1} (hz : ∀ j, z j ∈ near ρ h) {i : ι} {w :
   · simpa using near_small hw.le
   · simpa [Function.update_of_ne e] using hz j
 
-theorem Good.diff (h : Good S R X) (g : Geo S R ρ) (hz : ∀ j, z j ∈ near ρ g.h1) {i : ι}
+theorem Good.diff (h : Good S R σ X) (g : Geo S R ρ) (hz : ∀ j, z j ∈ near ρ g.h1) {i : ι}
     (hi : (R i).flat X = false) (d : ℂ) :
-    DifferentiableOn ℂ (fun w => S.rtm R X d (Function.update z i w)) (Metric.ball 0 ρ) := by
+    DifferentiableOn ℂ (fun w => S.rtm R σ X d (Function.update z i w)) (Metric.ball 0 ρ) := by
   intro w hw
   apply DifferentiableAt.differentiableWithinAt
   have hw := near_update hz (i := i) (mem_ball_zero_iff.1 hw)
@@ -393,7 +394,7 @@ theorem Good.diff (h : Good S R X) (g : Geo S R ρ) (hz : ∀ j, z j ∈ near ρ
       simp only [List.map_cons, List.sum_cons]
       exact (hf b (by simp)).add (ih fun c hc => hf c (by simp [hc]))
   refine ((dsum _ _ fun m hm => ?_).mul ?_).mul (dsum _ _ fun e he => ?_).neg.cexp
-  · refine DifferentiableAt.const_mul ((diff_mon (e := fun j => S.oM (R j) X m.2)
+  · refine DifferentiableAt.const_mul ((diff_mon (e := fun j => S.oM (R j) X m.2 + σ j)
       (h.ord i hi m hm) w).mul ?_) _
     have hq := h.wf.2.2 m hm
     generalize m.2 = l at hq
