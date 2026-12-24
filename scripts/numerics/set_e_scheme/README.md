@@ -12,6 +12,11 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 
 The core of sections 3a and 6a passed an independent audit, with repairs that are in draft 4. Section 6b and `ROUTE-B.md` are drafts.
 
+**WARNING (2026-12-24, reported by the laptop session).** The scan engine that `sharp_margins.py` builds on (`eng3`, `forest.py` of
+`origin/set-e-study-scripts`) can silently drop series terms when soft terms or the self-energy prefactor have negative order. The
+margins obtained with it for f3b, f3e, f3g, f3i and f3j with soft terms do not count, including the margin table in section 5 of the
+drafts and in `docs/campaign/SETE-MARGINS-D.md`. f3a, f3c, f3d, f3f and f3h are not affected.
+
 **Running the script.** Build the study branch, set `STUDY_RESIDUAL` to its `residual` directory, then
 `python sharp_margins.py FAMILY BOUND sharp 0/1 SECONDS`. `LAM=1` adds a photon mass; `FULLM=1` uses the sharp mass
 instead of the on-shell row; `DIMD` is the dimension, but the power of U stays -2; `FOX` replaces the forest list.
