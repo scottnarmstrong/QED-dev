@@ -9,7 +9,6 @@ public import QED.ChainProof.SetECrossDom
 public import QED.ThreeLoopE.SetEBridgeValues
 public import QED.ThreeLoopE.SetEF3cJBridge
 import QED.ThreeLoopE.SetEF3cJMasters
-import QED.ThreeLoopE.SetEF3cJNum
 import QED.ThreeLoopE.SetEI1Label
 import QED.ThreeLoopE.SetEI4Families
 import QED.ThreeLoopE.SetEF3aBridge
@@ -28,7 +27,8 @@ for f3c, sum to the combination of the physical masters, up to the factor
 `setENorm ε = (4 π) ^ (3 ε) Γ(1 + ε)³`.
 
 * `f3cJ_masterValues`: the values of `f3cJ` at the seventeen masters.
-* `crossDr_assembly_of_cross`: the assembly, from the value of the numerator master of f3i.
+* `crossDr_assembly`: the assembly, for `ε → 0`, `ε < 0`, at irrational dimension.
+* `continuousAt_setENorm`, `setENorm_zero`: the factor is continuous at `0`, with value `1`.
 -/
 
 public section
@@ -48,9 +48,6 @@ theorem f3cJ_masterValues : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) �
   exact ⟨h1 hd, h2 hd, h3 hd, h4 hd, h5 hd, h6 hd, h7 hd, h8 hd, h9 hd, h10 hd, h12 hd, h13 hd,
     h14 hd, h15 hd, h16 hd, h17 hd, h18 hd⟩
 
-/-- The value of f3c in the data `crossDr`. -/
-@[expose] noncomputable def f3cBareValue (d : ℂ) : ℂ := setETargetValue f3c f3cTarget f3cJ d
-
 /-- The factor between the data `crossDr` and the combination of the masters. -/
 @[expose] noncomputable def setENorm (ε : ℂ) : ℂ :=
   ((4 * Real.pi : ℝ) : ℂ) ^ (3 * ε) * Gamma (1 + ε) ^ 3
@@ -65,16 +62,12 @@ theorem continuousAt_setENorm : ContinuousAt setENorm 0 := by
   exact ((continuousAt_const.mul continuousAt_id).const_cpow (Or.inl h0)).mul
     ((hG.comp (f := fun ε : ℂ => 1 + ε) (continuousAt_const.add continuousAt_id)).pow 3)
 
-/-- The value of the numerator master of f3i in terms of the masters of f3c. -/
-@[expose] def F3iCross : Prop := ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
-  f3iVal (toVec f3i.nProp f3iNI) (4 - 2 * ε) = f3cLRI11 f3cJ (4 - 2 * ε)
-
 /-- The ten bridge equations for the values of the families. -/
-private theorem bridgeEqs (h11 : F3iCross) : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
-    SetEBridgeEqs (4 - 2 * ε) (bareVal f3cBareValue (4 - 2 * ε)) f3cJ := by
+private theorem bridgeEqs : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
+    SetEBridgeEqs (4 - 2 * ε) (bareVal (setETargetValue f3c f3cTarget f3cJ) (4 - 2 * ε)) f3cJ := by
   filter_upwards [f3cJ_masterValues, f3aVal_bridge, f3bVal_bridge, f3dVal_bridge, f3gVal_bridge,
-    f3hVal_bridge, f3iVal_bridge, f3jVal_bridge, f3iVal_I4, h11,
-    setEBridge_eventually_ne_zero le_rfl] with ε hM hA hB hD hG hH hI hJ h4 h11 hQ hd
+    f3hVal_bridge, f3iVal_bridge_f3cJ, f3jVal_bridge,
+    setEBridge_eventually_ne_zero le_rfl] with ε hM hA hB hD hG hH hI hJ hQ hd
   have M := hM hd
   rw [setEBridgeQ, Poly.eval_mul, mul_ne_zero_iff] at hQ
   have b := hB hd f3cJ M.I16 M.I18 M.I14 M.I10 M.I12 M.I7 M.I15
@@ -83,25 +76,27 @@ private theorem bridgeEqs (h11 : F3iCross) : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), I
   exact {
     eA := hA hd f3cJ M.I18 M.I16 M.I15 M.I14 M.I10 M.I12 M.I7 M.I13 M.I3 M.I8
     eB := b
-    eC := f3cJ_bridge hd hQ.2 (f3cJ_symNHolds hd)
+    eC := f3cJ_bridge hd hQ.2
     eD := e
     eE := b
     eF := e
     eG := hG hd f3cJ M.I17 M.I14 M.I18 M.I12 M.I6 M.I16 M.I15
     eH := hH hd f3cJ M.I16 M.I14 M.I10 M.I18
-    eI := hI hd f3cJ (h4 hd) (h11 hd) M.I16 M.I14 M.I10 M.I18 M.I17 M.I12 M.I4 M.I13
+    eI := hI hd
     eJ := hJ hd f3cJ M.I17 M.I14 M.I16 M.I18 }
 
-/-- **The assembly of the ten families**, from the value of the numerator master of f3i. -/
-theorem crossDr_assembly_of_cross (h11 : F3iCross) : ∀ᶠ ε in irrNearNeg,
-    ∑ f, crossDr f3cBareValue f (4 - 2 * ε) =
+/-- **The assembly of the ten families**: along `ε < 0`, `ε → 0`, `4 - 2 ε` irrational, the data
+`crossDr` sum to `setENorm ε` times the combination of the physical masters. -/
+theorem crossDr_assembly : ∀ᶠ ε in irrNearNeg,
+    ∑ f, crossDr (setETargetValue f3c f3cTarget f3cJ) f (4 - 2 * ε) =
       setENorm ε * setECombination setEPhysicalMasters ε := by
   have hI := eventually_irrNear.filter_mono irrNearNeg_le_irrNear
   have hM := hI.mp ((f3cJ_masterValues.filter_mono irrNearNeg_le).mono fun _ h hd => h hd)
   refine setEBridge_assembly_of_eqs irrNearNeg_le
     (N₀ := fun ε => ((4 * Real.pi : ℝ) : ℂ) ^ (3 * ε))
-    (V := fun ε => bareVal f3cBareValue (4 - 2 * ε)) (ct := fun ε => setECtDR (4 - 2 * ε))
-    (hI.mp (((bridgeEqs h11).filter_mono irrNearNeg_le).mono fun _ h hd => h hd)) hM
+    (V := fun ε => bareVal (setETargetValue f3c f3cTarget f3cJ) (4 - 2 * ε))
+    (ct := fun ε => setECtDR (4 - 2 * ε))
+    (hI.mp ((bridgeEqs.filter_mono irrNearNeg_le).mono fun _ h hd => h hd)) hM
     (setECtDR_eventually_of_masters irrNearNeg_le_irrNear hM) (Eventually.of_forall fun ε => ?_)
   simp only [crossDr, ← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_ite_eq',
     Finset.mem_univ, ite_true, setEConst]
