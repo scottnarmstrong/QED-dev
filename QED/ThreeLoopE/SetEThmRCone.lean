@@ -328,7 +328,8 @@ theorem cone_bound {n : ℕ} (g : Geo S R ρ) (hδ : 0 ≤ δ) (hn : S.nu.length
       rw [this]; push_cast; rfl
     · exact prod_eq_one fun j _ => by
         simp [List.getD, List.getElem?_eq_none ((hl j).trans (not_lt.1 hi))]
-  have enu : evM S.nu (ext α) = (∏ i, (α i : ℂ)) * ∏ i : Fin n, (α i : ℂ) ^ (S.nu.getD i 0 - 1) := by
+  have enu : evM S.nu (ext α) =
+      (∏ i, (α i : ℂ)) * ∏ i : Fin n, (α i : ℂ) ^ (S.nu.getD i 0 - 1) := by
     have h1 : ∀ (m : List ℕ) (x : ℕ → ℂ), evM m x = ∏ i ∈ range m.length, x i ^ m.getD i 0 := by
       intro m
       induction m with

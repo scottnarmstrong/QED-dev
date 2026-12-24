@@ -52,7 +52,8 @@ theorem ev_append (p q : Poly) (x : ℕ → ℂ) : ev (p ++ q) x = ev p x + ev q
 theorem ev_pneg (p : Poly) (x : ℕ → ℂ) : ev (pneg p) x = -ev p x := by
   induction p with
   | nil => simp [ev, pneg]
-  | cons a p ih => simp only [ev, pneg, List.map_cons, List.sum_cons] at ih ⊢; rw [ih]; push_cast; ring
+  | cons a p ih =>
+    simp only [ev, pneg, List.map_cons, List.sum_cons] at ih ⊢; rw [ih]; push_cast; ring
 
 theorem ev_pmul (p q : Poly) (x : ℕ → ℂ) : ev (pmul p q) x = ev p x * ev q x := by
   induction p with
@@ -127,7 +128,8 @@ theorem evC_zero {c : List ℤ} (h : c.all (fun x => x == 0) = true) (d : ℂ) :
     simp only [List.all_cons, Bool.and_eq_true] at h
     simp [evC, ih h.2, eq_of_beq h.1]
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι] {S : Data} {R : ι → Ray} {ρ : ℝ} {z : ι → ℂ} {i : ι}
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] {S : Data} {R : ι → Ray}
+  {ρ : ℝ} {z : ι → ℂ} {i : ι}
 
 /-- The point where the leading parts are evaluated. -/
 @[expose] noncomputable def xl (R : ι → Ray) (z : ι → ℂ) (i : ι) : ℕ → ℂ :=
@@ -196,7 +198,8 @@ theorem ex_face (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ j
 
 /-- The value of a representative is the value of the atom. -/
 theorem rep_val (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ j, z j ∈ near ρ g.h1)
-    (hA : ∀ a, (S.at a).2 < S.P.length) (l : List ℕ) : ∀ a, S.repOK (R i) a l = true → ∀ k < l.length,
+    (hA : ∀ a, (S.at a).2 < S.P.length) (l : List ℕ) :
+    ∀ a, S.repOK (R i) a l = true → ∀ k < l.length,
       S.al R z i (a + k) = match l.getD k 0 with | 0 => 1 | b + 1 => S.al R z i b := by
   induction l with
   | nil => intro a _ k hk; simp at hk

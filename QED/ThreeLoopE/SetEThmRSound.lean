@@ -273,7 +273,8 @@ theorem simplex_bound {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b)
   · have h2 := List.all_eq_true.1 (List.all_eq_true.1 hM _ (mem j)) _ (tmem k₀ (lt k₀ k0))
     simp only [hj, Bool.false_or, decide_eq_true_eq] at h2
     have h3 : (2 * (q : ℝ) * a * (((R.getD (sx j) ray0).v.foldr (fun x s => |x| + s) 0 : ℤ) : ℝ) +
-        b * p * |((R.getD (sx j) ray0).oP.getD (S.tm k₀).u 0 : ℝ)| ≤ 2 * q * b) := by exact_mod_cast h2
+        b * p * |((R.getD (sx j) ray0).oP.getD (S.tm k₀).u 0 : ℝ)| ≤ 2 * q * b) := by
+      exact_mod_cast h2
     have hq' : (0 : ℝ) < q := by exact_mod_cast hq
     have hb' : (0 : ℝ) < b := by exact_mod_cast hb
     rw [← sub_nonneg]
@@ -297,7 +298,8 @@ theorem simplex_bound {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b)
           (fun k hk j => ((cg j).1 k (h5 k hk)).2) d
         have h6 := w5 _ (tmem k (lt k (h5 k hk)))
         exact ⟨fun e he => (h6.1.2.1 e he).2, by rw [(rV i).1.1.2]; exact h6.2⟩
-    have h4 := h3 ((R.getD (sx i) ray0).cls.filter fun c => c.all g₀.contains) fun C hC => ⟨(List.mem_filter.1 hC).1, fun k hk => by
+    have h4 := h3 ((R.getD (sx i) ray0).cls.filter fun c => c.all g₀.contains) fun C hC =>
+      ⟨(List.mem_filter.1 hC).1, fun k hk => by
       simpa using List.all_eq_true.1 (List.mem_filter.1 hC).2 k hk⟩
     rw [List.map_map, ← (h2.map _).sum_eq]
     exact h4
