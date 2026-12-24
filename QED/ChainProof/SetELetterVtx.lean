@@ -113,7 +113,7 @@ theorem letterEq_vtx {w : ℝ} {D : ThmR.Data} {r : ℕ} (t : Equiv.Perm (Fin 3)
     {c : ℂ → ℂ} {f : ℝ → ℝ → ℝ}
     (hP : ∀ d b : ℝ, 4 < d → 0 < b → ((w * ((∫ x in Ioi 0, P.eval (oneVar (d / 2) b x) *
       OneFix.oneW d b x) * (2 / d * m)) : ℝ) : ℂ) = c d * f d b) :
-    LetterEq (q := n) (dataLetter w D r) [.two c (cx f) (vtxDamp q V)] :=
+    LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) [.two c (cx f) (vtxDamp q V)] :=
   letterEq_perm t fun d h4 _ a ha => by
     obtain ⟨i, e⟩ := letter_vtx h hc (t 0).2 hl hl' (t 1).2 (t 2).2 hn hd hp hC hV h4 ha
     refine ⟨i.const_mul (w : ℂ), ?_⟩

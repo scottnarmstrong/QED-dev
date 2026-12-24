@@ -109,7 +109,7 @@ theorem D_v0 (d b : ℝ) (h4 : 4 < d) (hb : 0 < b) :
   ring
 
 /-- **The letter `D` of f3b.** -/
-theorem letter_D : LetterEq (q := 4) (dataLetter (1 / 4 : ℝ) SetEF3b.R.data 10)
+theorem letter_D : LetterEq (q := 4) (dataLetter (fun _ => ((1 / 4 : ℝ) : ℂ)) SetEF3b.R.data 10)
     [.two (fun d => -128 * (d - 2) * (d - 1)) (cx fFix)
       (massC [(1, 0), (1, 1), (0, 1)] DG0)] :=
   letterEq_mass₁ rot D_check (by decide +kernel) (by decide) rfl (by decide) (by decide)
@@ -175,7 +175,7 @@ theorem AD_v0 : ∀ d b : ℝ, 4 < d → 0 < b →
   simp [CPoly.eval]
 
 /-- **The letter `AD` of f3b.** -/
-theorem letter_AD : LetterEq (q := 4) (dataLetter (1 / 4 : ℝ) SetEF3b.R.data 11)
+theorem letter_AD : LetterEq (q := 4) (dataLetter (fun _ => ((1 / 4 : ℝ) : ℂ)) SetEF3b.R.data 11)
     [] :=
   letterEq_mass₀ rot AD_check (by decide +kernel) (by decide) rfl (by decide) (by decide)
     (by decide) (by decide +kernel) AD_v0
