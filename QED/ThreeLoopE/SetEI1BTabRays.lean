@@ -14,7 +14,8 @@ public import QED.ThreeLoopE.SetEI1TabWB2Def
 * `i1TabSum_hasDerivAt`: the derivative of a table in `s` is a sum over the outermost letters of
   the kernel times the table with that letter removed (`i1BStrip`);
 * `i1TabSum_mem`: with `s = exp X` and `g = g(Y)`, a table is in the class `WexpMem M` if its
-  letters are, and if `log g = ± Y + const` up to an exponentially small error.
+  letters are, and if `log g = ς Y + const`, `ς ≠ 0`, up to an
+  exponentially small error.
 -/
 
 @[expose] public section
@@ -97,7 +98,7 @@ theorem wexpMem_of_near (h0 : 0 ∈ M) {r : ℝ → ℝ} (hm : Measurable r) {p 
 
 /-- Words with fixed letters at a point `g(Y)` with `log g(Y) = ς Y + const` approximately. -/
 theorem mword_near {w : List ℝ} (hw : ∀ r ∈ w, r = 0 ∨ 0 < r) {γ : ℝ → ℝ} (hγ : ∀ Y, 0 < γ Y)
-    (hm : Measurable γ) {ς c : ℝ} (hς : ς = 1 ∨ ς = -1)
+    (hm : Measurable γ) {ς c : ℝ} (hς : ς ≠ 0)
     (hn : ReparNear (fun Y => log (γ Y)) (.C ς * .X + .C c)) :
     Measurable (fun Y => mword w (γ Y)) ∧ ∃ p, ReparNear (fun Y => mword w (γ Y)) p := by
   have h1 : WexpE fun T => mword w (exp T) := by
@@ -114,18 +115,19 @@ theorem mword_near {w : List ℝ} (hw : ∀ r ∈ w, r = 0 ∨ 0 < r) {γ : ℝ 
   rw [e]
   refine ⟨hc.measurable.comp (measurable_log.comp hm), ?_⟩
   obtain ⟨P, Q, ⟨e₁, he₁, h2⟩, e₂, he₂, h3⟩ := h1.expansion
-  obtain ⟨R, δ, C, hδ, hC, hR⟩ : ∃ (R : Polynomial ℝ) (δ C : ℝ), 0 < δ ∧ 0 ≤ C ∧
-      ∀ T, |mword w (exp T) - R.eval T| ≤ C * exp (-(δ * (ς * T))) := by
-    rcases hς with rfl | rfl
-    · obtain ⟨C, hC, h⟩ := h3 _ (half_pos he₂) (half_lt_self he₂)
-      exact ⟨Q, _, C, half_pos he₂, hC, fun T => by simpa using h T 0 le_rfl⟩
-    · obtain ⟨C, hC, h⟩ := h2 _ (half_pos he₁) (half_lt_self he₁)
-      exact ⟨P, _, C, half_pos he₁, hC, fun T => by simpa using h T 0 le_rfl⟩
-  have hς2 : ς * ς = 1 := by rcases hς with rfl | rfl <;> norm_num
+  obtain ⟨R, δ, C, σ, hδ, hC, hσ, hκ, hR⟩ : ∃ (R : Polynomial ℝ) (δ C σ : ℝ), 0 < δ ∧ 0 ≤ C ∧
+      |σ| = 1 ∧ 0 < σ * ς ∧ ∀ T, |mword w (exp T) - R.eval T| ≤ C * exp (-(δ * (σ * T))) := by
+    rcases lt_or_gt_of_ne hς with h | h
+    · obtain ⟨C, hC, h2⟩ := h2 _ (half_pos he₁) (half_lt_self he₁)
+      exact ⟨P, _, C, -1, half_pos he₁, hC, by simp, by linarith,
+        fun T => by simpa using h2 T 0 le_rfl⟩
+    · obtain ⟨C, hC, h3⟩ := h3 _ (half_pos he₂) (half_lt_self he₂)
+      exact ⟨Q, _, C, 1, half_pos he₂, hC, by simp, by linarith,
+        fun T => by simpa using h3 T 0 le_rfl⟩
   refine ⟨R.comp (.C ς * .X + .C c), ?_⟩
   obtain ⟨ε₁, C₁, k1, k2, k3⟩ := hn
   have k4 : ReparNear (fun Y => mword w (exp (log (γ Y))) - R.eval (log (γ Y))) 0 := by
-    refine ⟨δ, C * exp (δ * (|c| + C₁)), hδ, by positivity, fun Y hY => ?_⟩
+    refine ⟨δ * (σ * ς), C * exp (δ * (|c| + C₁)), by positivity, by positivity, fun Y hY => ?_⟩
     rw [Polynomial.eval_zero, sub_zero]
     refine (hR _).trans ?_
     rw [mul_assoc, ← exp_add]
@@ -135,22 +137,18 @@ theorem mword_near {w : List ℝ} (hw : ∀ r ∈ w, r = 0 ∨ 0 < r) {γ : ℝ 
       Polynomial.eval_X] at k5
     have k6 : C₁ * exp (-(ε₁ * Y)) ≤ C₁ :=
       mul_le_of_le_one_right k2 (exp_le_one_iff.2 (by nlinarith))
-    have k7 : ς * (log (γ Y) - (ς * Y + c)) = ς * log (γ Y) - Y - ς * c := by
-      linear_combination (-Y) * hς2
-    have habs : |ς| = 1 := by rcases hς with rfl | rfl <;> simp
-    have k8 : |ς * (log (γ Y) - (ς * Y + c))| ≤ C₁ := by
-      rw [abs_mul, habs, one_mul]; exact k5.trans k6
-    have k9 : |ς * c| = |c| := by rw [abs_mul, habs, one_mul]
-    have k10 : Y - |c| - C₁ ≤ ς * log (γ Y) := by
-      rw [k7] at k8
-      linarith [(abs_le.1 k8).1, neg_abs_le (ς * c)]
+    have k8 : |σ * (log (γ Y) - (ς * Y + c))| ≤ C₁ := by
+      rw [abs_mul, hσ, one_mul]; exact k5.trans k6
+    have k9 : |σ * c| = |c| := by rw [abs_mul, hσ, one_mul]
+    have k10 : σ * ς * Y - |c| - C₁ ≤ σ * log (γ Y) := by
+      linarith [(abs_le.1 k8).1, neg_abs_le (σ * c)]
     nlinarith
   have k5 := k4.add (ReparNear.comp ⟨ε₁, C₁, k1, k2, k3⟩ R)
   simpa using k5
 
 /-- **A table is in the class.** -/
 theorem i1TabSum_mem (h0 : 0 ∈ M) {S : ℕ → ℝ → ℝ} {γ : ℝ → ℝ} (hγ : ∀ Y, 0 < γ Y)
-    (hm : Measurable γ) {ς c : ℝ} (hς : ς = 1 ∨ ς = -1)
+    (hm : Measurable γ) {ς c : ℝ} (hς : ς ≠ 0)
     (hn : ReparNear (fun Y => log (γ Y)) (.C ς * .X + .C c))
     (hS : ∀ a < N, (∀ Y, 0 ≤ Y → S a Y = 0) ∨ ∃ m ∈ M, WexpLetter m (S a))
     (hG : ∀ b, G b = 0 ∨ 0 < G b) (hT : i1BLetters N T) :
