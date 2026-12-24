@@ -469,12 +469,14 @@ theorem rayV_of_rayVF {S : Data} {r : Ray} (h : rayVF S r = true) : S.rayV r = t
   simp only [rayVF, Tab.strict_eq, Bool.and_eq_true, List.all_eq_true, List.mem_range,
     Bool.or_eq_true, List.any_eq_true, List.contains_iff_mem, beq_iff_eq (α := ℕ)] at h
   obtain ⟨⟨⟨⟨h1, h0⟩, h2⟩, h3⟩, h4⟩ := h
-  simp only [Data.rayV, beq_iff_eq (α := ℕ), Bool.and_eq_true, List.all_eq_true, Bool.or_eq_true, decide_eq_true_eq]
-  refine ⟨⟨⟨fun X hX => ?_, h1⟩, repOK_of_repF _ _ h3⟩, fun c hc => (classOK_of_classF (get_tabO h0) (h4 c hc)).1⟩
+  simp only [Data.rayV, beq_iff_eq (α := ℕ), Bool.and_eq_true, List.all_eq_true,
+    Bool.or_eq_true, decide_eq_true_eq]
+  have h5 := fun c hc => classOK_of_classF (get_tabO h0) (h4 c hc)
+  refine ⟨⟨⟨fun X hX => ?_, h1⟩, repOK_of_repF _ _ h3⟩, fun c hc => (h5 c hc).1⟩
   obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hX
   have e : S.tm i = S.terms[i] := List.getD_eq_getElem _ _ hi
   rw [← e]
   refine (h2 i hi).imp id fun ⟨c, hc, hic⟩ m hm => ?_
-  simpa using (classOK_of_classF (get_tabO h0) (h4 c hc)).2 i hic m hm
+  simpa using (h5 c hc).2 i hic m hm
 
 end QED.ThreeLoopE.ThmR.Fast
