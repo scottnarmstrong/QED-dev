@@ -5,7 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ChainProof.SetELetterForm
+public import QED.ChainProof.SetELetterVtx
 public import QED.ThreeLoopE.SetESplitSound
 import QED.ChainProof.SetECrossDeduce
 import Mathlib.Data.List.GetD
@@ -16,6 +16,8 @@ import Mathlib.Data.List.GetD
 * `letterEq_split`: a term `T` that is a function of `d` times a letter of a data set, a split that
   passes the check, and the values of its blocks give `LetterEq T L`. The blocks are arbitrary, and
   so is the number of summands of the split.
+* `LetterEq.congr`: only the values at positive parameters matter.
+* `letterEq_vtx_of`: `letterEq_vtx` for a term `T` that is a constant times a letter of a data set.
 * `LetterEq.rename`: the same letter with other names of the parameters.
 -/
 
@@ -103,5 +105,33 @@ theorem LetterEq.rename {q : ℕ} {T T' : ℂ → (Fin (3 + q) → ℝ) → ℂ}
     exact (m.integrableOn_comp_preimage me).2 (k t)
   · rw [← k, ← photonSym_comp (eInt (T d)) a t]
     exact photonSym_congr fun s => hm d _
+
+/-- Only the values at positive parameters matter. -/
+theorem LetterEq.congr {q : ℕ} {T T' : ℂ → (Fin (3 + q) → ℝ) → ℂ} {L : List LVal}
+    (h : LetterEq T L) (e : ∀ d α, (∀ i, 0 < α i) → T' d α = T d α) : LetterEq T' L := by
+  have k (d : ℂ) (a : Fin 3 → ℝ) (ha : ∀ i, 0 < a i) : ∀ y ∈ orth (Fin q),
+      T d (Fin.append a y) = T' d (Fin.append a y) := fun y hy => (e d _ ((Fin.forall_fin_add _).2
+    ⟨fun i => by simpa using ha i, fun i => by simpa using mem_orth.1 hy i⟩)).symm
+  refine ⟨h.1.mono fun d a ha i => i.congr_fun (k d a ha) measurableSet_orth,
+    h.2.mono fun d a ha i => ?_⟩
+  rw [← i]
+  exact photonSym_congr fun s =>
+    (setIntegral_congr_fun measurableSet_orth (k d _ fun i => ha (s i))).symm
+
+/-- **`letterEq_vtx` for a landed term** `T`, which is `w` times a letter of a data set. -/
+theorem letterEq_vtx_of {w : ℝ} {D : ThmR.Data} {X : ThmR.Term} (t : Equiv.Perm (Fin 3)) {l n : ℕ}
+    {T : ℂ → (Fin (3 + n) → ℝ) → ℂ}
+    (hT : ∀ (d : ℂ) (α : Fin (3 + n) → ℝ), (∀ i, 0 < α i) → T d α = w * D.letter X d α)
+    {q : List (ℤ × ℤ)} {ls : List ℕ} {ex : List (List ℕ)} {reps : List (ℕ × CPoly)} {P Q V : CPoly}
+    {st : List (ℕ × ℕ)} {m : ℤ}
+    (h : (vtxSplit (t 0) l (t 1) (t 2) n q ls ex reps P Q).check D X = true)
+    (hc : OneLetter.cstOK (vtxSplit (t 0) l (t 1) (t 2) n q ls ex reps P Q) D X [t 1, t 2] = true)
+    (hl : 3 ≤ l) (hl' : l < 3 + n) (hn : ls.length = q.length) (hd : ls.Nodup)
+    (hp : ∀ l ∈ ls, 3 ≤ l ∧ l < 3 + n) (hC : VtxValue q (liftCert (vtxTable q) V st) m)
+    (hV : liftEq q V st [([], 1)] [([1], 1)] Q = true) {c : ℂ → ℂ} {f : ℝ → ℝ → ℝ}
+    (hP : ∀ d b : ℝ, 4 < d → 0 < b → ((w * ((∫ x in Ioi 0, P.eval (oneVar (d / 2) b x) *
+      OneFix.oneW d b x) * (2 / d * m)) : ℝ) : ℂ) = c d * f d b) :
+    LetterEq T [.two c (cx f) (vtxDamp q V)] :=
+  (letterEq_vtx (D := ⟨D.P, D.atoms, D.nu, [X]⟩) (r := 0) t h hc hl hl' hn hd hp hC hV hP).congr hT
 
 end QED.ChainProof.SetECrossMaj
