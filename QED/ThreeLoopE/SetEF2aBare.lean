@@ -20,14 +20,14 @@ import Mathlib.Tactic.Ring
 /-!
 # The unsubtracted terms of the two-loop densities as label tables: the kernel checks
 
-Labels of f2a are `(n₀, n₁, n₃, n₄, n₅)`, those of f2b are `(n₀, n₁, n₃, n₄, n₅)` with a numerator as
+Labels of f2a and f2b are `(n₀, n₁, n₃, n₄, n₅)`; for f2b `n₅` belongs to the numerator, as
 last line. Each check says: a numerator of the data of Theorem R is a multiple of the numerator of
 the labels of a certificate, completed by scaleless labels, for every `d`.
 
 * `chkY`: slope of the self-energy, f2a, table `f2aS0Target`;
 * `chkJ`: form factor, f2a, table `f2aV0tTarget`; `chkD`: its two-soft letter;
-* `chkA`, `chkB`: the densities of `a₂`, tables `f2aV0pTarget`, `f2bV0pTarget`. These carry the factor
-  `8 (d - 1) (d - 2)`, which the data do not have.
+* `chkA`, `chkB`: the densities of `a₂`, tables `f2aV0pTarget`, `f2bV0pTarget`. They carry the
+  factor `8 (d - 1) (d - 2)`, which the data do not have.
 -/
 
 @[expose] public section
@@ -113,7 +113,7 @@ theorem chkA : nChk line lineExt sgn [1, 1, 2, 2, 2, 0, 0, 0, 0]
     (pad9 (SetECert.f2aV0pTarget ++ v0pCompletion)) blk (tab ordA) 4
     (numN (ThmR.A2a.data.tm 0)) = true := by decide +kernel
 
-/-- The unsubtracted term of `a₂`, family f2b, times `8 (d - 1) (d - 2)`, with the atoms in the order
+/-- The unsubtracted term of `a₂`, family f2b, times `8 (d - 1) (d - 2)`, with the atoms ordered as
 `y, x, r, w` of `F2bBare.atm`. -/
 def numB : List (List ℤ × List (ℕ × ℕ)) := (ThmR.A2b.data.tm 0).num.map fun m =>
   (mulN m.1, m.2.map fun p => ([0, 2, 1, 3].getD p.1 4, p.2))

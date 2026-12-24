@@ -68,8 +68,8 @@ theorem p_lift : liftEq gPq gPV [(2, 1), (1, 1), (0, 2)] [([], 1)] [([1], 1)] pN
   decide +kernel
 
 /-- **The letter `P` of f3g.** -/
-theorem letter_P : LetterEq (q := 4) (dataLetter (1 / 8 : ℝ) SetEF3g.R.data 1)
-    [.two (fun d => -2 * (d - 1) * (d - 2) / d) (cx fFix) (vtxDamp gPq gPV)] :=
+theorem letter_P : LetterEq (q := 4) (dataLetter (fun _ => ((1 / 4 : ℝ) : ℂ)) SetEF3g.R.data 1)
+    [.two (fun d => -4 * (d - 1) * (d - 2) / d) (cx fFix) (vtxDamp gPq gPV)] :=
   letterEq_vtx (1) p_check (by decide +kernel) (by decide) (by decide) rfl
     (by decide) (by decide) gPCert_value p_lift fun d b h4 _ => by
       rw [int_vtxOut]
@@ -118,8 +118,8 @@ theorem q_lift : liftEq gQq gQV [(2, 1), (1, 2), (0, 1)] [([], 1)] [([1], 1)] qN
   decide +kernel
 
 /-- **The letter `Q` of f3g.** -/
-theorem letter_Q : LetterEq (q := 4) (dataLetter (1 / 8 : ℝ) SetEF3g.R.data 2)
-    [.two (fun d => -2 * (d - 1) * (d - 2) / d) (cx fFix) (vtxDamp gQq gQV)] :=
+theorem letter_Q : LetterEq (q := 4) (dataLetter (fun _ => ((1 / 4 : ℝ) : ℂ)) SetEF3g.R.data 2)
+    [.two (fun d => -4 * (d - 1) * (d - 2) / d) (cx fFix) (vtxDamp gQq gQV)] :=
   letterEq_vtx (Equiv.swap 0 1) q_check (by decide +kernel) (by decide) (by decide) rfl
     (by decide) (by decide) gQCert_value q_lift fun d b h4 _ => by
       rw [int_vtxOut]

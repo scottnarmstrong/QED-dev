@@ -16,7 +16,8 @@ import Mathlib.Tactic.Ring
 # The glued density of `a₂` from its two parts
 
 `tval_ren`: the value of a term whose numerator is a renamed numerator of another term.
-`dens_glue`: `A2.data` is `A2a.data` plus `(1 + α₅)⁻²` times `A2b.data` in the first four parameters.
+`dens_glue`: `A2.data` is `A2a.data` plus `(1 + α₅)⁻²` times `A2b.data` in the first four
+parameters.
 -/
 
 public section
@@ -190,8 +191,8 @@ theorem tval_b (d : ℂ) (h : ∀ i, 0 < α i) {k : ℕ} (hk : k < 7) :
 minus the product, in the first four parameters. -/
 theorem dens_glue (d : ℂ) (h : ∀ i, 0 < α i) : data.dens d α =
     A2a.data.dens d α + (1 + (α 4 : ℂ))⁻¹ ^ 2 * A2b.data.dens d ![α 0, α 1, α 2, α 3] := by
-  have t1 : data.terms = (List.range 3).map data.tm ++ (List.range 7).map fun k => data.tm (3 + k) :=
-    rfl
+  have t1 : data.terms = (List.range 3).map data.tm ++
+      (List.range 7).map fun k => data.tm (3 + k) := rfl
   have t2 : A2a.data.terms = (List.range 3).map A2a.data.tm := rfl
   have t3 : A2b.data.terms = (List.range 7).map A2b.data.tm := rfl
   have h5 : (α 4 : ℂ) ≠ 0 := mod_cast (h 4).ne'

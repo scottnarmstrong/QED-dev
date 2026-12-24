@@ -74,7 +74,7 @@ theorem bare_eq (d : ℂ) (α : Fin 7 → ℝ) :
       2 * iTerm .one false d α := by
   obtain ⟨hP, hN⟩ := gE_gScalP (sg := iLiftSign) (ν := iNuL) (T := iLabels) iLine iExt
   have h1 := lit_sound (x := gPt iLine iExt d (iPad α)) hP (atV_eq d α) (R := intg) (n := n0)
-    (Rs := parts) rfl rfl deg (vs := vs) (fun j hj => by
+    (Rs := parts) rfl rfl deg (vs := evs) (fun j hj => by
       interval_cases j
       exacts [e_0, e_1, e_2, e_3, e_4, e_5]) m_all
   rw [hN] at h1
