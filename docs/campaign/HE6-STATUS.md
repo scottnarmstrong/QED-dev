@@ -19,7 +19,7 @@ rebuilt and its axioms checked.
 
 | Packet | Target | State |
 | --- | --- | --- |
-| A0 | concrete `SetEMasters`, identified with the certificate integrals | **done**: `setEPhysicalMasters`; I₆ and I₇ are proved to be continuations of their own convergent integrals. `tendsto_setECombination_physical_of_open_inputs` (`SetEMastersPhysicalExpansions.lean`) gives the set (e) value **conditionally** on six inputs: A1, the two A4 coefficients, A6, A7a, A7b |
+| A0 | concrete `SetEMasters`, identified with the certificate integrals | **done**: `setEPhysicalMasters`; I₆ and I₇ are proved to be continuations of their own convergent integrals. `tendsto_setECombination_physical_of_three` (`SetEMastersPhysicalRemaining.lean`) gives the set (e) value **conditionally** on three inputs: A1, the second A4 coefficient, A7a |
 | A3 | `deriv setDI3F 0 = setEI3F1` | **proved**: `deriv_setDI3F_zero`, `hasTruncLaurent_setDMasterI3_setE` (`SetEMastersI3P1Final.lean`), no hypotheses, standard axioms, rebuilt by the orchestrator |
 | A4, first coefficient | `iteratedDeriv 1 i4PInt 0 = i4P1` | **proved**: `iteratedDeriv_one_i4PInt_zero` (`SetEMastersI4PlanP1Value.lean`), no hypotheses, standard axioms, rebuilt by the orchestrator |
 | A4, second coefficient | `iteratedDeriv 2 i4PInt 0 / 2 = i4P2` | open: one pointwise identity left. Sizing: [SETE-I4-SIZING.md](SETE-I4-SIZING.md), 6,000-9,000 lines. P2c, the main risk, is **proved**: `i4_ray_limit_half_map` (`SetEMastersI4P2RayLimitValue.lean`). P2b (ray words) is **proved**: `i4_p2_ray_word_value` (`SetEMastersI4P2RayWord.lean`). P2a (density as words) and P2d (primitives) running; P2e (assembly) left |
@@ -39,8 +39,8 @@ rebuilt and its axioms checked.
 | P5 pilot | f3h: bridge from the certificate masters to the LR96 masters | `f3h_bridge_of_den` (`SetEBridgeF3h.lean`) **proved for abstract values**, assuming the IBP, zero-sector and symmetry relations and the cross-family identities `f3hCrossHold`; the momentum substitutions behind the latter are kernel-checked on the integrands. The other bridges are estimated at about 800 lines: [SETE-BRIDGE-COSTS.md](SETE-BRIDGE-COSTS.md) |
 | P5, other families | bridges for a, b, d, g, i, e, f | **on hold** (Scott, 2026-12-24, replacing the approval of 2026-12-23); partial work on branch `he6-p5`, not merged |
 | P4, other families | | **on hold** |
-| f3c value function | continued integrals of the family f3c with the relations the I₆ and I₇ certificates use; shared by A6 and A7b | running |
-| f3c low masters | I₁₀ and I₁₇ as values of the family f3c | **done, conditionally**: `setEMasterI10_eq_f3cNormalized`, `setEMasterI17_eq_f3cNormalized` each assume only the unit-value statement `F3cIsUnitValue`, which the f3c value function must supply |
-| A6 | `I6Rel setEI6F` for the A0 masters | waits for the f3c value function |
-| A7b | `I7Rel setEI7F` for the A0 masters | waits for the f3c value function |
+| f3c value function | continued integrals of the family f3c with the relations the I₆ and I₇ certificates use | **proved** (`QED/DimReg/F3cJet*.lean`, `QED/ThreeLoopE/SetEF3cVal*.lean`) |
+| f3c low masters | I₁₀ and I₁₇ as values of the family f3c | **proved**; the value function supplies the unit-value hypotheses |
+| A6 | `I6Rel setEI6F` for the A0 masters | **proved**: `setEPhysicalMasters_I6Rel` (`SetEMastersI6Rel.lean`), no hypotheses. Hence `hasTruncLaurent_setEMasterI6`: I₆ is done |
+| A7b | `I7Rel setEI7F` for the A0 masters | **proved**: `setEPhysicalMasters_I7Rel` (`SetEMastersI7Rel.lean`), no hypotheses. I₇ now needs only A7a |
 | Pilot family | f3j, recommended by [SETE-E6P0.md](SETE-E6P0.md) | **on hold** until `SETE-RESIDUAL.md` is on `hd6-local` and Scott releases it |
