@@ -57,13 +57,15 @@ private theorem soft_real {d x y : ℝ} (hd : 0 < d) (hx : 0 < x) (hy : 0 < y) :
     massVal crossMom F3b.DG0 d x y + massVal crossMom F3b.DG0 d y x +
         1 / 2 * (massVal crossMom F3g.DG0 d x y + massVal crossMom F3g.DG0 d y x) =
       massVal crossMom j2aDV d x y + massVal crossMom j2aDV d y x := by
-  have b {x y : ℝ} (hx : 0 < x) (hy : 0 < y) := val_lift (C := certEb) (G := F3b.DG0) (V := [([0, 0, 1], 1)])
+  have b {x y : ℝ} (hx : 0 < x) (hy : 0 < y) := val_lift (C := certEb)
+    (G := F3b.DG0) (V := [([0, 0, 1], 1)])
     (p := ⟨[3, 3, 4, 2, 2, 5, 5, 7, 7, 6, 5],
-    [1, 1, 2, 0, 0, 2, 2, 4, 4, 3, 3], 210, 14⟩)
+      [1, 1, 2, 0, 0, 2, 2, 4, 4, 3, 3], 210, 14⟩)
     (by decide +kernel) (by decide +kernel) rfl rfl rfl hd hx hy
-  have g {x y : ℝ} (hx : 0 < x) (hy : 0 < y) := val_lift (C := certEg) (G := F3g.DG0) (V := [([0, 1], 1)])
+  have g {x y : ℝ} (hx : 0 < x) (hy : 0 < y) := val_lift (C := certEg)
+    (G := F3g.DG0) (V := [([0, 1], 1)])
     (p := ⟨[3, 4, 3, 2, 2, 5, 5, 7, 7, 6, 5],
-    [1, 2, 1, 0, 0, 2, 2, 4, 4, 3, 3], 210, 14⟩)
+      [1, 2, 1, 0, 0, 2, 2, 4, 4, 3, 3], 210, 14⟩)
     (by decide +kernel) (by decide +kernel) rfl rfl rfl hd hx hy
   have mb := massVal_mir (N := [([0, 0, 1], 1)]) (by decide) d x y
   have mg := massVal_mir (N := [([0, 1], 1)]) (by decide) d x y
