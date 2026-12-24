@@ -32,6 +32,7 @@ public section
 open Complex Filter Metric Set Topology QED.Algebra.IBPCert
 open QED.DimReg QED.DimReg.Sector QED.DimReg.ThreeLoop QED.DimReg.LineCont
 open QED.ThreeLoopD QED.ThreeLoopE.SetECert
+open QED.DimReg.TwoLoopSESector (Irr)
 
 namespace QED.ThreeLoopE
 
@@ -214,22 +215,25 @@ private theorem setEMasterI10_eq_d8UnitVal :
   rw [← i10Glued_disk hB]
   exact hz
 
+/-- **I₁₀** is the f3c value at its label, at irrational dimensions near four. -/
+theorem setEMasterI10_eq_f3cNormalized_of_irr {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ} :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) → F3cIsUnitValue f3cI10Active I f3cLRI10 ε →
+      setEMasterI10 ε = f3cNormalized I f3cLRI10 ε := by
+  filter_upwards [setEMasterI10_eq_d8UnitVal,
+    nhdsWithin_le_nhds (Metric.ball_mem_nhds (0 : ℂ) (by norm_num : (0 : ℝ) < 1 / 2))]
+    with ε hE hε hd hv
+  rw [hE]
+  refine (hv.eq_d8UnitVal_of_irr f3cI10Sector f3cI10Active_eval f3cI10Active_pos
+    (fun T ps hp k => ?_) ((abs_re_le_norm ε).trans_lt
+      (by simpa only [Metric.mem_ball, dist_zero_right] using hε)) hd).symm
+  have H := f3cI10Sector_bounds hp k
+  exact ⟨(by norm_num : (-2 : ℤ) ≤ -1).trans H.1, H.2.1, H.2.2.1⟩
+
 /-- **I₁₀** is the f3c value at its label. -/
 theorem setEMasterI10_eq_f3cNormalized {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ}
     (h : ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ), F3cIsUnitValue f3cI10Active I f3cLRI10 ε) :
     setEMasterI10 =ᶠ[𝓝[{z : ℂ | z.im ≠ 0}] 0] f3cNormalized I f3cLRI10 := by
-  have hs : {z : ℂ | z.im ≠ 0} ⊆ {(0 : ℂ)}ᶜ := by
-    intro z hz hz0
-    exact hz (by simpa only [mem_singleton_iff.mp hz0] using zero_im)
-  filter_upwards [h, self_mem_nhdsWithin,
-    setEMasterI10_eq_d8UnitVal.filter_mono (nhdsWithin_mono _ hs),
-    nhdsWithin_le_nhds (Metric.ball_mem_nhds (0 : ℂ) (by norm_num : (0 : ℝ) < 1 / 2))]
-    with ε hv him hE hε
-  rw [hE]
-  refine (hv.eq_d8UnitVal f3cI10Sector f3cI10Active_eval f3cI10Active_pos
-    (fun T ps hp k => ?_) ((abs_re_le_norm ε).trans_lt
-      (by simpa only [Metric.mem_ball, dist_zero_right] using hε)) him).symm
-  have H := f3cI10Sector_bounds hp k
-  exact ⟨(by norm_num : (-2 : ℤ) ≤ -1).trans H.1, H.2.1, H.2.2.1⟩
+  filter_upwards [h, eventually_nonreal_of_irr setEMasterI10_eq_f3cNormalized_of_irr]
+    with ε hv he using he hv
 
 end QED.ThreeLoopE

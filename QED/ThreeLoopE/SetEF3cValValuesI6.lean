@@ -22,17 +22,19 @@ public section
 
 open Complex QED.Algebra.IBPCert QED.DimReg QED.DimReg.Sector QED.DimReg.LineCont
 open QED.DimReg.F3cJet QED.ThreeLoopE.SetECert QED.DimReg.ThreeLoop QED.ThreeLoopD
+open QED.DimReg.TwoLoopSESector (Irr)
 
 namespace QED.ThreeLoopE
 
 /-! ### The six-line values -/
 
 /-- The value of `I₆` for `f3cI6`. -/
-theorem f3cIsLineValue_f3cI6 {ε : ℂ} (him : ε.im ≠ 0) :
+theorem f3cIsLineValue_f3cI6_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
     F3cIsLineValue i6SixLine false f3cI6 f3cLRI6 ε := by
-  obtain ⟨v, hv, he⟩ := f3cVal_exists_lineValue f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI6
+  obtain ⟨v, hv, he⟩ :=
+    f3cVal_exists_lineValue_of_irr f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI6
     f3cLRI6 (by decide +kernel) (by decide +kernel) (fun _ => 1) (by decide +kernel)
-    (fun _ => le_rfl) i6LPWeight 2 (by norm_num) i6SixLine.eventually_integrableOn_line him
+    (fun _ => le_rfl) i6LPWeight 2 (by norm_num) i6SixLine.eventually_integrableOn_line hd
   refine f3cIsLineValue_I6 (v := v) ?_ ?_
   · rw [show i6FacePoly = fun x => i6SixLine.G.eval x from funext fun x => (i6LPPoly_eval x).symm]
     exact hv
@@ -41,12 +43,17 @@ theorem f3cIsLineValue_f3cI6 {ε : ℂ} (him : ε.im ≠ 0) :
       norm_num [Gamma_one]
       exact Or.inl (div_eq_mul_inv _ _).symm)
 
+theorem f3cIsLineValue_f3cI6 {ε : ℂ} (him : ε.im ≠ 0) :
+    F3cIsLineValue i6SixLine false f3cI6 f3cLRI6 ε :=
+  f3cIsLineValue_f3cI6_of_irr (irr_four_sub_two_mul him)
+
 /-- The value of the dotted `I₆` for `f3cI6`. -/
-theorem f3cIsLineValue_f3cI6_dot {ε : ℂ} (him : ε.im ≠ 0) :
+theorem f3cIsLineValue_f3cI6_dot_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
     F3cIsLineValue i6SixLine true f3cI6 f3cDotI6 ε := by
-  obtain ⟨v, hv, he⟩ := f3cVal_exists_lineValue f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cDotI6
+  obtain ⟨v, hv, he⟩ :=
+    f3cVal_exists_lineValue_of_irr f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cDotI6
     f3cDotI6 (by decide +kernel) (by decide +kernel) ![1, 2, 1, 1, 1, 1] (by decide +kernel)
-    (by decide +kernel) i6LPWeight 2 (by norm_num) i6SixLine.eventually_integrableOn_line him
+    (by decide +kernel) i6LPWeight 2 (by norm_num) i6SixLine.eventually_integrableOn_line hd
   refine f3cIsLineValue_dotI6 (v := v) ?_ ?_
   · rw [show i6FacePoly = fun x => i6SixLine.G.eval x from funext fun x => (i6LPPoly_eval x).symm]
     exact hv
@@ -54,6 +61,10 @@ theorem f3cIsLineValue_f3cI6_dot {ε : ℂ} (him : ε.im ≠ 0) :
       simp only [Fin.sum_univ_six, Fin.prod_univ_six]
       norm_num [Gamma_one]
       exact Or.inl (div_eq_mul_inv _ _).symm)
+
+theorem f3cIsLineValue_f3cI6_dot {ε : ℂ} (him : ε.im ≠ 0) :
+    F3cIsLineValue i6SixLine true f3cI6 f3cDotI6 ε :=
+  f3cIsLineValue_f3cI6_dot_of_irr (irr_four_sub_two_mul him)
 
 /-! ### `I₁₇` -/
 
@@ -73,15 +84,19 @@ private theorem unitPoly17 (x : Fin 4 → ℝ) :
   ring
 
 /-- **The unit value of `I₁₇`** for `f3cI6`. -/
-theorem f3cIsUnitValue_I6_I17 {ε : ℂ} (him : ε.im ≠ 0) :
+theorem f3cIsUnitValue_I6_I17_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
     F3cIsUnitValue f3cI17Active f3cI6 f3cLRI17 ε :=
-  f3cIsUnitValue_of_face f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI17
+  f3cIsUnitValue_of_face_of_irr f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI17
     [1, 1, 1, 0, 0, 1, 0, 0, 0] (by decide +kernel) (by decide +kernel)
     [0, 1, 0, 1, 1, 1] (by decide +kernel) unitEmb17
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
     [(0, [0, 0, 0, 1, 1, 1]), (3, [0, -1, 0, -2, -1, -1]), (4, [0, 0, 0, 0, -1, 0]),
      (5, [0, 0, 0, 0, 0, -1]), (11, [0, 1, 0, 1, 1, 1])]
-    (by decide +kernel) (by decide +kernel) unitPoly17 him
+    (by decide +kernel) (by decide +kernel) unitPoly17 hd
+
+theorem f3cIsUnitValue_I6_I17 {ε : ℂ} (him : ε.im ≠ 0) :
+    F3cIsUnitValue f3cI17Active f3cI6 f3cLRI17 ε :=
+  f3cIsUnitValue_I6_I17_of_irr (irr_four_sub_two_mul him)
 
 /-! ### `I₁₄` -/
 
@@ -102,15 +117,19 @@ private theorem unitPoly14 (x : Fin 4 → ℝ) :
   ring
 
 /-- **The unit value of `I₁₄`** for `f3cI6`. -/
-theorem f3cIsUnitValue_I6_I14 {ε : ℂ} (him : ε.im ≠ 0) :
+theorem f3cIsUnitValue_I6_I14_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
     F3cIsUnitValue i14ActivePoly f3cI6 f3cLRI14 ε :=
-  f3cIsUnitValue_of_face f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI14
+  f3cIsUnitValue_of_face_of_irr f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI14
     [1, 1, 0, 0, 0, 1, 0, 1, 0] (by decide +kernel) (by decide +kernel)
     [0, 1, 1, 1, 1, 0] (by decide +kernel) unitEmb14
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
     [(1, [0, -2, -1, -1, -1, 0]), (2, [0, 1, 1, 1, 1, 0]), (5, [0, 1, 0, 1, 1, 0]),
      (6, [0, 0, 0, -1, 0, 0]), (7, [0, 0, 0, 0, -1, 0])]
-    (by decide +kernel) (by decide +kernel) unitPoly14 him
+    (by decide +kernel) (by decide +kernel) unitPoly14 hd
+
+theorem f3cIsUnitValue_I6_I14 {ε : ℂ} (him : ε.im ≠ 0) :
+    F3cIsUnitValue i14ActivePoly f3cI6 f3cLRI14 ε :=
+  f3cIsUnitValue_I6_I14_of_irr (irr_four_sub_two_mul him)
 
 /-! ### `I₁₂` -/
 
@@ -123,15 +142,19 @@ private theorem unitPoly12 (x : Fin 4 → ℝ) :
   rwa [← jetFacePoly_eval, ZPoly.eval_ofN, ZPoly.eval_ofN] at h
 
 /-- **The unit value of `I₁₂`** for `f3cI6`. -/
-theorem f3cIsUnitValue_I6_I12 {ε : ℂ} (him : ε.im ≠ 0) :
+theorem f3cIsUnitValue_I6_I12_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
     F3cIsUnitValue (fun x : Fin 4 → ℝ => (bananaPoly false).eval x) f3cI6 f3cLRI12 ε :=
-  f3cIsUnitValue_of_face f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI12
+  f3cIsUnitValue_of_face_of_irr f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI12
     [0, 1, 0, 1, 0, 1, 0, 1, 0] (by decide +kernel) (by decide +kernel)
     [1, 1, 1, 0, 1, 0] (by decide +kernel) unitEmb12
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
     [(6, [-2, -1, -1, 0, -1, 0]), (9, [0, 0, 1, 0, 0, 0]), (14, [1, 1, 0, 0, 1, 0]),
      (17, [1, 0, 0, 0, 1, 0]), (22, [0, 0, 0, 0, -1, 0])]
-    (by decide +kernel) (by decide +kernel) unitPoly12 him
+    (by decide +kernel) (by decide +kernel) unitPoly12 hd
+
+theorem f3cIsUnitValue_I6_I12 {ε : ℂ} (him : ε.im ≠ 0) :
+    F3cIsUnitValue (fun x : Fin 4 → ℝ => (bananaPoly false).eval x) f3cI6 f3cLRI12 ε :=
+  f3cIsUnitValue_I6_I12_of_irr (irr_four_sub_two_mul him)
 
 /-! ### `I₁₈` -/
 
@@ -150,14 +173,18 @@ private theorem unitPoly18 (x : Fin 3 → ℝ) :
   ring
 
 /-- **The unit value of `I₁₈`** for `f3cI6`. -/
-theorem f3cIsUnitValue_I6_I18 {ε : ℂ} (him : ε.im ≠ 0) :
+theorem f3cIsUnitValue_I6_I18_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
     F3cIsUnitValue tadpoleCubePoly f3cI6 f3cLRI18 ε :=
-  f3cIsUnitValue_of_face f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI18
+  f3cIsUnitValue_of_face_of_irr f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI18
     [0, 0, 0, 1, 0, 1, 0, 1, 0] (by decide +kernel) (by decide +kernel)
     [1, 1, 1, 0, 0, 0] (by decide +kernel) unitEmb18
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
     [(22, [-1, -1, -1, 0, 0, 0]), (24, [0, 0, 1, 0, 0, 0]), (27, [0, 1, 0, 0, 0, 0]),
      (32, [1, 0, 0, 0, 0, 0])]
-    (by decide +kernel) (by decide +kernel) unitPoly18 him
+    (by decide +kernel) (by decide +kernel) unitPoly18 hd
+
+theorem f3cIsUnitValue_I6_I18 {ε : ℂ} (him : ε.im ≠ 0) :
+    F3cIsUnitValue tadpoleCubePoly f3cI6 f3cLRI18 ε :=
+  f3cIsUnitValue_I6_I18_of_irr (irr_four_sub_two_mul him)
 
 end QED.ThreeLoopE

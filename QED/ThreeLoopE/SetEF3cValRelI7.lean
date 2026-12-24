@@ -107,9 +107,9 @@ private theorem reduction {d : ℂ} (hd : Irr d) (hq : Poly.eval d f3cRelI7Den �
     (f3cI7_symHoldsAt hd)
 
 /-- **The certificate relation of `I₇`** for the values `f3cI7`, at one `ε`. -/
-theorem f3cRelI7At_f3cI7 {ε : ℂ} (him : ε.im ≠ 0)
+theorem f3cRelI7At_f3cI7_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε))
     (hq : Poly.eval (4 - 2 * ε) f3cRelI7Den ≠ 0) : F3cRelI7At f3cI7 ε := by
-  have h := reduction (irr_four_sub_two_mul him) hq
+  have h := reduction hd hq
   simp only [f3cRelI7Target, f3cRelI7Target_0, f3cRelI7Masters,
     List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Poly.eval_cons, Poly.eval_nil,
     mul_zero, add_zero] at h
@@ -122,6 +122,10 @@ theorem f3cRelI7At_f3cI7 {ε : ℂ} (him : ε.im ≠ 0)
   simp only [f3cRelI7Den, Poly.eval_cons, Poly.eval_nil, mul_zero, add_zero] at h' ⊢
   push_cast at h' ⊢
   linear_combination ((3 * ε - 1) * (4 * ε - 1)^2 * (1536 * ε - 768)) * h'
+
+theorem f3cRelI7At_f3cI7 {ε : ℂ} (him : ε.im ≠ 0)
+    (hq : Poly.eval (4 - 2 * ε) f3cRelI7Den ≠ 0) : F3cRelI7At f3cI7 ε :=
+  f3cRelI7At_f3cI7_of_irr (irr_four_sub_two_mul him) hq
 
 /-- **The certificate relation of `I₇`** for the values `f3cI7`, at nonreal `ε` near `0`. -/
 theorem eventually_f3cRelI7At :

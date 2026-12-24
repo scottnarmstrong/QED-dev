@@ -70,6 +70,32 @@ theorem lineFace_linear_witness {N M : ℕ} {G : NPoly} {q : List ℤ}
   · exact h
 
 /-- The value at a label with positive powers on the six lines. -/
+theorem f3cVal_exists_lineValue_of_irr (A : JetFamily 6 9) (T : List (List ℤ × List ℤ))
+    (hLp : A.F.Lp = 4) {G : NPoly} (hG : A.F.S.G = G) (n p : List ℤ) (hn : ∑ b, toVec 9 n b = n.sum)
+    (hp : f3cPartner T (toVec 9 n) = toVec 9 p ∧ ∀ b, 0 ≤ toVec 9 p b)
+    (q : Fin 6 → ℤ) (hq : ∀ i, toVec 9 p (A.g i) = q i) (hq1 : ∀ i, 1 ≤ q i)
+    (w : Fin 6 → ℕ) (h : ℕ) (hh : 0 < h)
+    (hbase : ∀ (c : Fin 6 → ℝ) (s : ℝ), ∀ᶠ l in atRe, IntegrableOn
+      (fun x => (∏ i, x i ^ (c i + (w i : ℝ) * l.re - 1)) * G.eval x ^ (-(s + h * l.re)))
+      (posOrthant 6)) {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
+    ∃ v, IsLPLineValue (fun x => G.eval x) w h q (4 - 2 * ε) v ∧
+      (-1) ^ n.sum * f3cVal A T (toVec 9 n) (4 - 2 * ε) =
+        Gamma ((4 - 2 * ε) / 2) * (Gamma (2 * (4 - 2 * ε) - ∑ i, (q i : ℂ)))⁻¹ *
+          (∏ i, (Gamma (q i : ℂ))⁻¹) * v := by
+  have he (x : Fin 6 → ℝ) : mellinZeroExtend (Function.Embedding.refl (Fin 6)) x = x :=
+    funext fun i => mellinZeroExtend_apply (Function.Embedding.refl (Fin 6)) x i
+  have hr (j : Fin 6) : j ∈ Set.range (Function.Embedding.refl (Fin 6)) := ⟨j, rfl⟩
+  obtain ⟨v, hv, hval⟩ := lineFamily_exists_isLPLineValue_face A.F hG q
+    (fun i => by have := hq1 i; omega) hd (Function.Embedding.refl _)
+    (fun j => ⟨fun _ => by have := hq1 j; omega, fun _ => hr j⟩)
+    (fun x hx => by rw [he, ← hG]; exact A.F.pos x hx) (fun j hj => absurd (hr j) hj) w h hh
+    (by simpa only [he] using hbase)
+  refine ⟨v, by simpa only [he] using show IsLPLineValue _ w h q _ v from hv, ?_⟩
+  rw [← hn, f3cVal_of_nonneg hp.1 hp.2,
+    show toVec 9 p ∘ A.g = q from funext hq, hval, LineFamily.activeFactor, hLp]
+  simp only [fun i => max_eq_right (hq1 i)]
+  rw [show ((4 : ℕ) : ℂ) * (4 - 2 * ε) / 2 = 2 * (4 - 2 * ε) by push_cast; ring]
+
 theorem f3cVal_exists_lineValue (A : JetFamily 6 9) (T : List (List ℤ × List ℤ))
     (hLp : A.F.Lp = 4) {G : NPoly} (hG : A.F.S.G = G) (n p : List ℤ) (hn : ∑ b, toVec 9 n b = n.sum)
     (hp : f3cPartner T (toVec 9 n) = toVec 9 p ∧ ∀ b, 0 ≤ toVec 9 p b)
@@ -81,24 +107,13 @@ theorem f3cVal_exists_lineValue (A : JetFamily 6 9) (T : List (List ℤ × List 
     ∃ v, IsLPLineValue (fun x => G.eval x) w h q (4 - 2 * ε) v ∧
       (-1) ^ n.sum * f3cVal A T (toVec 9 n) (4 - 2 * ε) =
         Gamma ((4 - 2 * ε) / 2) * (Gamma (2 * (4 - 2 * ε) - ∑ i, (q i : ℂ)))⁻¹ *
-          (∏ i, (Gamma (q i : ℂ))⁻¹) * v := by
-  have he (x : Fin 6 → ℝ) : mellinZeroExtend (Function.Embedding.refl (Fin 6)) x = x :=
-    funext fun i => mellinZeroExtend_apply (Function.Embedding.refl (Fin 6)) x i
-  have hr (j : Fin 6) : j ∈ Set.range (Function.Embedding.refl (Fin 6)) := ⟨j, rfl⟩
-  obtain ⟨v, hv, hval⟩ := lineFamily_exists_isLPLineValue_face A.F hG q
-    (fun i => by have := hq1 i; omega) (irr_four_sub_two_mul him) (Function.Embedding.refl _)
-    (fun j => ⟨fun _ => by have := hq1 j; omega, fun _ => hr j⟩)
-    (fun x hx => by rw [he, ← hG]; exact A.F.pos x hx) (fun j hj => absurd (hr j) hj) w h hh
-    (by simpa only [he] using hbase)
-  refine ⟨v, by simpa only [he] using show IsLPLineValue _ w h q _ v from hv, ?_⟩
-  rw [← hn, f3cVal_of_nonneg hp.1 hp.2,
-    show toVec 9 p ∘ A.g = q from funext hq, hval, LineFamily.activeFactor, hLp]
-  simp only [fun i => max_eq_right (hq1 i)]
-  rw [show ((4 : ℕ) : ℂ) * (4 - 2 * ε) / 2 = 2 * (4 - 2 * ε) by push_cast; ring]
+          (∏ i, (Gamma (q i : ℂ))⁻¹) * v :=
+  f3cVal_exists_lineValue_of_irr A T hLp hG n p hn hp q hq hq1 w h hh hbase
+    (irr_four_sub_two_mul him)
 
 /-- **A unit value from a face of the six lines.** The label `n` has the representative `p`, with
 powers `q` on the six lines, `g` lists the lines present and `B` certifies the convergence. -/
-theorem f3cIsUnitValue_of_face {M : ℕ} (A : JetFamily 6 9) (T : List (List ℤ × List ℤ))
+theorem f3cIsUnitValue_of_face_of_irr {M : ℕ} (A : JetFamily 6 9) (T : List (List ℤ × List ℤ))
     (hLp : A.F.Lp = 4) {G : NPoly} (hG : A.F.S.G = G) (n p : List ℤ) (hn : ∑ b, toVec 9 n b = n.sum)
     (hp : f3cPartner T (toVec 9 n) = toVec 9 p ∧ ∀ b, 0 ≤ toVec 9 p b)
     (q : List ℤ) (hq : ∀ i, toVec 9 p (A.g i) = toVec 6 q i) (g : Fin M ↪ Fin 6)
@@ -107,7 +122,7 @@ theorem f3cIsUnitValue_of_face {M : ℕ} (A : JetFamily 6 9) (T : List (List ℤ
     (hsum : ∑ i, toVec 6 q i = M) (B : List (ℕ × List ℤ))
     (hB : lineFaceBasisOk 6 G (lineFaceActive 6 q) B = true)
     (hlin : lineFaceHasLinearTerms 6 G q = true) {P : (Fin M → ℝ) → ℝ}
-    (hP : ∀ x, G.eval (mellinZeroExtend g x) = P x) {ε : ℂ} (him : ε.im ≠ 0) :
+    (hP : ∀ x, G.eval (mellinZeroExtend g x) = P x) {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
     F3cIsUnitValue P (f3cVal A T) n ε := by
   have hact (i : Fin 6) : i.val ∈ lineFaceActive 6 q ↔ i ∈ Set.range g := by
     rw [ha]
@@ -124,7 +139,7 @@ theorem f3cIsUnitValue_of_face {M : ℕ} (A : JetFamily 6 9) (T : List (List ℤ
       (fun x hx => mellinZeroExtend_nonneg g fun i => (mem_posOrthant.1 hx i).le)
       (fun x i => mellinZeroExtend_apply g x i) c s
   obtain ⟨v, hv, hval⟩ := lineFamily_exists_isLPLineValue_face A.F hG (toVec 6 q) h1.2.1
-    (irr_four_sub_two_mul him) g ha (lineFaceBasis_eval_pos hB g hact)
+    hd g ha (lineFaceBasis_eval_pos hB g hact)
     (lineFace_linear_witness hlin g ha) w _ (lineFaceBasisDim_pos hB) hbase
   rw [show toVec 6 q ∘ g = fun _ => 1 from funext h1.1] at hv
   simp only [hP] at hv hbase
@@ -136,5 +151,19 @@ theorem f3cIsUnitValue_of_face {M : ℕ} (A : JetFamily 6 9) (T : List (List ℤ
   simp only [h1.2.2, Int.cast_one, Gamma_one, inv_one, Finset.prod_const_one, mul_one]
   rw [show ((4 : ℕ) : ℂ) * (4 - 2 * ε) / 2 = 2 * (4 - 2 * ε) by push_cast; ring,
     div_eq_mul_inv (Gamma _)]
+
+theorem f3cIsUnitValue_of_face {M : ℕ} (A : JetFamily 6 9) (T : List (List ℤ × List ℤ))
+    (hLp : A.F.Lp = 4) {G : NPoly} (hG : A.F.S.G = G) (n p : List ℤ) (hn : ∑ b, toVec 9 n b = n.sum)
+    (hp : f3cPartner T (toVec 9 n) = toVec 9 p ∧ ∀ b, 0 ≤ toVec 9 p b)
+    (q : List ℤ) (hq : ∀ i, toVec 9 p (A.g i) = toVec 6 q i) (g : Fin M ↪ Fin 6)
+    (ha : ∀ j, j ∈ Set.range g ↔ 0 < toVec 6 q j)
+    (h1 : (∀ i, toVec 6 q (g i) = 1) ∧ (∀ i, 0 ≤ toVec 6 q i) ∧ ∀ i, max 1 (toVec 6 q i) = 1)
+    (hsum : ∑ i, toVec 6 q i = M) (B : List (ℕ × List ℤ))
+    (hB : lineFaceBasisOk 6 G (lineFaceActive 6 q) B = true)
+    (hlin : lineFaceHasLinearTerms 6 G q = true) {P : (Fin M → ℝ) → ℝ}
+    (hP : ∀ x, G.eval (mellinZeroExtend g x) = P x) {ε : ℂ} (him : ε.im ≠ 0) :
+    F3cIsUnitValue P (f3cVal A T) n ε :=
+  f3cIsUnitValue_of_face_of_irr A T hLp hG n p hn hp q hq g ha h1 hsum B hB hlin hP
+    (irr_four_sub_two_mul him)
 
 end QED.ThreeLoopE
