@@ -151,7 +151,8 @@ theorem gPhi_comp (A C : Fin 3 → Fin 3 → ℤ) (P : MvPolynomial (Fin 10) ℤ
     simp [gTen, gPhi_gSv, gPhi_gCv, gPhi_d, pMul]
   rw [← h]; rfl
 
-private theorem weight_X (w : Fin 10 → ℕ) (x : Fin 10) : LeWt w (w x) (X x) ∧ GeWt w (w x) (X x) := by
+private theorem weight_X (w : Fin 10 → ℕ) (x : Fin 10) :
+    LeWt w (w x) (X x) ∧ GeWt w (w x) (X x) := by
   classical
   refine ⟨leWt_X x, fun m hm => ?_⟩
   rw [mem_support_iff, coeff_X] at hm

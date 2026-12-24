@@ -13,9 +13,9 @@ import Mathlib.Tactic.FinCases
 /-!
 # The facts about the numerator of f3d
 
-`dNum` is the Gaussian mean of an integrand (`dNum_eq_gE`), and the mean preserves the weights of the
-loop momenta. The kernel checks on the integrand therefore give the eleven degree bounds `dFacts`
-for `dNum` (`dNum_facts`) and the bound `6` for the number of covariances (`dNum_cDeg`).
+`dNum` is the Gaussian mean of an integrand (`dNum_eq_gE`), and the mean preserves the weights of
+the loop momenta. The kernel checks on the integrand therefore give the eleven degree bounds
+`dFacts` for `dNum` (`dNum_facts`) and the bound `6` for the number of covariances (`dNum_cDeg`).
 -/
 
 public section
