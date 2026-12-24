@@ -233,7 +233,7 @@ so the largest weight-4 sums must be cut. Total kernel time, extrapolated: sever
 for either route. The ranges overlap; size alone does not decide.
 
 **Approved (author, 2026-12-24): only the first Lean step**, the swap rule and the instance
-S2 = −2 ζ(2)ζ(3), in two packets capped at 3,000 lines together (estimated 1,600–2,900; the lemma on
+S2 = −2 ζ(2)ζ(3), in two packets capped at 3,000 lines together, raised by the author to 4,200 the same day (estimated 1,600–2,900; the lemma on
 expansions of words is the uncertain part). It tests whether the finite-part theory is affordable: if the
 hypotheses follow from one general lemma on words, take the old route; if each letter or face needs its
 own argument, reconsider the new one. It covers S1 and S2 only, not the change of cut. **The full proof of
