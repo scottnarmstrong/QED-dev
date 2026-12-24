@@ -42,7 +42,8 @@ theorem pvWords_of_mem (hd : d ∉ S) (hw : ∀ i ∈ w, i ∈ S) (y : ℝ) :
 theorem PvLetters.pvWords_hasDerivAt {U : Set ℝ}
     (h : PvLetters c c' g (fun y => -c d y) (fun y => -c' d y) U S) (h0 : 0 ∈ S) (hd : d ∉ S)
     (hw : PvShape d S w) (hg : d ∈ w → ∀ i ∈ S, ∀ y ∈ U,
-      g d i y = pvGap c c' (fun y => -c d y) (fun y => -c' d y) i y) (hy : y ∈ U) : HasDerivAt (pvWords c d w)
+      g d i y = pvGap c c' (fun y => -c d y) (fun y => -c' d y) i y) (hy : y ∈ U) :
+      HasDerivAt (pvWords c d w)
       (mwordVar (fun i j => g i j y) 0 (pvWords c d · y) w) y := by
   have hJ (w : List ℕ) (hw : ∀ i ∈ w, i ∈ S) : HasDerivAt (fun y => mwordInf (w.map (c · y)))
       (mwordVar (fun i j => g i j y) 0 (fun u => mwordInf (u.map (c · y))) w) y := by
@@ -75,7 +76,8 @@ theorem PvLetters.pvWords_hasDerivAt {U : Set ℝ}
     simp only [neg_neg] at h1
     refine (h1.congr_of_eventuallyEq ((e [i]).trans (.of_forall fun z => by simp [pvCorr]))
       ).congr_deriv ?_
-    simp [mwordVar, mwordGapSum, hg (by simp) i hi y hy, e', pvCorr, pvWords_of_mem hd (w := [i]) (by simpa)]
+    simp [mwordVar, mwordGapSum, hg (by simp) i hi y hy, e', pvCorr,
+      pvWords_of_mem hd (w := [i]) (by simpa)]
   | [i, j], _, hv =>
     have hi : i ∈ S := hv i (by simp)
     have hj : j ∈ S := hv j (by simp)
@@ -156,7 +158,8 @@ theorem pvWords_fib {T : MwordTable} {B s : ℝ} {R Λ : ℕ → ℝ} (hb : 0 < 
   have hn (y : ℝ) (hy : y ∈ Ioo b B) : 0 < -c d y :=
     neg_pos.2 (hq y ▸ div_neg_of_pos_of_neg (hq0 y ⟨hy.1.le, hy.2⟩) (sub_neg.2 hy.1))
   refine h.fib_eq_of h₀ hb hT (hl.mono fun y hy => (h1 y hy).1) (H := pvWords c d) (P := PvOk T d)
-    (fun w hw => ⟨hw.1, fun u hu => hw.sublist hu⟩) (fun y _ => by simp [pvWords]) (fun w hw => ?_) (fun w hw y hy => ?_) _
+    (fun w hw => ⟨hw.1, fun u hu => hw.sublist hu⟩) (fun y _ => by simp [pvWords])
+    (fun w hw => ?_) (fun w hw y hy => ?_) _
     (fun m _ w h2 hw => hl.mono fun y hy => (ite_eq_right fun h => h.2.not_gt
       (h₀.pos d hd0 hdT y hy)).trans ((h1 y hy).2 m w h2 hw.1 hw.2.1)) w le_rfl hw y hy
   all_goals
@@ -166,7 +169,8 @@ theorem pvWords_fib {T : MwordTable} {B s : ℝ} {R Λ : ℕ → ℝ} (hb : 0 < 
       | a :: v, hw =>
         have hv : ∀ i ∈ v, i ≠ d := fun i hi e => hw.2.2.1 (e ▸ hi)
         by_cases e : a = d
-        · exact .inr ⟨v, e ▸ rfl, Nat.le_of_lt_succ (hw.2.2.2 (by simp [e])), by simp +contextual [hv]⟩
+        · exact .inr ⟨v, e ▸ rfl, Nat.le_of_lt_succ (hw.2.2.2 (by simp [e])),
+            by simp +contextual [hv]⟩
         · exact .inl (by simp +contextual [e, hv])
     have hi (i) (hi : i ∈ 0 :: w.filter (· ≠ d)) : i ∈ w ++ [0] ∧ i ≠ d ∧ i < T.lead.length := by
       rcases List.mem_cons.1 hi with rfl | hi

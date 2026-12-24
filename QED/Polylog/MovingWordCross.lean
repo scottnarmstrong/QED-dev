@@ -480,7 +480,8 @@ theorem mwordInf_match (h : MwordCross T b B c c' K G) (hb : b < B) {w : List �
 
 /-- **Fibration across the root `b`** for functions `H` of a word with the derivative rule of the
 words at infinity, on a class `P` of words that contains the subwords. -/
-theorem _root_.QED.Polylog.MwordBehind.fib_eq_of (h : MwordBehind T b B c c' K G) (h₀ : MwordFamily T B₀ s c c' K₀ Λ)
+theorem _root_.QED.Polylog.MwordBehind.fib_eq_of (h : MwordBehind T b B c c' K G)
+    (h₀ : MwordFamily T B₀ s c c' K₀ Λ)
     (hB₀ : 0 < B₀) (hT : T.ok = true) (hG : ∀ᶠ y in 𝓝[<] b, Mult (G · y)) {H : List ℕ → ℝ → ℝ}
     {P : List ℕ → Prop} (hP : ∀ w, P w → (∀ i ∈ w, i < T.lead.length) ∧ ∀ u, u.Sublist w → P u)
     (h1 : ∀ y ∈ Ioo b B, H [] y = 1) (hm : ∀ w, P w → MwordMatch b (H w))

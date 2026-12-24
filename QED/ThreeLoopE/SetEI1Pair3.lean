@@ -100,7 +100,8 @@ theorem p3_fib (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu :
   · sl_unfold [p3Rat]; field_simp; ring
   · sl_unfold [p3Rat]; positivity
   · simp only [p3Tab, List.length_cons, List.length_nil] at hi
-    interval_cases i <;> first | exact absurd rfl h5 | (sl_unfold [p3Rat]; constructor <;> positivity)
+    interval_cases i <;> first | exact absurd rfl h5 |
+      (sl_unfold [p3Rat]; constructor <;> positivity)
   · obtain ⟨Δ, hΔ⟩ : ∃ Δ, Δ = h * (h + D) + y * -((D + k) * k) := ⟨_, rfl⟩
     have h1 : Δ ≠ 0 := fun h => hyb (by rw [eq_div_iff (by positivity)]; linarith)
     have h2 : (y + -(h * (h + D) / ((D + k) * k)))⁻¹ = -((D + k) * k) / Δ := by
@@ -113,7 +114,8 @@ theorem p3_fib (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu :
   · simp only [p3Tab, List.length_cons, List.length_nil] at hi
     interval_cases i <;> sl_unfold [p3Tab, p3Lim] <;> positivity
   · simp only [p3Tab, List.length_cons, List.length_nil] at hi
-    interval_cases i <;> sl_unfold [p3Tab, p3Rat, p3Lim] <;> refine ⟨by positivity, by norm_num, ?_⟩ <;>
+    interval_cases i <;> sl_unfold [p3Tab, p3Rat, p3Lim] <;>
+      refine ⟨by positivity, by norm_num, ?_⟩ <;>
       first | trivial | field_simp
   · rw [e]; field_simp; ring
 
@@ -185,7 +187,8 @@ theorem p3_words (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu
 /-- **The pair `i = 3`.** The `t` integral of `-y₂ T(12,10;3) / (2 δ β²)` in the chart is a sum of
 words in `u` on both sides of the zero of the leading coefficient of `δ`; behind it the integral is
 a principal value, and no `π ^ 2` occurs. -/
-theorem p3_value (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hD : D ≠ 0) (hu : 0 < u)
+theorem p3_value (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hD : D ≠ 0)
+    (hu : 0 < u)
     (hd : h * (h + D) - u * (D + k) * k ≠ 0) :
     HasPVFP (fun t => let y := i1UChart (h / (D + k)) ((h + D) / k) t u;
       t * -(t * (1 + t) ^ 2 * (y 2 / (2 * (i1J3Alpha y - i1J3Beta y)) *

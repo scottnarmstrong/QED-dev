@@ -192,7 +192,8 @@ theorem dilog_inf {c : ℝ} (hc : 0 < c) : dilogI (1 - c) = -mwordInf [1, c] := 
     (fun t ht => by
       rw [hX ht, log_div (by positivity) (by positivity), log_mul hc.ne' (by positivity),
         lk_log hc ht, show t + 1 = t / 1 + 1 by simp, lk_log one_pos ht]; simp; ring)
-    (by simpa [Function.comp_def] using mwordReg_of_hasDerivAt (((i1J3_hasDerivAt_dilogI (x := (1 - c) * (0 + 1)⁻¹)
+    (by simpa [Function.comp_def] using mwordReg_of_hasDerivAt (((
+          i1J3_hasDerivAt_dilogI (x := (1 - c) * (0 + 1)⁻¹)
       (by simpa using hc.ne')).comp 0 ((((hasDerivAt_id (0 : ℝ)).add_const 1).inv
         (by simp)).const_mul (1 - c))))) ht
   have r (w : List ℝ) (hw : ∀ x ∈ w, 0 ≤ x) := mword_reg_atTop hw
@@ -200,7 +201,8 @@ theorem dilog_inf {c : ℝ} (hc : 0 < c) : dilogI (1 - c) = -mwordInf [1, c] := 
     (r [1, 1] (by simp))).add (mwordReg_const atTop (dilogI (1 - c)))
   have h2 : Tendsto (fun t : ℝ => dilogI ((1 - c) * (t + 1)⁻¹)) atTop (𝓝 0) := by
     simpa [dilogI_zero, Function.comp_def] using (i1J3_continuous_dilogI.tendsto _).comp
-      ((tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_right _ 1 tendsto_id)).const_mul (1 - c))
+      ((tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_right _ 1 tendsto_id)).const_mul
+        (1 - c))
   have h3 := (h1.congr ((eventually_gt_atTop 0).mono fun t ht => ?_)).eq_of_tendsto_atTop h2
   · rw [mwordInf_c1, mwordInf_c11] at h3; linarith
   · rw [key ht]; simp; ring

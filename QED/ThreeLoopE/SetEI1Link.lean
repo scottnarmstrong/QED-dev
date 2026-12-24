@@ -427,7 +427,8 @@ theorem lk_principalValue (hs : 0 < s) (hg : 0 < g) (hu : 0 < u)
     exact congrArg List.sum (List.map_congr_left fun q _ => by ring)
   · have h0 : t + lkTd u (s * g ^ 2) (2 * g + 1) (g ^ 2) ≠ 0 := fun h => hne (by
       rw [← abs_neg, ← eq_neg_of_add_eq_zero_left h, abs_of_pos ht])
-    rw [e1, e2, lkK, lk_pf hu hh hD.ne' (by positivity) (by positivity) hk hd' ht h0, lk_term hu hh hD hk (fun h => hb (by
+    rw [e1, e2, lkK, lk_pf hu hh hD.ne' (by positivity) (by positivity) hk hd' ht h0,
+      lk_term hu hh hD hk (fun h => hb (by
       rw [hG] at h; linarith)) ht]
     ring
 
