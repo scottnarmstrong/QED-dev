@@ -23,9 +23,8 @@ def atE (j a : ℕ) : Ex :=
     [c 2 * v 0, v 1, c 2 * v 2, v 3, v 6, v 7].getD a (v 10)
 
 /-- A numerator of the data as an expression. -/
-def numE (j : ℕ) : List (List ℤ × List (ℕ × ℕ)) → Ex
-  | [] => c 0
-  | m :: l => xPoly m.1 * m.2.foldr (fun p e => pw (atE j p.1) p.2 * e) (c 1) + numE j l
+def numE (j : ℕ) (l : List (List ℤ × List (ℕ × ℕ))) : Ex :=
+  bal 10 (l.map fun m => xPoly m.1 * m.2.foldr (fun p e => pw (atE j p.1) p.2 * e) (c 1))
 
 /-- The number of the pair, the pair and the shells of the term `k`. -/
 def kd (k : ℕ) : ℕ × (Bool × Bool) × Bool × Bool :=

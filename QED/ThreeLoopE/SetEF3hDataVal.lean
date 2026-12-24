@@ -84,10 +84,15 @@ def yMC (δ : Ex) (i j : ℕ) : Ex :=
     (if 2 * i + j ≤ 1 then c 2 * δ * yM i (j + 1) else c 0) +
     if 2 * i + j = 0 then δ * δ * yM i (j + 2) else c 0
 
+/-- A balanced sum, for short merges in the kernel. -/
+def bal : ℕ → List Ex → Ex
+  | 0, l => l.foldr (· + ·) (c 0)
+  | n + 1, l => bal n (l.take (l.length / 2)) + bal n (l.drop (l.length / 2))
+
 /-- `xNum` with these means. -/
 def yNum (s t p q : Bool) : Ex :=
   match s, t with
-  | true, true => c 2 * xUv .one p q yM
+  | true, true => if p && q then c 2 * bal 10 (fhTabN.map fun t => xEv false yM [t]) else c 0
   | false, true => c (-2) * (xUv .a p q yM + xD true q p yM)
   | true, false => c (-2) * (xUv .b p q yM + xD false p q yM)
   | false, false => c 2 * xUv .ab p q yM - xUv .one p q (yMC (v 6 + v 7)) +
@@ -194,13 +199,34 @@ theorem val_xD (s p q : Bool) (M : ℕ → ℕ → Ex) : (xD s p q M).val z =
     simp [-mul_eq_mul_left_iff, -mul_eq_mul_right_iff, xD, fhNumD, fhG, fhOs,
       bv, zP, FHPt.swap] <;> ring
 
+omit [CharZero K] in
 theorem fhNumUv_smul (S : FHUv) (p q : Bool) (d a : K) (v : FHPt K) (M : ℕ → ℕ → K) :
     fhNumUv S p q d v (fun i j => a * M i j) = a * fhNumUv S p q d v M := by
   cases S <;> cases p <;> cases q <;> simp only [fhNumUv, fhEv_smul] <;> ring
 
+omit [CharZero K] in
 theorem fhNumD_smul (q : Bool) (d a : K) (v : FHPt K) (M : ℕ → ℕ → K) :
     fhNumD q d v (fun i j => a * M i j) = a * fhNumD q d v M := by
   simp only [fhNumD]; ring
+
+omit [CharZero K] in
+theorem val_bal : ∀ n l, (bal n l).val z = (l.map (Ex.val z)).sum
+  | 0, l => by induction l with
+    | nil => simp [bal]
+    | cons a l ih => simpa [bal] using ih
+  | n + 1, l => by
+    rw [bal, val_add, val_bal n, val_bal n, ← List.sum_append, ← List.map_append,
+      List.take_append_drop]
+
+theorem val_one : (bal 10 (fhTabN.map fun t => xEv false yM [t])).val z =
+    fhNumUv .one true true (z 9) (zP z) (zM z) := by
+  rw [val_bal, List.map_map, fhNumUv]
+  simp only [fhEv]
+  induction fhTabN with
+  | nil => rfl
+  | cons t l ih =>
+    rw [List.map_cons, List.sum_cons, ih, LinComb.eval_cons, Function.comp_apply, val_xEv, val_yM]
+    simp [fhEv]
 
 /-- **The values of the numerators.** -/
 theorem val_yNum (s t p q : Bool) : (yNum s t p q).val z =
@@ -216,9 +242,11 @@ theorem val_yNum (s t p q : Bool) : (yNum s t p q).val z =
     | false, false => fhNumUv .ab p q d v M - fhNumUv .one p q d v (fhMomC (z 6 + z 7) M) +
         fhNumUv .a p q d v (fhMomC (z 7) M) + fhNumUv .b p q d v (fhMomC (z 6) M) -
         fhNumUv .ab p q d v (fhMomC 0 M) + D (fhMomC (z 6) M) + E (fhMomC (z 7) M) := by
-  cases s <;> cases t <;> simp only [yNum, val_add, val_sub, val_mul, val_c, val_xUv, val_xD,
-    val_yM, val_yMC, fhNumUv_smul, fhNumD_smul, val_v, ite_true, Bool.false_eq_true, ite_false] <;>
-    push_cast <;> split_ifs <;> ring
+  rcases s with _ | _ <;> rcases t with _ | _
+  on_goal 4 => cases p <;> cases q <;> simp [yNum, val_one, fhNumUv]
+  all_goals simp only [yNum, val_add, val_sub, val_mul, val_c, val_xUv, val_xD,
+    val_yM, val_yMC, fhNumUv_smul, fhNumD_smul, val_v, ite_true, Bool.false_eq_true, ite_false]
+  all_goals push_cast; (try split_ifs) <;> ring
 
 end Val
 
