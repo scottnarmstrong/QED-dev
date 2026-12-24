@@ -167,6 +167,17 @@ theorem densThree_gaussMom {n : ℕ} (f : Fin 10) {ext : (Fin n → ℝ) → Fin
   simp only [densThree, gInsPow_gaussMom f _ hα, mul_left_comm _ ((Real.pi : ℂ) ^ 6),
     List.sum_map_mul_left]
 
+/-- **The Schwinger form of the contour integral at unit mass**, for the family `f`. -/
+def SchwingerForm (P₀ : Params) (f : Fin 10) {n : ℕ} (ph : Finset (Fin n)) (S : Set (Fin n → ℝ))
+    (ext : (Fin n → ℝ) → Fin 9 → ℝ) (w : (Fin n → ℝ) → ℂ) (sg : List ℤ → ℂ)
+    (kk : List ℤ → Fin 9 → ℕ) : Prop :=
+  ∀ mγ Λ : ℝ, 0 < mγ → mγ < Λ → mγ < 2 * P₀.m → ∀ β, ShiftThree (mγ / P₀.m) β →
+    ∀ (R : (Fin 3 → Fin 4 → ℝ) → ℂ) (v : ℂ),
+      (∀ ℓ, (∀ i, seTraceDen f (cx (ℓ 0)) (cx (ℓ 1)) (cx (ℓ 2)) i ≠ 0) →
+        R ℓ = unitThree f (mγ / P₀.m) (Λ / P₀.m) ℓ) → ContourValue β R v →
+      v = I ^ 3 * ∫ α in S, (setERegulator ph P₀.m (mγ, Λ) α : ℂ) *
+        densThree f ext w sg kk (gaussMom f) α
+
 /-- **What is still assumed about the family `f`**, for a parametrization `ext` of the nine
 parameters on the set `S`, with photon parameters `ph`, weight `w`, signs `sg` and powers `kk`. -/
 structure SetEThreeOpen (P₀ : Params) (f : Fin 10) {n : ℕ} (ph : Finset (Fin n))
@@ -181,12 +192,7 @@ structure SetEThreeOpen (P₀ : Params) (f : Fin 10) {n : ℕ} (ph : Finset (Fin
       ∃ β, ShiftThree (mγ / P₀.m) β ∧ ∃ v, PauliValue P₀.m
         (fun ε => famDiag { P with ε := ε } Φ D f) β (projThree (ctParamsLevel P Φ D 0) f) v
   /-- The Schwinger form of the contour integral at unit mass. -/
-  schwinger : ∀ mγ Λ : ℝ, 0 < mγ → mγ < Λ → mγ < 2 * P₀.m → ∀ β, ShiftThree (mγ / P₀.m) β →
-    ∀ (R : (Fin 3 → Fin 4 → ℝ) → ℂ) (v : ℂ),
-      (∀ ℓ, (∀ i, seTraceDen f (cx (ℓ 0)) (cx (ℓ 1)) (cx (ℓ 2)) i ≠ 0) →
-        R ℓ = unitThree f (mγ / P₀.m) (Λ / P₀.m) ℓ) → ContourValue β R v →
-      v = I ^ 3 * ∫ α in S, (setERegulator ph P₀.m (mγ, Λ) α : ℂ) *
-        densThree f ext w sg kk (gaussMom f) α
+  schwinger : SchwingerForm P₀ f ph S ext w sg kk
 
 theorem contourValue_mul {L : ℕ} {β : Fin L → ℝ} {R : (Fin L → Fin 4 → ℝ) → ℂ} {v : ℂ}
     (h : ContourValue β R v) (z : ℂ) : ContourValue β (fun k => z * R k) (z * v) := by
