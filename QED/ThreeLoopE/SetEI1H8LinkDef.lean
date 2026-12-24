@@ -7,7 +7,7 @@ module
 
 
 public import QED.ThreeLoopE.SetEI1H8Word
-public import QED.Polylog.MovingWordPackedList
+public import QED.Polylog.MovingWordPackedTable
 
 /-!
 # The kernel check from the tables of the `u` step to packed sums

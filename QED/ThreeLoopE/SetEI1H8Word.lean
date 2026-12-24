@@ -56,8 +56,8 @@ def enc (o i : ℕ) : ℕ := 1024 + 16 * o + i
 /-- The letter `(U i - U o) / (U i - U a)`. -/
 def encQ (o a i : ℕ) : ℕ := 4096 + 256 * a + 16 * o + i
 
-/-- The letter in a power of a logarithm. -/
-def mark (n : ℕ) : ℕ := bif Nat.blt n 512 then n + 512 else n
+/-- The letter in a power of a logarithm; the letter `one` stays, since its logarithm is `0`. -/
+def mark (one n : ℕ) : ℕ := bif Nat.blt n 512 && !Nat.beq n one then n + 512 else n
 
 /-- Values of all numbers. -/
 noncomputable def ext (Λ U : ℕ → ℝ) (n : ℕ) : ℝ :=
@@ -81,12 +81,12 @@ theorem ext_encQ (ho : o < 16) (hi : i < 16) :
   rw [ext, encQ, h1, h2, h3]
   split_ifs <;> first | omega | rfl
 
-theorem ext_mark (n : ℕ) : ext Λ U (mark n) = ext Λ U n := by
+theorem ext_mark (n : ℕ) : ext Λ U (mark one n) = ext Λ U n := by
   rw [mark]
-  cases h : Nat.blt n 512 with
+  cases h : Nat.blt n 512 && !Nat.beq n one with
   | false => rfl
   | true =>
-    have h' : n < 512 := by simpa using h
+    have h' : n < 512 := by simpa using (Bool.and_eq_true_iff.1 h).1
     rw [Bool.cond_true, ext, ext, ite_eq_right (by omega), ite_eq_left (by omega),
       ite_eq_left h', Nat.add_sub_cancel]
 
@@ -96,7 +96,7 @@ theorem enc_mod (hi : i < 16) : enc o i % 16 = i := by rw [enc]; omega
 
 /-- The root `-U a` in letters measured from `-U o`. -/
 def rootTab (look : ℕ → ℕ) (one o a : ℕ) : RootTable where
-  root := mark (look (enc a o))
+  root := mark one (look (enc a o))
   one := one
   vanish n := Nat.beq (n % 16) a
   zero n := Nat.beq (n % 16) o
@@ -123,7 +123,7 @@ theorem rootTab_ok (hl : ∀ n, ext Λ U (look n) = ext Λ U n) (h1 : ext Λ U o
     (hv : ∀ i ∈ v, i < 16 ∧ (U i = U a → i = a) ∧ (U i = U o → i = o)) :
     (rootTab look one o a).Ok (ext Λ U) (v.map (enc o)) ∧
       ext Λ U (rootTab look one o a).root = U o - U a := by
-  have hr : ext Λ U (mark (look (enc a o))) = U o - U a := by rw [ext_mark, hl, ext_enc ha ho]
+  have hr : ext Λ U (mark one (look (enc a o))) = U o - U a := by rw [ext_mark, hl, ext_enc ha ho]
   refine ⟨⟨(sub_pos.2 hoa).trans_eq hr.symm, h1, ?_, ?_, ?_⟩, hr⟩ <;>
     refine List.forall_mem_map.2 fun i hi => ?_ <;> obtain ⟨h16, hia, hio⟩ := hv i hi <;>
     simp only [hr, ext_enc ho h16, rootTab, enc_mod h16]
