@@ -14,14 +14,16 @@ import QED.ThreeLoopE.SetEI1BULtSLet
 import QED.ThreeLoopE.SetEI1H8AnGt
 import QED.ThreeLoopE.SetEI1H8AnLt
 import QED.ThreeLoopE.SetEI1H8Const
+import QED.ThreeLoopE.SetEI1H8GtL
+import QED.ThreeLoopE.SetEI1H8LinkF
+import QED.ThreeLoopE.SetEI1H8LtL
 import QED.ThreeLoopE.SetEI1H8SecondProof
 
 /-!
 # The join of the piece `I1H8`
 
-`i1H8_join`: `I1H8` from the two parts that are still hypotheses, the links `H8.LinkGt` and
-`H8.LinkLt`. The identities at the second roots, the constants, the families of letters and
-analyticity in each variable are proved.
+`i1H8`: the principal value over `u` of the table `i1TabWB1` is the table `i1TabWB2`, for almost
+every `(p, q)`. `i1H8_join` is the same from the links `H8.LinkGt` and `H8.LinkLt`.
 -/
 
 public section
@@ -42,6 +44,12 @@ theorem i1H8_join (linkGt : LinkGt i1BUSgt.letL) (linkLt : LinkLt i1BUSlt.letL) 
     (valueLt_of linkLt constLt famsLt kerSLt_data kerGLt_data
       (anSep_inLt kerSLt_data fun _ hs _ hg n =>
         ⟨i1BUSlt.letL_an_s hs hg n, i1BUSlt.letL_an_g hs hg n⟩) anSep_wb2Lt)
+
+/-- **The piece `I1H8`.** -/
+theorem i1H8 : I1H8 i1TabWB1 i1TabWB2 :=
+  i1H8_join
+    (linkGt_letL (fun _ hs _ hg => Gt.n_ok hs hg) fun _ hs _ hg => Gt.ng_ok hs hg)
+    (linkLt_letL (fun _ hs _ hg => Lt.n_ok hs hg) fun _ hs _ hg => Lt.ng_ok hs hg)
 
 end QED.ThreeLoopE
 
