@@ -5,17 +5,19 @@ Authors: Scott Armstrong
 -/
 module
 
+public import QED.ChainProof.SetECrossDeduce
 public import QED.ChainProof.SetELetF3ad
+public import QED.ChainProof.SetELetF3aPQ
+public import QED.ChainProof.SetELetF3dPQ
 public import QED.ThreeLoopE.SetEF3aDom
 public import QED.ThreeLoopE.SetEF3dDom
 
 /-!
 # The families f3a and f3d from their letters
 
-* `famA_of_open`: **conditional** `FamA`. Open are the letters `P` and `Q`, with any values `LP`,
-  `LQ`. The letters `A`, `B`, `AB`, `PA`, `QB` are proved.
-* `famD_of_open`: **conditional** `FamD`. Open are the letters `P` and `Q`. The letters `A`, `PA`,
-  `QA` are proved.
+* `famA_of_open`, `famD_of_open`: the families for any values `LP`, `LQ` of the letters `P`, `Q`.
+* `famA`, `famD`: **the hypotheses `FamA` and `FamD` of the deduction**, with all letters proved and
+  the values `aVals`, `dVals`.
 
 The proofs show that these letters are all terms of `aSharp` and `dSharp` besides the unsubtracted
 densities. The electron integrals of the subtracted densities converge by `aSharp_dominated` and
@@ -72,5 +74,23 @@ theorem famD_of_open {W : LetterVals} {LP LQ : List LVal}
       exacts [f3d_A, hP, hQ, f3d_PA, f3d_QA])
     fun d α _ => by simp [SetEF3d.dSharp]; ring
   simpa using h
+
+/-- The values of the letters of f3a: `A`, `B`, `P`, `Q`, `AB`, `PA`, `QB`. -/
+noncomputable def aVals : List LVal :=
+  [valCross, valCross] ++ [.two F3a.aCo (cx OneBlock.fFix) (vtxDamp Engine.aPq Engine.aPV)] ++
+    [.two F3a.aCo (cx OneBlock.fFix) (vtxDamp Engine.aQq Engine.aQV)] ++ [valNest, valNest, valNest]
+
+/-- The values of the letters of f3d: `A`, `P`, `Q`, `PA`, `QA`. -/
+noncomputable def dVals : List LVal :=
+  [valCross] ++ [.two F3a.aCo (cx OneBlock.fFix) (vtxDamp Engine.dPq Engine.dPV)] ++
+    [.two F3a.aCo (cx OneBlock.fFix) (vtxDamp Engine.dQq Engine.dQV)] ++ [valNest, valNest]
+
+/-- **The family f3a.** -/
+theorem famA {W : LetterVals} (hW : W.a = aVals) : FamA W :=
+  famA_of_open F3a.letter_P F3a.letter_Q hW
+
+/-- **The family f3d**, also for f3f. -/
+theorem famD {W : LetterVals} (hW : W.d = dVals) : FamD W :=
+  famD_of_open F3d.letter_P F3d.letter_Q hW
 
 end QED.ChainProof.SetECrossMaj
