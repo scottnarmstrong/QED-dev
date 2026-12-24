@@ -1101,7 +1101,7 @@ So besides the ten `FamilyFixedLink`, (HE₆) needs [O]:
 | `hDR` | dr f − res f(unitDR) → the same fin f | DR integrals (P7), L4 |
 | `hres` | ∑ res f = 0 identically | `SETE-RESIDUAL` |
 | `hasm` | ∑ dr f = N · `setECombination` | L7 |
-| `hM` | the master expansions | at `f834811` [L, not on this branch]: `tendsto_setECombination_physical_of_three` (`SetEMastersPhysicalRemaining.lean`), three open inputs: `i1PInt 0 = setELaurentI1 0`, the second coefficient of `i4PInt`, `deriv setEI7F 0 = setEI7F1` |
+| `hM` | the master expansions | [L]: `tendsto_setECombination_physical_of_two` (`SetEMastersPhysicalRemaining.lean`), two open inputs: `i1PInt 0 = setELaurentI1 0`, `deriv setEI7F 0 = setEI7F1` |
 
 No packet is recorded as owning `hmodel` and `hDR` (section 8).
 

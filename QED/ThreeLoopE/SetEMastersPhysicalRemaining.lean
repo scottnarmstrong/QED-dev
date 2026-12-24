@@ -6,18 +6,19 @@ Authors: Scott Armstrong
 module
 
 public import QED.ThreeLoopE.SetEMastersPhysicalExpansions
+import QED.ThreeLoopE.SetEMastersI4P2RayValue
 import QED.ThreeLoopE.SetEMastersI4PlanP1Value
 import QED.ThreeLoopE.SetEMastersI6Rel
 import QED.ThreeLoopE.SetEMastersI7Rel
 
 /-!
-# Set (e) masters: the expansion of `I₆` and the three open inputs
+# Set (e) masters: the expansion of `I₆` and the two open inputs
 
 * `hasTruncLaurent_setEMasterI6`: the master `I₆` through order `ε`, with no hypotheses.
-* `setEPhysicalMasters_expansions_of_three`, `tendsto_setECombination_physical_of_three`: the
+* `setEPhysicalMasters_expansions_of_two`, `tendsto_setECombination_physical_of_two`: the
   seventeen expansions, and the set (e) value in dimensional regularization, **conditional** on the
-  three inputs that are still open: the value of the integral of `I₁`, the second coefficient of
-  `I₄`, and the derivative of the dotted companion of `I₇`.
+  two inputs that are still open: the value of the integral of `I₁` and the derivative of the
+  dotted companion of `I₇`.
 -/
 
 public section
@@ -30,20 +31,20 @@ namespace QED.ThreeLoopE
 theorem hasTruncLaurent_setEMasterI6 : HasTruncLaurent setEMasterI6 setELaurentI6 2 :=
   hasTruncLaurent_setEMasterI6_of_rel setEPhysicalMasters_I6Rel
 
-/-- The expansions of the physical masters of set (e), **conditional** on the three open inputs of
+/-- The expansions of the physical masters of set (e), **conditional** on the two open inputs of
 the module docstring. -/
-theorem setEPhysicalMasters_expansions_of_three (h1 : i1PInt 0 = setELaurentI1 0)
-    (h4 : iteratedDeriv 2 i4PInt 0 / 2 = i4P2) (h7 : deriv setEI7F 0 = setEI7F1) :
+theorem setEPhysicalMasters_expansions_of_two (h1 : i1PInt 0 = setELaurentI1 0)
+    (h7 : deriv setEI7F 0 = setEI7F1) :
     setEPhysicalMasters.Expansions :=
-  setEPhysicalMasters_expansions_of_open_inputs h1 iteratedDeriv_one_i4PInt_zero h4
-    setEPhysicalMasters_I6Rel h7 setEPhysicalMasters_I7Rel
+  setEPhysicalMasters_expansions_of_open_inputs h1 iteratedDeriv_one_i4PInt_zero
+    iteratedDeriv_two_i4PInt_zero setEPhysicalMasters_I6Rel h7 setEPhysicalMasters_I7Rel
 
-/-- Set (e) in dimensional regularization, **conditional** on the three open inputs of the module
+/-- Set (e) in dimensional regularization, **conditional** on the two open inputs of the module
 docstring. -/
-theorem tendsto_setECombination_physical_of_three (h1 : i1PInt 0 = setELaurentI1 0)
-    (h4 : iteratedDeriv 2 i4PInt 0 / 2 = i4P2) (h7 : deriv setEI7F 0 = setEI7F1) :
+theorem tendsto_setECombination_physical_of_two (h1 : i1PInt 0 = setELaurentI1 0)
+    (h7 : deriv setEI7F 0 = setEI7F1) :
     Tendsto (setECombination setEPhysicalMasters) (𝓝[≠] (0 : ℂ)) (𝓝 (a1SixSetE : ℂ)) :=
-  tendsto_setECombination_physical_of_open_inputs h1 iteratedDeriv_one_i4PInt_zero h4
-    setEPhysicalMasters_I6Rel h7 setEPhysicalMasters_I7Rel
+  tendsto_setECombination_physical_of_open_inputs h1 iteratedDeriv_one_i4PInt_zero
+    iteratedDeriv_two_i4PInt_zero setEPhysicalMasters_I6Rel h7 setEPhysicalMasters_I7Rel
 
 end QED.ThreeLoopE
