@@ -25,9 +25,9 @@ import Mathlib.Tactic.LinearCombination
 `QED.ThreeLoopE.SetECert.f3jTarget` of the Gaussian means of their lifts to the powers `jNu` equals
 the closed form `jMean`.
 
-Both sides are polynomials in `d` of degree at most `11`. At `d = 1, …, 12` the identity follows from
-the kernel checks `jCheck`: the Horner scheme computes the left side as a polynomial in the state
-(`horner_sound`), and the block coordinates turn it into the table of `jMean` (`check_sound`).
+Both sides are polynomials in `d` of degree at most `11`. At `d = 1, …, 12` the identity follows
+from the kernel checks `jCheck`: the Horner scheme computes the left side as a polynomial in the
+state (`horner_sound`), and the block coordinates turn it into the table of `jMean` (`check_sound`).
 -/
 
 public section
@@ -472,7 +472,8 @@ theorem jState_extend {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) :
       ring
     · simp only [jState, jSt, hD, jAdj, q00, q02, q22, Matrix.cons_val, Fin.reduceFinMk, jV]
       ring
-    · simp only [jState, jSt, hD, jAdj, q00, q01, q02, q12, Matrix.cons_val, Fin.reduceFinMk, jX, jV]
+    · simp only [jState, jSt, hD, jAdj, q00, q01, q02, q12, Matrix.cons_val, Fin.reduceFinMk, jX,
+        jV]
       field_simp; ring
     · simp only [jState, jSt, hD, jAdj, q00, q01, q11, Matrix.cons_val, Fin.reduceFinMk, jX, jV]
       field_simp; unfold jU; ring
@@ -633,7 +634,8 @@ theorem jDeg_jMean (α : Fin 6 → ℝ) : JDeg 11 fun d => jMean d α := by
       rw [Polynomial.natDegree_neg, Polynomial.natDegree_X_sub_C], fun d => by simp⟩
   have h2 : JDeg 1 fun d : ℂ => d - 2 :=
     ⟨Polynomial.X - Polynomial.C 2, by rw [Polynomial.natDegree_X_sub_C], fun d => by simp⟩
-  refine ((h1.mul h2).mul (JDeg.listSum (N := 7) (fun (b : (ℕ × ℕ × ℕ) × List JRow) d => jRows d (jX α) (jY α) (jZ α) b.2 /
+  refine ((h1.mul h2).mul (JDeg.listSum (N := 7)
+    (fun (b : (ℕ × ℕ × ℕ) × List JRow) d => jRows d (jX α) (jY α) (jZ α) b.2 /
     ((jV α : ℂ) ^ b.1.1 * (jW α : ℂ) ^ b.1.2.1 * (jT α : ℂ) ^ b.1.2.2)) jTable
       fun b h => ?_)).mono (by norm_num)
   simp only [div_eq_mul_inv]

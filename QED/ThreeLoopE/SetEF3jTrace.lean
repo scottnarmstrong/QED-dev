@@ -13,8 +13,8 @@ import Mathlib.Tactic.Ring
 # The trace identity of f3j over the common denominator
 
 At `d = 4` the sum over the five insertions of the projected trace is `1/48` of the lifted numerator
-over `∏ Dᵢ ^ νᵢ`, with `ν = (1, 1, 1, 3, 3, 2)`. The numerator has the coefficients, signs and powers of
-`QED.ThreeLoopE.SetEF3j.jLiftNum`. There is no scaleless remainder.
+over `∏ Dᵢ ^ νᵢ`, with `ν = (1, 1, 1, 3, 3, 2)`. The numerator has the coefficients, signs and
+powers of `QED.ThreeLoopE.SetEF3j.jLiftNum`. There is no scaleless remainder.
 -/
 
 public section

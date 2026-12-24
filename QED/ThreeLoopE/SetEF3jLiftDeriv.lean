@@ -68,8 +68,8 @@ open QED.Algebra.IBPCert QED.Algebra.IBPCert.Sector
   jSt (fun a b => jq a b β) fun a => jb a β
 
 theorem jU9_eq (β : Fin 9 → ℝ) : jU9 β = jDet fun a b => jq a b β := by
-  simp only [jU9, Matrix.det_fin_three, jMat, Matrix.of_apply, jDet, jAdj, jq, Fin.sum_univ_castSucc,
-    Fin.sum_univ_zero, jLine, jQ]
+  simp only [jU9, Matrix.det_fin_three, jMat, Matrix.of_apply, jDet, jAdj, jq,
+    Fin.sum_univ_castSucc, Fin.sum_univ_zero, jLine, jQ]
   simp [Fin.castSucc, Fin.last]
   ring
 

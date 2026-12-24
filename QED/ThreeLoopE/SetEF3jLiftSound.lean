@@ -17,8 +17,8 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # Soundness of the algebra of the Gaussian mean of f3j
 
-The kernel functions of `QED/ThreeLoopE/SetEF3jLiftCheck.lean` compute with packed monomials. Here their
-values at a point `x : Fin 9 → ℂ` are computed: `jStep` is multiplication minus a derivation.
+The kernel functions of `QED/ThreeLoopE/SetEF3jLiftCheck.lean` compute with packed monomials. Here
+their values at a point `x : Fin 9 → ℂ` are computed: `jStep` is multiplication minus a derivation.
 -/
 
 public section
@@ -271,7 +271,8 @@ private theorem parts_der (x : Fin 9 → ℂ) {P : Ent} (hP : ∀ t ∈ P, ∀ i
 
 private theorem zip_sum {A : Type*} (f : A → Fin 9 → ℂ) (a0 : A) (L : List A) (hL : L.length = 9) :
     (List.zipWith f L (List.finRange 9)).sum = ∑ s : Fin 9, f (L.getD s.val a0) s := by
-  obtain ⟨a, b, c, d, e, g, h, i, j, rfl⟩ : ∃ a b c d e g h i j, L = [a, b, c, d, e, g, h, i, j] := by
+  obtain ⟨a, b, c, d, e, g, h, i, j, rfl⟩ : ∃ a b c d e g h i j,
+      L = [a, b, c, d, e, g, h, i, j] := by
     match L, hL with
     | [a, b, c, d, e, g, h, i, j], _ => exact ⟨a, b, c, d, e, g, h, i, j, rfl⟩
   simp only [Fin.sum_univ_succ, Fin.sum_univ_zero]

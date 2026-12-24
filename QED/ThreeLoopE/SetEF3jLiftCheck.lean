@@ -35,8 +35,8 @@ open QED.Algebra.IBPCert QED.Algebra.IBPCert.Sector
 
 /-! ### Differential operators -/
 
-/-- The operator `P ↦ (mul + d · muld) · P - Σ_s der_s · ∂P/∂x_s`; the variable `x_s` is given by the
-position `s` of the lowest bit of its digit. -/
+/-- The operator `P ↦ (mul + d · muld) · P - Σ_s der_s · ∂P/∂x_s`; the variable `x_s` is given by
+the position `s` of the lowest bit of its digit. -/
 structure JOp where
   /-- The multiplication part. -/
   mul : Ent
