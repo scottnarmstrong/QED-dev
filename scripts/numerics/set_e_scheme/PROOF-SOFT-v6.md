@@ -316,7 +316,7 @@ On the charge side, (2) gives 16·8·(label w) for the same pairs. On the F₂ s
      - f3i, f3j: C on photon 0, forests PC, PAC;
      - f3b: the letter E (photon 1) with the block B ∋ 0, forests BE, ABE;
      - f3e: the mirror image, the letter E with the block A;
-     - f3h: the letter C (photon 0) with the sharp parts of A and B, forests CA, CB, CAB.
+     - f3h: the letter C (photon 0) with the sharp parts of A and B, forests CA, CB, CAB. Here a single term has more labels than the one of σ. Group the C sum over 1, A, B, AB by equal exponentials: (on-shell, on-shell), (sharp A, on-shell), (on-shell, sharp B), (sharp A, sharp B). Lemma F1 and Lemma B are applied to each class, not to each term; in each class only the label of σ is left [CA, `f3h_forest.out`].
    - (ii) *If it has none* (the two-loop blocks P, Q of f3b, f3e, f3g, and of f3a, f3c, f3d, f3f, which have no soft letter at all), then R̄ itself has positive F₂ order on the one-soft face of s′ (Lemma P1 below), so R̄ = O(a_{s′}^{−(Re d−1)/2}) and T_SN is integrable there without a letter.
    All of step 4 is about densities after the electron integration; in the electron parameters nothing is claimed.
 5. A soft letter applied to T_SN would only change the subtraction by an integrable amount. Theorems 1 and 2 count exactly the compatible terms (rule 5). ∎
@@ -493,30 +493,31 @@ locally uniformly in b and d. This is integrable for Re d > 3.
 4. The orders ω ≤ 0 are removed, and the next order gives the bound. Coefficients are matched order by order, starting from the lowest, because a structure of negative order also feeds the later coefficients.
 5. The structure K^jD^{−n} with n ≥ 1 has the Euclidean leading constant ((d−n)/2)_jΓ(n/2)/(2Γ(n)). Polynomial labels (n = 0) are treated separately; they do not occur at ω ≤ 0 after the rows. ∎
 
-**Lemma B (the parametric letter is the momentum letter) [P].** *Added on 2026-12-24 by packet scheme, not by the author of this file. Asked for by the laptop session (`docs/campaign/SETE-OBLIGATIONS-REVIEW.md` §3), whose idea it is; the proof below is written out anew and not yet read by a second reader.*
+**Lemma B (the parametric letter is the momentum letter) [P].** *Added on 2026-12-24 by packet scheme, not by the author of this file. Asked for by the laptop session (`docs/campaign/SETE-OBLIGATIONS-REVIEW.md` §3), whose idea it is. Second reader on 2026-12-24 (`auditE/AUDIT-LEMMAB.md`): the lemma holds, every use needs only the integrated statement; the repairs of that reading are in the text below.*
 
 One soft photon: momentum k, parameter a, and the soft electron line D = k² − 2p·k. The hard photon parameters b are fixed; ℓ are the hard momenta, α the hard electron parameters, β the soft one. Let I(k,ℓ) be the scalar integrand after the F₂ projection (or the F₁ projection), and ρ its lifted density: numerators D_e^{ν_e−l_e}, weight ∏α_e^{ν_e−1}/Γ(ν_e). Suppose
 - (K1) at the lowest order lead(ρ) = c_C·lead(Λ_C), with c_C free of (a, β), Λ_C = the lifted density of the label 1/(K D²), of order ω = 0;
 - in momentum space the terms of order ω ≤ 0 (rule H3-0) are T_CI = h(ℓ)/(K D²), with this one label.
 
-Then, for all b,
+For bare terms d is complex as in this section. **With UV terms d is real, 3 < d < 5**, the range of Prop. I; all uses have real d. Then, for all b,
 
     ∫c_C (over the hard electron parameters)  =  photon density of h at b.
 
-So c_CΛ_C and T_CI have the same density in the photon parameters. This is an identity, not an estimate. It covers the C letters of f3i and f3j and the E letter of f3b with their UV terms, and the one-soft letters of f3h **for the sum over the UV terms 1, A, B, AB** (a single term of f3h has more labels, `H3-v4.md` §1).
+So c_CΛ_C and T_CI have the same density in the photon parameters. This is an identity, not an estimate. It covers the C letters of f3i and f3j and the E letter of f3b with their UV terms, and the one-soft letters of f3h **for the sum over the UV terms 1, A, B, AB** (a single term of f3h has more labels, `H3-v4.md` §1). There it may be applied to each class of equal exponentials of the sum separately: in each of the four classes only D² remains [CA, `obl-programs`, `f3h_forest.out`].
 
 *Proof.* ⟨P⟩ denotes the Gaussian integral of P over all momenta with weight e^{−Σa_xK_x − Σα_eD_e}, all parameters fixed. It converges absolutely, since Re D_e ≥ 0 for real Euclidean momenta (p² = 1 is imaginary there).
 1. *The lift does not matter.* Since ∂_{α_e}⟨P⟩ = −⟨D_eP⟩, integration by parts gives
 
         ∫α^ν/Γ(ν+1)·⟨D_eP⟩dα = ∫α^{ν−1}/Γ(ν)·⟨P⟩dα       (ν ≥ 1).
 
-   The boundary terms vanish: at 0 by the factor α^ν, at ∞ by Step 0. So after the electron integration the density depends on the function I only, not on the powers ν nor on the way I is written in labels. (No exchange of the k- and α-integrals is used.)
+   The boundary terms vanish: at 0 by the factor α^ν, at ∞ by Step 0. For ν = 0, a line that is contracted in the label, the boundary term at 0 is not zero: ∫⟨D_eP⟩dα = ⟨P⟩ at α_e = 0. This is the contracted line, the same for every lift. The photon power is 1 in every lift: a numerator K_x stays under e^{−a_xK_x}, and there is no integration by parts in a_x, which is fixed. So after the electron integration the density depends on the function I only, not on the electron powers ν nor on the way I is written in labels. (No exchange of the k- and α-integrals is used.)
+   *UV terms.* A sharp block has massless electrons, so Step 0 does not apply to it, and single monomials of it can diverge. By Prop. I (a) a UV term is a finite sum Σ_jB_j(block)·C_j(reduced graph); take the C_j linearly independent. Then each B_j is a finite combination of values of the whole term at fixed outer parameters, so it is integrable by Prop. I (b). Steps 1 to 5 are applied to the C_j only. For the B_j the lift is undone in momentum space by Prop. I (c), not by the boundary argument. The on-shell row part e^{−Vx²} is massive and obeys Step 0.
 2. *One function of k.* Integrate ℓ first, then α, at fixed b and real k. The result is a function G(k). Here ⟨·⟩ over ℓ is Gaussian and Step 0 for the hard lines gives convergence, smoothness in k, and derivatives of at most polynomial growth. G is a scalar, so it depends on K and p·k only; in dimension d the k-integral is one over the component along p and the length of the transverse part. The electron-integrated density is
 
         g(a,b) = ∫β^{n₀−1}/Γ(n₀) ∫e^{−aK−βD}G(k) dk dβ,        n₀ = power of the soft line,
 
-   where G also contains the lifted numerator powers of D. The UV terms compatible with the letter have the same form: a block becomes a function of its hard parameters, integrable by Prop. I(b), times a unit insertion or a vertex.
-3. *Momentum side.* Differentiation of G in k is the lifted form of differentiation of the hard factors of I: a derivative of e^{−α_eD_e} brings down −α_e∂D_e, and α_e^{ν_e}/Γ(ν_e) = ν_e·α_e^{ν_e}/Γ(ν_e+1) is the weight of the power ν_e + 1. So the Taylor coefficients of G at k = 0 are the hard photon densities of the Taylor coefficients of I at fixed D. The transverse average changes nothing under the integral, and p·k = (K − D)/2 is an identity. Hence the Taylor polynomial of G gives a finite sum Σ(photon density of h_{jm})(b)·λ_{jm}(a) over labels K^{j−1}D^{−m}, where λ_{jm}(a) is the density of the label. With a = a′/τ², each λ_{jm} is τ^{d−2}·τ^{ω}·(const + O(τ)), and for m ≥ 1 the constant is not zero (Lemma F1, item 5). By the second hypothesis the part with ω ≤ 0 is (density of h)·λ, λ := density of 1/(K D²).
+   where G also contains the lifted numerator powers of D. The exchange of k and α is at fixed β, and **β is integrated last**: jointly in (β, k) the integral is not absolutely convergent at k = 0, since 2n₀ > d. For a UV term G is the one of its reduced graphs C_j, with the constants B_j in front.
+3. *Momentum side.* Differentiation of G in k is the lifted form of differentiation of the hard factors of I: a derivative of e^{−α_eD_e} brings down −α_e∂D_e, and α_e^{ν_e}/Γ(ν_e) = ν_e·α_e^{ν_e}/Γ(ν_e+1) is the weight of the power ν_e + 1. So the Taylor coefficients of G at k = 0 are the hard photon densities of the Taylor coefficients of I at fixed D. The transverse average changes nothing under the integral, and p·k = (K − D)/2 is an identity. Hence the Taylor polynomial of G gives a finite sum Σ(photon density of h_{jm})(b)·λ_{jm}(a) over labels K^{j−1}D^{−m}, where λ_{jm}(a) is the density of the label. With a = a′/τ², each λ_{jm} is O(τ^{Re d−2+ω}), and the label 1/(K D²) has λ = τ^{d−2}(½ + O(τ))·const with const ≠ 0 (Lemma F1, item 5). Nothing more about the constants is used; some vanish, for example the one of K/D⁴ at d = 4, so a test at d = 4 alone does not see that label. By the second hypothesis the part with ω ≤ 0 is (density of h)·λ, λ := density of 1/(K D²).
    *Remainder:* the Taylor remainder of order M is bounded by C|k|^M(1+|k|)^{M′}. With Re D = K its contribution is at most a constant times ∫e^{−aK}|k|^{M−2n₀}dk, which is O(τ^{Re d+M−2n₀}). This count is worse than the true one by n₀ powers, so take M large. The Taylor terms added in this way are labels with ω ≥ 1. Therefore g(a′/τ², b) = (density of h)(b)·λ(a′/τ²) + O(τ^{Re d−1}), while λ ~ const·τ^{d−2}.
 4. *Parameter side.* Put also β = t/τ. By Lemma F1, items 1 and 2, the integrand has a majorant uniform in τ ∈ [0,1], so the leading coefficient may be taken under the integral. By (K1) it is (∫c_C)·∫lead(Λ_C), and ∫lead(Λ_C) is the leading coefficient of λ.
 5. Both are the leading coefficient of the same function g, and that of λ is not zero. So ∫c_C = density of h. ∎
@@ -767,5 +768,6 @@ The "Consequence" of §7.1 and the marked-word rule are unchanged, as the review
 | # | change | where | asked by |
 |---|---|---|---|
 | 1 | new Lemma B: after the electron integration c_CΛ_C is the photon density of the leading soft term in momentum space; false label by label before it | §8, after Lemma F1; pointer in §1 rule 3 | laptop session, review of `OBLIGATIONS-EXACT.md` |
+| 2 | repairs of Lemma B after its second reading: UV terms by Prop. I with d real; step 1, power 0; false remark on the constants deleted; order of integration; Lemma P0′ step 4 (i): f3h by exponential class | §7.1, §8 | `auditE/AUDIT-LEMMAB.md` |
 
 Theorem 1 uses Lemma B when it is applied to the letters of the packets. Nothing else is changed.
