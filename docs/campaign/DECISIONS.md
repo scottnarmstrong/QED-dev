@@ -3414,3 +3414,21 @@ been built for any family, and the scheme comparison is argued, not proved (see 
 
    With (HD₆), sets (a), (b), (c) and (d) are proved and sealed in their stated scope. Of the frozen
    theorems, (HE₆) and (H₆) remain draft; (H₆) follows from (HE₆) by `QED/TotalProof/Assembly.lean`.
+
+## D-70. Ruling of 2026-12-24: sharp damping for set (e) (author ruling)
+
+The author chose the UV damping on 2026-12-24 ("sharp damping, yes, I approve"). Basis: the ray scans and the
+two-loop check in `docs/campaign/SETE-MARGINS-SHARP.md`; offline evidence, not a formal proof. D-67 and D-68 stay
+in force except as made precise here.
+
+1. **UV terms.** The UV term of a block is its leading coefficient, with the exact block power, times the
+   exponential of minus the sum of the block's photon parameters.
+2. **Self-energy blocks.** The one-loop blocks keep the on-shell mass subtraction (D-68.3), with the non-mass
+   shape (d+2)x − 4 and the true mass insertion. The subtracted leading part carries the same sharp factor.
+   The two-loop blocks P of f3i and f3j use the sharp mass. In f3j the leading term along P is taken before A.
+3. **Soft terms** stay undamped (D-68.2). The C₂ term of f3h is the one of `SETE-MARGINS-SHARP.md` section 5.
+
+Unchanged: the frozen statement (HE₆), and the release of families (D-68.6). Open when this was recorded: the
+audit of the soft-sum cancellation, which has one argued step and must cover the two-soft terms damped through a
+soft photon (`SETE-MARGINS-SHARP.md` section 4); every majorant with this damping. The f3j and f3c bounds
+reported on `he6` use the earlier pilot damping.
