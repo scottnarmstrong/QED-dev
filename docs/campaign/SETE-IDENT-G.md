@@ -122,3 +122,35 @@ Keeping d symbolic and splitting by multidegree is the decisive point: `gE` pres
 - `fgNum`, `fgDel` and the label table are exactly symmetric under k0 ↔ k1 (lines 0↔1, 3↔6, 7↔8) [C]. The JSON of term 1 is symmetric except for the 14 monomials with u0, u1. To use the symmetry in G2, expand those 14 first.
 - Packing: all exponents stay at most 10 in R and T (`pack.py`), below the bound 16 of `domSmall`.
 - Digits 0 to 8 and 9 (d) are enough for every check: letter A uses s1, s2, c11, c12, c22, y; q is a common factor. u0 and u1 have no digit of their own; they are expanded in G3.
+
+## 5. Degree in d of G1 to G11, and interpolation against symbolic d (added in round 12)
+
+Programs `degd.py`, output `degd.out` [C]. Steps are cells plus merges of the cost model of section 4; one f3h check is 0.26 M. The memory of a check was not measured.
+
+**Degree and number of nodes.** The true degree of `fgNum` is 10. The bound that Lean gets in the way of `jDeg_fhNum` (degree of the label coefficient plus number of insertions) is 12. So interpolation in the f3h style needs 13 integer values of d, or 11 if the degree 10 is proved separately. `fgNum`, `fgDel` and `fgNumD` have the common factor (d − 1)(d − 2). This does not save nodes, because the factor is not visible in the labels.
+
+| # | degree in d | steps, d symbolic | steps at one integer d | interpolation in total | cheaper |
+|---|---|---|---|---|---|
+| G1 | 5 (degree of the label coefficients) | 0.59 M; 0.04 to 0.13 M per power of d | 0.13 M | 6 nodes: 0.79 M | symbolic, one power of d per check |
+| G2 | 10; per multidegree 3 to 10 | 4.33 M (2.44 M with the symmetry) | 0.67 M by multidegree, 1.57 M all at once | 11 nodes: 7.4 M; 13 nodes: 8.8 M; all at once with 13 nodes: 20 M | symbolic, by multidegree |
+| G3 | 10 | reading off, plus 14 expanded monomials | – | – | symbolic |
+| G4 | d does not occur | – | – | – | – |
+| G5 | 10; q_P has the factor (d−1)(d−2)⁴(d+2)(d+4)(d+6) | 0.21 M plus the expansion | not measured | – | symbolic, or filter T |
+| G6 | 10 | 40 and 21 terms | – | – | symbolic, or `ring` |
+| G7 | no identity in d (a degree bound in c33) | – | – | – | – |
+| G8 | 10 | 0.06 M | not measured | – | symbolic |
+| G9 | 8 | 0.23 M | 0.048 M | 9 nodes: 0.44 M | symbolic |
+| G10 | 10 (Δ: 8, f: 2, ρ: 1) | 15030 and 5240 integers | – | – | symbolic |
+| G11 | 7 (E[D3 D4 D6]: 3, `fgHard`: 4); AD: 7 | 2254 and 842 integers | – | – | symbolic |
+
+**General reason.** For a substitution or a comparison, a polynomial with M monomials without d and degree D has at most (D + 1)·M terms. Interpolation touches (D + 1)·M terms, so it is never cheaper there. For the means the measured factor is 1.7 to 2. Interpolation has one advantage: a single check is smaller. In G2 a complete check at one d is 0.67 M steps by multidegree, against 4.33 M. But the multidegree already splits the symbolic check into parts of at most 0.15 M.
+
+**If he6 wants integer d anyway:** G1 and G2 can be done with `hLab n`, `hExp n`, `hMean n` as they are. The cost is 13 values of d with about 1.7 M steps each (6 to 7 f3h checks each), or the same split by multidegree.
+
+**Does the list fit the style of `fhNum_block`?** Yes, with one difference.
+
+- `fhNum_block` says: `fhNum` at `gPt` = (d − 2) · table in block variables. The relations φ of section 3 are exactly what `hB` and `gPt_fh` are there. The statement for f3g is: `fgNum` at `gPt` = value of the data term at its atoms.
+- *Term 1:* `hB` would be the linear relations φ in the 9 symbols r00, r01, r02, r11, r12, r22, m0, m1, m2, plus d: exactly 10 digits. In the basis (k0,k1,k5) `hSub` is not needed at all, since the mean already comes out in these symbols. This is the difference: the block variables enter before the mean (G0, G1) and not after it.
+- *P, Q:* 4 symbols and g, plus d. *A, D, AD:* 7 symbols (e00, e01, e11, f0, f1, q, y), plus d. *PA, QA:* 4 symbols and g, plus d. All fit into the 10 digits, and `hSub` with another list `hB` does G6, G8 and the point of G11.
+- For symbolic d use `eMean` in place of `hMean n`, and leave out the `JDeg` part (`jDeg_fhNum`, `jDeg_fhEv`). `hSub` has no d in it and is the same in both cases.
+- `hB`, `hSub` and `hRhs` are written for f3h (`hB` is fixed inside `hSub`). They need the list as an argument.

@@ -167,6 +167,24 @@ Radius: the bound is min over classes of 2m/abs(kappa). m = 1 for a class that c
 * f3b: 958579 → 8260 + 14536.
 Groups are in `f3*_groups.json`. Not in the Lean format.
 
+## (F), groups and cover, cone by cone (`cones/`)
+
+Exact integer checks with the polynomials and atoms of the exported files, on the published rays and cones (hypotheses 3, 4, 6 of REVIEW-M3).
+
+| family | rays | cones | simplicial | facets | (a)-(d) violations | simplices | facets of simplices | cover problems | distinct group lists | file |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f3g | 196 | 5370 | 2194 | 21218 | 0 | 20602 | 72107 | 0 | 35 | cones_g.json, 0.82 MB |
+| f3i | 240 | 7426 | 3208 | 29392 | 0 | 26538 | 92883 | 0 | 100 | cones_i.json, 1.11 MB |
+| f3b | 199 | 6811 | 2928 | 26496 | 0 | 21836 | 76426 | 0 | 94 | cones_b.json, 0.92 MB |
+| f3j | 95 | 1212 | 639 | 4020 | 0 | 2787 | 8361 | 0 | 44 | cones_j.json, 0.11 MB |
+
+* (a) one common minimal monomial of each P; (b) one sign for each exponent piece; (c) groups = connected components of "same class on a ray of the cone", each with one flat status and one ord U on every ray; (d) all monomial orders >= 0. Orders and masks are recomputed and equal the exported tables.
+* (e) Cover: each facet, given by its rays, lies in exactly two cones with opposite normals, and generic points lie in exactly one. The number of cones over a generic point does not change across a facet, and the complement of the codimension-2 faces is connected, so it is 1 everywhere; the cones are closed, so they cover R^n.
+* Subdivision without new rays: pulling triangulation, apex = smallest ray number, in every face. The global order makes it agree on common faces. The simplices pass the same cover test on their own, so the cover does not rest on the facets computed for the non-simplicial cones. All determinants are nonzero, at most 64 (f3g, f3b), 128 (f3i), 32 (f3j) in absolute value.
+* `coneok.py`: literal transcription of masks, grpOK, coneOK of SetEThmRChk on the exported files, no shared code: 0 failures. Not run in Lean. No trees.
+* Controls (`ctrl.py`, 40 random choices per family): cone removed or doubled, ray changed by 1, one ray of a cone exchanged: the cover test fails every time. Every changed polynomial (replaced, monomial added or dropped) changes the ray tables. (a)-(d) alone miss some, for example f3i with a monomial added: 20 of 26 seen; there the fan is still fine for the changed polynomial.
+* The data need fewer cells than the fan has: 3310 (f3g), 6540 (f3i), 5895 (f3b), 1062 (f3j) different combinations of minimal monomials and signs. Not checked whether these cells are convex or easier for a tree.
+
 ---
 (older section, label form only)
 
