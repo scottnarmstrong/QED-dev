@@ -55,11 +55,8 @@ theorem hasVal_fgRho {d : ℝ} (hd : Irr d) (h4 : 4 < d) :
     simp [Fin.prod_univ_succ, fgNu, Nat.factorial]] at h
 
 /-- **The density of `f3g`, integrated over the electron parameters, in the masters**, for real
-`ε → 0`, `ε < 0`, with `4 - 2 ε` irrational.
-**Conditional** on the numerator relations `f3gNumRels` for `f3gVal`. -/
+`ε → 0`, `ε < 0`, with `4 - 2 ε` irrational. -/
 theorem hasVal_fgRho_masters : ∀ᶠ ε in irrNearNeg,
-    (∀ e ∈ f3gNumRels, LinComb.eval (fun l => f3gVal (toVec f3g.nProp l) (4 - 2 * ε))
-      (4 - 2 * ε) e.1 = 0) →
     HasVal (fun a : Fin 3 → ℝ => ∫ y in orth (Fin 4), fgTerm .one (4 - 2 * ε) (Fin.append a y))
       (2 * (Gamma (1 + ε) ^ 3 *
         (setECoeff f3gMasters f3gDen 0 (4 - 2 * ε) * setEPhysicalMasters.I17 ε
@@ -76,9 +73,8 @@ theorem hasVal_fgRho_masters : ∀ᶠ ε in irrNearNeg,
     irrNearNeg_le f3gVal_I14, irrNearNeg_le f3gVal_I18, irrNearNeg_le f3gVal_I12,
     irrNearNeg_le f3gVal_I6, irrNearNeg_le f3gVal_I16, irrNearNeg_le f3gVal_I15]
     with ε ⟨hd, h⟩ hq h17 h14 h18 h12 h6 h16 h15
-  intro hn
   simp only [setETargetValue] at h
-  rw [f3gVal_reduction hd hq hn, sum_masters (ls := [
+  rw [f3gVal_reduction hd hq, sum_masters (ls := [
     [1, 1, 1, 0, 0, 1, 0, 0, 0], [0, 1, 1, 1, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 1, 1, 0, 0],
     [0, 0, 1, 1, 0, 1, 1, 0, 0], [1, 1, 1, 1, 0, 1, 1, 0, 0], [1, 1, 0, 0, 1, 1, 0, 0, 0],
     [0, 0, 0, 1, 1, 1, 1, 0, 0]])
