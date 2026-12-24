@@ -255,11 +255,12 @@ theorem pTops_holds {K : List PIneq} {I : Fin 3 → Bool} {n : ℕ} (h : pCap K 
 /-- The sums of known bounds that are tried: `K` are the upper, `O` the lower bounds of the
 numerator, `U` those of the leading parts. -/
 @[expose] def pCand (c : PIneq) (K O U : List PIneq) : List (List PIneq) :=
-  [c] :: K.map (fun k => [k]) ++ O.map (fun k => [k]) ++ U.map (fun u => [u]) ++
+  [] :: [c] :: K.map (fun k => [k]) ++ O.map (fun k => [k]) ++ U.map (fun u => [u]) ++
   U.map (fun u => [c, u]) ++ K.flatMap (fun k => U.map fun u => [k, u]) ++
   U.flatMap (fun u => U.map fun v => [u, v]) ++ K.flatMap (fun k => U.map fun u => [k, c, u]) ++
   O.flatMap (fun k => U.map fun u => [k, u]) ++
-  U.flatMap fun u => U.flatMap fun v => U.map fun w => [u, v, w]
+  U.flatMap (fun u => U.flatMap fun v => U.map fun w => [u, v, w]) ++
+  K.flatMap fun k => U.flatMap fun u => U.map fun v => [k, u, v]
 
 theorem pCand_holds {c : PIneq} {K O U : List PIneq} {m : List ℕ} (hc : c.Holds m)
     (hK : ∀ p ∈ K, p.Holds m) (hO : ∀ p ∈ O, p.Holds m) (hU : ∀ p ∈ U, p.Holds m) :
