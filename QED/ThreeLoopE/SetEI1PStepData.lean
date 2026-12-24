@@ -48,13 +48,16 @@ def i1pV : List (List ℕ) :=
   [[], [0], [1], [2], [0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1]]
 
 /-- One word at infinity. -/
-def i1pAt (c : ℤ) (w : List ℕ) : MwordSum := [([[], w], [c])]
+def i1pAt (c : ℤ) (w : List ℕ) : MwordSum := if c = 0 then [] else [([[], w], [c])]
 
 /-- An integer. -/
-def i1pInt (c : ℤ) : MwordSum := [([[]], [c])]
+def i1pInt (c : ℤ) : MwordSum := if c = 0 then [] else [([[]], [c])]
 
-/-- The product; the second factor is evaluated only once. -/
-def i1pMul (S T : MwordSum) : MwordSum := forceSum T fun T => mul S T
+/-- The product, not collected; the second factor is evaluated only once. -/
+def i1pMul (S T : MwordSum) : MwordSum :=
+  match S with
+  | [] => []
+  | p :: S => forceSum T fun T => mulAll (p :: S) T
 
 /-- The letters in `p` as letters in `q`. -/
 def i1pLet : ℕ → ℕ

@@ -139,17 +139,20 @@ theorem i1pVal_flatMap {α : Type} (L : List α) (f : α → MwordSum) :
 
 theorem i1pVal_mul (hq : 0 < q) (ht : 0 < t) (S T : MwordSum) :
     i1pVal q t (i1pMul S T) = i1pVal q t S * i1pVal q t T := by
-  rw [i1pMul, forceSum_eq]
+  have e : i1pMul S T = mulAll S T := by cases S <;> simp [i1pMul, forceSum_eq, mulAll]
+  rw [e, i1pVal, ← collect_value]
   exact mul_value _ _ (mwordK_mult (i1uKerQ_good ht (q + 1)) ⟨hq, by linarith⟩) S T
 
 @[simp] theorem i1pVal_nil : i1pVal q t [] = 0 := rfl
 
 @[simp] theorem i1pVal_at (c : ℤ) (w : List ℕ) :
     i1pVal q t (i1pAt c w) = c * mwordInf (w.map (i1pC q t)) := by
-  simp [i1pVal, i1pAt, keyValue]
+  unfold i1pAt
+  split_ifs with h <;> simp [i1pVal, keyValue, h]
 
 @[simp] theorem i1pVal_int (c : ℤ) : i1pVal q t (i1pInt c) = c := by
-  simp [i1pVal, i1pInt, keyValue]
+  unfold i1pInt
+  split_ifs with h <;> simp [i1pVal, keyValue, h]
 
 /-- A formal sum whose check succeeds has the value `0`. -/
 theorem i1p_checked_sum (hq : 0 < q) (ht : 0 < t) {S : MwordSum}
@@ -214,7 +217,8 @@ theorem i1pFin_value (hq : 0 < q) (ht : 0 < t) {μ : ℕ → ℕ} {ℓ : ℕ →
   have e : p.2.all (Nat.beq 0) = true ↔ MwordZeros 0 (p.2.map ℓ) := by
     simp only [List.all_eq_true, MwordZeros, List.mem_map, forall_exists_index, and_imp,
       forall_apply_eq_imp_iff₂, hz]
-    exact forall₂_congr fun k _ => ⟨fun h => (Nat.eq_of_beq_eq_true h).symm, fun h => by rw [h]; rfl⟩
+    exact forall₂_congr fun k _ => ⟨fun h => (Nat.eq_of_beq_eq_true h).symm,
+      fun h => by rw [h]; rfl⟩
   by_cases hp2 : p.2.all (Nat.beq 0) = true
   · rw [ite_eq_left hp2, i1pVal_mul hq ht, i1pLog_value ht (by omega), mwordTan,
       ite_eq_left (e.1 hp2), List.length_map, i1pVal_flatMap, mwordVal, i1pMoeb_eq ht h0 hμ,

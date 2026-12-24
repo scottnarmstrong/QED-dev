@@ -113,7 +113,8 @@ theorem i1pDouble_value (hq : 0 < q) (ht : 0 < t) {u : List ℕ} (hu : u.head? �
       interval_cases k <;> simp [i1pLet]
     obtain ⟨h1, h2⟩ := i1pCoef_sum hq ht hk
     rw [List.map_cons, List.map_cons, mwordPole_one_cons h1.symm,
-      div_eq_mul_inv (mwordInf _ - mwordInf _), mul_comm (mwordInf _ - mwordInf _), ← mul_assoc, ← h2, ← i1pSum_mul]
+      div_eq_mul_inv (mwordInf _ - mwordInf _), mul_comm (mwordInf _ - mwordInf _),
+      ← mul_assoc, ← h2, ← i1pSum_mul]
     congr 1
     funext b
     simp only [i1pDouble, i1pVal_append, i1pVal_at, List.map_cons, i1pC_two]
