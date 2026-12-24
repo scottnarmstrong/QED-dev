@@ -267,14 +267,14 @@ theorem MwordMatch.eq_right (hf : MwordMatch b f) (hg : MwordMatch b g)
   simpa using h5
 
 /-- Words in positive letters depend continuously on the letters, with a power rate. -/
-theorem mwordInf_reg {e : ℕ → ℝ → ℝ} {k : ℕ → ℝ} {w : List ℕ} (h0 : ∀ y, e 0 y = 0)
-    (hk0 : k 0 = 0) (hk : ∀ i ∈ w, i ≠ 0 → 0 < k i)
-    (h : ∀ i ∈ w, i ≠ 0 → ∃ C, ∀ᶠ y in 𝓝[>] 0, |e i y - k i| ≤ C * y) :
+theorem mwordInf_reg {ι : Type*} [DecidableEq ι] {o : ι} {e : ι → ℝ → ℝ} {k : ι → ℝ}
+    {w : List ι} (h0 : ∀ y, e o y = 0) (hk0 : k o = 0) (hk : ∀ i ∈ w, i ≠ o → 0 < k i)
+    (h : ∀ i ∈ w, i ≠ o → ∃ C, ∀ᶠ y in 𝓝[>] 0, |e i y - k i| ≤ C * y) :
     MwordReg (𝓝[>] 0) (fun y => mwordInf (w.map (e · y))) (mwordInf (w.map k)) := by
-  let b : ℕ → Bool := fun i => decide (i ≠ 0)
+  let b : ι → Bool := fun i => decide (i ≠ o)
   have hs : ∃ m M N, MwordSplit e k b m M N w := by
     refine MwordSplit.of_forall fun i hi => ?_
-    by_cases hi0 : i = 0
+    by_cases hi0 : i = o
     · subst hi0
       refine ⟨1, 1, 1, by norm_num, le_rfl, le_rfl, le_rfl, by simp [b], by simp [hk0],
         by simp [hk0], ?_⟩
@@ -284,22 +284,22 @@ theorem mwordInf_reg {e : ℕ → ℝ → ℝ} {k : ℕ → ℝ} {w : List ℕ} 
       exact MwordSplit.of_lead (n := 0) (C := C) (hk i hi hi0) (by simpa using hC)
         (by simp [b, hi0]) (by simp)
   obtain ⟨m, M, N, hs⟩ := hs
-  have hz {v : List ℕ} (hv : ∀ i ∈ v, b i = false) (y : ℝ) :
+  have hz {v : List ι} (hv : ∀ i ∈ v, b i = false) (y : ℝ) :
       mwordInf (v.map (e · y)) = if v = [] then 1 else 0 := by
     split_ifs with hn
     · simp [hn]
     · refine mwordInf_zeros (fun r hr => ?_) (by simpa using hn)
       obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr
-      have : i = 0 := by simpa [b] using hv i hi
+      have : i = o := by simpa [b] using hv i hi
       rw [this, h0]
-  have ht (y : ℝ) (v : List ℕ) : MwordSplit.tail e b y v = if v = [] then 1 else 0 := by
+  have ht (y : ℝ) (v : List ι) : MwordSplit.tail e b y v = if v = [] then 1 else 0 := by
     rw [MwordSplit.tail]
     split_ifs with h1 h2 h2
     · rw [hz h1, ite_eq_left h2]
     · rw [hz h1, ite_eq_right h2]
     · simp [h2] at h1
     · rfl
-  have hc (F : List ℕ → ℝ) (v : List ℕ) :
+  have hc (F : List ι → ℝ) (v : List ι) :
       mwordConv F (fun v => if v = [] then 1 else 0) v = F v := by
     induction v generalizing F with
     | nil => simp [mwordConv]
@@ -312,18 +312,8 @@ theorem mwordInf_reg {e : ℕ → ℝ → ℝ} {k : ℕ → ℝ} {w : List ℕ} 
 end Match
 
 /-- Words `G` in the current variable behind a root `b` of a kernel, for the table `T`. -/
-structure MwordCross (T : MwordTable) (b B : ℝ) (c c' K : ℕ → ℝ → ℝ) (G : List ℕ → ℝ → ℝ) :
+structure MwordBehind (T : MwordTable) (b B : ℝ) (c c' K : ℕ → ℝ → ℝ) (G : List ℕ → ℝ → ℝ) :
     Prop where
-  /-- Letter `0` is the zero letter. -/
-  zero : ∀ y, c 0 y = 0
-  /-- Its derivative is `0`. -/
-  zero' : ∀ y, c' 0 y = 0
-  /-- The other letters are positive, also at `b`. -/
-  pos : ∀ i, 0 < i → i < T.lead.length → ∀ y ∈ Ico b B, 0 < c i y
-  /-- Derivatives of the letters, also at `b`. -/
-  deriv : ∀ i, 0 < i → i < T.lead.length → ∀ y ∈ Ico b B, HasDerivAt (c i) (c' i y) y
-  /-- The derivatives are continuous. -/
-  cont : ∀ i, 0 < i → i < T.lead.length → ContinuousOn (c' i) (Ioo b B)
   /-- The kernels are continuous behind the root. -/
   ker : ∀ k, ContinuousOn (K k) (Ioo b B)
   /-- Logarithmic derivatives of differences. -/
@@ -337,12 +327,26 @@ structure MwordCross (T : MwordTable) (b B : ℝ) (c c' K : ℕ → ℝ → ℝ)
   /-- The words match at `b`. -/
   glue : ∀ w, MwordMatch b (G w)
 
-namespace MwordCross
+/-- The same with letters that stay positive behind the root. -/
+structure MwordCross (T : MwordTable) (b B : ℝ) (c c' K : ℕ → ℝ → ℝ) (G : List ℕ → ℝ → ℝ) : Prop
+    extends MwordBehind T b B c c' K G where
+  /-- Letter `0` is the zero letter. -/
+  zero : ∀ y, c 0 y = 0
+  /-- Its derivative is `0`. -/
+  zero' : ∀ y, c' 0 y = 0
+  /-- The other letters are positive, also at `b`. -/
+  pos : ∀ i, 0 < i → i < T.lead.length → ∀ y ∈ Ico b B, 0 < c i y
+  /-- Derivatives of the letters, also at `b`. -/
+  deriv : ∀ i, 0 < i → i < T.lead.length → ∀ y ∈ Ico b B, HasDerivAt (c i) (c' i y) y
+  /-- The derivatives are continuous. -/
+  cont : ∀ i, 0 < i → i < T.lead.length → ContinuousOn (c' i) (Ioo b B)
+
+namespace MwordBehind
 
 variable {T : MwordTable} {b B B₀ s : ℝ} {c c' K K₀ : ℕ → ℝ → ℝ} {G : List ℕ → ℝ → ℝ} {Λ : ℕ → ℝ}
   {y : ℝ}
 
-theorem sum_hasDerivAt (h : MwordCross T b B c c' K G) (hy : y ∈ Ioo b B) (a : ℕ)
+theorem sum_hasDerivAt (h : MwordBehind T b B c c' K G) (hy : y ∈ Ioo b B) (a : ℕ)
     (L : List (List ℕ)) : HasDerivAt (fun t => (L.map fun w => G (a :: w) t).sum)
       (K a y * (L.map fun w => G w y).sum) y := by
   induction L with
@@ -352,7 +356,7 @@ theorem sum_hasDerivAt (h : MwordCross T b B c c' K G) (hy : y ∈ Ioo b B) (a :
     exact ((h.word a w y hy).add ih).congr_deriv (by ring)
 
 /-- Shuffle products behind the root. -/
-theorem mul_eq (h : MwordCross T b B c c' K G) (hl : ∀ᶠ y in 𝓝[<] b, Mult (G · y)) :
+theorem mul_eq (h : MwordBehind T b B c c' K G) (hl : ∀ᶠ y in 𝓝[<] b, Mult (G · y)) :
     ∀ u v, ∀ y ∈ Ioo b B, G u y * G v y = ((shuffle u v).map (G · y)).sum
   | [], v, y, _ => by simp [h.nil]
   | a :: u, [], y, _ => by simp [h.nil]
@@ -373,12 +377,12 @@ theorem mul_eq (h : MwordCross T b B c c' K G) (hl : ∀ᶠ y in 𝓝[<] b, Mult
       Function.comp_def, Pi.add_apply]
 termination_by u v => u.length + v.length
 
-theorem value_match (h : MwordCross T b B c c' K G) (S : MwordSum) :
+theorem value_match (h : MwordBehind T b B c c' K G) (S : MwordSum) :
     MwordMatch b fun y => S.value s Λ (G · y) :=
   mwordMatch_sum S (F := fun p y => poly s p.2 * keyValue Λ (G · y) p.1) fun _ _ =>
     (mwordMatch_const _ _).mul ((h.glue _).mul (mwordMatch_const _ _))
 
-theorem value_hasDerivAt (h : MwordCross T b B c c' K G) (hy : y ∈ Ioo b B) (S : MwordSum) :
+theorem value_hasDerivAt (h : MwordBehind T b B c c' K G) (hy : y ∈ Ioo b B) (S : MwordSum) :
     HasDerivAt (fun y => S.value s Λ (G · y))
       (S.value s Λ fun | [] => 0 | k :: w => K k y * G w y) y := by
   induction S with
@@ -425,7 +429,7 @@ theorem deletions_value (Y : List ℕ → ℝ) (F : List ℕ → MwordSum) (w : 
       List.reverse_singleton, List.singleton_append, List.nil_append, List.reverse_nil]
     push_cast; ring
 
-theorem gapValue_mul (h : MwordCross T b B c c' K G) (hy : y ∈ Ioo b B) {i j : ℕ}
+theorem gapValue_mul (h : MwordBehind T b B c c' K G) (hy : y ∈ Ioo b B) {i j : ℕ}
     (hij : i = j ∨ (findGap i j T.gaps).isSome = true) :
     gapValue T K i j y * (c i y - c j y) = c' i y - c' j y := by
   by_cases e : i = j
@@ -448,9 +452,67 @@ theorem gapValue_mul (h : MwordCross T b B c c' K G) (hy : y ∈ Ioo b B) {i j :
       rw [Bool.cond_true, Option.getD_some]
       rcases hp with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> linarith
 
-theorem gapValue_continuousOn (h : MwordCross T b B c c' K G) (i j : ℕ) :
+theorem gapValue_continuousOn (h : MwordBehind T b B c c' K G) (i j : ℕ) :
     ContinuousOn (gapValue T K i j) (Ioo b B) :=
   continuousOn_list_sum _ fun k _ => continuousOn_const.mul (h.ker k.1)
+
+/-- **Fibration across the root `b`** for functions `H` of a word with the derivative rule of the
+words at infinity, on a class `P` of words that contains the subwords. -/
+theorem fib_eq_of (h : MwordBehind T b B c c' K G) (h₀ : MwordFamily T B₀ s c c' K₀ Λ)
+    (hB₀ : 0 < B₀) (hT : T.ok = true) (hG : ∀ᶠ y in 𝓝[<] b, Mult (G · y)) {H : List ℕ → ℝ → ℝ}
+    {P : List ℕ → Prop} (hP : ∀ w, P w → (∀ i ∈ w, i < T.lead.length) ∧ ∀ u, u.Sublist w → P u)
+    (h1 : ∀ y ∈ Ioo b B, H [] y = 1) (hm : ∀ w, P w → MwordMatch b (H w))
+    (hd : ∀ w, P w → ∀ y ∈ Ioo b B,
+      HasDerivAt (H w) (mwordVar (fun i j => gapValue T K i j y) 0 (H · y) w) y) (n : ℕ)
+    (hl : ∀ m ≤ n, ∀ w : List ℕ, w.length ≤ m → P w →
+      ∀ᶠ y in 𝓝[<] b, H w y = (fib T m w).value s Λ (G · y)) :
+    ∀ w : List ℕ, w.length ≤ n → P w →
+      ∀ y ∈ Ioo b B, H w y = (fib T n w).value s Λ (G · y) := by
+  have nil (y : ℝ) (hy : y ∈ Ioo b B) : H [] y = one.value s Λ (G · y) := by
+    rw [one_value s Λ ⟨h.nil y, (h.mul_eq hG · · y hy)⟩, h1 y hy]
+  induction n with
+  | zero =>
+    intro w hw _ y hy
+    rw [List.length_eq_zero_iff.1 (Nat.le_zero.1 hw)]
+    exact nil y hy
+  | succ n ih =>
+    intro w hw hPw y hy
+    cases w with
+    | nil => exact nil y hy
+    | cons a w =>
+      set v := a :: w with hv
+      have hT' := hT
+      simp only [ok, Bool.and_eq_true] at hT'
+      have hscale (i : ℕ) (hiv : i ∈ v) :
+          i = 0 ∨ (0 < i ∧ i < T.lead.length) ∧ (T.leadOf i).1 ∈ T.scales := by
+        rcases i with - | i
+        · exact Or.inl rfl
+        · have h2 := (hP v hPw).1 _ hiv
+          refine Or.inr ⟨⟨i.succ_pos, h2⟩, ?_⟩
+          have h3 : T.leadOf (i + 1) = T.lead.tail[i]'(by simp; omega) := by
+            simp [leadOf, List.getElem?_eq_getElem h2]
+          simpa using List.all_eq_true.1 hT'.1.1.2 _ (h3 ▸ List.getElem_mem _)
+      have hlim {Y : List ℕ → ℝ} (hY : Mult Y) :=
+        h₀.limit_reg hB₀ hT hY (of_decide_eq_true hT'.1.2) hscale
+      set A := (limit T T.scales v).value s Λ fun w => if w = [] then 1 else 0
+      refine MwordMatch.eq_right (B := B) (hm v hPw) (h.value_match _) (hd v hPw)
+        (fun y hy => ?_) (hl _ le_rfl v hw hPw) hy
+      have h1 := (h.value_hasDerivAt (s := s) (Λ := Λ) hy
+        (deletions T (fib T n) none [] v)).const_add A
+      rw [deletions_value] at h1
+      refine (h1.congr_deriv (mwordVar_congr _ 0 fun u hu hlen => (ih
+        (fun m hm => hl m (hm.trans n.le_succ)) u (by omega) ((hP v hPw).2 u hu)
+          y hy).symm)).congr_of_eventuallyEq ?_
+      filter_upwards [isOpen_Ioo.mem_nhds hy] with t ht
+      rw [fib, collect_value, value_append]
+      exact congrArg (· + _) ((hlim ⟨h.nil t, (h.mul_eq hG · · t ht)⟩).unique_zero
+        (hlim mword_mult_zero))
+
+end MwordBehind
+
+namespace MwordCross
+
+variable {T : MwordTable} {b B B₀ s : ℝ} {c c' K K₀ : ℕ → ℝ → ℝ} {G : List ℕ → ℝ → ℝ} {Λ : ℕ → ℝ}
 
 theorem mwordInf_match (h : MwordCross T b B c c' K G) (hb : b < B) {w : List ℕ}
     (hw : ∀ i ∈ w, i < T.lead.length) : MwordMatch b fun y => mwordInf (w.map (c · y)) := by
@@ -477,63 +539,28 @@ theorem fib_eq (h : MwordCross T b B c c' K G) (h₀ : MwordFamily T B₀ s c c'
         mwordInf (w.map (c · y)) = (fib T m w).value s Λ (G · y)) :
     ∀ w : List ℕ, w.length ≤ n → (∀ i ∈ w, i < T.lead.length) → okWord T (w ++ [0]) = true →
       ∀ y ∈ Ioo b B, mwordInf (w.map (c · y)) = (fib T n w).value s Λ (G · y) := by
-  have nil (y : ℝ) (hy : y ∈ Ioo b B) :
-      mwordInf (([] : List ℕ).map (c · y)) = one.value s Λ (G · y) := by
-    rw [one_value s Λ ⟨h.nil y, (h.mul_eq hG · · y hy)⟩]; simp
-  induction n with
-  | zero =>
-    intro w hw _ _ y hy
-    rw [List.length_eq_zero_iff.1 (Nat.le_zero.1 hw)]
-    exact nil y hy
-  | succ n ih =>
-    intro w hw hi hok y hy
-    cases w with
-    | nil => exact nil y hy
-    | cons a w =>
-      set v := a :: w with hv
-      have hpair := okWord_iff.1 hok
-      have hT' := hT
-      simp only [ok, Bool.and_eq_true] at hT'
-      have hscale (i : ℕ) (hiv : i ∈ v) :
-          i = 0 ∨ (0 < i ∧ i < T.lead.length) ∧ (T.leadOf i).1 ∈ T.scales := by
-        rcases i with - | i
-        · exact Or.inl rfl
-        · have h2 := hi _ hiv
-          refine Or.inr ⟨⟨i.succ_pos, h2⟩, ?_⟩
-          have h3 : T.leadOf (i + 1) = T.lead.tail[i]'(by simp; omega) := by
-            simp [leadOf, List.getElem?_eq_getElem h2]
-          simpa using List.all_eq_true.1 hT'.1.1.2 _ (h3 ▸ List.getElem_mem _)
-      have hlim {Y : List ℕ → ℝ} (hY : Mult Y) :=
-        h₀.limit_reg hB₀ hT hY (of_decide_eq_true hT'.1.2) hscale
-      set A := (limit T T.scales v).value s Λ fun w => if w = [] then 1 else 0
-      have hd (i : ℕ) (hiv : i ∈ 0 :: v) (y : ℝ) (hy : y ∈ Ioo b B) :
-          HasDerivAt (c i) (c' i y) y := by
-        rcases Nat.eq_zero_or_pos i with rfl | h0
-        · rw [h.zero', show c 0 = fun _ => 0 from funext h.zero]
-          exact hasDerivAt_const y 0
-        · exact h.deriv i h0 (hi i ((List.mem_cons.1 hiv).resolve_left h0.ne')) y ⟨hy.1.le, hy.2⟩
-      refine MwordMatch.eq_right (B := B) (h.mwordInf_match (hy.1.trans hy.2) hi)
-        (h.value_match _) (d := fun y => mwordVar (fun i j => gapValue T K i j y) 0
-          (fun u => mwordInf (u.map (c · y))) v) (fun y hy => ?_) (fun y hy => ?_)
-        (hl _ le_rfl v hw hi hok) hy
-      · refine mwordInf_hasDerivAt (g := gapValue T K) isOpen_Ioo (fun y _ => h.zero y)
-          (fun i hiv h0 y hy => h.pos i (Nat.pos_of_ne_zero h0) (hi i hiv) y ⟨hy.1.le, hy.2⟩)
-          hd (fun i hiv => ?_) (fun i _ j _ => h.gapValue_continuousOn i j) gapValue_symm
-          (gapValue_self 0) (fun y hy => (hpair.imp fun hij => h.gapValue_mul hy hij).isChain) hy
-        rcases Nat.eq_zero_or_pos i with rfl | h0
-        · rw [show c' 0 = fun _ => 0 from funext h.zero']
-          exact continuousOn_const
-        · exact h.cont i h0 (hi i ((List.mem_cons.1 hiv).resolve_left h0.ne'))
-      · have h1 := (h.value_hasDerivAt (s := s) (Λ := Λ) hy
-          (deletions T (fib T n) none [] v)).const_add A
-        rw [deletions_value] at h1
-        refine (h1.congr_deriv (mwordVar_congr _ 0 fun u hu hlen => (ih
-          (fun m hm => hl m (hm.trans n.le_succ)) u (by omega) (fun i hiu => hi i (hu.subset hiu))
-          (okWord_iff.2 (hpair.sublist (hu.append_right [0]))) y hy).symm)).congr_of_eventuallyEq ?_
-        filter_upwards [isOpen_Ioo.mem_nhds hy] with t ht
-        rw [fib, collect_value, value_append]
-        exact congrArg (· + _) ((hlim ⟨h.nil t, (h.mul_eq hG · · t ht)⟩).unique_zero
-          (hlim mword_mult_zero))
+  intro w hw hi hok y hy
+  refine h.fib_eq_of h₀ hB₀ hT hG (H := fun w y => mwordInf (w.map (c · y)))
+    (P := fun w => (∀ i ∈ w, i < T.lead.length) ∧ okWord T (w ++ [0]) = true)
+    (fun w hw => ⟨hw.1, fun u hu => ⟨fun i hi => hw.1 i (hu.subset hi),
+      okWord_iff.2 ((okWord_iff.1 hw.2).sublist (hu.append_right [0]))⟩⟩) (fun y _ => by simp)
+    (fun w hw => h.mwordInf_match (hy.1.trans hy.2) hw.1) (fun w hw y hy => ?_) n
+    (fun m hm w h1 h2 => hl m hm w h1 h2.1 h2.2) w hw ⟨hi, hok⟩ y hy
+  · have hd (i : ℕ) (hiv : i ∈ 0 :: w) (y : ℝ) (hy : y ∈ Ioo b B) :
+        HasDerivAt (c i) (c' i y) y := by
+      rcases Nat.eq_zero_or_pos i with rfl | h0
+      · rw [h.zero', show c 0 = fun _ => 0 from funext h.zero]
+        exact hasDerivAt_const y 0
+      · exact h.deriv i h0 (hw.1 i ((List.mem_cons.1 hiv).resolve_left h0.ne')) y ⟨hy.1.le, hy.2⟩
+    refine mwordInf_hasDerivAt (g := gapValue T K) isOpen_Ioo (fun y _ => h.zero y)
+      (fun i hiv h0 y hy => h.pos i (Nat.pos_of_ne_zero h0) (hw.1 i hiv) y ⟨hy.1.le, hy.2⟩)
+      hd (fun i hiv => ?_) (fun i _ j _ => h.gapValue_continuousOn i j) gapValue_symm
+      (gapValue_self 0) (fun y hy => ((okWord_iff.1 hw.2).imp fun hij =>
+        h.gapValue_mul hy hij).isChain) hy
+    rcases Nat.eq_zero_or_pos i with rfl | h0
+    · rw [show c' 0 = fun _ => 0 from funext h.zero']
+      exact continuousOn_const
+    · exact h.cont i h0 (hw.1 i ((List.mem_cons.1 hiv).resolve_left h0.ne'))
 
 end MwordCross
 
