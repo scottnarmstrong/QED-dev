@@ -20,8 +20,9 @@ remainders `aRm`, `aRd` and the finite part `aFin`, the hypotheses `hmodel` and 
 
 **Normalization.** The factor of f3a is `setEConst d`, which is `1 / 3072 = 1 / 64 · 1 / 48` at
 `d = 4`: the Schwinger factors `1 / ∏ Γ(νᵢ)` with `ν = (1, 1, 1, 2, 2, 2, 2, 2)` (`aNu`) are `1`,
-and the signs of the Minkowski denominators are in `aLiftSign`. The factor is derived by hand and
-not verified in Lean. A wrong factor would not be detected by the theorems of this file.
+and the signs of the Minkowski denominators are in `aLiftSign`. That this is the factor of the
+diagrams is `linkConst_f3a` and `familyDiagLink_f3a` in `QED.ChainProof`; the theorems of this file
+do not use it.
 -/
 
 @[expose] public section
