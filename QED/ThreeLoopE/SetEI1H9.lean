@@ -33,9 +33,12 @@ theorem i1B_gt {g : ℝ} (hg : 0 < g) :
     HasFP (fun s => i1fKGt i1TabWB2 s g) (i1BTabWB3gt g) :=
   i1B_gt_of_rows hg (i1BGt_sum1 hg) (i1BGt_sum2 hg) (i1BGt_sum3 hg)
 
+theorem i1H9_gt : ∀ᵐ g ∂dlogMeasure, HasFP (fun s => i1fKGt i1TabWB2 s g) (i1BTabWB3gt g) :=
+  ae_dlog_pos.mono fun _ hg => i1B_gt hg
+
 /-- **H9** for the tables `WB2` and `WB3`. -/
 theorem i1H9 : I1H9 i1TabWB2 i1BTabWB3gt i1BTabWB3lt :=
-  ⟨ae_dlog_pos.mono fun _ hg => i1B_gt hg, ae_dlog_pos.mono fun _ hg => i1B_lt hg⟩
+  ⟨i1H9_gt, ae_dlog_pos.mono fun _ hg => i1B_lt hg⟩
 
 end QED.ThreeLoopE
 
