@@ -76,9 +76,10 @@ theorem cstSum_eq {C : Split} {D : ThmR.Data} {X : ThmR.Term} {ks : List ℕ}
   refine congrArg _ (List.map_congr_left fun k hk => ?_)
   rw [CPoly.eval_var, OneLetter.place_photon (ls := []) (h2 k hk)]
 
-/-- **From a split to `LetterEq`**, with any proof of the value of the constant exponent pieces. The list `v d a` contains, for each summand of the split, the
-values of its blocks. The permutation `t` puts the photon names in the order of `LVal`: the first
-factor of `LVal` has the photon `t 0`. -/
+/-- **From a split to `LetterEq`**, with any proof of the value of the constant exponent pieces.
+The list `v d a` contains, for each summand of the split, the values of its blocks. The
+permutation `t` puts the photon names in the order of `LVal`: the first factor of `LVal` has the
+photon `t 0`. -/
 theorem letterEq_split_of {q : ℕ} {T : ℂ → (Fin (3 + q) → ℝ) → ℂ} {D : ThmR.Data} {X : ThmR.Term}
     {fs : List Fac} {ex : List (List ℕ)} {reps : List (ℕ × CPoly)} {num : List (List CPoly)}
     {ks : List ℕ} {L : List LVal} (t : Equiv.Perm (Fin 3)) (w : ℂ → ℂ)
