@@ -4,6 +4,9 @@
 level, but the last two-variable integral has two square roots that no tried chart removes together. The
 Laporta-Remiddi 1995 method does not carry over to the numerator of I₁.**
 
+**A1c (last part of this file): an independent search over other integrands, masters, deformations,
+momentum and position space and integration orders found no other route.**
+
 Offline notes (2026-12-23); the scripts named below are not in the repository. The target
 `i1PInt 0 = setELaurentI1 0` is open and no complete route is known yet.
 
@@ -323,3 +326,102 @@ four-stage hyperlogarithm route, and the fields Q(i sqrt3, sqrt5) would add to i
 `g0odd.py` group 0 on the common fibre; `j5sum.py` J5 (writes `data/J5.pkl`); `oddtot.py` its root words; `ordersF0.py` order scan;
 `baseLam.py`, `baseMu.py` base charts; `tau.py`, `stokes1.py`, `stokes2.py` negative tests; `lr_cut.py`, `lr_letters.py`, `j0num.py`
 Laporta-Remiddi; `j3bad.c` non-finite points. `laporta-remiddi-1995.pdf` and `lr95/` must stay out of git.
+
+# Independent search A1c (offline, 2026-12-23): no other route found
+
+# A1c: a different route for I1(0) (working file, 2026-12-23)
+
+STATUS: STOPPED. VERDICT: NONE. No genuinely different route was found; every candidate is rejected with the evidence below.
+The parametric route of A1/A1b (two-root base function J5) remains the only live line.
+Target: `i1PInt 0 = 5 zeta(5) - pi^2 zeta(3)/2 = -0.747274275175038722934...`
+Scripts in this directory; run with `venv/bin/python <script>` (each < 1 min).
+`reduc.py`, `common.py` are copies of A1's (path changed to this worktree); `common.py` re-checks U, F, Q against the momenta: True, True, True.
+
+## 0. Literature fact (read, not relied on for the value)
+Melnikov-van Ritbergen, hep-ph/0005131, App. C: their master I1 is exactly ours, (-1)<p.k2>/(D1...D8), same D's as `i1F`,
+with I1 = C(eps)(-5 zeta5 + pi^2 zeta3/2 + O(eps)). They take it from Laporta-Remiddi 1996 (ref. [10]); it is not recomputed there.
+Their own method for new masters (I10, I18) is a large-mass Taylor series in p^2/M^2 whose coefficients are vacuum integrals
+evaluated by Gamma functions, then summed on shell with harmonic sums. See 4(b) for why that fails for I1.
+
+## 1. Notation and structure used below
+F = U*S - Phi, S = y0+...+y4 (electron parameters), Phi = 2-forest polynomial = Kirchhoff polynomial of G/(v0=v5) (massless graph).
+Equivalently F = U * B^T A^-1 B (A = photon-loop matrix, B = sum of electron vectors). The graph closed by the external line is K_{3,3};
+it is bipartite, so its girth is 4: every one-loop subgraph is a box, there is no triangle or bubble.
+
+## 2. Ranking (best first) -- all candidates fail; see verdict
+| # | Candidate | Quick test | Verdict |
+|---|---|---|---|
+| 1 | Other integrand of the same family (IBP, dims, dots, numerators) | argument + reducibility tests (3a) | rejected: every such integrand has letters in {U,F} of this graph |
+| 2 | Known masters fix I1 by an exact d=4 relation | argument (3b) | rejected: I1 is the top-sector master; no lower-only relation exists |
+| 3 | One-parameter deformation + DE | cut/sector analysis (3c), reducibility (`deform.py`) | rejected: every deformation brings elliptic/K3 sectors |
+| 4 | Momentum / position space, sub-integrals, series | (3d) | rejected |
+| 5 | New orders of the proved reductions | Cremona and linear changes (`crem.py`, `gram.py`) | nothing new; the nonlinear charts are A1b's |
+
+## 3. Evidence
+
+### 3a. Reducibility tests (compatibility graphs with Fubini over all orders; output = largest reducible variable sets)
+| Polynomial set | Largest reducible sets | Script |
+|---|---|---|
+| {U,F} original | {5,6,7} only (photons) | `crem.py -` |
+| {U,F} after Cremona y_s -> 1/y_s, all 256 subsets S | {5,6,7} for every S | `crem.py` -> `crem_all.log` |
+| {U,F} in worldline/Gram variables (A_jj, overlaps; linear, unimodular) | {A1,A2,A3} only (= photons), with or without domain facets | `gram.py` |
+| {F} alone (dotted scalars at d=4, or d=6: U^0) | {5,6,7} | `fonly.py` |
+| {U, F + l y_i U}: mass l on line i (l a parameter) | electrons: {567}; photon i: the two other photons only | `deform.py` |
+| off-shell {U, U S - x Phi} | {5,6,7} | `deform.py` |
+| {U, Phi} (massless propagator graph) | ALL 8 | `xvar.py` |
+| {Phi, S} (4-loop vacuum G/(v0=v5), electrons massive) | ALL 8 | `fonly.py` |
+| {U, Phi, S} | 4 (one electron + photons) | `xvar.py` |
+| 4-loop vacuum K_{3,3}, closing line a0: {a0 U + Phi, S + a0} / {a0 U+Phi, S} | 4 (+a0) | `v6.py` |
+So the obstruction is exactly the mass term coupling U and S in F = US - Phi; neither the massless problem nor the glued vacuum graph has it.
+No variable change of Cremona or linear type removes it.
+
+### 3b. IBP (candidates 1 and 2, the coordinator's question)
+- The certificate gives 2 I1 = (3d-13)/(d-4) J0 + lower (A1 `cert_i1.py`): I1 and J0 differ by lower masters, so the top sector has ONE master.
+- Any top-sector integral X (any numerator, dots, any d) is X = r(d) I1 + lower. Its Feynman-parameter integrand is
+  N * U^a * F^b with the SAME U, F (numerators and dots change only N and the exponents); compatibility graphs depend only on the
+  polynomial set, and 3a shows {U,F} and {F} are not reducible beyond the photons. So X(4) is exactly as hard as I1(4).
+- "Lower masters only to proved orders" is trivially met by X = I1 itself; the question is only X's value, which is no easier.
+- A relation fixing I1(4) from lower masters alone would make I1 reducible, contradicting the single top master
+  (A1's maximal-cut recursion: no M_n/M_1 singular at d = 4). Symmetric/antisymmetric numerators reduce with zero top coefficient.
+- Gram-determinant (dimension-specific) relations: only 4 independent vectors (k1,k2,k3,p) in d = 4, so none.
+- No IBP solver was written: the answer does not depend on the reduction.
+
+### 3c. Deformations (candidate 3)
+Cuts separating v0 from v5 (enumerated by hand): electron counts 1 or 3, so off shell (p^2 = -x) has thresholds x = 1 and x = 9;
+the 3-electron cuts {e1,e3,e4}, {e2,e3,e5}, ... are sunrise/banana type: elliptic in x. Rejected.
+Photon mass l on k2: the sector {e2,e3,e4,k2} (contract e1,e5,k1,k3: vertex classes {v0,v1,v3} and {v2,v4,v5}, all four kept lines
+cross, p enters the first class and leaves the second; checked by hand) is a 3-loop banana with masses (m,m,m,l) at p^2 = m^2.
+Four-mass 3-loop bananas are K3-type periods (literature, not computed here); this one degenerates only where p^2 hits a pseudo-threshold,
+(m-l)^2 = m^2, i.e. l = 0 or 2m. Electron mass mu on e3: the same sector is a banana (m,mu,m,0); I expect it elliptic in mu
+(sunrise-type curve, degenerate at mu = m) but did not compute it.
+So every one-parameter path from an easy boundary to the target crosses non-polylogarithmic sectors, unless they decouple from I1's DE,
+which needs an IBP reduction of a new massive family (not available). Lean cost of any DE route: proving the DE, boundary and
+analytic continuation for ~50+ masters: far above the parametric route. Rejected.
+
+### 3d. Momentum / position space (candidate 4)
+(a) Sub-integrals: girth 4, so the smallest sub-integral is a box with >= 3 off-shell legs (weight 2 with a Kallen root);
+the 2-loop subgraphs are LR's crossed vertex V (6 lines, genus 1 per A1b) or a 7-line double box with two off-shell legs.
+(b) Taylor series in p^2 (MvR's method): rigorous here (only the hard region contributes, since every soft photon region is scaleless),
+radius = on-shell point. But at p = 0 the graph is a tetrahedron with two subdivided edges; massive edges e2, e3, e4 form a Hamiltonian path,
+e1 and e5 are in series with photons k1, k3. Coefficients are 3-loop vacuum tetrahedra with >= 3 massive lines (sixth-root-of-unity
+constants, not Gamma functions), needed in closed form for all n. MvR succeeded for I10, I18 only because their vacuum graphs are Gamma functions.
+(c) Gegenbauer: needs massless lines; with five massive electrons each propagator brings sqrt(K^2(K^2+4m^2)) and the last angular
+integration is elliptic (Laporta, hep-ph/9404203, as reported by A1).
+(d) 5-D picture: on shell, (p-K)^2 + m^2 = (P - K~)^2 with P = (p, m) null in 5-D and loops in 4-D; the graph is non-planar, so no
+dual-conformal shortcut.
+
+### 3e. Checks of the facts used
+- `phichk.py`: U = Kirchhoff polynomial of G and Phi = U S - F = Kirchhoff polynomial of G/(v0=v5), by spanning-tree enumeration: True, True.
+- All reducibility statements are exact computations (python-flint factorization); they are upper bounds on the letters (a set that is
+  not reducible by compatibility graphs may still integrate by luck), which is why A1/A1b checked the letters that really occur.
+
+## 4. Verdict and what I am unsure of
+- NONE of candidates 1-5 gives a route. The obstruction is structural: the mass term in F = U S - Phi. Massless {U,Phi} and the glued
+  4-loop vacuum {Phi,S} are each fully linearly reducible, but every representation of I1 inside its own IBP family keeps {U,F}, and
+  Cremona, linear (worldline) changes, mass or off-shell deformations do not remove it.
+- Non-parametric methods either need non-polylogarithmic sectors (DE in any mass or p^2), closed forms of massive vacuum tetrahedra
+  for all n (Taylor series), or the genus-1 vertex V (Laporta-Remiddi, A1b now lists it OPEN, not rejected).
+- Unsure: (i) whether the banana sectors really enter the DE of I1 in a deformation (needs an IBP reduction of a new massive family);
+  (ii) the elliptic claim for the (m,mu,m,0) banana is expected, not computed; (iii) compatibility graphs can overstate letters.
+- Recommendation: do not open a new line from this packet. If the I1 effort continues, the cheapest remaining options are A1b's base
+  split and, as a check of feasibility only, Laporta-Remiddi's H1 (A1b section 5).
