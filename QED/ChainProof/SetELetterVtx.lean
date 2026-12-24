@@ -50,7 +50,8 @@ theorem letter_vtx {D : ThmR.Data} {X : ThmR.Term} {i l j k n : ℕ} {q : List (
     (hc : OneLetter.cstOK (vtxSplit i l j k n q ls ex reps P Q) D X [j, k] = true)
     (hi : i < 3) (hl : 3 ≤ l) (hl' : l < 3 + n) (hj : j < 3) (hk : k < 3)
     (hn : ls.length = q.length) (hd : ls.Nodup) (hp : ∀ l ∈ ls, 3 ≤ l ∧ l < 3 + n)
-    (hC : VtxValue q (liftCert (vtxTable q) V st) m) (hV : liftEq q V st [([], 1)] [([1], 1)] Q = true)
+    (hC : VtxValue q (liftCert (vtxTable q) V st) m)
+    (hV : liftEq q V st [([], 1)] [([1], 1)] Q = true)
     {d : ℝ} (h4 : 4 < d) {a : Fin 3 → ℝ}
     (ha : ∀ i, 0 < a i) :
     IntegrableOn (fun y : Fin n → ℝ => D.letter X d (Fin.append a y)) (orth _) ∧
@@ -107,7 +108,8 @@ theorem letterEq_vtx {w : ℝ} {D : ThmR.Data} {r : ℕ} (t : Equiv.Perm (Fin 3)
       (D.terms.getD r ⟨0, [], []⟩) [t 1, t 2] = true)
     (hl : 3 ≤ l) (hl' : l < 3 + n) (hn : ls.length = q.length) (hd : ls.Nodup)
     (hp : ∀ l ∈ ls, 3 ≤ l ∧ l < 3 + n)
-    (hC : VtxValue q (liftCert (vtxTable q) V st) m) (hV : liftEq q V st [([], 1)] [([1], 1)] Q = true)
+    (hC : VtxValue q (liftCert (vtxTable q) V st) m)
+    (hV : liftEq q V st [([], 1)] [([1], 1)] Q = true)
     {c : ℂ → ℂ} {f : ℝ → ℝ → ℝ}
     (hP : ∀ d b : ℝ, 4 < d → 0 < b → ((w * ((∫ x in Ioi 0, P.eval (oneVar (d / 2) b x) *
       OneFix.oneW d b x) * (2 / d * m)) : ℝ) : ℂ) = c d * f d b) :
