@@ -127,7 +127,7 @@ def f3cLP : ZPoly :=
 
 /-- The line family of certified six-line data whose polynomial has degree at most `4`. -/
 noncomputable def SetESixLine.family (M : SetESixLine) (hw : ∀ i, 1 ≤ M.w i)
-    (hd : ∀ t ∈ M.G, ∑ k : Fin 6, t.1.getD k 0 ≤ 4) : LineFamily 6 where
+    (hd : ∀ t ∈ M.G, ∑ k : Fin 6, t.1.getD k 0 ≤ 4) : LineFamily 6 := TreeFamily.toLineFamily {
   S := M.sector
   w := M.w
   one_le_w := hw
@@ -145,7 +145,10 @@ noncomputable def SetESixLine.family (M : SetESixLine) (hw : ∀ i, 1 ≤ M.w i)
   raise_spec i := jetRaise_spec (ZPoly.ofN M.G) 4 (fun t ht => by
     obtain ⟨u, hu, rfl⟩ := List.mem_map.1 ht
     exact hd u hu) i
-  line T := (M.box_check T).2
+  line T := (M.box_check T).2 }
+
+noncomputable instance (M : SetESixLine) (hw : ∀ i, 1 ≤ M.w i)
+    (hd : ∀ t ∈ M.G, ∑ k : Fin 6, t.1.getD k 0 ≤ 4) : (M.family hw hd).Tree := ⟨_, rfl⟩
 
 /-- The line family of `I₆`. -/
 noncomputable def f3cLine6 : LineFamily 6 :=
@@ -154,6 +157,10 @@ noncomputable def f3cLine6 : LineFamily 6 :=
 /-- The line family of `I₇`. -/
 noncomputable def f3cLine7 : LineFamily 6 :=
   i7SixLine.family (by decide +kernel) (by decide +kernel)
+
+noncomputable instance : f3cLine6.Tree := inferInstanceAs (i6SixLine.family _ _).Tree
+
+noncomputable instance : f3cLine7.Tree := inferInstanceAs (i7SixLine.family _ _).Tree
 
 /-! ### The faces -/
 
