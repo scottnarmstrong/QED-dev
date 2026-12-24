@@ -29,10 +29,11 @@ namespace QED.ThreeLoopE.ThmR
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The conditions on a group of terms on a simplicial cone with rays `R`: `-σ` are the lowest orders
+/-- The conditions on a group of terms on a simplicial cone with rays `R`: `-σ`: lowest orders
 (`0` or `-1`; for `-1` the first derivative vanishes as well), `J` are the flat faces,
 `κ` the orders of `U`, `V` the lengths of the rays, `r` the radius in `d`. -/
-structure Grp (S : Data) (R : ι → Ray) (σ : ι → ℕ) (ρ r δ : ℝ) (V : ι → ℝ) (h : ρ ≤ 1) (G : List Term)
+structure Grp (S : Data) (R : ι → Ray) (σ : ι → ℕ) (ρ r δ : ℝ) (V : ι → ℝ) (h : ρ ≤ 1)
+    (G : List Term)
     (J : ι → Bool) (κ : ι → ℤ) : Prop where
   good : ∀ X ∈ G, Good S R σ X
   flat : ∀ X ∈ G, ∀ j, (R j).flat X = J j
@@ -44,7 +45,8 @@ structure Grp (S : Data) (R : ι → Ray) (σ : ι → ℕ) (ρ r δ : ℝ) (V :
     (∀ j, z j ∈ near ρ h) → σ i = 0 ∨ σ i = 1 ∧
       HasDerivAt (fun w => (G.map fun X => S.rtm R σ X d (Function.update z i w)).sum) 0 0
 
-variable {S : Data} {R : ι → Ray} {σ : ι → ℕ} {ρ r δ : ℝ} {V : ι → ℝ} {G : List Term} {J : ι → Bool} {κ : ι → ℤ}
+variable {S : Data} {R : ι → Ray} {σ : ι → ℕ} {ρ r δ : ℝ} {V : ι → ℝ}
+  {G : List Term} {J : ι → Bool} {κ : ι → ℤ}
 
 /-- **The bound of a group.** -/
 theorem group_bound (g : Geo S R ρ) (hG : Grp S R σ ρ r δ V g.h1 G J κ) (A : ℝ) (N : ℕ) :
@@ -175,7 +177,8 @@ theorem rmon_chart (X : Term) (m : List (ℕ × ℕ)) :
     S.rmon R σ X m (fun j => t j) = (∏ j, (t j : ℂ) ^ σ j) * (∏ j, (t j : ℂ) ^ (idot S.nu (R j).v -
       2 * (R j).oP.getD X.u 0)) * S.evA m (pt (fun j => (R j).v) fun j => t j) := by
   have h0 : ∀ j, (t j : ℂ) ≠ 0 := fun j => Complex.ofReal_ne_zero.2 (ht j).ne'
-  rw [Data.rmon, prod_shift h0, mul_assoc, mul_assoc, mon_split h0 X m (fun a => S.rN R a fun j => t j) fun k => S.rP R k fun j => t j,
+  rw [Data.rmon, prod_shift h0, mul_assoc, mul_assoc, mon_split h0 X m
+    (fun a => S.rN R a fun j => t j) fun k => S.rP R k fun j => t j,
     Data.evA]
   congr 3
   refine List.map_congr_left fun p _ => ?_
@@ -186,7 +189,8 @@ omit [DecidableEq ι] in
 /-- One term with all its factors, in the coordinates. -/
 theorem term_chart (g : Geo S R ρ) {X : Term} (h : S.Wf X) (h1 : ∀ j, t j ≤ 1) (d : ℂ) :
     (∏ j, (t j : ℂ) ^ σ j) * (evM S.nu (pt (fun j => (R j).v) fun j => t j) *
-      S.tval X d (pt (fun j => (R j).v) fun j => t j)) = ((∏ j, t j ^ (R j).oP.getD X.u 0 : ℝ) : ℂ) ^ (-(d - 4) / 2) *
+      S.tval X d (pt (fun j => (R j).v) fun j => t j)) =
+      ((∏ j, t j ^ (R j).oP.getD X.u 0 : ℝ) : ℂ) ^ (-(d - 4) / 2) *
         S.rtm R σ X d fun j => t j := by
   have h0 : ∀ j, (t j : ℂ) ≠ 0 := fun j => by exact_mod_cast (ht j).ne'
   have hn : ∀ j, (t j : ℂ) ∈ near ρ g.h1 := fun j => near_ofReal (ht j).le (h1 j)
@@ -301,10 +305,12 @@ theorem cone_bound {n : ℕ} (g : Geo S R ρ) (hδ : 0 ≤ δ) (hn : S.nu.length
       rw [← List.sum_map_mul_left, ← List.sum_map_mul_left]
       congr 1
       refine List.map_congr_left fun X hX => ?_
-      rw [show ((∏ j, t j ^ σ j : ℝ) : ℂ) = ∏ j, (t j : ℂ) ^ σ j by push_cast; rfl, term_chart (fun j => (ht j).1) g (hG.good X hX).wf fun j => (ht j).2]
+      rw [show ((∏ j, t j ^ σ j : ℝ) : ℂ) = ∏ j, (t j : ℂ) ^ σ j by push_cast; rfl,
+        term_chart (fun j => (ht j).1) g (hG.good X hX).wf fun j => (ht j).2]
       simp only [hG.kap X hX]
     refine le_of_mul_le_mul_left ?_ hσ
-    rw [← Real.norm_of_nonneg hσ.le, ← Complex.norm_real, ← norm_mul, e, norm_mul, Complex.norm_real,
+    rw [← Real.norm_of_nonneg hσ.le, ← Complex.norm_real, ← norm_mul, e, norm_mul,
+      Complex.norm_real,
       Real.norm_of_nonneg hσ.le]
     refine (mul_le_mul (norm_kap_le (fun j => (ht j).1) (fun j => (ht j).2) κ hd) (H d hd' t ht)
       (norm_nonneg _) (prod_nonneg fun j _ => Real.rpow_nonneg (ht j).1.le _)).trans ?_

@@ -5,7 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ThreeLoopE.SetEThmRChk
+public import QED.ThreeLoopE.SetEThmRFst
 public import Lean.ToExpr
 
 /-!
@@ -24,6 +24,11 @@ deriving instance Lean.ToExpr for Data
 deriving instance Lean.ToExpr for Ray
 deriving instance Lean.ToExpr for Cone
 deriving instance Lean.ToExpr for Tree
+deriving instance Lean.ToExpr for Fst
+
+/-- A number written in base 91 with the characters from `#` to `~` without the backslash. -/
+def num (s : String) : ℕ :=
+  s.foldl (fun n c => 91 * n + (c.toNat - if c.toNat < 92 then 35 else 36)) 0
 
 /-- The digits of packed numbers: base `b`, `k` digits in each number. -/
 def unpack (b k : ℕ) (l : List ℕ) : List ℕ :=

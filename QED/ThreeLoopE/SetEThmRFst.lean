@@ -77,7 +77,8 @@ def Data.nN (S : Data) (r : Ray) (a : ℕ) : Poly := lead r.v (r.oN.getD a 0 + 1
 /-- The coefficients of order `1` of the exponent pieces are right. -/
 def Data.ex1OK (S : Data) (r : Ray) : List (ℕ × ℕ) → List Poly → Bool
   | [], [] => true
-  | e :: l, p :: ps => feqf (if r.pc e = 0 then fq1 (S.lP r e.1) (S.nP r e.1) (S.lP r e.2) (S.nP r e.2)
+  | e :: l, p :: ps => feqf (if r.pc e = 0 then fq1 (S.lP r e.1) (S.nP r e.1) (S.lP r e.2)
+      (S.nP r e.2)
       else if r.pc e = 1 then (S.lP r e.1, S.lP r e.2) else ([], [([], 1)])) (S.frP r p) &&
         S.ex1OK r l ps
   | _, _ => false
@@ -85,8 +86,8 @@ def Data.ex1OK (S : Data) (r : Ray) : List (ℕ × ℕ) → List Poly → Bool
 /-- The first-order coefficient of a monomial in the atoms. -/
 def dsym (r : Ray) (f : Fst) : List (ℕ × ℕ) → Poly
   | [] => []
-  | (a, k) :: m => pmul [(symM r (if k = 1 then m else (a, k - 1) :: m), (k : ℤ))] (f.at1.getD a []) ++
-      pmul [(symM r [(a, k)], 1)] (dsym r f m)
+  | (a, k) :: m => pmul [(symM r (if k = 1 then m else (a, k - 1) :: m), (k : ℤ))] (f.at1.getD a [])
+      ++ pmul [(symM r [(a, k)], 1)] (dsym r f m)
 
 /-- The product of a coefficient, a monomial, a number and a polynomial. -/
 def mulC (c : List ℤ) (m : List ℕ) (z : ℤ) (p : Poly) : List (List ℕ × List ℤ) :=
@@ -121,7 +122,8 @@ end
 /-! ### Fractions -/
 
 /-- The fraction `p` has the value `c` at `x`. -/
-@[expose] def FV (x : ℕ → ℂ) (p : Poly × Poly) (c : ℂ) : Prop := ev p.2 x ≠ 0 ∧ ev p.1 x = c * ev p.2 x
+@[expose] def FV (x : ℕ → ℂ) (p : Poly × Poly) (c : ℂ) : Prop :=
+  ev p.2 x ≠ 0 ∧ ev p.1 x = c * ev p.2 x
 
 variable {x : ℕ → ℂ} {p q : Poly × Poly} {c c' : ℂ}
 
@@ -184,8 +186,8 @@ theorem red_der (hz : ∀ j, j ≠ i → z j ≠ 0) (v : ι → List ℤ) (o : �
     have e : ∀ w, (∏ j, Function.update z i 1 j ^ o j) * red v o (m :: p) (Function.update z i w) =
         ((m.2 : ℂ) * ∏ j, Function.update z i 1 j ^ idot m.1 (v j)) * w ^ (idot m.1 (v i) - o i) +
           (∏ j, Function.update z i 1 j ^ o j) * red v o p (Function.update z i w) := fun w => by
-      have e1 : ∏ j, Function.update z i 1 j ^ idot m.1 (v j) = (∏ j, Function.update z i 1 j ^ o j) *
-          ∏ j, Function.update z i 1 j ^ (idot m.1 (v j) - o j) := by
+      have e1 : ∏ j, Function.update z i 1 j ^ idot m.1 (v j) = (∏ j, Function.update z i 1 j ^ o j)
+          * ∏ j, Function.update z i 1 j ^ (idot m.1 (v j) - o j) := by
         rw [← prod_mul_distrib]
         exact prod_congr rfl fun j _ => by rw [← zpow_add₀ (upd_ne hz j)]; congr 1; ring
       simp only [red, List.map_cons, List.sum_cons]
@@ -229,7 +231,7 @@ theorem quot_der {A : ℂ → ℂ} {a a' : Poly} (hA : HasDerivAt A (ev a' (xl R
 /-- The value of a polynomial in the leading atoms. -/
 theorem frP_val (hA : ∀ a, (S.at a).2 < S.P.length) (p : Poly) :
     FV (xl R z i) (S.frP (R i) p) (ev p (S.al R z i)) := by
-  have h : ∀ (m : List ℕ) a, FV (xl R z i) (S.frM (R i) a m) (evM m fun k => S.al R z i (a + k)) := by
+  have h : ∀ m a, FV (xl R z i) (S.frM (R i) a m) (evM m fun k => S.al R z i (a + k)) := by
     intro m
     induction m with
     | nil => intro a; simpa [Data.frM, evM] using FV.const (x := xl R z i) 1
@@ -256,8 +258,10 @@ theorem ex_der (hA : ∀ a, (S.at a).2 < S.P.length) : ∀ (l : List (ℕ × ℕ
   | [], [], _, _, _ => by simpa [ev] using hasDerivAt_const (0 : ℂ) (0 : ℂ)
   | e :: l, p :: ps, hl, hp, h => by
     simp only [Data.ex1OK, Bool.and_eq_true] at h
-    have ih := ex_der hA l ps (fun e he => hl e (by simp [he])) (fun e he => hp e (by simp [he])) h.2
-    obtain ⟨c', h3, h4⟩ := quot_der g hz hn (rP_der g hz e.1) (ev_lP g hz e.1).symm (hl e (by simp)).2
+    have ih := ex_der hA l ps (fun e he => hl e (by simp [he])) (fun e he => hp e (by simp [he]))
+      h.2
+    obtain ⟨c', h3, h4⟩ := quot_der g hz hn (rP_der g hz e.1) (ev_lP g hz e.1).symm
+      (hl e (by simp)).2
     have h5 := (hasDeriv_zpow (hp e (by simp))).mul h3
     have e1 : ∀ w, S.rex R e (Function.update z i w) = w ^ (R i).pc e *
         ((∏ j, Function.update z i 1 j ^ (R j).oP.getD e.1 0) * S.rP R e.1 (Function.update z i w) /
@@ -282,8 +286,9 @@ theorem mon_der (hA : ∀ a, (S.at a).2 < S.P.length) (hr : S.repOK (R i) 0 (R i
     {f : Fst} (hf : ∀ a < (R i).rep.length, feqf (fq1 (S.lN (R i) a) (S.nN (R i) a)
       (S.lP (R i) (S.at a).2) (S.nP (R i) (S.at a).2)) (S.frP (R i) (f.at1.getD a [])) = true)
     (Q : ℕ → ℂ → ℂ) (hQ : ∀ a w, Q a w = (∏ j, Function.update z i 1 j ^ (R j).oN.getD a 0) *
-      S.rN R a (Function.update z i w) / ((∏ j, Function.update z i 1 j ^ (R j).oP.getD (S.at a).2 0) *
-        S.rP R (S.at a).2 (Function.update z i w)))
+      S.rN R a (Function.update z i w) /
+        ((∏ j, Function.update z i 1 j ^ (R j).oP.getD (S.at a).2 0) *
+          S.rP R (S.at a).2 (Function.update z i w)))
     (m : List (ℕ × ℕ)) (hm : ∀ p ∈ m, p.1 < (R i).rep.length) :
     (m.map fun p => Q p.1 0 ^ p.2).prod = evM (symM (R i) m) (S.al R z i) ∧
       HasDerivAt (fun w => (m.map fun p => Q p.1 w ^ p.2).prod)
@@ -305,7 +310,8 @@ theorem mon_der (hA : ∀ a, (S.at a).2 < S.P.length) (hr : S.repOK (R i) 0 (R i
         evM (symM (R i) (if k = 1 then m else (a, k - 1) :: m)) (S.al R z i) := by
       split_ifs with h
       · simp [h]
-      · rw [← sv ((a, k - 1) :: m) (List.forall_mem_cons.2 ⟨hm (a, k) (by simp), hm'⟩), ← sv m hm', List.map_cons, List.prod_cons]
+      · rw [← sv ((a, k - 1) :: m) (List.forall_mem_cons.2 ⟨hm (a, k) (by simp), hm'⟩), ← sv m hm',
+          List.map_cons, List.prod_cons]
     have h7 := sv [(a, k)] (by simpa using hm (a, k) (by simp))
     simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one] at h7
     simp only [List.map_cons, List.prod_cons]
@@ -343,7 +349,8 @@ theorem term_der (hA : ∀ a, (S.at a).2 < S.P.length) (hr : S.repOK (R i) 0 (R 
       (S.lP (R i) (S.at a).2) (S.nP (R i) (S.at a).2)) (S.frP (R i) (f.at1.getD a [])) = true)
     (hσ : σ i = 1) (k : ℕ) (hw : S.Wf (S.tm k))
     (hm : ∀ m ∈ (S.tm k).num, ∀ p ∈ m.2, p.1 < (R i).rep.length)
-    (ho : ∀ m ∈ (S.tm k).num, 0 ≤ S.oM (R i) (S.tm k) m.2 + 1) (hp : ∀ e ∈ (S.tm k).ex, 0 ≤ (R i).pc e)
+    (ho : ∀ m ∈ (S.tm k).num, 0 ≤ S.oM (R i) (S.tm k) m.2 + 1)
+    (hp : ∀ e ∈ (S.tm k).ex, 0 ≤ (R i).pc e)
     (hu : feqf (S.nP (R i) (S.tm k).u, S.lP (R i) (S.tm k).u) (S.frP (R i) (f.u1.getD k [])) = true)
     (he : S.ex1OK (R i) (S.tm k).ex (f.e1.getD k []) = true) (d : ℂ) :
     HasDerivAt (fun w => S.rtm R σ (S.tm k) d (Function.update z i w)) (1 / 2 *
@@ -365,8 +372,9 @@ theorem term_der (hA : ∀ a, (S.at a).2 < S.P.length) (hr : S.repOK (R i) 0 (R 
     obtain ⟨q1, q2⟩ := mon_der g hz hn hA hr hf _ (fun a w => rfl) m.2 (hm m h)
     have e : ∀ w, S.rmon R σ X m.2 (Function.update z i w) =
         w ^ (S.oM (R i) X m.2 + 1) * (W * (m.2.map fun p => ((∏ j, Function.update z i 1 j ^
-          (R j).oN.getD p.1 0) * S.rN R p.1 (Function.update z i w) / ((∏ j, Function.update z i 1 j ^
-          (R j).oP.getD (S.at p.1).2 0) * S.rP R (S.at p.1).2 (Function.update z i w))) ^ p.2).prod) := by
+          (R j).oN.getD p.1 0) * S.rN R p.1 (Function.update z i w) /
+          ((∏ j, Function.update z i 1 j ^ (R j).oP.getD (S.at p.1).2 0) *
+            S.rP R (S.at p.1).2 (Function.update z i w))) ^ p.2).prod) := by
       intro w
       rw [Data.rmon, prod_upd fun j => S.oM (R j) X m.2 + σ j, hσ, mul_assoc,
         prod_shift (upd_ne hz), mul_assoc, mon_split (upd_ne hz) X m.2
@@ -420,8 +428,8 @@ theorem term_der (hA : ∀ a, (S.at a).2 < S.P.length) (hr : S.repOK (R i) 0 (R 
       by_cases h0 : S.oM (R i) X m.2 = 0
       · simp only [D, V, h0, ite_true, mulC_val, ev_const]; norm_num; ring
       by_cases h2 : S.oM (R i) X m.2 = -1
-      · simp only [D, V, ite_eq_right h0, ite_eq_left h2, List.map_append, List.sum_append, mulC_val,
-          evC, evM]
+      · simp only [D, V, ite_eq_right h0, ite_eq_left h2, List.map_append, List.sum_append,
+          mulC_val, evC, evM]
         push_cast; ring
       · simp only [D, V, h0, h2, ite_false]; simp
   have hS := ((der_sum X.num _ _ fun m h => (hN m h).1).mul hU').mul hE
@@ -451,7 +459,8 @@ theorem class_der (hA : ∀ a, (S.at a).2 < S.P.length) (hr : S.repOK (R i) 0 (R
       feqf (S.nP (R i) (S.tm k).u, S.lP (R i) (S.tm k).u) (S.frP (R i) (f.u1.getD k [])) = true ∧
       S.ex1OK (R i) (S.tm k).ex (f.e1.getD k []) = true)
     (κ : ι → ℤ) (hκ : ∀ k ∈ c, ∀ j, (R j).oP.getD (S.tm k).u 0 = κ j) (d : ℂ) :
-    HasDerivAt (fun w => (c.map fun k => S.rtm R σ (S.tm k) d (Function.update z i w)).sum) 0 0 := by
+    HasDerivAt (fun w => (c.map fun k => S.rtm R σ (S.tm k) d (Function.update z i w)).sum) 0
+      0 := by
   simp only [Data.class1OK, Bool.and_eq_true] at hc
   refine (der_sum c _ _ fun k hk => term_der g hz hn hA hr hf hσ k (hw k hk).1 (hw k hk).2.1
     (hw k hk).2.2.1 (hw k hk).2.2.2.1 (hw k hk).2.2.2.2.1 (hw k hk).2.2.2.2.2 d).congr_deriv ?_
@@ -469,7 +478,8 @@ theorem class_der (hA : ∀ a, (S.at a).2 < S.P.length) (hr : S.repOK (R i) 0 (R
       Function.update z i 1 j ^ (idot S.nu (R j).v - 2 * κ j + σ j)) *
       (S.rP R (S.tm k₀).u (Function.update z i 0) ^ (-d / 2) * Complex.exp
         (-((S.tm k₀).ex.map fun e => S.rex R e (Function.update z i 0)).sum))) *
-      ((S.fst (R i) f k).map fun a => evC a.2 d * evM a.1 (S.al R z i)).sum) fun k hk => ?_)).trans ?_
+      ((S.fst (R i) f k).map fun a => evC a.2 d * evM a.1 (S.al R z i)).sum) fun k hk =>
+        ?_)).trans ?_
     · obtain ⟨e1, e2⟩ := same_face g hz hn (List.all_eq_true.1 hc.1.2 k hk)
         (fun e he => ((hw k hk).1.2.1 e he).2) (fun e he => ((hw k₀ (by simp)).1.2.1 e he).2)
         fun j => (hκ k hk j).trans (hκ k₀ (by simp) j).symm

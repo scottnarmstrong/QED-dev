@@ -46,7 +46,7 @@ theorem Fast.dominated {n : ℕ} {S : Data} {R : List Ray} {Gs : List (List (Lis
     ∃ K : ℝ, 0 ≤ K ∧ ∀ d : ℂ, ‖d - 4‖ ≤ (p / q : ℝ) → ∀ α : Fin n → ℝ, (∀ i, 0 < α i) →
       ‖S.dens d α‖ ≤ K * SetEPC.pMaj (a / b) α := by
   simp only [Fast.conesF, Fast.coverF, Bool.and_eq_true] at hC hT
-  refine (part (C := C.map (Fast.mkCone Gs)) (T := T) hw hF hV hq hb hM hl ?_ ?_).all
+  refine (part (C := C.map (Fast.mkCone Gs)) (T := T) hw hF hV rfl hq hb hM hl ?_ ?_).all
   · rw [List.all_map]
     exact List.all_eq_true.2 fun c hc => Fast.coneOK_of_coneP hC.1 rfl rfl rfl rfl rfl
       (List.all_eq_true.1 hC.2 c hc)
