@@ -80,7 +80,7 @@ theorem famJ_of_open {W : LetterVals} {P A D AD : List LVal}
     (hAD : LetterEq (q := 3) (fun d α => jsTerm .AD d α) AD)
     (hW : W.j = P ++ A ++ F3j.jValPA ++ F3j.jValC ++ F3j.jValAC ++ D ++ AD ++ F3j.jValCD) :
     FamJ W :=
-  famJ_of_letters hP hA F3j.term_PA F3j.letter_C F3j.letter_PC F3j.term_AC F3j.term_PAC hD hAD F3j.term_CD
-    F3j.term_ACD (by simp only [hW, F3j.jValC, List.append_nil])
+  famJ_of_letters hP hA F3j.term_PA F3j.letter_C F3j.letter_PC F3j.term_AC F3j.term_PAC hD hAD
+    F3j.term_CD F3j.term_ACD (by simp only [hW, F3j.jValC, List.append_nil])
 
 end QED.ChainProof.SetECrossMaj
