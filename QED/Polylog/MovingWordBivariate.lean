@@ -484,6 +484,10 @@ theorem letOk_lead (hx : 0 < x) {i : ℕ} {e : ℤ × ℕ}
     rw [c, BPoly.ev_ord a.1, BPoly.ev_ord a.2, h4, zpow_sub₀ hy.ne', zpow_natCast, zpow_natCast,
       mul_div_mul_comm]
 
+/-- Kernels that do not occur have the polynomial `1`. -/
+theorem ker_ev_default {k : ℕ} (h : D.kers.length ≤ k) (y : ℝ) : (D.ker k).ev y x ≠ 0 := by
+  simp [ker, List.getD_eq_getElem?_getD, List.getElem?_eq_none h, BPoly.ev, IPoly.ev]
+
 /-- The kernel of a linear polynomial. -/
 theorem K_linear {k : ℕ} {p q : IPoly} (h : D.ker k = [p, q]) (hq : q.ev x ≠ 0) (t : ℝ) :
     D.K x k t = (t + p.ev x / q.ev x)⁻¹ := by
