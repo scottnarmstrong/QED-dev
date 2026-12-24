@@ -72,9 +72,9 @@ end QED.DimReg.LineCont
 namespace QED.DimReg.F3cJet
 
 /-- The monomials on the face `g` of the polynomial of a term, with the labels of the face family
-at the label `n`. -/
+at the label `n`; the terms with coefficient zero, from lines with power zero, are left out. -/
 def numTerms (K L : ℕ) (P : ZPoly) (g : List ℕ) (n : List ℤ) (t : Option (Fin K)) : LinComb :=
-  ((numPoly K L P t).filter (numOn K g)).map (numTerm K g n [])
+  (((numPoly K L P t).filter (numOn K g)).map (numTerm K g n [])).filter fun v => v.2 != [0]
 
 /-- The relabelling of a term of `numTerms`: line `i` of the second family is line `ρᵢ` of the
 first one, and a number `ρᵢ` that is no line of the first family gives the power zero. -/
@@ -114,6 +114,15 @@ private theorem certVal_eq_eval (A : JetFamily N K) {L : ℕ} (hL : A.F.Lp = L) 
   rw [certVal, toVec_numLab, A.jetVal_eq_numSum hL hP (n := toVec K n) h0 hn t
     (fun u hu => of_decide_eq_true (List.all_eq_true.1 h.2 u hu)) hd,
     A.numSum_eq_eval rfl h0 (σ := []) (B := []) rfl hd, numTerms]
+  congr 2
+  generalize ((numPoly K L P t).filter _).map _ = R
+  induction R with
+  | nil => rfl
+  | cons v R ih =>
+    rw [LinComb.eval_cons, ih, List.filter_cons]
+    by_cases hv : v.2 = [0]
+    · simp [hv, Poly.eval]
+    · simp [hv, LinComb.eval_cons]
 
 /-- **A numerator in two families.** The values at the terms `t` of the label `n` and `t'` of the
 label `n'` agree if the check holds and the values of the two face families in dimension `d + 2`
