@@ -1,6 +1,9 @@
 # I₇ derivative (packet A7a): routes and stop-rule report
 
-Offline notes of the two sessions allowed by D-67 (2026-12-23). The target
+**Update 2026-12-24: session 3 confirms the known route. The fiber identity is derived offline with
+exact constants and equals the Lean lists; its Lean proof is open.**
+
+Offline notes of the two sessions allowed by D-67 and of a third approved by the author. The target
 `deriv setEI7F 0 = setEI7F1` is open; it is proved conditionally on one fiber identity
 (`i7d1_deriv_setEI7F_zero_of_fiber`, `QED/ThreeLoopE/SetEMastersI7D1Final.lean`). The scripts named
 below are not in the repository.
@@ -244,3 +247,155 @@ ones.
     W3 functions, checked at 20+ digits), then 3-4 Lean sessions for the G-function library and
     the W route, 4,500-7,000 lines. The library is reusable for the other open set (e) inputs.
 I recommend (a) now, and (b) only if the library is wanted anyway.
+
+# Session 3 (offline, approved by the author 2026-12-23)
+
+# A7a session 3: exact W2, W3 and the fiber identity (offline)
+
+**Verdict.** Route (b) is confirmed. The fiber identity assumed by
+`i7d1_deriv_setEI7F_zero_of_fiber` follows from an exact derivation with no fitted constant. The
+chain is three integrations sigma -> V -> a at fixed b, then one change of variable in b. Every
+constant of integration comes from a regularized limit at 0 and is a rational combination of
+zeta(2), zeta(3) and zeta(4). The derived fiber equals the four Lean lists `i7d1LowA`, `i7d1LowB`,
+`i7d1HighA`, `i7d1HighB` exactly, word by word, including all 18 coefficients with a zeta part. So
+the session-1 fit was right, and the conditional theorem assumes nothing false. The derived
+fiber matches an independent 2-D quadrature at six values of b on both sides of 1/2, to about
+1e-20, which is the quadrature's precision. In the regions
+used, all letters stay off the integration paths. The only region split is the one already in
+Lean, at b = 1/2. Measured sizes give a Lean estimate of 5,000-7,500 lines, or 4,000-5,500 if one
+shared moving-letter library is built for I7 and I4 (section 5).
+
+## 1. Chain and conventions
+Start from the Lean linear chart (`i7d1LinDensity`, `i7d1_fiber_eq_linear`). Substitutions:
+b = s/(1+s); V = (a/b) z/(1+z), z in (0,oo); sigma = sigma_max g/(1+g), g in (0,oo),
+sigma_max = (b+(a+b)z)/(ab). Then
+
+    Phi(b) = int_0^oo da int_0^oo dz (a/b)/(1+z)^2 int_0^oo dg sigma_max/(1+g)^2 i7d1LinDensity.
+
+G(a1..an; x) is the iterated integral from 0, a1 outermost, with dt/(t - a_i); trailing zeros
+are shuffle-regularized. G(w; oo) is the value at infinity with log X set to 0. Since
+H(w;x) = (-1)^{#ones} G(w;x), the Lean words are G-words with letters 0, -1, 1.
+
+Algorithm (r3/gsym3.py):
+- **Integration over (0,oo).** Partial fractions in the variable; int_0^oo G(u;y)/(y-r) dy =
+  G(r,u;oo), with higher poles by integration by parts.
+- **Fibration in the next variable y.** Use the total differential of G(w(y); z(y)), grouped over
+  all objects that multiply the same pole. The base point is y = 0. The constant is the
+  regularized limit y -> 0, computed by splitting the word over the scales y^k of the letters
+  (largest first): in each segment, smaller letters become 0, letters of equal scale are replaced
+  by their coefficient, and a larger letter ends the segment. This is the same mechanism as
+  i4p2c's ray limits.
+- **Normalization.** Weight-1 objects become logarithms of irreducible polynomials. With this, no
+  letter is nonlinear in any variable, and no cancellation check was ever triggered.
+  (Session 3's first, unnormalized attempt met a quadratic letter in z; it was spurious.)
+
+## 2. W2 and W3 (exact)
+- **W2** (sigma integrated, function of z, a, s; file r3/W2c.pkl): 74 terms. It has 23 distinct
+  weight-2 objects G(r1, r2; oo) times rational functions, and logarithms of 10 polynomials.
+  Letters in g (6): 0, -1, -a(s+1)/((z+1)(as+a+s)), -a(s+1)^2/(as^2+asz+2as+az+a+sz+s),
+  -a(s+1)/(as+az+a+z+1), -a^2 z(s+1)/((z+1)(a^2sz+a^2z+2asz+az+sz+s)). There is also one
+  Li2 of s(z+1)/(asz+az+sz+s), which lies in (0,1).
+- **W3** (V integrated, function of a, s; r3/W3c.pkl): 256 terms, 106 objects (34 of weight 2,
+  72 of weight 3). Letters in z (7): 0, -1, -1/(a+1), -s/(as+a+s), -(as^2+2as+a+s)/(as+a+s),
+  -s/((a+1)(as+a+s)), -(as+a+1)/(a+1).
+- **W4 = Phi** (a integrated; r3/W4c.pkl): 112 terms, 80 objects of weight <= 4. Letters in a (5):
+  0, -1, -b, -(1-b), -b(1-b).
+- **Fiber in s** (r3/w5.py): letters 0, -1, 1. Coefficient of (1+s)/s plus coefficient of
+  (1+s) is exactly the Lean form `i7d1Odds`. Constants are MZVs of G(.;oo) with letters
+  {0,-1}, through x = t/(1+t) and the shuffle-regularized H(.;1) table up to weight 4.
+
+Regions: every letter is minus a ratio of polynomials with positive coefficients, so it is
+negative for a, s, z > 0 (checked mechanically in stats.py). The exception is the letter 1
+inside the Li2 above, whose argument lies in (0,1). So no letter changes sign or order along
+g, z or a in (0,oo), and the fibration at base point 0 is valid on the whole range. The letter 1
+of the final s-words lies on the path when s > 1, that is b > 1/2. That is the region split at
+b = 1/2 already in Lean: the high branch is derived with s -> 1/s and agrees too.
+
+## 3. Checks (direct quadrature, independent code r3/direct.py, fib2d.py)
+| object | point | relative difference |
+|---|---|---|
+| W2 (z,a,s) | (1.3,0.4,0.25) | 1.4e-24 |
+| W2 | (0.002,3,0.9) (z near 0) | 7e-26 |
+| W2 | (40,0.01,0.02) (a, s near 0) | 4.2e-21 |
+| W2 | (0.5,50,30) (b near 1) | 1.6e-22 |
+| W3 (a,s) | (0.4,0.25) | 1.1e-24 |
+| W3 | (3,0.9) | 2.3e-24 |
+| W3 | (0.005,0.02) (near 0) | 1.2e-23 |
+| W3 | (80,4) (large a, b>1/2) | 3.1e-25 |
+| W4 (s), through gnum.py | 1/4, 1/2 | 2.9e-25, 8.6e-26 (see the evaluator caveat below) |
+
+W2 and W3 were checked at 26-digit precision against one- and two-dimensional quadrature of the
+original integrand; the differences are at the quadrature's precision.
+
+**Derived fiber vs independent quadrature** (r3/chkfib.py evaluates the derived words; r3/fib2d.py
+is a 2-D quadrature of the compact-chart density at 22 digits; s = b/(1-b)):
+| s | branch | derived fiber | quadrature | difference |
+|---|---|---|---|---|
+| 1/30 (b near 0) | Low | 24.92970095580239558031 | 24.92970095580239558035 | 4e-20 |
+| 1/2 | Low | 8.45065028560329103219 | 8.450650285603291032247 | 6e-20 |
+| 13/20 | Low | 7.56656092108394505945 | 7.566560921083945059487 | 4e-20 |
+| 9/8 (b just above 1/2) | High | 6.06615726655768016138 | 6.066157266557680161389 | 1e-20 |
+| 3/2 | High | 5.43276939833151934400 | 5.432769398331519344005 | 5e-21 |
+| 3 | High | 4.20684850104348526322 | 4.20684850104348526321 | 1e-20 |
+These differences are at the quadrature's 22-digit precision. The derived fiber also matches the
+session-1 file fibt.json to about 26 digits (differences 1e-26 to 2e-27) at s = 1/30, 11/30, 1/2 and 13/20.
+
+Evaluator caveat: evaluating the intermediate W4c.pkl numerically (weight-4 G(.;oo) with moving
+letters, gnum.py) gives the right value at s = 1/4 and 1/2 (about 1e-25). At s = 1/30, 11/30 and
+13/20 it is off by about 1e-17, and the error does not shrink at 45 digits. W4 and the fiber
+derived from it are exact and agree with quadrature (above), so the likely cause is the numerical
+evaluator for G(.;oo), not the formula. This is an inference: the fault was not traced.
+
+## 4. Fiber coefficients
+Derived = Lean for all four lists (21, 31, 16 and 27 words). Of these, 3, 7, 3 and 5 words have a
+coefficient with a pi^2 or zeta(3) part; every rational and every zeta coefficient agrees exactly
+(sympy difference 0; r3/w5.py, results in r3/fiberLow.pkl and fiberHigh.pkl). **No mismatch.**
+
+## 5. Measured sizes and Lean estimate
+| step | integrand in fibration basis | words by weight | moving letters | result |
+|---|---|---|---|---|
+| sigma (g) | 69 terms | 6 of weight 1, 22 of weight 2 | 6 (in z,a,s) | 74 terms, 23 objects |
+| V (z) | 267 terms | 7, 29 | 7 (in a,s) | 256 terms, 106 objects |
+| a | 112 terms | 2, 12, 53 (weight 3) | 5 (in s) | 112 terms, 80 objects |
+| b (s) | 4 lists | <= 4 | 3 fixed: 0, -1, 1 | = Lean data |
+
+Each object needs one fibration identity (209 in all). Each identity is "same y-derivative and
+same regularized limit at 0". The derivative side is a finite identity of rational functions
+times lower objects, so it suits the packed checker `i4KronEqual`/`I4Kron` (`SetEMastersI4PlanFastEqual`,
+`...PlanKron`). The limit side is a scale-splitting computation like i4p2c's `i4RayLimit`.
+
+What can be reused:
+- `i4OuterWord` (generic kernel iterated integrals, used by `i4ReciprocalWord`): the base for
+  G-words with letters that move.
+- The i4p2c ray-limit stack (`SetEMastersI4P2RayLimit*`, about 2,680 lines): the same method, but
+  written for the fixed root set `I4OuterRoot` with scales z^theta. It would have to be generalized
+  to letters given by (coefficient, exponent) data.
+- `HplCert.integral_eq` (fixed letters 0, 1, -1): not needed. The last step, int_0^1 Phi db, is
+  already proved (`i7d1_integral_fiber`). It could replace D1Outer but saves nothing.
+- `I4Kron`: yes, for the 209 derivative certificates.
+
+Estimate:
+- G-words on (0,oo) with negative moving letters, regularized value at oo, and the generic
+  integration lemma: 900-1,300 lines;
+- the total differential of G(w(y); oo) under the integral sign: 700-1,200;
+- regularized limits by scale splitting (generic): 1,500-2,500, or 600-1,000 if generalized from
+  i4p2c;
+- generated data and certificates for 209 objects plus 3 integration steps: 1,200-1,800;
+- changes of variables g, z, Fubini, integrability from `i7d1_fiber_eq_linear`: 600-900.
+
+Total 5,000-7,500 lines alone. A shared library with I4 (i4p2a/i4p2c already have the scale
+stages and the moving-letter words for one parameter) brings the I7-specific part to about
+2,500-3,500 and the whole to about 4,000-5,500. One library can serve both, provided it is stated
+for an arbitrary finite letter family with positive-coefficient rational letters and
+(coefficient, exponent) asymptotics at the base point. I4 is the case of one parameter z; I7
+needs three successive parameters, which only means applying the same theorems once per variable.
+
+## 6. Open items
+- None for the verdict. Not done: tracing the gnum.py fault at weight 4 (section 3). It does not
+  affect the derivation.
+
+## Files
+r3/gnum.py (numerical G at 40+ digits, Taylor transport and log expansion at oo),
+r3/gsym3.py (the algorithm), r3/w0.py (sigma, V, a), r3/w5.py (fiber in s and the comparison
+with the Lean lists), r3/chk0.py, r3/chkfib.py, r3/direct.py, r3/fib2d.py (checks), r3/stats.py (sizes),
+r3/W2c.pkl, W3c.pkl, W4c.pkl, fiberLow.pkl, fiberHigh.pkl.
