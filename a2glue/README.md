@@ -1,0 +1,2 @@
+Programs for docs/campaign/SETE-A2-GLUING.md (hd6-local). exact.py: the integer certificate (with run2a.py, run2b.py, afan.py). lem.py: the inequalities. t_maj.py: the majorant at random points. val1.py, val_d.py: values. The .pkl files are the tables of a2_tables.txt. Some scripts expect copies of the folders `sharp` (as `src`) and `totm` (as `eng`) next to them.
+First run `build.sh` in `src`. Run with `PYTHONPATH=src QED_ROOT=<checkout with origin/he6>`.
