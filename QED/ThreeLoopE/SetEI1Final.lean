@@ -20,7 +20,8 @@ Each one is one step of the route in `plans/i1c/SKELETON.md`:
 * `I1H1`: chart `i1UChart`, Fubini; `I1H2`: the fibre `(t,u)` integral splits into group `0`
   (`u` first, `i1uF`) and the rest (`t` first, then the principal value in `u`);
   `I1H3`: the generic outer split (only the sum is integrable);
-* side A, order `u, p, t, q`: `I1H4` (`p`), `I1H5` (`t`, `q`), `I1H6` (the swap `S₁` of `t` and `p`);
+* side A, order `u, p, t, q`: `I1H4` (`p`), `I1H5` (`t`, `q`), `I1H6` (the swap `S₁` of
+  `t` and `p`);
 * side B: `I1H7` (`t`), `I1H8` (`u`), `I1H9` (`s` in the charts `gt`, `lt`),
   `I1H10` (change of cut from `(s,g)` to `(p,q)`), `I1H11` (the constants).
 
@@ -86,7 +87,9 @@ def I1H1 : Prop :=
     ∀ᵐ x ∂i1fDlog2,
       Integrable (fun y : ℝ × ℝ => i1UDensity x.1 x.2 y.1 y.2 + i1BDensity x.1 x.2 y.1 y.2) i1fDlog2
 
-/-- **H2** (fibre split, with the exchange of `u` and `t` on side A, `SIDE-A.md` lemma UT). -/
+/-- **H2** (fibre split, with the exchange of `u` and `t` on side A, `SIDE-A.md` lemma UT).
+`FP` and `i1fPVFP` are `0` where no finite part exists; a proof of `H2` therefore has to show that
+the finite parts exist for almost every `(p, q)`, which is true (a1gaps/PROOF2.md §3). -/
 def I1H2 : Prop :=
   ∀ᵐ x ∂i1fDlog2, i1fFibre x.1 x.2 = i1fA2 x.1 x.2 + i1fB2 x.1 x.2
 
@@ -96,13 +99,14 @@ def I1H3 : Prop :=
     Integrable (fun x : ℝ × ℝ => F x.1 x.2 + G x.1 x.2) i1fDlog2 →
     ∫ x, (F x.1 x.2 + G x.1 x.2) ∂i1fDlog2 = a + b
 
-/-- **H4** (side A, `p` step: 279 terms to the table `WA2`, 201 terms). -/
+/-- **H4** (side A, `p` step: 279 terms to the table `WA2`, 201 terms), for almost every
+`(q, t)`. -/
 def I1H4 (WA2 : ℝ → ℝ → ℝ) : Prop :=
-  ∀ q t : ℝ, 0 < q → 0 < t → HasFP (fun p => i1uF p q t) (WA2 q t)
+  ∀ᵐ x ∂i1fDlog2, HasFP (fun p => i1uF p x.1 x.2) (WA2 x.1 x.2)
 
 /-- **H5** (side A, `t` step to `WA3`, 16 terms, and `q` step to the constant). -/
 def I1H5 (WA2 : ℝ → ℝ → ℝ) (WA3 : ℝ → ℝ) : Prop :=
-  (∀ q : ℝ, 0 < q → HasFP (fun t => WA2 q t) (WA3 q)) ∧
+  (∀ᵐ q ∂dlogMeasure, HasFP (fun t => WA2 q t) (WA3 q)) ∧
     HasFP WA3 (21 / 2 * zeta5 + 2 * i1fZ2 * zeta3)
 
 /-- **H6** (side A, the swap `S₁` of `t` and `p` at fixed `q`, corner `(t, p) = (∞, 0)`). -/
@@ -112,18 +116,21 @@ def I1H6 : Prop :=
       (FP fun p => FP fun t => i1uF p q t) - (FP fun t => FP fun p => i1uF p q t) = S₁ q) ∧
     HasFP S₁ (11 / 4 * zeta5 + 3 / 2 * i1fZ2 * zeta3)
 
-/-- **H7** (side B, `t` step: the 29 terms to the table `WB1`). -/
+/-- **H7** (side B, `t` step: the 29 terms to the table `WB1`), for almost every `(p, q)`
+and `u`. -/
 def I1H7 (WB1 : ℝ → ℝ → ℝ → ℝ) : Prop :=
-  ∀ p q : ℝ, 0 < p → 0 < q → ∀ᵐ u ∂dlogMeasure, HasFP (fun t => i1BDensity p q t u) (WB1 p q u)
+  ∀ᵐ x ∂i1fDlog2, ∀ᵐ u ∂dlogMeasure,
+    HasFP (fun t => i1BDensity x.1 x.2 t u) (WB1 x.1 x.2 u)
 
-/-- **H8** (side B, `u` step: principal value at `u = p/q`, table `WB2`). -/
+/-- **H8** (side B, `u` step: principal value at `u = p/q`, table `WB2`), for almost every
+`(p, q)`. -/
 def I1H8 (WB1 : ℝ → ℝ → ℝ → ℝ) (WB2 : ℝ → ℝ → ℝ) : Prop :=
-  ∀ p q : ℝ, 0 < p → 0 < q → HasPVFP (fun u => WB1 p q u) (p / q) (WB2 p q)
+  ∀ᵐ x ∂i1fDlog2, HasPVFP (fun u => WB1 x.1 x.2 u) (x.1 / x.2) (WB2 x.1 x.2)
 
 /-- **H9** (side B, `s` step in both charts, tables `WB3gt`, `WB3lt`). -/
 def I1H9 (WB2 : ℝ → ℝ → ℝ) (WB3gt WB3lt : ℝ → ℝ) : Prop :=
-  (∀ g : ℝ, 0 < g → HasFP (fun s => i1fKGt WB2 s g) (WB3gt g)) ∧
-    ∀ g : ℝ, 0 < g → HasFP (fun s => i1fKLt WB2 s g) (WB3lt g)
+  (∀ᵐ g ∂dlogMeasure, HasFP (fun s => i1fKGt WB2 s g) (WB3gt g)) ∧
+    ∀ᵐ g ∂dlogMeasure, HasFP (fun s => i1fKLt WB2 s g) (WB3lt g)
 
 /-- **H10** (change of cut from the charts to `(p, q)`; `corr = E₁′ + C₃ + C₄′ + C₆′`, the
 diagonal `p = q` and the faces included). -/
@@ -136,5 +143,82 @@ def I1H10 (WB2 : ℝ → ℝ → ℝ) (corr : ℝ) : Prop :=
 def I1H11 (WB3gt WB3lt : ℝ → ℝ) (bGt bLt corr : ℝ) : Prop :=
   HasFP WB3gt bGt ∧ HasFP WB3lt bLt ∧
     bGt + bLt + corr = -73 / 4 * zeta5 - 1 / 2 * i1fZ2 * zeta3
+
+/-! ### Glue -/
+
+theorem i1f_hasPVFP_congr_ae {φ ψ : ℝ → ℝ} {a v : ℝ} (h : HasPVFP φ a v)
+    (e : φ =ᵐ[dlogMeasure] ψ) : HasPVFP ψ a v := by
+  obtain ⟨c, hc, hl⟩ := h
+  refine ⟨c, fun ε hε => (hc ε hε).congr_ae ?_, hl⟩
+  filter_upwards [e] with u hu
+  simp only [pvCut, hu]
+
+theorem i1f_hasPVFP_unique {φ : ℝ → ℝ} {a v w : ℝ} (h : HasPVFP φ a v) (h' : HasPVFP φ a w) :
+    v = w := by
+  obtain ⟨c, hc, hl⟩ := h
+  obtain ⟨c', hc', hl'⟩ := h'
+  have e : c =ᶠ[𝓝[>] 0] c' :=
+    eventually_mem_nhdsWithin.mono fun ε hε => (hc ε hε).unique (hc' ε hε)
+  exact tendsto_nhds_unique (hl.congr' e) hl'
+
+theorem i1fPVFP_eq {φ : ℝ → ℝ} {a v : ℝ} (h : HasPVFP φ a v) : i1fPVFP φ a = v := by
+  have hv : ∃ v, HasPVFP φ a v := ⟨v, h⟩
+  rw [i1fPVFP, dite_eq_left hv]
+  exact i1f_hasPVFP_unique hv.choose_spec h
+
+theorem i1f_hasIterFP_congr_ae {F G : ℝ → ℝ → ℝ} {a : ℝ} (h : HasIterFP F a)
+    (e : ∀ᵐ x ∂i1fDlog2, F x.1 x.2 = G x.1 x.2) : HasIterFP G a := by
+  obtain ⟨H, hH, ha⟩ := h
+  have e' : ∀ᵐ z ∂i1fDlog2, F z.2 z.1 = G z.2 z.1 :=
+    (Measure.measurePreserving_swap (μ := dlogMeasure)
+      (ν := dlogMeasure)).quasiMeasurePreserving.ae e
+  refine ⟨H, ?_, ha⟩
+  filter_upwards [hH, Measure.ae_ae_of_ae_prod e'] with y hy hy'
+  exact hy.congr_ae hy'
+
+/-- Side A from `H4`, `H5`, `H6`. -/
+theorem i1f_sideA {WA2 : ℝ → ℝ → ℝ} {WA3 : ℝ → ℝ} (h4 : I1H4 WA2) (h5 : I1H5 WA2 WA3)
+    (h6 : I1H6) :
+    HasIterFP i1fA2 (21 / 2 * zeta5 + 2 * i1fZ2 * zeta3 +
+      (11 / 4 * zeta5 + 3 / 2 * i1fZ2 * zeta3)) := by
+  obtain ⟨S₁, hS, hS₁⟩ := h6
+  refine ⟨fun q => FP fun p => i1fA2 p q, hS.mono fun q hq => hq.1.hasFP, ?_⟩
+  refine (h5.2.add hS₁).congr_ae ?_
+  filter_upwards [hS, h5.1, Measure.ae_ae_of_ae_prod h4] with q hq h5q h4q
+  have h3 : (FP fun t => FP fun p => i1uF p q t) = WA3 q :=
+    (h5q.congr_ae (h4q.mono fun t ht => ht.fp_eq.symm)).fp_eq
+  simp only [i1fA2]
+  linarith [hq.2]
+
+/-- Side B from `H7` to `H11`. -/
+theorem i1f_sideB {WB1 : ℝ → ℝ → ℝ → ℝ} {WB2 : ℝ → ℝ → ℝ} {WB3gt WB3lt : ℝ → ℝ}
+    {bGt bLt corr : ℝ} (h7 : I1H7 WB1) (h8 : I1H8 WB1 WB2) (h9 : I1H9 WB2 WB3gt WB3lt)
+    (h10 : I1H10 WB2 corr) (h11 : I1H11 WB3gt WB3lt bGt bLt corr) :
+    HasIterFP i1fB2 (bGt + bLt + corr) := by
+  have hg : HasIterFP (i1fKGt WB2) bGt := ⟨WB3gt, h9.1, h11.1⟩
+  have hl : HasIterFP (i1fKLt WB2) bLt := ⟨WB3lt, h9.2, h11.2.1⟩
+  refine i1f_hasIterFP_congr_ae (h10 _ _ hg hl) ?_
+  filter_upwards [h7, h8] with x hx7 hx8
+  refine (i1fPVFP_eq (i1f_hasPVFP_congr_ae hx8 ?_)).symm
+  filter_upwards [hx7] with u hu
+  exact hu.fp_eq.symm
+
+/-- **The first set (e) master, conditionally on `I1H1` to `I1H11`.** -/
+theorem i1PInt_zero_of_hyps {WA2 : ℝ → ℝ → ℝ} {WA3 : ℝ → ℝ} {WB1 : ℝ → ℝ → ℝ → ℝ}
+    {WB2 : ℝ → ℝ → ℝ} {WB3gt WB3lt : ℝ → ℝ} {bGt bLt corr : ℝ}
+    (h1 : I1H1) (h2 : I1H2) (h3 : I1H3) (h4 : I1H4 WA2) (h5 : I1H5 WA2 WA3) (h6 : I1H6)
+    (h7 : I1H7 WB1) (h8 : I1H8 WB1 WB2) (h9 : I1H9 WB2 WB3gt WB3lt) (h10 : I1H10 WB2 corr)
+    (h11 : I1H11 WB3gt WB3lt bGt bLt corr) :
+    i1PInt 0 = setELaurentI1 0 := by
+  have hint : Integrable (fun x : ℝ × ℝ => i1fA2 x.1 x.2 + i1fB2 x.1 x.2) i1fDlog2 :=
+    h1.1.congr h2
+  have hs := h3 _ _ _ _ (i1f_sideA h4 h5 h6) (i1f_sideB h7 h8 h9 h10 h11) hint
+  have hJ : (∫ z in i1PositiveOrthant 4, i1J3 (i1UnitElectronSection z)) =
+      21 / 2 * zeta5 + 2 * i1fZ2 * zeta3 + (11 / 4 * zeta5 + 3 / 2 * i1fZ2 * zeta3) +
+        (-73 / 4 * zeta5 - 1 / 2 * i1fZ2 * zeta3) := by
+    rw [h1.2.1, integral_congr_ae h2, hs, h11.2.2]
+  rw [i1PInt_zero_eq_neg_integral_i1J3, hJ, setELaurentI1, i1fZ2]
+  push_cast
+  ring
 
 end QED.ThreeLoopE
