@@ -12,10 +12,10 @@ public import QED.TwoLoop.ReflCovarianceClasses
 # Two-loop integrals with affine numerators on the electron lines and repeated lines
 
 For an open-line two-loop class `c`, let the electron line `i` carry the numerator
-`u i (m - k̸_i) + v i` (`affNum`), and let the denominators be those of the eight Pauli–Villars lines
-of the class, repeated along a map `τ` onto lines of the class. If the repeated graph satisfies the
-convergence condition `IntNoSubdivergenceRefined`, the integral (`pieceTwo`) is a covariant family
-as `ε → 0⁺` (`covFamily_pieceTwo`), and it is integrable at `ε > 0`.
+`u i (m - k̸_i) + v i` (`affNum`), and let the denominators be those of the eight
+Pauli–Villars lines of the class, repeated along a map `τ` onto lines of the class. If the repeated
+graph satisfies the convergence condition `IntNoSubdivergenceRefined`, the integral (`pieceTwo`) is
+a covariant family as `ε → 0⁺` (`covFamily_pieceTwo`), and it is integrable at `ε > 0`.
 
 The lower bound on `V` for on-shell external momenta passes to repeated lines, so a doubled electron
 line costs nothing at fixed `m_γ, Λ > 0`.
@@ -33,6 +33,7 @@ open QED.TwoLoop.LimitCovariance QED.TwoLoop.PauliZero QED.TwoLoop.Bridge
 open QED.TwoLoop.ReflCovariance (extMomenta_map pvMomentaE_map)
 open QED.TwoLoop.ClassIntegrable (RefinedBoundMat openClasses refinedBound_electronNumerator)
 open QED.Integration.TwoLoop (class5LoopMatrixPV castLoopMatrix lineMomentum lineDenom RefinedBound
+  jointEnergyFirstIntegrable_loopQuartic_mul_prod_inv_lineDenom_of_refined
   symanzikU symanzikV NoSubdivergenceRefined IntNoSubdivergenceRefined)
 
 /-- The numerator `u (m - k̸) + v`. -/
@@ -145,7 +146,7 @@ theorem integrable_pieceInt {ε : ℝ} (hε : 0 < ε) (p' p : Fin 4 → ℝ) (μ
     QED.TwoLoop.jointEnergyFirstIntegrable 2 (pieceInt c τ Q π e w ε p' p μ i j) := by
   obtain ⟨h1, h2⟩ := GoodMat.chainNum (α := rowT c τ) Q π (momT c τ p p') e he Q.m w μ i j
   obtain ⟨R, hR⟩ := h1.exists_loopQuartic
-  have h := QED.Integration.TwoLoop.jointEnergyFirstIntegrable_loopQuartic_mul_prod_inv_lineDenom_of_refined
+  have h := jointEnergyFirstIntegrable_loopQuartic_mul_prod_inv_lineDenom_of_refined
     R (rowT c τ) (momT c τ p p') (massT τ Q) hn hε
     ((QED.Integration.TwoLoop.noSubdivergenceRefined_castLoopMatrix_iff _ _ _).mpr hcrit)
     (by rw [hR]; exact h2)
@@ -199,13 +200,15 @@ theorem covFamily_pieceTwo (hm : 0 < Q.m) (hmγ : 0 < Q.mγ) (hΛ : 0 < Q.Λ) :
     rw [hV.unique hV', hW.unique hW']
     have hmom : momT c τ (L *ᵥ p) (L *ᵥ p') = fun i => L *ᵥ momT c τ p p' i :=
       funext fun i => extMomenta_map c p p' _
-    refine QED.TwoLoop.ReflCovariance.conj_eq_vecAct_of_paramValue (dataT τ Q hc hn hcrit hm hmγ hΛ hp hp' hq) h
+    refine QED.TwoLoop.ReflCovariance.conj_eq_vecAct_of_paramValue
+      (dataT τ Q hc hn hcrit hm hmγ hΛ hp hp' hq) h
       (momT c τ (L *ᵥ p) (L *ᵥ p')) hmom (numT c τ Q π e w p p')
       (numT c τ Q π e w (L *ᵥ p) (L *ᵥ p')) (fun μ ℓ => ?_) V' W' hv (fun μ i j => ?_) μ
     · unfold numT
       rw [mul_chainNum_mul h, hmom]
       simp only [QED.TwoLoop.ReflCovariance.lineMomentum_map, mul_affNum_mul h]
-    · obtain ⟨R, hR, hI, hv⟩ := QED.TwoLoop.ReflCovariance.IsParamValue.exists_integrableOn (hw μ i j)
+    · obtain ⟨R, hR, hI, hv⟩ := QED.TwoLoop.ReflCovariance.IsParamValue.exists_integrableOn
+        (hw μ i j)
       exact ⟨R, hR, hI, hv⟩
 
 end Piece

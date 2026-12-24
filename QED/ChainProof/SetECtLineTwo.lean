@@ -250,7 +250,8 @@ theorem regulatedAmplitude₂_seTwoF (Q : Params) (hε : Q.ε ≠ 0) (s : Fin 2)
   rw [← (Equiv.arrowCongr e (Equiv.refl (Fin 4))).sum_comp]
   simp only [chainNum, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
   refine Finset.sum_congr rfl fun L _ => ?_
-  set lor : Wick.PhotonSlot (seKF l) → Fin 4 := (Equiv.arrowCongr e (Equiv.refl (Fin 4))) L with hlor
+  set lor : Wick.PhotonSlot (seKF l) → Fin 4 :=
+    (Equiv.arrowCongr e (Equiv.refl (Fin 4))) L with hlor
   have hL : ∀ i, lor (seSlotF l i) = L i := fun i => by
     change L (e.symm (e i)) = L i
     rw [e.symm_apply_apply]

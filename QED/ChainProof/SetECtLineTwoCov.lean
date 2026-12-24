@@ -119,7 +119,8 @@ theorem chainNum_insertion (Q : Params) {ε : ℝ} (hε : ε ≠ 0) (π : Equiv.
 /-! ### The lines -/
 
 /-- The eight lines, and the eight lines with the electron line `l` repeated. -/
-def tau9 (l : Fin 4) : Fin 9 → Fin 8 := Fin.snoc (α := fun _ => Fin 8) id (Fin.castLE (by norm_num) l)
+def tau9 (l : Fin 4) : Fin 9 → Fin 8 :=
+  Fin.snoc (α := fun _ => Fin 8) id (Fin.castLE (by norm_num) l)
 
 theorem crit8 : ∀ s j, IntNoSubdivergenceRefined 2
     (Finset.univ.image (Fin.castLE (by norm_num) : Fin 4 → Fin 8))
@@ -187,8 +188,8 @@ theorem integrand_seTwoF {ε : ℝ} (hε : ε ≠ 0) (p' p : Fin 4 → ℝ) (μ 
       electronInsertion Q.m ε Q.δ₂ Q.δm (q l) else QED.OneLoop.electronPropagator Q.m ε (q i)) μ a b
       = _ := hc
   change _ * (_ * _ * chainNum { Q with ε := ε } (piTwo s j) (fun i => if i = l then
-      electronInsertion Q.m ε Q.δ₂ Q.δm (q l) else QED.OneLoop.electronPropagator Q.m ε (q i)) μ a b)
-      = _
+      electronInsertion Q.m ε Q.δ₂ Q.δm (q l) else QED.OneLoop.electronPropagator Q.m ε (q i))
+      μ a b) = _
   rw [hc']
   have d8 : ∏ r : Fin 8, (lineDenom (rowT (innerRep s j) (id : Fin 8 → Fin 8))
       (momT (innerRep s j) (id : Fin 8 → Fin 8) p p') (massT (id : Fin 8 → Fin 8) Q) ε r ℓ)⁻¹ =
