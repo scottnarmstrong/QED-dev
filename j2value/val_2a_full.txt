@@ -1,0 +1,13 @@
+v_2at 0.8 1e-8 0 0 | h 0.8 eps 1e-08 map 0 shift 0 R 1e+09 : I = -199.528512251942  | abs 702.8125 edge 4.53e-05 rounding est 3.7e-13 max|sum c0| 5.6e-17 points 2910720
+v_2at 0.7 1e-8 0 0.5 | h 0.7 eps 1e-08 map 0 shift 0.5 R 1e+09 : I = -199.528658800209  | abs 702.6115 edge 5.11e-05 rounding est 2.8e-13 max|sum c0| 5.6e-17 points 4307712
+v_2at 0.7 1e-8 1 0.5 | h 0.7 eps 1e-08 map 1 shift 0.5 R 1e+09 : I = -199.532234586874  | abs 702.6780 edge 5.37e-05 rounding est 2.8e-13 max|sum c0| 5.6e-17 points 4404224
+v_2at 0.6 1e-8 0 0 | h 0.6 eps 1e-08 map 0 shift 0 R 1e+09 : I = -199.528661471781  | abs 702.5061 edge 6.23e-05 rounding est 2.0e-13 max|sum c0| 1.1e-16 points 6920448
+v_2at 0.6 1e-8 2 0.3 | h 0.6 eps 1e-08 map 2 shift 0.3 R 1e+09 : I = -199.528662735813  | abs 702.6937 edge 6.10e-05 rounding est 2.1e-13 max|sum c0| 6.2e-17 points 6664192
+v_2at 0.5 1e-8 0 0.2 | h 0.5 eps 1e-08 map 0 shift 0.2 R 1e+09 : I = -199.528660839671  | abs 702.6746 edge 7.26e-05 rounding est 1.4e-13 max|sum c0| 5.6e-17 points 12335872
+v_2at 0.6 1e-9 0 0 25 | h 0.6 eps 1e-09 map 0 shift 0 R 25 : I = -199.527653204174  | abs 702.5032 edge 6.44e-03 rounding est 1.9e-13 max|sum c0| 1.1e-16 points 8295168
+v_2at 0.6 1e-9 0 0 32 | h 0.6 eps 1e-09 map 0 shift 0 R 32 : I = -199.528633748267  | abs 702.5060 edge 1.83e-04 rounding est 2.1e-13 max|sum c0| 1.1e-16 points 8946944
+v_2ap 0.7 1e-8 0 0 | h 0.7 eps 1e-08 map 0 shift 0 R 1e+09 : I = 71.680212015490  | abs 897.4365 edge 3.14e-05 rounding est 8.4e-15 max|sum c0| 0.0e+00 points 3615232
+v_2ap 0.6 1e-8 1 0.4 | h 0.6 eps 1e-08 map 1 shift 0.4 R 1e+09 : I = 71.679872495039  | abs 897.5478 edge 4.07e-05 rounding est 6.0e-15 max|sum c0| 0.0e+00 points 5889024
+w_2at 0.8 1e-8 0 0 | h 0.8 eps 1e-08 map 0 shift 0 R 1e+09 : I = -199.528512251943  | abs 702.8125 edge 4.53e-05 rounding est 3.4e-28 max|sum c0| 6.2e-33 points 2910720
+w_2at 0.7 1e-8 1 0 | h 0.7 eps 1e-08 map 1 shift 0 R 1e+09 : I = -199.531525858325  | abs 702.4686 edge 5.32e-05 rounding est 2.5e-28 max|sum c0| 6.9e-33 points 4410112
+done

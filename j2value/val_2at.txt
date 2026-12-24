@@ -1,0 +1,3 @@
+h 1 eps 0.0001 map 0 shift 0 R 1e+09 : I = -199.523413521097  | abs 702.3421 edge 1.32e-01 rounding est 3.7e-13 max|sum c0| 5.6e-17 points 348928
+h 0.8 eps 1e-05 map 0 shift 0 R 1e+09 : I = -199.528306059571  | abs 702.8099 edge 1.87e-02 rounding est 2.6e-13 max|sum c0| 5.6e-17 points 1011712
+h 0.8 eps 1e-06 map 0 shift 0 R 1e+09 : I = -199.528423029966  | abs 702.8121 edge 2.45e-03 rounding est 3.0e-13 max|sum c0| 5.6e-17 points 1508352

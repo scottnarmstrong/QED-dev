@@ -1,0 +1,9 @@
+v_2at 0.55 1e-8 1 0 | h 0.55 eps 1e-08 map 1 shift 0 R 1e+09 : I = -199.528642641331  | abs 702.6269 edge 6.57e-05 rounding est 1.7e-13 max|sum c0| 5.6e-17 points 9363968
+v_2at 0.6 1e-10 0 0.4 | h 0.6 eps 1e-10 map 0 shift 0.4 R 1e+09 : I = -199.528661305107  | abs 702.6975 edge 1.01e-06 rounding est 2.4e-13 max|sum c0| 5.6e-17 points 12351744
+v_2at 0.45 1e-8 1 0.5 | h 0.45 eps 1e-08 map 1 shift 0.5 R 1e+09 : I = -199.528661354035  | abs 702.6479 edge 7.85e-05 rounding est 1.1e-13 max|sum c0| 5.6e-17 points 17891072
+v_2ap 0.45 1e-8 1 0 | h 0.45 eps 1e-08 map 1 shift 0 R 1e+09 : I = 71.680218399479  | abs 897.5206 edge 5.26e-05 rounding est 3.4e-15 max|sum c0| 0.0e+00 points 14625536
+v_2at 0.5 1e-10 0 0 | h 0.5 eps 1e-10 map 0 shift 0 R 1e+09 : I = -199.528661355256  | abs 702.6656 edge 1.16e-06 rounding est 1.7e-13 max|sum c0| 5.6e-17 points 22442240
+v_2at 0.5 1e-9 2 0 | h 0.5 eps 1e-09 map 2 shift 0 R 1e+09 : I = -199.528661357583  | abs 702.6457 edge 8.94e-06 rounding est 1.6e-13 max|sum c0| 5.6e-17 points 16163328
+v_2ap 0.5 1e-9 0 0 | h 0.5 eps 1e-09 map 0 shift 0 R 1e+09 : I = 71.680214694174  | abs 897.4363 edge 5.19e-06 rounding est 4.4e-15 max|sum c0| 0.0e+00 points 13694464
+v_2at 0.38 1e-8 1 0 | h 0.38 eps 1e-08 map 1 shift 0 R 1e+09 : I = -199.528659264779  | abs 702.6434 edge 9.03e-05 rounding est 7.7e-14 max|sum c0| 8.3e-17 points 31349248
+done
