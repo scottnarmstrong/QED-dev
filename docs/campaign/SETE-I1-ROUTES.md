@@ -1,5 +1,12 @@
 # I₁ (packet A1): offline route report
 
+**Update 2026-12-23, late: there is a complete checked derivation.** The split parametric route is carried out at
+function level (A1e): the parts add up to the target to 50 digits, with no fitted constant in the derivation; some
+closed values of single parts were only identified numerically. A cheaper version (A1f) starts with one
+integration by parts, J3 = I1 - div(K v), which lowers the density to weight one and removes the double
+poles, square roots and golden-ratio letters. The orchestrator checked that identity independently at seven
+points to 56 digits. Still open: gluing the log a_6 part in the cheaper version, and the Lean plan.
+
 **Update 2026-12-23 (A1b, below).** The gluing in the inner integral holds, now also numerically at two base
 points. The parametric route with its last integral split in two charts is viable in principle and is the
 fallback: every letter is linear, but constants at the golden ratio and at i appear in the parts, one corner
@@ -667,3 +674,113 @@ data do not decide the sqrt(u(u-4)) question.
 discontinuity), `rhopv.py`, `land.py`, `land2.py`, `rho3.py` (rho), `vnum.py` (direct V, `V2` 120 ordered sectors: V(1,2) = -0.1498800
 to about 5e-7), `red*.py` (reducibility), `run_*.log`, `cmp_*.log`. `ends.py`, `psi.py`, `d0num.py`, `f0lin.py`, `chart2.py`, `jj.py`: an earlier
 endpoint formulation, NOT validated (d0num gives nan). The PDF text copy was deleted; the paper must never enter git.
+
+# Split parametric route, function level (A1e, offline, 2026-12-23)
+
+# A1e: the split parametric route for I1, function level (working file, 2026-12-23)
+
+## 0. Status
+**The derivation is complete and checked: the sum of all parts equals the target to 50 digits (int J3 = pi^2 zeta(3)/2 - 5 zeta(5) = 0.74727427517503872...;
+difference 2e-59 at 50 working digits).** No constant was fitted in any step. All functions are exact (weights with zeta(2), zeta(3) terms), from an
+exact integrator (`hy.py`); the six one-variable integrals at the end are evaluated numerically (50 digits).
+Open: the Lean form (term counts of the grouped sums), and a way to PROVE the closed values of the last one-variable integrals (section 4).
+
+## 1. Parts (values of int J3; i1PInt 0 = - total)
+| part | what | value | closed form |
+| --- | --- | --- | --- |
+| A | group 0, order u, t, q, r; p=(q+1)r(r+1) | 42.115265818550136465 | 45/2 z5 + 19/2 z2 z3 (PSLQ, 48 digits) |
+| B> | groups 1-7, order t, u, s, c; c>1; c-cut log(2(c-1))=0 | 5.900608481856620393 | not in alternating sums |
+| B< | same, c<1 | 6.245710149022361289 | not in alternating sums |
+| E1 | edge p->0, q fixed (c<1): regulators differ by c^4 | -30.986146489571142903 | -7 z5 - 12 z2 z3 (PSLQ) |
+| C4 | corner q->oo, p fixed | -1.458840472725611155 | z5/2 - z2 z3 (PSLQ) |
+| C6 | corner p,q->0 | -21.069323211957325367 | alternating sums |
+| **sum** | | **0.747274275175038722934** | -5 z5 + 3 z2 z3 |
+**The golden ratio does not survive in A's value** (it is 45/2 z5 + 19/2 z2 z3, numerically identified). B> + B< + C6 = -21 z5 + 13/2 z2 z3.
+
+## 2. Corrections to A1b
+- The common fibre regulator is right for the TOTAL (J5 total agrees with A1b's quadrature at two points to 12 digits), but A1b's separate values
+  1.36006... and 5.0118... of groups 1-7 are wrong: each part has a principal-value pole at u=p/q, which `fibre_gl.py` ignored; both of its orders use the
+  same grid, so they agreed with each other. Correct: J5[groups 1-7](0.7,1.9) = 2.944827934687713, (2.3,0.4) = 3.687164965258222.
+- The corner p,q->0 is NOT the only place where the parts diverge. The parts diverge at all six edges of the (p,q) hexagon
+  (p->0; q->0; p,q->0; p->oo; q->oo; both ->oo). The two charts use the same regulator at q->0, p->oo and p,q->oo, and different ones at p->0, p,q->0 and
+  q->oo. Hence three corrections, E1, C6, C4. p=q (c=1) needs none.
+
+## 3. Better partitions (function-level sizes; `grpscan.py`, `g2.py`; (terms, words) after each step)
+Every group EXCEPT 6 integrates completely with rational letters linear in the variable, in the plain charts, with small sums; group 6 alone needs the c-chart.
+Charts: 'x' y=(u,p,1,t,q), 'ut' y=(ut,p(1+t),1,t,q(1+t)), all variables on (0,oo). Best orders (first three steps; the fourth is one-dimensional):
+0: x, u p q t: 30, 196, 128, 38 (against 35, 428, 6773, 1523 with the golden chart). 1: x, u p q t: 30, 134, 54, 13. 2: x, q t u p: 97, 615, 481, 86.
+3: ut, u p t q: 73, 250, 98, 15. 4: x, u q t p: 58, 867, 478, 46. 5: x, u q t p: 16, 114, 151, 17. 7: ut, t q p u: 98, 784, 1447, 207.
+Common orders: {0,1,2,3,4,5} x, q u t p. {1,2,3,4,5,7} ut, t q p u or q t p u. With the fibre (u,t) first: u t p q for {1,3,4,5,7}, u t q p for {1,2,3,4,5}.
+Price: the regulators of different orders differ on faces of the 4-dimensional domain, so more corrections (section 4, in progress).
+
+## 4. THE GOLDEN RATIO IS GONE: group 0 in the order u, p, q, t with exact gluing terms (`swap.py`, `base2.py`)
+Universal region for both parts: u, t regularized at fixed (p,q); then p in (delta,1/delta) at fixed q, delta->0 first; then q in (eps,1/eps).
+Swap lemma: FP(x then y) - FP(y then x) = sum over mixed rays x^sx = rho z, y^sy = rho of Reg int dz/z sum_k h_k(z)(-log z)^(k+1)/(k+1).
+Only ONE mixed ray exists for each swap: (t->oo, p->0) and (t,q->0).
+| piece | exact value (derived, not fitted) | terms of the last 1-D integrand |
+| --- | --- | --- |
+| A in order u,p,q,t | 21/2 z5 + 4 z2 z3 | 44 (sizes 30, 199, 130, 44) |
+| S1: swap t,p | 11/4 z5 + 3/2 z2 z3 | 17 |
+| S2: swap t,q | -2 z2 z3 | 1 |
+| C3: c->oo, q fixed | 5/4 z5 - 11/2 z2 z3 | 18 |
+| C4': q->oo, p fixed | -15/4 z5 - z2 z3 | 36 |
+| E1': edge p->0 | -10.24230485026176680703391411 (numerical) | 75 |
+| C6': corner p,q->0 | 117/16 z2 z3 + 67/16 z5 + (weight 4, alternating) = -6.371799822341514506 (exact, `fin01.py`) | 429+436 |
+| B>, B< (groups 1-7) | 5.90060848185662, 6.24571014902236 (numerical) | 1047, 778 |
+| **total** | 0.747274275175038722934428892170, target to 41 digits | |
+
+## 5. Removing the c-chart (in progress): a rational chart for the letter L13
+L13 enters only through one dilogarithm. With m=(u+1)/(p+q): u p-q=(p+q)(m p-1), u q-p=(p+q)(m q-1), u(pq+p+q)+pq=(p+q)(m(pq+p+q)-1),
+L13=(p+q)^2 (m^2(pq+p+q)-2m-1): everything is linear in p at fixed (m,q) (and in q). So after t the order p, q, m needs no square root.
+
+
+# A cheaper version: weight one after one integration by parts (A1f, offline, 2026-12-23)
+
+# A1f: a cheaper version of the split parametric route for I1 (offline, 2026-12-23; working file)
+
+Status words: DERIVED (exact computation), NUMERICAL (digits given), ASSUMED. No constant is fitted here.
+
+## 0. Checked improvements, newest first
+- **(I-6) MAIN IMPROVEMENT. All double poles go away by ONE integration by parts, before any electron integration, and the density drops from weight 2 to weight 1.**
+  Let v = (y2+y3) d/dy4 + (y1+y2) d/dy0. Then v(delta)=0 and v(alpha)=v(beta)=(y1+y2)(y2+y3), and v commutes with the reversal y -> (y4,y3,y2,y1,y0). With
+  K = y2/(2(y1+y2)(y2+y3) delta) (Gb/beta + Ga/alpha):   **J3 = I1 - div(K v),  I1 = sum over 11 letters l of R_l(y) log l(y)** (weight ONE).
+  All R_l have only simple poles. The 11 letters are positive: y0+y3, y1+y4, y0+y1+y2, y2+y3+y4, y1+y2+y3, y0+y1+y3+y4, y0y1+y0y2+y0y3+y1y3+y2y3 and its
+  mirror, a_0, a_2, a_6 (table `i1LastAffine`). The logs of a_8, a_10..a_13 and all dilogarithms cancel. DERIVED (`flow2.py`, data `data/I1.pkl`: letter -> (num, den));
+  identity NUMERICAL to 30 digits at one point. By parts is one-dimensional: y0=a+m(y1+y2), y4=b+m(y2+y3).
+  So int J3 = int I1 + 2 int B3, B3 = K (y2+y3) at y4=0 (3-dim, weight 2). Power counting on all rays with entries 0..2: no divergent ray for I1 or B3 (`ray2.py`, NUMERICAL slopes).
+  Values (`genc.py`, `run.sh`, NUMERICAL): int B3 = -1.1800269650110913 (three grids agree to 16 digits); int I1 = 3.107328192898, 3.107328204379 (h=0.15, 0.12) against
+  the value 3.107328205197 = target - 2 int B3: the total agrees with the target to 9 digits.
+- **(I-6b) Function-level sizes with I1** (`w1.py`, engine `hy.py`; (terms, words, prefactors) after each of the first three steps; plain charts, letters linear, no c-chart):
+  log a_0 alone, chart ut, order u,p,t: (63,33,4), (222,116,4), (28,19,2).   The nine letters other than a_0 and a_6 together, chart ut, order q,u,p: (452,121,7), (565,168,4), (44,25,2);
+  chart x, order u,q,p: (445,109,7), (514,166,4), (41,25,2).   Compare groups 1-7 now: 293, 7833, 7483, 1047 and 328, 6959, 8306, 778.
+  **Ten of the eleven letters (all but a_6) integrate TOGETHER, chart x: y=(u,p,1,t,q), order u,q,p,t: (38,10,10) -> (470,111,7) -> (531,171,4) -> (40,24,2)**
+  (terms, words, prefactors; `a0b.py`, set 'n6'); same in order q,u,p,t, and in chart ut. All letters rational and linear; no c, no square root, no golden letter.
+  log a_6 alone fails in every order of charts x and ut (`a6.py`: quadratic letter in u, p or q). It integrates in the chart (`xyc.py`)
+  p+1=x/c, q+1=y/c, u+1=(x+y-2c)/(1-c) (0<c<1; then M=xy-c, N=x+y-2c, up-q ~ x-1, uq-p ~ y-1, L13 = xy-1), region A: y=1+e, c=1/(1+g), x=c+f,
+  order t,f,g,e: 6 -> 282 -> 1415 -> 205 terms, last letters e, e+-1, e+2, 2e+1; region B: y=1/(1+e), c=y/(1+g), x=1+c-y+f: 6 -> 288 -> 1509 -> 247 (adds e^2+e+1).
+  OPEN: the a_6 part and the other part diverge separately (log divergence on ~70 rays, `split5.py`), so the two charts need gluing terms,
+  and region A u B must be checked to cover the domain once. Not done.
+- **(I-5) Symbol-level effect on groups 1-7 after t** (`ibpall.py`): 747 words with double poles become 99 weight-2 words with simple poles only;
+  after u 289 weight-3 words (was 2112 of weight 4) plus the L13 part (6 words); after p or q 88-100.
+- **(I-4) The square root sits in ONE dilogarithm, and only 96 weight-2 functions occur after the t step.** DERIVED at symbol level (`l13.py`, `tot_eo.py`, `restord.py`).
+  After t, groups 1-7 have 747 words; the quadratic letter L13 occurs in 48 of them, all of the form [z (x) L13] (x) g with the single
+  z = (p+1)(q+1)(p+q)(u+1)/(N M), N = u+p+q+1, M = u(pq+p+q)+pq, and N M - num = L13. So L13 enters only through Z = Li2(1-z), z > 0 on the whole range.
+  The other 699 words are rational: order u, p, q in the PLAIN chart (no c, no c^2+1) gives 1243, then 32 words (prefactor 1/q; letters q, q+-1, q+2, q^2+q+1).
+- **(I-1) Group 0 in the order u, p, q, t, on the SAME chart y=(ut,p,1-t,t,q)** (measure t; no r-chart, no square root). Symbol words after
+  each step 205, 112, 10, 0; function level (engine `hy.py`, `fA.py`): 35, 279, 201, 44 terms, or order u,p,t,q: 36, 280, 201, 16 with one prefactor 1/q; letters after q: t, 1-t only. So no golden ratio and no double pole at p=q; the current order u,t,q,r has 344, 2006, 433.
+  DERIVED at symbol level (`g0ord.py`, all 24 orders). NOT yet done: the gluing terms, because groups 1-7 need t first.
+- **(I-2) Rows instead of log groups.** The four rows R_r L_r of the proved kernel (`i1TwoPhotonKernel_eq_fourAffine`) are each of ONE SIGN, so they can
+  be split and integrated in any order by Tonelli. Power counting over all rays with entries 0..2 in (y0..y4,X) (`rows6.py`): rows 0 and 2 have
+  no divergent ray; rows 1 and 3 have one each, y0 -> oo (ray (0,1,1,1,1,1)), where only their sum converges. NUMERICAL slopes.
+- **(I-3) Each row is a positive rational integral** (DERIVED from v0v6-v2v4=V8^2, v1v7-v3v5=V9^2, v3v6-v2v7=V12^2, v4v7-v5v6=V13^2; checked to 20 digits, `rat7.py`):
+  row0 = 1/2 int_0^oo ds v0^2/(v10 v11 (v0 s+v2)(v4 s+v6)),  row1 = -1/2 int ds v1^2/(v10 v11 (v1 s+v3)(v5 s+v7)),
+  row2 = -1/2 int ds v10/(v11 (v2+v3 s)(v6+v7 s)),  row3 = 1/2 int ds v11/(v10 (v4+v5 s)(v6+v7 s)). The double poles and the interior pole a8=0 disappear.
+- Row 1 alone is linear in every variable in many orders of the F0 chart (306, 109, 18, 0 words; `rowscan.py`).
+
+## Status of the six ideas (2026-12-23, a1f)
+1. Other partition: counterterms R0 log h fail (no product of linear letters fits the 62 divergent rays; minimal conflicts listed above). SETTLED negative. The partition that works is I-6 (letters of I1).
+2. By parts before the base integration: DONE as I-6 (one vector field, whole integrand; weight 2 -> 1, no double poles, boundary term 3-dim). Numerically checked.
+3. Reflection symmetry / split at p=q: J3 = H + H^rev exactly, but the halves have a non-cancelling pole at delta=0 (new nonlinear letters). SETTLED negative. v of I-6 is reversal-invariant.
+4. Other orders for group 0: u,p,q,t (I-1); a1e has adopted it with gluing terms.
+5. log as an integral (rows as rational integrals, I-3): checked identity, but rows 0,2,3 stop at depth 2 in all plain charts and in 6000 of 10185 pencil charts (scan incomplete). Not fruitful.
+6. Counts: the large steps are the u and s steps of groups 1-7 (7833 / 7483 terms); the c^2+1 and L13 letters enter only through one dilogarithm Z (I-4). With I-6 the largest step is 1415-1509 terms (log a_6), 531 for the other ten letters.
