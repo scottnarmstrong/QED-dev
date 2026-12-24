@@ -146,15 +146,36 @@ theorem dilog_words {X : ℝ → ℝ} {l v : ℝ} (D L : List (ℝ × ℝ)) (hD 
     (h0 : MwordReg (𝓝[>] 0) (fun t => dilogI (X t)) v) {t : ℝ} (ht : 0 < t) :
     dilogI (X t) = v - (D.map fun p => p.1 * (l * mword [p.2] t +
       (L.map fun q => q.1 * mword [p.2, q.2] t).sum)).sum := by
-  have hD' (t : ℝ) (ht : 0 < t) (D : List (ℝ × ℝ)) (hD : ∀ p ∈ D, 0 ≤ p.2) (f : ℝ → ℝ → ℝ)
-      (f' : ℝ → ℝ) (hf : ∀ x ≥ 0, HasDerivAt (f x) ((t + x)⁻¹ * f' x) t) :
-      HasDerivAt (fun t => (D.map fun p => p.1 * f p.2 t).sum)
-        (D.map fun p => p.1 * ((t + p.2)⁻¹ * f' p.2)).sum t := by
+  have hs {t : ℝ} (D : List (ℝ × ℝ)) (f : ℝ → ℝ → ℝ) (f' : ℝ → ℝ)
+      (hf : ∀ p ∈ D, HasDerivAt (f p.2) (f' p.2) t) : HasDerivAt
+        (fun t => (D.map fun p => p.1 * f p.2 t).sum) (D.map fun p => p.1 * f' p.2).sum t := by
     induction D with
     | nil => simpa using hasDerivAt_const t (0 : ℝ)
     | cons p D ih =>
       simp only [List.map_cons, List.sum_cons]
-      exact ((hf _ (hD p (by simp))).const_mul _).add (ih fun q hq => hD q (by simp [hq]))
-  sorry
+      exact ((hf p (by simp)).const_mul _).add (ih fun q hq => hf q (by simp [hq]))
+  have hw (x : ℝ) (hx : 0 ≤ x) (w : List ℝ) (hw : ∀ r ∈ w, 0 ≤ r) {t : ℝ} (ht : 0 < t) :=
+    mword_hasDerivAt (List.forall_mem_cons.2 ⟨hx, hw⟩) ht
+  have z (w : List ℝ) (hw : ∀ r ∈ w, 0 ≤ r) (h : w ≠ []) : MwordReg (𝓝[>] 0) (mword w) 0 := by
+    simpa [h] using mword_reg_zero hw
+  refine mword_eq_of_deriv (B := t + 1) (f := fun t => dilogI (X t)) (g := fun t => v - (D.map
+    fun p => p.1 * (l * mword [p.2] t + (L.map fun q => q.1 * mword [p.2, q.2] t).sum)).sum)
+    (d := fun t => -(D.map fun p => p.1 * ((t + p.2)⁻¹ * log (1 - X t))).sum)
+    (fun t ht => ?_) (fun t ht => ?_) h0 ?_ ⟨ht, by linarith⟩
+  · refine ((i1J3_hasDerivAt_dilogI (h1 t ht.1).2).comp t (hX t ht.1)).congr_deriv ?_
+    rw [dilogKer, ite_eq_right (h1 t ht.1).1, neg_mul, ← mul_assoc, div_mul_cancel₀ _ (h1 t ht.1).1,
+      ← List.sum_map_mul_left]
+    exact congrArg _ (congrArg _ (List.map_congr_left fun p _ => by ring))
+  · refine (hs D (fun x t => l * mword [x] t + (L.map fun q => q.1 * mword [x, q.2] t).sum)
+      (fun x => (t + x)⁻¹ * log (1 - X t)) fun p hp => ?_).const_sub v
+    refine (((hw _ (hD p hp) [] (by simp) ht.1).const_mul l).add (hs L (fun y => mword [p.2, y])
+      (fun y => (t + p.2)⁻¹ * mword [y] t) fun q hq =>
+        hw _ (hD p hp) _ (by simpa using hL q hq) ht.1)).congr_deriv ?_
+    rw [hl t ht.1, mul_add, ← List.sum_map_mul_left]
+    simp only [mword_nil, mul_left_comm]; ring
+  · have h2 := (mwordReg_const (𝓝[>] 0) v).sub (mwordReg_sum D fun p hp =>
+      (((z [p.2] (by simpa using hD p hp) (by simp)).const_mul l).add (mwordReg_sum L fun q hq =>
+        (z [p.2, q.2] (by simp [hD p hp, hL q hq]) (by simp)).const_mul q.1)).const_mul p.1)
+    simpa using h2
 
 end QED.ThreeLoopE
