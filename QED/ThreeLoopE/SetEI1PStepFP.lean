@@ -28,6 +28,10 @@ namespace QED.ThreeLoopE
 
 variable {r a : ℝ} {w : List ℝ}
 
+/-- Another form of the value. -/
+theorem _root_.QED.Polylog.HasFP.congr_val {f : ℝ → ℝ} {c d : ℝ} (h : HasFP f c) (e : c = d) :
+    HasFP f d := e ▸ h
+
 /-- A word times a function with logarithmic expansions, from a primitive. -/
 theorem hasFP_mul_word {g : ℝ → ℝ} {v c₀ c₁ : ℝ} (hw : ∀ x ∈ w, 0 ≤ x)
     (hg : ∀ u > 0, ContinuousAt g u) (r0 : MwordReg (𝓝[>] 0) g c₀) (r1 : MwordReg atTop g c₁)
