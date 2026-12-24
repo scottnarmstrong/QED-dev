@@ -124,6 +124,49 @@ Rebuild: `cd at; PYTHONPATH=../site python3 terms_g.py && python3 export_g.py &&
 
 **Next families.** Collected momentum monomials: f3i 4399, f3j 1291 (f3g 3188). Atom forms for them are not built yet.
 
+## f3i, f3b, f3j in atom form; f3h blocked; origin fields (`at/`)
+
+All exports below pass the same unchanged `check.py`: every monomial has order >= 0 and (V) holds exactly at order 0.
+
+| family | rays | rays / classes with order 0 | terms | atoms | P | monomials | scale | max abs(kappa) | proved radius abs(d-4) < | Lean definition |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f3g (`f3g_v2.json`) | 196 | 14 / 24 | 10 | 44 | 26 | 11337 | 4 | 10 | 1/5 | 4 fgSharp |
+| f3i (`f3i.json`) | 240 | 10 / 22 | 12 | 40 | 26 | 13845 | 2 | 10 | 1/3 | 2 iSharp |
+| f3b (`f3b.json`) | 199 | 17 / 40 | 20 | 36 | 29 | 11395 | 4 | 10 | 1/5 | 4 bSharp |
+| f3j (`f3j.json`) | 95 | 16 / 39 | 18 | 40 | 20 | 4905 | 1 | 14 | 1/7 | not compared |
+
+Radius: the bound is min over classes of 2m/abs(kappa). m = 1 for a class that cancels, else the smallest order of its monomials. It is exact for the data.
+
+**Construction.** The same steps as f3g, with a general builder (`gen.py`, `build_i.py`, `build_b.py`, `build_j.py`).
+* Every forest term is derived from the full term: the order-0 part along u_S, with leading atoms.
+* A soft letter is the order-0 part along u_S, divided exactly by the leading part of its lift E[prod D] over the soft block, times the lift.
+* The insertion: 2 I (fw + rho) and -2 I fw; the letters act on it.
+* Loop bases: f3i photon momenta, f3b (k0, k1, q6), f3j (k0, k1, q5).
+* f3j: one ray, (1,1,0,1,0,0), with 9 monomials of order -1, rewritten with r00+r01, r01+r11, as in f3g.
+* f3b: the remainder lift of D after E is not needed in this form. E acts on the D term as it stands.
+* f3j fix: through P the letters act on 2 I fw, and (fw+rho)/fw multiplies afterwards. Without this, PA:os was wrong and check.py failed on one ray.
+
+**Checks.**
+* Scan pieces: equal in all families, mod p, 3 points × 3 values of d (`cmp_pieces.py`).
+* Lean: every term, os/fw parts separately, equals scale times its Lean piece, mod p at d = 4 and 3 random d (one α point each). Scripts: `leandef.py` (fgTerm, iTerm), `leandef_b.py` (bTerm). They transcribe the Lean definitions with the Lean label tables, read from origin/he6 by git show; gOpPow is replaced by Gaussian moments. The Lean tables have the same number of labels as the scan: 1009, 1137, 909. Evidence, not a proof.
+* Constant: 1/prod Gamma(nu_i) = 1/2 is omitted in the export and in the Lean terms alike.
+
+**Controls (`ctrl.py`).** In f3i and f3b, leaving out or doubling any single term fails, as does leaving out groups of soft terms. Not seen in f3b and f3j: the insertion doubled or left out as a whole, as in the scans. The single-coefficient blindness measured for f3g applies here too.
+
+**Origin fields** (in all four exports):
+* atom_origin: [c, claim] with claim = c × atom. Claims: r_ab or m_a of a listed graph (`graphs`: lines, loops, line set), a frac N/D, a sum, or the leading part along u of another atom.
+* term_origin and term_lean (the Lean object, part and factor); P_origin; lean_relation; conventions.
+* `orig_chk.py` recomputes every claim from the JSON alone. Claims checked: f3g 88, f3i 128, f3b 164, f3j 172; wrong 0.
+* f3g_v2.json has the same numbers as f3g.json; f3g.json is unchanged.
+
+**f3h: blocked for the order-0 theorem (exact finding).** On the ray u_C = (-2,0,0,-1,0,0) the unsubtracted term of fhSharp (fhBare, from the Lean labels) has a nonzero order -1 part as a function. So no presentation of that term alone has all monomial orders >= 0. A basis search over all loop bases leaves at least this ray in every basis. The order -1 part cancels only against the C terms; the Lean file says so too ("Single terms have lower orders, which cancel in the sum only"). The terms 1 and C have different U and exponent (b = α3 + δ versus α3), so they cannot be one term of the format. f3h needs either the order -1 extension (first corrections of the atoms, on this one ray) or a rewrite of 1 - T_C as one term. Not attempted.
+
+**Postponed (coordinator).** Reducing the monomial orders. Measured: grouping monomials by the rays where they have order 0, with dominance checks for the remaining rays, gives:
+* f3g: 705470 → 7049 equalities + 8982 inequalities;
+* f3i: 1185781 → 2976 + 14477;
+* f3b: 958579 → 8260 + 14536.
+Groups are in `f3*_groups.json`. Not in the Lean format.
+
 ---
 (older section, label form only)
 
