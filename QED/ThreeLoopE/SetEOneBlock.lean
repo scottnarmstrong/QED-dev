@@ -5,7 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ThreeLoopE.SetEEngine
+public import QED.ThreeLoopE.SetEEngineSound
 import QED.ThreeLoopE.SetEOneFix
 import Mathlib.Analysis.Calculus.Deriv.Pi
 import Mathlib.Analysis.Calculus.Deriv.Prod
@@ -27,7 +27,8 @@ One photon with the fixed parameter `b > 0` and `n` electron lines with the para
 * `sharpBlock`: the weight `V ^ (-d/2)`, for `n < d / 2`. The atoms are `d / 2`, `b`, `1 / V`, and
   the bounded functions `x i / V`. This is the block of an ultraviolet one-loop subgraph.
 
-In both tables the atom `i + 3` belongs to the line `i`, and the atoms `0`, `1` are constants.
+In both tables the atom `i + 3` belongs to the line `i`, and the atoms `0`, `1` are constants. All
+polynomials of the tables are sorted, as the arithmetic of the engine needs.
 -/
 
 @[expose] public section
@@ -55,8 +56,8 @@ def massTab (n : ℕ) : Table where
     ((List.range n).map (fun i => (madd (var (k + 3)) (madd (var (i + 3)) [0, 0, 1]), -2)) ++
       (List.range n).flatMap fun i => (List.range n).map fun j =>
         (madd (var (k + 3)) (madd (var (i + 3)) (madd (var (j + 3)) [0, 0, 2])), 1))
-  rels := [([0, 1, 1], 1) :: ([], -1) ::
-    (List.range n).map fun i => (madd (var (i + 3)) [0, 0, 1], 1)]
+  rels := [([], -1) :: ((List.range n).map (fun i => (madd (var (n - 1 - i + 3)) [0, 0, 1], 1)) ++
+    [([0, 1, 1], 1)])]
   consts := [0, 1]
 
 /-- The atoms `1/V` and `x i / V` of a sharp block, and the relation `b / V + ∑ x i / V = 1`. -/
@@ -66,17 +67,13 @@ def sharpTab (n : ℕ) : Table where
     | 0 => []
     | 1 => []
     | 2 => [(madd (var (k + 3)) [0, 0, 1], -1)]
-    | j + 3 => (madd (var (k + 3)) (var (j + 3)), -1) :: if j = k then [(var (k + 3), 1)] else []
+    | j + 3 => (if j = k then [(var (k + 3), 1)] else []) ++ [(madd (var (k + 3)) (var (j + 3)), -1)]
   dlog k := [(madd (var (k + 3)) [1], -1)]
-  rels := [([0, 1, 1], 1) :: ([], -1) :: (List.range n).map fun i => (var (i + 3), 1)]
+  rels := [([], -1) :: ((List.range n).map (fun i => (var (n - 1 - i + 3), 1)) ++
+    [([0, 1, 1], 1)])]
   consts := [0, 1]
 
 /-! ### Evaluation -/
-
-theorem eval_nil (v : ℕ → ℝ) : CPoly.eval [] v = 0 := rfl
-
-theorem eval_cons (t : Mono × ℤ) (P : CPoly) (v : ℕ → ℝ) :
-    CPoly.eval (t :: P) v = t.2 * t.1.eval v + CPoly.eval P v := by simp [CPoly.eval]
 
 theorem eval_append (P Q : CPoly) (v : ℕ → ℝ) :
     CPoly.eval (P ++ Q) v = CPoly.eval P v + CPoly.eval Q v := by simp [CPoly.eval]
@@ -85,23 +82,13 @@ theorem eval_map_range (n : ℕ) (f : ℕ → Mono × ℤ) (v : ℕ → ℝ) :
     CPoly.eval ((List.range n).map f) v = ∑ i ∈ Finset.range n, ((f i).2 : ℝ) * (f i).1.eval v := by
   induction n with
   | zero => simp [CPoly.eval]
-  | succ n ih => simp [List.range_succ, eval_append, ih, Finset.sum_range_succ, eval_cons, eval_nil]
+  | succ n ih => simp [List.range_succ, eval_append, ih, Finset.sum_range_succ]
 
 theorem eval_flatMap_range (n : ℕ) (f : ℕ → CPoly) (v : ℕ → ℝ) :
     CPoly.eval ((List.range n).flatMap f) v = ∑ i ∈ Finset.range n, (f i).eval v := by
   induction n with
   | zero => simp [CPoly.eval]
   | succ n ih => simp [List.range_succ, eval_append, ih, Finset.sum_range_succ]
-
-theorem eval_madd (p q : Mono) (v : ℕ → ℝ) : (madd p q).eval v = p.eval v * q.eval v := by
-  induction p generalizing q v with
-  | nil => simp [madd, Mono.eval]
-  | cons a p ih =>
-    cases q with
-    | nil => simp [madd, Mono.eval]
-    | cons b q =>
-      simp only [madd, Mono.eval, ih, Nat.add_eq, pow_add]
-      ring
 
 theorem eval_var (i : ℕ) (v : ℕ → ℝ) : (var i).eval v = v i := by
   induction i generalizing v with
@@ -128,7 +115,7 @@ theorem eval_induction {X : Type*} (p : (X → ℝ) → Prop) (hc : ∀ c : ℝ,
   induction P with
   | nil => exact hc 0
   | cons t P ih =>
-    simp only [eval_cons]
+    simp only [CPoly.eval_cons]
     exact ha _ _ (hm _ _ (hc _) (hmono _ _ hv)) ih
 
 /-! ### The functions -/
@@ -162,6 +149,10 @@ noncomputable def sharpAt (d b : ℝ) : ℕ → (Fin n → ℝ) → ℝ
 theorem sum_line (x : Fin n → ℝ) : ∑ i ∈ Finset.range n, line x i = ∑ i, x i := by
   rw [← Fin.sum_univ_eq_sum_range]
   simp [line]
+
+theorem sum_line_reflect (x : Fin n → ℝ) :
+    ∑ i ∈ Finset.range n, line x (n - 1 - i) = ∑ i, x i := by
+  rw [Finset.sum_range_reflect, sum_line]
 
 theorem line_fin (x : Fin n → ℝ) (k : Fin n) : line x k = x k := by simp [line]
 
@@ -369,13 +360,13 @@ theorem hasDerivAt_massAt (hb : 0 < b) {x : Fin n → ℝ} (hx : x ∈ orth (Fin
       ((x k)⁻¹ * ((massTab n).datom k i).eval fun j => massAt d b j x) (x k) := by
   have hk : x k ≠ 0 := (mem_orth.1 hx k).ne'
   rcases i with _ | _ | _ | j
-  · simpa [massAt, massTab, eval_nil] using hasDerivAt_const (x k) (d / 2)
-  · simpa [massAt, massTab, eval_nil] using hasDerivAt_const (x k) b
+  · simpa [massAt, massTab] using hasDerivAt_const (x k) (d / 2)
+  · simpa [massAt, massTab] using hasDerivAt_const (x k) b
   · refine (hasDerivAt_inv (vol_pos hb hx) k).congr_deriv ?_
-    simp [massTab, eval_cons, eval_nil, eval_madd, eval_var, Mono.eval, massAt, line_fin, hk]
+    simp [massTab, Mono.eval_madd, eval_var, Mono.eval, massAt, line_fin, hk]
   · refine (hasDerivAt_line x k j).congr_deriv ?_
     by_cases h : j = k <;>
-      simp [massTab, h, eval_cons, eval_nil, eval_var, massAt, line_fin, hk]
+      simp [massTab, h, eval_var, massAt, line_fin, hk]
 
 theorem hasDerivAt_massW (hb : 0 < b) {x : Fin n → ℝ} (hx : x ∈ orth (Fin n)) (k : Fin n) :
     HasDerivAt (fun t => massW d b (Function.update x k t))
@@ -398,7 +389,7 @@ theorem hasDerivAt_massW (hb : 0 < b) {x : Fin n → ℝ} (hx : x ∈ orth (Fin 
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun j _ => by push_cast; ring
-  simp only [massTab, eval_cons, eval_append, eval_map_range, eval_flatMap_range, eval_madd,
+  simp only [massTab, CPoly.eval_cons, eval_append, eval_map_range, eval_flatMap_range, Mono.eval_madd,
     eval_var, massAt, line_fin, Mono.eval, massW, Function.update_eq_self, rpow_sub_one hV.ne',
     pow_zero, pow_one, one_mul, mul_one, e1, e2]
   field_simp
@@ -409,8 +400,8 @@ theorem massTab_rels (hb : 0 < b) {x : Fin n → ℝ} (hx : x ∈ orth (Fin n)) 
     ∀ r ∈ (massTab n).rels, (r.eval fun j => massAt d b j x) = 0 := fun r hr => by
   have hV := vol_pos hb hx
   obtain rfl := List.mem_singleton.1 hr
-  simp only [eval_cons, eval_map_range, eval_madd, eval_var, massAt, Mono.eval, pow_zero, pow_one,
-    one_mul, mul_one, Int.cast_one, ← Finset.sum_mul, sum_line]
+  simp only [CPoly.eval_cons, eval_map_range, Mono.eval_madd, eval_var, massAt, Mono.eval, pow_zero, pow_one,
+    one_mul, mul_one, Int.cast_one, ← Finset.sum_mul, sum_line_reflect, eval_append, CPoly.eval_nil]
   field_simp
   unfold vol
   push_cast
@@ -422,15 +413,15 @@ theorem hasDerivAt_sharpAt (hb : 0 < b) {x : Fin n → ℝ} (hx : x ∈ orth (Fi
   have hk : x k ≠ 0 := (mem_orth.1 hx k).ne'
   have hV := vol_pos hb hx
   rcases i with _ | _ | _ | j
-  · simpa [sharpAt, sharpTab, eval_nil] using hasDerivAt_const (x k) (d / 2)
-  · simpa [sharpAt, sharpTab, eval_nil] using hasDerivAt_const (x k) b
+  · simpa [sharpAt, sharpTab] using hasDerivAt_const (x k) (d / 2)
+  · simpa [sharpAt, sharpTab] using hasDerivAt_const (x k) b
   · refine (hasDerivAt_inv hV k).congr_deriv ?_
-    simp [sharpTab, eval_cons, eval_nil, eval_madd, eval_var, Mono.eval, sharpAt, line_fin]
+    simp [sharpTab, Mono.eval_madd, eval_var, Mono.eval, sharpAt, line_fin]
     field_simp
   · refine ((hasDerivAt_line x k j).fun_div (hasDerivAt_vol (b := b) x k)
       (by simpa using hV.ne')).congr_deriv ?_
     by_cases h : j = k <;>
-      simp [sharpTab, h, eval_cons, eval_nil, eval_madd, eval_var, sharpAt, line_fin] <;>
+      simp [sharpTab, h, Mono.eval_madd, eval_var, sharpAt, line_fin] <;>
       field_simp
     ring
 
@@ -442,7 +433,7 @@ theorem hasDerivAt_sharpW (hb : 0 < b) {x : Fin n → ℝ} (hx : x ∈ orth (Fin
   have hV := vol_pos hb hx
   refine ((hasDerivAt_vol (b := b) x k).rpow_const (p := -(d / 2))
     (.inl (by simpa using hV.ne'))).congr_deriv ?_
-  simp [sharpTab, eval_cons, eval_nil, eval_madd, eval_var, Mono.eval, sharpAt, line_fin,
+  simp [sharpTab, Mono.eval_madd, eval_var, Mono.eval, sharpAt, line_fin,
     rpow_sub_one hV.ne']
   field_simp
 
@@ -450,8 +441,8 @@ theorem sharpTab_rels (hb : 0 < b) {x : Fin n → ℝ} (hx : x ∈ orth (Fin n))
     ∀ r ∈ (sharpTab n).rels, (r.eval fun j => sharpAt d b j x) = 0 := fun r hr => by
   have hV := vol_pos hb hx
   obtain rfl := List.mem_singleton.1 hr
-  simp only [eval_cons, eval_map_range, eval_var, sharpAt, Mono.eval, pow_zero, pow_one, one_mul,
-    mul_one, Int.cast_one, ← Finset.sum_div, sum_line]
+  simp only [CPoly.eval_cons, eval_map_range, eval_var, sharpAt, Mono.eval, pow_zero, pow_one, one_mul,
+    mul_one, Int.cast_one, ← Finset.sum_div, sum_line_reflect, eval_append, CPoly.eval_nil]
   field_simp
   unfold vol
   push_cast
