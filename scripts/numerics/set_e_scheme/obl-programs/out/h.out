@@ -1,0 +1,25 @@
+f3h: terms of N 15365 lines [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 0], [1, 1, 0], [1, 0, 1]]
+  N symmetric under photons 1 <-> 2: True
+double soft letter D: label E[D3 D4], that is powers (3,1) = [3,0,1]
+  D: lowest soft weight 2, critical 2; leading part = c*lead(label), c free of the soft variables: True (16 terms in c, 64 in the identity)
+    c = -128*x^3*d^3 + 640*x^3*d^2 - 1024*x^3*d + 512*x^3 + 128*x*u*d^4 - 384*x*u*d^3 - 256*x*u*d^2 + 1536*x*u*d - 1024*x*u + 512*x*d^2 - 1536*x*d + 1024*x - 512*u*d^3 + 2560*u*d^2 - 4096*u*d + 2048*u
+  electron-integrated c against F: c = 16 F + total derivative with q = -256(d-1)(d-2)^2: True
+     control with -F: False
+  row of B: M/2 = k Delta - m c G holds for (k,m) = [('-1', '1')] among 100 pairs tried; terms: row 2319, Delta 603, G 783
+BD
+    lowest soft weight of the insertion Ins_B (critical 2): 3
+  BD, on-shell part H Ins_B: lowest soft weight 3, critical 2; leading part = c*lead(label), c free of the soft variables: True (c = 0)
+  BD, sharp part 2u([N]_u/2 - f Ins_B): lowest soft weight 2, critical 2; leading part = c*lead(label), c free of the soft variables: True (9 terms in c, 36 in the identity)
+    c sharp = 128*x*u*d^4 - 384*x*u*d^3 - 256*x*u*d^2 + 1536*x*u*d - 1024*x*u - 512*u*d^3 + 2560*u*d^2 - 4096*u*d + 2048*u
+  row of A: leading part of H1 along D is 4y: (1, True)
+  row of A: M/2 = k Delta - m c G holds for (k,m) = [('-1', '1')] among 100 pairs tried; terms: row 1815, Delta 521, G 638
+  row of B in Ins_A (Ins_A = -Delta_A, so G enters with the other sign): M/2 = k Delta - m c G holds for (k,m) = [('1', '-1')] among 100 pairs tried; terms: row 124, Delta 28, G 31
+AD, ABD: H1 (soft, 4y) times the insertion; label [3,1,0] = E[D3] E[D4]|_{k1=0}, critical weight of the insertion 1
+  Ins_A (AD): lowest soft weight 1, critical 1; leading part = c*lead(label), c free of the soft variables: True (8 terms in c, 8 in the identity)
+  H Ins_AB (ABD, on-shell part): lowest soft weight 1, critical 1; leading part = c*lead(label), c free of the soft variables: True (19 terms in c, 19 in the identity)
+  2u([Ins_A]_u/2 - f Ins_AB) (ABD, sharp part): lowest soft weight 1, critical 1; leading part = c*lead(label), c free of the soft variables: True (9 terms in c, 9 in the identity)
+  group, on-shell part: 2(c[Ins_A] - c[H Ins_AB]) = c_D: True
+  group, sharp part: 2 c[ABD sharp] = c[BD sharp]: True
+     control: AD alone has 2 c[Ins_A] = c_D: False
+    c[Ins_A] = -128*x^2*d^3 + 768*x^2*d^2 - 1408*x^2*d + 768*x^2 - 256*u*d^3 + 1024*u*d^2 - 1280*u*d + 512*u
+    c[H Ins_AB] = 64*x^3*d^3 - 320*x^3*d^2 + 512*x^3*d - 256*x^3 - 128*x^2*d^3 + 768*x^2*d^2 - 1408*x^2*d + 768*x^2 - 64*x*u*d^4 + 192*x*u*d^3 + 128*x*u*d^2 - 768*x*u*d + 512*x*u - 256*x*d^2 + 768*x*d - 512*x - 256*u*d^2 + 768*u*d - 512*u

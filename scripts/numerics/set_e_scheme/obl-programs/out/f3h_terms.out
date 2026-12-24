@@ -1,0 +1,12 @@
+T_D(1-T_B)N = G lab: True
+X = T_D T_B^os N: (-32, [(D3, 1), (D0 + D3, 1), (x1, 1), (d - 2, 1), (3*d - 16, 1), (d^2*w2*x2 - 2*d*x2^3 + 4*d*x2^2 - 4*w2*x2 + 4*w2 + 4*x2^3 - 12*x2^2 + 8*x2, 1)])
+T_D N - X = G_F lab: True  T_D T_B^sharp N = -G_S lab: True
+soft row of A = Delta density:  True  f w+rho = 2E[D12]-+(d-2)/2 (E[K D12]-E[D12^2]) at D3=0: [False, True]
+T_D row: {D,A}-{D,A,B}: {('F', 'F'): True, ('F', 'S'): True}  {D,A,B} alone {('F', 'S'): '(32, [(D3, 1), (w2, 1), (d - 1, 1), (d*x2 + 2*x2 - 4, 1), (d*w1 - 2*x1^2 + 4*x1, 1), (d - 2, 2)])', ('F', 'F'): '(-32, [(D3, 1), (d - 2, 1), (d - 1, 1), (d*w1 - 2*x1^2 + 4*x1, 1), (d^2*w2*x2 - 2*d*x2^3 + 4*d*x2^2 - 4*w2*x2 + 4*w2 + 4*x2^3 - 12*x2^2 + 8*x2, 1)])'}
+ {D,A} alone {('F', 'F'): '(-128, [(D3, 1), (d - 2, 1), (d - 1, 1), (d*w2 + d*x2^2 - w2 - 3*x2^2, 1), (d*w1 - 2*x1^2 + 4*x1, 1)])'}
+pair {D,A} - {D,C,A} = 0: True
+T_C T_D: {('F', 'F'): '(32, [(D3, 1), (d - 2, 1), (d - 1, 1), (d*w1 + d*x1^2*D3 - d*x1*D3 + 2*x1^2*D3*A + 2*x1^2*D3 - 2*x1^2 - 4*x1*D3*A - 4*x1*D3 + 4*x1 + 2*D3, 1), (d^2*w2*x2 - 4*d*w2 - 2*d*x2^3 - 4*w2*x2 + 8*w2 + 4*x2^3 + 8*x2, 1)])', ('F', 'S'): '(-32, [(D3, 1), (w2, 1), (d - 1, 1), (d*x2 + 2*x2 - 4, 1), (d*w1 + d*x1^2*D3 - d*x1*D3 + 2*x1^2*D3*A + 2*x1^2*D3 - 2*x1^2 - 4*x1*D3*A - 4*x1*D3 + 4*x1 + 2*D3, 1), (d - 2, 2)])'}
+A after D (hs.py order): T_A(D)-T_C T_A(D) = 0: True
+N divisible by d-2 True content 1 by d-1 False
+IA divisible by d-2 True content 2 by d-1 False
+IAB divisible by d-2 True content 8 by d-1 False

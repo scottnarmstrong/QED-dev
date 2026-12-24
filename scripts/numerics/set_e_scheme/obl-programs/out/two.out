@@ -1,0 +1,13 @@
+f2a, powers (1,1,2,2,2)
+  D: lowest soft weight 2, critical 2; lead(N) = k * lead([2,1,1]+[1,2,1]+[1,1,2]), k: [128]
+     controls: without [1,1,2]; 129 on [1,1,2]: (False, False)
+  C (photon 0, line 3): lowest soft weights of N and of its UV block part (critical 0): (0, 0)
+     T_C(T_D): lowest weight, terms: (0, 10)
+     one-loop block of the other photon along D: weight (critical 2): 6
+  E (photon 1, line 5): lowest soft weights of N and of its UV block part (critical 0): (0, 0)
+     T_C(T_D): lowest weight, terms: (0, 10)
+     one-loop block of the other photon along D: weight (critical 2): 6
+f2b, powers (1,1,3,2): line 3 = outer, 4 = inner
+  D: lowest soft weight (critical 1): 1
+     lead(N) = 128 lead([2,2]) + 256 lead([3,1]): True
+     controls: 255; without [3,1]: (False, False)

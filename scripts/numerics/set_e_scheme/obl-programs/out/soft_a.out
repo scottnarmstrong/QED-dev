@@ -1,0 +1,7 @@
+f3a soft photons 0 electrons [3] order >= 1 
+f3a soft photons 1 electrons [5] order >= 1 
+f3a soft photons 2 electrons [7] order >= 1 
+f3a soft photons 01 electrons [3, 4, 5] order >= 1 
+f3a soft photons 02 electrons [3, 7] order >= 2 
+f3a soft photons 12 electrons [5, 6, 7] order >= 1 
+f3a soft photons 012 electrons [3, 4, 5, 6, 7] order >= 1 

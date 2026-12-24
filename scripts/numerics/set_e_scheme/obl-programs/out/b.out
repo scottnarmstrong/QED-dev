@@ -1,0 +1,19 @@
+f3b: terms of N 53715 lines [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 1, 1]]
+  row of A: M/2 = k Delta - m c G holds for (k,m) = [('-1', '1')] among 100 pairs tried; terms: row 7341, Delta 2044, G 2550
+double soft letter D: photons 0,1, electrons 3,4,5
+  1: lowest soft weight 3, critical 3; leading part = c*lead(label), c free of the soft variables: True (16 terms in c, 96 in the identity)
+  A (row coefficient): lowest soft weight 3, critical 3; leading part = c*lead(label), c free of the soft variables: True (9 terms in c, 54 in the identity)
+  soft weights of Delta, G (critical 3): (4, 4)
+    c = -128*x^3*d^3 + 640*x^3*d^2 - 1024*x^3*d + 512*x^3 + 128*x*u*d^4 - 384*x*u*d^3 - 256*x*u*d^2 + 1536*x*u*d - 1024*x*u + 512*x*d^2 - 1536*x*d + 1024*x - 512*u*d^3 + 2560*u*d^2 - 4096*u*d + 2048*u
+  electron-integrated c against F: c = 16 F + total derivative with q = -256(d-1)(d-2)^2: True
+     control with -F: False
+one soft letter E: photon 1, electron 5
+  1: lowest soft weight 1, critical 1; leading part = c*lead(label), c free of the soft variables: True (368 terms in c, 368 in the identity)
+  A (row coefficient): lowest soft weight 1, critical 1; leading part = c*lead(label), c free of the soft variables: True (166 terms in c, 166 in the identity)
+  B, degree 3: lowest soft weight 1, critical 1; leading part = c*lead(label), c free of the soft variables: True (32 terms in c, 32 in the identity)
+  BA: lowest soft weight 1, critical 1; leading part = c*lead(label), c free of the soft variables: True (17 terms in c, 17 in the identity)
+  Delta: lowest soft weight 1, critical 1; leading part = c*lead(label), c free of the soft variables: True (51 terms in c, 51 in the identity)
+  omitted BD: soft weight along D of the B part, and of its row (critical 3): (7, 7)
+photon 0 outside the block P = {1,2,...}: order of the P part
+  P, degree 5; nested A: (1, 1)
+  T_E T_D: lead_E(E[D3 D4 D5]) = lead_E(E[D5]) * E[D3 D4] at k1 = 0: True

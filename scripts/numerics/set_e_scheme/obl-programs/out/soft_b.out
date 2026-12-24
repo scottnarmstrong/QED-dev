@@ -1,0 +1,7 @@
+f3b soft photons 0 electrons [3] order >= 1 
+f3b soft photons 1 electrons [5] order >= 0 <-- letter
+f3b soft photons 2 electrons [] order >= 2 
+f3b soft photons 01 electrons [3, 4, 5] order >= 0 <-- letter
+f3b soft photons 02 electrons [3] order >= 3 
+f3b soft photons 12 electrons [5, 6] order >= 1 
+f3b soft photons 012 electrons [3, 4, 5, 6] order >= 1 

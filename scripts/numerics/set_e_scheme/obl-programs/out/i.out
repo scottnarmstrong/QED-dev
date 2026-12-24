@@ -1,0 +1,10 @@
+f3i: terms of N 98975 lines [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]]
+  N symmetric under photons 1 <-> 2: True
+one soft letter C: photon 0, electron 3 (B, PB from A, PA by the symmetry)
+  1: lowest soft weight 1, critical 1; leading part = c*lead(label), c free of the soft variables: True (3537 terms in c, 3537 in the identity)
+  A, degree 3: lowest soft weight 1, critical 1; leading part = c*lead(label), c free of the soft variables: True (32 terms in c, 32 in the identity)
+  P, degree 4: lowest soft weight 1, critical 1; leading part = c*lead(label), c free of the soft variables: True (291 terms in c, 291 in the identity)
+  PA, degree 3: lowest soft weight 1, critical 1; leading part = c*lead(label), c free of the soft variables: True (17 terms in c, 17 in the identity)
+  c of C = k * F2 numerator of f2a on the hard photons, k: []
+two soft photons: lowest weight against the critical one (no letter if larger)
+  photons 0,1, electrons 3,4 (critical 1): 2
