@@ -41,11 +41,11 @@ def h8Ok (N : List ℕ) (j k : ℕ) : Bool :=
   k == 1 || (k == 2 && j != 0 && !N.contains j)
 
 /-- The coefficient of a term, with the words in `s` and `g`. -/
-noncomputable def h8Coef (S G : ℕ → ℝ) (s g : ℝ) (c : I1BTerm) : ℝ :=
+noncomputable def h8Coef (S G : ℕ → ℝ) (s g : ℝ) (c : I1B1Term) : ℝ :=
   (c.1 : ℝ) * i1WB2Const c.2.1 * mword (c.2.2.2.1.map S) s * mword (c.2.2.2.2.map G) g
 
 /-- The value of the words `T` against the pole number `j` of order `k`. -/
-noncomputable def h8TabV (Z : Finset ℝ) (U S G : ℕ → ℝ) (j k : ℕ) (T : List I1BTerm) (s g : ℝ) :
+noncomputable def h8TabV (Z : Finset ℝ) (U S G : ℕ → ℝ) (j k : ℕ) (T : List I1B1Term) (s g : ℝ) :
     ℝ :=
   (T.map fun c => h8Coef S G s g c * h8V (Z.sort (· ≤ ·)) k (U j) (c.2.2.1.map U)).sum
 
@@ -60,20 +60,20 @@ theorem H8Letters.let (h : H8Letters Z U N) (i : ℕ) : H8Let (Z.sort (· ≤ ·
     · exact .inl h.zero.ge
     · exact .inl (h.pos i h0 hi).le
 
-theorem h8_tab_sum (T : List I1BTerm) : (fun u => i1BSum Z U S G T u s g) =
+theorem h8_tab_sum (T : List I1B1Term) : (fun u => i1B1Sum Z U S G T u s g) =
     h8S (Z.sort (· ≤ ·)) (T.map fun c => (h8Coef S G s g c, c.2.2.1.map U)) := by
   funext u
-  rw [i1BSum, h8S, List.map_map]
+  rw [i1B1Sum, h8S, List.map_map]
   refine congrArg _ (List.map_congr_left fun c _ => ?_)
   simp only [Function.comp_apply, h8Coef]
   ring
 
 /-- **One row of a table.** -/
 theorem h8_table_row (h : H8Letters Z U N) (ha : ia ∈ N) (hk : h8Ok N j k = true) (A : ℝ)
-    (T : List I1BTerm)
+    (T : List I1B1Term)
     (hv : j ∈ N → j ≠ ia →
-      Tendsto (fun u => i1BSum Z U S G T u s g) (𝓝[≠] (-U j)) (𝓝 0)) :
-    HasPVFP (fun u => u * (A / (u + U j) ^ k * i1BSum Z U S G T u s g)) (-U ia)
+      Tendsto (fun u => i1B1Sum Z U S G T u s g) (𝓝[≠] (-U j)) (𝓝 0)) :
+    HasPVFP (fun u => u * (A / (u + U j) ^ k * i1B1Sum Z U S G T u s g)) (-U ia)
       (A * h8TabV Z U S G j k T s g) := by
   have hp : H8Pole (Z.sort (· ≤ ·)) k (U j) := by
     simp only [h8Ok, Bool.or_eq_true, beq_iff_eq, Bool.and_eq_true, bne_iff_ne, ne_eq,
@@ -97,12 +97,12 @@ theorem h8_table_row (h : H8Letters Z U N) (ha : ia ∈ N) (hk : h8Ok N j k = tr
     · linarith [h.pos j h0 hj]
 
 /-- **The sum of the rows** `(A, j, k, T)`. -/
-theorem h8_table (h : H8Letters Z U N) (ha : ia ∈ N) (R : List (ℝ × ℕ × ℕ × List I1BTerm))
+theorem h8_table (h : H8Letters Z U N) (ha : ia ∈ N) (R : List (ℝ × ℕ × ℕ × List I1B1Term))
     (hk : ∀ ρ ∈ R, h8Ok N ρ.2.1 ρ.2.2.1 = true)
     (hv : ∀ ρ ∈ R, ρ.2.1 ∈ N → ρ.2.1 ≠ ia →
-      Tendsto (fun u => i1BSum Z U S G ρ.2.2.2 u s g) (𝓝[≠] (-U ρ.2.1)) (𝓝 0)) :
+      Tendsto (fun u => i1B1Sum Z U S G ρ.2.2.2 u s g) (𝓝[≠] (-U ρ.2.1)) (𝓝 0)) :
     HasPVFP (fun u => u * (R.map fun ρ =>
-        ρ.1 / (u + U ρ.2.1) ^ ρ.2.2.1 * i1BSum Z U S G ρ.2.2.2 u s g).sum) (-U ia)
+        ρ.1 / (u + U ρ.2.1) ^ ρ.2.2.1 * i1B1Sum Z U S G ρ.2.2.2 u s g).sum) (-U ia)
       (R.map fun ρ => ρ.1 * h8TabV Z U S G ρ.2.1 ρ.2.2.1 ρ.2.2.2 s g).sum := by
   simp only [← List.sum_map_mul_left (l := R)]
   exact hasPVFP_list (h.roots _ (h.root ia ha)) R fun ρ hρ =>
@@ -112,10 +112,10 @@ theorem h8_table (h : H8Letters Z U N) (ha : ia ∈ N) (R : List (ℝ × ℕ × 
 occur, `l₂` contains the roots of those above. -/
 theorem h8_table_root (h : H8Letters Z U N) {l l₂ : List ℝ}
     (hl : (0 :: (l ++ -U j :: l₂)).Pairwise (· < ·)) (hs : ∀ x ∈ l ++ -U j :: l₂, x ∈ Z)
-    (T : List I1BTerm)
+    (T : List I1B1Term)
     (hw : ∀ c ∈ T, ∀ i ∈ c.2.2.1, H8Let (l ++ -U j :: l₂) (U i) ∧ U i ≠ U j)
     (h0 : (T.map fun c => h8Coef S G s g c * h8At 0 l (-U j) (c.2.2.1.map U)).sum = 0) :
-    Tendsto (fun u => i1BSum Z U S G T u s g) (𝓝[≠] (-U j)) (𝓝 0) := by
+    Tendsto (fun u => i1B1Sum Z U S G T u s g) (𝓝[≠] (-U j)) (𝓝 0) := by
   rw [h8_tab_sum]
   refine h8_root_zero (h8_sort h.roots) hl (fun x hx => (Finset.mem_sort _).2 (hs x hx)) _
     (fun q hq x hx => ?_) (by rw [List.map_map]; exact h0)

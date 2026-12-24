@@ -26,20 +26,20 @@ namespace QED.ThreeLoopE
 variable {s g : ℝ}
 
 /-- The value of the words `T` at the root of the letter `j`, chart `gt`. -/
-noncomputable def h8SecGt (s g : ℝ) (j : ℕ) (l : List ℝ) (T : List I1BTerm) : ℝ :=
+noncomputable def h8SecGt (s g : ℝ) (j : ℕ) (l : List ℝ) (T : List I1B1Term) : ℝ :=
   (T.map fun c => h8Coef (i1BSGt g) i1BGGt s g c *
     h8At 0 l (-i1BUGt s g j) (c.2.2.1.map (i1BUGt s g))).sum
 
 /-- The value of the words `T` at the root of the letter `j`, chart `lt`. -/
-noncomputable def h8SecLt (s g : ℝ) (j : ℕ) (l : List ℝ) (T : List I1BTerm) : ℝ :=
+noncomputable def h8SecLt (s g : ℝ) (j : ℕ) (l : List ℝ) (T : List I1B1Term) : ℝ :=
   (T.map fun c => h8Coef (i1BSLt g) i1BGLt s g c *
     h8At 0 l (-i1BULt s g j) (c.2.2.1.map (i1BULt s g))).sum
 
 /-- All letters in `u` of the words `T` are in `I`. -/
-def h8Uses (I : List ℕ) (T : List I1BTerm) : Bool :=
+def h8Uses (I : List ℕ) (T : List I1B1Term) : Bool :=
   T.all fun c => c.2.2.1.all fun i => I.contains i
 
-theorem h8Uses.mem {I : List ℕ} {T : List I1BTerm} (h : h8Uses I T = true) :
+theorem h8Uses.mem {I : List ℕ} {T : List I1B1Term} (h : h8Uses I T = true) :
     ∀ c ∈ T, ∀ i ∈ c.2.2.1, i ∈ I := fun c hc i hi => by
   simpa using List.all_eq_true.1 (List.all_eq_true.1 h c hc) i hi
 
@@ -57,10 +57,10 @@ theorem h8_gt_order (hs : 0 < s) (hg : 0 < g) :
   · rw [div_lt_div_iff₀ (by positivity) (by positivity), ← sub_pos]
     ring_nf; positivity
 
-theorem h8_gt_second (hs : 0 < s) (hg : 0 < g) (T : List I1BTerm)
+theorem h8_gt_second (hs : 0 < s) (hg : 0 < g) (T : List I1B1Term)
     (hT : h8Uses [0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14] T = true)
     (h0 : h8SecGt s g 4 [] T = 0) :
-    Tendsto (fun u => i1BSum (i1BZGt s g) (i1BUGt s g) (i1BSGt g) i1BGGt T u s g)
+    Tendsto (fun u => i1B1Sum (i1BZGt s g) (i1BUGt s g) (i1BSGt g) i1BGGt T u s g)
       (𝓝[≠] (-i1BUGt s g 4)) (𝓝 0) := by
   obtain ⟨h1, h2, h3, h4⟩ := h8_gt_order hs hg
   have hU := i1BUGt_ok hs hg
@@ -86,12 +86,12 @@ theorem h8_gt_second (hs : 0 < s) (hg : 0 < g) (T : List I1BTerm)
       | exact ⟨.inr (by simp), by intro e; linarith⟩
 
 theorem h8_gt13 (hs : 0 < s) (hg : 0 < g) (h0 : h8SecGt s g 4 [] i1BGt13 = 0) :
-    Tendsto (fun u => i1BSum (i1BZGt s g) (i1BUGt s g) (i1BSGt g) i1BGGt i1BGt13 u s g)
+    Tendsto (fun u => i1B1Sum (i1BZGt s g) (i1BUGt s g) (i1BSGt g) i1BGGt i1BGt13 u s g)
       (𝓝[≠] (-i1BUGt s g 4)) (𝓝 0) :=
   h8_gt_second hs hg _ (by decide +kernel) h0
 
 theorem h8_gt14 (hs : 0 < s) (hg : 0 < g) (h0 : h8SecGt s g 4 [] i1BGt14 = 0) :
-    Tendsto (fun u => i1BSum (i1BZGt s g) (i1BUGt s g) (i1BSGt g) i1BGGt i1BGt14 u s g)
+    Tendsto (fun u => i1B1Sum (i1BZGt s g) (i1BUGt s g) (i1BSGt g) i1BGGt i1BGt14 u s g)
       (𝓝[≠] (-i1BUGt s g 4)) (𝓝 0) :=
   h8_gt_second hs hg _ (by decide +kernel) h0
 
@@ -113,7 +113,7 @@ theorem h8_lt_order (hs : 0 < s) (hg : 0 < g) :
 
 theorem h8_lt13 (hs : 0 < s) (hg : 0 < g)
     (h0 : h8SecLt s g 5 [-i1BULt s g 8] i1BLt13 = 0) :
-    Tendsto (fun u => i1BSum (i1BZLt s g) (i1BULt s g) (i1BSLt g) i1BGLt i1BLt13 u s g)
+    Tendsto (fun u => i1B1Sum (i1BZLt s g) (i1BULt s g) (i1BSLt g) i1BGLt i1BLt13 u s g)
       (𝓝[≠] (-i1BULt s g 5)) (𝓝 0) := by
   obtain ⟨h1, h2, -, -, -⟩ := h8_lt_order hs hg
   have hU := i1BULt_ok hs hg
@@ -134,10 +134,10 @@ theorem h8_lt13 (hs : 0 < s) (hg : 0 < g)
     · exact ⟨.inl h7.le, by intro e; linarith⟩
     · exact ⟨.inr (by simp), by intro e; linarith⟩
 
-theorem h8_lt_second (hs : 0 < s) (hg : 0 < g) (T : List I1BTerm)
+theorem h8_lt_second (hs : 0 < s) (hg : 0 < g) (T : List I1B1Term)
     (hT : h8Uses [0, 1, 2, 3, 4, 7, 8, 10, 11, 12, 13, 14] T = true)
     (h0 : h8SecLt s g 9 [-i1BULt s g 8, -i1BULt s g 2, -i1BULt s g 11] T = 0) :
-    Tendsto (fun u => i1BSum (i1BZLt s g) (i1BULt s g) (i1BSLt g) i1BGLt T u s g)
+    Tendsto (fun u => i1B1Sum (i1BZLt s g) (i1BULt s g) (i1BSLt g) i1BGLt T u s g)
       (𝓝[≠] (-i1BULt s g 9)) (𝓝 0) := by
   obtain ⟨h1, -, h2, h3, h4⟩ := h8_lt_order hs hg
   have hU := i1BULt_ok hs hg
@@ -164,13 +164,13 @@ theorem h8_lt_second (hs : 0 < s) (hg : 0 < g) (T : List I1BTerm)
 
 theorem h8_lt18 (hs : 0 < s) (hg : 0 < g)
     (h0 : h8SecLt s g 9 [-i1BULt s g 8, -i1BULt s g 2, -i1BULt s g 11] i1BLt18 = 0) :
-    Tendsto (fun u => i1BSum (i1BZLt s g) (i1BULt s g) (i1BSLt g) i1BGLt i1BLt18 u s g)
+    Tendsto (fun u => i1B1Sum (i1BZLt s g) (i1BULt s g) (i1BSLt g) i1BGLt i1BLt18 u s g)
       (𝓝[≠] (-i1BULt s g 9)) (𝓝 0) :=
   h8_lt_second hs hg _ (by decide +kernel) h0
 
 theorem h8_lt19 (hs : 0 < s) (hg : 0 < g)
     (h0 : h8SecLt s g 9 [-i1BULt s g 8, -i1BULt s g 2, -i1BULt s g 11] i1BLt19 = 0) :
-    Tendsto (fun u => i1BSum (i1BZLt s g) (i1BULt s g) (i1BSLt g) i1BGLt i1BLt19 u s g)
+    Tendsto (fun u => i1B1Sum (i1BZLt s g) (i1BULt s g) (i1BSLt g) i1BGLt i1BLt19 u s g)
       (𝓝[≠] (-i1BULt s g 9)) (𝓝 0) :=
   h8_lt_second hs hg _ (by decide +kernel) h0
 
@@ -179,7 +179,7 @@ theorem h8_lt19 (hs : 0 < s) (hg : 0 < g)
 /-- `h8_i1BGt` with the two identities at the second root. -/
 theorem h8_i1BGt_of (hs : 0 < s) (hg : 0 < g) (h13 : h8SecGt s g 4 [] i1BGt13 = 0)
     (h14 : h8SecGt s g 4 [] i1BGt14 = 0) :
-    HasPVFP (fun u => u * i1BGt s g u) (-i1BUGt s g 5) ((i1BRowsGt s g).map fun ρ =>
+    HasPVFP (fun u => u * i1B1Gt s g u) (-i1BUGt s g 5) ((i1BRowsGt s g).map fun ρ =>
       ρ.1 * h8TabV (i1BZGt s g) (i1BUGt s g) (i1BSGt g) i1BGGt ρ.2.1 ρ.2.2.1 ρ.2.2.2 s g).sum :=
   h8_i1BGt hs hg (h8_gt13 hs hg h13) (h8_gt14 hs hg h14)
 
@@ -188,7 +188,7 @@ theorem h8_i1BLt_of (hs : 0 < s) (hg : 0 < g)
     (h13 : h8SecLt s g 5 [-i1BULt s g 8] i1BLt13 = 0)
     (h18 : h8SecLt s g 9 [-i1BULt s g 8, -i1BULt s g 2, -i1BULt s g 11] i1BLt18 = 0)
     (h19 : h8SecLt s g 9 [-i1BULt s g 8, -i1BULt s g 2, -i1BULt s g 11] i1BLt19 = 0) :
-    HasPVFP (fun u => u * i1BLt s g u) (-i1BULt s g 8) ((i1BRowsLt s g).map fun ρ =>
+    HasPVFP (fun u => u * i1B1Lt s g u) (-i1BULt s g 8) ((i1BRowsLt s g).map fun ρ =>
       ρ.1 * h8TabV (i1BZLt s g) (i1BULt s g) (i1BSLt g) i1BGLt ρ.2.1 ρ.2.2.1 ρ.2.2.2 s g).sum :=
   h8_i1BLt hs hg (h8_lt13 hs hg h13) (h8_lt18 hs hg h18) (h8_lt19 hs hg h19)
 
