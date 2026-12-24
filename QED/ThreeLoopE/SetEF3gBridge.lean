@@ -25,13 +25,9 @@ open QED.DimReg.TwoLoopSESector (Irr)
 
 namespace QED.ThreeLoopE
 
-/-- **The bridge of `f3g`** to any values `J` of `f3c` with the physical values at its masters.
-**Conditional**: the first hypothesis after `J` says that the numerator relations `f3gNumRels` hold
-for `f3gVal`. They are not proved here. -/
+/-- **The bridge of `f3g`** to any values `J` of `f3c` with the physical values at its masters. -/
 theorem f3gVal_bridge : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
     ∀ J : (Fin f3c.nProp → ℤ) → ℂ → ℂ,
-    (∀ e ∈ f3gNumRels, LinComb.eval (fun l => f3gVal (toVec f3g.nProp l) (4 - 2 * ε))
-      (4 - 2 * ε) e.1 = 0) →
     J (toVec f3c.nProp f3cLRI17) (4 - 2 * ε) =
       Gamma (1 + ε) ^ 3 * setEPhysicalMasters.I17 ε →
     J (toVec f3c.nProp f3cLRI14) (4 - 2 * ε) =
@@ -52,8 +48,8 @@ theorem f3gVal_bridge : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
   filter_upwards [eventually_eval_ne_zero f3gDen_ne_zero,
     f3gVal_I17, f3gVal_I14, f3gVal_I18, f3gVal_I12, f3gVal_I6, f3gVal_I16, f3gVal_I15]
     with ε hq h17 h14 h18 h12 h6 h16 h15
-  intro hd J hn j17 j14 j18 j12 j6 j16 j15
-  rw [setETargetValue, f3gVal_reduction hd hq hn]
+  intro hd J j17 j14 j18 j12 j6 j16 j15
+  rw [setETargetValue, f3gVal_reduction hd hq]
   have hl : f3gToLR = [
       ([1, 1, 1, 0, 0, 1, 0, 0, 0], f3cLRI17), ([0, 1, 1, 1, 0, 1, 0, 0, 0], f3cLRI14),
       ([0, 0, 0, 1, 0, 1, 1, 0, 0], f3cLRI18), ([0, 0, 1, 1, 0, 1, 1, 0, 0], f3cLRI12),
