@@ -98,6 +98,8 @@ integrand and one uniform integrable majorant.
    `hresD` of that file. Start with a complete written proof, preferably in the form of
    `SETE-RESIDUAL.md` section 9c, whose large-Lambda expansion and infrared step are only argued. No
    Lean before the written proof has been checked. It does not depend on the f3j pilot.
+6. **Not yours: the d-dependent scaleless completions** (D-68.5) for the nine families other than f3j. The
+   laptop session is computing them (Scott, 2026-12-24), f3h and f3i first.
 
 Study the set (d) versions first (`SetDFixedLink`, `SetDPhotonLim*`, `SetDModel*`, `SetDLift*`). Set (e)
 adds counterterms and subtractions, which set (d) does not have.
