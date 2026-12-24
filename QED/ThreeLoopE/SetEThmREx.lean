@@ -53,7 +53,8 @@ def expand : Ex → List (ℕ × ℤ)
     let p := a.expand
     let q := b.expand
     let l := p.map fun x => q.map fun y => (x.1 + y.1, x.2 * y.2)
-    ((List.range p.length.log2.succ).foldl (fun l _ => (List.range ((l.length + 1) / 2)).map fun i =>
+    ((List.range p.length.log2.succ).foldl (fun l _ =>
+      (List.range ((l.length + 1) / 2)).map fun i =>
       let a := l.getD (2 * i) []
       let b := l.getD (2 * i + 1) []
       merge (a.length + b.length) a b) l).headD []
