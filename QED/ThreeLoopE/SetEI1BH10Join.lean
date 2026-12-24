@@ -13,7 +13,8 @@ public import QED.ThreeLoopE.SetEI1TabWB2
 # The change of the cut for side B: the two halves
 
 `I1BH10Gt` and `I1BH10Lt` are the statements of `I1H10 i1TabWB2 i1TabCorr` for the parts `q < p` and
-`p < q`, each with its own part of the correction. They are not proved in this file.
+`p < q`, each with its own part of the correction and
+with the premise `I1BFpable` of `I1H10`. They are not proved in this file.
 `i1BH10_of_halves` is the join.
 -/
 
@@ -23,21 +24,24 @@ open MeasureTheory Set QED.Polylog
 
 namespace QED.ThreeLoopE
 
+/-- The premise of `I1H10` for the table `i1TabWB2`. -/
+def I1BFpable : Prop := ∀ᵐ q ∂dlogMeasure, FPable fun p => i1TabWB2 p q
+
 /-- The change of the cut on `q < p`. -/
-def I1BH10Gt : Prop := ∀ a : ℝ, HasIterFP (i1fKGt i1TabWB2) a →
+def I1BH10Gt : Prop := I1BFpable → ∀ a : ℝ, HasIterFP (i1fKGt i1TabWB2) a →
   HasIterFP (fun p q => if q < p then i1TabWB2 p q else 0)
     (a + i1CorrC3 + i1CorrC6Gt + i1CorrShiftGt)
 
 /-- The change of the cut on `p < q`. -/
-def I1BH10Lt : Prop := ∀ a : ℝ, HasIterFP (i1fKLt i1TabWB2) a →
+def I1BH10Lt : Prop := I1BFpable → ∀ a : ℝ, HasIterFP (i1fKLt i1TabWB2) a →
   HasIterFP (fun p q => if p < q then i1TabWB2 p q else 0)
     (a + i1CorrE1 + i1CorrC4 + i1CorrC6Lt + i1CorrShiftLt)
 
 /-- **The join of the two halves.** -/
 theorem i1BH10_of_halves (hg : I1BH10Gt) (hl : I1BH10Lt) : I1H10 i1TabWB2 i1TabCorr := by
-  intro bg bl h1 h2
-  obtain ⟨G, g1, g2⟩ := hg bg h1
-  obtain ⟨L, l1, l2⟩ := hl bl h2
+  intro hf bg bl h1 h2
+  obtain ⟨G, g1, g2⟩ := hg hf bg h1
+  obtain ⟨L, l1, l2⟩ := hl hf bl h2
   refine ⟨fun q => G q + L q, ?_, ?_⟩
   · filter_upwards [g1, l1] with q hq hq'
     refine (hq.add hq').congr_ae ?_
