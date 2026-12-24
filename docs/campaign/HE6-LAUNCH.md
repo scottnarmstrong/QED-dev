@@ -3,6 +3,14 @@
 Written 2026-12-23 against `main` at `9a2ed7b`. Current repository state and later author
 decisions take precedence over this file.
 
+**Update 2026-12-24: hold the pilot.** The margin study has reported (`docs/campaign/SETE-E6P0.md`):
+after subtraction every tested ray has margin at least 1, with f3j recommended as the pilot. But it
+did not test whether the divergent residual cancels in the same way in the model and in dimensional
+regularization. The laptop session is checking that now, as packet `sete-residual`. **Do not start
+the pilot or any per-family packet until its result is on `hd6-local`** as
+`docs/campaign/SETE-RESIDUAL.md` and Scott has released the hold. Track A (the masters) is not
+affected: continue it.
+
 ## Prompt
 
 You are the orchestrator for (HE₆) in the QED-dev Lean 4 formalization. The goal is to prove the
@@ -29,7 +37,7 @@ preserve that work; do not restart it.
 Another session, on Scott's laptop (branch `hd6-local`), owns all of (HD₆) and the set (e) margin study
 `sete-e6p0`. Do not edit `QED/ChainProof/SetDDecay*`, `SetDDom*`, `SetDIdent*` or
 `SetDRegLimit.lean`, and do not redo the margin study. Its report will be
-`docs/campaign/SETE-E6P0.md`. If you find finished or partial `d9-dom` or `sete-e6p0` work on this
+`docs/campaign/SETE-E6P0.md`. It also owns the residual check `sete-residual`. If you find finished or partial `d9-dom` or `sete-e6p0` work on this
 machine, tell Scott at once: that session is redoing both.
 
 ### How (HE₆) decomposes
@@ -130,4 +138,5 @@ adds counterterms and subtractions, which set (d) does not have.
 2. Launch A0, A3, A4 (sizing), A7a, A1 (offline), the shared-integrator test and the track B
    inventory in parallel. That is seven workers.
 3. When the A0 interface is fixed, launch A6 and A7b.
-4. When `SETE-E6P0.md` arrives, choose the pilot family.
+4. Read `SETE-E6P0.md`, but hold the pilot until `sete-residual` reports and Scott releases it (see
+   the update at the top).

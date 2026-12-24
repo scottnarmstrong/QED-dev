@@ -598,6 +598,15 @@ end QED.ChainProof.SetEFam
 
 (B3) is elementary. The content is in its hypothesis `∑ dr = N · setECombination`.
 
+### 4.4 Correction (packet P8, 2026-12-23)
+
+The draft above uses one level-1 triple `δ f` per family at all five level-1 graphs. That is the wrong
+shape: the share depends on the family and on the graph. The proved form is
+`QED.ChainProof.SetESplit.InnerSplit.share x f k` with `sum_share` and `exists_split`
+(`QED/ChainProof/SetESplit.lean`, `SetESplitMain.lean`). Family h has no level-1 graph. The two-loop
+inner classes do have separate `ε → 0⁺` limits (`existsUnique_isInnerSplit`), which answers the
+corresponding question of section 7.
+
 ## 5. Glue lemmas
 
 None of L1-L13 or L15 exists; L14 is proved.
