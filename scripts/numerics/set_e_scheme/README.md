@@ -4,6 +4,7 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 
 | file | content |
 |---|---|
+| `ASSEMBLY.md` | the assembly of `hresM` and `hresD` in the shape of the Lean theorem: value of the constant, lower-loop functions with their own soft letters (section 3.2: j2), rule for nested soft terms and the common family statement (section 4). Not audited. Its script names refer to files that are not in the repository |
 | `ROUTE-draft5.md` | written proof, draft 5, **current**: draft 4 with the repairs from a second audit (sections 6b, 10). Its script names refer to files that are not in the repository |
 | `ROUTE-draft4.md` | written proof, draft 4: definitions (sections 1, 2), Proposition I (3a), margin table (5), the defect E and the true mass insertion (6a), cost of the pilots' damping (6b), gaps (7), answers to the audit (10) |
 | `ROUTE-draft3.md` | draft 3, superseded, kept for reference |
