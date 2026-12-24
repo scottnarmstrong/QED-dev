@@ -51,7 +51,8 @@ theorem okWord_iff {w : List ℕ} : okWord T w = true ↔
   | nil => simp [okWord]
   | cons a w ih => simp [okWord, ih, List.pairwise_cons, List.all_eq_true]
 
-theorem gapValue_mul (h : MwordFamily T B s c c' K Λ) (hy : y ∈ Ioo 0 B) {i j : ℕ}
+theorem gapValue_mul_of (hg : ∀ p ∈ T.gaps, (p.2.2.map fun k => (k.2 : ℝ) * K k.1 y).sum *
+    (c p.1 y - c p.2.1 y) = c' p.1 y - c' p.2.1 y) {i j : ℕ}
     (hij : i = j ∨ (findGap i j T.gaps).isSome = true) :
     gapValue T K i j y * (c i y - c j y) = c' i y - c' j y := by
   by_cases e : i = j
@@ -60,7 +61,6 @@ theorem gapValue_mul (h : MwordFamily T B s c c' K Λ) (hy : y ∈ Ioo 0 B) {i j
       rw [← Bool.not_eq_true, Nat.beq_eq]; exact e
     have hs := hij.resolve_left e
     rw [gapValue, MwordTable.gap, hb, Bool.cond_false]
-    have hg := h.gap
     generalize T.gaps = L at hs hg
     induction L with
     | nil => simp [findGap] at hs
@@ -71,12 +71,17 @@ theorem gapValue_mul (h : MwordFamily T B s c c' K Λ) (hy : y ∈ Ioo 0 B) {i j
         rw [hp] at hs
         exact ih hs fun q hq => hg q (List.mem_cons_of_mem _ hq)
       | true =>
-        have h1 := hg p List.mem_cons_self y hy
+        have h1 := hg p List.mem_cons_self
         simp only [Bool.or_eq_true, Bool.and_eq_true, Nat.beq_eq] at hp
         rw [Bool.cond_true, Option.getD_some]
         rcases hp with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
         · exact h1
         · linarith
+
+theorem gapValue_mul (h : MwordFamily T B s c c' K Λ) (hy : y ∈ Ioo 0 B) {i j : ℕ}
+    (hij : i = j ∨ (findGap i j T.gaps).isSome = true) :
+    gapValue T K i j y * (c i y - c j y) = c' i y - c' j y :=
+  gapValue_mul_of (fun p hp => h.gap p hp y hy) hij
 
 theorem gapValue_continuousOn (h : MwordFamily T B s c c' K Λ) (i j : ℕ) :
     ContinuousOn (gapValue T K i j) (Ioo 0 B) := by

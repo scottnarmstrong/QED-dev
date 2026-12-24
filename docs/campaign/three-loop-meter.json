@@ -166,16 +166,16 @@
   {
    "set": "e",
    "item": "masters: all proved except the value of I1 (stages 1, 2 and the first terms of the t integration are proved); also left: the link of I1 and I4 to family values",
-   "spent": 39,
-   "lo": 22,
-   "hi": 64
+   "spent": 40,
+   "lo": 21,
+   "hi": 63
   },
   {
    "set": "e",
    "item": "analytic layer: data, bridges and sharp densities of all ten families, and the bounds of f3a, f3c, f3d, f3f, f3j are proved; left: the bounds of f3b (f3e), f3g, f3h, f3i, and the link of the family integrals to the masters (first step proved)",
-   "spent": 33,
-   "lo": 7,
-   "hi": 22
+   "spent": 35,
+   "lo": 5,
+   "hi": 20
   },
   {
    "set": "e",
@@ -194,9 +194,9 @@
   {
    "set": "asm",
    "item": "model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (reviewed on paper, first Lean test running) and the seal audit",
-   "spent": 38,
-   "lo": 7,
-   "hi": 19
+   "spent": 44,
+   "lo": 5,
+   "hi": 17
   },
   {
    "set": "asm",
