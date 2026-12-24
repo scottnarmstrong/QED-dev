@@ -198,7 +198,7 @@ theorem f3iVal_I12 : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
   rw [show f3cLRI12.sum = 4 by decide +kernel]
   ring
 
-/-! ### `I₄`: no value theorem here. Where its value is needed, it is an explicit hypothesis.
+/-! ### `I₄`: the value is `f3iVal_I4` in `QED.ThreeLoopE.SetEI4Families`.
 Lines [1, 0, 2, 4, 5, 6], face polynomial of 48 terms. -/
 
 /-! ### `I₁₃` -/
