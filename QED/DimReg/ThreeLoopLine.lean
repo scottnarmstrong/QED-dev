@@ -18,15 +18,16 @@ Along it every leaf exponent is affine in `λ` with integer slope (`re_leafS_lin
 data require the slope to be `≥ 1` and the `d`-free exponents to be positive at positive labels
 (`QED.DimReg.LineCont.formOk`, checked by the kernel on the generated data).
 
-* `QED.DimReg.LineCont.Jline`: the continued integral along the line, meromorphic on
+* `TreeFamily.Jline`: the continued integral along the line, meromorphic on
   `re λ > -1` (`meromorphicOn_Jline`);
-* `eventually_Jline_eq`: for `re λ` large the integral converges and equals `Jline`.
+* `eventually_Jline_eq`: for `re λ` large the integral converges and equals `Jline`;
+* `LineFamily`: the interface without sector data, see `TreeFamily.toLineFamily`.
 -/
 
 @[expose] public section
 
 open Complex Filter Topology Set QED.DimReg QED.DimReg.Sector
-open QED.DimReg.TwoLoopSESector (atRe eventually_re_gt halfPlane zero_mem_halfPlane)
+open QED.DimReg.TwoLoopSESector (atRe eventually_re_gt halfPlane zero_mem_halfPlane Irr)
 
 namespace QED.DimReg.LineCont
 
@@ -57,8 +58,8 @@ theorem one_le_leafForm (D : List ℕ) (fl : List Bool) (ps : List (Fin N × Fin
   have : ∑ i : Fin N, pullZ ps k i = Finset.univ.sum (pullZ ps k) := rfl
   omega
 
-/-- **The data of a Lee–Pomeransky family along lines.** -/
-structure LineFamily (N : ℕ) where
+/-- **Certified sector trees for a Lee–Pomeransky family along lines.** -/
+structure TreeFamily (N : ℕ) where
   /-- Certified sector data of the Lee–Pomeransky polynomial. -/
   S : LPSectorData N
   /-- The direction in `ν`: `ν = n + λw`. -/
@@ -81,9 +82,9 @@ structure LineFamily (N : ℕ) where
   line : ∀ T, ∀ ps ∈ (S.tree T).paths, ∀ k,
     formOk w h (leafForm S.D (flagsOf T) ps (S.leafMin T ps) k) = true
 
-namespace LineFamily
+namespace TreeFamily
 
-variable (F : LineFamily N)
+variable (F : TreeFamily N)
 
 theorem leafS_eq (T : Finset (Fin N)) (ps : List (Fin N × Fin N)) (ν : ℂ → Fin N → ℂ)
     (d : ℂ → ℂ) (l : ℂ) (k : Fin N) :
@@ -110,7 +111,7 @@ theorem dfree {T : Finset (Fin N)} {ps : List (Fin N × Fin N)}
     h0, not_true_eq_false, false_or, List.all_eq_true, List.mem_finRange, true_implies] at this
   exact ⟨this.2, one_le_leafForm _ _ _ _ _ this.2⟩
 
-end LineFamily
+end TreeFamily
 
 /-! ### Lines -/
 
@@ -143,9 +144,9 @@ theorem re_eval_line (w : Fin N → ℕ) (h : ℕ) (f : AffForm) (n : Fin N → 
   simp only [mul_assoc]
   ring
 
-namespace LineFamily
+namespace TreeFamily
 
-variable (F : LineFamily N)
+variable (F : TreeFamily N)
 
 theorem re_leafS_line {T : Finset (Fin N)} {ps : List (Fin N × Fin N)}
     (hps : ps ∈ (F.S.tree T).paths) (k : Fin N) (n : Fin N → ℤ) (d₀ : ℂ) :
@@ -235,6 +236,51 @@ theorem eventually_Jline_eq (n : Fin N → ℤ) (d₀ : ℂ) :
     ⟨F.S.lpConvergent_of_re (differentiable_lineD F.h d₀) hl,
       F.S.lpIntegral_eq_lpCont _ (differentiable_lineD F.h d₀) hl⟩
 
-end LineFamily
+end TreeFamily
+
+/-- The polynomial of a line family. Sector data for it are attached by `LineSource.Tree`. -/
+structure LineSource (N : ℕ) where
+  /-- The Lee–Pomeransky polynomial. -/
+  G : NPoly
+
+/-- **The data of a Lee–Pomeransky family along lines**: the polynomial, a direction, and a
+continued integral with the four facts that the relations, symmetries and values use. Sector
+trees (`TreeFamily`) and complete lists of facets (`FacetFamily`) both give such data. -/
+structure LineFamily (N : ℕ) where
+  /-- The Lee–Pomeransky polynomial. -/
+  S : LineSource N
+  /-- The direction in `ν`: `ν = n + λw`. -/
+  w : Fin N → ℕ
+  one_le_w : ∀ i, 1 ≤ w i
+  /-- The direction in `d`: `d = d₀ + 2hλ`. -/
+  h : ℕ
+  one_le_h : 1 ≤ h
+  /-- The degree `L + 1` of `F`. -/
+  Lp : ℕ
+  /-- The partial derivatives of `G`. -/
+  G' : Fin N → (Fin N → ℝ) → ℝ
+  pos : ∀ x ∈ posOrthant N, 0 < S.G.eval x
+  deriv : ∀ b, ∀ x ∈ posOrthant N,
+    HasDerivAt (fun t => S.G.eval (Function.update x b t)) (G' b x) (x b)
+  /-- The monomials of `xᵢ ∂ᵢ G`. -/
+  R : Fin N → MonoList N
+  raise : ∀ i x, x i * G' i x = polyEval (R i) x
+  raise_spec : ∀ i, ∀ t ∈ R i, 1 ≤ t.2 i ∧ ∑ j, t.2 j ≤ Lp
+  /-- **The continued Lee–Pomeransky integral along the line** `λ ↦ (n + λw, d₀ + 2hλ)`. -/
+  Jline : (Fin N → ℤ) → ℂ → ℂ → ℂ
+  meromorphicOn_Jline : ∀ n d₀, MeromorphicOn (Jline n d₀) halfPlane
+  /-- For `re λ` large the integral converges and equals the continuation. -/
+  eventually_Jline_eq : ∀ n d₀, ∀ᶠ l in atRe,
+    LPConvergent (fun x => S.G.eval x) (lineNu w n l) (lineD h d₀ l) ∧
+      lpIntegral (fun x => S.G.eval x) (lineNu w n l) (lineD h d₀ l) = Jline n d₀ l
+  continuousAt_Jline_pos : ∀ {m : Fin N → ℤ}, (∀ j, 1 ≤ m j) → ∀ {d₀ : ℂ}, Irr d₀ →
+    ContinuousAt (Jline m d₀) 0
+  /-- At a positive label, a convergent affine line with some fixed coordinates has the
+  same unnormalized endpoint as the original line. -/
+  exists_lpLine_pos_of_eventually_converges : ∀ (w' : Fin N → ℕ) (h' : ℕ) (n : Fin N → ℤ),
+    (∀ i, 1 ≤ n i) → ∀ {d : ℂ}, Irr d →
+    (∀ᶠ l in atRe, LPConvergent (fun x => S.G.eval x) (lineNu w' n l) (lineD h' d l)) →
+    ∃ J : ℂ → ℂ, MeromorphicOn J halfPlane ∧ ContinuousAt J 0 ∧ J 0 = Jline n d 0 ∧
+      ∀ᶠ l in atRe, J l = lpIntegral (fun x => S.G.eval x) (lineNu w' n l) (lineD h' d l)
 
 end QED.DimReg.LineCont
