@@ -7,6 +7,7 @@ module
 
 public import QED.ThreeLoopD.SetDMastersI3IdentifyI14Beta
 public import QED.ThreeLoopD.SetDMastersGamma2
+public import QED.DimReg.IrrDim
 
 /-!
 # Identification of I₁₄ in the I₃ certificate
@@ -121,7 +122,7 @@ private theorem i14GammaLine_meromorphic (d : ℂ) : MeromorphicOn (i14GammaLine
     | apply MeromorphicAt.fun_inv
     | exact hG (by fun_prop)
 
-private theorem i14GammaLine_continuous {d : ℂ} (hd : d.im ≠ 0) :
+private theorem i14GammaLine_continuous {d : ℂ} (hd : Irr d) :
     ContinuousAt (i14GammaLine d) 0 := by
   have hG {f : ℂ → ℂ} (hf : ContinuousAt f 0) (hn : ∀ k : ℕ, f 0 ≠ -(k : ℂ)) :
       ContinuousAt (fun z => Gamma (f z)) 0 :=
@@ -141,9 +142,11 @@ private theorem i14GammaLine_continuous {d : ℂ} (hd : d.im ≠ 0) :
           | have H := congrArg Complex.re hk
             norm_num [div_ofNat_re, add_re, sub_re, mul_re, neg_re] at H
             linarith [Nat.cast_nonneg (α := ℝ) k]
-          | have H := congrArg Complex.im hk
-            norm_num [div_ofNat_im, add_im, sub_im, mul_im] at H
-            exact hd (by linarith)
+          | exact hd.ne_neg_nat (-1 / 2) 2 (by norm_num) (by push_cast; ring1) k hk
+          | exact hd.ne_neg_nat (-1) 3 (by norm_num) (by push_cast; ring1) k hk
+          | exact hd.ne_neg_nat (-3 / 2) 4 (by norm_num) (by push_cast; ring1) k hk
+          | exact hd.ne_neg_nat 2 (-4) (by norm_num) (by push_cast; ring1) k hk
+          | exact hd.ne_neg_nat (1 / 2) (-1) (by norm_num) (by push_cast; ring1) k hk
 
 private theorem i14GammaLine_eventually_eq (d : ℂ) :
     ∀ᶠ l in atRe, i14GammaLine d l =
@@ -159,14 +162,9 @@ private theorem i14GammaLine_eventually_eq (d : ℂ) :
   exact hl.2.symm
 
 /-- At nonreal dimensions the I₁₄ certificate label gives LR96's bubble times vacuum. -/
-theorem val8_sdM14_eq_bubble_vacuum {d : ℂ} (hd : d.im ≠ 0) :
+theorem val8_sdM14_eq_bubble_vacuum_of_irr {d : ℂ} (hd : Irr d) :
     val8 (toVec 9 SetDCertI3.sdM14.1) d = masslessBubble d * vacuumTwoMass (2 - d / 2) d := by
   let n := toVec 9 SetDCertI3.sdM14.1
-  have hI : Irr d := by
-    intro q hq
-    have H := congrArg Complex.im hq
-    simp at H
-    exact hd H
   have h0 : ∀ i, 0 ≤ n i := by decide +kernel
   have h8 : n 8 = 0 := by decide +kernel
   have hnon (i : Fin 9) : n i ≠ -1 := by have H := h0 i; omega
@@ -178,7 +176,7 @@ theorem val8_sdM14_eq_bubble_vacuum {d : ℂ} (hd : d.im ≠ 0) :
   obtain ⟨K, σ, hg⟩ := exists_equiv_mellinActiveEmb8 i14ActiveEmb i14ActiveEmb_ne_last
   obtain ⟨J, hMer, hCont, hVal, hFar⟩ :=
     exists_mellinActiveLine_val8 σ n none (by intro i; have := h0 i; omega)
-      (by intro i; simp [hnon i]) h8.le hI i14W9 10 (by decide)
+      (by intro i; simp [hnon i]) h8.le hd i14W9 10 (by decide)
       i14ActiveEmb hg i14ActiveEmb_label hp
       (face8_linear_witness _ hlin _ i14ActiveEmb_label) i14W_off i14Converges
   have hEq : J =ᶠ[atRe] i14GammaLine d := by
@@ -199,27 +197,29 @@ theorem val8_sdM14_eq_bubble_vacuum {d : ℂ} (hd : d.im ≠ 0) :
     Gamma_one, inv_one, Finset.prod_const_one, mul_one, i14GammaLine, lineD, mul_zero, add_zero]
   unfold i14RawGamma masslessBubble vacuumTwoMass
   dsimp only
-  have H (a : ℂ) (ha : a.im ≠ 0) : Gamma a ≠ 0 := Gamma_ne_zero fun k hk => by
-    have hi := congrArg Complex.im hk
-    simp at hi
-    exact ha hi
-  have h1 : Gamma (d / 2) ≠ 0 := H _ (by rw [div_ofNat_im]; exact div_ne_zero hd (by norm_num))
-  have h2 : Gamma (2 * d - 4) ≠ 0 := H _ (by
-    simp [sub_im, mul_im, hd])
-  have h3 : Gamma (d - 2) ≠ 0 := H _ (by simp [sub_im, hd])
+  have h1 : Gamma (d / 2) ≠ 0 := hd.Gamma_ne_zero (1 / 2) 0 (by norm_num) (by push_cast; ring)
+  have h2 : Gamma (2 * d - 4) ≠ 0 := hd.Gamma_ne_zero 2 (-4) two_ne_zero (by push_cast; ring)
+  have h3 : Gamma (d - 2) ≠ 0 := hd.Gamma_ne_zero 1 (-2) one_ne_zero (by push_cast; ring)
   have h4 : 1 + 1 - d / 2 + (d / 2 - 1) = (1 : ℂ) := by ring
   have h5 : 1 + (d / 2 - 1) = d / 2 := by ring
   rw [h4, h5, Gamma_one]
   ring_nf at h1 h2 h3 ⊢
   field_simp [h1, h2, h3]
 
+theorem val8_sdM14_eq_bubble_vacuum {d : ℂ} (hd : d.im ≠ 0) :
+    val8 (toVec 9 SetDCertI3.sdM14.1) d = masslessBubble d * vacuumTwoMass (2 - d / 2) d :=
+  val8_sdM14_eq_bubble_vacuum_of_irr (irr_of_im_ne hd)
+
 /-- The normalized continued value agrees with LR96's I₁₄. -/
-theorem setDMasterI14_eq_val8Normalized_of_nonreal {ε : ℂ}
-    (him : ε.im ≠ 0) : setDMasterI14 ε = setDVal8Normalized SetDCertI3.sdM14.1 ε := by
-  have hd : (4 - 2 * ε).im ≠ 0 := by simp [sub_im, mul_im, him]
+theorem setDMasterI14_eq_val8Normalized_of_irr {ε : ℂ}
+    (hd : Irr (4 - 2 * ε)) : setDMasterI14 ε = setDVal8Normalized SetDCertI3.sdM14.1 ε := by
   unfold setDMasterI14 setDVal8Normalized lr96I14 lr96C
-  rw [val8_sdM14_eq_bubble_vacuum hd, lr96LoopFactor_four_sub, mul_pow]
+  rw [val8_sdM14_eq_bubble_vacuum_of_irr hd, lr96LoopFactor_four_sub, mul_pow]
   exact mul_div_mul_left _ _ (pow_ne_zero _ (cpow_ne_zero_iff.mpr
     (Or.inl (ofReal_ne_zero.mpr Real.pi_ne_zero))))
+
+theorem setDMasterI14_eq_val8Normalized_of_nonreal {ε : ℂ}
+    (him : ε.im ≠ 0) : setDMasterI14 ε = setDVal8Normalized SetDCertI3.sdM14.1 ε :=
+  setDMasterI14_eq_val8Normalized_of_irr (irr_dim_of_im_ne him)
 
 end QED.ThreeLoopD
