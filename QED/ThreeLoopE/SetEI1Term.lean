@@ -5,15 +5,16 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.Polylog.PVWordFib
+public import QED.Polylog.MovingWordRoots
 public import QED.ThreeLoopE.SetEI1Link
 
 /-!
 # One term of the `t` step
 
-`rat_fib`: words at infinity in rational letters of `u` are glued words in `u`, with one letter that
-may change its sign at `b`. `term_value`: the integral over `t` of a prefactor with simple poles and
-one double pole against a sum of words. `dilog_words`: a dilogarithm as a sum of words.
+`rat_roots`: words at infinity in rational letters of `u` are words in `u` glued at the roots `Z`,
+with one letter that may change its sign at `b ∈ Z`. `term_value`: the integral over `t` of a
+prefactor with simple poles and one double pole against a sum of words. `dilog_words`: a
+dilogarithm as a sum of words.
 The letters, the table and the prefactor are data.
 -/
 
@@ -23,6 +24,106 @@ open Set Filter Real Topology QED.Polylog QED.Polylog.MwordTable
 open QED.TwoLoop.UnitXClose (dilogI dilogKer dilogI_zero)
 
 namespace QED.ThreeLoopE
+
+/-- **Fibration for rational letters**, on every interval between the roots `Z` of the
+kernels, in any order and with coinciding roots. The letter `d` has the denominator
+`κ * (b - u)`, and all other nonzero letters are positive. -/
+theorem rat_roots {T : MwordTable} {r : ℕ → RatLetter} {R Λ : ℕ → ℝ} {d : ℕ} {b κ : ℝ}
+    {Z : Finset ℝ} (hZ : ∀ z ∈ Z, 0 < z) (hbZ : b ∈ Z)
+    (hR0 : R 0 = 0) (hR : ∀ k, 0 < k → 0 < R k ∨ -R k ∈ Z) (hT : T.ok = true) (hd0 : 0 < d)
+    (hdT : d < T.lead.length) (h0 : (r 0).P = []) (hκ : 0 < κ)
+    (hden : ∀ y, (r d).den y = κ * (b - y)) (hnum : ∀ y > 0, 0 < (r d).num y)
+    (hpos : ∀ i, 0 < i → i < T.lead.length → i ≠ d → ∀ y > 0, 0 < (r i).num y ∧ 0 < (r i).den y)
+    (hq : (r 0).Q = [1] ∧ (r 0).n = 0)
+    (gap : ∀ y > 0, y ∉ Z → ∀ p ∈ T.gaps, SlGap (fun k y => (y + R k)⁻¹) r y p)
+    (lim_zero : Λ 0 = 0) (lim_pos : ∀ i < T.lead.length, 0 < i → 0 < Λ (T.leadOf i).2)
+    (lead : ∀ i < T.lead.length, 0 < i → (r i).Q.headD 0 ≠ 0 ∧ (T.leadOf i).1 = (r i).m - (r i).n ∧
+      (r i).P.headD 0 / (r i).Q.headD 0 = Λ (T.leadOf i).2) (atom : T.atoms = [])
+    {y : ℝ} (hy : 0 < y) (hyZ : y ∉ Z) {w : List ℕ} (hw : PvOk T d w) :
+    pvWords (fun i => (r i).val) d w y =
+      (fib T w.length w).value 0 Λ fun v => mwordGlues 0 (Z.sort (· ≤ ·)) (v.map R) y := by
+  have hb := hZ b hbZ
+  obtain ⟨B, hB, hm⟩ : ∃ B ∈ Z, ∀ z ∈ Z, B ≤ z := Z.exists_min_image id ⟨b, hbZ⟩
+  have hdn (i : ℕ) (hi : i < T.lead.length) (y : ℝ) (hy : 0 < y) (hyb : i = d → y ≠ b) :
+      (r i).den y ≠ 0 := by
+    rcases i.eq_zero_or_pos with rfl | h
+    · simp [RatLetter.den, hq, listPoly]
+    by_cases e : i = d
+    · rw [e, hden]; exact mul_ne_zero hκ.ne' (sub_ne_zero.2 (hyb e).symm)
+    · exact (hpos i h hi e y hy).2.ne'
+  have hdpos (y : ℝ) (hy : y ∈ Ioo 0 b) : 0 < (r d).val y :=
+    div_pos (hnum y hy.1) (hden y ▸ mul_pos hκ (sub_pos.2 hy.2))
+  have h₀ : MwordFamily T B 0 (fun i => (r i).val) (fun i => (r i).val')
+      (fun k y => (y + R k)⁻¹) Λ :=
+    { zero := fun y => by simp [RatLetter.val, RatLetter.num, h0, listPoly]
+      zero' := fun y => by
+        simp [RatLetter.val', RatLetter.num, RatLetter.num', h0, listPoly, listPoly']
+      pos := fun i hi hl y hy => by
+        by_cases e : i = d
+        · exact e ▸ hdpos y ⟨hy.1, hy.2.trans_le (hm b hbZ)⟩
+        · exact (hpos i hi hl e y hy.1).elim div_pos
+      deriv := fun i _ hl y hy => RatLetter.val_hasDerivAt (hdn i hl y hy.1 fun _ =>
+        (hy.2.trans_le (hm b hbZ)).ne)
+      cont := fun i _ hl => RatLetter.val'_continuousOn fun y hy =>
+        hdn i hl y hy.1 fun _ => (hy.2.trans_le (hm b hbZ)).ne
+      good := fun k => by
+        have hR' (h : 0 < k) : 0 < R k ∨ R k ≤ -B := (hR k h).imp_right fun h => by
+          linarith [hm _ h]
+        have hG := mwordGood_real (B := B) (r := R k)
+          (k.eq_zero_or_pos.elim (fun h => .inl (h ▸ hR0.ge)) fun h => (hR' h).imp_left le_of_lt)
+        exact ⟨fun hk t => by simp [hk, hR0], hG.cont, fun hk x hx => hG.bdd ((hR'
+          (Nat.pos_of_ne_zero hk)).elim ne_of_gt fun h => by linarith [hZ B hB]) x hx⟩
+      gap := fun p hp y hy => gap y hy.1 (fun h => (hm y h).not_gt hy.2) p hp
+      lim_zero := lim_zero
+      lim_pos := fun i hi hl => lim_pos i hl hi
+      lead := fun i hi hl => RatLetter.lead (lead i hl hi).1 (lead i hl hi).2.1 (lead i hl hi).2.2
+      atom := by simp [atom] }
+  have hv (i) (hi : i < T.lead.length) (y) (hy : 0 < y) (h : i = d → y ≠ b) :=
+    RatLetter.val_hasDerivAt (hdn i hi y hy h)
+  have hP (i) (h0 : 0 < i) (hi : i < T.lead.length) (e : i ≠ d) (y) (hy : 0 < y) :
+    0 < (r i).val y := (hpos i h0 hi e y hy).elim div_pos
+  have hneg (y : ℝ) (hy : b < y) : (r d).val y < 0 := div_neg_of_pos_of_neg (hnum y (hb.trans hy))
+    (hden y ▸ mul_neg_of_pos_of_neg hκ (sub_neg.2 hy))
+  have left (w : List ℕ) (y : ℝ) (hy : y ∈ Ioo 0 b) : pvWords (fun i => (r i).val) d w y =
+    mwordInf (w.map fun i => (r i).val y) := ite_eq_right fun h => h.2.not_gt (hdpos y hy)
+  refine fib_roots hm hB (hZ B hB) hR0 hR hT h₀ (fun p hp y hy h => gap y hy h p hp)
+    (P := PvOk T d) (fun w hw => ⟨hw.1, fun u hu => hw.sublist hu⟩) (fun y _ => by simp [pvWords])
+    (fun w hw z hz => ?_) (fun w hw y hy hyZ => ?_) (fun n w hn hw y hy => (left w y ⟨hy.1,
+      hy.2.trans_le (hm b hbZ)⟩).trans (h₀.fib_eq (hZ B hB) hT n w hn hw.1 hw.2.1 y hy))
+    hy hyZ le_rfl hw
+  · have hi := hw.mem hd0 hdT
+    have hp (i) (h : i ∈ _) (h0 : i ≠ 0) := hP i (Nat.pos_of_ne_zero h0) (hi i h).2.2 (hi i h).2.1 z
+      (hZ z hz)
+    have hD (i) (h : i ∈ _) := (hv i (hi i h).2.2 z (hZ z hz) fun e =>
+      absurd e (hi i h).2.1).differentiableAt
+    rcases lt_trichotomy z b with h | rfl | h
+    · refine (mwordInf_match_of (o := 0) (e := fun i => (r i).val) h₀.zero fun i hiw h0 => ⟨?_,
+        (hv i (hw.1 i hiw) z (hZ z hz) fun _ => h.ne).differentiableAt⟩).congr
+        (mem_of_superset (Ioo_mem_nhds (hZ z hz) h) fun y hy => (left w y hy).symm)
+      by_cases e : i = d
+      exacts [e ▸ hdpos z ⟨hZ z hz, h⟩, hP i (Nat.pos_of_ne_zero h0) (hw.1 i hiw) e z (hZ z hz)]
+    · exact PvPole.pvWords_match ⟨h₀.zero, fun y => by rw [RatLetter.val, hden, ← div_div],
+        (RatLetter.num_hasDerivAt z).differentiableAt.div_const κ, div_pos (hnum z hb) hκ, hp, hD,
+        fun h => (hi d h).2.1 rfl⟩ (by simp) hw.shape
+    · exact pvWords_match_of h₀.zero (hneg z h) (hv d hdT z (hZ z hz) fun _ =>
+        h.ne').differentiableAt (fun h => (hi d h).2.1 rfl) hp hD hw.shape
+  · obtain ⟨U, hU, hyU, hUV, hs⟩ : ∃ U : Set ℝ, IsOpen U ∧ y ∈ U ∧ (∀ y ∈ U, 0 < y ∧ y ∉ Z) ∧
+        ((∀ y ∈ U, 0 < (r d).val y) ∨ ∀ y ∈ U, (r d).val y < 0) := by
+      have hc := Z.finite_toSet.isClosed.isOpen_compl
+      rcases lt_or_gt_of_ne fun e : y = b => hyZ (e ▸ hbZ) with h | h
+      exacts [⟨_, isOpen_Ioo.inter hc, ⟨⟨hy, h⟩, hyZ⟩, fun y h => ⟨h.1.1, h.2⟩,
+        .inl fun y h => hdpos y h.1⟩, ⟨_, isOpen_Ioi.inter hc, ⟨h, hyZ⟩,
+        fun y h => ⟨hb.trans h.1, h.2⟩, .inr fun y h => hneg y h.1⟩]
+    have hne (y) (hy : y ∈ U) : y ≠ b := fun e => (hUV y hy).2 (e ▸ hbZ)
+    refine hw.hasDerivAt hd0 hdT hU h₀.zero h₀.zero' hs (fun i h0 h e y hy => hP i h0 h e y
+      (hUV y hy).1) (fun i h y hy => hv i h y (hUV y hy).1 fun _ => hne y hy) (fun i h =>
+      RatLetter.val'_continuousOn fun y hy => hdn i h y (hUV y hy).1 fun _ => hne y hy)
+      (fun k => ContinuousOn.inv₀ (by fun_prop) fun y hy h => ?_)
+      (fun y hy => gap y (hUV y hy).1 (hUV y hy).2) hyU
+    obtain ⟨h1, h2⟩ := hUV y hy
+    rcases k.eq_zero_or_pos with rfl | hk
+    exacts [by linarith, (hR k hk).elim (fun _ => by linarith) fun _ =>
+      h2 (by rwa [eq_neg_of_add_eq_zero_left h])]
 
 /-- **Fibration for rational letters**, on both sides of the root `b`. The letter `d` has the
 denominator `κ * (b - u)`, and all other nonzero letters are positive. -/
@@ -39,51 +140,11 @@ theorem rat_fib {T : MwordTable} {r : ℕ → RatLetter} {R Λ : ℕ → ℝ} {d
     {y : ℝ} (hy : 0 < y) (hyb : y ≠ b) {w : List ℕ} (hw : PvOk T d w) :
     pvWords (fun i => (r i).val) d w y =
       (fib T w.length w).value 0 Λ fun w => mwordGlue b mword (w.map R) y := by
-  have hdn (i : ℕ) (hi : i < T.lead.length) (y : ℝ) (hy : 0 < y) (hyb : i = d → y ≠ b) :
-      (r i).den y ≠ 0 := by
-    rcases i.eq_zero_or_pos with rfl | h
-    · simp [RatLetter.den, hq, listPoly]
-    by_cases e : i = d
-    · rw [e, hden]; exact mul_ne_zero hκ.ne' (sub_ne_zero.2 (hyb e).symm)
-    · exact (hpos i h hi e y hy).2.ne'
-  have hdpos (y : ℝ) (hy : y ∈ Ioo 0 b) : 0 < (r d).val y :=
-    div_pos (hnum y hy.1) (hden y ▸ mul_pos hκ (sub_pos.2 hy.2))
-  have h₀ : MwordFamily T b 0 (fun i => (r i).val) (fun i => (r i).val')
-      (fun k y => (y + R k)⁻¹) Λ :=
-    { zero := fun y => by simp [RatLetter.val, RatLetter.num, h0, listPoly]
-      zero' := fun y => by
-        simp [RatLetter.val', RatLetter.num, RatLetter.num', h0, listPoly, listPoly']
-      pos := fun i hi hl y hy => by
-        by_cases e : i = d
-        · exact e ▸ hdpos y hy
-        · exact (hpos i hi hl e y hy.1).elim div_pos
-      deriv := fun i _ hl y hy => RatLetter.val_hasDerivAt (hdn i hl y hy.1 fun _ => hy.2.ne)
-      cont := fun i _ hl => RatLetter.val'_continuousOn fun y hy =>
-        hdn i hl y hy.1 fun _ => hy.2.ne
-      good := fun k => by
-        have hG := mwordGood_real (B := b) (r := R k)
-          (k.eq_zero_or_pos.elim (fun h => .inl (h ▸ hR0.ge)) fun h =>
-            (hR k h).imp le_of_lt le_of_eq)
-        exact ⟨fun hk t => by simp [hk, hR0], hG.cont, fun hk x hx => hG.bdd ((hR k
-          (Nat.pos_of_ne_zero hk)).elim ne_of_gt fun h => h ▸ neg_ne_zero.2 hb.ne') x hx⟩
-      gap := fun p hp y hy => gap y hy.1 hy.2.ne p hp
-      lim_zero := lim_zero
-      lim_pos := fun i hi hl => lim_pos i hl hi
-      lead := fun i hi hl => RatLetter.lead (lead i hl hi).1 (lead i hl hi).2.1 (lead i hl hi).2.2
-      atom := by simp [atom] }
-  rcases lt_or_gt_of_ne hyb with h | h
-  · rw [← ((mwordBehind_glue (B := b) hb hR0 hR hT h₀ (by simp)).2 y ⟨hy, h⟩).2 _ w le_rfl hw.1
-      hw.2.1]
-    exact ite_eq_right fun h1 => h1.2.not_gt (hdpos y ⟨hy, h⟩)
-  · exact pvWords_fib (B := y + 1) (q := fun y => (r d).num y / κ) hb hR0 hR hT h₀
-      (fun y => by rw [RatLetter.val, hden, div_div])
-      ((RatLetter.num_hasDerivAt b).differentiableAt.div_const κ)
-      (fun y hy => div_pos (hnum y (hb.trans_le hy.1)) hκ) hd0 hdT
-      (fun i hi hl e y hy => (hpos i hi hl e y (hb.trans_le hy.1)).elim div_pos)
-      (fun i hl y hy e => RatLetter.val_hasDerivAt (hdn i hl y (hb.trans_le hy.1) e))
-      (fun i hl => RatLetter.val'_continuousOn fun y hy =>
-        hdn i hl y (hb.trans hy.1) fun _ => hy.1.ne')
-      (fun p hp y hy => gap y (hb.trans hy.1) hy.1.ne' p hp) hw ⟨h, by linarith⟩
+  rw [show (fun v : List ℕ => mwordGlue b mword (v.map R) y) = fun v =>
+    mwordGlues 0 (({b} : Finset ℝ).sort (· ≤ ·)) (v.map R) y by simp [mwordGlues]]
+  exact rat_roots (Z := {b}) (by simpa using hb) (by simp) hR0 (by simpa [neg_eq_iff_eq_neg]
+    using hR) hT hd0 hdT h0 hκ hden hnum hpos hq (fun y hy h => gap y hy (by simpa using h))
+    lim_zero lim_pos lead atom hy (by simpa using hyb) hw
 
 /-- **The integral over `t` of a term.** The prefactor has simple poles at the letters `e = 1`, `d`
 and `m` and a double pole at `m`; the coefficients of the words `W` are `κ`, and `V` is the value of

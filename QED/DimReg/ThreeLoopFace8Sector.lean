@@ -271,8 +271,8 @@ theorem raise8_spec (i : Fin 8) : ∀ t ∈ ZPoly.toML (N := 8) (raise8 i),
 
 theorem g8_pos_term : 0 < (g8[0]'(by rw [length_g8]; omega)).2 := by decide +kernel
 
-/-- **The Lee–Pomeransky family of `G₈`** along the lines of direction `(w₈, h₈)`. -/
-noncomputable def F8 : LineFamily 8 where
+/-- The certified sector trees of `F8`. -/
+noncomputable def F8Tree : TreeFamily 8 where
   S := S8
   w := w8
   one_le_w := by decide
@@ -290,5 +290,10 @@ noncomputable def F8 : LineFamily 8 where
     simp [mono_unitExp]
   raise_spec := raise8_spec
   line := line8
+
+/-- **The Lee–Pomeransky family of `G₈`** along the lines of direction `(w₈, h₈)`. -/
+noncomputable def F8 : LineFamily 8 := F8Tree.toLineFamily
+
+noncomputable instance : F8.Tree := ⟨F8Tree, rfl⟩
 
 end QED.DimReg.ThreeLoop
