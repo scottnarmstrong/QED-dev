@@ -287,7 +287,8 @@ theorem mon_der (hA : ∀ a, (S.at a).2 < S.P.length) (hr : S.repOK (R i) 0 (R i
       (S.lP (R i) (S.at a).2) (S.nP (R i) (S.at a).2)) (S.frP (R i) (f.at1.getD a [])) = true)
     (Q : ℕ → ℂ → ℂ) (hQ : ∀ a w, Q a w = (∏ j, Function.update z i 1 j ^ (R j).oN.getD a 0) *
       S.rN R a (Function.update z i w) /
-        ((∏ j, Function.update z i 1 j ^ (R j).oP.getD (S.at a).2 0) * S.rP R (S.at a).2 (Function.update z i w)))
+        ((∏ j, Function.update z i 1 j ^ (R j).oP.getD (S.at a).2 0) *
+          S.rP R (S.at a).2 (Function.update z i w)))
     (m : List (ℕ × ℕ)) (hm : ∀ p ∈ m, p.1 < (R i).rep.length) :
     (m.map fun p => Q p.1 0 ^ p.2).prod = evM (symM (R i) m) (S.al R z i) ∧
       HasDerivAt (fun w => (m.map fun p => Q p.1 w ^ p.2).prod)
