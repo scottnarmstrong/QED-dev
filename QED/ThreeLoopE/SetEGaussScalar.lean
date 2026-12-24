@@ -349,7 +349,7 @@ theorem gEnd_gCv (v w : Fin 3 → ℤ) : gEnd (gCv v w) = gInQ v w := by
   simp only [Fin.sum_univ_three, ← C_mul', C_mul]; ring
 
 /-- A derivation in terms of the partial derivatives. -/
-private theorem der_eq_sum (D : Derivation ℤ (MvPolynomial (Fin 10) ℤ) (MvPolynomial (Fin 10) ℤ))
+theorem der_eq_sum (D : Derivation ℤ (MvPolynomial (Fin 10) ℤ) (MvPolynomial (Fin 10) ℤ))
     (P : MvPolynomial (Fin 10) ℤ) : D P = ∑ x, D (X x) * pderiv x P := by
   have h : D = ∑ x, D (X x) • pderiv x := derivation_ext fun y => by
     simp [pderiv_X, Pi.single_apply]
