@@ -1,6 +1,6 @@
 # The lower functions F, F′, j₁, j₂, y₂: inputs 6, 13, 19, 20 of `ASSEMBLY-GAP-v5.md`
 
-Packet scheme, 2026-12-24. Offline: no Lean, no commit, not refereed. Section numbers of v5 are written "v5 §".
+Packet scheme, 2026-12-24; revised the same day after the laptop session's review (`plans/schemeB/LAPTOP-LOWER-REVIEW.md`: inputs 6, 13, 19, 20 settled after four repairs, made here; list in §8). Offline: no Lean, no commit. Section numbers of v5 are written "v5 §".
 Scripts and outputs: `plans/scheme/work/lower/`.
 
 Marks: **[P]** proved here. **[CA]** computed exactly, d symbolic or integer arithmetic on a complete list. **[X]** exact modulo 2⁶¹−1 at random points. **[N]** numerical. **[A]** taken from another file, named.
@@ -12,7 +12,7 @@ Marks: **[P]** proved here. **[CA]** computed exactly, d symbolic or integer ari
 | 6 | (N) for F₁, F₂, Σ of f1, f2a, f2b, with mass insertions, every d | **[CA]** |
 | 10 | Lemma W1 | holds; one line added for complex d (§1) [P]; [N] at two loops |
 | 11 | Lemma W2 | holds; same line [P]; [N] at two loops, d = 3.7 and 4.2371 |
-| 13 | (D1) for one- and two-loop functions, insertions, letters | **[CA]** fans, given the lemma of `DR1-v2.md` §1 [A] |
+| 13 | (D1) for one- and two-loop functions, insertions, letters | **[CA]** fans, given the lemma of `DR1-v2.md` §1 [A]; gluing at a_i = 1 [P] (§5) |
 | 14 | (D4) | holds [P] |
 | 19 | (L2) for F, F′, j₁, j₂, y₂ | **[P + CA]** |
 | 20 | (L3) for F, F′, j₁, j₂, y₂ | **[P + CA]**, given the same lemma [A] |
@@ -168,18 +168,38 @@ For a term with electrons integrated, a polar ray v gives hyperplanes o + v·δ 
 
 - No ray of order ≤ 0 has h = 0. So a polar hyperplane meets δ = 0 only at d = 4 or at |d−4| = 2|o+k|/|h| ≥ 1/2. Each function is holomorphic at δ = 0 for 0 < |d−4| < 1/2.
 - V♯₁, W♯₁, Q♯₁ are multiples of Γ(2−d/2+δ): the same.
+- **Shorter argument for h = 0, without the insertions one by one [P, given the ray list; laptop review].** The polar rays with h = 0 are exactly the unit vectors (one line contracted; `unit.out`: 5, 3, 1 of them for f2a, f2b, f1). U does not vanish there, so the numerator, a polynomial over a power of U, has order ≥ 0, and the measure α^{ν−1}dα adds ν ≥ 1. So the order is ≥ 1 for every numerator.
+
+**Gluing at a_i = 1 [P].** The cuts a_i = 1 add rays to single regions. `DR1-v2.md` §3 cancels them in the sum over Q by a common domain of convergence of all pieces in one cone. That this domain is not empty needs an argument: one cone can contain (1,1,1,1,1) and (−2,−2,−1,−1,−1), which pull a photon exponent in opposite directions.
+
+*Lemma G.* Let g be one monomial of a numerator (over a power of U), and let the electron integral of g converge absolutely at fixed photon parameters. Let σ be a cone of the fan, cut by the orthants of the photon weights or not, on which the exponential does not decay. Then some real δ has L_r(δ) > 0 for all rays r of σ.
+*Proof.*
+1. For one monomial the order is linear on σ: L_v(δ) = ℓ(v) + v_ph·δ, with v_ph the photon entries. (For a sum of monomials it is only a minimum, so take one at a time.)
+2. If the finite system ℓ(r) + r_ph·δ > 0 has no solution, Farkas gives c_r ≥ 0, not all 0, with Σc_r r_ph = 0 and Σc_r ℓ(r) ≤ 0.
+3. Put w = Σc_r r. It lies in σ, and w ≠ 0 since σ is pointed. Its photon entries are 0 and ℓ(w) ≤ 0.
+4. So w moves electron parameters only, the exponential does not decay along w, and the order is not positive. Then the electron integral at fixed photon parameters diverges, against the hypothesis. ∎
+
+On this common domain all pieces converge and add up to the integral over the cone. By uniqueness of the continuation the added rays give no pole in the sum over Q.
+*The hypothesis* holds for every single monomial of the terms other than P, and for the P terms after the numerator is combined over U^k: step 1 of (L3) below gives absolute convergence of each of them for |Re d − 4| ≤ 1/3 with a weight in a only, hence at almost every fixed a. One such a is enough for step 4. So the P terms enter Lemma G in the combined form.
+The same lemma repairs `DR1-v2.md` §3 for the bare families at three loops. There the hypothesis holds for every monomial by PS-v6 §8, Step 0: at fixed a > 0, U is bounded below and Φ grows with every electron parameter. (The P terms lack this, because their block is massless.)
 
 ### (L3) for j₂, y₂ [P + CA]
 
 Fix d ≠ 4 near 4.
-1. *Common domain.* With the weights min(a_i, 1/a_i)⁵, every term is absolutely integrable for |Re d−4| ≤ 1/3 [CA: smallest margins 5/12, and 5/9 for the combined P terms]. So all terms converge on each R_Q at δ_i = ±5.
-2. *Identity.* The Corollary of §3 holds there pointwise in (a₀,a₁), with the electrons first. Continue in δ.
-3. *Products.* (D2) factorizes each product row region by region. (D1) for each factor is in the table.
-4. *Symmetrization.* (D3).
+1. *Domain, region by region.* With the weights min(a_i, 1/a_i)⁵, every term is absolutely integrable for |Re d−4| ≤ 1/3 [CA: smallest margins 5/12, and 5/9 for the combined P terms]. So all terms converge on each R_Q at δ_i = +5 on Q, −5 off Q.
+2. *Symmetrize first.* The Corollary of §3 holds only after symmetrization in a₀ ↔ a₁. By (D3), DR[g∘π] = DR[g] for every term g (regions and exponents permuted together). So each term may be replaced by its symmetrization, term by term.
+3. *Identity.* For the symmetrized terms the Corollary holds pointwise in (a₀,a₁), with the electrons first. So it holds for the integrals over each R_Q in the domain of step 1. Continue in δ, and sum over Q.
+4. *Products.* (D2) factorizes each product row region by region. (D1) for each factor is in the table.
 5. *The density.* q_d is integrable by (L1), so (D4) gives DR[q_d] = ∫q_d.
 6. Hence ∫q_d = the polynomial of the Corollary in the DR values = q(d, 0, ∞). ∎
 
 **F, F′, j₁ [P].** One photon: q_d is integrable by (L1), its terms satisfy (D1) by the table, and (D4) with §3, last line, gives q(d, 0, ∞) = ∫q_d. ∎
+
+### How the three-loop argument uses this: (D4) once
+
+(D4) is applied **once**, to the sum over the ten families: Σ_f J_f = Σ_f b_f − Σ_f(letters of f) is integrable by (FAM).
+- It is not applied to the letters of a single family. Their DR values need not be regular one by one: only the sum over f, after Theorem S and (D3), is a sum of products of lower functions.
+- So (D1) is needed for the bare families b_f (`DR1-v2.md`, with Lemma G) and for the **factors** of those products: F₁, F₂, Σ at one and two loops with insertions, the soft labels, and the sharp constants. These are the rows of the table above. (D1) for the letters of single families, which v5 §4 lists, is not needed.
 
 ### Independent check of the values [N]
 
@@ -192,6 +212,8 @@ Left: the density file, long double, trapezoid rule (`dint.py`, step 0.8, box 24
 
 - The bare functions are of size 10⁴ there. The grid error is about 10⁻⁴ to 10⁻³ (steps 0.8 and 1.0, boxes 24 and 28).
 - This also tests regional = ordinary DR (B.6) for these functions.
+- **The rows d = 4.0 of `dint.out` are invalid.** They print 0 because the script divides by a Γ function at its pole there. They are not values of j₂ or y₂ at d = 4 and are not used. The file is marked.
+- The laptop's own programs give 53.2231 and 40.5979 (j₂), −15.1648 and −13.3934 (y₂) from the density at d = 3.9 and 4.1, and the same reduction values as here.
 
 ## 6. Item 4: symbolic d at three loops
 
@@ -209,7 +231,16 @@ Trace − (target + completion) = **0** at 4 random points for each of the ten f
 ## 7. What this file does not show
 
 - (L1). The majorants are in M3, with their own review.
-- The mixed-face lemma and the sector argument of `DR1-v2.md` §§1, 3 are used, not re-proved. The same holds for Prop. I and Propositions A, B, C where cited.
+- The mixed-face lemma and the sector argument of `DR1-v2.md` §1 are used, not re-proved; §3 is used with Lemma G. The same holds for Prop. I and Propositions A, B, C where cited.
 - W2 at h ≠ 0 was not tested numerically.
 - `faces.py`, `n_dens.py`, `conv.py` read `m3/densities.txt`. If that file changes, they must be rerun.
-- One author for all programs here. No Lean.
+- One author for all programs here. The laptop session reproduced the traces, the 17 product rows (two values of d) and the values of §5 with its own programs. No Lean.
+
+## 8. Changes after the review
+
+| # | repair | where |
+|---|---|---|
+| 1 | gluing at a_i = 1: common domain by Farkas, one monomial at a time, P terms combined over U^k | §5, Lemma G |
+| 2 | (D4) once, for the sum over the ten families; (D1) for the factors only | §5, "How the three-loop argument uses this" |
+| 3 | (D3) before the Corollary | §5, (L3) steps 2, 3 |
+| 4 | rows d = 4.0 of `dint.out` marked invalid | §5, last part |
