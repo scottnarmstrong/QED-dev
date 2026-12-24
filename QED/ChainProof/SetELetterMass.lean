@@ -50,7 +50,7 @@ theorem massOK_iff {q : List (ℤ × ℤ)} (h : massOK q = true) :
 
 /-- Two numerators with coefficients that are polynomials in `d / 2`. -/
 theorem massVal_comb {q : List (ℤ × ℤ)} (hq : massOK q = true) {N P₁ P₂ c₁ c₂ : CPoly}
-    (h : CPoly.eqv N (CPoly.add (CPoly.mul c₁ P₁) (CPoly.mul c₂ P₂)) = true)
+    (h : ∀ v, N.eval v = c₁.eval v * P₁.eval v + c₂.eval v * P₂.eval v)
     (h₁ : c₁.usesOnly [q.length + 7] = true) (h₂ : c₂.usesOnly [q.length + 7] = true)
     {d a b : ℝ} (hd : 0 < d) (ha : 0 < a) (hb : 0 < b) :
     massVal q N d a b = c₁.eval (fun _ => d / 2) * massVal q P₁ d a b +
@@ -67,7 +67,7 @@ theorem massVal_comb {q : List (ℤ × ℤ)} (hq : massOK q = true) {N P₁ P₂
   rw [← integral_const_mul, ← integral_const_mul,
     ← integral_add ((i P₁).const_mul _) ((i P₂).const_mul _)]
   refine integral_congr_ae (.of_forall fun x => ?_)
-  simp only [CPoly.eval_of_eqv h, CPoly.eval_add, CPoly.eval_mul, e h₁, e h₂]
+  simp only [h, e h₁, e h₂]
   change _ = _ * (_ * massTwoW q a b (d / 2) x) + _ * (_ * massTwoW q a b (d / 2) x)
   ring
 
@@ -81,11 +81,11 @@ def massFs (N i j k : ℕ) (m : Bool) (l₁ : List ℕ) (q : List (ℤ × ℤ)) 
 
 /-- **`LetterEq` for a letter with a one-loop block and a massive two-loop block.** The permutation
 `t` sends `0, 1, 2` to the photon of the one-loop block and the photons of the two-loop block. -/
-theorem letterEq_mass {w : ℝ} {D : ThmR.Data} {r n : ℕ} (t : Equiv.Perm (Fin 3)) {m : Bool}
+theorem letterEq_massV {w : ℝ} {D : ThmR.Data} {r n : ℕ} (t : Equiv.Perm (Fin 3)) {m : Bool}
     {l₁ l₂ : List ℕ} {q : List (ℤ × ℤ)} {ex : List (List ℕ)} {reps : List (ℕ × CPoly)}
     {num : List (CPoly × CPoly)} {ks : List ℕ} {L : List LVal}
-    (h : Split.check ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps,
-      num.map fun p => [p.1, p.2]⟩ D (D.terms.getD r ⟨0, [], []⟩) = true)
+    (h : Split.Valid ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps,
+      num.map fun p => [p.1, p.2]⟩ D (D.terms.getD r ⟨0, [], []⟩))
     (hc : cstOK ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps,
       num.map fun p => [p.1, p.2]⟩ D (D.terms.getD r ⟨0, [], []⟩) ks = true)
     (h1 : Blk.ok 3 (3 + n) ⟨t 0, l₁, m⟩ = true) (hn : l₂.length = q.length) (hd : l₂.Nodup)
@@ -96,7 +96,7 @@ theorem letterEq_mass {w : ℝ} {D : ThmR.Data} {r n : ℕ} (t : Equiv.Perm (Fin
         oneVal m l₁.length d (a (t 0)) p.1 * massVal q p.2 d (a (t 1)) (a (t 2))).sum) : ℝ) : ℂ) =
           lsum L d (a ∘ t)) :
     LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) L := by
-  refine letterEq_split t (fun _ => (w : ℂ)) (fun d α _ => rfl) h hc
+  refine letterEq_split_valid t (fun _ => (w : ℂ)) (fun d α _ => rfl) h (cst_eq hc)
     (fun d a => num.map fun p => [oneVal m l₁.length d (a (t 0)) p.1,
       massVal q p.2 d (a (t 1)) (a (t 2))]) (fun d h4 _ a ha => ?_) fun d h4 h5 a ha => ?_
   · obtain ⟨S, hS, hv⟩ := exists_block h1 (Nat.le_add_right 3 n) h4 ha
@@ -122,6 +122,24 @@ theorem letterEq_mass {w : ℝ} {D : ThmR.Data} {r n : ℕ} (t : Equiv.Perm (Fin
     rw [← hL d h4 h5 a ha, ← Complex.ofReal_mul]
     exact congrArg (fun x : List ℝ => ((w * (Real.exp (-(ks.map (ph a)).sum) * x.sum) : ℝ) : ℂ)) e
 
+/-- `letterEq_massV` with the plain check of the split. -/
+theorem letterEq_mass {w : ℝ} {D : ThmR.Data} {r n : ℕ} (t : Equiv.Perm (Fin 3)) {m : Bool}
+    {l₁ l₂ : List ℕ} {q : List (ℤ × ℤ)} {ex : List (List ℕ)} {reps : List (ℕ × CPoly)}
+    {num : List (CPoly × CPoly)} {ks : List ℕ} {L : List LVal}
+    (h : Split.check ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps,
+      num.map fun p => [p.1, p.2]⟩ D (D.terms.getD r ⟨0, [], []⟩) = true)
+    (hc : cstOK ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps,
+      num.map fun p => [p.1, p.2]⟩ D (D.terms.getD r ⟨0, [], []⟩) ks = true)
+    (h1 : Blk.ok 3 (3 + n) ⟨t 0, l₁, m⟩ = true) (hn : l₂.length = q.length) (hd : l₂.Nodup)
+    (hp : ∀ l ∈ l₂, 3 ≤ l ∧ l < 3 + n) (hq : massOK q = true)
+    (hu : num.all (fun p => p.1.usesOnly (List.range (l₁.length + 3))) = true)
+    (hL : ∀ d : ℝ, 4 < d → d < 5 → ∀ a : Fin 3 → ℝ, (∀ i, 0 < a i) →
+      ((w * (Real.exp (-(ks.map (ph a)).sum) * (num.map fun p =>
+        oneVal m l₁.length d (a (t 0)) p.1 * massVal q p.2 d (a (t 1)) (a (t 2))).sum) : ℝ) : ℂ) =
+          lsum L d (a ∘ t)) :
+    LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) L :=
+  letterEq_massV t (.of_check h) hc h1 hn hd hp hq hu hL
+
 /-- The damping of the photon of a one-loop block: none for a massive block, `exp (-b)` for a sharp
 one. -/
 noncomputable def damp (m : Bool) (b : ℝ) : ℝ := bif m then 1 else Real.exp (-b)
@@ -143,6 +161,26 @@ variable {w : ℝ} {D : ThmR.Data} {r n : ℕ} (t : Equiv.Perm (Fin 3)) {m : Boo
 
 /-- **One summand**: the value of the one-loop block with its damping and the weight is
 `c d * f d b`. -/
+theorem letterEq_mass₁V {P G : CPoly}
+    (h : Split.Valid ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps, [[P, G]]⟩ D
+      (D.terms.getD r ⟨0, [], []⟩))
+    (hc : cstOK ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps, [[P, G]]⟩ D
+      (D.terms.getD r ⟨0, [], []⟩) (bif m then [] else [(t 0 : ℕ)]) = true)
+    (h1 : Blk.ok 3 (3 + n) ⟨t 0, l₁, m⟩ = true) (hn : l₂.length = q.length) (hd : l₂.Nodup)
+    (hp : ∀ l ∈ l₂, 3 ≤ l ∧ l < 3 + n) (hq : massOK q = true)
+    (hu : P.usesOnly (List.range (l₁.length + 3)) = true) {c : ℂ → ℂ} {f : ℝ → ℝ → ℝ}
+    (hv : ∀ d b : ℝ, 4 < d → 0 < b →
+      ((w * (damp m b * oneVal m l₁.length d b P) : ℝ) : ℂ) = c d * f d b) :
+    LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) [.two c (cx f) (massC q G)] :=
+  letterEq_massV t (num := [(P, G)]) h hc h1 hn hd hp hq (by simpa using hu)
+    fun d h4 _ a ha => by
+      rw [damp_eq m (t 0).2, lsum_massC, Fin.eta]
+      have e := hv d (a (t 0)) h4 (ha _)
+      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+      push_cast at e ⊢
+      linear_combination (massVal q G d (a (t 1)) (a (t 2)) : ℂ) * e
+
+/-- `letterEq_mass₁V` with the plain check of the split. -/
 theorem letterEq_mass₁ {P G : CPoly}
     (h : Split.check ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps, [[P, G]]⟩ D
       (D.terms.getD r ⟨0, [], []⟩) = true)
@@ -154,15 +192,23 @@ theorem letterEq_mass₁ {P G : CPoly}
     (hv : ∀ d b : ℝ, 4 < d → 0 < b →
       ((w * (damp m b * oneVal m l₁.length d b P) : ℝ) : ℂ) = c d * f d b) :
     LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) [.two c (cx f) (massC q G)] :=
-  letterEq_mass t (num := [(P, G)]) h hc h1 hn hd hp hq (by simpa using hu)
-    fun d h4 _ a ha => by
-      rw [damp_eq m (t 0).2, lsum_massC, Fin.eta]
-      have e := hv d (a (t 0)) h4 (ha _)
-      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
-      push_cast at e ⊢
-      linear_combination (massVal q G d (a (t 1)) (a (t 2)) : ℂ) * e
+  letterEq_mass₁V t (.of_check h) hc h1 hn hd hp hq hu hv
 
 /-- **One summand** with the value zero. -/
+theorem letterEq_mass₀V {P G : CPoly}
+    (h : Split.Valid ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps, [[P, G]]⟩ D
+      (D.terms.getD r ⟨0, [], []⟩))
+    (hc : cstOK ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps, [[P, G]]⟩ D
+      (D.terms.getD r ⟨0, [], []⟩) (bif m then [] else [(t 0 : ℕ)]) = true)
+    (h1 : Blk.ok 3 (3 + n) ⟨t 0, l₁, m⟩ = true) (hn : l₂.length = q.length) (hd : l₂.Nodup)
+    (hp : ∀ l ∈ l₂, 3 ≤ l ∧ l < 3 + n) (hq : massOK q = true)
+    (hu : P.usesOnly (List.range (l₁.length + 3)) = true)
+    (hv : ∀ d b : ℝ, 4 < d → 0 < b → oneVal m l₁.length d b P = 0) :
+    LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) [] :=
+  letterEq_massV t (num := [(P, G)]) h hc h1 hn hd hp hq (by simpa using hu)
+    fun d h4 _ a ha => by simp [lsum, hv d (a (t 0)) h4 (ha _)]
+
+/-- `letterEq_mass₀V` with the plain check of the split. -/
 theorem letterEq_mass₀ {P G : CPoly}
     (h : Split.check ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps, [[P, G]]⟩ D
       (D.terms.getD r ⟨0, [], []⟩) = true)
@@ -173,11 +219,40 @@ theorem letterEq_mass₀ {P G : CPoly}
     (hu : P.usesOnly (List.range (l₁.length + 3)) = true)
     (hv : ∀ d b : ℝ, 4 < d → 0 < b → oneVal m l₁.length d b P = 0) :
     LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) [] :=
-  letterEq_mass t (num := [(P, G)]) h hc h1 hn hd hp hq (by simpa using hu)
-    fun d h4 _ a ha => by simp [lsum, hv d (a (t 0)) h4 (ha _)]
+  letterEq_mass₀V t (.of_check h) hc h1 hn hd hp hq hu hv
 
 /-- **Two summands** whose one-loop values are proportional: the numerators of the two-loop block
 are combined with the coefficients `c₁`, `c₂`, polynomials in `d / 2`. -/
+theorem letterEq_mass₂V {P₁ G₁ P₂ G₂ N c₁ c₂ : CPoly}
+    (h : Split.Valid ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps,
+      [[P₁, G₁], [P₂, G₂]]⟩ D (D.terms.getD r ⟨0, [], []⟩))
+    (hc : cstOK ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps,
+      [[P₁, G₁], [P₂, G₂]]⟩ D (D.terms.getD r ⟨0, [], []⟩)
+        (bif m then [] else [(t 0 : ℕ)]) = true)
+    (h1 : Blk.ok 3 (3 + n) ⟨t 0, l₁, m⟩ = true) (hn : l₂.length = q.length) (hd : l₂.Nodup)
+    (hp : ∀ l ∈ l₂, 3 ≤ l ∧ l < 3 + n) (hq : massOK q = true)
+    (hu : (P₁.usesOnly (List.range (l₁.length + 3)) &&
+      P₂.usesOnly (List.range (l₁.length + 3))) = true)
+    (hN : ∀ v, N.eval v = c₁.eval v * G₁.eval v + c₂.eval v * G₂.eval v)
+    (k₁ : c₁.usesOnly [q.length + 7] = true) (k₂ : c₂.usesOnly [q.length + 7] = true)
+    {c : ℂ → ℂ} {f : ℝ → ℝ → ℝ}
+    (v₁ : ∀ d b : ℝ, 4 < d → 0 < b → ((w * (damp m b * oneVal m l₁.length d b P₁) : ℝ) : ℂ) =
+      c d * f d b * (c₁.eval fun _ => d / 2 : ℝ))
+    (v₂ : ∀ d b : ℝ, 4 < d → 0 < b → ((w * (damp m b * oneVal m l₁.length d b P₂) : ℝ) : ℂ) =
+      c d * f d b * (c₂.eval fun _ => d / 2 : ℝ)) :
+    LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) [.two c (cx f) (massC q N)] :=
+  letterEq_massV t (num := [(P₁, G₁), (P₂, G₂)]) h hc h1 hn hd hp hq (by simpa using hu)
+    fun d h4 _ a ha => by
+      rw [damp_eq m (t 0).2, lsum_massC, Fin.eta,
+        massVal_comb hq hN k₁ k₂ (by linarith) (ha _) (ha _)]
+      have e₁ := v₁ d (a (t 0)) h4 (ha _)
+      have e₂ := v₂ d (a (t 0)) h4 (ha _)
+      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+      push_cast at e₁ e₂ ⊢
+      linear_combination (massVal q G₁ d (a (t 1)) (a (t 2)) : ℂ) * e₁ +
+        (massVal q G₂ d (a (t 1)) (a (t 2)) : ℂ) * e₂
+
+/-- `letterEq_mass₂V` with the plain check of the split. -/
 theorem letterEq_mass₂ {P₁ G₁ P₂ G₂ N c₁ c₂ : CPoly}
     (h : Split.check ⟨3, n, massFs (3 + n) (t 0) (t 1) (t 2) m l₁ q l₂, ex, reps,
       [[P₁, G₁], [P₂, G₂]]⟩ D (D.terms.getD r ⟨0, [], []⟩) = true)
@@ -196,16 +271,8 @@ theorem letterEq_mass₂ {P₁ G₁ P₂ G₂ N c₁ c₂ : CPoly}
     (v₂ : ∀ d b : ℝ, 4 < d → 0 < b → ((w * (damp m b * oneVal m l₁.length d b P₂) : ℝ) : ℂ) =
       c d * f d b * (c₂.eval fun _ => d / 2 : ℝ)) :
     LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) [.two c (cx f) (massC q N)] :=
-  letterEq_mass t (num := [(P₁, G₁), (P₂, G₂)]) h hc h1 hn hd hp hq (by simpa using hu)
-    fun d h4 _ a ha => by
-      rw [damp_eq m (t 0).2, lsum_massC, Fin.eta,
-        massVal_comb hq hN k₁ k₂ (by linarith) (ha _) (ha _)]
-      have e₁ := v₁ d (a (t 0)) h4 (ha _)
-      have e₂ := v₂ d (a (t 0)) h4 (ha _)
-      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
-      push_cast at e₁ e₂ ⊢
-      linear_combination (massVal q G₁ d (a (t 1)) (a (t 2)) : ℂ) * e₁ +
-        (massVal q G₂ d (a (t 1)) (a (t 2)) : ℂ) * e₂
+  letterEq_mass₂V t (.of_check h) hc h1 hn hd hp hq hu (fun v => by
+    rw [CPoly.eval_of_eqv hN v, CPoly.eval_add, CPoly.eval_mul, CPoly.eval_mul]) k₁ k₂ v₁ v₂
 
 end Values
 
