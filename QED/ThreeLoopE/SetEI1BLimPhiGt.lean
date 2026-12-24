@@ -12,7 +12,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 /-!
 # Side B, chart `gt`: the limit `w → ∞` at fixed `s`
 
-With `w = exp (2 Y)` the chart parameter `g` is `i1BGtG (exp (-Y))`, and `i1BGtG` is smooth at `0`.
+With `w = exp (2 Y)` the chart parameter `g` is `i1BGtPhiG (exp (-Y))`, and `i1BGtPhiG` is smooth at `0`.
 Every nonzero letter tends to `1`, and of the prefactors only the one of row 6 has a nonzero limit.
 
 * `i1BGt_top`: the expansion of the density in `Y`, by the table of row 6 with the limit letters.
@@ -29,23 +29,23 @@ namespace QED.ThreeLoopE
 /-! ### The chart parameter -/
 
 /-- The chart parameter `g` as a function of `y = w ^ (-1/2)`. -/
-noncomputable def i1BGtG (y : ℝ) : ℝ := y * (y + √(1 + y ^ 2))
+noncomputable def i1BGtPhiG (y : ℝ) : ℝ := y * (y + √(1 + y ^ 2))
 
-theorem i1BGtG_zero : i1BGtG 0 = 0 := by simp [i1BGtG]
+theorem i1BGtG_zero : i1BGtPhiG 0 = 0 := by simp [i1BGtPhiG]
 
-theorem i1BGtG_pos {y : ℝ} (hy : 0 < y) : 0 < i1BGtG y := by unfold i1BGtG; positivity
+theorem i1BGtG_pos {y : ℝ} (hy : 0 < y) : 0 < i1BGtPhiG y := by unfold i1BGtPhiG; positivity
 
-theorem i1BGtG_diff : DifferentiableAt ℝ i1BGtG 0 := by
-  unfold i1BGtG
+theorem i1BGtG_diff : DifferentiableAt ℝ i1BGtPhiG 0 := by
+  unfold i1BGtPhiG
   have : DifferentiableAt ℝ (fun y : ℝ => √(1 + y ^ 2)) 0 :=
     DifferentiableAt.sqrt (by fun_prop) (by norm_num)
   fun_prop
 
-theorem i1BG_exp_two (Y : ℝ) : i1BG (exp (2 * Y)) = i1BGtG (exp (-Y)) := by
-  rw [i1BG_exp, i1BGtG, show 1 / 2 * (2 * Y) = Y by ring]
+theorem i1BG_exp_two (Y : ℝ) : i1BG (exp (2 * Y)) = i1BGtPhiG (exp (-Y)) := by
+  rw [i1BG_exp, i1BGtPhiG, show 1 / 2 * (2 * Y) = Y by ring]
 
 /-- `log g = -Y`, up to an exponentially small error. -/
-theorem i1BGtG_log : ReparNear (fun Y => log (i1BGtG (exp (-Y)))) (.C (-1) * .X + .C 0) := by
+theorem i1BGtG_log : ReparNear (fun Y => log (i1BGtPhiG (exp (-Y)))) (.C (-1) * .X + .C 0) := by
   obtain ⟨ε, C, hε, hC, h⟩ := i1BG_log_top
   refine ⟨2 * ε, C, by positivity, hC, fun Y hY => ?_⟩
   have := h (2 * Y) (by linarith)
@@ -56,7 +56,7 @@ theorem i1BGtG_log : ReparNear (fun Y => log (i1BGtG (exp (-Y)))) (.C (-1) * .X 
 /-- A function of `g` that is differentiable at `0`. -/
 theorem i1BGt_top_fun {φ : ℝ → ℝ} {c : ℝ} (h : DifferentiableAt ℝ φ 0) (hc : φ 0 = c) :
     S2Eq (fun Y => φ (i1BG (exp (2 * Y)))) fun _ => c :=
-  h6_eq_of_diff (G := fun y => φ (i1BGtG y))
+  h6_eq_of_diff (G := fun y => φ (i1BGtPhiG y))
     (DifferentiableAt.comp (0 : ℝ) (by rwa [i1BGtG_zero]) i1BGtG_diff)
     (by simp only [i1BGtG_zero, hc]) fun Y => by rw [i1BG_exp_two]
 
@@ -76,7 +76,7 @@ theorem i1WB2SGt_diff (i : ℕ) : DifferentiableAt ℝ (fun g => i1WB2SGt g i) 0
       | exact DifferentiableAt.div (by fun_prop) (by fun_prop) (by norm_num)
 
 theorem i1BGt_rayLetters :
-    RayLetters (fun i y => i1WB2SGt (i1BGtG y) i) (fun _ => false) i1BGtRho where
+    RayLetters (fun i y => i1WB2SGt (i1BGtPhiG y) i) (fun _ => false) i1BGtRho where
   zero _ := rfl
   rho_zero := rfl
   big_zero := rfl
@@ -84,7 +84,7 @@ theorem i1BGt_rayLetters :
   small i hi _ := by
     obtain ⟨h1, h2⟩ := i1WB2SGt_diff i
     refine ⟨by simp [i1BGtRho, hi], ?_⟩
-    have := h6_diff (G := fun y => i1WB2SGt (i1BGtG y) i)
+    have := h6_diff (G := fun y => i1WB2SGt (i1BGtPhiG y) i)
       (DifferentiableAt.comp (g := fun g => i1WB2SGt g i) (0 : ℝ) (by rwa [i1BGtG_zero])
         i1BGtG_diff)
     simpa only [i1BGtG_zero, h2] using this
@@ -99,16 +99,16 @@ noncomputable def i1BGtTop (T : List I1TabTerm) (s Y : ℝ) : ℝ :=
       h6Pow (-1 * Y + 0) (c.2.2.2.2.map i1WB2GGt)).sum
 
 theorem i1BGtT_top (T : List I1TabTerm) {s : ℝ} (hs : 0 < s) :
-    S2Eq (fun Y => i1BGtT T s (exp (2 * Y))) (i1BGtTop T s) := by
+    S2Eq (fun Y => i1BGtRow T s (exp (2 * Y))) (i1BGtTop T s) := by
   have hG : ∀ v : List ℕ, ∀ r ∈ v.map i1WB2GGt, 0 ≤ r := fun v r hr => by
     obtain ⟨b, -, rfl⟩ := List.mem_map.1 hr
     exact (i1WB2GGt_nonneg b).elim (fun h => h.ge) le_of_lt
-  have h := i1BGt_rayLetters.table 0 hs (S := fun Y i => i1WB2SGt (i1BGtG (exp (-Y))) i)
-    (G := i1WB2GGt) (γ := fun Y => i1BGtG (exp (-Y)))
+  have h := i1BGt_rayLetters.table 0 hs (S := fun Y i => i1WB2SGt (i1BGtPhiG (exp (-Y))) i)
+    (G := i1WB2GGt) (γ := fun Y => i1BGtPhiG (exp (-Y)))
     (L := fun v Y => h6Pow (-1 * Y + 0) (v.map i1WB2GGt)) (fun Y i => by simp)
     (fun v => s2Eq_word_bot (by norm_num) (fun Y => i1BGtG_pos (exp_pos _)) i1BGtG_log (hG v)) T
   refine h.congr (fun Y _ => ?_) fun Y => rfl
-  rw [i1BGtT, i1BG_exp_two, zero_mul, exp_zero, one_mul]
+  rw [i1BGtRow, i1BG_exp_two, zero_mul, exp_zero, one_mul]
 
 /-- **The density for `w = exp (2 Y)`**, up to an exponentially small error. -/
 theorem i1BGt_top {s : ℝ} (hs : 0 < s) :
@@ -138,11 +138,11 @@ theorem i1BGt_top {s : ℝ} (hs : 0 < s) :
   have hg := i1BG_pos hw
   have e := i1BG_eq hw
   rw [i1BGt]
-  generalize i1BGtT i1WB2Gt1 _ _ = c1
-  generalize i1BGtT i1WB2Gt2 _ _ = c2
-  generalize i1BGtT i1WB2Gt3 _ _ = c3
-  generalize i1BGtT i1BA _ _ = c4
-  generalize i1BGtT i1WB2Gt6 _ _ = c6
+  generalize i1BGtRow i1WB2Gt1 _ _ = c1
+  generalize i1BGtRow i1WB2Gt2 _ _ = c2
+  generalize i1BGtRow i1WB2Gt3 _ _ = c3
+  generalize i1BGtRow i1BA _ _ = c4
+  generalize i1BGtRow i1WB2Gt6 _ _ = c6
   generalize i1BG (exp (2 * Y)) = g at *
   generalize i1BGtN s g = N
   rw [← e]
