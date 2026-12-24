@@ -133,10 +133,13 @@ def I1H9 (WB2 : ℝ → ℝ → ℝ) (WB3gt WB3lt : ℝ → ℝ) : Prop :=
     ∀ᵐ g ∂dlogMeasure, HasFP (fun s => i1fKLt WB2 s g) (WB3lt g)
 
 /-- **H10** (change of cut from the charts to `(p, q)`; `corr = E₁′ + C₃ + C₄′ + C₆′`, the
-diagonal `p = q` and the faces included). -/
+diagonal `p = q` and the faces included). The premise on the finite part in `p` says in particular
+that `WB2` is integrable at the diagonal; `i1f_sideB_fpable` derives it from `H1`, `H2`, `H6`,
+`H7`, `H8`. -/
 def I1H10 (WB2 : ℝ → ℝ → ℝ) (corr : ℝ) : Prop :=
-  ∀ bg bl : ℝ, HasIterFP (i1fKGt WB2) bg → HasIterFP (i1fKLt WB2) bl →
-    HasIterFP WB2 (bg + bl + corr)
+  (∀ᵐ q ∂dlogMeasure, FPable fun p => WB2 p q) →
+    ∀ bg bl : ℝ, HasIterFP (i1fKGt WB2) bg → HasIterFP (i1fKLt WB2) bl →
+      HasIterFP WB2 (bg + bl + corr)
 
 /-- **H11** (constants: the `g` integrals and the two certificates;
 `B> + B< + E₁′ + C₆′ = -63/4 ζ₅ + 6 ζ₂ζ₃`, `C₃ + C₄′ = -5/2 ζ₅ - 13/2 ζ₂ζ₃`). -/
@@ -190,18 +193,45 @@ theorem i1f_sideA {WA2 : ℝ → ℝ → ℝ} {WA3 : ℝ → ℝ} (h4 : I1H4 WA2
   simp only [i1fA2]
   linarith [hq.2]
 
-/-- Side B from `H7` to `H11`. -/
-theorem i1f_sideB {WB1 : ℝ → ℝ → ℝ → ℝ} {WB2 : ℝ → ℝ → ℝ} {WB3gt WB3lt : ℝ → ℝ}
-    {bGt bLt corr : ℝ} (h7 : I1H7 WB1) (h8 : I1H8 WB1 WB2) (h9 : I1H9 WB2 WB3gt WB3lt)
-    (h10 : I1H10 WB2 corr) (h11 : I1H11 WB3gt WB3lt bGt bLt corr) :
-    HasIterFP i1fB2 (bGt + bLt + corr) := by
-  have hg : HasIterFP (i1fKGt WB2) bGt := ⟨WB3gt, h9.1, h11.1⟩
-  have hl : HasIterFP (i1fKLt WB2) bLt := ⟨WB3lt, h9.2, h11.2.1⟩
-  refine i1f_hasIterFP_congr_ae (h10 _ _ hg hl) ?_
+/-- The table `WB2` is side B, from `H7` and `H8`. -/
+theorem i1f_sideB_eq {WB1 : ℝ → ℝ → ℝ → ℝ} {WB2 : ℝ → ℝ → ℝ} (h7 : I1H7 WB1)
+    (h8 : I1H8 WB1 WB2) : ∀ᵐ x ∂i1fDlog2, WB2 x.1 x.2 = i1fB2 x.1 x.2 := by
   filter_upwards [h7, h8] with x hx7 hx8
   refine (i1fPVFP_eq (i1f_hasPVFP_congr_ae hx8 ?_)).symm
   filter_upwards [hx7] with u hu
   exact hu.fp_eq.symm
+
+/-- The premise of `H10`: the sum of the two sides is integrable in `p` for almost every `q`, and
+side A has a finite part. -/
+theorem i1f_sideB_fpable {WB2 : ℝ → ℝ → ℝ} (h1 : I1H1) (h2 : I1H2) (h6 : I1H6)
+    (hB : ∀ᵐ x ∂i1fDlog2, WB2 x.1 x.2 = i1fB2 x.1 x.2) :
+    ∀ᵐ q ∂dlogMeasure, FPable fun p => WB2 p q := by
+  obtain ⟨_, hS, _⟩ := h6
+  have sw := (Measure.measurePreserving_swap (μ := dlogMeasure)
+    (ν := dlogMeasure)).quasiMeasurePreserving
+  have hi : Integrable (fun x : ℝ × ℝ => i1fA2 x.1 x.2 + i1fB2 x.1 x.2) i1fDlog2 :=
+    h1.1.congr h2
+  filter_upwards [hS, hi.swap.prod_right_ae, Measure.ae_ae_of_ae_prod (sw.ae hB)] with q hA hq hB
+  obtain ⟨c, P, Q, h3, -⟩ := hA.1
+  refine ⟨_, -P, -Q, ?_, rfl⟩
+  refine (hq.sub h3).congr ?_
+  filter_upwards [hB] with p hp
+  have e : logTail (-P) (-Q) p = -logTail P Q p := by
+    unfold logTail
+    split_ifs <;> simp
+  simp only [Prod.swap, Function.comp_apply, Pi.sub_apply] at hp ⊢
+  rw [hp, e, i1fA2]
+  ring
+
+/-- Side B from `H7` to `H11`. -/
+theorem i1f_sideB {WB1 : ℝ → ℝ → ℝ → ℝ} {WB2 : ℝ → ℝ → ℝ} {WB3gt WB3lt : ℝ → ℝ}
+    {bGt bLt corr : ℝ} (h7 : I1H7 WB1) (h8 : I1H8 WB1 WB2) (h9 : I1H9 WB2 WB3gt WB3lt)
+    (h10 : I1H10 WB2 corr) (h11 : I1H11 WB3gt WB3lt bGt bLt corr)
+    (hf : ∀ᵐ q ∂dlogMeasure, FPable fun p => WB2 p q) :
+    HasIterFP i1fB2 (bGt + bLt + corr) := by
+  have hg : HasIterFP (i1fKGt WB2) bGt := ⟨WB3gt, h9.1, h11.1⟩
+  have hl : HasIterFP (i1fKLt WB2) bLt := ⟨WB3lt, h9.2, h11.2.1⟩
+  exact i1f_hasIterFP_congr_ae (h10 hf _ _ hg hl) (i1f_sideB_eq h7 h8)
 
 /-- **The first set (e) master, conditionally on `I1H1` to `I1H11`.** -/
 theorem i1PInt_zero_of_hyps {WA2 : ℝ → ℝ → ℝ} {WA3 : ℝ → ℝ} {WB1 : ℝ → ℝ → ℝ → ℝ}
@@ -212,7 +242,8 @@ theorem i1PInt_zero_of_hyps {WA2 : ℝ → ℝ → ℝ} {WA3 : ℝ → ℝ} {WB1
     i1PInt 0 = setELaurentI1 0 := by
   have hint : Integrable (fun x : ℝ × ℝ => i1fA2 x.1 x.2 + i1fB2 x.1 x.2) i1fDlog2 :=
     h1.1.congr h2
-  have hs := h3 _ _ _ _ (i1f_sideA h4 h5 h6) (i1f_sideB h7 h8 h9 h10 h11) hint
+  have hs := h3 _ _ _ _ (i1f_sideA h4 h5 h6) (i1f_sideB h7 h8 h9 h10 h11
+    (i1f_sideB_fpable h1 h2 h6 (i1f_sideB_eq h7 h8))) hint
   have hJ : (∫ z in i1PositiveOrthant 4, i1J3 (i1UnitElectronSection z)) =
       21 / 2 * zeta5 + 2 * i1fZ2 * zeta3 + (11 / 4 * zeta5 + 3 / 2 * i1fZ2 * zeta3) +
         (-73 / 4 * zeta5 - 1 / 2 * i1fZ2 * zeta3) := by
