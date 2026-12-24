@@ -9,6 +9,8 @@ public import QED.ChainProof.SetELetterAlg
 public import QED.ChainProof.SetELetterRelVtx
 public import QED.ChainProof.SetELetF3jA
 public import QED.ChainProof.SetELetF3jP
+public import QED.ChainProof.SetERelWard
+public import QED.ChainProof.SetERelYP
 
 /-!
 # The algebraic statement with the values of all letters
@@ -18,15 +20,14 @@ Every letter of set (e) has a proved value; `closedVals` collects the four that 
 
 | part of the hypotheses | from |
 |---|---|
-| `Ok.rowB`, `Ok.rowG` | `RelSharpB`, `RelSharpG` (hypotheses) |
-| `Ok.rowH`, `Ok.rowJ` | proved here |
-| `Ok.jP` | `RelWardB` (hypothesis) |
+| `Ok.rowB`, `Ok.rowG` | `RelSharpB`, `RelSharpG` |
+| `Ok.rowH`, `Ok.rowJ`, `Ok.jP` | proved here |
 | `RowRel.form` | proved here, by the choice of `V₀a`, `V₀b` |
-| `RowRel.mass` | `RelMassA`, `RelMassB` (hypotheses): the parts f2a and f2b |
-| `RowRel.soft` | `RelSoftA`, `RelSoftB` (hypotheses): the parts f2a and f2b |
+| `RowRel.mass` | `RelMassA`, `RelMassB`: the parts f2a and f2b |
+| `RowRel.soft` | `RelSoftA`, `RelSoftB`: the parts f2a and f2b |
 
-`letterAlg_closed` is `LetterAlg` from these and the other relations of `SetELetterRel.lean` that
-are not proved.
+`letterAlg_closed` is `LetterAlg` for these values. Its hypotheses are the relations of the table
+and `RelHardB`, `RelHardIA`, `RelHardIB`; they are not proved here.
 -/
 
 @[expose] public section
@@ -54,11 +55,11 @@ noncomputable def closedRows : RowVals where
   mb d x y := -32 * (d - 1) * (d - 2) * massC [(1, 0), (1, 1), (0, 1)] F3b.AosG0 d x y
   mg d x y := -32 * (d - 1) * (d - 2) * massC [(1, 0), (1, 1), (0, 1)] F3g.AosG0 d x y
   mj d x y := -2 * massC [(1, 0), (1, 1)] SetEF3j.LetA.jMN d x y
-  mh d x y := -4 * cx₂ F3h.hM d x y
+  mh d x y := -4 * F3h.cx₂ F3h.hM d x y
   eb d x y := -128 * (d - 1) * (d - 2) * massC [(1, 0), (1, 1), (0, 1)] F3b.DG0 d x y
   eg d x y := -128 * (d - 1) * (d - 2) * massC [(1, 0), (1, 1), (0, 1)] F3g.DG0 d x y
   ej d x y := -512 * (d - 1) * (d - 2) * F3j.scalC d x y
-  eh d x y := 2 * cx₂ F3h.hD d x y
+  eh d x y := 2 * F3h.cx₂ F3h.hD d x y
 
 /-! ### The relations -/
 
@@ -155,7 +156,7 @@ theorem row_aux {A F M D : CPoly} (h4 : 4 < d) (h5 : d < 5) (ha : a ∈ orth (Fi
   linear_combination 2048 * ((d : ℂ) - 1) * (expSh d (x 0) : ℂ) * h1
 
 /-- **The values satisfy the conditions of `letterAlg_of_rel`.** -/
-theorem closedVals_ok (hB : RelSharpB) (hG : RelSharpG) (wB : RelWardB) :
+theorem closedVals_ok (hB : RelSharpB) (hG : RelSharpG) :
     closedVals.Ok closedRows where
   rowB d h4 h5 a ha := row_aux h4 h5 ha hB
   rowG d h4 h5 a ha := row_aux h4 h5 ha hG
@@ -180,18 +181,18 @@ theorem closedVals_ok (hB : RelSharpB) (hG : RelSharpG) (wB : RelWardB) :
     ring
   jP d h4 h5 a ha := by
     obtain ⟨n, -, n3, n4⟩ := den_ne h4 h5
-    simp only [closedVals, F3j.jValP, pRedJ, mean_two, mean_nil, Q2_wardB _ h4 h5 ha wB]
+    simp only [closedVals, F3j.jValP, pRedJ, mean_two, mean_nil, Q2_wardB _ h4 h5 ha relWardB]
     field_simp
     ring
 
 end
 
-/-- **`LetterAlg` with the proved values of all letters**, from the relations that are not
-proved. -/
+/-- **`LetterAlg` with the proved values of all letters**, from the relations of the rows and of
+the hard blocks. -/
 theorem letterAlg_closed (hB : RelSharpB) (hG : RelSharpG) (mA : RelMassA) (mB : RelMassB)
-    (sA : RelSoftA) (sB : RelSoftB) (wA : RelWardA) (wB : RelWardB) (kB : RelHardB)
-    (kIA : RelHardIA) (kIB : RelHardIB) (hY : RelYP) : LetterAlg ctDens closedVals.W :=
-  letterAlg_of_rel (closedVals_ok hB hG wB) (closedRows_rel mA mB sA sB) relVtxA relVtxB relVtxQ
-    relVtxG wA wB kB kIA kIB hY
+    (sA : RelSoftA) (sB : RelSoftB) (kB : RelHardB) (kIA : RelHardIA) (kIB : RelHardIB) :
+    LetterAlg ctDens closedVals.W :=
+  letterAlg_of_rel (closedVals_ok hB hG) (closedRows_rel mA mB sA sB) relVtxA relVtxB relVtxQ
+    relVtxG relWardA relWardB kB kIA kIB relYP
 
 end QED.ChainProof.SetECrossMaj
