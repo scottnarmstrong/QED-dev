@@ -29,7 +29,7 @@ open MeasureTheory Real Set QED.Polylog Filter Topology
 namespace QED.ThreeLoopE
 
 /-- A table of the chart `gt` as a function of `s` and `w`. -/
-noncomputable def i1BGtT (T : List I1TabTerm) (s w : ℝ) : ℝ :=
+noncomputable def i1BGtRow (T : List I1TabTerm) (s w : ℝ) : ℝ :=
   i1TabSum (i1WB2SGt (i1BG w)) i1WB2GGt T s (i1BG w)
 
 /-- The numerator of the prefactor of row 6. -/
@@ -38,12 +38,12 @@ noncomputable def i1BGtN (s g : ℝ) : ℝ :=
 
 /-- The density of side B in the chart `gt`, for `dlog s dlog w`. -/
 noncomputable def i1BGt (s w : ℝ) : ℝ :=
-  (i1BG w ^ 2 / (i1BG w + 1) ^ 2 * i1BGtT i1WB2Gt1 s w +
-    s / (s + (1 + s) * w) * i1BGtT i1WB2Gt2 s w +
-    i1BG w ^ 2 * s / ((i1BG w + 1) ^ 2 * (s + 1) * (s + (1 + s) * w)) * i1BGtT i1WB2Gt3 s w +
-    s / (w * (1 + s)) * (s / (s + (1 + s) * w)) * i1BGtT i1BA s w +
+  (i1BG w ^ 2 / (i1BG w + 1) ^ 2 * i1BGtRow i1WB2Gt1 s w +
+    s / (s + (1 + s) * w) * i1BGtRow i1WB2Gt2 s w +
+    i1BG w ^ 2 * s / ((i1BG w + 1) ^ 2 * (s + 1) * (s + (1 + s) * w)) * i1BGtRow i1WB2Gt3 s w +
+    s / (w * (1 + s)) * (s / (s + (1 + s) * w)) * i1BGtRow i1BA s w +
     i1BGtN s (i1BG w) / (i1BG w ^ 2 * (i1BG w + 1) ^ 2 * (s + 1) * (s + (1 + s) * w)) *
-      i1BGtT i1WB2Gt6 s w) / 4
+      i1BGtRow i1WB2Gt6 s w) / 4
 
 /-- Row 5 plus `48` times row 6. -/
 def i1BGtR5 : List I1TabTerm := i1WB2Gt5 ++ i1WB2Gt6.map fun c => (48 * c.1, c.2)
@@ -84,7 +84,7 @@ theorem i1BGt_eq {s w : ℝ} (hs : 0 < s) (hw : 0 < w) :
   have h := i1TabWB2_gt hs hg
   have h5 := i1BGt_row5 (i1WB2SGt (i1BG w)) i1WB2GGt s (i1BG w)
   have hA := i1BA_sum (i1WB2SGt (i1BG w)) i1WB2GGt s (i1BG w)
-  simp only [i1BGt, i1BGtT, i1BGtN]
+  simp only [i1BGt, i1BGtRow, i1BGtN]
   generalize i1BG w = g at *
   subst e
   rw [show s + (1 + s) * ((2 * g + 1) / g ^ 2) = (1 + g) ^ 2 * (1 + s) / g ^ 2 - 1 by
