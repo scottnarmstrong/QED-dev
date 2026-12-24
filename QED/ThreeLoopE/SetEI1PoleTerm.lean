@@ -130,6 +130,38 @@ theorem chart_beta (hG : 0 < D + k) (hk : 0 < k) (t : ℝ) :
       (t + 1) * (h + (D + k)) * (t * h + (h + D)) / (k * (D + k)) := by
   simp [i1J3Beta, i1UChart]; field_simp; ring
 
+/-- The coefficient of the weight-one terms of row `0` in the chart. -/
+theorem chart_d0 (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu : 0 < u) {t : ℝ}
+    (ht : 0 < t) : t * (1 + t) ^ 2 * i1J3D (i1UChart (h / (D + k)) ((h + D) / k) t u) 0 =
+      (t * (h + (D + k)) + (h + D)) * (t * (h + u * (D + k)) + (h + (D + k) + u * (D + k))) *
+        (D + k) ^ 2 / (2 * t * (t * h + (h + D)) * (t * (h + u * (D + k)) + (h + (D + k))) *
+          (h + (D + k)) * (h + u * (D + k))) := by
+  let y := i1UChart (h / (D + k)) ((h + D) / k) t u
+  rw [show i1J3D y 0 = (y 3 + y 4) * (i1J3Alpha y + y 2 * y 3) /
+    (2 * y 3 ^ 2 * (y 0 + y 1 + y 2) * i1J3Alpha y * i1J3Beta y) from rfl, chart_alpha hG,
+    chart_beta hG hk]
+  have e : y 0 + y 1 + y 2 = (t * (h + u * (D + k)) + (h + (D + k))) / (D + k) := by
+    simp [y, i1UChart]; field_simp; ring
+  rw [e]
+  simp only [y, i1UChart, Matrix.cons_val]
+  field_simp
+  ring
+
+/-- The coefficient of the weight-one terms of row `3` in the chart. -/
+theorem chart_d3 (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu : 0 < u) {t : ℝ}
+    (ht : 0 < t) : t * (1 + t) ^ 2 * i1J3D (i1UChart (h / (D + k)) ((h + D) / k) t u) 3 =
+      t * (D + k) ^ 4 / (2 * (t * h + (h + D)) * (t * (h + u * (D + k)) + (h + (D + k))) *
+        (h + (D + k)) ^ 2) := by
+  let y := i1UChart (h / (D + k)) ((h + D) / k) t u
+  rw [show i1J3D y 3 = (y 2 + y 3 + y 4) / (2 * (y 0 + y 1 + y 2) * (y 1 + y 2 + y 3) ^ 2 *
+    i1J3Beta y) from rfl, chart_beta hG hk]
+  have e : y 0 + y 1 + y 2 = (t * (h + u * (D + k)) + (h + (D + k))) / (D + k) := by
+    simp [y, i1UChart]; field_simp; ring
+  rw [e]
+  simp only [y, i1UChart, Matrix.cons_val]
+  field_simp
+  ring
+
 theorem rPf_eq (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hD : D ≠ 0) (hu : 0 < u)
     {t : ℝ} (ht : 0 < t) : let y := i1UChart (h / (D + k)) ((h + D) / k) t u
     t * (1 + t) ^ 2 * (y 2 * (i1J3Alpha y + i1J3Beta y) / (2 * (i1J3Alpha y * i1J3Beta y) ^ 2)) =
