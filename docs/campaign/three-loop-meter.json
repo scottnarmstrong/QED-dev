@@ -1,6 +1,6 @@
 {
  "unit": "worker-sessions (one bounded worker run, typically 500-1500 Lean lines)",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "items": [
   {
    "set": "a",
@@ -144,10 +144,10 @@
   },
   {
    "set": "d",
-   "item": "model link for set (d): fixed-regulator link, photon limit, dimension-4 merged integral and DR limit proved; open: heavy-loop decay of Ainf, domination and identification of the merged integral (D9), final assembly; range is the earlier (d) 27-46, not re-estimated (sessions spent are counted in the set (e) and total link row)",
-   "spent": 0,
-   "lo": 27,
-   "hi": 46
+   "item": "model link for set (d): complete and audited (2026-12-24, QED/ChainProof/SetDHeadline.lean); open: author approval, sealing and the seal checks (earlier link sessions are counted in the set (e) and total link row)",
+   "spent": 4,
+   "lo": 1,
+   "hi": 2
   },
   {
    "set": "e",

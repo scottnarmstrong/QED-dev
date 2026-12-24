@@ -938,7 +938,9 @@
             "QED/Frozen/ThreeLoop/A1SixSetDBounds.lean",
             "QED/ThreeLoopD/SetDMastersD8PhysicalCombination.lean",
             "QED/ChainProof/SetDFixedLink.lean",
-            "QED/ChainProof/SetDModelFinal.lean"
+            "QED/ChainProof/SetDModelFinal.lean",
+            "QED/ChainProof/SetDHeadline.lean",
+            "docs/campaign/HD6-AUDIT.md"
           ]
         },
         {
