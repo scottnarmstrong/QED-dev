@@ -444,6 +444,11 @@ theorem mwordAt_of_nonneg (ha : 0 < a) (hw : ∀ r ∈ w, 0 ≤ r) : mwordAt a w
   exact tendsto_nhds_unique (mword_left ha (fun r hr => Or.inl (hw r hr)) hd)
     (((mword_continuousOn hw).continuousAt (Ioi_mem_nhds ha)).tendsto.mono_left nhdsWithin_le_nhds)
 
+/-- The expansion at the base point, for letters that do not vanish on `(0, a)`. -/
+theorem mword_reg_zero_any (ha : 0 < a) (hw : ∀ r ∈ w, 0 ≤ r ∨ r ≤ -a) :
+    MwordReg (𝓝[>] 0) (mword w) (if w = [] then 1 else 0) :=
+  mwordK_reg_zero ha fun r hr => mwordGood_real (hw r hr)
+
 /-! ### Continuation through a root -/
 
 /-- `R` continues the words with letters in `P` to `(0, ∞)`: the derivative rule holds outside
