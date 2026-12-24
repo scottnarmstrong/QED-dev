@@ -276,13 +276,15 @@ theorem ExpOne.of_deriv {F f : ℝ → ℝ} {P Q : ℝ[X]} {C : ℝ} (hC : 0 ≤
   convert this using 2
   ring
 
+theorem mwordReg_poly_log_one_add (r : ℝ[X]) :
+    MwordReg atTop (fun g => r.eval (log (1 + g))) (r.eval 0) := by
+  induction r using Polynomial.induction_on' with
+  | add r s hr hs => simpa using hr.add hs
+  | monomial n a => simpa using (mwordReg_log_one_add.pow n).const_mul a
+
 /-- The constant term of the first polynomial is the regularized value. -/
 theorem ExpOne.coeff_zero {w : List Letter4} {p q : ℝ[X]} (h : ExpOne (hpl4 w) p q) :
     p.eval 0 = hpl4Reg w := by
-  have hp (r : ℝ[X]) : MwordReg atTop (fun g => r.eval (log (1 + g))) (r.eval 0) := by
-    induction r using Polynomial.induction_on' with
-    | add r s hr hs => simpa using hr.add hs
-    | monomial n a => simpa using (mwordReg_log_one_add.pow n).const_mul a
   obtain ⟨C, hC, h⟩ := h
   have hu : MwordReg atTop (fun g : ℝ => (1 + g)⁻¹) 0 := by
     refine ⟨0, Polynomial.coeff_zero 0, fun n => ?_⟩
@@ -304,7 +306,7 @@ theorem ExpOne.coeff_zero {w : List Letter4} {p q : ℝ[X]} (h : ExpOne (hpl4 w)
     refine h1.trans (mul_le_mul_of_nonneg_left ?_ hC)
     rw [inv_rpow (by positivity), ← rpow_neg (by positivity)]
     exact rpow_le_rpow_of_nonpos hx0 (by linarith) (by norm_num)
-  have h1 := he.add ((hp p).add ((hp q).mul hu))
+  have h1 := he.add ((mwordReg_poly_log_one_add p).add ((mwordReg_poly_log_one_add q).mul hu))
   simp only [zero_add, mul_zero, add_zero, sub_add_cancel] at h1
   exact h1.unique_atTop (hpl4Reg_spec w)
 
