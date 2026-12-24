@@ -1,0 +1,21 @@
+  term Xa times 0, 2, -1: found found found
+  term Aa times 0, 2, -1: found found found
+  term Ba times 0, 2, -1: found found found
+a2a nu [1, 1, 2, 2, 2] scale 4 monomials 220
+smallest order of a non-flat monomial: 0
+  |d-4| <= 1/10 : delta = 4/35 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 1/8 : delta = 3/28 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 1/5 : delta = 3/35 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 1/4 : delta = 1/14 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 3/10 : delta = 2/35 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 1/3 : delta = 1/21 at [-2, -2, -1, -1, -1] kappa -4
+   (1, 0, 1, 1, 0) [Xa:2 Ba:2] | orders>0: Aa
+   (0, 1, 0, 1, 1) [Xa:2 Aa:2] | orders>0: Ba
+   atom exponent +1 monomial of order 0 on some ray : found 26 of 26
+   atom exponent +1 monomial of order > 0 on all rays : found 6 of 14
+   coefficient +1 monomial of order 0 on some ray : found 30 of 30
+   coefficient +1 monomial of order > 0 on all rays : found 0 of 10
+   left out monomial of order 0 on some ray : found 25 of 25
+   left out monomial of order > 0 on all rays : found 0 of 15
+   sign monomial of order 0 on some ray : found 24 of 24
+   sign monomial of order > 0 on all rays : found 0 of 16

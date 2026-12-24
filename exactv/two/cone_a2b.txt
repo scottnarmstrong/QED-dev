@@ -1,0 +1,23 @@
+a2b rays 22 cones 57 | exported ray tables differing from recomputed: 0 | (a)-(d) violations: {} [] 0 s
+  facets verified and cones pointed True every listed ray on >= n-1 facets True | facets 123 cover problems 0 [] 0 s
+  simplicial cones among the cones 41 | simplices 79 zero det 0 dets {1: 60, 2: 14, 4: 5} verified True facets 158 cover problems 0 max per cone 3 0 s
+  group lists: different 6 sizes of groups {1: 42, 3: 59, 4: 18, 6: 4, 7: 12}
+a2b a2b.json cones 57 coneOK fails 0 simplices 79 bad simplex lists 0 group lists 6 bytes 3301
+   controls: two groups merged, rejected 39 / 45 ; largest group split, rejected 57 / 57
+f3a2b
+  cone removed: cover 40/40
+  cone doubled: cover 40/40
+  ray +-1 in one entry: exported ray table 40/40
+  ray +-1: cover or facets 33/40
+  ray +-1: (a)-(d) with recomputed tables, old classes 39/40
+  one ray of one cone exchanged: cover 40/40
+  one ray of one cone exchanged: (a)-(d) 37/40
+  polynomial replaced: tables 10/10
+  polynomial replaced: (a) alone 10/10
+  polynomial replaced: (a)-(d) 10/10
+  polynomial monomial added: tables 10/10
+  polynomial monomial added: (a) alone 8/10
+  polynomial monomial added: (a)-(d) 10/10
+  polynomial monomial dropped: tables 5/5
+  polynomial monomial dropped: (a) alone 2/5
+  polynomial monomial dropped: (a)-(d) 4/5

@@ -7,3 +7,4 @@ __pycache__/
 /residual/eng*
 exactv/ident/*.pkl
 __pycache__/
+exactv/two/trace/sym2

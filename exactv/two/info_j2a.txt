@@ -1,0 +1,22 @@
+j2a nu [1, 1, 2, 2, 2] scale 2 monomials 358
+smallest order of a non-flat monomial: 0
+  |d-4| <= 1/10 : delta = 7/110 at [-4, -2, -2, -2, -1] kappa -6
+  |d-4| <= 1/8 : delta = 5/88 at [-4, -2, -2, -2, -1] kappa -6
+  |d-4| <= 1/5 : delta = 2/55 at [-4, -2, -2, -2, -1] kappa -6
+  |d-4| <= 1/4 : delta = 1/44 at [-4, -2, -2, -2, -1] kappa -6
+  |d-4| <= 3/10 : delta = 1/110 at [-4, -2, -2, -2, -1] kappa -6
+  |d-4| <= 1/3 : delta = 0 at [-4, -2, -2, -2, -1] kappa -6
+   (-2, -4, -1, -2, -2) [C:2 DC:2] | orders>0: 
+   (-2, 0, -1, -1, 0) [E:2 DE:2] | orders>0: ['A', 'CA']
+   (0, 1, 0, 0, 1) [B:1 PB:1 EB:0] | orders>0: ['1', 'D', 'C', 'DC'] ['A', 'CA'] ['P', 'PA'] ['E', 'DE']
+   (0, -2, 0, -1, -1) [C:2 DC:2] | orders>0: ['B', 'EB']
+   (0, 0, 0, -1, 0) [P:11] | orders>0: ['A', 'CA'] ['B', 'EB'] PA PB
+   (1, 1, 1, 0, 1) [1:11 D:0] [P:11] | orders>0: ['A', 'PA', 'CA'] ['B', 'PB', 'EB'] ['C', 'DC'] ['E', 'DE']
+   (1, 0, 1, 0, 0) [A:1 PA:1 CA:0] | orders>0: ['1', 'D', 'E', 'DE'] ['B', 'EB'] ['P', 'PB'] ['C', 'DC']
+   (-2, 0, -1, 0, 0) [1:14 D:7 C:14 DC:7] [A:1 CA:1] | orders>0: ['E', 'DE']
+   (-2, -2, -1, -1, -1) [1:5 D:5] [C:2 DC:2] [E:2 DE:2] | orders>0: 
+   (0, -2, 0, 0, -1) [1:14 D:7 E:14 DE:7] [B:1 EB:1] | orders>0: ['C', 'DC']
+   (1, 1, 1, 1, 1) [1:11 P:11 D:0] [A:1 PA:1 C:0 CA:0 DC:0] [B:1 PB:1 E:0 EB:0 DE:0] | orders>0: 
+   (1, 0, 1, 1, 0) [1:4 B:4 D:0 E:1 EB:1 DE:0] [P:1 PB:1] | orders>0: ['A', 'PA', 'CA'] ['C', 'DC']
+   (-4, -2, -2, -2, -1) [E:2 DE:2] | orders>0: 
+   (0, 1, 0, 1, 1) [1:4 A:4 D:0 C:1 CA:1 DC:0] [P:1 PA:1] | orders>0: ['B', 'PB', 'EB'] ['E', 'DE']

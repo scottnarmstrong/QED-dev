@@ -1,0 +1,13 @@
+y2a nu [1, 1, 1, 1, 1] scale 1 monomials 30
+smallest order of a non-flat monomial: 0
+  |d-4| <= 1/10 : delta = 4/35 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 1/8 : delta = 3/28 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 1/5 : delta = 3/35 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 1/4 : delta = 1/14 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 3/10 : delta = 2/35 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 1/3 : delta = 1/21 at [-2, -2, -1, -1, -1] kappa -4
+   (1, 1, 1, 1, 1) [1:7 P:7] [A:2 PA:2] [B:2 PB:2] | orders>0: 
+   (1, 0, 1, 0, 0) [A:2 PA:2] | orders>0: 1 B ['P', 'PB']
+   (1, 0, 1, 1, 0) [1:2 B:2] [P:2 PB:2] | orders>0: ['A', 'PA']
+   (0, 1, 0, 0, 1) [B:2 PB:2] | orders>0: 1 A ['P', 'PA']
+   (0, 1, 0, 1, 1) [1:2 A:2] [P:2 PA:2] | orders>0: ['B', 'PB']

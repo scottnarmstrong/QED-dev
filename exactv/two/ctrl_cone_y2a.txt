@@ -1,0 +1,17 @@
+f3y2a
+  cone removed: cover 40/40
+  cone doubled: cover 40/40
+  ray +-1 in one entry: exported ray table 40/40
+  ray +-1: cover or facets 34/40
+  ray +-1: (a)-(d) with recomputed tables, old classes 38/40
+  one ray of one cone exchanged: cover 40/40
+  one ray of one cone exchanged: (a)-(d) 38/40
+  polynomial replaced: tables 14/14
+  polynomial replaced: (a) alone 13/14
+  polynomial replaced: (a)-(d) 14/14
+  polynomial monomial added: tables 14/14
+  polynomial monomial added: (a) alone 9/14
+  polynomial monomial added: (a)-(d) 11/14
+  polynomial monomial dropped: tables 9/9
+  polynomial monomial dropped: (a) alone 5/9
+  polynomial monomial dropped: (a)-(d) 8/9

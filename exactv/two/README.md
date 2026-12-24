@@ -1,0 +1,3 @@
+Data for Theorem R in the format of SetEThmRDefs: j2 of f2a (j2a.json), y2 of f2a (y2a.json), glued a2 (a2.json), and its two parts (a2a.json, a2b.json). cones_*.json as in ../cones. Report: docs/campaign/SETE-V-EXACT.md on hd6-local, section "Two-loop pieces".
+Run from this folder with python-flint, QED_ROOT=<checkout with origin/he6>: ../at/check.py FILE; src/ident.py j2|y2 ctrl; src/ident_a2.py a2|a2a|a2b ctrl; src/bare.py j2|y2; src/cone.py NAME; src/coneok.py NAME; src/vctrl.py FILE N.
+Compile the trace program first: cd trace; c++ -O2 -std=c++17 -o sym2 sym2.cpp. inp/m3/densities.txt is a copy from he6-scheme-notes (f3b0b1e3).

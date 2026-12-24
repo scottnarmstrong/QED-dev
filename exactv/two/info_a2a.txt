@@ -1,0 +1,10 @@
+a2a nu [1, 1, 2, 2, 2] scale 4 monomials 220
+smallest order of a non-flat monomial: 0
+  |d-4| <= 1/10 : delta = 4/35 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 1/8 : delta = 3/28 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 1/5 : delta = 3/35 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 1/4 : delta = 1/14 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 3/10 : delta = 2/35 at [-2, -2, -1, -1, -1] kappa -4
+  |d-4| <= 1/3 : delta = 1/21 at [-2, -2, -1, -1, -1] kappa -4
+   (1, 0, 1, 1, 0) [Xa:2 Ba:2] | orders>0: Aa
+   (0, 1, 0, 1, 1) [Xa:2 Aa:2] | orders>0: Ba

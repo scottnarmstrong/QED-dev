@@ -1,0 +1,7 @@
+a2a : JSON = 4 * density, d a variable, all 3 terms: EQUAL
+  controls found: {'coefficient +1': '20/20', 'sign': '20/20', 'left out': '20/20', 'atom power +1': '20/20', 'times (d-3)': '20/20'}
+  labels: own 105 Lean 97 Lean labels with another coefficient: 0 | the other own labels at d=4 = ct Rem list: True 8 | own labels not in Lean that vanish at d=4: []
+  lines (k0,k1,p,m^2): [(1, 0, 0, 0), (0, 1, 0, 0), (1, 0, 1, 1), (1, 1, 1, 1), (0, 1, 1, 1)]
+  U and F of the lines: True True
+  N(d) * term Xa = 1 * scale * Gaussian mean of (Lean target + scaleless labels), parent (1, 1, 2, 2, 2)
+PYTHONPATH=../site timeout 170 python3 src/ident_a2.py $x ctrl  5.23s user 0.12s system 99% cpu 5.391 total
