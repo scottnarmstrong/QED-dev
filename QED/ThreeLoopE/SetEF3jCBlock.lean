@@ -297,7 +297,8 @@ theorem deriv_wt {x : Fin 2 → ℝ} (ha : 0 < a) (hb : 0 < b) (hx : x ∈ orth 
   have eb : b * xF b (x 1) = x 1 * (1 - x 1 * uF b (x 1)) := by unfold xF uF; field_simp; ring
   fin_cases k
   · have h := (hasDerivAt_symW (S := fun t => sym a b t (x 1)) (d / 2) hS
-      ((((hasDerivAt_id' (x 0)).const_add a).mul_const (b + x 1)).add_const (b * x 1))).fun_mul (hasDerivAt_phi_p ha hb h0 h1).fun_neg.exp
+      ((((hasDerivAt_id' (x 0)).const_add a).mul_const (b + x 1)).add_const (b * x 1))).fun_mul
+        (hasDerivAt_phi_p ha hb h0 h1).fun_neg.exp
     simp only [wt, Fin.zero_eta, Function.update_self, ne_eq, one_ne_zero, not_false_eq_true,
       Function.update_of_ne]
     refine h.congr_deriv ?_
