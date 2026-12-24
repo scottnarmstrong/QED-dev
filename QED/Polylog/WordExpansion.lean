@@ -278,6 +278,23 @@ theorem restrict (hf : WexpMem M f) : WexpE fun X => f X 0 := by
   | add _ _ h1 h2 => exact h1.add h2
   | congr _ hfg h1 => simpa only [hfg _ 0 le_rfl] using h1
 
+/-- Functions of `y` alone. -/
+theorem right_var (h0 : 0 ∈ M) (hh : WexpE h) {ς : ℝ} (hς : ς = 1 ∨ ς = -1) :
+    WexpMem M fun _ Y => h (ς * Y) := by
+  obtain ⟨P, Q, ⟨e, he, h1⟩, e', he', h2⟩ := hh.expansion
+  obtain ⟨R, ε, hε, C, hR⟩ : ∃ (R : Polynomial ℝ) (ε : ℝ), 0 < ε ∧ ∃ C : ℝ, ∀ Y, 0 ≤ Y →
+      |h (ς * Y) - R.eval (ς * Y)| ≤ C * exp (-ε * Y) := by
+    rcases hς with rfl | rfl
+    · obtain ⟨C, _, h2⟩ := h2 _ (half_pos he') (half_lt_self he')
+      exact ⟨Q, _, half_pos he', C, fun Y _ => by simpa using h2 (1 * Y) 0 le_rfl⟩
+    · obtain ⟨C, _, h1⟩ := h1 _ (half_pos he) (half_lt_self he)
+      exact ⟨P, _, half_pos he, C, fun Y _ => by simpa using h1 (-1 * Y) 0 le_rfl⟩
+  have hc : Continuous h := WexpFam.cont hh 0 le_rfl
+  have hR' := R.continuous
+  refine ((poly_right h0 R 0 ς).add (small (neg_lt_zero.2 hε) (.of_poly (.mono 0
+    (fun Y => h (ς * Y) - R.eval (ς * Y)) (Continuous.measurable (by fun_prop)) C hR)))).congr
+    fun X Y _ => by ring
+
 end WexpMem
 
 /-! ### Letters and words -/
