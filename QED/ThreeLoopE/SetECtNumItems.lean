@@ -210,7 +210,8 @@ private theorem ctPauli_point (h9 : v 9 = sdUnitRestMomentum) (w : List (ℕ × 
   simp only [prodL_append, prodL_cons, prodL_nil, h23, mat_spin v h9, Matrix.mul_one, hl]
   generalize sdRestSpinSum = H
   simp only [Fin.sum_univ_three, Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_smul,
-    ← smul_sub, smul_eq_mul, Matrix.trace_neg, neg_mul, mul_neg, Matrix.mul_assoc, Finset.sum_neg_distrib, Finset.mul_sum, mul_add,
+    ← smul_sub, smul_eq_mul, Matrix.trace_neg, neg_mul, mul_neg, Matrix.mul_assoc,
+      Finset.sum_neg_distrib, Finset.mul_sum, mul_add,
     Finset.sum_add_distrib]
   simp only [Fin.sum_univ_four]
   ring
@@ -382,7 +383,8 @@ theorem ctTrace_eq_items (h9 : v 9 = sdUnitRestMomentum) (hL : L ≤ 3) {ph : Li
         ∑ μ, sdTraceMetricSign μ * (ctF v D w (ctSig r μ 0) +
           18 * (prodL v (ctSig r μ 0) ([19, 23, 19] ++ w.map fun p : ℕ × ℤ => p.1)).trace) := by
     rw [ctVal_sum v D (23 :: ph) _ fun x hx =>
-      (List.mem_append.1 hx).elim (ctItems_ms 9 _ w x) fun h => by rw [List.mem_singleton.1 h], (hph _).1]
+      (List.mem_append.1 hx).elim (ctItems_ms 9 _ w x)
+        fun h => by rw [List.mem_singleton.1 h], (hph _).1]
     refine Finset.sum_congr rfl fun r _ => ?_
     congr 1
     refine Finset.sum_congr rfl fun μ _ => ?_

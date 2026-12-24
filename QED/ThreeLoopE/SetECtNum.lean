@@ -19,8 +19,8 @@ import Mathlib.Tactic.LinearCombination
 
 For the 71 counterterm graphs of `QED.ChainProof.SetEEnum`, the soft Pauli traces of
 `QED/ThreeLoopE/SetECtNumDefs.lean`, summed over each class, are combinations of the targets of the
-pieces `f1aV0p`, `f1aV1p`, `f1aV2p`, `f2aV0p`, `f2aV1p`, `f2bV0p`, `f2bV1p` at `d = 4`. The target of a
-piece is completed by the scaleless terms that the certificate drops (`ctF1aV0Rem`, …); each of
+pieces `f1aV0p`, `f1aV1p`, `f1aV2p`, `f2aV0p`, `f2aV1p`, `f2bV0p`, `f2bV1p` at
+`d = 4`. The target of a piece is completed by the scaleless terms that the certificate drops (`ctF1aV0Rem`, …); each of
 their labels lies in a declared zero sector (`ctF1aV0Rem_scaleless`, …). The factor `48` is the
 one of the ten three-loop families.
 

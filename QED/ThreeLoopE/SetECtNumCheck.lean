@@ -7,6 +7,7 @@ module
 
 public import QED.ThreeLoopE.SetECtNumItems
 public import QED.ThreeLoopE.SetETraceCheckKin
+public import QED.ThreeLoopE.SetECtNumPoint
 public import QED.ThreeLoopE.SetETraceLabels
 public import QED.Algebra.IBPCertPoly
 import Mathlib.Tactic.FinCases
@@ -17,7 +18,7 @@ import Mathlib.Tactic.LinearCombination
 # The kernel check of a counterterm piece
 
 A piece is a list of lines. Its items are grouped by their denominators, and for every group the
-trace is a claimed polynomial in the denominators, checked by `Check.checkT` of
+trace is a claimed polynomial in the denominators, checked by `Check.ctCheckT` of
 `QED/ThreeLoopE/SetETraceCheckDefs.lean`. The resulting Laurent polynomial is compared with the
 certificate target and the omitted scaleless terms, label by label (`ctFinal`).
 
@@ -218,7 +219,7 @@ abbrev CtClaim := List ℕ × List (List ℕ × ℤ)
 theorem ctItems_sound {fam : Fin 10} {K : Kin} (hK : K.ok fam = true) (k₁ k₂ : Fin 4 → ℂ)
     (u : List ℕ) (hu : ∀ e (h : e < 9), e ∈ u → seTraceDen fam k₁ k₂ 0 ⟨e, h⟩ ≠ 0)
     (l : List CtItem) (cs : List CtClaim) (hpre : ctPre u l cs = true)
-    (hc : ∀ c ∈ cs, checkT K (ctRun (ctSel c.1 l)) c.2 = true) :
+    (hc : ∀ c ∈ cs, ctCheckT K (ctRun (ctSel c.1 l)) c.2 = true) :
     (l.map (ctVal (letterV fam k₁ k₂ 0) (ctD (seTraceDen fam k₁ k₂ 0)))).sum =
       LinComb.eval (seTraceEvalLabel (seTraceDen fam k₁ k₂ 0)) 4 (ctTerms cs) := by
   set D := seTraceDen fam k₁ k₂ 0
@@ -229,7 +230,7 @@ theorem ctItems_sound {fam : Fin 10} {K : Kin} (hK : K.ok fam = true) (k₁ k₂
   have key : ∀ c ∈ cs, ((ctSel c.1 l).map (ctVal v (ctD D))).sum =
       LinComb.eval (seTraceEvalLabel D) 4 (c.2.map fun t => (ctLab c.1 t.1, [t.2])) := by
     intro c hcs
-    obtain ⟨hcl, hs⟩ := checkT_sound K _ _ (hc c hcs)
+    obtain ⟨hcl, hs⟩ := ctCheckT_sound K _ _ (hc c hcs)
     have h1 := hs D
     have hl : ∀ x ∈ ctSel c.1 l, ctOk x = true := fun x hx => hok x (List.mem_of_mem_filter hx)
     rw [Kin.trace_den fam k₁ k₂ 0 hK (fun _ => 0) _ hcl, ctRun_trace _ _ hl] at h1
