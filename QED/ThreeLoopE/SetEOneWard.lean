@@ -517,7 +517,8 @@ theorem val_comb {T : Table} (S : Block T) {basis : List CPoly} {vals : List ℝ
         IntegrableOn (fun x => ((List.zipWith CPoly.mul coef basis).map fun P =>
           P.eval (S.pt x)).sum * S.w x) (orth (Fin T.n)) ∧
         ∫ x in orth (Fin T.n), ((List.zipWith CPoly.mul coef basis).map fun P =>
-          P.eval (S.pt x)).sum * S.w x = (List.zipWith (fun q v => q.eval c * v) coef vals).sum := by
+          P.eval (S.pt x)).sum * S.w x = (List.zipWith (fun q v => q.eval c * v) coef vals).sum :=
+            by
       intro coef
       induction coef with
       | nil => intro _ _ _ _; simp

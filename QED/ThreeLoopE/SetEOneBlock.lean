@@ -67,7 +67,8 @@ def sharpTab (n : ℕ) : Table where
     | 0 => []
     | 1 => []
     | 2 => [(madd (var (k + 3)) [0, 0, 1], -1)]
-    | j + 3 => (if j = k then [(var (k + 3), 1)] else []) ++ [(madd (var (k + 3)) (var (j + 3)), -1)]
+    | j + 3 => (if j = k then [(var (k + 3), 1)] else []) ++ [(madd (var (k + 3)) (var (j + 3)),
+      -1)]
   dlog k := [(madd (var (k + 3)) [1], -1)]
   rels := [([], -1) :: ((List.range n).map (fun i => (var (n - 1 - i + 3), 1)) ++
     [([0, 1, 1], 1)])]
@@ -340,7 +341,8 @@ theorem integrableOn_sharp (hn : 0 < n) (hd : n < d / 2) (hb : 0 < b) (P : CPoly
       simp only [sharpAt]
       rw [abs_of_pos (by positivity)]
       exact inv_anti₀ hb (by
-        unfold vol; linarith [Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => (mem_orth.1 hx i).le])
+        unfold vol; linarith [Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => (mem_orth.1 hx
+          i).le])
     · refine ⟨(continuous_line j).continuousOn.div continuous_vol.continuousOn
         fun x hx => (vol_pos hb hx).ne', 1, fun x hx => ?_⟩
       have := vol_pos hb hx
@@ -389,7 +391,8 @@ theorem hasDerivAt_massW (hb : 0 < b) {x : Fin n → ℝ} (hx : x ∈ orth (Fin 
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun j _ => by push_cast; ring
-  simp only [massTab, CPoly.eval_cons, eval_append, eval_map_range, eval_flatMap_range, Mono.eval_madd,
+  simp only [massTab, CPoly.eval_cons, eval_append, eval_map_range, eval_flatMap_range,
+    Mono.eval_madd,
     eval_var, massAt, line_fin, Mono.eval, massW, Function.update_eq_self, rpow_sub_one hV.ne',
     pow_zero, pow_one, one_mul, mul_one, e1, e2]
   field_simp
@@ -400,7 +403,8 @@ theorem massTab_rels (hb : 0 < b) {x : Fin n → ℝ} (hx : x ∈ orth (Fin n)) 
     ∀ r ∈ (massTab n).rels, (r.eval fun j => massAt d b j x) = 0 := fun r hr => by
   have hV := vol_pos hb hx
   obtain rfl := List.mem_singleton.1 hr
-  simp only [CPoly.eval_cons, eval_map_range, Mono.eval_madd, eval_var, massAt, Mono.eval, pow_zero, pow_one,
+  simp only [CPoly.eval_cons, eval_map_range, Mono.eval_madd, eval_var, massAt, Mono.eval,
+    pow_zero, pow_one,
     one_mul, mul_one, Int.cast_one, ← Finset.sum_mul, sum_line_reflect, eval_append, CPoly.eval_nil]
   field_simp
   unfold vol
@@ -441,7 +445,8 @@ theorem sharpTab_rels (hb : 0 < b) {x : Fin n → ℝ} (hx : x ∈ orth (Fin n))
     ∀ r ∈ (sharpTab n).rels, (r.eval fun j => sharpAt d b j x) = 0 := fun r hr => by
   have hV := vol_pos hb hx
   obtain rfl := List.mem_singleton.1 hr
-  simp only [CPoly.eval_cons, eval_map_range, eval_var, sharpAt, Mono.eval, pow_zero, pow_one, one_mul,
+  simp only [CPoly.eval_cons, eval_map_range, eval_var, sharpAt, Mono.eval, pow_zero, pow_one,
+    one_mul,
     mul_one, Int.cast_one, ← Finset.sum_div, sum_line_reflect, eval_append, CPoly.eval_nil]
   field_simp
   unfold vol
