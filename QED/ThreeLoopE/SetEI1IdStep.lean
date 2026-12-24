@@ -73,7 +73,8 @@ theorem idU_step (hT : T.ok = true) (hG : Gaps.ok T G = true)
 noncomputable def idLowP (At : Table) (n : ℕ) : ℕ → ℕ → Bool
   | 0, p => Nat.beq p 0
   | f + 1, p => cond (Nat.beq p 0) true
-      (cond ((dec 5 (At.code (p % 4096))).all fun i => Nat.blt i n) (idLowP At n f (p / 4096)) false)
+      (cond ((dec 5 (At.code (p % 4096))).all fun i => Nat.blt i n)
+        (idLowP At n f (p / 4096)) false)
 
 /-- All words of a sum of products have letters below `n` only. -/
 noncomputable def idLowS (At : Table) (n : ℕ) : Sum → Bool
