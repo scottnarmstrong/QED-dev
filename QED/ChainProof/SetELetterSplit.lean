@@ -18,6 +18,7 @@ import Mathlib.Data.List.GetD
 * `letterEq_split`: a term `T` that is a function of `d` times a letter of a data set, a split that
   passes the check, and the values of its blocks give `LetterEq T L`. The blocks are arbitrary, and
   so is the number of summands of the split.
+* `letterEq_split_valid`: the same for `Split.Valid`, without `Split.check`.
 * `cstSum`: the constant pieces of the exponent, when a piece is a sum of photon parameters.
 * `LetterEq.congr`: only the values at positive parameters matter.
 * `letterEq_vtx_of`: `letterEq_vtx` for a term `T` that is a constant times a letter of a data set.
@@ -76,6 +77,53 @@ theorem cstSum_eq {C : Split} {D : ThmR.Data} {X : ThmR.Term} {ks : List ℕ}
   refine congrArg _ (List.map_congr_left fun k hk => ?_)
   rw [CPoly.eval_var, OneLetter.place_photon (ls := []) (h2 k hk)]
 
+/-- **From a valid split to `LetterEq`**, with any proof of the equality of the numerators and of
+the value of the constant exponent pieces.
+The list `v d a` contains, for each summand of the split, the values of its blocks. The
+permutation `t` puts the photon names in the order of `LVal`: the first factor of `LVal` has the
+photon `t 0`. -/
+theorem letterEq_split_valid {q : ℕ} {T : ℂ → (Fin (3 + q) → ℝ) → ℂ} {D : ThmR.Data} {X : ThmR.Term}
+    {fs : List Fac} {ex : List (List ℕ)} {reps : List (ℕ × CPoly)} {num : List (List CPoly)}
+    {ks : List ℕ} {L : List LVal} (t : Equiv.Perm (Fin 3)) (w : ℂ → ℂ)
+    (hT : ∀ (d : ℂ) (α : Fin (3 + q) → ℝ), (∀ i, 0 < α i) → T d α = w d * D.letter X d α)
+    (h : Split.Valid ⟨3, q, fs, ex, reps, num⟩ D X)
+    (hc : ∀ a : Fin 3 → ℝ, Split.cst ⟨3, q, fs, ex, reps, num⟩ D X a =
+      (ks.map (OneLetter.ph a)).sum)
+    (v : ℝ → (Fin 3 → ℝ) → List (List ℝ))
+    (hv : ∀ d : ℝ, 4 < d → d < 5 → ∀ a : Fin 3 → ℝ, (∀ i, 0 < a i) →
+      List.Forall₂ (fun Ns vs => ∀ b : Fin fs.length,
+        IntegrableOn (fun x => (Ns.getD b []).eval (fs[b].pt (3 + q) (d / 2) a x) *
+          fs[b].w (d / 2) a x) (orth _) ∧
+        fs[b].val (3 + q) (d / 2) a (Ns.getD b []) = vs.getD b 0) num (v d a))
+    (hL : ∀ d : ℝ, 4 < d → d < 5 → ∀ a : Fin 3 → ℝ, (∀ i, 0 < a i) →
+      w d * ((Real.exp (-(ks.map (OneLetter.ph a)).sum) *
+        ((v d a).map fun vs => ∏ b : Fin fs.length, vs.getD b 0).sum : ℝ) : ℂ) =
+          lsum L d (a ∘ t)) :
+    LetterEq T L := by
+  have key : ∀ d : ℝ, 4 < d → d < 5 → ∀ a : Fin 3 → ℝ, (∀ i, 0 < a i) →
+      IntegrableOn (fun y => T d (Fin.append a y)) (orth (Fin q)) ∧
+        eInt (T d) a = lsum L d (a ∘ t) := fun d h4 h5 a ha => by
+    have hV := hv d h4 h5 a ha
+    have hf (b : Fin fs.length) : Split.fac ⟨3, q, fs, ex, reps, num⟩ b = fs[b] :=
+      List.getD_eq_getElem _ _ b.2
+    obtain ⟨i, e⟩ := h.sound d a ha fun Ns hN b hb => by
+      obtain ⟨vs, hb'⟩ := forall₂_exists hV Ns hN
+      have := (hb' ⟨b, hb⟩).1
+      rw [hf ⟨b, hb⟩]
+      exact this
+    have e' : ∀ y ∈ orth (Fin q), w d * D.letter X d (Fin.append a y) = T d (Fin.append a y) :=
+      fun y hy => (hT d _ ((Fin.forall_fin_add _).2
+        ⟨fun i => by simpa using ha i, fun i => by simpa using mem_orth.1 hy i⟩)).symm
+    refine ⟨IntegrableOn.congr_fun (i.const_mul (w d)) e' measurableSet_orth, ?_⟩
+    rw [eInt, ← setIntegral_congr_fun measurableSet_orth e', integral_const_mul, ← hL d h4 h5 a ha]
+    refine congrArg _ (e.trans (congrArg Complex.ofReal ?_))
+    rw [hc a]
+    refine congrArg _ (forall₂_sum (hV.imp fun Ns vs k => Finset.prod_congr rfl fun b _ => ?_))
+    exact (congrArg (fun f : Fac => f.val (3 + q) (d / 2) a _) (hf b)).trans (k b).2
+  refine ⟨phAll_of fun d h4 h5 a ha => (key d h4 h5 a ha).1, phAll_of fun d h4 h5 a ha => ?_⟩
+  rw [← photonSym_comp (lsum L d) a t]
+  exact photonSym_congr fun s => (key d h4 h5 _ fun i => ha _).2
+
 /-- **From a split to `LetterEq`**, with any proof of the value of the constant exponent pieces.
 The list `v d a` contains, for each summand of the split, the values of its blocks. The
 permutation `t` puts the photon names in the order of `LVal`: the first factor of `LVal` has the
@@ -97,30 +145,8 @@ theorem letterEq_split_of {q : ℕ} {T : ℂ → (Fin (3 + q) → ℝ) → ℂ} 
       w d * ((Real.exp (-(ks.map (OneLetter.ph a)).sum) *
         ((v d a).map fun vs => ∏ b : Fin fs.length, vs.getD b 0).sum : ℝ) : ℂ) =
           lsum L d (a ∘ t)) :
-    LetterEq T L := by
-  have key : ∀ d : ℝ, 4 < d → d < 5 → ∀ a : Fin 3 → ℝ, (∀ i, 0 < a i) →
-      IntegrableOn (fun y => T d (Fin.append a y)) (orth (Fin q)) ∧
-        eInt (T d) a = lsum L d (a ∘ t) := fun d h4 h5 a ha => by
-    have hV := hv d h4 h5 a ha
-    have hf (b : Fin fs.length) : Split.fac ⟨3, q, fs, ex, reps, num⟩ b = fs[b] :=
-      List.getD_eq_getElem _ _ b.2
-    obtain ⟨i, e⟩ := Split.sound ⟨3, q, fs, ex, reps, num⟩ D X h d a ha fun Ns hN b hb => by
-      obtain ⟨vs, hb'⟩ := forall₂_exists hV Ns hN
-      have := (hb' ⟨b, hb⟩).1
-      rw [hf ⟨b, hb⟩]
-      exact this
-    have e' : ∀ y ∈ orth (Fin q), w d * D.letter X d (Fin.append a y) = T d (Fin.append a y) :=
-      fun y hy => (hT d _ ((Fin.forall_fin_add _).2
-        ⟨fun i => by simpa using ha i, fun i => by simpa using mem_orth.1 hy i⟩)).symm
-    refine ⟨IntegrableOn.congr_fun (i.const_mul (w d)) e' measurableSet_orth, ?_⟩
-    rw [eInt, ← setIntegral_congr_fun measurableSet_orth e', integral_const_mul, ← hL d h4 h5 a ha]
-    refine congrArg _ (e.trans (congrArg Complex.ofReal ?_))
-    rw [hc a]
-    refine congrArg _ (forall₂_sum (hV.imp fun Ns vs k => Finset.prod_congr rfl fun b _ => ?_))
-    exact (congrArg (fun f : Fac => f.val (3 + q) (d / 2) a _) (hf b)).trans (k b).2
-  refine ⟨phAll_of fun d h4 h5 a ha => (key d h4 h5 a ha).1, phAll_of fun d h4 h5 a ha => ?_⟩
-  rw [← photonSym_comp (lsum L d) a t]
-  exact photonSym_congr fun s => (key d h4 h5 _ fun i => ha _).2
+    LetterEq T L :=
+  letterEq_split_valid t w hT (Split.Valid.of_check h) hc v hv hL
 
 /-- **From a split to `LetterEq`.** The list `v d a` contains, for each summand of the split, the
 values of its blocks. The permutation `t` puts the photon names in the order of `LVal`: the first
