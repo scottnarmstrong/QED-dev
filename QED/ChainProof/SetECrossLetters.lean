@@ -15,10 +15,10 @@ The identity `crossB ct d a = (crossSum b g).val d a` at fixed photon parameters
 independent statements. **This file has only definitions; none of the statements is proved here.**
 
 * `LetterEq T L`: the electron integral of one letter `T` converges and is the finite sum `L`.
-* `FamEq S B L`: for one family, the electron integral of the subtracted density `S` minus that of
-  the unsubtracted density `B` is `L`, after the mean over the photon names. `FamA`, ..., `FamJ`.
+* `FamEq T w B L`: for one family, the electron integral of the term `T` of `crossSum` minus `w`
+  times that of the unsubtracted density `B` is `w` times `L`, after the mean over the photon names.
+  `FamA`, ..., `FamJ` are the eight families.
 * `LowJ₁`, ..., `LowA₂`: the values of the six lower functions in the products `crossProd`.
-* `DataEq`: the data of Theorem R are the subtracted density up to a factor (f3b, f3g, f3i).
 * `LetterAlg`: the algebraic statement. The letters of all families plus the products are the
   counterterm density `ct`.
 
@@ -56,19 +56,16 @@ def LVal.val : LVal → ℂ → (Fin 3 → ℝ) → ℂ
 /-- A finite sum of values. -/
 def lsum (L : List LVal) (d : ℂ) (a : Fin 3 → ℝ) : ℂ := (L.map fun v => v.val d a).sum
 
-/-- **One letter** `T` with `q` electron parameters, with its sign in the subtracted density: its
-electron integral converges, and its mean over the photon names is that of `L`. -/
+/-- **One letter** `T` with `q` electron parameters, with its sign in the subtracted density, or a
+group of letters: the electron integral converges, and its mean over the photon names is that of
+`L`. -/
 def LetterEq {q : ℕ} (T : ℂ → (Fin (3 + q) → ℝ) → ℂ) (L : List LVal) : Prop :=
   PhAll (fun d a => IntegrableOn (fun y => T d (Fin.append a y)) (orth (Fin q))) ∧
     PhAll fun d a => photonSym (eInt (T d)) a = photonSym (lsum L d) a
 
-/-- **One family**: the subtracted density `S` minus the unsubtracted density `B`. -/
-def FamEq {q : ℕ} (S B : ℂ → (Fin (3 + q) → ℝ) → ℂ) (L : List LVal) : Prop :=
-  PhAll fun d a => photonSym (fun a => eInt (S d) a - eInt (B d) a) a = photonSym (lsum L d) a
-
-/-- The value of a term in the sum `crossSum` is `w` times the integral of the density `S`. -/
-def DataEq {q : ℕ} (T : ETerm 3) (w : ℂ) (S : ℂ → (Fin (3 + q) → ℝ) → ℂ) : Prop :=
-  PhAll fun d a => T.val d a = w * eInt (S d) a
+/-- **One family**: the term `T` of the sum minus `w` times the unsubtracted density `B`. -/
+def FamEq {q : ℕ} (T : ETerm 3) (w : ℂ) (B : ℂ → (Fin (3 + q) → ℝ) → ℂ) (L : List LVal) : Prop :=
+  PhAll fun d a => photonSym (fun a => T.val d a - w * eInt (B d) a) a = w * photonSym (lsum L d) a
 
 /-- The mean over the names of two photons. -/
 noncomputable def photonSym₂ (g : (Fin 2 → ℝ) → ℂ) (a : Fin 2 → ℝ) : ℂ :=
@@ -119,28 +116,36 @@ structure LetterVals where
 /-! ### One statement for each family -/
 
 /-- Hypothesis for f3a. -/
-def FamA (W : LetterVals) : Prop := FamEq (q := 5) SetEF3a.aSharp (SetEF3a.aTerm .one) W.a
+def FamA (W : LetterVals) : Prop :=
+  FamEq (q := 5) ⟨5, 1, SetEF3a.aSharp⟩ 1 (SetEF3a.aTerm .one) W.a
 
-/-- Hypothesis for f3b. -/
-def FamB (W : LetterVals) : Prop := FamEq (q := 4) SetEF3b.bSharp (SetEF3b.bTerm .one false) W.b
+/-- Hypothesis for f3b and f3e; `b` is their term in `crossSum`. -/
+def FamB (b : ETerm 3) (W : LetterVals) : Prop :=
+  FamEq (q := 4) b 1 (SetEF3b.bTerm .one false) W.b
 
 /-- Hypothesis for f3c. -/
-def FamC (W : LetterVals) : Prop := FamEq (q := 5) SetEF3c.cSharp SetEF3c.cBare W.c
+def FamC (W : LetterVals) : Prop :=
+  FamEq (q := 5) ⟨5, 1, SetEF3c.cSharp⟩ 1 SetEF3c.cBare W.c
 
-/-- Hypothesis for f3d. -/
-def FamD (W : LetterVals) : Prop := FamEq (q := 5) SetEF3d.dSharp (SetEF3d.dTerm .one) W.d
+/-- Hypothesis for f3d and f3f. -/
+def FamD (W : LetterVals) : Prop :=
+  FamEq (q := 5) ⟨5, fun _ => 2, SetEF3d.dSharp⟩ 2 (SetEF3d.dTerm .one) W.d
 
-/-- Hypothesis for f3g. -/
-def FamG (W : LetterVals) : Prop := FamEq (q := 4) SetEF3g.fgSharp (SetEF3g.fgTerm .one) W.g
+/-- Hypothesis for f3g; `g` is its term in `crossSum`. -/
+def FamG (g : ETerm 3) (W : LetterVals) : Prop :=
+  FamEq (q := 4) g (1 / 2) (SetEF3g.fgTerm .one) W.g
 
 /-- Hypothesis for f3h. -/
-def FamH (W : LetterVals) : Prop := FamEq (q := 3) SetEF3h.fhSharp SetEF3h.fhBare W.h
+def FamH (W : LetterVals) : Prop :=
+  FamEq (q := 3) ⟨3, fun d => (d - 2) / 12, SetEF3h.R.data.dens⟩ (1 / 6) SetEF3h.fhBare W.h
 
 /-- Hypothesis for f3i. -/
-def FamI (W : LetterVals) : Prop := FamEq (q := 4) SetEF3i.iSharp (SetEF3i.iTerm .one false) W.i
+def FamI (W : LetterVals) : Prop :=
+  FamEq (q := 4) ⟨4, fun _ => 1 / 4, SetEF3i.R.data.dens⟩ (1 / 2) (SetEF3i.iTerm .one false) W.i
 
 /-- Hypothesis for f3j. -/
-def FamJ (W : LetterVals) : Prop := FamEq (q := 3) SetEF3j.jSharp SetEF3j.jBare W.j
+def FamJ (W : LetterVals) : Prop :=
+  FamEq (q := 3) ⟨3, fun _ => 1 / 4, SetEF3j.jSharp⟩ (1 / 4) SetEF3j.jBare W.j
 
 /-! ### One statement for each lower function -/
 
@@ -185,10 +190,10 @@ def LetterAlg (ct : ℂ → (Fin 3 → ℝ) → ℂ) (W : LetterVals) : Prop :=
 /-- **All hypotheses.** `b` and `g` are the terms of f3b and f3g in `crossSum`. -/
 structure LetterIds (ct : ℂ → (Fin 3 → ℝ) → ℂ) (b g : ETerm 3) (W : LetterVals) : Prop where
   famA : FamA W
-  famB : FamB W
+  famB : FamB b W
   famC : FamC W
   famD : FamD W
-  famG : FamG W
+  famG : FamG g W
   famH : FamH W
   famI : FamI W
   famJ : FamJ W
@@ -198,9 +203,6 @@ structure LetterIds (ct : ℂ → (Fin 3 → ℝ) → ℂ) (b g : ETerm 3) (W : 
   lowJ₂ : LowJ₂ W
   lowY₂ : LowY₂ W
   lowA₂ : LowA₂ W
-  datB : DataEq (q := 4) b 1 SetEF3b.bSharp
-  datG : DataEq (q := 4) g (1 / 2) SetEF3g.fgSharp
-  datI : DataEq (q := 4) ⟨4, fun _ => 1 / 4, SetEF3i.R.data.dens⟩ (1 / 2) SetEF3i.iSharp
   alg : LetterAlg ct W
 
 /-- **The conclusion** of the deduction. It is the hypothesis `hS` of `crossB_dom_of_sum`. -/

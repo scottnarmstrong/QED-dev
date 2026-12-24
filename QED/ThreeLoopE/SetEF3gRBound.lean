@@ -12,6 +12,7 @@ public import QED.ThreeLoopE.SetEF3gRV3
 public import QED.ThreeLoopE.SetEF3gRV4
 public import QED.ThreeLoopE.SetEF3gRTreeChk
 public import QED.ThreeLoopE.SetEF3gRConeChk
+import QED.ThreeLoopE.SetEThmRElabTree
 public import QED.ThreeLoopE.SetEThmRSound
 
 /-!
@@ -25,16 +26,18 @@ public section
 
 namespace QED.ThreeLoopE.SetEF3g.R
 
-open ThmR ThmR.Fast
+open ThmR ThmR.El ThmR.Fast
 
 /-- **(V) on all rays.** -/
 theorem ray_ok : rays.all data.rayV = true := by
-  have h : rays.all (rayVF data) = true := by
-    change (rays.all (rayVF data)) = true
-    unfold rays
-    simp only [List.all_append, List.all_nil, v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11,
-      v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29,
-      v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, Bool.and_self]
+  have h : rays.all (rayVF data) = true :=
+    all_app v0 <| all_app v1 <| all_app v2 <| all_app v3 <| all_app v4 <| all_app v5 <|
+      all_app v6 <| all_app v7 <| all_app v8 <| all_app v9 <| all_app v10 <| all_app v11 <|
+      all_app v12 <| all_app v13 <| all_app v14 <| all_app v15 <| all_app v16 <| all_app v17 <|
+      all_app v18 <| all_app v19 <| all_app v20 <| all_app v21 <| all_app v22 <| all_app v23 <|
+      all_app v24 <| all_app v25 <| all_app v26 <| all_app v27 <| all_app v28 <| all_app v29 <|
+      all_app v30 <| all_app v31 <| all_app v32 <| all_app v33 <| all_app v34 <| all_app v35 <|
+      all_app v36 <| all_app v37 <| all_app v38 <| all_app v39 <| rfl
   exact List.all_eq_true.2 fun r hr => rayV_of_rayVF (List.all_eq_true.1 h r hr)
 
 theorem rays_v : rays.map Ray.v = vs := by decide +kernel
