@@ -1,0 +1,56 @@
+s_a_c2_4 | 464 / 464 complete | min 1 | margin1: 24 | >cut: 391 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_a_c2_55555555557 | 464 / 464 complete | min 1 | margin1: 28 | >cut: 387 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_a_c3_987654321 | 498 / 498 complete | min 1 | margin1: 28 | >cut: 421 | bound/max entry 3 | d-4 in (-1/3,2/3) | NONPOS 0
+s_all_c2_4 | 88 / 88 complete | min 1 | margin1: 19 | >cut: 0 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_all_c2_55555555557 | 88 / 88 complete | min 1 | margin1: 23 | >cut: 0 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_all_c3_987654321 | 113 / 113 complete | min 1 | margin1: 23 | >cut: 0 | bound/max entry 3 | d-4 in (-1/3,2/3) | NONPOS 0
+s_b_c2_4 | 1543 / 1543 complete | min 1 | margin1: 23 | >cut: 918 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_b_c2_55555555557 | 1543 / 1543 complete | min 1 | margin1: 27 | >cut: 914 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_b_c3_987654321 | 4619 / 4619 complete | min 1 | margin1: 27 | >cut: 3138 | bound/max entry 3 | d-4 in (-1/3,2/3) | NONPOS 0
+s_c_c2_4 | 105 / 105 complete | min 1 | margin1: 19 | >cut: 60 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_c_c2_55555555557 | 105 / 105 complete | min 1 | margin1: 22 | >cut: 59 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_c_c3_987654321 | 109 / 109 complete | min 1 | margin1: 22 | >cut: 63 | bound/max entry 3 | d-4 in (-1/3,2/3) | NONPOS 0
+s_d_c2_4 | 222 / 222 complete | min 1 | margin1: 21 | >cut: 165 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_d_c2_55555555557 | 222 / 222 complete | min 1 | margin1: 25 | >cut: 163 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_d_c3_987654321 | 246 / 246 complete | min 1 | margin1: 25 | >cut: 187 | bound/max entry 3 | d-4 in (-1/3,2/3) | NONPOS 0
+s_e_c2_4 | 1543 / 1543 complete | min 1 | margin1: 23 | >cut: 918 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_e_c2_55555555557 | 1543 / 1543 complete | min 1 | margin1: 27 | >cut: 914 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_e_c2_987654321 | 1543 / 1543 complete | min 1 | margin1: 27 | >cut: 914 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_f_c2_4 | 222 / 222 complete | min 1 | margin1: 21 | >cut: 165 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_f_c2_55555555557 | 222 / 222 complete | min 1 | margin1: 25 | >cut: 163 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_f_c3_987654321 | 246 / 246 complete | min 1 | margin1: 25 | >cut: 187 | bound/max entry 3 | d-4 in (-1/3,2/3) | NONPOS 0
+s_g_c2_4 | 1286 / 1286 complete | min 1 | margin1: 21 | >cut: 802 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_g_c2_55555555557 | 1286 / 1286 complete | min 1 | margin1: 23 | >cut: 794 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_g_c3_987654321 | 3429 / 3429 complete | min 1 | margin1: 23 | >cut: 2347 | bound/max entry 3 | d-4 in (-1/3,2/3) | NONPOS 0
+s_i_c2_4 | 337 / 337 complete | min 1 | margin1: 25 | >cut: 171 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_i_c2_55555555557 | 337 / 337 complete | min 1 | margin1: 30 | >cut: 170 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_i_c3_987654321 | 629 / 629 complete | min 1 | margin1: 30 | >cut: 354 | bound/max entry 3 | d-4 in (-1/3,2/3) | NONPOS 0
+s_j_c2_4 | 310 / 310 complete | min 1 | margin1: 21 | >cut: 80 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_j_c2_55555555557 | 310 / 310 complete | min 1 | margin1: 23 | >cut: 76 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+s_j_c3_987654321 | 679 / 679 complete | min 1 | margin1: 23 | >cut: 228 | bound/max entry 3 | d-4 in (-1/3,2/3) | NONPOS 0
+t1_b_c2_4 | 571 / 571 complete | min 1 | margin1: 20 | >cut: 185 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+t1_b_c2_55555555557 | 275 / 571 INCOMPLETE | min 1 | margin1: 21 | >cut: 96 | bound/max entry 2 | d-4 in (-1,2/3) | NONPOS 0
+t1_g_c2_4 | 0 / 468 INCOMPLETE | min 99 | margin1: 0 | >cut: 0 | bound/max entry 2 | d-4 in (None,None) | NONPOS 0
+t1_i_c2_4 | 198 / 198 complete | min 1 | margin1: 22 | >cut: 63 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+t1_i_c2_55555555557 | 198 / 198 complete | min 1 | margin1: 27 | >cut: 62 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+t1_i_c3_987654321 | 382 / 382 complete | min 1 | margin1: 27 | >cut: 153 | bound/max entry 3 | d-4 in (-1/3,2/3) | NONPOS 0
+t1_j_c3_987654321 | 326 / 326 complete | min 1 | margin1: 20 | >cut: 88 | bound/max entry 3 | d-4 in (-1/3,2/3) | NONPOS 0
+vPA_j_4 | 296 / 296 complete | min 0 | margin1: 22 | >cut: 86 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS ['[([0, 1, 0, 0, 1, 0], 0, 0)]']
+vPA_j_55555555557 | 296 / 296 complete | min 0 | margin1: 26 | >cut: 82 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS ['[([0, 1, 0, 0, 1, 0], 0, 0)]']
+vPA_j_987654321 | 296 / 296 complete | min 0 | margin1: 26 | >cut: 82 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS ['[([0, 1, 0, 0, 1, 0], 0, 0)]']
+v_half_b | 158 / 158 complete | min 1 | margin1: 22 | >cut: 54 | bound/max entry 1 | d-4 in (-1/3,2/3) | NONPOS 0
+v_half_e | 158 / 158 complete | min 1 | margin1: 22 | >cut: 54 | bound/max entry 1 | d-4 in (-1/3,2/3) | NONPOS 0
+v_half_g | 151 / 151 complete | min 1 | margin1: 21 | >cut: 53 | bound/max entry 1 | d-4 in (-1/3,2/3) | NONPOS 0
+v_half_j | 310 / 310 complete | min 1 | margin1: 23 | >cut: 74 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+v_literal_b | 175 / 175 complete | min 0 | margin1: 24 | >cut: 63 | bound/max entry 1 | d-4 in (-1/3,2/3) | NONPOS ['[([0, 0, -1, 0, 0, 0, -1], 0, 0)]']
+v_literal_e | 175 / 175 complete | min 0 | margin1: 24 | >cut: 63 | bound/max entry 1 | d-4 in (-1/3,2/3) | NONPOS ['[([0, -1, 0, 0, -1, 0, 0], 0, 0)]']
+v_literal_g | 168 / 168 complete | min 0 | margin1: 21 | >cut: 68 | bound/max entry 1 | d-4 in (-1/3,2/3) | NONPOS ['[([0, 0, -1, 0, 0, -1, 0], 0, 0)]']
+v_literal_j | 349 / 349 complete | min 0 | margin1: 34 | >cut: 79 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS ['[([0, 0, -1, 0, 0, -1], 0, 0)]']
+v_sharpmass_b | 154 / 154 complete | min 1 | margin1: 21 | >cut: 63 | bound/max entry 1 | d-4 in (-1/3,2/3) | NONPOS 0
+v_sharpmass_e | 154 / 154 complete | min 1 | margin1: 21 | >cut: 63 | bound/max entry 1 | d-4 in (-1/3,2/3) | NONPOS 0
+v_sharpmass_g | 144 / 144 complete | min 1 | margin1: 19 | >cut: 56 | bound/max entry 1 | d-4 in (-1/3,2/3) | NONPOS 0
+v_sharpmass_j | 296 / 296 complete | min 1 | margin1: 22 | >cut: 105 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0
+v_zero_b | 158 / 158 complete | min 1 | margin1: 22 | >cut: 54 | bound/max entry 1 | d-4 in (-1/3,2/3) | NONPOS 0
+v_zero_e | 158 / 158 complete | min 1 | margin1: 22 | >cut: 54 | bound/max entry 1 | d-4 in (-1/3,2/3) | NONPOS 0
+v_zero_g | 151 / 151 complete | min 1 | margin1: 21 | >cut: 53 | bound/max entry 1 | d-4 in (-1/3,2/3) | NONPOS 0
+v_zero_j | 310 / 310 complete | min 1 | margin1: 23 | >cut: 74 | bound/max entry 2 | d-4 in (-1/3,2/3) | NONPOS 0

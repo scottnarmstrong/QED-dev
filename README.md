@@ -1,5 +1,8 @@
 # Set (e) study scripts (archive; do not merge)
 
+**Warning (2026-12-24): engine fault.** `eng3.cpp` with `forest.py` in `margins/` and `residual/` can drop series
+terms in families with soft terms (f3b, f3e, f3g, f3i, f3j). Use the repaired engine in `sharp/`; see `sharp/README.md`.
+
 Offline scripts behind `docs/campaign/SETE-E6P0.md` (`margins/`) and `docs/campaign/SETE-RESIDUAL.md`
 (`residual/`) on `hd6-local`. They are working files: numerical and mod-p evidence, not proofs. The two
 documents list which script gives which result.
