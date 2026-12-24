@@ -59,7 +59,7 @@ def ContourValue (β : Fin L → ℝ) (R : (Fin L → Fin 4 → ℝ) → ℂ) (v
 
 theorem ae_energy_ne_zero : ∀ᵐ ℓ : Fin L → Fin 4 → ℝ, ∀ s, ℓ s 0 ≠ 0 :=
   ae_all_iff.2 fun s => (Measure.quasiMeasurePreserving_eval (fun _ : Fin L =>
-    (volume : Measure (Fin 4 → ℝ))) s).ae 
+    (volume : Measure (Fin 4 → ℝ))) s).ae
       (Measure.ae_eval_ne (μ := fun _ : Fin 4 => (volume : Measure ℝ)) 0 0)
 
 /-- The continuation is unique on the contour. -/

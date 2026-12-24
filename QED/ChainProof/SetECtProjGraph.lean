@@ -230,7 +230,7 @@ noncomputable def projLines : ProjLines L (Fin n ⊕ Fin L × Bool) where
 
 /-- The numerator of the entry `μ i j`. -/
 noncomputable def projNum (a : Fin 3) (μ i j : Fin 4) (t : ℂ) (w : Fin L → Fin 4 → ℂ) : ℂ :=
-  (((2 * Real.pi) ^ (4 * L) : ℝ) : ℂ)⁻¹ * 
+  (((2 * Real.pi) ^ (4 * L) : ℝ) : ℂ)⁻¹ *
     (∏ _c : Fin L, (1 / I) * ((Q.Λ : ℂ) ^ 2 - (Q.mγ : ℂ) ^ 2)) *
     ∑ r : Fin L → Fin 4, (∏ c, sdTraceMetricSign (r c)) *
       lineProd n (fun l => vtxC Q (κ (O.ord l)) (O.lab μ r (O.ord l))
