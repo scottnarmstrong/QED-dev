@@ -122,7 +122,7 @@ private theorem jpOut_mem (q : List ℤ) (m : ℕ) : ∀ (cs : List Poly) (b : �
 theorem jpChk_sound {f : JMon → Bool} {l : LinComb} (hc : jpChk f l = true)
     (h : ∀ i, 0 < α i) (hs : 0 ≤ s) :
     jpF d s t α l = jpG d s t α (jpSplit l) ∧ ∀ p ∈ jpSplit l, p.2.n = 0 ∧ f p.2 = true := by
-  rw [jpChk, Bool.and_eq_true, List.all_eq_true] at hc
+  rw [jpChk, jpId, jpAll, Bool.and_eq_true, List.all_eq_true] at hc
   have hp : ∀ p ∈ jpSplit l, p.2.n = 0 ∧ f p.2 = true := fun p hp => by
     have := hc.2 p hp
     rw [Bool.and_eq_true] at this
