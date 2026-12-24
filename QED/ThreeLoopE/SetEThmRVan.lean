@@ -319,12 +319,14 @@ theorem num_face (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ 
     · rw [List.filter_cons_of_neg (by simp [h]), ite_eq_right h]; ring
 
 /-- Only the places where two lists differ matter for the difference of sums. -/
-theorem zip_diff (f : ℕ × ℕ → ℂ) : ∀ l l' : List (ℕ × ℕ), l.length = l'.length →
-    (l.map f).sum + ((((l.zip l').filter fun e => e.1 != e.2).map Prod.snd).map f).sum =
-      (l'.map f).sum + ((((l.zip l').filter fun e => e.1 != e.2).map Prod.fst).map f).sum
-  | [], [], _ => rfl
-  | a :: l, b :: l', h => by
-    have ih := zip_diff f l l' (by simpa using h)
+theorem zip_diff (f : ℕ × ℕ → ℂ) : ∀ l l' : List (ℕ × ℕ), (l.map f).sum +
+    ((((l.zip l').filter fun e => e.1 != e.2).map Prod.snd ++ l'.drop l.length).map f).sum =
+      (l'.map f).sum +
+        ((((l.zip l').filter fun e => e.1 != e.2).map Prod.fst ++ l.drop l'.length).map f).sum
+  | [], l' => by simp
+  | a :: l, [] => by simp
+  | a :: l, b :: l' => by
+    have ih := zip_diff f l l'
     by_cases e : a = b
     · simp [e] at ih ⊢; linear_combination ih
     · simp [e] at ih ⊢; linear_combination ih
@@ -337,8 +339,8 @@ theorem same_face (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀
     S.rP R X.u (Function.update z i 0) = S.rP R Y.u (Function.update z i 0) ∧
       (X.ex.map fun e => S.rex R e (Function.update z i 0)).sum =
         (Y.ex.map fun e => S.rex R e (Function.update z i 0)).sum := by
-  simp only [Data.sameExp, Bool.and_eq_true, beq_iff_eq] at h
-  obtain ⟨⟨h0, h4⟩, h5⟩ := h
+  simp only [Data.sameExp, Bool.and_eq_true] at h
+  obtain ⟨h4, h5⟩ := h
   replace h4 := ev_peq h4 (xl R z i)
   rw [ev_lP g hz, ev_lP g hz] at h4
   simp only [hκ] at h4
@@ -346,12 +348,14 @@ theorem same_face (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀
   rw [ev_pmul, ev_pmul] at h5
   have m1 : ∀ e ∈ (X.ex.zip Y.ex).filter fun e => e.1 != e.2, e.1 ∈ X.ex ∧ e.2 ∈ Y.ex :=
     fun e he => List.of_mem_zip (List.mem_of_mem_filter he)
-  obtain ⟨n1, e1⟩ := ex_face g hz hn (((X.ex.zip Y.ex).filter fun e => e.1 != e.2).map Prod.fst)
-    fun e he => by obtain ⟨u, hu, rfl⟩ := List.mem_map.1 he; exact hX _ (m1 u hu).1
-  obtain ⟨n2, e2⟩ := ex_face g hz hn (((X.ex.zip Y.ex).filter fun e => e.1 != e.2).map Prod.snd)
-    fun e he => by obtain ⟨u, hu, rfl⟩ := List.mem_map.1 he; exact hY _ (m1 u hu).2
+  obtain ⟨n1, e1⟩ := ex_face g hz hn (((X.ex.zip Y.ex).filter fun e => e.1 != e.2).map Prod.fst ++
+    X.ex.drop Y.ex.length) fun e he => (List.mem_append.1 he).elim (fun he => by
+      obtain ⟨u, hu, rfl⟩ := List.mem_map.1 he; exact hX _ (m1 u hu).1) fun he => hX _ (List.mem_of_mem_drop he)
+  obtain ⟨n2, e2⟩ := ex_face g hz hn (((X.ex.zip Y.ex).filter fun e => e.1 != e.2).map Prod.snd ++
+    Y.ex.drop X.ex.length) fun e he => (List.mem_append.1 he).elim (fun he => by
+      obtain ⟨u, hu, rfl⟩ := List.mem_map.1 he; exact hY _ (m1 u hu).2) fun he => hY _ (List.mem_of_mem_drop he)
   refine ⟨mul_left_cancel₀ (prod_ne_zero_iff.2 fun j _ => zpow_ne_zero _ (upd_ne hz j)) h4, ?_⟩
-  have h6 := zip_diff (fun e => S.rex R e (Function.update z i 0)) _ _ h0
+  have h6 := zip_diff (fun e => S.rex R e (Function.update z i 0)) X.ex Y.ex
   rw [e1, e2, (div_eq_div_iff n1 n2).2 h5] at h6
   exact add_right_cancel h6
 

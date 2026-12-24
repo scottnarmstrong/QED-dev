@@ -145,9 +145,8 @@ def exFrac (S : Data) (r : Ray) (l : List (ℕ × ℕ)) : Poly × Poly :=
 /-- Equal leading parts of `U` and of the exponent; pieces that agree are left out. -/
 def Data.sameExp (S : Data) (r : Ray) (X Y : Term) : Bool :=
   let l := (X.ex.zip Y.ex).filter fun e => e.1 != e.2
-  let p := exFrac S r (l.map Prod.fst)
-  let q := exFrac S r (l.map Prod.snd)
-  X.ex.length == Y.ex.length &&
+  let p := exFrac S r (l.map Prod.fst ++ X.ex.drop Y.ex.length)
+  let q := exFrac S r (l.map Prod.snd ++ Y.ex.drop X.ex.length)
   peq (S.lP r X.u) (S.lP r Y.u) && peq (pmul p.1 q.2) (pmul q.1 p.2)
 
 /-- The term with a given number. -/
