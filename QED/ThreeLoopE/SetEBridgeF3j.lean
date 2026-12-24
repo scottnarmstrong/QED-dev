@@ -7,6 +7,7 @@ module
 
 public import QED.ThreeLoopE.SetECertF3j
 public import QED.ThreeLoopE.SetEBridgeSym
+public import QED.ThreeLoopE.SetEBridgeMaps
 
 /-!
 # Set (e), family `f3j`: the reduction in the Laporta-Remiddi basis
@@ -22,7 +23,9 @@ masters, written as corner vectors of the family `f3c` (`QED.ThreeLoopE.SetEBrid
 * `[0,0,0,1,1,1,0,0,0] ↦ I₁₈`: `k₁ ↦ k₁`, `k₂ ↦ -k₁ + k₂ + k₃`, `k₃ ↦ -k₂`.
 
 These identities relate integrals of two different families, so they are stated as a hypothesis
-`QED.ThreeLoopE.SetECert.f3jCrossHold` on the two families of values. Under it, the `f3j` part of
+`QED.ThreeLoopE.SetECert.f3jCrossHold` on the two families of values. The substitutions are
+recorded in `QED.ThreeLoopE.SetECert.f3jToLRMaps` and checked from the two family files by
+`QED.ThreeLoopE.SetECert.f3jToLRMaps_check`. Under `f3jCrossHold`, the `f3j` part of
 set (e) is a combination of the LR masters of `f3c`, with the coefficients of the survey (the
 four coefficients agree exactly with the survey's `f3j` coefficients of `Y - (d - 1)² T₁`,
 offline check).
@@ -43,6 +46,24 @@ open QED.Algebra.IBPCert
 def f3jToLR : List (List ℤ × List ℤ) :=
   [([1, 1, 1, 0, 0, 1, 0, 0, 0], f3cLRI17), ([0, 1, 1, 1, 0, 1, 0, 0, 0], f3cLRI14),
     ([1, 1, 0, 0, 1, 1, 0, 0, 0], f3cLRI16), ([0, 0, 0, 1, 1, 1, 0, 0, 0], f3cLRI18)]
+
+/-- The substitutions of the module docstring, as `4 × 4` integer matrices acting on
+`(k₁, k₂, k₃, p)`, with the `f3j` master and the LR master of each. -/
+def f3jToLRMaps : List (List ℤ × List ℤ × List (List ℤ)) :=
+  [([1, 1, 1, 0, 0, 1, 0, 0, 0], f3cLRI17,
+      [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]),
+    ([0, 1, 1, 1, 0, 1, 0, 0, 0], f3cLRI14,
+      [[-1, -1, -1, 2], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]]),
+    ([1, 1, 0, 0, 1, 1, 0, 0, 0], f3cLRI16,
+      [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0], [0, 0, 0, 1]]),
+    ([0, 0, 0, 1, 1, 1, 0, 0, 0], f3cLRI18,
+      [[1, 0, 0, 0], [-1, 1, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]])]
+
+/-- Every substitution of `f3jToLRMaps` carries its `f3j` corner integrand onto the `f3c` corner
+integrand of its LR master, and the pairs of masters are those of `f3jToLR`. -/
+theorem f3jToLRMaps_check :
+    bridgeMapsOk f3j f3c f3jToLRMaps = true ∧ bridgeToLR f3jToLRMaps = f3jToLR := by
+  decide +kernel
 
 /-- The cross-family relabellings: the value of each `f3j` master is that of its LR master in
 `f3c`. -/
