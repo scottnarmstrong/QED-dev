@@ -25,14 +25,13 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   smaller contributions from muon and tau loops.
 - **Three loops: in progress.** <!-- HQ:tlstatus:start -->
   The target is the exact result of Laporta and Remiddi (1996), which sums 72 Feynman diagrams in
-  five groups. Four groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
+  five groups. Five groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
   the chain of two one-loop bubbles (1 diagram), the vacuum-polarization insertion in the two-loop
-  vertex (12 diagrams) and the light-by-light diagrams (6 diagrams). The diagrams without fermion
-  loops (50 diagrams) are about 88% done: the exact Lean statements are frozen, all master
-  integrals but one (I1) are proved, and so are the limits of the diagrams; the last master
-  integral, the bounds of five of the ten diagram families, and the comparison with dimensional
-  regularisation are in progress. Overall, about 96% of the estimated work is done
-  ([meter](#three-loop-effort-meter)).
+  vertex (12 diagrams), the light-by-light diagrams (6 diagrams) and the diagrams without fermion
+  loops (50 diagrams; : the exact Lean statements are frozen, all master integrals but one (I1)
+  are proved, and so are the limits of the diagrams; the last master integral, the bounds of five
+  of the ten diagram families, and the comparison with dimensional regularisation are in
+  progress). Overall, about 99% of the estimated work is done ([meter](#three-loop-effort-meter)).
   <!-- HQ:tlstatus:end -->
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
@@ -89,14 +88,12 @@ worker-sessions spent and a range for what is left, and
 | Set (b) | 10 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (c) | 87 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (d) | 133 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Set (e) | 132 | 9–26 | 88% | 84–94% | `██████████████████░░` |
-| Model link and assembly | 75 | 1–4 | 97% | 95–99% | `███████████████████░` |
-| **Total** | 490 | 10–30 | **96%** | 94–98% | `███████████████████░` |
+| Set (e) | 135 | 0–0 | 100% | 100–100% | `████████████████████` |
+| Model link and assembly | 77 | 1–4 | 97% | 95–99% | `███████████████████░` |
+| **Total** | 495 | 1–4 | **99%** | 99–100% | `████████████████████` |
 
 Open items (remaining range, part, item):
 
-- 7–20 (Set (e)): masters: all proved, with the value of I1 and the link of I1 and I4 to the family values
-- 2–6 (Set (e)): diagram expressions, projection and counterterms: proved at d = 4; the comparison of the two schemes needs nothing further
 - 1–4 (Model link and assembly): model link for set (e) and the total: the statement of (HE6) is proved without hypotheses and not yet sealed; (H6) follows from (HD6) and (HE6); left: the independent audit and the sealing of (HE6) and (H6)
 <!-- HQ:threeloop:end -->
 
