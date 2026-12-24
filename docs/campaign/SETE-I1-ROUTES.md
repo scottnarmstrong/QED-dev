@@ -131,7 +131,12 @@ for infinite sums, o(1) errors, a missing 1_{y<1}, a second scale x ≈ y²).
 **Not covered by the swap rule**: E1', C3, C4', C6' (they compare two cuts, not two orders: edge scales
 change by c², (1+q)^(−1/2), (1+p)^(−1/2), and C6' by v or 1+v), their vertex normalisations and the face
 with pq finite; the (u,t) interchange with its principal value; for S1, the further FP in q and uniformity
-in q. Paper proofs of the gaps were under way at this date and are not recorded here.
+in q. 
+
+Update, later on 2026-12-24: paper proofs of G1, G2, G3, G5 and of the change-of-cut theorem ("G6") were written
+and audited independently: **proved on paper, conditional on G4**, after repairs. The audit also tested C3, C4', E1'
+and C6' one by one with its own quadratures; all agree. G4 and the identity `i1LastPhotonGrouped` = J3 stay open.
+The proofs are not in the repository.
 
 ### 2.5 What a Lean proof needs beyond elementary steps
 
@@ -237,8 +242,8 @@ S2 = −2 ζ(2)ζ(3), in two packets capped at 3,000 lines together, raised by t
 expansions of words is the uncertain part). It tests whether the finite-part theory is affordable: if the
 hypotheses follow from one general lemma on words, take the old route; if each letter or face needs its
 own argument, reconsider the new one. It covers S1 and S2 only, not the change of cut. **The full proof of
-I₁ is not approved**; it comes back to the author with the measured cost. Nothing here reports the result
-of that step.
+I₁ is not approved**; it comes back to the author with the measured cost. Result: the step is
+proved in Lean (`s2_hasIterFP`; 4,081 lines, against an estimate of 1,600–2,900).
 
 ## 6. Earlier routes, not used
 
