@@ -179,7 +179,7 @@ theorem h8_lt19 (hs : 0 < s) (hg : 0 < g)
 /-- `h8_i1BGt` with the two identities at the second root. -/
 theorem h8_i1BGt_of (hs : 0 < s) (hg : 0 < g) (h13 : h8SecGt s g 4 [] i1BGt13 = 0)
     (h14 : h8SecGt s g 4 [] i1BGt14 = 0) :
-    HasPVFP (fun u => u * i1B1Gt s g u) (-i1BUGt s g 5) ((i1BRowsGt s g).map fun ρ =>
+    HasPVFP (fun u => u * i1B1Gt s g u) (-i1BUGt s g 5) ((H8.rowsGt s g).map fun ρ =>
       ρ.1 * h8TabV (i1BZGt s g) (i1BUGt s g) (i1BSGt g) i1BGGt ρ.2.1 ρ.2.2.1 ρ.2.2.2 s g).sum :=
   h8_i1BGt hs hg (h8_gt13 hs hg h13) (h8_gt14 hs hg h14)
 
@@ -188,7 +188,7 @@ theorem h8_i1BLt_of (hs : 0 < s) (hg : 0 < g)
     (h13 : h8SecLt s g 5 [-i1BULt s g 8] i1BLt13 = 0)
     (h18 : h8SecLt s g 9 [-i1BULt s g 8, -i1BULt s g 2, -i1BULt s g 11] i1BLt18 = 0)
     (h19 : h8SecLt s g 9 [-i1BULt s g 8, -i1BULt s g 2, -i1BULt s g 11] i1BLt19 = 0) :
-    HasPVFP (fun u => u * i1B1Lt s g u) (-i1BULt s g 8) ((i1BRowsLt s g).map fun ρ =>
+    HasPVFP (fun u => u * i1B1Lt s g u) (-i1BULt s g 8) ((H8.rowsLt s g).map fun ρ =>
       ρ.1 * h8TabV (i1BZLt s g) (i1BULt s g) (i1BSLt g) i1BGLt ρ.2.1 ρ.2.2.1 ρ.2.2.2 s g).sum :=
   h8_i1BLt hs hg (h8_lt13 hs hg h13) (h8_lt18 hs hg h18) (h8_lt19 hs hg h19)
 
