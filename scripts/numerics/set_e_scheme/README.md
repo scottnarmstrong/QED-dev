@@ -4,7 +4,8 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 
 | file | content |
 |---|---|
-| `H3-v3.md` | **current**: what each of the ten families must supply (O1 to O12), with status; section 8 lists the changes. Not yet reviewed |
+| `H3-v4.md` | **current, proposed as final**: the family statement with the forest lists; soft letters by the marked-word rule; section 9 lists the changes |
+| `H3-v3.md` | reviewed; superseded by version 4 |
 | `H3-v2.md` | reviewed; superseded by version 3 |
 | `CTDR.md` | the counterterm share in dimensional regularisation equals `setEBridgeCt`, derived independently (`cited/plans/schemeB/ctdr`). Not yet reviewed |
 | `ASSEMBLY-GAP-v3.md` | **current**: the cross statement, the counterterm share, product DR, and the obligations; section 8 lists the changes |
