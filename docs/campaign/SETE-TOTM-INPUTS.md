@@ -1,3 +1,4 @@
+<!-- The section on (I') was audited by the he6 session: AUDIT-IPRIME.md, 287a4b6 on he6-scheme-notes. Propositions A and B hold after six repairs written out there. -->
 <!-- Written 2026-12-24. Read against the Lean statements by the orchestrator; the section on (I') has had no second reader. Programs: set-e-study-scripts, folder totm. -->
 # Inputs (i), (ii) of TOT-M, and (I′) for bare functions and UV block constants
 
