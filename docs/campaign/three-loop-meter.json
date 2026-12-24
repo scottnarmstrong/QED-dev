@@ -165,10 +165,10 @@
   },
   {
    "set": "e",
-   "item": "masters: all proved except the value of I1, which is derived from eleven statements (nine proved, two open); the link of I1 and I4 to the family values is proved",
-   "spent": 59,
-   "lo": 7,
-   "hi": 20
+   "item": "masters: all proved, with the value of I1 and the link of I1 and I4 to the family values",
+   "spent": 62,
+   "lo": 0,
+   "hi": 0
   },
   {
    "set": "e",
@@ -179,10 +179,10 @@
   },
   {
    "set": "e",
-   "item": "diagram expressions, projection and counterterms: proved at d = 4; left: the d-dimensional numerators for the scheme comparison",
+   "item": "diagram expressions, projection and counterterms: proved at d = 4; the comparison of the two schemes needs nothing further",
    "spent": 13,
-   "lo": 2,
-   "hi": 6
+   "lo": 0,
+   "hi": 0
   },
   {
    "set": "asm",
@@ -193,8 +193,8 @@
   },
   {
    "set": "asm",
-   "item": "model link for set (e) and the total: the diagram limits of all ten families and the counterterm density are proved, and (H6) follows from (HD6) and (HE6); the identity at fixed photon parameters is proved from nine relations, eight of them proved; left: one relation, the value of I1, and the seal audit",
-   "spent": 73,
+   "item": "model link for set (e) and the total: the statement of (HE6) is proved without hypotheses and not yet sealed; (H6) follows from (HD6) and (HE6); left: the independent audit and the sealing of (HE6) and (H6)",
+   "spent": 75,
    "lo": 1,
    "hi": 4
   },
