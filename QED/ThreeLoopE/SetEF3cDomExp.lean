@@ -49,6 +49,31 @@ namespace QED.ThreeLoopE.SetEOv
       else ovAdd (ovSmul (Int.ofNat t) g) (ovComb G ts)
   | _, _ => []
 
+/-- Evaluate the entries of an exponent vector before it is used; this only helps the kernel. -/
+@[expose] def ovForce {β : Type*} : List ℤ → (List ℤ → β) → β
+  | [], k => k []
+  | Int.ofNat 0 :: as, k => ovForce as fun r => k (0 :: r)
+  | Int.ofNat (n + 1) :: as, k => ovForce as fun r => k (Int.ofNat (n + 1) :: r)
+  | Int.negSucc 0 :: as, k => ovForce as fun r => k (Int.negSucc 0 :: r)
+  | Int.negSucc (n + 1) :: as, k => ovForce as fun r => k (Int.negSucc (n + 1) :: r)
+
+theorem ovForce_eq {β : Type*} : ∀ (l : List ℤ) (k : List ℤ → β), ovForce l k = k l
+  | [], _ => rfl
+  | Int.ofNat 0 :: as, _ => ovForce_eq as _
+  | Int.ofNat (_ + 1) :: as, _ => ovForce_eq as _
+  | Int.negSucc 0 :: as, _ => ovForce_eq as _
+  | Int.negSucc (_ + 1) :: as, _ => ovForce_eq as _
+
+/-- Evaluate a list of exponent vectors before it is used. -/
+@[expose] def ovForceL {β : Type*} : List (List ℤ) → (List (List ℤ) → β) → β
+  | [], k => k []
+  | a :: as, k => ovForce a fun a' => ovForceL as fun r => k (a' :: r)
+
+theorem ovForceL_eq {β : Type*} : ∀ (l : List (List ℤ)) (k : List (List ℤ) → β),
+    ovForceL l k = k l
+  | [], _ => rfl
+  | a :: as, k => by rw [ovForceL, ovForce_eq, ovForceL_eq as]
+
 theorem ovDot_add : ∀ (a b : List ℤ) (L : List ℝ), ovDot (ovAdd a b) L = ovDot a L + ovDot b L
   | [], b, L => by simp [ovAdd, ovDot]
   | a :: as, [], L => by simp [ovAdd, ovDot]
