@@ -195,3 +195,80 @@ For poles at d != 4 the generic value is the relevant one, so quote that. Eight 
 - K1 for each family and the 768K polynomial itself; taken from H3-v2 and SETE-SOFT-AUDIT.
 - PROOF-SOFT-v4 beyond rules 1-5 and section 16; Lemmas P0' and P1 were not refereed.
 - Symbolic-d proof of D2; M3, (FAM), (I'), TOT-M, input (N) at complex d.
+
+# Round 3 (CTDR.md f37ad60): the counterterm identity is exact in d
+
+Rerun by the orchestrator, same result. Script: drsplit/ctsym.py on set-e-study-scripts. Version 3 of the gap note (2e2cf01) takes in all repairs of round 2; no open objection.
+
+2026-12-24. Marks as before. Scripts: `ctsym.py`, `trace_check.py`; their files are extracted in `ctdr/`.
+
+## Verdicts
+
+| item | verdict |
+|---|---|
+| 1. Derivation | HOLDS |
+| 2. Exactness in d | **HOLDS, now exact over Q(d)**: no interpolation and no degree bound needed |
+| 3. Zero sectors, factorisations, labels | HOLDS |
+| 4. Normalisation against hdr, hct | HOLDS |
+
+No finding of severity above minor. The caveat of section 2 of CTDR.md can be replaced by the statement in item 2 below.
+
+## 1. Derivation [H]
+
+- Z2 F(m0), m0 = 1 - d1 a - d2 a^2, F = F1 a + F2 a^2 + F3 a^3 (no tree term). Collecting a^3 gives exactly the stated CT; nothing of third order is dropped, since d3 and z3 multiply F_0 = 0.
+- On-shell conditions: inverse propagator p-slash - m0 - Sigma(p; m0) has its zero at p-slash = 1, so delta m = Sigma(1; m0): d1 = Sigma1, d2 = Sigma2 - d1 dM Sigma1. Z2^{-1} = 1 - Sigma'(m0): z1 = Sigma1', z2 = Sigma2' - d1 dM Sigma1' + Sigma1'^2. Both correct.
+- Second derivative: S -> S S applied twice gives 2 S^3 per line, so F1'' with the factor 1/2 is right.
+- Kinematics: the internal mass is M; the projector and the external legs stay at the pole mass 1. p^2 = 1 + q^2/4, so p^2 = 1 to first order in q. Right.
+- Signs: T = Gamma(eps)/(1-eps) in this measure, so d1 = Gamma(eps)(3-2eps)/(1-2eps) > 0, z1 = -d1, F1 -> 2, and F1' -> +4 (my reduction: X1' = 4(d-6)(d-4)(d-2)^2(d-1) T). These agree with the known values and with ASSEMBLY.
+- **Comparison with SETE-COUNTERTERMS.md.** With d10 = d20 = d, d11 = d21, mu0 = -d1 and mu1 = h2 + mu0 d (h2 = -d2), its table sums to d V20 + mu0 V21 + d11 V10 + mu1 V11 + mu0^2 V12. This is their CT term by term (V12 = F1''/2). The products d mu0 V11 cancel in the one-loop classes (3 - 3) and reappear through mu1.
+- Z1 = Z2 is used as an input, as they say.
+- The seven two-loop vertex graphs minus vacuum polarisation: the six listed placements are all the 1PI ones.
+
+**Integrands [C].** `proj_all.out` compared with explicit gamma matrices, random complex momenta, numerical q-, p- and mass-derivatives, own code:
+all eleven objects at d = 4; all but X2p at d = 6; all but X2, X2p at d = 8. Relative differences 1e-16 to 1e-9 (1e-7 and 1.7e-5 for X1pp, a numerical second derivative).
+
+## 2. Exact reduction over Q(d) [C, exact]
+
+`ctsym.py` is an own IBP generator and an own elimination. It takes from CTDR only the integrands `proj_all.out`, which are already polynomials in d.
+1. Elimination modulo the prime 2^61 - 1 at a random d on 46,326 IBP equations (7,721 seeds), recording which equations the 279 targets use: 959.
+2. The same elimination on these 959 equations over the field Q(d), exact rational functions with integer polynomials. Step 1 only selects equations; the result of step 2 does not depend on the prime or on the random d.
+3. CT_X assembled over Q(d). The Lean lists `setEBridgeCtNum/Den15, 16, 18` are read from origin/he6 directly.
+
+Result: (own coefficient) - (Lean Num/Den) = 0 **in Q(d)** for I15, I16, I18, and no other master occurs. Control: with the Lean value times 1.0001 the test fails. Run time 7 s.
+
+**What is now exact.** Given (i) the integrands of `proj_all.out`, (ii) IBP relations, vanishing of scaleless integrals and shifts of loop momenta in DR, (iii) Z1 = Z2:
+
+    CT_X(d) = setEBridgeCt J d   as an identity of rational coefficients of J(I15), J(I16), J(I18), for all d.
+
+It does not use linear independence of the masters. Poles: the denominators met in the elimination have the factors d, d+2, d-2, d-3, d-4, d-5, d-6, d-7, 2d-7. So the reduction is valid for every d near 4 except d = 4, which is what `hct` (eventually along l) needs.
+
+## 3. Sectors, factorisations, labels
+
+- *Zero sectors* [C; H]. Own computation gives 17 nonzero sectors: {A1,A2,A5} and the 16 sets containing at least two of A3, A4, A5. Every other set leaves a loop with massless lines only, or no propagator for a loop, or a massless subloop with scaleless momentum. Right by inspection. The polytope test (dimension of Newt(U+F) smaller than the number of lines) is a sufficient condition for a scaling symmetry, so it never discards a nonzero integral.
+- *f3c labels in Lean* (`f3c`, quad and const read): D1 = k1^2, D2 = k2^2, D3 = k3^2, D4 = (k1-p)^2-1, D5 = (k1+k2-p)^2-1, D6 = (k1+k2+k3-p)^2-1, D7 = (k2+k3-p)^2-1, D8 = (k3-p)^2-1, D9 = (k1+k2)^2. [H]
+  - I15 = {D5,D6,D7,D8}: with a, b, c the momenta of D5, D8, D7, D6 has a + b + p and c is free. So T * S_mmm at p^2 = 1. Right.
+  - I16 = {D2,D3,D6,D7}: k1 occurs only in D6, shift it: T; the rest is k2^2, k3^2, (k2+k3-p)^2-1 = S_m00. Right.
+  - I18 = {D4,D7,D8}: k1, k2, k3 separate after shifts: T^3. Right.
+  - The Jacobians are 1 and all measures are per loop, so no factor arises.
+- *{A3,A5}, {A4,A5} = T^2*: right, unit shifts; needed, since the solver finds them as separate masters. [H]
+- *Dotted S_mmm at p^2 = 1* reduces [C, exact]: only S_mmm, S_m00 and the three T^2 remain as masters. This is expected, because p^2 = m^2 is a pseudothreshold of the equal-mass sunrise, where its second master becomes dependent.
+
+## 4. Normalisation [H]
+
+- hdr: sum dr_f = N0 (sum V_f + ct)/(512(3-2eps)(2-2eps)) and (d-1)(d-2) = (3-2eps)(2-2eps). With a_e = (4 pi)^{3(2-d/2)} X_3/(512(d-1)(d-2)) this gives N0 = (4 pi)^{3 eps} and ct = CT_X = 8(d-1)(d-2) CT. All three counterterm factors carry the same (4 pi)^{3(2-d/2)}, so no relative factor appears.
+- Absolute check of the projector: my X1 = 4(d-5)(d-4)(d-2)^2(d-1)/(d-3) T. Divided by 32(d-1)(d-2) this is (4-d)(5-d)(d-2)/(8(d-3)) T, the reduced f1aV0p of SETE-NORMALIZATION.md. So CT_X and the family values use the same raw projector.
+- Gamma(1+eps)^3 is in g of `SetEMasterValues`, not in ct or N0. CTDR.md does not claim otherwise.
+- Reminder: in ASSEMBLY-GAP-v2 the ct_f must be CT_X (raw), not CT (R1 of round 2).
+
+## Minor remarks
+
+- Section 2, "identically as rational functions" is now justified; cite the exact reduction instead of the 48 points.
+- Say that hct is needed only for d near 4, d != 4.
+
+## Not checked in round 3
+
+- The integrands for general d were not re-derived symbolically; they were tested at d = 4, 6, 8 as listed.
+- Facts F1, F2, F5 of CTDR.md in DR (IBP, shifts, differentiation under the integral) are standard assumptions here, not proved. No Lean theorem states them for these families.
+- Z1 = Z2 in DR; that the 71 Lean graphs, continued to d, equal this expression (only the class table was compared).
+- The 48-point run and `recon.py` were not rerun (python-flint is not installed); they are no longer needed.
+- Nothing about the master values or the ten family values V_f.
