@@ -493,7 +493,9 @@ theorem Sum.build_eval (sel : ℕ) (E : Sum) (f : Forest) (t : Tree) (K : Forest
         obtain ⟨f', t', h5, e5, e6⟩ := ih _ _ h4
         refine ⟨f', t', h5, fun j hj => ?_, fun hs => ?_⟩
         · rw [e5 j hj, e1 j hj, Sum.eval, der_add, hsub, hkey, hw, one_mul, one_mul]; ring
-        · rw [e6 hs, e4, Sum.eval, WordSeries.add_apply, hsub0, hkey, hw, one_mul, digitProd_zero]; ring
+        · rw [e6 hs, e4, Sum.eval, WordSeries.add_apply, hsub0, hkey, hw, one_mul,
+            digitProd_zero]
+          ring
       | false =>
         rw [h3] at h1
         obtain ⟨f', t', h5, e5, e6⟩ := ih _ _ h1

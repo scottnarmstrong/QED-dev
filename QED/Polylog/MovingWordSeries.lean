@@ -165,7 +165,8 @@ theorem word_mul (u v : List ℕ) : word u * word v = ((shuffle u v).map word).s
     | nil => simp [word_nil]
     | cons b v ihv =>
       rw [shuffle_cons_cons, List.map_append, List.sum_append]
-      refine ext_der (by rw [add_apply, h0, h0, mul_nil, word_cons_nil, zero_mul, add_zero]) fun k => ?_
+      refine ext_der (by rw [add_apply, h0, h0, mul_nil, word_cons_nil, zero_mul, add_zero])
+        fun k => ?_
       rw [der_add, hs, hs, der_mul, der_word_cons, der_word_cons, ← ihu, ← ihv]
       split_ifs <;> simp
 
