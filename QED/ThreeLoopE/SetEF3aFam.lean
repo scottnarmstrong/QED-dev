@@ -43,6 +43,9 @@ def aFacts : List PFact :=
     ⟨aOne, ![0, 1, 0], false, 1⟩, ⟨aOne, ![0, 0, 1], false, 1⟩, ⟨aOne, ![1, 1, 0], false, 3⟩,
     ⟨aOne, ![0, 1, 1], false, 3⟩, ⟨aOne, ![1, 1, 1], false, 5⟩]
 
+/-- The powers to which the labels are lifted, as a list for the kernel checks. -/
+def aNuLs : List ℤ := [1, 1, 1, 2, 2, 2, 2, 2, 0]
+
 /-! ### Terms and blocks -/
 
 /-- The blocks of f3a. -/
