@@ -13,7 +13,8 @@ public import QED.ThreeLoopE.SetEI1Term
 The terms `T(9,10;3) / β²` and `T(12,9;3) / α²` of `J₃` have the sum `T(12,10;3) / β²` plus a term
 without the pole `δ`. The `t` integral of the first part is a sum of words in `u`, on both sides of
 the zero of the leading coefficient of `δ`, without `π ^ 2`.
-Notation as in `SetEI1Link`: `h = s g²`, `D = 2 g + 1`, `k = g²`.
+Notation as in `SetEI1Link`: `h = s g²`, `D = 2 g + 1`, `k = g²`. In the other chart `p > q` one has
+`h = s (1 + g)² + 2 g + 1`, `D = -(2 g + 1)`, `k = (1 + g)²`, so `D` may have either sign.
 -/
 
 @[expose] public section
@@ -82,10 +83,13 @@ noncomputable def p3Coef (h D k u : ℝ) : List ℕ → ℝ
 
 variable {h D k u : ℝ}
 
-theorem p3_fib (hh : 0 < h) (hD : 0 < D) (hk : 0 < k) (hu : 0 < u)
+theorem lkQ_pos (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) : 0 < lkQ h D k := by
+  rw [show lkQ h D k = (h + D) * (D + k) + h * (h + (D + k)) by rw [lkQ]; ring]; positivity
+
+theorem p3_fib (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu : 0 < u)
     (hd : h * (h + D) - u * (D + k) * k ≠ 0) {w : List ℕ} (hw : PvOk p3Tab 5 w) :
     pvWords (fun i => (p3Rat h D k i).val) 5 w u = p3V h D k u w := by
-  have hQ : 0 < lkQ h D k := by unfold lkQ; positivity
+  have hQ := lkQ_pos hh hH hG
   refine rat_fib (κ := (D + k) * k) (by positivity) rfl (fun i hi => ?_) (by decide) (by decide)
     (by decide) rfl (by positivity) (fun y => ?_) (fun y _ => ?_) (fun i h0 hi h5 y hy => ?_)
     ⟨rfl, rfl⟩ (fun y hy hyb => ?_) rfl (fun i hi h0 => ?_) (fun i hi h0 => ?_) rfl hu
@@ -113,34 +117,34 @@ theorem p3_fib (hh : 0 < h) (hD : 0 < D) (hk : 0 < k) (hu : 0 < u)
       first | trivial | field_simp
   · rw [e]; field_simp; ring
 
-theorem p3_log (hh : 0 < h) (hD : 0 < D) (hk : 0 < k) (hu : 0 < u)
+theorem p3_log (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu : 0 < u)
     (hd : h * (h + D) - u * (D + k) * k ≠ 0) : 0 < (p3Rat h D k 6).val u ∧
       (p3Rat h D k 6).val u = (h * (h + D) + u * lkQ h D k) / (u * lkQ h D k) ∧
         p3V h D k u [6] = -log ((p3Rat h D k 6).val u) := by
-  have hQ : 0 < lkQ h D k := by unfold lkQ; positivity
+  have hQ := lkQ_pos hh hH hG
   have c6 : (p3Rat h D k 6).val u = (h * (h + D) + u * lkQ h D k) / (u * lkQ h D k) := by
     sl_unfold [p3Rat]
   have p6 : 0 < (p3Rat h D k 6).val u := by rw [c6]; positivity
   refine ⟨p6, c6, ?_⟩
-  rw [← p3_fib hh hD hk hu hd (by unfold PvOk; decide), ← mwordInf_singleton p6]; simp [pvWords]
+  rw [← p3_fib hh hH hG hk hu hd (by unfold PvOk; decide), ← mwordInf_singleton p6]; simp [pvWords]
 
 /-- The term as a sum of words in `t`. -/
-theorem p3_words (hh : 0 < h) (hD : 0 < D) (hk : 0 < k) (hu : 0 < u)
+theorem p3_words (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu : 0 < u)
     (hd : h * (h + D) - u * (D + k) * k ≠ 0) {t : ℝ} (ht : 0 < t) :
     i1J3T (i1UChart (h / (D + k)) ((h + D) / k) t u) 12 10 3 = (p3Words.map fun w =>
       p3Coef h D k u w * mword (w.map fun i => (p3Rat h D k i).val u) t).sum := by
-  have hQ : 0 < lkQ h D k := by unfold lkQ; positivity
+  have hQ := lkQ_pos hh hH hG
   let y := i1UChart (h / (D + k)) ((h + D) / k) (u := u)
   set c := fun i => (p3Rat h D k i).val u with hc
   have c0 : c 0 = 0 := by sl_unfold [hc, p3Rat]
   have c1 : c 1 = 1 := by sl_unfold [hc, p3Rat]
   have c2 : c 2 = (h + (D + k)) / h := by sl_unfold [hc, p3Rat]
   have c3 : c 3 = lkQ h D k / (h * (h + (D + k))) := by sl_unfold [hc, p3Rat]
-  obtain ⟨p6, c6, v6⟩ : 0 < c 6 ∧ c 6 = _ ∧ _ := p3_log hh hD hk hu hd
+  obtain ⟨p6, c6, v6⟩ : 0 < c 6 ∧ c 6 = _ ∧ _ := p3_log hh hH hG hk hu hd
   have p2 : 0 < c 2 := by rw [c2]; positivity
   have p3 : 0 < c 3 := by rw [c3]; positivity
   have v16 : p3V h D k u [1, 6] = mwordInf [1, c 6] := by
-    rw [← p3_fib hh hD hk hu hd (by unfold PvOk; decide), ← c1]; simp [pvWords, hc]
+    rw [← p3_fib hh hH hG hk hu hd (by unfold PvOk; decide), ← c1]; simp [pvWords, hc]
   have a3 (t : ℝ) (ht : 0 < t) : (i1LastAffine (y t) 3).1 =
       (t + 1) ^ 2 * (lkQ h D k / (k * (D + k))) := by
     simp [y, i1LastAffine, i1UChart, lkQ]; field_simp; ring
@@ -181,7 +185,7 @@ theorem p3_words (hh : 0 < h) (hD : 0 < D) (hk : 0 < k) (hu : 0 < u)
 /-- **The pair `i = 3`.** The `t` integral of `-y₂ T(12,10;3) / (2 δ β²)` in the chart is a sum of
 words in `u` on both sides of the zero of the leading coefficient of `δ`; behind it the integral is
 a principal value, and no `π ^ 2` occurs. -/
-theorem p3_value (hh : 0 < h) (hD : 0 < D) (hk : 0 < k) (hu : 0 < u)
+theorem p3_value (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hD : D ≠ 0) (hu : 0 < u)
     (hd : h * (h + D) - u * (D + k) * k ≠ 0) :
     HasPVFP (fun t => let y := i1UChart (h / (D + k)) ((h + D) / k) t u;
       t * -(t * (1 + t) ^ 2 * (y 2 / (2 * (i1J3Alpha y - i1J3Beta y)) *
@@ -191,7 +195,7 @@ theorem p3_value (hh : 0 < h) (hD : 0 < D) (hk : 0 < k) (hu : 0 < u)
         (lkPf u h D k 0 + lkPf u h D k 1) * p3V h D k u (4 :: w) + lkPf u h D k 2 *
           if w = [] then (lkTb h D)⁻¹ else (p3V h D k u w - p3V h D k u (4 :: w.tail)) /
             (lkTb h D - (p3Rat h D k (w.headD 0)).val u))).sum := by
-  have hQ : 0 < lkQ h D k := by unfold lkQ; positivity
+  have hQ := lkQ_pos hh hH hG
   have c1 : (p3Rat h D k 1).val u = 1 := by sl_unfold [p3Rat]
   have c2 : (p3Rat h D k 2).val u = (h + (D + k)) / h := by sl_unfold [p3Rat]
   have c3 : (p3Rat h D k 3).val u = lkQ h D k / (h * (h + (D + k))) := by sl_unfold [p3Rat]
@@ -201,7 +205,7 @@ theorem p3_value (hh : 0 < h) (hD : 0 < D) (hk : 0 < k) (hu : 0 < u)
   have p4 : 0 < lkTb h D := by unfold lkTb; positivity
   have hc : lkTd u h D k ≠ 0 := div_ne_zero (by positivity) hd
   have H := term_value (T := p3Tab) (c := fun i => (p3Rat h D k i).val) (d := 5) (e := 1) (m := 4)
-    (y := u) (fun w hw => p3_fib hh hD hk hu hd hw) (lkPf u h D k 0) (lkPf u h D k 1)
+    (y := u) (fun w hw => p3_fib hh hH hG hk hu hd hw) (lkPf u h D k 0) (lkPf u h D k 1)
     (-(lkPf u h D k 0 + lkPf u h D k 1)) (lkPf u h D k 2) (p3Coef h D k u) p3Words
     (by unfold PvOk; decide) (fun i hi h5 => ?_) (c5 ▸ hc) c1 (by decide) (c4 ▸ p4) (by decide)
     ?_ (fun hn => ?_)
@@ -210,8 +214,8 @@ theorem p3_value (hh : 0 < h) (hD : 0 < D) (hk : 0 < k) (hu : 0 < u)
     · exact congrArg List.sum (List.map_congr_left fun w _ => by ring)
     · have h0 : t + lkTd u h D k ≠ 0 := fun h => hne (by
         rw [← abs_neg, ← eq_neg_of_add_eq_zero_left h, abs_of_pos ht])
-      exact (congrArg (t * ·) (lk_pf hu hh hD hk hd ht h0 _)).trans (by
-        rw [p3_words hh hD hk hu hd ht]; ring)
+      exact (congrArg (t * ·) (lk_pf hu hh hD hH hG hk hd ht h0 _)).trans (by
+        rw [p3_words hh hH hG hk hu hd ht]; ring)
   · simp only [p3Tab, List.length_cons, List.length_nil] at hi
     interval_cases i <;> first | exact absurd rfl h5 | (sl_unfold [p3Rat]; positivity)
   · have e2 : (h + (D + k)) / h - lkTb h D = k / h := by rw [lkTb]; field_simp; ring
@@ -224,10 +228,10 @@ theorem p3_value (hh : 0 < h) (hD : 0 < D) (hk : 0 < k) (hu : 0 < u)
     rw [← sub_ne_zero, c4]
     interval_cases x
     · simpa [RatLetter.val, RatLetter.num, p3Rat, listPoly] using p4.ne'
-    · rw [c1, e1]; exact neg_ne_zero.2 (by positivity)
+    · rw [c1, e1]; exact neg_ne_zero.2 (div_ne_zero hD hh.ne')
     · rw [c2, e2]; positivity
     · rw [c3, e3]; positivity
-  · obtain ⟨-, c6, v6⟩ := p3_log hh hD hk hu hd
+  · obtain ⟨-, c6, v6⟩ := p3_log hh hH hG hk hu hd
     have c0 : (p3Rat h D k 0).val u = 0 := by sl_unfold [p3Rat]
     simp only [c5] at hn ⊢
     obtain ⟨E, hE⟩ : ∃ E, E = u * (D + k) * k - h * (h + D) := ⟨_, rfl⟩
