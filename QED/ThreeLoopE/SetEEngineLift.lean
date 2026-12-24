@@ -147,44 +147,4 @@ def Block.toD {T : Table} (S : Block T) (hw : ∀ x ∈ orth (Fin T.n), 0 < S.w 
   deriv_atom := S.deriv_atom
   deriv_w := S.deriv_w
 
-namespace CPoly
-
-/-- The power of a polynomial. -/
-def pow (P : CPoly) : ℕ → CPoly
-  | 0 => [([], 1)]
-  | e + 1 => mul P (pow P e)
-
-/-- A monomial placed at the atoms `l, l + 1, …`, with the polynomial `σ i` put for atom `i`. -/
-def monoSubst (σ : ℕ → CPoly) : ℕ → Mono → CPoly
-  | _, [] => [([], 1)]
-  | l, e :: m => mul (pow (σ l) e) (monoSubst σ (l + 1) m)
-
-/-- Substitution of the polynomials `σ i` for the atoms. -/
-def subst (P : CPoly) (σ : ℕ → CPoly) : CPoly := sum (P.map fun t => smul t.2 (monoSubst σ 0 t.1))
-
-theorem eval_pow (P : CPoly) (v : ℕ → ℝ) : ∀ e, (pow P e).eval v = P.eval v ^ e
-  | 0 => by simp [pow, Mono.eval_nil]
-  | e + 1 => by rw [pow, eval_mul, eval_pow P v e, pow_succ']
-
-theorem eval_monoSubst (σ : ℕ → CPoly) (v : ℕ → ℝ) : ∀ (m : Mono) (l : ℕ),
-    (monoSubst σ l m).eval v = Mono.eval m fun i => (σ (i + l)).eval v
-  | [], _ => by simp [monoSubst, Mono.eval_nil]
-  | e :: m, l => by
-    rw [monoSubst, eval_mul, eval_pow, eval_monoSubst σ v m, Mono.eval_cons, zero_add]
-    congr 2
-    funext i
-    congr 2
-    omega
-
-theorem eval_subst (P : CPoly) (σ : ℕ → CPoly) (v : ℕ → ℝ) :
-    (subst P σ).eval v = P.eval fun i => (σ i).eval v := by
-  rw [subst, eval_sum, List.map_map]
-  induction P with
-  | nil => rfl
-  | cons t P ih =>
-    simp only [List.map_cons, List.sum_cons, Function.comp_apply, eval_smul, eval_monoSubst, ih,
-      eval_cons, add_zero]
-
-end CPoly
-
 end QED.ThreeLoopE.Engine

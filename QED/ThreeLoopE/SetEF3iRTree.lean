@@ -34,7 +34,7 @@ run_cmd do
     (ns, missing, #[], {}) | throwError "no tree"
   addTree 1000 T
   addCones dataS R (K.toList.map (cone M 12))
-  addLit `vs (R.map Ray.v)
+  addLit `rvs (R.map Ray.v)
 
 /-- The rays of the cones. -/
 noncomputable def cs : List (List ℕ) := conesP.map Prod.fst
