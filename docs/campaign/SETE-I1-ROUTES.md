@@ -1019,3 +1019,181 @@ Chart x: y = (u,p,1,t,q); int P = 2 int P_half by the mirror. Engine `hy.py` (un
 ## 2. For a1g and a1f
 Use `data/Q_Mp_b_B3.pkl` (A) or `data/Q_Mp_a_B3.pkl` (B): the full Q, format of I1.pkl. The extra terms alone are minus the entries of `data/P_*.pkl` for the letters other than q1, q2.
 Q has NOT been integrated here in either region.
+
+## 3. Separate counterterms for D < 0 and D > 0 (state 2026-12-23 late; D>0 search PAUSED by the coordinator)
+Resume from here. Scripts: `h_reg.py` (bad cones per region), `convreg.py`/`convU.py` (fan proofs on a half space), `mkreg.py` (P, Q pkl), `regint.py`/`reg4.py` (exact P per region),
+`pqn.c`, `pqt.c`, `qq.c` (quadrature), `possearch.py`, `possel2.py`, `both.py`, `both2.py` (D>0 weight searches), `negsearch.py`, `negG.py` (D<0 searches).
+Region fan proof (DERIVED method): D < 0 <=> y1y3 > y0y4 <=> f(w) = w0+w4-w1-w3 > 0 in valuation coordinates. This is exact, because D is a binomial, so each region is a polyhedral cone in log coordinates.
+Add the Newton polytope of D to the fan (this puts the wall f = 0 into it), then require s > 0 on every ray with f >= 0 (D<0) or f <= 0 (D>0). R_q1 has no pole at D = 0, so the cut costs nothing.
+
+### 3.1 Bad directions of R_q1 log q1 per region (DERIVED, `h_reg.py`)
+- closure of D<0: cones {(0,0,0,1,1),(0,0,1,1,1),(1,0,0,1,0),(1,0,0,1,1)} and {(1,0,0,0,1),(2,1,1,1,0)} (18 directions with faces).
+- D>0: {(0,0,0,1,1),(0,0,1,1,1),(0,1,1,1,1),(1,1,1,1,0)}, {(0,0,0,1,1),(0,0,1,1,1),(1,0,0,1,0),(1,1,1,1,0)}, {(1,1,1,1,0),(2,1,1,1,0)} (25 directions).
+- (1,0,0,1,0) lies on the wall. y4->oo alone, (1,1,1,1,0), lies only in D>0; y0->0 alone, (1,0,0,0,0), only in D<0.
+
+### 3.2 D < 0: variant N1 (ACCEPTED by the coordinator; a1i passes two steps in chart Aq: 43 -> 1365 -> 1785 terms)
+    P_minus = R_q1 log( q1/((y0+y3)(y1+y2)) ) + mirror = R_q1 log(1 + y0y3/((y0+y3)(y1+y2))) + mirror  (>= 0).
+- The only product of the 40 library letters that is right on all 18 directions. No C1, no y4. New log letters in Q_minus: y1+y2, y2+y3; no new pole.
+- Fan proof on D<0: DERIVED, min s = 1/2 (19 rays, 17 with f >= 0). Data: `data/P_Dneg_N1.pkl`, `data/Q_Dneg_N1.pkl` (I1 = P+Q at 4 points to 57+ digits).
+- **int_{D<0} P_minus = 2 [ L2^5/60 - (5/3) z2 L2^3 - (49/40) z2^2 L2 + (11/8) z2 z3 + (365/64) z5 - 2 Li5(1/2) ] = 8.81573134320884328127749303151.**
+  DERIVED by the exact engine; the same value comes out of 52 complete orders in 6 (chart, variable) pairs (`reg4.py`).
+  Best example: chart x, y1 = y0y4(1+z)/y3, order y4, z, y0, y3: 3 -> 72 -> 210 -> 14 -> 1 terms. NUMERICAL check: 4-dim quadrature (`pqn.c`) 4.40786567160372 for the half (12 digits).
+  Note: chart ut with t eliminated is not a valid region chart (there D = t(1+t)(uq-p)). Its orders gave other numbers; they were discarded as my error, not the engine's.
+- In a1i's chart C*, Q_minus fails at step 2 in all 24 orders (`qneg.log`). By isolation, the cause is R_q1 log(y0+y3) (pair y0+y3 / pole C1).
+  It passes in chart Aq (a1i).
+
+### 3.3 D > 0: variants and their status
+| variant | counterterm (+ mirror) | fan proof on D>0 | new in Q_plus | P exact (plain chart) | a1g (chart a,b,x,w) |
+|---|---|---|---|---|---|
+| T `Dpos_TMp` | phi log(C1/y4) + (1-phi) log((y0+y3)(y1+y2+y3)), phi = y3y4/M' | DERIVED, s >= 1/2 | letters C1, y4; no pole | yes, value below | FAILS at the a-step (mixed (a,tau) quadratics from its letters) |
+| U0 `Dpos_U0` | phi log(a2/y4) + (1-phi) log((y0+y3)(y1+y2+y3)), phi = y3y4/G0, G0 = y0y1+y1^2+y3^2+y3y4 | DERIVED, s >= 1/2 | letters y4, y0; pole G0 | NO: G0 is quadratic in p and t | FAILS at the x-step (pole G0) |
+| U, U4 (other G) | the same with 9 other G (`possel2.log`) | DERIVED | y4, y0; pole G | not tried | all fail at x (a1g, gtest.log) |
+| A, B (section 0) | whole orthant | DERIVED | C1, y4, y1+y2 | yes (section 1) | not passed (a1g) |
+- **int_{D>0} P_T = 2 x (1/128)[ (136/15) L2^5 + (160/3) z2 L2^3 - (64/3) L2^4 - (1352/5) z2^2 L2 - 160 z2 L2^2 - (168/5) z2^2 - 322 z2 z3 + 192 z2 L2 + 144 z3 + 1056 z5 - 512 Li4(1/2) - 1088 Li5(1/2) ]
+  = -10.41466839570210403215254781.** DERIVED (8 orders agree, e.g. chart ut with y1 = uq/(1+z)); NUMERICAL check `pqt.c`: half -5.207334198004 against -5.2073341978510.
+- P_U0 in the plain charts with y0 or y4 first and y1, y3 last (`pu.py`): all 16 such orders fail. The best reach step 2 (y4/z first: 8 -> 457 terms) and then fail ("polynomial part": the prefactor does not decay in the next variable).
+  Orders with y0 or y4 first fail at step 1 (G0 nonlinear after the substitution). So P_U0 is NOT exact in charts x/ut.
+- a1g's rule for a phi denominator G in chart (a,b,x,w), D>0 (a1g, `plans/a1g/resrule.py`, function bad(G), about 20 s per G): multilinear is not enough.
+  Every b-dependent chart factor of G must already be a factor of I1/R_q1 in the chart, or else all its b-resultants with the existing b-factors must be linear in x.
+  M' passes (its factors a, b, a+b, aw+a+bx+b, bx+b+x are all old); G0 gives the new factor ax+bw and fails.
+- Weights good in BOTH charts with h1 = a2/y4 (`both.py`, `both2.py`): phi = A/(A+B), A, B products of at most 2 allowed linear forms; 120 pairs pass the valuation conditions.
+  None is good in both charts. 8 are multilinear in a1g's chart but all contain y1^2 and y3^2 (G0 family). 2 are linear in the plain charts but have degree 3 in a1g's chart:
+  y3y4/((y0+y1)(y2+y3)+y3y4) and y3y4/((y2+y3)(y0+y1+y2)+y3y4). The conditions that fix phi: phi -> 1 on (1,1,1,1,0),(2,1,1,1,0),(3,2,2,2,0); phi -> 0 on
+  (1,0,0,1,0),(0,0,0,1,0),(0,1,1,1,1) and on the rest of the directions where a2/y4 is wrong (list in `h_reg.py` output). These are valuation results, not a proof for all G.
+- **Can D>0 be split with single-variable letters y0..y4 only? NO** (DERIVED, short argument). (1,1,1,1,0) lies in D>0 (f = -1). R_q1 log q1 diverges logarithmically there (s = 0),
+  so the counterterm must satisfy sum_i phi_i log h_i = log q1 + o(1) on that ray, with generic leading coefficients c.
+  There lead(q1) = q1(c0..c3) itself, which is irreducible and not a monomial. With monomial letters the sum is sum_j psi_j(c) log c_j with bounded rational psi_j.
+  That cannot equal log q1(c): put all c_j = s; then log(5 s^2) = log 5 + 2 log s would need sum psi_j = 2 + log 5/log s, which is not rational in s.
+  The same holds on (1,0,0,1,0) (lead (y0+y3)(y1+y2)) and on (0,0,0,1,1) (lead y0(y1+y2)). So D>0 NEEDS a letter whose leading form on (1,1,1,1,0) contains q1:
+  among the letters and poles of I1 these are only C1, a2, a6. It also needs letters carrying y0+y3 (or C1/y4) on (1,0,0,1,0) and y1+y2 on (0,0,0,1,1).
+  a1g's single tests with coefficient R_q1: log y4 passes; log a2, log(y1+y2+y3), log(y0+y3), log C1 fail at the a-step.
+- OPEN for the author: a D>0 split with one of C1/a2/a6 that a1g's chart accepts (perhaps a different coefficient than R_q1 times a weight, since the failures are coefficient-dependent), or another chart for D>0.
+
+### 3.4 Consistency check (NUMERICAL)
+int_{D<0} P_N1 + int_{D>0} P_T (exact, -1.59893705249326) + quadrature of Q_minus over D<0 and of Q_plus over D>0 (`qq.c`, long double, chart x with y1 eliminated)
+should equal int I1 = 3.107328205197064. Quadrature results are in the table below.
+| h | Q_minus over D<0 | Q_plus over D>0 | P (exact) + Q | minus int I1 |
+|---|---|---|---|---|
+| 0.15 | -8.00694969221458 | 12.7132175976095 | 3.10733085291 | 2.6e-6 |
+| 0.11 | -8.00694954117445 | 12.7132149196372 | 3.10732832597 | 1.2e-7 |
+The sum converges to int I1 as h decreases. Agreement is about 7 digits, limited by the Q_plus quadrature.
+
+# The conic chart and the integration of Q for D > 0 (A1g, offline, 2026-12-23; search paused)
+
+# A1g (offline, 2026-12-23; working file)
+
+Status words: DERIVED (exact computation), NUMERICAL (digits given), OPEN. Nothing fitted.
+
+## RESUME HERE: D>0 search for the q1,q2 counterterm (PAUSED by the coordinator pending the author's decision)
+All DERIVED with the exact engine (hy.py copy), region D>0, chart (a,b,x,w): y2=1, A=1/a, B=1/b, p=b(1+x), q=a(1+w); steps b, x, then w = tau^2/(1+tau), then a.
+Q0 = I1 without its q1,q2 terms (diverges; stand-in). Each variant is fed as Q0 + its small extra terms (`qvx.py`), checked against a1h's Q_*.pkl at 3 random
+points to 37-45 digits. Driver `qv.py` (fast collect during b,x via `fastcollect.py`, FULL collect before a; without the full collect spurious mixed letters survive).
+Sizes = terms after b / after x / after tau / after full collect (prefactors).
+
+**Bottom line: T (a1h `Q_Dpos_TMp`, 12,553 terms) is the best CONVERGENT variant, and it still fails at the a-step (step 3).**
+
+### (1) One row per variant
+| variant | step reached | sizes | blockers at the a-step |
+|---|---|---|---|
+| Q0 (stand-in, divergent) | all 3 pass | 1561 / 1093 / 2177 / 2169 (9) -> 744 terms, 230 words, 4 prefactors | none; 1-dim letters tau, tau+1, tau+2, tau^2+tau+1, tau^2-tau-1, tau^2+2tau+2 (data_Q0_after3.pkl) |
+| first version (log S, log S', 1/Sigma) | fails at b (or x in other orders) | - | S = y0+y1+y2+y3 quadratic in a (S' in b) |
+| first version without log S (diagnostic) | fails at a | 4442 / 7168 / 11743 | a^2+a+1 plus 6-9 mixed, one cubic (from 1/Sigma) |
+| A (`Q_Mp_b_B3`) | fails at a | 1392 / 8028 / 13832 / 31705 (66) | B1..B4 |
+| B (`Q_Mp_a_B3`) | fails at a | 1374 / 7480 / 12797 / 29819 (59) | B1..B4 |
+| C (`Q_Mp_y1_B3`) | fails at a | 1387 / 8458 / 14028 / 27191 (61) | B1..B4 |
+| **T (`Q_Dpos_TMp`)** | fails at a | 1131 / 4685 / 8651 / **12553 (31)** | B2, B3, B4 as letters (428, 225, 396 words), B1 as a pole only |
+| U (`Q_Dpos_U0`) | fails at x | 1174 / - | pole G0: new chart factor ax+bw gives x^2+x-w after b |
+The four blockers (t = tau; second form with w = t^2/(1+t), divided by (1+t)); none depends on a alone, all are LINEAR in w:
+- B1 = a^2(t^2+t+1) - t^2 ~ (w+1)a^2 - w;  disc_a 4t^2(t^2+t+1) ~ w(w+1)
+- B2 = a^2(t^2+t+1) + 2at^2 + t^2 ~ (w+1)a^2 + 2wa + w;  disc_a -4t^2(t+1) ~ -w  (no real root)
+- B3 = (t^2+t+1)(a^2-1) - a(t+1) ~ (w+1)(a^2-1) - a;  disc_a 4t^4+8t^3+13t^2+10t+5 ~ 1+4(w+1)^2
+- B4 = (t^2+t+1)a(a+1) - (t+1) ~ (w+1)a(a+1) - 1;  disc_a (t^2+t+1)(t^2+5t+5) ~ (w+1)(w+5)
+w = t^2/(1+t) rationalises only Lq's w(w+4), not these discriminants.
+
+### (2) Isolation: Q0 + one term (with mirror) at a time (`tol.py`, `blk.py`, `isoU.py`, `isoT.py`, `gtest.py`)
+- PASS all 3 steps: R_q1 log L for L in {y0..y4, y0+y1, y1+y2, y2+y3, y3+y4, y0+y1+y2, y2+y3+y4, y0y4, y1y3}. In particular **R_q1 log y4 (no phi) passes (737 terms)**,
+  so the pole C1 of R_q1 brings no blocker by itself. y1+y3, y0+y1+y3 pass with new 1-dim letters.
+- FAIL at a: R_q1 log(y0+y3) -> B4 (66 words); R_q1 log C1 -> B4 (66 words); R_q1 log a2 -> B2-type mixed letters; R_q1 log(y1+y2+y3) -> B2.
+- Pole M' (T's phi = y3y4/M'): passes b and x but alone (R_q1 phi log y4) brings B1, B3, B4 as POLES at a; with log C1 they also become letters;
+  (1-phi) log(y1+y2+y3) adds B2.
+- Pole Sigma: R_q1 (y4/Sigma) log y0 fails at a with a^2+a+1 (a alone, disc -3) and 6 mixed blockers; Sigma is also the main source of size (tau-step 5000-12000 terms).
+- Pole G0 (U) and all 10 GOOD G's of a1h's possel2.log fail at x.
+- FAIL at b: S, S' and the 12 linear forms listed in G-12 (not multilinear in this chart).
+- **Rule for a phi denominator G** (`resrule.py`, function bad(G), agrees with the engine): every b-dependent chart factor of G must already be a chart factor of I1/R_q1,
+  or else all its b-resultants with the existing b-factors must be linear in x. M' meets the rule (chart factors a, b, a+b, aw+a+bx+b, bx+b+x, all old). G0 does not: its new factor ax+bw,
+  put into a+b(x+1), gives x^2+x-w. Meeting the rule gets you past x, but as M' shows it does not guarantee the a-step.
+
+### (3) Ideas left (all UNTESTED)
+- w as third variable for the non-Lq part: B1..B4 are linear in w, and Lq is the only w-quadratic letter. One diagnostic on variant A (`aw.py`, before it was dropped):
+  124 words contain both a w-quadratic and another a-quadratic letter, so a clean split by words does not exist there. The same count for T is not done.
+- The method of plans/a1e/ROUTE.md 3c on the dilogarithms: check whether the B1..B4 words are of the form Li2(1-z)*Lam, e.g. B4 ~ z-1 with z = (w+1)a(a+1)
+  (compare Lq: zeta = a(a+1)(w+1)^2/(aw+a+w)); then T - S with a counterterm S of linear letters.
+- Constants over Q(omega) or Q(sqrt5) for a-alone quadratics: moot, because there are none in T (a^2+a+1 came only from Sigma). The engine as written supports only rational roots,
+  and logs of powers of 2 as constants.
+- Golden-ratio regularity of the Q0 1-dim function (pole tau^2-tau-1 in one prefactor): not checked; `ev1v.py` (vectorised complex-path evaluator) is written but was never run.
+
+
+## 0. Status (newest first)
+- **(G-13) Chart A=(1+w)/q, B=(1+x)/p (p,q,x,w>0), D>0 (`pqrun.py`): Q0 passes x,w in both orders (48 -> 904 resp. 854 terms); TRUE Q fails at step 2 in both orders.**
+  After step 1 letters quadratic in the second variable appear (`pqdiag.py`), e.g. w^2p+wpq+2wp+p+q, w^2+wq+q^2+w (pole). Source, by adding one term at a time to Q0 (`pqdiag2.py`, `pqdiag3.py`):
+  (i) the pole Sigma: R_q1 (y2/Sigma) log y0 fails, R_q1 log y0 passes (56 -> 924 -> 1060 terms, 3 steps); (ii) the letters C1, y0+y3, S with coefficient R_q1 fail even without Sigma.
+  Chart (a,b,x,w), Q without the log S, log S' terms (`qrun3.py`, diagnostic only, not convergent): b, x, tau pass (92 -> 4442 -> 7168 -> 11743 terms), step a fails (a^2+a+1 and similar).
+  Verdict: the obstruction is the counterterm letters plus the Sigma pole, not Q0.
+- **(G-12) TRUE Q (a1h split, `qextra.py` -> `qextra.pkl`) does NOT pass in D>0, chart (a,b,x,w): every order fails at step 1 or 2 (`qrun2.py`).**
+  Cause: a1h's letters S = y0+y1+y2+y3 and S' = y1+y2+y3+y4 are multilinear in natural (A,B,p,q) but quadratic in a (resp. b) in the domain chart
+  p = b(1+x), q = a(1+w), A = 1/a, B = 1/b (DERIVED, `degq.py`). Linear forms multilinear in (a,b,x,w) (`linok.py`, DERIVED):
+  OK: y0..y4, y0+y1, y0+y3, y1+y2, y1+y3, y1+y4, y2+y3, y3+y4, y0+y1+y2, y0+y1+y3, y1+y2+y3, y1+y3+y4, y2+y3+y4, y0+y1+y3+y4, Sigma=y0+..+y4.
+  NOT: y0+y2, y0+y4, y2+y4, y0+y1+y4, y0+y2+y3, y0+y2+y4, y0+y3+y4, y1+y2+y4, S, S', y0+y1+y2+y4, y0+y2+y3+y4.
+  Multilinearity is necessary, not sufficient: test terms R_q1 log L (`tol.py`, `tol.log`) keep step 3 linear for L in {y0..y4, y0+y1, y1+y2, y2+y3, y3+y4, y0+y1+y2, y2+y3+y4, y0y4, y1y3}
+  (y1+y3 and y0+y1+y3 add new one-variable letters), and BREAK step 3 for y0+y3, y1+y4, y1+y2+y3, y0+y1+y3+y4, Sigma, a2, y0y2+y0y3+y1y3+y2y3 (with that coefficient;
+  inside I1 the same letters are harmless, so this test is coefficient-dependent). Pole test: y2, y4, y1, y0+y1 as extra poles break it. Reported to main.
+- **(G-11) Q0 stand-in (I1 without q1,q2 terms), region D>0: step 3 PASSES with no split.** After b, x (52 -> 1561 -> 1093 terms) the 2-dim function has 12 letters;
+  the only bad one, Lq = a^2(w+1)^2 + aw(w+1) - w (= a(w+1)(aw+a+w) - w), has discriminant in a equal to w(w+1)^2(w+4).
+  **w = tau^2/(1+tau)** rationalises it (w(w+4) = tau^2(tau+2)^2/(1+tau)^2): Lq factors into (a(t^2+t+1)-t)(a(t^2+t+1)+t+1)-type linear factors, all letters linear in a.
+  Base a<<w maps to a<<tau (log w = 2 log tau - log(1+tau), leading coefficients 1: no constants). Sizes: -> 2177 terms (500 words) -> after a: 744 terms, 230 words, 4 prefactors
+  (`st34.py`, `pipe.py`, 13 s). Data: `data_Q0_after3.pkl` (exact, hy conventions). One-variable letters: tau, tau+1, tau+2, tau^2+tau+1, tau^2-tau-1, tau^2+2tau+2;
+  prefactors -tau(tau+2)/((tau+1)(tau^2+tau+1)), (4tau^3+7tau^2-3tau-2)/(tau(tau+1)(tau^2+tau+1)), -tau^3(tau+2)/((tau+1)(tau^2+tau+1)(tau^2+2tau+2)),
+  tau^5(tau+2)/((tau+1)(tau^2-tau-1)(tau^2+tau+1)(tau^2+2tau+2)). The quadratic letters survive grouping (e.g. tau^2-tau-1 in 88, 49, 86, 77 words of the four prefactors;
+  `an3.py`), and the last prefactor has a pole at tau = golden ratio inside the range. Regularity there NOT checked (stand-in diverges anyway; numerical word evaluator `ev1d.py` too slow, stopped).
+  Step 4 is not possible in hy (letters must be linear). The stand-in is divergent, so no value check was possible.
+- (G-10) The Lq dependence after b,x is NOT only Li2(1-zeta)*Lam (zeta = a(a+1)(w+1)^2/(aw+a+w), 1-zeta = -Lq/(aw+a+w)): words with Lq in the last slot remain (`lq1.py`). Superseded by G-11.
+- (G-9) Q0 stand-in passes exactly two steps in the conic chart (best b,x,a,w: 52 -> 1561 -> 1093), third step fails in all 96 orders/scalings (`totq.py`, `totq1.log`);
+  no 2-variable substitution chain (depth <= 4, 133,770 chains, `s2search*.py`) makes all 12 letters linear EXCEPT the non-birational w = 1/(t(t+1)) (found by `s2search2.py`), which led to G-11.
+- D<0 (G-4 addendum): in natural (A,B,p,q) the D<0 chart y = (Ap-1, Aq+1, s, Bp+1, Bq-1)/s has ONLY q1, q2 nonlinear (`degm.py`); the domain shift p = (1+x)/A
+  then breaks 5 more (`degm2.py`, `degm3.py`). Handed to a1i by the coordinator.
+- 2026-12-23: task changed by the coordinator: C0 is dropped (a1f: moving log a_0 into C0 creates seven bad dilogarithms in I1').
+  New task: a better first integration by parts than I-6 (section 2). Section 1 records what was found for C0 before the stop.
+
+## 1. C0 (STOPPED, not integrated). What was found
+Notation: D = y0y4 - y1y3 (a8 = y2 D up to sign), T = (y0+y3)(y1+y4), E = (y0+y1+y2)(y2+y3+y4), H = y0+y1+y3+y4.
+- (G-1) DERIVED (`id0.py`, sympy expand): **a6 = E T - D^2**, **H a2 = a0 T - D^2**, **E = a0 + y2^2**, hence a0 a6 - a2 E H = y2^2 D^2.
+  So the four letters of C0 are quadrics in the two "Pluecker" quantities D and T over the conic data a0, E, H.
+- (G-2) Conic chart (`cc.py`): y2 = 1, A = y0+y1 = 1/a, B = y3+y4 = 1/b, and xi, eta with y0 = (A xi+1)/(xi+eta), y1 = (A eta-1)/(xi+eta),
+  y3 = (B xi-1)/(xi+eta), y4 = (B eta+1)/(xi+eta), xi = b(1+x), eta = a(1+w), a,b,x,w > 0: this is the region D > 0 (one to one); D < 0 is its mirror y0<->y1, y3<->y4.
+  In it a0 a6/(a2 a4) = (a+b+1)(abxw+...+x+w)/((a+1)(b+1)(axw+...+x+w)): ALL letters of C0 and all poles of R_{a0} are MULTILINEAR in a, b, x, w
+  (DERIVED). Input 5 terms.
+- (G-3) Scan of all 24 orders x 2 regions x 4 rescalings (x or w times (a+b)/b, (a+b)/a) (`scan1.py`, `scan1.log`, 150 of 192 jobs, then stopped):
+  region D > 0: TWO steps integrate (orders x,b / x,w / a,w / b,x first): 5 -> 138..155 -> 514..620 terms; the third step meets a letter quadratic in the
+  next variable (e.g. w^2a^2+w^2a+2wa^2+wa+a^2-1). Region D < 0: one step only (5 -> 111..184 terms), then quadratic letters. NOT integrated.
+- Not tried before the stop: Cremona/rational reparametrisations of (a,w) after step 2; ideas 1, 2, 5, 6 of the C0 packet.
+
+## 2. Task 3 (coordinator, after chk_conic.py): the TOTAL I1 in the conic chart
+- (G-4) Natural form of the chart (DERIVED): A = y0+y1, B = y3+y4, p = xi = (y0+y3)/D, q = eta = (y1+y4)/D, y2 = 1, D = y0y4-y1y3 > 0;
+  inverse y = (Ap+1, Aq-1, s, Bp-1, Bq+1)/s, s = p+q, D = (A+B)/s, a6 = (A+B)^2 ((A+1)(B+1)pq - 1)/s^2. For D < 0 the SAME formulas with
+  +-1 swapped are forced (y0 = (Ap-1)/s ...): the chart is canonical, so the D<0 problem is not a choice of parametrisation inside this family.
+  Reversal y -> (y4..y0) acts as (A,B,p,q) -> (B,A,q,p) and preserves each region.
+- (G-5) In (A,B,p,q) (and in (a,b,x,w)) all 27 letters/poles of I1 are multilinear except q1 (degrees A2 B1 p2 q1) and q2 (A1 B2 p1 q2) (`deg.py`). DERIVED.
+- (G-6) Total I1, region D>0, fast exact pull-back (`fast.py`, `tot.py`, log `tot1.log`): input 47-72 terms, 14 words, 10 prefactors; the FIRST step fails
+  in all 24 orders x 4 scalings (96 jobs): every variable has q1 or q2 quadratic. DERIVED.
+- (G-7) No substitution chain of depth <= 3 from {v*w, v/w, v+w, v+1, 1/v} on (A,B,p,q) makes q1 or q2 multilinear while keeping the rest (`search.py`, `search3.py`, 85,184 + 6,400 maps; best = 2 nonlinear). DERIVED (within that family).
+- (G-8) Splitting off log q1, log q2 (coordinator item 2):
+  * P = R_q1 log q1 + R_q2 log q2 has NO pole at D = 0 (R_q1, R_q2 denominators: y0, y3, y2+y3, y1+y2, y1+y2+y3, y0+y1+y2, y0y2+y0y3+y1y3+y2y3, a cubic). But P diverges on 66 of 180 rays (`rays.py`), R_q1 log q1 alone on 36.
+  * The reversal trick (replace R_q2 log q2 by its mirror R_q1 log q1 on the reversal-invariant region) needs R_q1 log q1 - R_q2 log q2 to converge: it diverges on 66/180 and 208/720 rays (`rays2.py`). Not usable.
+  * Product counterterm h1 = prod L_j^{n_j} (40 letters: all I1 letters and poles except q1,q2,D, plus all subset sums of y) with log(q1/h1) -> 0 on all 36 rays: NONE (`hsub.py`);
+    minimal conflict: rays (0,1,1,1,1) and (1,1,1,1,0). Reason: at the vertex y4 -> oo the counterterm must reduce to q1 itself; there a6 = y4^2 q1 + O(y4) works, but not at y0 -> oo at the same time.
+  * Quadratic forms good in the conic chart (Q(N)/s^k multilinear): k=0: y0y4, y1y3; k=1: y0y2, y1y2, y2y3, y2y4, y0(y3+y4), y3(y0+y1), y1y4-y0y3, y2^2; k=2: y2(y3+y4), y2(y0+y1), (y0+y1)(y3+y4), y2^2 (`mlspace.py`).
+    q1 - y0y1 = y0y2+y0y3+y1y3+y2y3 is good (it is a pole letter of R_a0).
+  * h1 = P/ell, P good of degree 3, ell any subset sum: no solution for k = 0..3 (`hsolve.py`). Degree 4 / ell quadratic: running (`hsolve2.py`).
+
+## 3. Earlier task (superseded): other vector fields for the first integration by parts
+Started (`tab.py`, `sym.py`), stopped by the coordinator's later message before results.
