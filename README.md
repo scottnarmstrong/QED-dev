@@ -69,7 +69,7 @@ become precise; changes to their scope must be recorded.
 | Higher loops toward five-loop QED | 0/4 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 6185. **Total lines of Lean code:** 1,735,459.
+**Tracked Lean source files:** 6366. **Total lines of Lean code:** 1,794,081.
 <!-- HQ:progress:end -->
 
 ### Three-loop effort meter
@@ -95,9 +95,9 @@ worker-sessions spent and a range for what is left, and
 
 Open items (remaining range, part, item):
 
-- 11–30 (Set (e)): masters: all proved except the value of I1, which is derived from eleven statements (seven proved, four open); the link of I1 and I4 to the family values is proved
+- 11–30 (Set (e)): masters: all proved except the value of I1, which is derived from eleven statements (nine proved, two open); the link of I1 and I4 to the family values is proved
 - 2–6 (Set (e)): diagram expressions, projection and counterterms: proved at d = 4; left: the d-dimensional numerators for the scheme comparison
-- 1–5 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families and the counterterm density are proved, and (H6) follows from (HD6) and (HE6); the identity at fixed photon parameters is proved from nine relations, seven of them proved; left: two relations, the value of I1, and the seal audit
+- 1–5 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families and the counterterm density are proved, and (H6) follows from (HD6) and (HE6); the identity at fixed photon parameters is proved from nine relations, eight of them proved; left: one relation, the value of I1, and the seal audit
 <!-- HQ:threeloop:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters.
