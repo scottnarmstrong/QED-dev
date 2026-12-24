@@ -56,9 +56,8 @@ theorem mwordInf_reg_two {ι : Type*} [DecidableEq ι] {o : ι} {s : ι → ℝ 
       by_cases hi0 : i = o
       · simp [hi0]
       obtain ⟨C, hC⟩ := h i (hv i hi) hi0
-      have ht : Tendsto (fun y : ℝ => C * y) (𝓝[>] 0) (𝓝 0) :=
-        (Continuous.tendsto' (by fun_prop) 0 0 (by simp)).mono_left nhdsWithin_le_nhds
-      filter_upwards [hC, ht.eventually_lt_const (hl i (hv i hi) hi0)] with y h1 h2 _
+      filter_upwards [hC, nhdsWithin_le_nhds (((continuous_const_mul C).tendsto' 0 0
+        (by simp)).eventually_lt_const (hl i (hv i hi) hi0))] with y h1 h2 _
       linarith [(abs_le.1 h1).1]
     refine (mwordReg_scale (A := fun u => mwordInf (u.map l)) h0 hp (fun u hu => ?_) 1).congr
       (Eventually.of_forall fun y => ?_)
@@ -258,9 +257,7 @@ theorem below_reg {w : List (Option ℕ)} (hw : ∀ i, some i ∈ w → i ∈ S)
     rcases i with _ | i
     · simp [s, pvBelow]
     · simp only [s, pvBelow, h.right_pole, Option.elim, one_mul, Option.isNone_some,
-        Bool.false_eq_true, ite_false]
-      rw [div_add' _ _ _ hε.ne', div_div_eq_mul_div]
-      ring
+        Bool.false_eq_true, ite_false, div_add' _ _ _ hε.ne', div_div_eq_mul_div]; ring
   · refine mwordConv_congr fun u v _ => ?_
     congr 1
     · exact congrArg mwordInf (List.map_congr_left fun i _ => by cases i <;> simp)
@@ -278,9 +275,7 @@ theorem log_reg (hi : i ∈ S) :
   refine (h2.congr ?_).cast (by simp)
   filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (h1.continuousAt.eventually_ne
     (by simpa using h.pos.ne'))] with ε (hε : 0 < ε) h3
-  rw [← log_div h3 hε.ne', h.right_pole, one_mul]
-  congr 1
-  field_simp
+  rw [← log_div h3 hε.ne', h.right_pole, one_mul, add_div, mul_div_cancel_left₀ _ hε.ne']
 
 theorem one_reg (hi : i ∈ S) :
     MwordReg (𝓝[>] 0) (fun ε => mwordInf [c i (b + ε)]) (mwordInf [c i b]) := by
@@ -369,7 +364,6 @@ theorem right_two (hi : i ∈ S) (hj : j ∈ S) (hS : 0 ∈ S) : MwordReg (𝓝[
       mwordInf_div_one (r := (c · b)) (h.zero b) h.pos (h.letter j hj),
       mwordInf_div_two (r := (c · b)) (h.zero b) h.pos (h.letter i hi) (h.letter j hj)]
     split_ifs <;> ring
-
 
 end PvPole
 
