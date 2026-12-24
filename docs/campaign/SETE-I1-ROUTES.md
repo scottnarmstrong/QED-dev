@@ -11,8 +11,9 @@ NOT done. In the conic chart (A1g) all its letters are multilinear except those 
 two logs three of four steps go through for D > 0 and two for D < 0. Exact convergent splits
 I1 = P + Q (A1h, variants A, B, C; convergence tested independently on 132 rays each) separate them. For A and B, P
 integrates exactly through three of four steps, and the last step is known numerically (about 40 digits, no closed form yet).
-The integration of Q in the two regions is being tested. An earlier variant, with letters S, S' and a pole Sigma, failed
-there. The estimate of 15,000 lines is withdrawn until a version integrates completely.
+With separate splits for
+D < 0 and D > 0, two of four steps of Q go through for D < 0. For D > 0 all six convergent splits tried fail by the
+third step, and the search there is paused for the author's decision. The estimate of 15,000 lines is withdrawn until a version integrates completely.
 
 **Update 2026-12-23 (A1b, below).** The gluing in the inner integral holds, now also numerically at two base
 points. The parametric route with its last integral split in two charts is viable in principle and is the
