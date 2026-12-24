@@ -28,10 +28,10 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   five groups. Four groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
   the chain of two one-loop bubbles (1 diagram), the vacuum-polarization insertion in the two-loop
   vertex (12 diagrams) and the light-by-light diagrams (6 diagrams). The diagrams without fermion
-  loops (50 diagrams) are about 73% done: the exact Lean statements are frozen, all master
+  loops (50 diagrams) are about 78% done: the exact Lean statements are frozen, all master
   integrals but one (I1) are proved, and so are the limits of the diagrams; the last master
   integral, the bounds of five of the ten diagram families, and the comparison with dimensional
-  regularisation are in progress. Overall, about 90% of the estimated work is done
+  regularisation are in progress. Overall, about 92% of the estimated work is done
   ([meter](#three-loop-effort-meter)).
   <!-- HQ:tlstatus:end -->
 
@@ -89,16 +89,15 @@ worker-sessions spent and a range for what is left, and
 | Set (b) | 10 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (c) | 87 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (d) | 133 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Set (e) | 115 | 23–63 | 73% | 65–83% | `███████████████░░░░░` |
-| Model link and assembly | 66 | 3–14 | 89% | 82–96% | `██████████████████░░` |
-| **Total** | 464 | 26–77 | **90%** | 86–95% | `██████████████████░░` |
+| Set (e) | 121 | 19–51 | 78% | 70–86% | `████████████████░░░░` |
+| Model link and assembly | 70 | 2–10 | 92% | 88–97% | `██████████████████░░` |
+| **Total** | 474 | 21–61 | **92%** | 89–96% | `██████████████████░░` |
 
 Open items (remaining range, part, item):
 
-- 21–55 (Set (e)): masters: all proved except the value of I1, which is derived from eleven statements (six proved, five open); the link of I1 and I4 to the family values is proved
-- 0–2 (Set (e)): analytic layer: data, bridges, sharp densities and bounds of all ten families are proved, the link of the family integrals to the masters, and that the data of the bounds belong to the densities
+- 17–45 (Set (e)): masters: all proved except the value of I1, which is derived from eleven statements (six proved, five open); the link of I1 and I4 to the family values is proved
 - 2–6 (Set (e)): diagram expressions, projection and counterterms: proved at d = 4; left: the d-dimensional numerators for the scheme comparison
-- 3–14 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families and the counterterm density are proved, and (H6) follows from (HD6) and (HE6); left: one identity at fixed photon parameters (three of eight families and five of six lower functions proved, the final algebra open), the value of I1, and the seal audit
+- 2–10 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families and the counterterm density are proved, and (H6) follows from (HD6) and (HE6); left: one identity at fixed photon parameters (three of eight families and five of six lower functions proved, the final algebra open), the value of I1, and the seal audit
 <!-- HQ:threeloop:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters.
