@@ -6,6 +6,8 @@ Authors: Scott Armstrong
 module
 
 public import QED.ChainProof.SetECrossDeduce
+public import QED.ChainProof.SetELetF3hT3
+public import QED.ChainProof.SetELetF3hT4
 public import QED.ChainProof.SetELetF3hT5
 public import QED.ChainProof.SetELetF3hT6
 public import QED.ChainProof.SetELetF3hT7
@@ -15,15 +17,16 @@ public import QED.ChainProof.SetELetF3hT8
 # The family f3h from its terms
 
 The data of f3h have eight terms besides the unsubtracted one. The terms `5`, `6`, `7`, `8` have
-only one-loop blocks and are proved. The terms `1`, `2`, `3`, `4` have a two-loop block.
+only one-loop blocks. The terms `1`, `2` have a two-loop block; `3`, `4` are their mirror images.
 
-* `F3h.val5`, `F3h.val6`, `F3h.val7`, `F3h.val8`: the values of the proved terms.
-* `famH_of_open`: the family for any values of the terms `1`, `2`, `3`, `4`, which are hypotheses.
+* `famH_of_open`: the family for any values of the terms `1`, `2`, `3`, `4`.
+* `hVals`: the values of the eight terms.
+* `famH`: **the hypothesis `FamH` of the deduction**, with all terms proved and the values `hVals`.
 -/
 
 @[expose] public section
 
-open QED.ThreeLoopE OneFix OneBlock J2aFix
+open QED.ThreeLoopE OneFix OneBlock J2aFix SetECert
 
 namespace QED.ChainProof.SetECrossMaj
 
@@ -98,5 +101,21 @@ theorem famH_of_open {W : LetterVals} {L₁ L₂ L₃ L₄ : List LVal}
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hl
   rcases hl with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   exacts [c h₁, c h₂, c h₃, c h₄, c F3h.letter_5, c F3h.letter_6, c F3h.letter_7, c F3h.letter_8]
+
+/-- The value of the terms `1` and `3` of f3h. -/
+noncomputable def F3h.val1 : List LVal :=
+  [.two (fun _ => 1) (cx m1Fix) (F3h.cx₂ F3h.hM), .two (fun _ => 1) (cx fFix) (F3h.cx₂ F3h.hD)]
+
+/-- The value of the terms `2` and `4` of f3h. -/
+noncomputable def F3h.val2 : List LVal :=
+  [.two (fun d => 12 * (d - 2) / d) (cx expSh) (ctTwoB 3 2 (f2bV0pTarget ++ ctF2bV0pRem))]
+
+/-- The values of the terms `1`, …, `8` of f3h. -/
+noncomputable def hVals : List LVal := F3h.val1 ++ F3h.val2 ++ F3h.val1 ++ F3h.val2 ++
+  F3h.val5 ++ F3h.val6 ++ F3h.val7 ++ F3h.val8
+
+/-- **The family f3h.** -/
+theorem famH {W : LetterVals} (hW : W.h = hVals) : FamH W :=
+  famH_of_open F3h.letter_1 F3h.letter_2 F3h.letter_3 F3h.letter_4 hW
 
 end QED.ChainProof.SetECrossMaj
