@@ -91,6 +91,9 @@ integrand and one uniform integrable majorant.
    `QED/DimReg/LadderBridge*`). Include the precise Lean statement that a finished family must export
    and how ten of them give `FixedLinkE` and the limit.
 3. **The f3j pilot (released, domination only, D-68.6).** Then report to Scott; the other families wait.
+4. **The limits `hmodel` and `hDR` are yours,** one packet per family for both, after its domination and
+   face packets. Owners, exact content, a correction to the assembly theorem and two tested shared
+   lemmas are in `docs/campaign/SETE-FAMILY-LIMITS.md`. The shared-lemma packet is ready now.
 
 Study the set (d) versions first (`SetDFixedLink`, `SetDPhotonLim*`, `SetDModel*`, `SetDLift*`). Set (e)
 adds counterterms and subtractions, which set (d) does not have.
