@@ -19,6 +19,7 @@ public import QED.ThreeLoopE.SetEI1N82
 public import QED.ThreeLoopE.SetEI1N84
 public import QED.ThreeLoopE.SetEI1N95
 public import QED.ThreeLoopE.SetEI1N122
+public import QED.ThreeLoopE.SetEI1N126
 public import QED.ThreeLoopE.SetEI1N127
 public import QED.ThreeLoopE.SetEI1N123
 public import QED.ThreeLoopE.SetEI1N134
@@ -133,6 +134,13 @@ noncomputable def i1BValN122 (h D k u : ℝ) : ℝ :=
   (([[], [0], [1], [6]].map fun w => n122Log1 u h D k w * ((n122Pole1 u h D k).map fun p => p.1 *
     n122V h D k u (p.2 :: w)).sum).sum + ([[], [4], [6]].map fun w => n122Log2 u h D k w *
     ((n122Pole2 u h D k).map fun p => p.1 * n122V h D k u (p.2 :: w)).sum).sum)
+
+/-- The value of the term `N(12;6)`, with the sign of `i1J3_terms`. The parameter `m` is the root of
+`k (D + k)`. -/
+noncomputable def i1BValN126 (h D k m u : ℝ) : ℝ :=
+  -(([[], [0], [1], [6]].map fun w => n126Log1 u h D k w * ((n126Pole1 u h D k).map fun p => p.1 *
+    n126V h D k m u (p.2 :: w)).sum).sum + ([[], [4], [6]].map fun w => n126Log2 u h D k w *
+    ((n126Pole2 u h D k).map fun p => p.1 * n126V h D k m u (p.2 :: w)).sum).sum)
 
 /-- The value of the term `N(12;7)`. -/
 noncomputable def i1BValN127 (h D k u : ℝ) : ℝ :=
