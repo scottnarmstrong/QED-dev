@@ -81,6 +81,20 @@ noncomputable def p3Coef (h D k u : ℝ) : List ℕ → ℝ
   | [0, 3] | [2, 2] => 1
   | _ => -1
 
+/-- **Regrouping.** The two terms with `v₃` and the pole `δ` as in `i1J3GroupRest`; only the first
+term on the right has the pole. -/
+theorem p3_regroup {y : Fin 8 → ℝ} (hα : i1J3Alpha y ≠ 0) (hβ : i1J3Beta y ≠ 0)
+    (hδ : i1J3Alpha y - i1J3Beta y ≠ 0) (h9 : i1J3Ratio y 9 ≠ 0) (h10 : i1J3Ratio y 10 ≠ 0)
+    (h12 : i1J3Ratio y 12 ≠ 0) : y 2 / (2 * (i1J3Alpha y - i1J3Beta y)) *
+      (-i1J3T y 9 10 3 / i1J3Beta y ^ 2 + -i1J3T y 12 9 3 / i1J3Alpha y ^ 2) =
+    -(y 2 / (2 * (i1J3Alpha y - i1J3Beta y)) * (i1J3T y 12 10 3 / i1J3Beta y ^ 2)) +
+      y 2 * (i1J3Alpha y + i1J3Beta y) / (2 * (i1J3Alpha y * i1J3Beta y) ^ 2) * i1J3T y 12 9 3 := by
+  have e : i1J3T y 12 10 3 = i1J3T y 9 10 3 + i1J3T y 12 9 3 := by
+    simp only [i1J3T, log_div h10 h12, log_div h10 h9, log_div h9 h12]; ring
+  rw [e]
+  field_simp
+  ring
+
 variable {h D k u : ℝ}
 
 theorem lkQ_pos (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) : 0 < lkQ h D k := by
