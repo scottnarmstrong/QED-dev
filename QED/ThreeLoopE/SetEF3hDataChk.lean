@@ -60,7 +60,8 @@ theorem geoN : data.nu = [1, 1, 1, 4, 2, 2] := by decide +kernel
 /-- The `U` and the exponents of the terms. -/
 theorem geoT : (data.terms.map fun X => (X.u, X.ex)) = (List.range 9).map fun k =>
     (4 * (kd k).1, [(4 * (kd k).1 + 2, 4 * (kd k).1 + 3),
-      if (kd k).2.2.1 then (18, 16) else (20, 22), if (kd k).2.2.2 then (19, 17) else (21, 22)]) := by
+      if (kd k).2.2.1 then (18, 16) else (20, 22),
+      if (kd k).2.2.2 then (19, 17) else (21, 22)]) := by
   decide +kernel
 
 end QED.ThreeLoopE.SetEF3h.R
