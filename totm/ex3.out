@@ -1,0 +1,8 @@
+   A ok: denominators (4, 1) degree 5 lattice points 252 bound 2^39.8
+   A ok: denominators (3, 2) degree 5 lattice points 252 bound 2^39.2
+   A ok: denominators (2, 3) degree 5 lattice points 252 bound 2^38.2
+   A ok: denominators (5, 1) degree 6 lattice points 462 bound 2^45.8
+   A ok: denominators (4, 2) degree 6 lattice points 462 bound 2^45.3
+   A ok: denominators (3, 3) degree 6 lattice points 462 bound 2^44.8
+   A ok: denominators (2, 4) degree 6 lattice points 462 bound 2^43.8
+sk b insertions 1 : terms Lean 343 mine 343  difference ==0: True  control (one coefficient changed) ==0: False  3s

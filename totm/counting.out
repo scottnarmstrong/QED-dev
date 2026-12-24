@@ -1,0 +1,4 @@
+level 1 delta2 share sum = z2 : True
+level 1 dm-d2 share sum = x^2 coeff of (1+d)(1+h)-1-d : True
+level 1 delta1 share sum = z2 of the charge condition : True
+a3-F23 = Lean total (d1=d2) : True  control without mu_level1 cross term: False

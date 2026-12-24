@@ -1,0 +1,17 @@
+   A ok: denominators (3, 1, 1) degree 5 lattice points 252 bound 2^38.2
+   A ok: denominators (2, 2, 1) degree 5 lattice points 252 bound 2^38.2
+   A ok: denominators (2, 1, 2) degree 5 lattice points 252 bound 2^38.2
+   A ok: denominators (1, 3, 1) degree 5 lattice points 252 bound 2^38.2
+   A ok: denominators (1, 2, 2) degree 5 lattice points 252 bound 2^38.2
+   A ok: denominators (1, 1, 3) degree 5 lattice points 252 bound 2^38.2
+   A ok: denominators (4, 1, 1) degree 6 lattice points 462 bound 2^43.8
+   A ok: denominators (3, 2, 1) degree 6 lattice points 462 bound 2^43.8
+   A ok: denominators (3, 1, 2) degree 6 lattice points 462 bound 2^43.8
+   A ok: denominators (2, 3, 1) degree 6 lattice points 462 bound 2^43.8
+   A ok: denominators (2, 2, 2) degree 6 lattice points 462 bound 2^43.8
+   A ok: denominators (2, 1, 3) degree 6 lattice points 462 bound 2^43.8
+   A ok: denominators (1, 4, 1) degree 6 lattice points 462 bound 2^43.8
+   A ok: denominators (1, 3, 2) degree 6 lattice points 462 bound 2^43.8
+   A ok: denominators (1, 2, 3) degree 6 lattice points 462 bound 2^43.8
+   A ok: denominators (1, 1, 4) degree 6 lattice points 462 bound 2^43.8
+sk a insertions 1 : terms Lean 1441 mine 1441  difference ==0: True  control (one coefficient changed) ==0: False  3s
