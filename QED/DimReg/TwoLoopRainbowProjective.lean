@@ -92,9 +92,7 @@ theorem rainbowIline_eq_projective {n : Fin 4 → ℤ} (hn : rainbowLabelOK n = 
   have hc : rainbowFamily.S.ReGt (lineNu rainbowFamily.w n)
       (lineD rainbowFamily.h (d + 6)) 0 l :=
     fun _ _ hp k => rainbowFamily_shifted_leaf_pos hn hl hp k
-  rw [LineFamily.Iline, LineFamily.Jline,
-    ← rainbowFamily.S.lpIntegral_eq_lpCont _ (differentiable_lineD _ _) hc,
-    ← rainbowLPFamily_lpPoly_eq]
+  rw [LineFamily.Iline, ← rainbowFamily.lpIntegral_eq_Jline hc, ← rainbowLPFamily_lpPoly_eq]
   unfold FeynmanFamily.integral FeynmanFamily.prefactor LineFamily.normF
   rw [rainbowFamily_direction.2.2]
   simp only [rainbowLPFamily, Nat.cast_ofNat, div_eq_mul_inv, mul_inv,

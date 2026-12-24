@@ -11,6 +11,7 @@ public import QED.DimReg.ThreeLoopFaceChk3
 public import QED.DimReg.ThreeLoopFaceChk4
 public import QED.DimReg.ThreeLoopFaceChk5
 public import QED.DimReg.ThreeLoopPolyEval
+public import QED.DimReg.ThreeLoopFace8MellinLine
 
 /-!
 # Certified sector data and the line family of the face polynomial `G₇`
@@ -156,8 +157,8 @@ theorem raise7_spec (i : Fin 7) : ∀ t ∈ ZPoly.toML (N := 7) (raise7 i),
 
 theorem g7_pos_term : 0 < (g7[0]'(by rw [length_g7]; omega)).2 := by decide +kernel
 
-/-- **The Lee–Pomeransky family of `G₇`** along the lines of direction `(w₇, h₇)`. -/
-noncomputable def F7 : LineFamily 7 where
+/-- The certified sector trees of `F7`. -/
+noncomputable def F7Tree : TreeFamily 7 where
   S := S7
   w := w7
   one_le_w := by decide
@@ -175,5 +176,10 @@ noncomputable def F7 : LineFamily 7 where
     simp [mono_unitExp]
   raise_spec := raise7_spec
   line := line7
+
+/-- **The Lee–Pomeransky family of `G₇`** along the lines of direction `(w₇, h₇)`. -/
+noncomputable def F7 : LineFamily 7 := F7Tree.toLineFamily
+
+noncomputable instance : F7.Tree := ⟨F7Tree, rfl⟩
 
 end QED.DimReg.ThreeLoop
