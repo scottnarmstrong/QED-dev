@@ -39,7 +39,8 @@ theorem anGap_symm (i j : ι) (y : ℝ) : anGap c i j y = anGap c j i y := by
   unfold anGap
   by_cases h : c i y = c j y
   · rw [ite_eq_left h, ite_eq_left h.symm]
-  · rw [ite_eq_right h, ite_eq_right (Ne.symm h), ← neg_sub (deriv (c j) y), ← neg_sub (c j y), neg_div_neg_eq]
+  · rw [ite_eq_right h, ite_eq_right (Ne.symm h), ← neg_sub (deriv (c j) y), ← neg_sub (c j y),
+      neg_div_neg_eq]
 
 theorem anGap_self (i : ι) (y : ℝ) : anGap c i i y = 0 := ite_eq_left rfl
 
