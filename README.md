@@ -69,7 +69,7 @@ become precise; changes to their scope must be recorded.
 | Higher loops toward five-loop QED | 0/4 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 6366. **Total lines of Lean code:** 1,794,081.
+**Tracked Lean source files:** 6446. **Total lines of Lean code:** 1,805,803.
 <!-- HQ:progress:end -->
 
 ### Three-loop effort meter
@@ -95,9 +95,9 @@ worker-sessions spent and a range for what is left, and
 
 Open items (remaining range, part, item):
 
-- 7–20 (Set (e)): masters: all proved except the value of I1, which is derived from eleven statements (nine proved, two open); the link of I1 and I4 to the family values is proved
-- 2–6 (Set (e)): diagram expressions, projection and counterterms: proved at d = 4; left: the d-dimensional numerators for the scheme comparison
-- 1–4 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families and the counterterm density are proved, and (H6) follows from (HD6) and (HE6); the identity at fixed photon parameters is proved from nine relations, eight of them proved; left: one relation, the value of I1, and the seal audit
+- 7–20 (Set (e)): masters: all proved, with the value of I1 and the link of I1 and I4 to the family values
+- 2–6 (Set (e)): diagram expressions, projection and counterterms: proved at d = 4; the comparison of the two schemes needs nothing further
+- 1–4 (Model link and assembly): model link for set (e) and the total: the statement of (HE6) is proved without hypotheses and not yet sealed; (H6) follows from (HD6) and (HE6); left: the independent audit and the sealing of (HE6) and (H6)
 <!-- HQ:threeloop:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters.
@@ -257,8 +257,9 @@ python3 scripts/frozen_abi.py --check        # elaborated ABI hashes of frozen e
 not registered as a `DRAFT_SORRY` body, on any change to frozen bytes, on a sealed
 body other than `by exact <provider export>`, and on any import of a draft anchor or
 its provider outside the allowlist. Two `DRAFT_SORRY` bodies are registered at present, the sixth-order
-headlines of set (e) (HE₆) and of the total (H₆) (decision D-64); both are unproved. (H₆) is proved
-conditionally on (HE₆) and the sealed (HD₆)
+headlines of set (e) (HE₆) and of the total (H₆) (decision D-64). The
+statement of (HE₆) is proved in [QED/ChainProof/SetEHeadline.lean](QED/ChainProof/SetEHeadline.lean) but not
+sealed: an independent audit comes first. (H₆) is proved conditionally on (HE₆) and the sealed (HD₆)
 ([QED/TotalProof/Assembly.lean](QED/TotalProof/Assembly.lean)). Every other frozen theorem is sealed,
 including the set (a), (b), (c) and (d) headlines, the two-loop headline with heavy leptons (HM₂)
 (decision D-51), the two-loop headline theorem (decisions D-41, D-43, D-46) and its companion (HV₀),
