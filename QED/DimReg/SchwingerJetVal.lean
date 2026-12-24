@@ -7,7 +7,7 @@ module
 
 public import QED.DimReg.F3cJetLift
 public import QED.DimReg.SchwingerJetAvg
-import Mathlib.Topology.Algebra.MvPolynomial
+public import QED.DimReg.BareSum
 
 /-!
 # The value of the Schwinger density of a label
@@ -52,30 +52,25 @@ namespace Split.Jet
 
 variable {S : F.Split} {T : S.Jet K} {d : ℝ}
 
-/-- The common form has a value and is continuous. -/
-theorem Rep.exists_hasVal (hd : Irr d) {ν : Fin N → ℤ} (hν : ∀ i, 1 ≤ ν i)
-    {f : Option ℝ → (Fin K → ℝ) → ℝ} (h : T.Rep d f) :
-    (∃ v, HasVal (fun x => (∏ i, (x i : ℂ) ^ (ν i - 1)) *
-      (f (some 1) (mellinZeroExtend T.g x) : ℂ)) v) ∧ ContinuousOn (fun x =>
-        (∏ i, (x i : ℂ) ^ (ν i - 1)) * (f (some 1) (mellinZeroExtend T.g x) : ℂ))
-          (orth (Fin N)) := by
+/-- On the orthant the common form is a finite combination of Schwinger densities with positive
+labels in the dimensions `d + 2 a`: a property of these that is linear holds for it. -/
+theorem Rep.schw_induction {p : ((Fin N → ℝ) → ℂ) → Prop}
+    (hc : ∀ f g, (∀ x ∈ orth (Fin N), f x = g x) → p f → p g) (hz : p fun _ => 0)
+    (ha : ∀ f g, p f → p g → p fun x => f x + g x) (hm : ∀ (c : ℂ) f, p f → p fun x => c * f x)
+    (hs : ∀ (n : Fin N → ℤ) (a : ℕ), (∀ i, 1 ≤ n i) → p (S.schw n (d + 2 * a)))
+    {ν : Fin N → ℤ} (hν : ∀ i, 1 ≤ ν i) {f : Option ℝ → (Fin K → ℝ) → ℝ} (h : T.Rep d f) :
+    p fun x => (∏ i, (x i : ℂ) ^ (ν i - 1)) * (f (some 1) (mellinZeroExtend T.g x) : ℂ) := by
   induction h with
-  | add _ _ hf hg =>
-    obtain ⟨⟨v, h1⟩, h2⟩ := hf
-    obtain ⟨⟨w, h3⟩, h4⟩ := hg
-    simp only [Complex.ofReal_add, mul_add]
-    exact ⟨⟨_, h1.add h3⟩, h2.add h4⟩
+  | add _ _ hf hg => simpa only [Complex.ofReal_add, mul_add] using ha _ _ hf hg
   | term c Q a j =>
     classical
-    have hm (α : List ℕ) : ∃ v, HasVal (fun x => (∏ i, (x i : ℂ) ^ (ν i - 1)) *
+    have hα (α : List ℕ) : p fun x => (∏ i, (x i : ℂ) ^ (ν i - 1)) *
         ((mono α (mellinZeroExtend T.g x) * (ZPoly.eval T.U (mellinZeroExtend T.g x) ^
           (-(d / 2) - a) * 1 ^ j * Real.exp (-(1 * ZPoly.eval T.Φ (mellinZeroExtend T.g x) /
-            ZPoly.eval T.U (mellinZeroExtend T.g x)))) : ℝ) : ℂ)) v := by
-      obtain ⟨v, hv⟩ := S.exists_hasVal (n := fun i => ν i + (α.getD (T.g i) 0 : ℕ))
-        (fun i => (hν i).trans (le_add_of_nonneg_right (Int.natCast_nonneg _)))
-        (d := d + 2 * a) (by simpa using irr_add_two_mul hd a)
-      refine ⟨_, (hv.const_mul (if ∀ b ∉ range T.g, α.getD b 0 = 0 then 1 else 0)).congr
-        fun x hx => ?_⟩
+            ZPoly.eval T.U (mellinZeroExtend T.g x)))) : ℝ) : ℂ) := by
+      refine hc _ _ (fun x hx => ?_) (hm (if ∀ b ∉ range T.g, α.getD b 0 = 0 then 1 else 0) _
+        (hs (fun i => ν i + (α.getD (T.g i) 0 : ℕ)) a fun i =>
+          (hν i).trans (le_add_of_nonneg_right (Int.natCast_nonneg _))))
       have h1 : mono α (mellinZeroExtend T.g x) = _ :=
         prod_pow_mellinZeroExtend T.g x fun b => α.getD b 0
       have h2 (i : Fin N) : (x i : ℂ) ^ (ν i + (α.getD (T.g i) 0 : ℕ) - 1 : ℤ) =
@@ -89,52 +84,53 @@ theorem Rep.exists_hasVal (hd : Irr d) {ν : Fin N → ℤ} (hν : ∀ i, 1 ≤ 
         simp only [one_mul, one_pow, mul_one, Complex.ofReal_one]
         ring
       · simp
-    refine ⟨?_, ContinuousOn.mul (continuousOn_finsetProd _ fun i _ =>
-      (Complex.continuous_ofReal.comp (continuous_apply i)).continuousOn.zpow₀ _ fun x hx =>
-        Or.inl (Complex.ofReal_ne_zero.2 (mem_orth.1 hx i).ne'))
-      (Complex.continuous_ofReal.comp_continuousOn ?_)⟩
-    · induction Q with
-      | nil => exact ⟨0, by simpa [ZPoly.eval] using HasVal.zero⟩
-      | cons t Q ih =>
-        obtain ⟨v, h1⟩ := ih
-        obtain ⟨w, h2⟩ := hm t.1
-        refine ⟨_, ((h2.const_mul (c * t.2)).add h1).congr fun x _ => ?_⟩
-        simp only [ZPoly.eval_cons, Option.elim_some]
-        push_cast
-        ring
-    · have hc (P : ZPoly) : Continuous fun x : Fin N → ℝ =>
-          ZPoly.eval P (mellinZeroExtend T.g x) := by
-        simpa only [jetFacePoly_eval, jetPolyR_eval] using MvPolynomial.continuous_eval
-          (jetPolyR N (jetFacePoly K (List.ofFn fun i => (T.g i : ℕ)) P))
-      have hu := fun x hx => (T.face_mem_dom (x := x) hx).1
-      exact (continuous_const.mul (hc Q)).continuousOn.mul ((((hc _).continuousOn.rpow_const
-        fun x hx => .inl (hu x hx).ne').mul continuousOn_const).mul (((continuous_const.mul
-          (hc _)).continuousOn.div (hc _).continuousOn fun x hx => (hu x hx).ne').neg.rexp))
+    induction Q with
+    | nil => simpa [ZPoly.eval] using hz
+    | cons t Q ih =>
+      refine hc _ _ (fun x _ => ?_) (ha _ _ (hm (c * t.2) _ (hα t.1)) ih)
+      simp only [ZPoly.eval_cons, Option.elim_some]
+      push_cast
+      ring
 
 theorem gaussO_one (T : S.Jet K) (d : ℝ) : T.gaussO d (some 1) = T.gauss d := by
   funext y
   simp only [gaussO, gaussT, gauss, one_mul]
 
-/-- **Membership**: the density has a value, and it is continuous. -/
-theorem exists_hasVal_dens {n : Fin K → ℤ} {ν : Fin N → ℤ} (h : T.Lift n ν) (hd : Irr d)
-    (h0 : 0 < d) : (∃ v, HasVal (T.dens n ν d) v) ∧ ContinuousOn (T.dens n ν d) (orth (Fin N)) := by
+/-- The same induction for the density of a label. -/
+theorem dens_induction {p : ((Fin N → ℝ) → ℂ) → Prop}
+    (hc : ∀ f g, (∀ x ∈ orth (Fin N), f x = g x) → p f → p g) (hz : p fun _ => 0)
+    (ha : ∀ f g, p f → p g → p fun x => f x + g x) (hm : ∀ (c : ℂ) f, p f → p fun x => c * f x)
+    (hs : ∀ (n : Fin N → ℤ) (a : ℕ), (∀ i, 1 ≤ n i) → p (S.schw n (d + 2 * a)))
+    {n : Fin K → ℤ} {ν : Fin N → ℤ} (h : T.Lift n ν) (h0 : 0 < d) : p (T.dens n ν d) := by
   obtain ⟨f, h1, h2⟩ := T.exists_rep h0 (T.ord n ν)
-  obtain ⟨⟨v, h3⟩, h4⟩ := h1.exists_hasVal hd h.one_le
-  have h5 : ∀ x ∈ orth (Fin N), T.dens n ν d x = (∏ i, (Complex.Gamma (ν i))⁻¹) *
-      ((∏ i, (x i : ℂ) ^ (ν i - 1)) * (f (some 1) (mellinZeroExtend T.g x) : ℂ)) := fun x hx => by
-    rw [dens, ← gaussO_one, h2 _ _ (T.face_mem_dom hx), Finset.prod_mul_distrib]
-    ring
-  exact ⟨⟨_, (h3.const_mul _).congr fun x hx => (h5 x hx).symm⟩,
-    (continuousOn_const.mul h4).congr h5⟩
+  refine hc _ _ (fun x hx => ?_) (hm (∏ i, (Complex.Gamma (ν i))⁻¹) _
+    (h1.schw_induction hc hz ha hm hs h.one_le))
+  rw [dens, ← gaussO_one, h2 _ _ (T.face_mem_dom hx), Finset.prod_mul_distrib]
+  ring
+
+/-- **Membership**: the density has a value. -/
+theorem exists_hasVal_dens {n : Fin K → ℤ} {ν : Fin N → ℤ} (h : T.Lift n ν) (hd : Irr d)
+    (h0 : 0 < d) : ∃ v, HasVal (T.dens n ν d) v :=
+  dens_induction (p := fun f => ∃ v, HasVal f v) (fun _ _ e ⟨v, h⟩ => ⟨v, h.congr e⟩)
+    ⟨0, HasVal.zero⟩ (fun _ _ ⟨_, h⟩ ⟨_, h'⟩ => ⟨_, h.add h'⟩)
+    (fun c _ ⟨_, h⟩ => ⟨_, h.const_mul c⟩)
+    (fun _ a hn => S.exists_hasVal hn (by simpa using irr_add_two_mul hd a)) h h0
+
+theorem continuousOn_dens {n : Fin K → ℤ} {ν : Fin N → ℤ} (h : T.Lift n ν) (h0 : 0 < d) :
+    ContinuousOn (T.dens n ν d) (orth (Fin N)) :=
+  dens_induction (p := fun f => ContinuousOn f (orth (Fin N)))
+    (fun _ _ e h => h.congr fun x hx => (e x hx).symm) continuousOn_const (fun _ _ => .add)
+    (fun _ _ => continuousOn_const.mul) (fun n a _ => by
+      rw [S.schw_eq]; exact continuousOn_monFn n (S.continuousOn_psi _)) h h0
 
 /-- **Lemma J.** The value of the density of the label `n` is `jetVal n d`, for any lift. -/
 theorem hasVal_dens {n : Fin K → ℤ} {ν : Fin N → ℤ} (h : T.Lift n ν) (hd : Irr d) (h0 : 0 < d)
     (hs : 0 < T.s n d) : HasVal (T.dens n ν d) (T.jet.jetVal n d) := by
-  obtain ⟨⟨v, h1⟩, h2⟩ := exists_hasVal_dens h hd h0
+  obtain ⟨v, h1⟩ := exists_hasVal_dens h hd h0
   have h3 : IntegrableOn (wt (T.s n d)) (Ioi 0) :=
     (integrable_wt hs one_pos).congr_fun (fun t _ => by simp only [wt, one_mul]) measurableSet_Ioi
-  have h4 := (hasVal_avg _ h3 h2 (fun x hx => (integral_wt_dens h h0 hx).1) h1).congr
-    fun x hx => (integral_wt_dens h h0 hx).2
+  have h4 := (hasVal_avg _ h3 (continuousOn_dens h h0)
+    (fun x hx => (integral_wt_dens h h0 hx).1) h1).congr fun x hx => (integral_wt_dens h h0 hx).2
   have h5 : ∫ u in Ioi 0, wt (T.s n d) u = Real.Gamma (T.s n d) := by
     rw [Real.Gamma_eq_integral hs]
     simp only [wt, mul_comm]
@@ -166,6 +162,29 @@ theorem hasVal_dens {n : Fin K → ℤ} {ν : Fin N → ℤ} (h : T.Lift n ν) (
   field_simp
   unfold ord
   ring
+
+/-- Convergence of the integral over some of the parameters. -/
+theorem integrableOn_fixed_dens {P E : Type*} [Fintype P] [Fintype E] (e : Fin N ≃ P ⊕ E)
+    {n : Fin K → ℤ} {ν : Fin N → ℤ} (h : T.Lift n ν) (h0 : 0 < d) {a : P → ℝ} (ha : a ∈ orth P)
+    (hU : ∃ m > 0, ∀ y ∈ orth E, m ≤ S.U.eval (Sum.elim a y ∘ e))
+    (hΦ : ∃ c > 0, ∀ y ∈ orth E, ∑ j, y j ≤
+      c * (S.Φ.eval (Sum.elim a y ∘ e) / S.U.eval (Sum.elim a y ∘ e) + ∑ i, a i)) :
+    IntegrableOn (fun y => T.dens n ν d (Sum.elim a y ∘ e)) (orth E) :=
+  dens_induction (p := fun f => IntegrableOn (fun y => f (Sum.elim a y ∘ e)) (orth E) volume)
+    (fun _ _ e' h => h.congr_fun (fun y hy => e' _ (elim_mem e ha hy)) measurableSet_orth)
+    integrableOn_zero (fun _ _ => .add) (fun c _ h => h.const_mul c)
+    (fun _ a hn => S.integrableOn_fixed e (d := d + 2 * a) hn (by positivity) ha hU hΦ) h h0
+
+/-- **Lemma J after the integration over the electron parameters.** -/
+theorem hasVal_densRho {P E : Type*} [Fintype P] [Fintype E] (e : Fin N ≃ P ⊕ E)
+    {n : Fin K → ℤ} {ν : Fin N → ℤ} (h : T.Lift n ν) (hd : Irr d) (h0 : 0 < d) (hs : 0 < T.s n d)
+    (hU : ∀ a ∈ orth P, ∃ m > 0, ∀ y ∈ orth E, m ≤ S.U.eval (Sum.elim a y ∘ e))
+    (hΦ : ∃ c > 0, ∀ a ∈ orth P, ∀ y ∈ orth E, ∑ j, y j ≤
+      c * (S.Φ.eval (Sum.elim a y ∘ e) / S.U.eval (Sum.elim a y ∘ e) + ∑ i, a i)) :
+    HasVal (fun a => ∫ y in orth E, T.dens n ν d (Sum.elim a y ∘ e)) (T.jet.jetVal n d) := by
+  obtain ⟨c, hc, hΦ⟩ := hΦ
+  exact ((hasVal_dens h hd h0 hs).comp_equiv e).proj fun a ha =>
+    integrableOn_fixed_dens e h h0 ha (hU a ha) ⟨c, hc, hΦ a ha⟩
 
 end Split.Jet
 
