@@ -50,7 +50,7 @@ def forceTarget {R : Type} (E : MwordTarget) (k : MwordTarget → R) : R :=
 /-- The check in the second and third variables. -/
 def mwordChain₂ (T₂ T₃ : MwordTable) (V : List (List ℕ)) (F : MwordTable.Input)
     (E : MwordTarget) : Bool :=
-  T₂.okInput F && forceSum (T₂.expand F) fun H => equal (T₂.expand F) H &&
+  T₂.okInput F && forceSum (T₂.expand F) fun H =>
     H.all (fun p => wordMem V (termHead p)) && E.all (fun e => wordMem V e.2.1) &&
       V.all fun v => T₃.okInput (wordCoeff v H) && equal (T₃.expand (wordCoeff v H))
         ((wordSel (fun e => e.2.1) v E).map fun e => e.2.2)
@@ -59,7 +59,7 @@ def mwordChain₂ (T₂ T₃ : MwordTable) (V : List (List ℕ)) (F : MwordTable
 def mwordChain (T₁ T₂ T₃ : MwordTable) (U V : List (List ℕ)) (F : MwordTable.Input)
     (E : MwordTarget) : Bool :=
   T₁.okInput F && forceTarget E fun E => forceSum (T₁.expand F) fun G =>
-    equal (T₁.expand F) G && G.all (fun p => wordMem U (termHead p)) &&
+    G.all (fun p => wordMem U (termHead p)) &&
       E.all (fun e => wordMem U e.1) && U.all fun u =>
         mwordChain₂ T₂ T₃ V (wordCoeff u G) (wordSel (fun e => e.1) u E)
 
@@ -120,6 +120,37 @@ theorem mem_wordSel {α : Type} {h : α → List ℕ} {u : List ℕ} {L : List �
 variable {T₁ T₂ T₃ : MwordTable} {B₁ B₂ B₃ s x y z : ℝ} {c₁ c₁' K₁ c₂ c₂' K₂ c₃ c₃' K₃ : ℕ → ℝ → ℝ}
   {Λ : ℕ → ℝ} {U V : List (List ℕ)} {F : MwordTable.Input} {E : MwordTarget}
 
+/-- `MwordFamily.expand_eq` without a comparison: the value of the expansion. -/
+theorem expand_value (h : MwordFamily T₁ B₁ s c₁ c₁' K₁ Λ) (hT : T₁.ok = true)
+    (h1 : T₁.okInput F = true) (hx : x ∈ Ioo 0 B₁) : MwordTable.inputValue s c₁ K₁ F x =
+      (T₁.expand F).value s Λ fun w => mwordK K₁ 0 w x := by
+  have hY := mwordK_mult h.good hx
+  have hterm (q : List ℤ × List (List ℕ) × List ℕ) (hq : ∀ w ∈ q.2.1,
+      (∀ i ∈ w, i < T₁.lead.length) ∧ okWord T₁ (w ++ [0]) = true) :
+      (expandTerm T₁ q).value s Λ (fun w => mwordK K₁ 0 w x) = poly s q.1 *
+        ((q.2.1.map fun w => mwordInf (w.map (c₁ · x))).prod * mwordK K₁ 0 q.2.2 x) := by
+    obtain ⟨a, L, v⟩ := q
+    rw [expandTerm]
+    induction L with
+    | nil => simp [keyValue]
+    | cons w L ih =>
+      have h3 := hq w List.mem_cons_self
+      simp only [List.foldr_cons, List.map_cons, List.prod_cons] at ih ⊢
+      rw [mul_value s Λ hY, ih fun w hw => hq w (List.mem_cons_of_mem _ hw),
+        ← h.fib_eq (hx.1.trans hx.2) hT _ w le_rfl h3.1 h3.2 x hx]
+      ring
+  rw [expand, collect_value]
+  rw [okInput, List.all_eq_true] at h1
+  induction F with
+  | nil => simp [inputValue]
+  | cons q F ih =>
+    rw [List.flatMap_cons, value_append, ← ih fun q hq => h1 q (List.mem_cons_of_mem _ hq),
+      hterm q fun w hw => ?_]
+    · simp [inputValue]
+    · have h3 := List.all_eq_true.1 (h1 q List.mem_cons_self) w hw
+      rw [Bool.and_eq_true, List.all_eq_true] at h3
+      exact ⟨fun i hi => by simpa using h3.1 i hi, h3.2⟩
+
 /-- A formal sum, sorted by its words. -/
 theorem value_eq_wordCoeff (hU : U.Nodup) {S : MwordSum} (Y : List ℕ → ℝ)
     (hS : (S.all fun p => wordMem U (termHead p)) = true) : S.value s (c₂ · y) Y =
@@ -142,8 +173,8 @@ theorem mwordChain₂_sound (h₂ : MwordFamily T₂ B₂ s c₂ c₂' K₂ (c�
       (E.map fun e => mwordK K₂ 0 e.2.1 y *
         (poly s e.2.2.2 * keyValue Λ (fun w => mwordK K₃ 0 w z) e.2.2.1)).sum := by
   simp only [mwordChain₂, forceSum_eq, Bool.and_eq_true] at h
-  obtain ⟨h1, ⟨⟨h2, h3⟩, h4⟩, h5⟩ := h
-  rw [h₂.expand_eq (hy.1.trans hy.2) o₂ (by rw [h1, h2]; rfl) hy,
+  obtain ⟨h1, ⟨h3, h4⟩, h5⟩ := h
+  rw [expand_value h₂ o₂ h1 hy,
     value_eq_wordCoeff (K₂ := K₃) hV _ h3,
     wordSel_sum (fun e : List ℕ × List ℕ × (MwordKey × List ℤ) => e.2.1) _ hV h4]
   congr 1
@@ -164,8 +195,8 @@ theorem mwordChain_sound (h₁ : MwordFamily T₁ B₁ s c₁ c₁' K₁ (c₂ �
       (E.map fun e => mwordK K₁ 0 e.1 x * (mwordK K₂ 0 e.2.1 y *
         (poly s e.2.2.2 * keyValue Λ (fun w => mwordK K₃ 0 w z) e.2.2.1))).sum := by
   simp only [mwordChain, forceTarget_eq, forceSum_eq, Bool.and_eq_true] at h
-  obtain ⟨h1, ⟨⟨h2, h3⟩, h4⟩, h5⟩ := h
-  rw [h₁.expand_eq (hx.1.trans hx.2) o₁ (by rw [h1, h2]; rfl) hx,
+  obtain ⟨h1, ⟨h3, h4⟩, h5⟩ := h
+  rw [expand_value h₁ o₁ h1 hx,
     value_eq_wordCoeff (K₂ := K₂) hU _ h3,
     wordSel_sum (fun e : List ℕ × List ℕ × (MwordKey × List ℤ) => e.1) _ hU h4]
   congr 1
