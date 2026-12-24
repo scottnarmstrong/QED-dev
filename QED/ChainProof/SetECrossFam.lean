@@ -37,17 +37,4 @@ theorem famB_of_letters {W : LetterVals} (G : List (List ℕ × List LVal))
   rw [dterm_eq]
   linear_combination 1 / 4 * this
 
-/-- **f3i from the terms of its data**: nothing but the values of the letters is left. -/
-theorem famI_of_letters {W : LetterVals} (G : List (List ℕ × List LVal))
-    (hW : W.i = G.flatMap Prod.snd)
-    (hG : (0 :: G.flatMap Prod.fst).Perm (List.range SetEF3i.R.data.terms.length))
-    (hL : ∀ l ∈ G, LetterEq (q := 4) (fun d α => (1 / 4 : ℂ) / (1 / 2) *
-      (l.1.map fun k => dterm SetEF3i.R.data k d α).sum) l.2) : FamI W := by
-  rw [FamI, hW]
-  refine FamEq.of_data (c := fun _ => 1 / 4) (by norm_num) G
-    (PhAll.of_pMaj (by norm_num) (by norm_num) SetEF3i.R.data_le) (fun d α h => ?_) hG hL
-  have := SetEF3i.R.bare_eq d α
-  rw [dterm_eq]
-  linear_combination 1 / 4 * this
-
 end QED.ChainProof.SetECrossMaj
