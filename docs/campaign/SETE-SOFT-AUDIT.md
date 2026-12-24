@@ -78,3 +78,10 @@ Model path: E = 0 is needed exactly at each (4,lambda,Lambda), so no uniformity 
 ## Not checked
 H3 for b, e, g, i, j; f3h at d != 4; numerators (N); values j2*, y2*, c, E_f3c, E_f3j; TOT-M; any majorant; section 11 beyond reading; terms {D,P}, {C,P} numerically; ANALYSIS in detail.
 I did not see the earlier reader's verdict or the first version of the proof. Quotations of an earlier audit inside ROUTE-A were seen and not used.
+
+# Follow-up, 2026-12-24 (version 3 of the proof, absent terms)
+- **Finding 4 closed numerically.** The absent terms {P,D}, {Q,D}, {PA,D}, {QA,D} (f3g), {P,D}, {PA,D}, {P,E}, {PA,E} (f3b), {P,D}, {PB,D}, {P,E}, {PB,E} (f3e), {P,D}, {PA,D} (f3j) have positive soft order or vanish, at d = 4 and one random d. f3i has none; f3h was not part of this test.
+- **Other one-soft faces.** In f3b, f3e, f3g the P and Q terms have order at least 1 for each photon and every choice of soft electron lines, same two d.
+- **Lemma P0'** is stated too widely: it does not cover the true on-shell row of a one-loop self-energy, and its rule 1 damps with electron lines, against D-70. Not proved until repaired.
+- **Findings 3, 5, 6:** repaired in version 3 at fixed parameters. The mixed UV and soft region stays open.
+- Ray tests, not proofs. Scripts: branch set-e-study-scripts, sharp/absent.py and sharp/onesoft.py.
