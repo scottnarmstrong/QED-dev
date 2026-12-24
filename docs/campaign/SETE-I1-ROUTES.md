@@ -1,11 +1,12 @@
 # I₁ (packet A1): offline route report
 
-**Update 2026-12-23, late: there is a complete checked derivation.** The split parametric route is carried out at
-function level (A1e): the parts add up to the target to 50 digits, with no fitted constant in the derivation; some
-closed values of single parts were only identified numerically. A cheaper version (A1f) starts with one
-integration by parts, J3 = I1 - div(K v), which lowers the density to weight one and removes the double
-poles, square roots and golden-ratio letters. The orchestrator checked that identity independently at seven
-points to 56 digits. Still open: gluing the log a_6 part in the cheaper version, and the Lean plan.
+**Update 2026-12-23, late: there is a complete checked derivation, but it is too large for Lean.** The split
+parametric route is carried out at function level (A1e, version 1): the parts add up to the target to 50 digits,
+nothing fitted; a few parts have numerical values only. The worker's estimate at the rate of I₇ is about 180,000
+lines. A cheaper version (A1f) starts with one integration by parts, J3 = I1 - div(K v), to weight one
+(checked independently by the orchestrator at seven points, 56 digits), and then splits exactly into three
+absolutely convergent pieces, int J3 = int C0 + int I1' + 2 int B3. None of the three is integrated exactly
+yet; with them the estimate is about 15,000 lines.
 
 **Update 2026-12-23 (A1b, below).** The gluing in the inner integral holds, now also numerically at two base
 points. The parametric route with its last integral split in two charts is viable in principle and is the
@@ -675,13 +676,13 @@ discontinuity), `rhopv.py`, `land.py`, `land2.py`, `rho3.py` (rho), `vnum.py` (d
 to about 5e-7), `red*.py` (reducibility), `run_*.log`, `cmp_*.log`. `ends.py`, `psi.py`, `d0num.py`, `f0lin.py`, `chart2.py`, `jj.py`: an earlier
 endpoint formulation, NOT validated (d0num gives nan). The PDF text copy was deleted; the paper must never enter git.
 
-# Split parametric route, function level (A1e, offline, 2026-12-23)
+# Split parametric route, function level: the complete version 1 (A1e, offline, 2026-12-23)
 
 # A1e: the split parametric route for I1, function level (working file, 2026-12-23)
 
 ## 0. Status
 **The derivation is complete and checked: the sum of all parts equals the target to 50 digits (int J3 = pi^2 zeta(3)/2 - 5 zeta(5) = 0.74727427517503872...;
-difference 2e-59 at 50 working digits).** No constant was fitted in any step. All functions are exact (weights with zeta(2), zeta(3) terms), from an
+difference 2e-59 at 50 working digits; derivation 1, with the golden chart. Derivation 2, section 4: 1.3e-41).** No constant was fitted in any step. All functions are exact (weights with zeta(2), zeta(3) terms), from an
 exact integrator (`hy.py`); the six one-variable integrals at the end are evaluated numerically (50 digits).
 Open: the Lean form (term counts of the grouped sums), and a way to PROVE the closed values of the last one-variable integrals (section 4).
 
@@ -729,9 +730,25 @@ Only ONE mixed ray exists for each swap: (t->oo, p->0) and (t,q->0).
 | B>, B< (groups 1-7) | 5.90060848185662, 6.24571014902236 (numerical) | 1047, 778 |
 | **total** | 0.747274275175038722934428892170, target to 41 digits | |
 
-## 5. Removing the c-chart (in progress): a rational chart for the letter L13
-L13 enters only through one dilogarithm. With m=(u+1)/(p+q): u p-q=(p+q)(m p-1), u q-p=(p+q)(m q-1), u(pq+p+q)+pq=(p+q)(m(pq+p+q)-1),
-L13=(p+q)^2 (m^2(pq+p+q)-2m-1): everything is linear in p at fixed (m,q) (and in q). So after t the order p, q, m needs no square root.
+## 5. Cut-off region and correction formulas (derivation 2)
+Region: (u,t) regularized at fixed (p,q) (log-divergent ends, log 0 := 0); then p in (delta,1/delta) at fixed q, delta->0 first; then q in (eps,1/eps).
+The same region is used for group 0 and for groups 1-7, so the regulator logs cancel in the sum. Corrections from the variables of the B chart to this region:
+- E1' = -int sum_k f_k(c) (-2 log c)^(k+1)/(k+1),   f_k = coefficient of log^k(s) ds/s at s->0 (c<1).
+- C3 = int dq sum_k g_k(q) (-(1/2) log(q+1))^(k+1)/(k+1),   g_k: c->oo, q fixed.      C4' = -int dp sum_k e_k(p) ((1/2) log(p+1))^(k+1)/(k+1),   e_k: q->oo, p fixed.
+- C6' = int dz sum_k h_k(z) [(-log|1-z|)^(k+1) - (-log z)^(k+1)]/(k+1),   z=q/p, h_k: p,q->0.      B>, B<: cut 2|c-1|=1.
+No correction at p=q (c=1).
+
+## 6. What is checked and what is not
+- DERIVED: all functions and edge coefficients (exact arithmetic); closed values of A, S1, S2, C3, C4', C6'. NUMERICAL: B>, B<, E1' (last one-variable integrals). Total 0.7472742751750387229344288..., diff 1.3e-41.
+- Edge coefficients of the two parts cancel to 1e-36 (`chk3.py`). Inner function J5=A+B: exact 0.0321680190355220890 at (0.7,1.9), 0.0191674496902421713 at (2.3,0.4);
+  direct 2-D quadrature of the density (`chk4.py`, no engine, h=0.1): 0.032168019048, 0.0191674496906 (9-10 digits). The separate values of the parts have no independent quadrature.
+- `chk2.py` had a stale chart map after the base point of c was moved, and gave a wrong sum (-6.35) on a rerun; corrected 2026-12-23, the pickles and totals were not affected.
+- OPEN: B> + B< + E1' + C6' = -63/4 z5 + 6 z2 z3 is true to 40 digits but NOT proved. It is a relation among 555 words over {0,1,-1,1+y^2} (`finB.py`); shuffle, inversion, y->y^2 and the
+  alternating table do not reduce it (`lev4*.py`: 1, 8, 39 free symbols left at weights 3, 4, 5).
+
+## 7. Constants Lean would need for v1
+Iterated integrals on letters {0,-1} up to weight 5 (the library has up to 4); alternating sums with letters {0,1,-1} up to weight 5, including Li4(1/2), log 2 (they cancel in the total); the open relation above.
+No golden-ratio constants.
 
 
 # A cheaper version: weight one after one integration by parts (A1f, offline, 2026-12-23)
@@ -741,6 +758,29 @@ L13=(p+q)^2 (m^2(pq+p+q)-2m-1): everything is linear in p at fixed (m,q) (and in
 Status words: DERIVED (exact computation), NUMERICAL (digits given), ASSUMED. No constant is fitted here.
 
 ## 0. Checked improvements, newest first
+- **(I-7) a_0 is absorbed by an absolutely convergent piece: I1 = C0 + I1'.** (task: every part absolutely convergent)
+  C0 = R_{a0} log(a0 a6/(a2 a4)), because **a0 a6 - a2 a4 = a8^2** (DERIVED, sympy; a2 = the cubic letter, a4 = (y0+y1+y2)(y2+y3+y4)(y0+y1+y3+y4)).
+  So C0 = R_{a0} log(1 + a8^2/(a2 a4)): the pole of R_{a0} at a8 = 0 (= uq-p in the ut chart) is removed exactly, and power counting on all 720 primitive
+  rays with entries 0..3 gives slope >= 0.99999 (NUMERICAL, `c0.py`): C0 is absolutely integrable. I1' = I1 - C0 contains NO log a0
+  (coefficients: a6: R6-R0; y2+y3+y4, y0+y1+y2, y0+y1+y3+y4, a2: R_l+R0) and is absolutely integrable as a difference.
+  I1' integrates in t first in chart ut, y=(ut,p(1+t),1,t,q(1+t)): 37 -> 882 terms (170 words, 16 prefactors) (`tf.py`). This is the convergent first step.
+  OPEN: C0 itself integrates in NO tested chart (x, ut: all 24 orders; a6 chart regions A, B with fibres ut and x: all 96 orders fail at the first step, `sp1.py`, `tq.py`);
+  no constant direction makes a0 and a6 linear at once (`lines2.py`).
+- **(N-7) Negative results for the new task** (all exact linear algebra on leading forms, `ct1.py`..`ct5.py`):
+  * No product counterterm h (library of 52 letters: I1 letters and poles, all subset sums, factors of the v-table, binomials) gives log(a6/h) -> 0 on all
+    70 divergent rays of R_{a6} AND on a8 = 0. Minimal conflict: rays (1,0,0,0,1), (0,2,2,2,1), (2,1,1,2,0) together with a8 = 0. Rays alone: solvable.
+  * For a0 WITHOUT a6 there is none either, even without the surface: minimal conflict (0,2,2,2,1), (1,2,0,0,2), (2,1,1,2,0). With a6 the solution is unique: C0 above.
+  * Idea 1: all eleven letters in the a6 chart fail at the first step in every order (regions A, B; fibre ut; `xyc2.py`); a_0 is the obstruction.
+  * Idea 2, rational potential: R_{a6} = v(phi) with phi rational is impossible: R_{a6} on the v-line has nonzero residues, also at roots of quadratic factors (`phi6n.py`).
+    The general freedom is w -> w + w', w'^i = eps^{ijklm} d_j y2 d_k delta d_l beta d_m psi (divergence free, tangent), one free function psi; killing log a6 is a
+    first-order PDE for psi. Not pursued.
+  * Idea 4 (one-sign parts) does not help: a sum of +oo and -oo parts is undefined, and R_{a6} log a6 changes sign at a8 = 0 (simple pole).
+  * I1' (no a0) in the a6 chart (regions A, B; x or y first; fibre ut): t integrates (35-54 -> 753-1114 terms), the SECOND step fails in all 24 orders (`i1p.py`, `i1p.log`).
+    So after the convergent t-step a split (idea 5) is unavoidable in every chart tested.
+- Idea 5 data. L13 (numerator of 1-z1) on the interior pole surfaces: u=1: (p-q)^2; uq=p: q(q+1)(1-u)(1+u)^2; up=q: p(p+1)(1-u)(1+u)^2 (DERIVED).
+- Interior pole surfaces after t (for idea 5): R1 has poles u=1, uq=p, up=q; R2 only uq=p. On them z1, z2 are products of letters linear in each variable:
+  u=1: z1 = 2(p+1)(p+q)(q+1)/((p+q+2)(2pq+p+q)), 1-z1 = -(p-q)^2/(..);  uq=p: z1 = (uq+1)/(u(q+1)), z2 = q/(q+1);  up=q: z1 = (pu+1)/(u(p+1)).
+  In the a6 chart z1 = xy(1-c)/(xy-c), 1-z1 = c(xy-1)/(xy-c): all letters linear in each of x, y, c.
 - **(I-6) MAIN IMPROVEMENT. All double poles go away by ONE integration by parts, before any electron integration, and the density drops from weight 2 to weight 1.**
   Let v = (y2+y3) d/dy4 + (y1+y2) d/dy0. Then v(delta)=0 and v(alpha)=v(beta)=(y1+y2)(y2+y3), and v commutes with the reversal y -> (y4,y3,y2,y1,y0). With
   K = y2/(2(y1+y2)(y2+y3) delta) (Gb/beta + Ga/alpha):   **J3 = I1 - div(K v),  I1 = sum over 11 letters l of R_l(y) log l(y)** (weight ONE).
@@ -784,3 +824,8 @@ Status words: DERIVED (exact computation), NUMERICAL (digits given), ASSUMED. No
 4. Other orders for group 0: u,p,q,t (I-1); a1e has adopted it with gluing terms.
 5. log as an integral (rows as rational integrals, I-3): checked identity, but rows 0,2,3 stop at depth 2 in all plain charts and in 6000 of 10185 pencil charts (scan incomplete). Not fruitful.
 6. Counts: the large steps are the u and s steps of groups 1-7 (7833 / 7483 terms); the c^2+1 and L13 letters enter only through one dilogarithm Z (I-4). With I-6 the largest step is 1415-1509 terms (log a_6), 531 for the other ten letters.
+
+## Status of the second task (absolutely convergent parts), 2026-12-23
+Not found. Settled: idea 1 (negative), idea 3 (negative for a6; positive for a0 = I-7), idea 4 (negative in principle), idea 2 (rational potential negative;
+psi-freedom not pursued). Open: idea 5 (weight-2 subtraction after t) for I1', AND an integration chart for C0. In the a6 chart the poles of R1 are
+x=1 (up=q), y=1 (uq=p), x+y=2 (u=1); W1 = Li2(c(y-1)/(y-c)) + Li2(c(x-1)/(x-c)) equals Z1 on x=1 and y=1 but not on x+y=2 (there xy-1 = -(x-1)^2).
