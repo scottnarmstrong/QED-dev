@@ -6,7 +6,9 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 |---|---|
 | `H3-v2.md` | **current**: what each of the ten families must supply (O1 to O11), with status. Not yet reviewed |
 | `ASSEMBLY-GAP.md` | the argument at (d, 0, infinity): what the Lean theorem needs, what `hresM` has to prove, and a proposal with two open inputs. Not yet reviewed |
-| `PROOF-SOFT-v3.md` | **current** proof that the soft terms cancel, with the repairs from both audits; section 15 lists the changes. The new parts are not yet reviewed |
+| `PROOF-SOFT-v4.md` | **current** proof that the soft terms cancel; section 16 lists the changes. The new parts are not yet reviewed |
+| `DR1.md` | no pole at delta = 0 for d different from 4: check of the mixed-face lemma, and the exact fans of all ten families (`cited/plans/schemeB/dr1`) |
+| `PROOF-SOFT-v3.md` | reviewed; superseded by version 4 (its damping rule differed from D-70) |
 | `H3.md` | first version of the family statement, superseded by `H3-v2.md` |
 | `PROOF-SOFT-v2.md` | written proof that the soft terms cancel (E = 0), at fixed photon parameters, under (H1) to (H3) stated there. Two independent audits (2026-12-24): right for its densities, with repairs and gaps in the text; superseded by version 3. The files it cites are in `cited/` |
 | `FIN.md` | numerical test of the predicted constant; so far only the prediction, written before any run |

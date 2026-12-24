@@ -1,0 +1,22 @@
+f3b d 4 parent lines [0, 1, 2, 3, 4, 5, 6] nu [1, 1, 1, 2, 2, 3, 2] photons [0, 1, 2] |U| 19 |F| 44 min coeff U 1 F 1
+rays 19 (rank 6 )
+  h  -6  dcoef   3.0  w (-2, -2, -2, -1, -1, -1, -1)       delta-coef (-2, -2, -2) order    1 
+  h  -4  dcoef   2.0  w (-2, -2, 0, -1, -1, -1, 0)         delta-coef (-2, -2, 0)  order    0 critical
+  h  -4  dcoef   2.0  w (0, -2, -2, 0, 0, -1, -1)          delta-coef (0, -2, -2)  order    1 
+  h  -2  dcoef   1.0  w (-2, 0, 0, -1, 0, 0, 0)            delta-coef (-2, 0, 0)   order    1 
+  h  -2  dcoef   1.0  w (0, -2, 0, 0, 0, -1, 0)            delta-coef (0, -2, 0)   order    0 critical
+  h  -1  dcoef   0.5  w (0, 0, -1, 0, 0, 0, 0)             delta-coef (0, 0, -1)   order    1 
+  h   0  dcoef   0.0  w (0, 0, 0, 0, 0, 1, 0)              delta-coef (0, 0, 0)    order    3 
+  h   0  dcoef   0.0  w (0, 0, 0, 0, 1, 0, 0)              delta-coef (0, 0, 0)    order    2 
+  h   0  dcoef   0.0  w (0, 0, 0, 1, 0, 0, 0)              delta-coef (0, 0, 0)    order    2 
+  h   0  dcoef   0.0  w (0, 0, 1, 0, 0, 0, 0)              delta-coef (0, 0, 1)    order    1 
+  h   0  dcoef   0.0  w (0, 1, 0, 0, 0, 0, 0)              delta-coef (0, 1, 0)    order    1 
+  h   0  dcoef   0.0  w (1, 0, 0, 0, 0, 0, 0)              delta-coef (1, 0, 0)    order    1 
+  h   1  dcoef  -0.5  w (0, 0, 1, 0, 0, 0, 1)              delta-coef (0, 0, 1)    order    0 critical
+  h   1  dcoef  -0.5  w (0, 1, 1, 0, 1, 1, 0)              delta-coef (0, 1, 1)    order    2 
+  h   1  dcoef  -0.5  w (1, 0, 0, 1, 1, 0, 0)              delta-coef (1, 0, 0)    order    0 critical
+  h   1  dcoef  -0.5  w (1, 1, 1, 1, 0, 1, 0)              delta-coef (1, 1, 1)    order None 
+  h   2  dcoef  -1.0  w (0, 1, 1, 0, 1, 1, 1)              delta-coef (0, 1, 1)    order    0 critical
+  h   2  dcoef  -1.0  w (1, 1, 1, 1, 0, 1, 1)              delta-coef (1, 1, 1)    order    2 
+  h   2  dcoef  -1.0  w (1, 1, 1, 1, 1, 1, 0)              delta-coef (1, 1, 1)    order    2 
+SUMMARY f3b d 4: rays 19, with h = 0: 6, of which critical (order <= 0): 0
