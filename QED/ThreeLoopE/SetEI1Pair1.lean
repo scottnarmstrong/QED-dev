@@ -219,4 +219,29 @@ theorem p1_words (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu
   simp (disch := positivity) only [log_div, log_mul, log_pow]
   linear_combination m3 - m2 - m6 + m7
 
+/-- The `π ^ 2` terms of the pole `d` cancel. -/
+theorem p1_corr (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu : 0 < u)
+    (hn : -lkTd u h D k > 0) : (p1Words.map fun w => -p1Coef h D k w *
+      pvCorr (-lkTd u h D k) (w.map fun i => (p1Rat h D k i).val u)).sum = 0 := by
+  have hQ := lkQ_pos hh hH hG
+  obtain ⟨E, hE⟩ : ∃ E, E = u * (D + k) * k - h * (h + D) := ⟨_, rfl⟩
+  have e : -lkTd u h D k = (h + D) * (h + (D + k)) / E := by rw [lkTd, ← div_neg, hE, neg_sub]
+  have hE0 : 0 < E := (div_pos_iff_of_pos_left (by positivity)).1 (e ▸ hn)
+  have a2 : -lkTd u h D k + (h + (D + k)) / h = (h + (D + k)) * (u * ((D + k) * k)) / (h * E) := by
+    rw [e]; field_simp; rw [hE]; ring
+  have a3 : -lkTd u h D k + lkQ h D k / (h * (h + (D + k))) =
+      (h * (h + D) + u * lkQ h D k) * ((D + k) * k) / (h * (h + (D + k)) * E) := by
+    rw [e]; field_simp; rw [hE]; simp only [lkQ]; ring
+  have a6 : -lkTd u h D k + h / (h + u * (D + k)) =
+      (D + k) * (h * (h + D) + u * lkQ h D k) / (E * (h + u * (D + k))) := by
+    rw [e]; field_simp; rw [hE]; simp only [lkQ]; ring
+  have a7 : -lkTd u h D k + (h + (D + k)) / (h + u * (D + k)) =
+      u * (D + k) * (h + (D + k)) ^ 2 / (E * (h + u * (D + k))) := by
+    rw [e]; field_simp; rw [hE]; ring
+  simp only [p1Words, p1Coef, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, pvCorr]
+  sl_unfold [p1Rat]
+  simp only [mwordInf_c1, a2, a3, a6, a7]
+  simp (disch := positivity) only [mwordInf_singleton, log_div, log_mul, log_pow]
+  ring
+
 end QED.ThreeLoopE
