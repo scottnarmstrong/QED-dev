@@ -52,6 +52,15 @@ theorem linProd_facts {L : List (ℤ × ℝ)} (hL : ∀ p ∈ L, 0 < p.2) {t : �
     · beta_reduce
       rw [log_mul (by positivity) h1.ne', log_zpow, lk_log hp ht, h3 ht]; simp
 
+theorem mword_zero_log (t : ℝ) : mword [0] t = log t := by
+  rw [mword, mwordK_of_zeros (by simp [MwordZeros])]; simp
+
+theorem log_linProd {C : ℝ} (hC : C ≠ 0) (L : List (ℤ × ℝ)) (hL : ∀ p ∈ L, 0 < p.2) {t : ℝ}
+    (ht : 0 < t) :
+    log (C * linProd L t) = log C + (L.map fun p => (p.1 : ℝ) * mword [p.2] t).sum := by
+  obtain ⟨h1, -, h2⟩ := linProd_facts hL ht.le
+  rw [log_mul hC h1.ne', h2 ht]
+
 /-- **A dilogarithm of a product of linear factors** as a sum of words. -/
 theorem dilog_prod {C : ℝ} (h0 : C ≠ 0) (h1 : C ≠ 1) (D L : List (ℤ × ℝ)) (hD : ∀ p ∈ D, 0 < p.2)
     (hL : ∀ p ∈ L, 0 < p.2) (e : ∀ t, 0 ≤ t → 1 - C * linProd L t = (1 - C) * linProd D t)
@@ -81,7 +90,7 @@ theorem dilog_prod {C : ℝ} (h0 : C ≠ 0) (h1 : C ≠ 1) (D L : List (ℤ × �
 
 variable {T : MwordTable} {c : ℕ → ℝ → ℝ} {d m : ℕ} {u a : ℝ} {V : List ℕ → ℝ} {h D k : ℝ}
 
-theorem HasPVFP.neg {φ : ℝ → ℝ} {v : ℝ} (H : HasPVFP φ a v) : HasPVFP (fun t => -φ t) a (-v) := by
+theorem hasPVFP_neg {φ : ℝ → ℝ} {v : ℝ} (H : HasPVFP φ a v) : HasPVFP (fun t => -φ t) a (-v) := by
   simpa using H.const_mul (-1)
 
 /-- **The weight-one terms.** The words `W₁` are those of `log a_i`, the words `W₂` those of
