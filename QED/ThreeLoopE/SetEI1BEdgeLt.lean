@@ -188,7 +188,8 @@ theorem i1BLtT_expansion_top (T : List I1TabTerm) {s : ℝ} (hs : 0 < s) {K : �
       (fun w => mword (v.map (i1WB2SLt (i1BG w))) s)
       (if ∀ a ∈ v, a = 0 then C (mword (v.map fun _ => 0) s) else 0) := by
     split_ifs with hv
-    · refine i4_outer_log_expansion_congr (i4_outer_log_expansion_const _ _) (.of_forall fun w => ?_)
+    · refine i4_outer_log_expansion_congr (i4_outer_log_expansion_const _ _)
+        (.of_forall fun w => ?_)
       beta_reduce
       congr 1
       exact List.map_congr_left fun a ha => by rw [hv a ha]; rfl

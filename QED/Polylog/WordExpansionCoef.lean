@@ -37,7 +37,8 @@ theorem ClassPoly.of_ray {m : ℝ} {h : ℝ → ℝ} (hh : WexpE h) (k : ℕ) :
     · refine tendsto_const_nhds.congr fun Y => ?_
       simp only [zero_mul, add_zero, eval_mul, eval_C, eval_pow, eval_X]
       ring
-  · obtain ⟨Q, hQ⟩ : ∃ Q : ℝ[X], ∀ x, Tendsto (fun Y => Y ^ k * (h (x + m * Y) - Q.eval (x + m * Y)))
+  · obtain ⟨Q, hQ⟩ : ∃ Q : ℝ[X], ∀ x,
+      Tendsto (fun Y => Y ^ k * (h (x + m * Y) - Q.eval (x + m * Y)))
         atTop (𝓝 0) := by
       obtain ⟨P, Q, hP, hQ⟩ := hh.expansion
       have key {ς : ℝ} (R : ℝ[X]) (hR : WexpRate ς 0 fun X _ => h X - R.eval X) (hς : ς * m < 0)

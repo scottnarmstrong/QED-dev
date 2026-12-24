@@ -5,13 +5,9 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ThreeLoopE.SetEI1H10
 public import QED.ThreeLoopE.SetEI1H7
 public import QED.ThreeLoopE.SetEI1H8Inst
 public import QED.ThreeLoopE.SetEI1Pieces
-import QED.ThreeLoopE.SetEI1BLimHGt
-import QED.ThreeLoopE.SetEI1BLimLt
-import QED.ThreeLoopE.SetEI1BLimPhiGtVal
 import QED.ThreeLoopE.SetEI1H9
 
 /-!
@@ -19,7 +15,8 @@ import QED.ThreeLoopE.SetEI1H9
 
 `I1Open` collects the statements about side B that are not proved yet, for the fixed tables
 `i1TabWB1`, `i1TabWB2`, `i1BTabWB3gt`, `i1BTabWB3lt`. `i1PInt_zero_of_open` is **conditional** on
-them. The pieces `I1H1` to `I1H6` and `I1H9` to `I1H11` are put in. Of the 29 terms of `I1H7` one is open.
+them. The pieces `I1H1` to `I1H6` and `I1H9` to `I1H11` are put in. Of the 29
+terms of `I1H7` one is open.
 -/
 
 public section
@@ -46,6 +43,6 @@ structure I1Open : Prop where
 theorem i1PInt_zero_of_open (h : I1Open) : i1PInt 0 = setELaurentI1 0 :=
   i1PInt_zero_of_open_pieces (h.h7.elim fun _ h7 => i1H7_of_open h7.1 h7.2)
     (i1H8_of h.h8_secondGt h.h8_secondLt h.h8_valueGt h.h8_valueLt)
-    i1H9 (i1H10_of_corners i1BGt_limH i1BGt_limPhi i1BLt_limH i1BLt_limPhi)
+    i1H9
 
 end QED.ThreeLoopE

@@ -25,7 +25,8 @@ open QED.TwoLoop.UnitXClose (dilogI)
 namespace QED.ThreeLoopE
 
 /-- The product `∏ (t / x + 1) ^ m` over a list of pairs `(m, x)`. -/
-noncomputable def linProd (L : List (ℤ × ℝ)) (t : ℝ) : ℝ := (L.map fun p => (t / p.2 + 1) ^ p.1).prod
+noncomputable def linProd (L : List (ℤ × ℝ)) (t : ℝ) : ℝ :=
+  (L.map fun p => (t / p.2 + 1) ^ p.1).prod
 
 theorem linProd_facts {L : List (ℤ × ℝ)} (hL : ∀ p ∈ L, 0 < p.2) {t : ℝ} (ht : 0 ≤ t) :
     0 < linProd L t ∧ HasDerivAt (linProd L) (linProd L t * (L.map fun p =>
@@ -163,7 +164,8 @@ noncomputable def rPf (u h D k : ℝ) : ℕ → ℝ
       (2 * D ^ 2 * (h + D) * (h + (D + k)) ^ 2 * (h + u * (D + k)) ^ 2))
   | _ => -((D + k) ^ 3 * k ^ 2 / (2 * D * h * (h + (D + k)) ^ 2 * (h + u * (D + k))))
 
-theorem chart_alpha (hG : 0 < D + k) (t : ℝ) : i1J3Alpha (i1UChart (h / (D + k)) ((h + D) / k) t u) =
+theorem chart_alpha (hG : 0 < D + k) (t : ℝ) :
+    i1J3Alpha (i1UChart (h / (D + k)) ((h + D) / k) t u) =
     t * (t + 1) * (h + u * (D + k)) / (D + k) := by
   simp [i1J3Alpha, i1UChart]; field_simp; ring
 
@@ -218,8 +220,10 @@ theorem rPf_eq (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hD :
   rw [hB]
   ring
 
-/-- **The terms without the pole `δ`.** The letter `0`, `1`, `m` have the values `0`, `1`, `lkTb`. -/
-theorem r_value (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hD : D ≠ 0) (hu : 0 < u)
+/-- **The terms without the pole `δ`.** The letter `0`, `1`, `m` have the values `0`, `1`,
+`lkTb`. -/
+theorem r_value (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hD : D ≠ 0)
+    (hu : 0 < u)
     (hV : ∀ w, PvOk T d w → pvWords c d w u = V w) (ha : 0 < a)
     (h0 : ∀ i < T.lead.length, i ≠ d → 0 ≤ c i u) (c0 : c 0 u = 0) (c1 : c 1 u = 1)
     (cm : c m u = lkTb h D) (hd : 0 ≠ d ∧ 1 ≠ d ∧ m ≠ d) (κ : List ℕ → ℝ) (W : List (List ℕ))
@@ -236,7 +240,8 @@ theorem r_value (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hD 
   have p : 0 < lkTb h D := by unfold lkTb; positivity
   have H := poles_value (m := m) hV ha [(rPf u h D k 0, 0), (rPf u h D k 1, 1), (rPf u h D k 2, m)]
     (rPf u h D k 3) κ W (fun w hw => ⟨(hW w hw).1, by simpa using (hW w hw).2⟩) h0
-    (fun h => by simp [hd] at h) fun _ => ⟨cm ▸ p, hd.2.2, fun w hw => ⟨(hW w hw).2.2.2, cm ▸ hm w hw⟩⟩
+    (fun h => by simp [hd] at h) fun _ =>
+      ⟨cm ▸ p, hd.2.2, fun w hw => ⟨(hW w hw).2.2.2, cm ▸ hm w hw⟩⟩
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, c0, c1, cm,
     ← add_assoc] at H
   refine H.congr (b := 0) ha fun t ht _ _ => ?_
