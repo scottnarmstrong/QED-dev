@@ -12,8 +12,9 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # The value `i1BValP3` as rows of words of the common table
 
-`p3_bridge`: the value of `T(12,10;3)` is `i1IdSum` of the rows `i1IdRowD12103`, outside the roots of
-the common table. The words are those of `p3_br_V`, the poles those of `lkPf_res`, `lkPf_dbl`.
+`p3_bridge`: the value of `T(12,10;3)` is `i1IdSum` of the rows `i1IdRowD12103`, outside the
+roots of the common table. The words are those of `p3_br_V`, the poles those of `lkPf_res`,
+`lkPf_dbl`.
 -/
 
 @[expose] public section

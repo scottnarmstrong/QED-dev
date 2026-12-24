@@ -12,8 +12,9 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # The value `i1BValP1` as rows of words of the common table
 
-`p1_bridge`: the value of `T(11,10;1)` is `i1IdSum` of the rows `i1IdRowD11101`, outside the roots of
-the common table. The words are those of `p1_br_V`, the poles those of `lkPf_res`, `lkPf_dbl`.
+`p1_bridge`: the value of `T(11,10;1)` is `i1IdSum` of the rows `i1IdRowD11101`, outside the
+roots of the common table. The words are those of `p1_br_V`, the poles those of `lkPf_res`,
+`lkPf_dbl`.
 -/
 
 @[expose] public section
@@ -59,12 +60,15 @@ theorem p1_bridge (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (h
     rw [← i1Id_log hh hH hG hk hu huL (by simp)]; congr 1
     simp only [i1IdLet, ← add_assoc h D k]
   have c5 : mwordInf [1, h / (h + (D + k))] = i1IdH (i1IdL h D k m) h D k m u [1, 26] := by
-    have e : h / (h + (D + k)) = i1IdLet h D k u 26 := by simp only [i1IdLet, ← add_assoc h D k]
+    have e : h / (h + (D + k)) = i1IdLet h D k u 26 := by
+      simp only [i1IdLet, ← add_assoc h D k]
     have h1 := i1Id_dilog hh hH hG hk hu huL (j := 26) (by simp)
     rw [← e, dilog_inf (by positivity)] at h1
     exact neg_injective h1
-  have c6 : mwordInf [1, lkQ h D k / (h + (D + k)) ^ 2] = i1IdH (i1IdL h D k m) h D k m u [1, 35] := by
-    have e : lkQ h D k / (h + (D + k)) ^ 2 = i1IdLet h D k u 35 := by simp only [i1IdLet, (i1Id_forms h D k).1, ← add_assoc h D k]
+  have c6 : mwordInf [1, lkQ h D k / (h + (D + k)) ^ 2] =
+      i1IdH (i1IdL h D k m) h D k m u [1, 35] := by
+    have e : lkQ h D k / (h + (D + k)) ^ 2 = i1IdLet h D k u 35 := by
+      simp only [i1IdLet, (i1Id_forms h D k).1, ← add_assoc h D k]
     have h1 := i1Id_dilog hh hH hG hk hu huL (j := 35) (by simp)
     rw [← e, dilog_inf (by positivity)] at h1
     exact neg_injective h1
