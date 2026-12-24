@@ -16,12 +16,13 @@ quadratic in `u`, `lk6Q`. Its roots are `lk6N` and `-lk6P`, rational in `h, D, k
 `m ^ 2 = k * (D + k)`.
 
 * `lk6P_pos`, `lk6N_pos`: the signs of the roots;
-* `lk6_pair`: the sum of the two kernels is rational in `h, D, k`.
+* `lk6_pair`: the sum of the two kernels is rational in `h, D, k`;
+* `lk6_gap`: the relation for the gap between the letter `1` and the last letter `lk6L` of `a_6`.
 -/
 
 @[expose] public section
 
-open Real
+open Real QED.Polylog
 
 namespace QED.ThreeLoopE
 
@@ -108,5 +109,54 @@ theorem lk6_pair (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hm
   rw [e]
   field_simp
   ring
+
+/-- The last letter of `a_6`. -/
+noncomputable def lk6L (h D k : ℝ) : RatLetter :=
+  ⟨0, 0, [(h + (D + k)) ^ 2 * ((h + D) * (D + k) + h * k),
+      (h + (D + k)) ^ 2 * ((h + D) * (D + k) + h * k)],
+    [h * (h + D) * (k ^ 2 + (h + D) * k + (h + D) * (D + k)),
+      (h + D) * (D + k) ^ 3 + h * (D + k) * k ^ 2 + 4 * h * (h + D) * (D + k) * k +
+        h * (h + D) * (D + k) ^ 2 + h * (h + D) ^ 2 * (D + k) + h ^ 2 * k ^ 2 + h ^ 2 * (h + D) * k,
+      (D + k) * k * lkQ h D k]⟩
+
+/-- **The gap between `1` and the last letter of `a_6`.** -/
+theorem lk6_gap (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hm : 0 < m)
+    (hm2 : m ^ 2 = k * (D + k)) (hy : 0 < y) (hyN : y ≠ lk6N h D k m) :
+    ((y + lk6P h D k m)⁻¹ + (y + -lk6N h D k m)⁻¹ - (y + h * (h + D) / lkQ h D k)⁻¹ -
+      (y + (k ^ 2 + (h + D) * k + (h + D) * (D + k)) / ((D + k) * k))⁻¹) *
+        (1 - (lk6L h D k).val y) = -(lk6L h D k).val' y := by
+  obtain ⟨hq, e⟩ := lk6_pair hh hH hG hk hm hm2 hy hyN
+  have hQ := lkQ_pos hh hH hG
+  have e1 : (y + h * (h + D) / lkQ h D k)⁻¹ = lkQ h D k / (h * (h + D) + y * lkQ h D k) := by
+    field_simp; ring
+  have e2 : (y + (k ^ 2 + (h + D) * k + (h + D) * (D + k)) / ((D + k) * k))⁻¹ =
+      (D + k) * k / (k ^ 2 + (h + D) * k + (h + D) * (D + k) + y * ((D + k) * k)) := by
+    field_simp; ring
+  have m1 : 0 < h * (h + D) + y * lkQ h D k := by positivity
+  have m2 : 0 < k ^ 2 + (h + D) * k + (h + D) * (D + k) + y * ((D + k) * k) := by positivity
+  have hd : (lk6L h D k).den y = (h * (h + D) + y * lkQ h D k) *
+      (k ^ 2 + (h + D) * k + (h + D) * (D + k) + y * ((D + k) * k)) := by
+    sl_unfold [lk6L]; simp only [lkQ]; ring
+  have hd' : (lk6L h D k).den' y = lkQ h D k *
+      (k ^ 2 + (h + D) * k + (h + D) * (D + k) + y * ((D + k) * k)) +
+        (h * (h + D) + y * lkQ h D k) * ((D + k) * k) := by
+    sl_unfold [lk6L]; simp only [lkQ]; ring
+  have hn : (lk6L h D k).num y = (lk6L h D k).num' y * (1 + y) := by
+    sl_unfold [lk6L]; ring
+  have hqe : lk6Q h D k y = (h * (h + D) + y * lkQ h D k) *
+      (k ^ 2 + (h + D) * k + (h + D) * (D + k) + y * ((D + k) * k)) -
+        (lk6L h D k).num' y * (1 + y) := by
+    sl_unfold [lk6L]; simp only [lk6Q, lk6C, lkQ]; ring
+  have hqd : 2 * k * (D + k) * lkQ h D k * y + 2 * k * (D + k) * h * (h + D) = lkQ h D k *
+      (k ^ 2 + (h + D) * k + (h + D) * (D + k) + y * ((D + k) * k)) +
+        (h * (h + D) + y * lkQ h D k) * ((D + k) * k) - (lk6L h D k).num' y := by
+    sl_unfold [lk6L]; simp only [lkQ]; ring
+  rw [e, e1, e2, sub_add_cancel, RatLetter.val, RatLetter.val', hn, hd, hd', hqd]
+  generalize lk6Q h D k y = q at *
+  generalize (lk6L h D k).num' y = a at *
+  generalize h * (h + D) + y * lkQ h D k = M at *
+  generalize k ^ 2 + (h + D) * k + (h + D) * (D + k) + y * ((D + k) * k) = N at *
+  field_simp
+  subst hqe; ring
 
 end QED.ThreeLoopE
