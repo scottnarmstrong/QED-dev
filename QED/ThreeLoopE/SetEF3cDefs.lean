@@ -9,7 +9,7 @@ public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import QED.ThreeLoopE.SetECertF3cTarget4
-public import QED.ThreeLoopE.SetEF3cCompletion
+public import QED.ThreeLoopE.SetETraceCompletionABC
 
 /-!
 # The parametric data of the family f3c
@@ -27,14 +27,15 @@ inverse of the matrix `cMat` of `Σ αᵢ ℓᵢ²`, the covariance of each comp
 
 **The numerator is not expanded.** Inserting `Dᵢ` acts on `U ^ (-d / 2) exp (-F / U)` times a
 polynomial in the `s_j`, `c_jk` and `d` as the first-order operator `cOp i`. The lifted numerator is
-the polynomial `cNum` in ten variables, defined as the sum over the labels (`cLabels`) of the products
-of these operators applied to `1`. Expanded, it has about 240,000 terms.
+the polynomial `cNum` in ten variables, defined as the sum over the labels (`cLabels`) of the
+products of these operators applied to `1`. Expanded, it has about 240,000 terms.
 
-**Subtractions.** `P = {1, 2, 4, 5, 6, 7}` and `Q = {0, 1, 3, 4, 5, 6}` are the two-loop vertex blocks.
-`cTermP` is the leading term of `cBare` when the parameters of `P` tend to zero together; `cTermQ`
-is its mirror image under `cSwap`. This file contains only definitions. That `cMeanP` is the leading
-coefficient of `cNum` was checked by computer algebra and is not proved here. The values at `d ≠ 4`
-rest on the provisional table `cCompletion`.
+**Subtractions.** `P = {1, 2, 4, 5, 6, 7}` and `Q = {0, 1, 3, 4, 5, 6}` are the two-loop vertex
+blocks. `cTermP` is the leading term of `cBare` when the parameters of `P` tend to zero together;
+`cTermQ` is its mirror image under `cSwap`. This file contains only definitions. That `cMeanP` is the leading
+coefficient of `cNum` was checked by computer algebra and is not proved here. At `d ≠ 4`
+the numerator uses `QED.ThreeLoopE.SetETrace.f3cScalelessCompletion`, a table from computer algebra;
+its relation to a trace is not proved in Lean.
 -/
 
 @[expose] public section
@@ -156,7 +157,7 @@ noncomputable def cOpPow (k : Fin 9 → ℕ) : MvPolynomial (Fin 10) ℤ :=
 noncomputable def cDim (p : Poly) : MvPolynomial (Fin 10) ℤ := p.foldr (fun a q => C a + X 9 * q) 0
 
 /-- The labels of the full numerator (times 48): the certificate target and the scaleless labels. -/
-noncomputable def cLabels : LinComb := SetECert.f3cTarget ++ cCompletion
+noncomputable def cLabels : LinComb := SetECert.f3cTarget ++ SetETrace.f3cScalelessCompletion
 
 /-- The power of `Dᵢ` in the numerator when the label `t` is lifted to the powers `cNu`. -/
 def cLiftPow (t : List ℤ) (i : Fin 9) : ℕ :=

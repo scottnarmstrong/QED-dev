@@ -107,6 +107,21 @@ theorem cF_cSwap (α : Fin 8 → ℝ) : cF (cSwap α) = cF α := by
 theorem cSwap_smul (t : ℝ) (α : Fin 8 → ℝ) : cSwap (t • α) = t • cSwap α := by
   ext i; fin_cases i <;> rfl
 
+/-! ### The labels at `d = 4` -/
+
+/-- At `d = 4` the labels are the certificate target and the scaleless remainder of the
+four-dimensional trace. -/
+theorem cLabels_eval_four {K : Type*} [CommRing K] (J : List ℤ → K) :
+    LinComb.eval J 4 cLabels = LinComb.eval J 4 SetECert.f3cTarget +
+      LinComb.eval J 4 SetETrace.f3cScalelessRemainder := by
+  have h : ∀ l m : LinComb,
+      LinComb.eval J 4 (l ++ m) = LinComb.eval J 4 l + LinComb.eval J 4 m := by
+    intro l m
+    induction l with
+    | nil => simp
+    | cons t l ih => rw [List.cons_append, LinComb.eval_cons, LinComb.eval_cons, ih, add_assoc]
+  rw [cLabels, h, SetETrace.f3cScalelessCompletion_four]
+
 /-! ### Homogeneity -/
 
 theorem cU_smul (t : ℝ) (α : Fin 8 → ℝ) : cU (t • α) = t ^ 3 * cU α := by
@@ -240,7 +255,8 @@ theorem measurable_cBare (d : ℂ) : Measurable (cBare d) := by
   unfold cBare; fun_prop
 
 private theorem measurable_list_sum' {A ι : Type*} [MeasurableSpace A] (L : List ι)
-    (f : ι → A → ℂ) (h : ∀ i, Measurable (f i)) : Measurable fun x => (L.map fun i => f i x).sum := by
+    (f : ι → A → ℂ) (h : ∀ i, Measurable (f i)) :
+    Measurable fun x => (L.map fun i => f i x).sum := by
   induction L with
   | nil => exact measurable_const
   | cons a L ih =>
