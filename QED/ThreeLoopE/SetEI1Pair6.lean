@@ -6,7 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.ThreeLoopE.SetEI1Pair2
-public import QED.ThreeLoopE.SetEI1Root6
+public import QED.ThreeLoopE.SetEI1Gap6
 
 /-!
 # The regrouped pair `i = 6`
@@ -57,28 +57,27 @@ def g6G0 : List (ℕ × ℕ × List (ℕ × ℤ)) := [(0, 1, []), (0, 2, []), (1
 
 /-- Part of the table. -/
 def g6G1 : List (ℕ × ℕ × List (ℕ × ℤ)) := [(0, 3, [(1, -1)]), (0, 4, [(2, -1)]), (0, 5, [(3, -1)]),
-  (0, 6, [(4, 1), (5, -1)]), (0, 7, [(4, 1), (3, -1), (5, -1)]), (1, 3, [(6, 1), (1, -1)]), (1, 4,
+  (0, 6, [(4, 1), (5, -1)]), (1, 3, [(6, 1), (1, -1)]), (1, 4,
   [(9, 1), (2, -1)])]
 
 /-- Part of the table. -/
 def g6G2 : List (ℕ × ℕ × List (ℕ × ℤ)) := [(1, 5, [(10, 1), (3, -1)]), (1, 6, [(10, 1), (5, -1)]),
-  (2, 4, [(12, 1), (2, -1)]), (2, 5, [(12, 1), (3, -1)]), (2, 6, [(12, 1), (5, -1)]), (2, 7, [(12,
-  1), (8, 1), (3, -1), (5, -1)]), (3, 4, [(0, 1), (2, -1), (1, -1)])]
+  (2, 4, [(12, 1), (2, -1)]), (2, 5, [(12, 1), (3, -1)]), (2, 6, [(12, 1), (5, -1)]),
+  (3, 4, [(0, 1), (2, -1), (1, -1)])]
 
 /-- Part of the table. -/
 def g6G3 : List (ℕ × ℕ × List (ℕ × ℤ)) := [(3, 5, [(5, 1), (3, -1), (1, -1)]), (3, 6, [(0, 1), (3,
   1), (1, -1), (5, -1)]), (4, 6, [(0, 1), (12, 1), (2, -1), (5, -1)])]
 
-/-- Part of the table. -/
-def g6G4 : List (ℕ × ℕ × List (ℕ × ℤ)) := [(4, 7, [(12, 2), (2, -1), (3, -1), (5, -1)]), (5, 7,
-  [(12, 1), (3, -1), (5, -1)]), (6, 7, [(4, 1), (12, 1), (3, -1), (5, -1)])]
-
-/-- Part of the table. -/
-def g6G5 : List (ℕ × ℕ × List (ℕ × ℤ)) := [(1, 7, [(7, 1), (11, 1), (3, -1), (5, -1)])]
+/-- Part of the table: the pairs with the letter `lk6L`. -/
+def g6G4 : List (ℕ × ℕ × List (ℕ × ℤ)) := [(0, 7, [(4, 1), (3, -1), (5, -1)]), (1, 7, [(7, 1), (11,
+  1), (3, -1), (5, -1)]), (2, 7, [(12, 1), (8, 1), (3, -1), (5, -1)]), (4, 7, [(12, 2), (2, -1),
+  (3, -1), (5, -1)]), (5, 7, [(12, 1), (3, -1), (5, -1)]), (6, 7, [(4, 1), (12, 1), (3, -1), (5,
+  -1)])]
 
 /-- The table. -/
 def g6Tab : MwordTable where
-  gaps := g6G0 ++ (g6G1 ++ (g6G2 ++ (g6G3 ++ (g6G4 ++ g6G5))))
+  gaps := g6G0 ++ (g6G1 ++ (g6G2 ++ (g6G3 ++ g6G4)))
   lead := [(0, 0), (0, 1), (0, 2), (0, 3), (0, 3), (0, 4), (0, 3), (0, 5)]
   scales := [0]
   atoms := []
@@ -241,42 +240,35 @@ theorem g6_gap3 (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) {y :
     (try simp only [e1, e12, ← hΔ]) <;> field_simp
   all_goals subst hΔ hΔ12; (try simp only [lkQ]); ring1
 
-theorem g6_gap4 (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) {y : ℝ} (hy : 0 < y)
+theorem g6_gap4 (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hm : 0 < m)
+    (hm2 : m ^ 2 = k * (D + k)) {y : ℝ} (hy : 0 < y)
     (hyZ : y ∉ g6Z h D k m) : ∀ q ∈ g6G4,
       SlGap (fun i y => (y + g6Root h D k m i)⁻¹) (g6Rat h D k) y q := by
-  have hQ := lkQ_pos hh hH hG
   have hne : y ≠ h * (h + D) / ((D + k) * k) ∧ y ≠ 1 ∧ y ≠ (h + D) * (D + k) / (h * k) ∧ y ≠ lk6N
       h D k m ∧ y ≠ h * k / ((h + D) * (D + k)) := by
     simpa [g6Z, hy] using hyZ
-  obtain ⟨Δ12, hΔ12⟩ : ∃ Δ, Δ = y * ((h + D) * (D + k)) - h * k := ⟨_, rfl⟩
-  have n12 : Δ12 ≠ 0 := fun h => hne.2.2.2.2 (by
-    rw [eq_div_iff (by positivity)]; linarith)
-  have e12 : (y + -(h * k / ((h + D) * (D + k))))⁻¹ = ((h + D) * (D + k)) / Δ12 := by
-    rw [inv_eq_iff_eq_inv, inv_div, hΔ12]; field_simp; ring
-  simp only [g6G4, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
-  and_intros <;> simp only [SlGap, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
-    Int.cast_one, Int.cast_neg, Int.cast_ofNat] <;> sl_unfold [g6Rat, g6Root] <;>
-    (try simp only [e12]) <;> field_simp
-  all_goals subst hΔ12; (try simp only [lkQ]); ring1
-
-theorem g6_gap5 (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hm : 0 < m)
-    (hm2 : m ^ 2 = k * (D + k)) {y : ℝ} (hy : 0 < y)
-    (hyZ : y ∉ g6Z h D k m) : ∀ q ∈ g6G5,
-      SlGap (fun i y => (y + g6Root h D k m i)⁻¹) (g6Rat h D k) y q := by
-  have hne : y ≠ h * (h + D) / ((D + k) * k) ∧ y ≠ 1 ∧ y ≠ (h + D) * (D + k) / (h * k) ∧ y ≠ lk6N
-      h D k m ∧ y ≠ h * k / ((h + D) * (D + k)) := by
-    simpa [g6Z, hy] using hyZ
+  obtain ⟨-, -, -, hN, hW⟩ := hne
+  have r0 : (g6Rat h D k 0).val y = 0 ∧ (g6Rat h D k 0).val' y = 0 := by
+    constructor <;> sl_unfold [g6Rat]
   have r1 : (g6Rat h D k 1).val y = 1 ∧ (g6Rat h D k 1).val' y = 0 := by
     constructor <;> sl_unfold [g6Rat]
-  simp only [g6G5, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
-  simp only [SlGap, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, r1,
-    show g6Rat h D k 7 = lk6L h D k from rfl, g6Root]
-  push_cast
-  linear_combination lk6_gap hh hH hG hk hm hm2 hy hne.2.2.2.1
+  have r2 : (g6Rat h D k 2).val y = (h + D) / h ∧ (g6Rat h D k 2).val' y = 0 := by
+    constructor <;> sl_unfold [g6Rat]
+  simp only [g6G4, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
+  and_intros <;> simp only [SlGap, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, r0, r1,
+    r2, show g6Rat h D k 4 = lk6LT h D k from rfl, show g6Rat h D k 5 = lk6LS h D k from rfl,
+    show g6Rat h D k 6 = lk6L5 h D k from rfl, show g6Rat h D k 7 = lk6L h D k from rfl,
+    g6Root] <;> push_cast
+  · linear_combination lk6_gap_zero hh hH hG hk hy
+  · linear_combination lk6_gap hh hH hG hk hm hm2 hy hN
+  · linear_combination lk6_gap_tb hh hH hG hk hy hW
+  · linear_combination lk6_gap_T hh hH hG hk hy hW
+  · linear_combination lk6_gap_S hh hH hG hk hy hW
+  · linear_combination lk6_gap_five hh hH hG hk hy hW
 
 /-- The hypotheses of the fibration; the pair `(3, 7)` is not in the table. -/
 theorem g6_sys (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hm : 0 < m)
-    (hm2 : m ^ 2 = k * (D + k)) (hD : D ≠ 0) :
+    (hm2 : m ^ 2 = k * (D + k)) :
     RatSys g6Tab (g6Rat h D k) (g6Root h D k m) (g6Lim h D k) 3 (h * (h + D) / ((D + k) * k))
       ((D + k) * k) (g6Z h D k m) := by
   have hQ := lkQ_pos hh hH hG
@@ -301,8 +293,7 @@ theorem g6_sys (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hm :
       (sl_unfold [g6Rat]; constructor <;> positivity)
   · simp only [g6Tab, List.forall_mem_append]
     exact ⟨g6_gap0 hh hH hG, g6_gap1 hh hH hG hk hy hyZ, g6_gap2 hh hH hG hk hy hyZ,
-      g6_gap3 hh hH hG hk hy hyZ, g6_gap4 hh hH hG hk hy hyZ,
-      g6_gap5 hh hH hG hk hm hm2 hy hyZ⟩
+      g6_gap3 hh hH hG hk hy hyZ, g6_gap4 hh hH hG hk hm hm2 hy hyZ⟩
   · simp only [g6Tab, List.length_cons, List.length_nil] at hi
     interval_cases i <;> sl_unfold [g6Tab, g6Lim] <;> positivity
   · simp only [g6Tab, List.length_cons, List.length_nil] at hi
@@ -373,7 +364,8 @@ theorem g6_words (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu
     k)) + (h + (D + k)) * ((h + D) * (D + k) + h * k)) * (t + 1) / ((t * (h + u * (D + k)) + (h +
     (D + k))) * k ^ 2) := by
     simp [y, i1J3Ratio, i1LastAffine, i1UChart]; field_simp; ring
-  have r12 : i1J3Ratio y 12 = (t + 1) * (h * (h + D) + u * lkQ h D k) / ((h + (D + k)) * k * u) := by
+  have r12 : i1J3Ratio y 12 =
+      (t + 1) * (h * (h + D) + u * lkQ h D k) / ((h + (D + k)) * k * u) := by
     simp [y, i1J3Ratio, i1LastAffine, i1UChart, lkQ]; field_simp; ring
   have ea : (i1LastAffine y 6).1 = t * (A * linProd [(2, c 1), (1, c 7)] t) := by
     simp only [linProd, List.map_nil, List.prod_nil, List.map_cons, List.prod_cons, mul_one,
@@ -477,7 +469,7 @@ theorem g6_value (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hm
     rw [lkTd]; sl_unfold [g6Rat]; congr 1; ring
   have p2 : 0 < lkTb h D := by unfold lkTb; positivity
   have hc : lkTd u h D k ≠ 0 := div_ne_zero (by positivity) hd
-  have H := (g6_sys hh hH hG hk hm hm2 hD).term_value (l := 7) (e := 1) (m := 2) (y := u)
+  have H := (g6_sys hh hH hG hk hm hm2).term_value (l := 7) (e := 1) (m := 2) (y := u)
     (by decide)
     (T' := { g6Tab with gaps := (3, 7, []) :: g6Tab.gaps }) rfl (X := g6Group) (by decide)
     (W := g6Words₀) (L := g6Words) rfl (by unfold PvOk; decide) (by unfold PvOk; decide)
