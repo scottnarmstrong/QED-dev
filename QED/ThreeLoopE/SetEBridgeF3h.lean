@@ -7,6 +7,7 @@ module
 
 public import QED.ThreeLoopE.SetECertF3h
 public import QED.ThreeLoopE.SetEBridgeSym
+public import QED.ThreeLoopE.SetEBridgeMaps
 
 /-!
 # Set (e), family `f3h`: the reduction in the Laporta-Remiddi basis
@@ -31,7 +32,8 @@ These identities relate integrals of two different families, so they are stated 
 recorded in `QED.ThreeLoopE.SetECert.f3hToLRMaps`, and
 `QED.ThreeLoopE.SetECert.f3hToLRMaps_check` verifies from the two family files that each one is
 unimodular, fixes `p` and carries the propagators of the `f3h` corner (momenta and masses) one
-for one onto those of the `f3c` corner.
+for one onto those of the `f3c` corner (`QED.ThreeLoopE.SetECert.bridgeCornerOk`,
+`QED.ThreeLoopE.SetECert.bridgeLineMaps_sound`).
 
 The reduction also uses the one relabelling symmetry of `f3hSyms`: `k₂ ↔ k₃`, which identifies
 `[1,0,1,0,1,1,0,0,0]` with `[1,1,0,0,1,1,0,0,0]`.
@@ -68,39 +70,11 @@ def f3hToLRMaps : List (List ℤ × List ℤ × List (List ℤ)) :=
       [[1, 0, 0, 0], [-1, 1, 1, 0], [-1, 0, 1, 0], [0, 0, 0, 1]])]
 
 /-- The LR master, as a corner vector of `f3c`, of each master of the `f3h` reduction. -/
-def f3hToLR : List (List ℤ × List ℤ) := f3hToLRMaps.map fun m => (m.1, m.2.1)
-
-/-- The determinant of the loop-momentum block of `T`. -/
-def f3hDet (T : List (List ℤ)) : ℤ :=
-  get2 T 0 0 * (get2 T 1 1 * get2 T 2 2 - get2 T 1 2 * get2 T 2 1)
-    - get2 T 0 1 * (get2 T 1 0 * get2 T 2 2 - get2 T 1 2 * get2 T 2 0)
-    + get2 T 0 2 * (get2 T 1 0 * get2 T 2 1 - get2 T 1 1 * get2 T 2 0)
-
-/-- The propagator `D_a` of `f3h`, after the substitution `T`, is the propagator `D_b` of `f3c`:
-equal quadratic forms in `(k₁, k₂, k₃, p)` and equal constants. -/
-def f3hLineMaps (T : List (List ℤ)) (a b : ℕ) : Bool :=
-  (List.range 4).all (fun u => (List.range 4).all fun v =>
-    ((List.range 4).map fun x => ((List.range 4).map fun y =>
-        get2 T x u * (get2 (f3h.quad.getD a []) x y + get2 (f3h.quad.getD a []) y x)
-          * get2 T y v).sum).sum
-      == get2 (f3c.quad.getD b []) u v + get2 (f3c.quad.getD b []) v u) &&
-    f3h.const.getD a 0 == f3c.const.getD b 0
-
-/-- The lines of a corner vector. -/
-def f3hLines (ν : List ℤ) : List ℕ := (List.range 9).filter fun a => ν.getD a 0 == 1
-
-/-- The substitution `T` is unimodular, fixes `p` and carries the lines of the `f3h` corner `ν`
-one for one onto the lines of the `f3c` corner `μ`. -/
-def f3hMapOk (ν μ : List ℤ) (T : List (List ℤ)) : Bool :=
-  (f3hDet T == 1 || f3hDet T == -1) && T.getD 3 [] == [0, 0, 0, 1] &&
-    (ν.all fun x => x == 0 || x == 1) && (μ.all fun x => x == 0 || x == 1) &&
-    (f3hLines ν).length == (f3hLines μ).length &&
-    (f3hLines ν).all (fun a => (f3hLines μ).any (f3hLineMaps T a)) &&
-    (f3hLines μ).all fun b => (f3hLines ν).any fun a => f3hLineMaps T a b
+def f3hToLR : List (List ℤ × List ℤ) := bridgeToLR f3hToLRMaps
 
 /-- Every substitution of `f3hToLRMaps` carries its `f3h` corner integrand onto the `f3c` corner
 integrand of its LR master. -/
-theorem f3hToLRMaps_check : f3hToLRMaps.all (fun m => f3hMapOk m.1 m.2.1 m.2.2) = true := by
+theorem f3hToLRMaps_check : bridgeMapsOk f3h f3c f3hToLRMaps = true := by
   decide +kernel
 
 /-! ### The basis change -/
@@ -109,11 +83,11 @@ theorem f3hToLRMaps_check : f3hToLRMaps.all (fun m => f3hMapOk m.1 m.2.1 m.2.2) 
 `f3c`. -/
 def f3hCrossHold {K : Type*} [Field K] (I : (Fin f3h.nProp → ℤ) → K → K)
     (J : (Fin f3c.nProp → ℤ) → K → K) (d : K) : Prop :=
-  ∀ p ∈ f3hToLR, I (toVec f3h.nProp p.1) d = J (toVec f3c.nProp p.2) d
+  BridgeCrossHold f3h f3c f3hToLR I J d
 
 /-- The `f3h` coefficients on the LR masters of `f3c` (numerators over `f3hDen`). -/
 noncomputable def f3hBridgeLR : List (List ℤ × Poly) :=
-  f3hMasters.map fun m => ((f3hToLR.lookup m.1).getD m.1, m.2)
+  bridgeRelabel f3hToLR f3hMasters
 
 /-- The LR masters of `f3hBridgeLR`, in order. -/
 theorem f3hBridgeLR_masters :
@@ -135,9 +109,7 @@ theorem f3h_bridge_of_den {K : Type*} [Field K] [CharZero K] (d : K)
     (f3hTarget.map fun t => Poly.eval d t.2 * I (toVec f3h.nProp t.1) d).sum =
       (f3hBridgeLR.map fun m =>
         Poly.eval d m.2 / Poly.eval d f3hDen * J (toVec f3c.nProp m.1) d).sum := by
-  rw [f3h_reduction_of_den d hq I hI hz hs, f3hBridgeLR, List.map_map]
-  refine congrArg List.sum (List.map_congr_left fun m hm => ?_)
-  simp only [Function.comp_apply]
-  rw [hx _ (f3hToLR_mem m hm)]
+  rw [f3h_reduction_of_den d hq I hI hz hs]
+  exact bridge_sum_relabel hx f3hToLR_mem fun p => Poly.eval d p / Poly.eval d f3hDen
 
 end QED.ThreeLoopE.SetECert
