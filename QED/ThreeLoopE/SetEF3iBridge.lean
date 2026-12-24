@@ -9,7 +9,10 @@ public import QED.ThreeLoopE.SetEBridgeValues
 public import QED.ThreeLoopE.SetEF3iMasters
 public import QED.ThreeLoopE.SetEF3iNum
 public import QED.ThreeLoopE.SetEMastersPhysical
+import QED.ThreeLoopE.SetEF3cJBridge
+import QED.ThreeLoopE.SetEF3cJMasters
 import QED.ThreeLoopE.SetEFamilyKit
+import QED.ThreeLoopE.SetEI4Families
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
@@ -18,6 +21,7 @@ import Mathlib.Tactic.LinearCombination
 
 * `f3cLRI11_of_num2`: `∫ k₂² / (D₃ D₄ D₅ D₇)` of `f3c` is `I₁₁`, from one relation between the
   numerators (`f3cJ_num2`), the reduction `f3cX` and the corner symmetries.
+* `f3iVal_I11`: the numerator master of `f3i` is the physical value of `I₁₁`.
 * `f3iVal_bridge`: the target value of `f3i` is the certified combination of values `J` of `f3c`
   which have the physical values at the masters of `f3i`.
 -/
@@ -114,14 +118,21 @@ theorem f3iVal_bridge_of_cross {d : ℂ} (hd : Irr d) (h2 : d - 2 ≠ 0)
   field_simp
   ring
 
-/-- **The bridge of `f3i`** to any values `J` of `f3c` with the physical values at its masters.
-**Conditional**: the first hypothesis after `J` is the physical value of the master `I₄` of `f3i`,
-which is not proved here; the second one is the numerator master, `f3iVal_I11` for `J = f3cJ`. -/
+/-- **The numerator master of `f3i`** is `I₁₁`, in the basis of set (e). -/
+theorem f3iVal_I11 : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
+    f3iVal (toVec f3i.nProp f3iNI) (4 - 2 * ε) = Gamma (1 + ε) ^ 3 *
+      (4 / 3 * setEPhysicalMasters.I12 ε
+        - (2 * (4 - 2 * ε) - 5) / (3 * (4 - 2 * ε - 2)) * setEPhysicalMasters.I14 ε
+        - setEPhysicalMasters.I18 ε / 6) := by
+  filter_upwards [eventually_eval_ne_zero (q := f3cXDen) (by decide +kernel), f3cJ_I12, f3cJ_I14,
+    f3cJ_I18] with ε hqx h12 h14 h18 hd
+  rw [f3iVal_numMaster hd, f3cLRI11_of_num2 hqx (f3cJ_reductionX hd hqx) (f3cJ_symsHold hd)
+    (f3cJ_num2 hd), f3cLRI11, h12 hd, h14 hd, h18 hd]
+  ring
+
+/-- **The bridge of `f3i`** to any values `J` of `f3c` with the physical values at its masters. -/
 theorem f3iVal_bridge : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
     ∀ J : (Fin f3c.nProp → ℤ) → ℂ → ℂ,
-    f3iVal (toVec f3i.nProp [1, 1, 1, 0, 1, 1, 1, 0, 0]) (4 - 2 * ε) =
-      Gamma (1 + ε) ^ 3 * setEPhysicalMasters.I4 ε →
-    f3iVal (toVec f3i.nProp f3iNI) (4 - 2 * ε) = f3cLRI11 J (4 - 2 * ε) →
     J (toVec f3c.nProp f3cLRI16) (4 - 2 * ε) =
       Gamma (1 + ε) ^ 3 * setEPhysicalMasters.I16 ε →
     J (toVec f3c.nProp f3cLRI14) (4 - 2 * ε) =
@@ -142,10 +153,11 @@ theorem f3iVal_bridge : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
       setEBridgeRhs f3iBridgeLR f3iBridgeDen J (4 - 2 * ε) := by
   filter_upwards [eventually_eval_ne_zero f3iDen_ne_zero,
     eventually_eval_ne_zero (q := [-2, 1]) (by decide), f3iVal_I16, f3iVal_I14, f3iVal_I10,
-    f3iVal_I18, f3iVal_I17, f3iVal_I12, f3iVal_I13]
-    with ε hq h2 h16 h14 h10 h18 h17 h12 h13
-  intro hd J v4 h11 j16 j14 j10 j18 j17 j12 j4 j13
-  refine f3iVal_bridge_of_cross hd (fun h => h2 ?_) hq (fun p hp => ?_) h11
+    f3iVal_I18, f3iVal_I17, f3iVal_I12, f3iVal_I4, f3iVal_I13, f3iVal_I11]
+    with ε hq h2 h16 h14 h10 h18 h17 h12 h4 h13 h11
+  intro hd J j16 j14 j10 j18 j17 j12 j4 j13
+  refine f3iVal_bridge_of_cross hd (fun h => h2 ?_) hq (fun p hp => ?_)
+    ((h11 hd).trans (by rw [f3cLRI11, j12, j14, j18]; ring))
   · simp only [Poly.eval]; push_cast; linear_combination h
   have hl : f3iToLR = [
       ([1, 1, 0, 0, 1, 0, 1, 0, 0], f3cLRI16), ([0, 1, 1, 0, 1, 0, 1, 0, 0], f3cLRI14),
@@ -162,7 +174,15 @@ theorem f3iVal_bridge : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
   · exact (h18 hd).trans j18.symm
   · exact (h17 hd).trans j17.symm
   · exact (h12 hd).trans j12.symm
-  · exact v4.trans j4.symm
+  · exact (h4 hd).trans j4.symm
   · exact (h13 hd).trans j13.symm
+
+/-- **The bridge of `f3i` to the value function of `f3c`**, the field `eI` of `SetEBridgeEqs`. -/
+theorem f3iVal_bridge_f3cJ : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) →
+    setETargetValue f3i f3iTarget f3iVal (4 - 2 * ε) =
+      setEBridgeRhs f3iBridgeLR f3iBridgeDen f3cJ (4 - 2 * ε) := by
+  filter_upwards [f3iVal_bridge, f3cJ_I16, f3cJ_I14, f3cJ_I10, f3cJ_I18, f3cJ_I17, f3cJ_I12,
+    f3cJ_I4, f3cJ_I13] with ε h h16 h14 h10 h18 h17 h12 h4 h13 hd
+  exact h hd f3cJ (h16 hd) (h14 hd) (h10 hd) (h18 hd) (h17 hd) (h12 hd) (h4 hd) (h13 hd)
 
 end QED.ThreeLoopE
