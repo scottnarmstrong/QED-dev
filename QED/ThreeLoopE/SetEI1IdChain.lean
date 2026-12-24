@@ -391,6 +391,47 @@ theorem idSame_value {l l' : List I1B1Term} (h : idSame l l' = true) :
   rw [idApp_eval, idNeg_eval, idPack_value l h.1.1, idPack_value l' h.1.2] at h1
   linarith
 
+/-- The words of a target with the empty word. -/
+def idList (m : Sum) (F : Target) : List (List ℕ × Sum) := ([], m) :: idFlat [] F
+
+/-- The words of a product have the same letters in both tables. -/
+noncomputable def idCodes (W At : Table) : ℕ → ℕ → Bool
+  | 0, p => Nat.beq p 0
+  | f + 1, p => cond (Nat.beq p 0) true (cond (Nat.beq (W.code (p % 4096)) (At.code (p % 4096)))
+      (idCodes W At f (p / 4096)) false)
+
+/-- All words of all products have the same letters in both tables. -/
+noncomputable def idAgree (W At : Table) : Sum → Bool
+  | .nil => true
+  | .cons k _ _ S => cond (idCodes W At 5 (k / 16777216)) (idAgree W At S) false
+
+theorem idAgree_eval {V V' : ℕ → ℝ} (h0 : V 0 = 1) (h0' : V' 0 = 1)
+    (h : ∀ i, W.code i = W'.code i → V i = V' i) (Z : List ℕ → ℝ) {E : Sum}
+    (hE : idAgree W W' E = true) : E.eval (keyVal Z V) = E.eval (keyVal Z V') := by
+  have h1 (f p : ℕ) (hp : idCodes W W' f p = true) : digitProd V p = digitProd V' p := by
+    induction f generalizing p with
+    | zero => obtain rfl := Nat.eq_of_beq_eq_true hp; simp
+    | succ f ih =>
+      rw [idCodes] at hp
+      cases h2 : Nat.beq p 0 with
+      | true => obtain rfl := Nat.eq_of_beq_eq_true h2; simp
+      | false =>
+        rw [h2, Bool.cond_false, Bool.cond_false_right, Bool.and_eq_true] at hp
+        rw [digitProd_step h0, digitProd_step h0', ih _ hp.2, h _ (Nat.eq_of_beq_eq_true hp.1)]
+  induction E with
+  | nil => rfl
+  | cons k a b S ih =>
+    rw [idAgree, Bool.cond_false_right, Bool.and_eq_true] at hE
+    rw [Sum.eval, Sum.eval, ih hE.2, keyVal, keyVal, h1 _ _ hE.1]
+
+/-- The terms of the rows of the table for one basis element: `ex` are the coordinates of the rows,
+`a`, `b`, `c` the kernels of the letters, plus one. -/
+def idTab (row : ℕ → List I1B1Term) (ex : ℕ → List (ℤ × ℕ)) (a b c : List ℕ) (i : ℕ) :
+    List I1B1Term :=
+  (List.range 21).flatMap fun n => (ex (n + 1)).flatMap fun e => bif Nat.beq e.2 i then
+    (row (n + 1)).map fun t => (e.1 * t.1, t.2.1, t.2.2.1.map (a.getD · 0),
+      t.2.2.2.1.map (b.getD · 0), t.2.2.2.2.map (c.getD · 0)) else []
+
 /-- **The chain.** `l`: the words in `u` with their constants; `r`: the certificates; `t`: the terms
 of the table. -/
 theorem idChain (h : IdStep W ag A A' S) (h' : IdStep W' ag' A' A'' G) (hS : S [] = 1)
