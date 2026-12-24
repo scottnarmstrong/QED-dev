@@ -38,9 +38,10 @@ variable {ι : Type*} [Fintype ι]
   red (fun j => (R j).v) (fun j => (R j).oN.getD a 0) (S.at a).1 z
 
 /-- A monomial of the numerator, with all powers of the coordinates, raised by `σ`. -/
-@[expose] noncomputable def Data.rmon (S : Data) (R : ι → Ray) (σ : ι → ℕ) (X : Term) (m : List (ℕ × ℕ))
-    (z : ι → ℂ) : ℂ :=
-  (∏ j, z j ^ (S.oM (R j) X m + σ j)) * (m.map fun p => (S.rN R p.1 z / S.rP R (S.at p.1).2 z) ^ p.2).prod
+@[expose] noncomputable def Data.rmon (S : Data) (R : ι → Ray) (σ : ι → ℕ) (X : Term)
+    (m : List (ℕ × ℕ)) (z : ι → ℂ) : ℂ :=
+  (∏ j, z j ^ (S.oM (R j) X m + σ j)) *
+    (m.map fun p => (S.rN R p.1 z / S.rP R (S.at p.1).2 z) ^ p.2).prod
 
 /-- A piece of the exponent. -/
 @[expose] noncomputable def Data.rex (S : Data) (R : ι → Ray) (e : ℕ × ℕ) (z : ι → ℂ) : ℂ :=
@@ -285,8 +286,8 @@ theorem Good.num_le (h : Good S R σ X) (g : Geo S R ρ) (A : ℝ) :
     set L : ℕ := K + ∑ j, (S.oM (R j) X m.2 + σ j).natAbs
     refine ⟨D * E + C, L, by positivity, fun d hd z hz => ?_⟩
     have hL : ∀ j, -(L : ℤ) ≤ S.oM (R j) X m.2 + σ j := fun j => by
-      have := single_le_sum (f := fun j => (S.oM (R j) X m.2 + σ j).natAbs) (fun _ _ => Nat.zero_le _)
-        (mem_univ j)
+      have := single_le_sum (f := fun j => (S.oM (R j) X m.2 + σ j).natAbs)
+        (fun _ _ => Nat.zero_le _) (mem_univ j)
       simp only [L] at this ⊢; lia
     have hP : ∏ j with (R j).flat X = true, (‖z j‖ ^ K)⁻¹ ≤
         ∏ j with (R j).flat X = true, (‖z j‖ ^ L)⁻¹ := by

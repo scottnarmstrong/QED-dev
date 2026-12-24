@@ -227,7 +227,8 @@ theorem ex_face (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ j
     have h3 := ev_lP_ne g hz hn (hl e (by simp))
     have e1 : exFrac S (R i) (e :: l) = if (R i).pc e = 0 then
       (col (pmul (exFrac S (R i) l).1 (S.lP (R i) e.2) ++ pmul (S.lP (R i) e.1)
-        (exFrac S (R i) l).2), col (pmul (exFrac S (R i) l).2 (S.lP (R i) e.2))) else exFrac S (R i) l := rfl
+        (exFrac S (R i) l).2), col (pmul (exFrac S (R i) l).2 (S.lP (R i) e.2))) else
+          exFrac S (R i) l := rfl
     rw [e1, List.map_cons, List.sum_cons, h2, Data.rex, prod_face]
     split_ifs with h
     · simp only [ev_col, ev_append, ev_pmul]
@@ -294,7 +295,8 @@ theorem num_face (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ 
     (hX : ∀ m ∈ X.num, ∀ p ∈ m.2, p.1 < (R i).rep.length) (d : ℂ) :
     (X.num.map fun m => evC m.1 d * S.rmon R σ X m.2 (Function.update z i 0)).sum =
       (∏ j, Function.update z i 1 j ^ (idot S.nu (R j).v - 2 * (R j).oP.getD X.u 0 + σ j)) *
-        ((S.crit (R i) (σ i) X).map fun m => evC m.1 d * evM (symM (R i) m.2) (S.al R z i)).sum := by
+        ((S.crit (R i) (σ i) X).map fun m => evC m.1 d * evM (symM (R i) m.2)
+          (S.al R z i)).sum := by
   have one : ∀ m : List (ℕ × ℕ), (∀ p ∈ m, p.1 < (R i).rep.length) →
       S.rmon R σ X m (Function.update z i 0) = if S.oM (R i) X m + σ i = 0 then
         (∏ j, Function.update z i 1 j ^ (idot S.nu (R j).v - 2 * (R j).oP.getD X.u 0 + σ j)) *
@@ -303,7 +305,8 @@ theorem num_face (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀ 
     rw [Data.rmon, prod_face fun j => S.oM (R j) X m + σ j]
     split_ifs with h
     · rw [prod_shift (upd_ne hz), prod_shift (upd_ne hz), mul_assoc, mul_assoc,
-        mon_split (upd_ne hz) X m (fun a => S.rN R a _) fun k => S.rP R k _, ← sym_val g hz hn hA hr m hm]
+        mon_split (upd_ne hz) X m (fun a => S.rN R a _) fun k => S.rP R k _,
+        ← sym_val g hz hn hA hr m hm]
       congr 3
       refine List.map_congr_left fun p _ => ?_
       rw [Data.al, ev_lP g hz, ev_lN g hz]
@@ -350,10 +353,12 @@ theorem same_face (g : Geo S R ρ) (hz : ∀ j, j ≠ i → z j ≠ 0) (hn : ∀
     fun e he => List.of_mem_zip (List.mem_of_mem_filter he)
   obtain ⟨n1, e1⟩ := ex_face g hz hn (((X.ex.zip Y.ex).filter fun e => e.1 != e.2).map Prod.fst ++
     X.ex.drop Y.ex.length) fun e he => (List.mem_append.1 he).elim (fun he => by
-      obtain ⟨u, hu, rfl⟩ := List.mem_map.1 he; exact hX _ (m1 u hu).1) fun he => hX _ (List.mem_of_mem_drop he)
+      obtain ⟨u, hu, rfl⟩ := List.mem_map.1 he; exact hX _ (m1 u hu).1)
+      fun he => hX _ (List.mem_of_mem_drop he)
   obtain ⟨n2, e2⟩ := ex_face g hz hn (((X.ex.zip Y.ex).filter fun e => e.1 != e.2).map Prod.snd ++
     Y.ex.drop X.ex.length) fun e he => (List.mem_append.1 he).elim (fun he => by
-      obtain ⟨u, hu, rfl⟩ := List.mem_map.1 he; exact hY _ (m1 u hu).2) fun he => hY _ (List.mem_of_mem_drop he)
+      obtain ⟨u, hu, rfl⟩ := List.mem_map.1 he; exact hY _ (m1 u hu).2)
+      fun he => hY _ (List.mem_of_mem_drop he)
   refine ⟨mul_left_cancel₀ (prod_ne_zero_iff.2 fun j _ => zpow_ne_zero _ (upd_ne hz j)) h4, ?_⟩
   have h6 := zip_diff (fun e => S.rex R e (Function.update z i 0)) X.ex Y.ex
   rw [e1, e2, (div_eq_div_iff n1 n2).2 h5] at h6
