@@ -19,7 +19,11 @@ public section
 
 namespace QED.ThreeLoopE.ThmR
 
-deriving instance Lean.ToExpr for Term, Data, Ray, Cone, Tree
+deriving instance Lean.ToExpr for Term
+deriving instance Lean.ToExpr for Data
+deriving instance Lean.ToExpr for Ray
+deriving instance Lean.ToExpr for Cone
+deriving instance Lean.ToExpr for Tree
 
 /-- The digits of packed numbers: base `b`, `k` digits in each number. -/
 def unpack (b k : ℕ) (l : List ℕ) : List ℕ :=
@@ -91,9 +95,6 @@ def mkRay (S : Data) (v : List ℤ) (cls : List (List ℕ)) : Ray :=
   { r with rep := (List.range S.atoms.length).map fun a =>
       if peq (S.lN r a) (S.lP r (S.at a).2) then 0 else
         ((List.range a).find? (S.feq r a)).getD a + 1 }
-
-/-- Collect equal monomials. -/
-def col (p : Poly) : Poly := p.foldr (fun a r => ins a.1 a.2 r) []
 
 /-- The simplex `s` with its groups of terms. -/
 def mkCone (S : Data) (R : List Ray) (s : List ℕ) : Cone :=

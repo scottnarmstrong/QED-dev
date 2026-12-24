@@ -70,8 +70,11 @@ def ins (m : List ℕ) (c : ℤ) : Poly → Poly
   | [] => [(m, c)]
   | a :: p => if m = a.1 then (m, c + a.2) :: p else a :: ins m c p
 
+/-- Collect equal monomials. -/
+def col (p : Poly) : Poly := p.foldr (fun a r => ins a.1 a.2 r) []
+
 /-- All collected coefficients vanish. -/
-def isZero (p : Poly) : Bool := (p.foldr (fun a r => ins a.1 a.2 r) []).all fun a => a.2 == 0
+def isZero (p : Poly) : Bool := (col p).all fun a => a.2 == 0
 
 /-! ### (V) for one ray -/
 
@@ -112,6 +115,11 @@ def insC (m : List ℕ) (c : List ℤ) : List (List ℕ × List ℤ) → List (L
   | [] => [(m, c)]
   | a :: p => if m = a.1 then (m, cadd c a.2) :: p else a :: insC m c p
 
+/-- All collected coefficients vanish. The monomials are collected in 16 parts, by a weight. -/
+def vanC (l : List (List ℕ × List ℤ)) : Bool :=
+  (List.range 16).all fun j => ((l.filter fun m => m.1.foldr (fun a s => a + 3 * s) 0 % 16 == j).foldr
+    (fun m p => insC m.1 m.2 p) []).all fun a => a.2.all fun x => x == 0
+
 /-- The monomials of order `-k` of a term. -/
 def Data.crit (S : Data) (r : Ray) (k : ℕ) (X : Term) : List (List ℤ × List (ℕ × ℕ)) :=
   X.num.filter fun m => S.oM r X m.2 + k == 0
@@ -134,8 +142,7 @@ def Data.tm (S : Data) (i : ℕ) : Term := S.terms.getD i ⟨0, [], []⟩
 def Data.classOK (S : Data) (r : Ray) (k : ℕ) (c : List ℕ) : Bool :=
   (c.all fun i => (S.crit r k (S.tm i)).isEmpty) ||
   ((c.all fun i => S.sameExp r (S.tm i) (S.tm (c.headD 0))) &&
-    (((c.flatMap fun i => S.crit r k (S.tm i)).foldr (fun m p => insC (symM r m.2) m.1 p) []).all
-      fun a => a.2.all fun x => x == 0))
+    vanC ((c.flatMap fun i => S.crit r k (S.tm i)).map fun m => (symM r m.2, m.1)))
 
 /-- (F) for one ray. -/
 def Data.rayF (S : Data) (r : Ray) : Bool := masksOK r.v S.P r.oP r.ms && ordsOK r.v S.atoms r.oN
