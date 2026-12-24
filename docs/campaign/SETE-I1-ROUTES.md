@@ -1,9 +1,9 @@
 # I₁ (packet A1): offline route report
 
-**Update 2026-12-23 (A1b, at the end of this file): still no complete route. The gluing is solved at symbol
-level, but the last two-variable integral has two square roots that no tried chart removes together.
-The Laporta-Remiddi 1995 method is OPEN: the rejection in the A1b section below was withdrawn, because the
-square root it relied on was not shown to occur. The weight-3 function H1 it needs is not computed yet.**
+**Update 2026-12-23 (A1b, below).** The gluing in the inner integral holds, now also numerically at two base
+points. The parametric route with its last integral split in two charts is viable in principle and is the
+fallback: every letter is linear, but constants at the golden ratio and at i appear in the parts, one corner
+correction is not computed, and the two largest steps have about 2,000 words each. No complete route yet.
 
 **A1c (last two parts of this file).** The independent search found no other complete route; one idea it had
 first left out, a slicing in the last loop momentum, is open and unchecked. The Laporta-Remiddi route now
@@ -207,8 +207,8 @@ starting from `i1PInt_zero_eq_groupedElectronPeriod` (4-D integral of the weight
 
 | Candidate | Result |
 | --- | --- |
-| Parametric, A1's split route (gluing O1) | The gluing in the fibre is SOLVED at symbol level: one common fibre, no split there (section 2). The base function then has two square roots, and every base chart tried leaves letters that are not linear (section 3). |
-| Laporta-Remiddi 1995 | OPEN (an earlier rejection is withdrawn, see the correction in section 5): the function H1 it needs has not been computed. |
+| Parametric, A1's split route (gluing O1) | Fibre: one common chart, no correction (checked to 13-14 digits at two points). Base: no common chart (section 3). Separate base charts: viable in principle (section 9), with sqrt5 constants (group 0), i constants (groups 1-7) and an uncomputed corner correction. |
+| Laporta-Remiddi 1995 | OPEN (earlier 'rejected' withdrawn, see the correction in section 5): the function H1 it needs has not been computed. |
 | IBP: a finite integral other than I1 | Rejected as no cheaper. The order question is undecided for lack of an IBP solver (section 6). |
 
 Nothing here is checked to 20 digits at function level: O2 (a function-level integrator) was NOT built. All statements about
@@ -278,10 +278,10 @@ leading behaviour on every boundary ray (entries 0..2) and on the two interior p
 
 ## 5. Laporta-Remiddi 1995 (PLB 356, 390), as a third candidate
 
-> **CORRECTION.** Two claims below were wrong or unsupported. (a) The discontinuity of the two-loop vertex
-> has weight at most 3, so H1 has weight 3 (not 4), and the two outer integrals give 3 + 2 = 5. (b) The
-> rejection by genus 1 assumed that sqrt(u(u-4)) occurs in H1's letters, which was not shown. Without that
-> root the paper's letters K1..K12 are rational in (v,w) and linear in w. The route is open.
+> **CORRECTION (follow-up).** Two claims below were wrong or unsupported. (a) The discontinuity of the two-loop vertex has weight at most 3, so
+> H1 has weight 3 (not 4), and the two outer integrals give 3 + 2 = 5. (b) The rejection by genus 1 assumed that sqrt(u(u-4)) occurs in H1's
+> letters. That was NOT shown. What was shown points the other way: with the numerator p.k the prefactor 1/sqrt(u(u-4)) disappears, and the paper's
+> letters K1..K12 without that root are rational in (v,w) and linear in w. So this route is OPEN, not rejected; H1 has not been computed.
 
 - **Routing confirmed.** In eq. (1), the photons p-q, k, p-r join vertices (1,4), (2,5), (3,6) along the electron line (q, q-k,
   -(p-q-r+k), r-k, r), as Lean's y5, y6, y7 do. The numerator p.k2 of I1 is p.k with k the MIDDLE photon, which lies INSIDE the
@@ -334,6 +334,55 @@ four-stage hyperlogarithm route, and the fields Q(i sqrt3, sqrt5) would add to i
 `g0odd.py` group 0 on the common fibre; `j5sum.py` J5 (writes `data/J5.pkl`); `oddtot.py` its root words; `ordersF0.py` order scan;
 `baseLam.py`, `baseMu.py` base charts; `tau.py`, `stokes1.py`, `stokes2.py` negative tests; `lr_cut.py`, `lr_letters.py`, `j0num.py`
 Laporta-Remiddi; `j3bad.c` non-finite points. `laporta-remiddi-1995.pdf` and `lr95/` must stay out of git.
+
+## 9. Follow-up: is "separate charts in the base" viable? (symbols, plus numerical checks)
+
+**Verdict: VIABLE IN PRINCIPLE, not yet shown viable at acceptable cost. No step needs a non-linear letter in its integration variable,
+and nothing is non-integrable.** The surviving extra letters are sqrt5 (group 0) and i (groups 1-7). Neither is shown to cancel within its
+own part, and the corner correction at p, q -> 0 is not computed. (An intermediate claim of a double pole at p = q was REFUTED by the
+delta = 0.01 point, see 3(a).)
+
+1. **Group 0 alone, best chart** (base (q,r), p = (q+1)r(r+1); order u, t, q, then r; `g5save.py`, data `data/G6r.pkl`).
+   - After u, t: 344 then 2006 words. After q: 433 words (123 of weight 4, 310 of weight 5).
+   - Final alphabet in r: r, r+1, 2r+1, r^2+r+1, r^2+r-1.
+   - The golden letter r^2+r-1 occurs in 134 words (only in the last two entries), and 1/(r^2+r-1)^2 in 429 of 433 prefactors. r = (sqrt5-1)/2 is
+     where the line p = q runs off to q = infinity. The function is finite there (see 3(a)), so these poles cancel in the sum of terms, but not term by
+     term: the formal sum has a pole at a POSITIVE point inside the range.
+   - With the moving-word library this means splitting r at r_g = (sqrt5-1)/2. The letters then become x + (r_g - root), real and positive, and the
+     regularized constants are polylogarithms at golden-ratio arguments. **sqrt5 does not cancel within group 0 at the level of terms; whether it cancels
+     in group 0's value is not decided** (that needs the r-integration over Q(sqrt5)). r^2+r+1 has complex roots and is only a kernel; if it cancels
+     in the grouped sum it costs nothing (as s^2+s+1 did in I7).
+2. **Groups 1-7 alone** (A1's (s,c), order t, u, s, then c; rerun of `a1/sc.py`): confirmed. 380 words (c > 1) and 356 (c < 1), weights 4 and 5;
+   final alphabet {c, c+1, c-1, c^2+1}, prefactor denominators c, (c-1)^2, (c+1)^2. The pole at c = 1 (the line p = q) sits at the split point of A1's two
+   c-ranges, so it becomes the base letter 0 after the shift c = 1 +- x. c^2+1 gives constants at i (Catalan-type) unless it cancels in the grouped sum.
+3. **Where the parts meet.**
+   - (a) The line p = q: NO correction needed. Fibre integrals at p = 1.9+delta, q = 1.9 (`pq_chk.py`): J5[group 0] = -1.1017 (delta = 0.02) and -1.0309
+     (delta = 0.01); J5[groups 1-7] = +1.1097 and +1.0390; total 0.0079744 and 0.0080458. Halving delta changes each part by 7%, while a double pole would
+     multiply it by 4. So each part is finite, or at most logarithmic, hence integrable, at p = q. The symbol's prefactor 1/(p-q)^2 is cancelled by the
+     numerators. (I first misread delta^2 J5 at one delta as a double pole; the second point refutes that.)
+   - (b) The base corner p, q -> 0 (ray (0,1,0,0,1) of section 4): each part diverges logarithmically there. The two charts regularize this corner
+     differently (group 0: r -> 0 with p ~ (q+1) r; groups 1-7: s -> 1/c^2). So a corner correction is needed. It is a lower-dimensional integral of the
+     leading coefficient. **Not computed.** Its alphabet is expected to be rational (both charts are rational near the corner), but that is unverified.
+   - (c) The fibre: no correction needed (checked below). The other divergent ray of section 4, (1,0,0,1,0) = (t -> 0 at fixed u), is a fibre ray and is covered by this check.
+4. **sqrt5, sqrt(-3), i in the sum.** The total value 5 zeta(5) - pi^2 zeta(3)/2 (checked to 12 digits) contains none of them, so they cancel in
+   group 0 + groups 1-7 + corrections. Groups 1-7 have no sqrt5 and the corner correction is expected to have none, so sqrt5 should cancel within
+   group 0's value. That argument is heuristic: it assumes that golden-ratio and Gaussian polylogarithm constants are independent.
+5. **Under the moving-word library's rules.** Every integration step has linear letters in its own variable: group 0 u, t, q, r (r split at r_g);
+   groups 1-7 t, u, s, c (c split at 1). The non-linear factors (L13 before the c-chart, r^2+r+1, c^2+1) appear only as kernels or as removable poles.
+   The costs are new constant theorems for letters in Q(sqrt5) (group 0) and Q(i) (groups 1-7), while `MovingWordConst` has only {0,-1}, plus the
+   corner correction 3(b). The common-base verdict of section 3 is unchanged: the letters tested there were those of the TOTAL J5.
+6. **Sizes (symbol words, per step).** Group 0: 344, 2006, 433, then one 1-D integral over two ranges. Groups 1-7: 747, 2112, 380 + 356, then one
+   1-D integral over two ranges. By the library's measurements (256 -> 112 terms in 35 s and 5.2 GB per kernel check), the 2006- and 2112-word steps
+   are about 8 times its largest check, so they would need splitting into groups.
+
+**Fibre regulator, checked numerically** (`fibre_gl.py`: Gauss-Legendre panels; finite parts by fitting polynomial plus e^-x polynomial
+asymptotics; test integrals exact to 1e-14). Groups 1-7 regularized in the engine's order (t then u) and in group 0's order (u then t):
+- (p,q) = (0.7, 1.9): R_tu = 1.360061285577784, R_ut = 1.360061285577794, difference 1e-14, fit errors <= 1e-15.
+- (p,q) = (2.3, 0.4): R_ut = 5.011805168245418, R_tu = 5.011805168245376, difference 4e-14, fit errors <= 7e-15.
+
+**So summing the two parts' fibre symbols with the common tangential base points needs no correction term**, to 13-14 digits at both points. This
+was not obvious: for f = g(ut) log t/(ut) the two orders differ by pi^2/6. The runs `fibre_chk*.log` used too coarse exponential-decay nodes and are superseded.
+
 
 # Independent search A1c (offline, 2026-12-23)
 
