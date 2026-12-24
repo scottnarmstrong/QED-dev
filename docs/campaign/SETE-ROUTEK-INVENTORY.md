@@ -20,7 +20,7 @@ Marks:
 - **[U]** on an unmerged worker branch; not reviewed or verified here.
 
 A conditional Lean theorem is [L] with its hypotheses named. The checks made for this update are in
-`/home/darren/Scott/QED-he6/plans/inventory2/` (`check.py`, `forest.py`; not in the repository).
+the campaign folder (`check.py`, `forest.py`; not in the repository).
 
 ## 1. Where things stand
 
