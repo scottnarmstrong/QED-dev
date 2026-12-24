@@ -242,7 +242,8 @@ theorem simplex_bound {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b)
   obtain ⟨σ, rV⟩ : ∃ σ : Fin n → ℕ, ∀ j, let r := R.getD (sx j) ray0
       ((∀ X ∈ S.terms, r.flat X = true ∨ ∀ m ∈ X.num, 0 ≤ S.oM r X m.2 + σ j) ∧
         r.rep.length = S.atoms.length ∧ S.repOK r 0 r.rep = true ∧
-        ∀ c ∈ r.cls, S.classOK r (σ j) c = true) ∧ (σ j = 0 ∨ σ j = 1 ∧ ∃ f, S.rayV1 r f = true) := by
+        ∀ c ∈ r.cls, S.classOK r (σ j) c = true) ∧ 
+          (σ j = 0 ∨ σ j = 1 ∧ ∃ f, S.rayV1 r f = true) := by
     refine ⟨fun j => if S.rayV (R.getD (sx j) ray0) = true then 0 else 1, fun j => ?_⟩
     by_cases h : S.rayV (R.getD (sx j) ray0) = true
     · simp only [h, ite_true]
@@ -260,8 +261,9 @@ theorem simplex_bound {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b)
       fun j hj => ((rV j).1.1 X hX).resolve_left (Bool.ne_true_of_eq_false hj)⟩
   have tmem : ∀ k < S.terms.length, S.tm k ∈ S.terms := fun k hk => by
     rw [Data.tm, List.getD, List.getElem?_eq_getElem hk]; exact List.getElem_mem _
-  refine cone_bound (σ := σ) (V := fun j => (((R.getD (sx j) ray0).v.foldr (fun x s => |x| + s) 0 : ℤ) : ℝ))
-    g (by positivity) w1 w2 (fun j => by simpa using List.all_eq_true.1 hl _ (mem j))
+  refine cone_bound (σ := σ) (V := fun j =>
+      (((R.getD (sx j) ray0).v.foldr (fun x s => |x| + s) 0 : ℤ) : ℝ)) g (by positivity) w1 w2
+    (fun j => by simpa using List.all_eq_true.1 hl _ (mem j))
     (fun j => by rw [← sum_range fun i => |((R.getD (sx j) ray0).v.getD i 0 : ℝ)|]; exact l1_le _ _)
     (c.gr.map fun G => G.map S.tm) ?_ fun G₁ hG₁ => ?_
   · rw [← List.map_flatten]
@@ -322,16 +324,16 @@ theorem simplex_bound {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b)
     have h2 := (cg i).2.resolve_left (Bool.ne_true_of_eq_false hi)
     simp only [Data.rayV1, Bool.and_eq_true, List.all_eq_true, List.mem_range] at hf
     have h3 : ∀ L : List (List ℕ), (∀ C ∈ L, C ∈ (R.getD (sx i) ray0).cls ∧ ∀ k ∈ C, k ∈ g₀) →
-        HasDerivAt (fun w => (L.flatten.map fun k => S.rtm (fun j => R.getD (sx j) ray0) σ (S.tm k) d
-          (Function.update z i w)).sum) 0 0 := by
+        HasDerivAt (fun w => (L.flatten.map fun k => S.rtm (fun j => R.getD (sx j) ray0) σ (S.tm k)
+          d (Function.update z i w)).sum) 0 0 := by
       intro L
       induction L with
       | nil => intro _; simpa using hasDerivAt_const (0 : ℂ) (0 : ℂ)
       | cons C L ih =>
         intro h
         obtain ⟨h4, h5⟩ := h C (by simp)
-        have h7 := class_der g hz hn hA (rV i).1.2.2.1 (fun a ha => hf.1.2 a ((rV i).1.2.1 ▸ ha)) hσ C
-          (hf.2 C h4).1 (fun k hk => ?_) _ (fun k hk j => ((cg j).1 k (h5 k hk)).2) d
+        have h7 := class_der g hz hn hA (rV i).1.2.2.1 (fun a ha => hf.1.2 a ((rV i).1.2.1 ▸ ha)) hσ
+          C (hf.2 C h4).1 (fun k hk => ?_) _ (fun k hk j => ((cg j).1 k (h5 k hk)).2) d
         · refine ((h7.add (ih fun C' h' => h C' (by simp [h']))).congr_deriv (add_zero _))
             |>.congr_of_eventuallyEq (Filter.Eventually.of_forall fun w => ?_)
           simp only [List.flatten_cons, List.map_append, List.sum_append]; rfl
@@ -355,11 +357,13 @@ coordinates. -/
       ‖S.dens d α‖ ≤ K * SetEPC.pMaj (a / b) α
 
 /-- A subtree with its own cones gives the bound on its region. -/
-theorem part {C : List Cone} {T : Tree} {path : List (List ℤ)} {p q a b : ℕ} (hq : 0 < q)
+theorem part {vs path : List (List ℤ)} (hvs : R.map Ray.v = vs) {p q a b : ℕ} (hq : 0 < q)
     (hb : 0 < b) (hM : R.all (S.margOK p q a b) = true)
-    (hl : (R.all fun r => decide (r.v.length ≤ n)) = true) (hC : C.all (S.coneOK R) = true)
-    (hT : treeOK n (R.map Ray.v) (C.map Cone.rs) path T = true) : Bd S n p q a b path :=
-  tree_sound (n := n) (Q := fun K x => ∀ d : ℂ, ‖d - 4‖ ≤ (p / q : ℝ) →
+    (hl : (R.all fun r => decide (r.v.length ≤ n)) = true) {C : List Cone} {T : Tree}
+    (hC : C.all (S.coneOK R) = true) (hT : treeOK n vs (C.map Cone.rs) path T = true) :
+    Bd S n p q a b path := by
+  subst hvs
+  exact tree_sound (n := n) (Q := fun K x => ∀ d : ℂ, ‖d - 4‖ ≤ (p / q : ℝ) →
       ∀ α : Fin n → ℝ, (∀ i, 0 < α i) → (∀ i : Fin n, x i = -Real.log (α i)) →
       ‖S.dens d α‖ ≤ K * SetEPC.pMaj (a / b) α)
     (fun K L x hKL h d hd α hα hx => (h d hd α hα hx).trans
@@ -377,6 +381,12 @@ theorem part {C : List Cone} {T : Tree} {path : List (List ℤ)} {p q a b : ℕ}
         simp only [List.getD, List.getElem?_map]
         cases R[sx j]? <;> rfl
       rw [e2]) T path hT
+
+omit hw hF hV in
+/-- A check on a list, in two pieces. -/
+theorem all_split {l : List Ray} {f : Ray → Bool} (a k : ℕ) (h : ((l.drop a).take k).all f = true)
+    (h' : (l.drop (a + k)).all f = true) : (l.drop a).all f = true := by
+  rw [← List.take_append_drop k (l.drop a), List.all_append, h, List.drop_drop, h']; rfl
 
 omit hw hF hV in
 /-- The bounds on both sides of a node give the bound at the node. -/
@@ -407,13 +417,14 @@ theorem Bd.all {p q a b : ℕ} (h : Bd S n p q a b []) :
 omit hV in
 /-- **Theorem R.** A density that passes the checks is dominated by an integrable function, with one
 constant for all `d` in the disc of radius `p / q` around `4`. -/
-theorem dominated (hV : R.all S.rayV = true) {C : List Cone} {T : Tree} {vs : List (List ℤ)} {cs : List (List ℕ)}
-    {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b) (hM : R.all (S.margOK p q a b) = true)
+theorem dominated (hV : R.all S.rayV = true) {C : List Cone} {T : Tree} {vs : List (List ℤ)}
+    {cs : List (List ℕ)} {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b)
+    (hM : R.all (S.margOK p q a b) = true)
     (hl : (R.all fun r => decide (r.v.length ≤ n)) = true) (hC : C.all (S.coneOK R) = true)
     (hvs : R.map Ray.v = vs) (hcs : C.map Cone.rs = cs) (hT : treeOK n vs cs [] T = true) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ d : ℂ, ‖d - 4‖ ≤ (p / q : ℝ) → ∀ α : Fin n → ℝ, (∀ i, 0 < α i) →
       ‖S.dens d α‖ ≤ K * SetEPC.pMaj (a / b) α := by
-  subst hvs hcs
-  exact (part hw hF (fun r hr => .inl (List.all_eq_true.1 hV r hr)) hq hb hM hl hC hT).all
+  subst hcs
+  exact (part hw hF (fun r hr => .inl (List.all_eq_true.1 hV r hr)) hvs hq hb hM hl hC hT).all
 
 end QED.ThreeLoopE.ThmR
