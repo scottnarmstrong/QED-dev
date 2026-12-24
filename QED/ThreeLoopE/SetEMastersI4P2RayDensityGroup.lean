@@ -450,7 +450,8 @@ theorem i4_p2_closed_eq_groups (j : I4ReciprocalSector) {z p : ℝ} (hz : z ∈ 
     I4P2Words.eval_corrZeroTriple hz hp, I4P2Words.eval_corrOneTriple hz hp,
     I4P2Words.eval_derivTriple hz hp, I4P2Words.eval_add, I4P2Words.eval_sub,
     I4P2Words.eval_smul, I4P2Words.eval_inverse hz hp, I4P2Words.eval_slopeMixed hz hp,
-    I4P2Words.eval_slopeZero hz hp, I4P2Words.eval_slopeOne hz hp, I4P2Slope.value, I4P2Group.factor, Rat.cast_neg, Rat.cast_one,
+    I4P2Words.eval_slopeZero hz hp, I4P2Words.eval_slopeOne hz hp, I4P2Slope.value,
+    I4P2Group.factor, Rat.cast_neg, Rat.cast_one,
     Rat.cast_ofNat]
 
 end QED.ThreeLoopE

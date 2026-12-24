@@ -531,7 +531,8 @@ theorem eval_affineMomentZero (b : I4P2Slope) :
     eval j z p (affineMomentZero j b) = i4P2RatioMomentZero (b.value z p) 0 := by
   have nb := value_ne_zero j hz hp b
   rw [i4_p2_ratio_moment_zero (value_lt_one j hz hp b) nb zero_lt_one nb, zero_div,
-    i4_p2_ratio_prim_zero, i4_real_trilog_zero, sub_zero, sub_zero, div_one, affineMomentZero, eval_add,
+    i4_p2_ratio_prim_zero, i4_real_trilog_zero, sub_zero, sub_zero, div_one, affineMomentZero,
+    eval_add,
     eval_zeta, eval_ratioPrim hz hp (slope_complement' b) (comp_value b)
       ((comp_value b).trans (one_mul _).symm)]
   push_cast
