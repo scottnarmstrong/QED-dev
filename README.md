@@ -28,11 +28,11 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   five groups. Four groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
   the chain of two one-loop bubbles (1 diagram), the vacuum-polarization insertion in the two-loop
   vertex (12 diagrams) and the light-by-light diagrams (6 diagrams). The diagrams without fermion
-  loops (50 diagrams) are about 84% done: the exact Lean statements are frozen, all master
+  loops (50 diagrams) are about 88% done: the exact Lean statements are frozen, all master
   integrals but one (I1) are proved, and so are the limits of the diagrams; the last master
   integral, the bounds of five of the ten diagram families, and the comparison with dimensional
   regularisation are in progress (this work is on the branch `he6` and not yet merged into
-  `main`). Overall, about 95% of the estimated work is done ([meter](#three-loop-effort-meter)).
+  `main`). Overall, about 96% of the estimated work is done ([meter](#three-loop-effort-meter)).
   <!-- HQ:tlstatus:end -->
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
@@ -72,8 +72,8 @@ become precise; changes to their scope must be recorded.
 **Tracked Lean source files:** 4849. **Total lines of Lean code:** 1,392,787.
 <!-- HQ:progress:end -->
 
-The count above is for `main`. The branch `he6`, where set (e) is being proved, has **6,185** tracked Lean
-files and **1,735,459** lines of Lean code (2026-12-24); it is not yet merged into `main`.
+The count above is for `main`. The branch `he6`, where set (e) is being proved, has **6,366** tracked Lean
+files and **1,794,081** lines of Lean code (2026-12-24); it is not yet merged into `main`.
 
 ### Three-loop effort meter
 
@@ -92,15 +92,15 @@ worker-sessions spent and a range for what is left, and
 | Set (b) | 10 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (c) | 87 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (d) | 133 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Set (e) | 127 | 13–36 | 84% | 78–91% | `█████████████████░░░` |
-| Model link and assembly | 73 | 1–5 | 96% | 94–99% | `███████████████████░` |
-| **Total** | 483 | 14–41 | **95%** | 92–97% | `███████████████████░` |
+| Set (e) | 132 | 9–26 | 88% | 84–94% | `██████████████████░░` |
+| Model link and assembly | 75 | 1–4 | 97% | 95–99% | `███████████████████░` |
+| **Total** | 490 | 10–30 | **96%** | 94–98% | `███████████████████░` |
 
 Open items (remaining range, part, item):
 
-- 11–30 (Set (e)): masters: all proved except the value of I1, which is derived from eleven statements (seven proved, four open); the link of I1 and I4 to the family values is proved
+- 7–20 (Set (e)): masters: all proved except the value of I1, which is derived from eleven statements (nine proved, two open); the link of I1 and I4 to the family values is proved
 - 2–6 (Set (e)): diagram expressions, projection and counterterms: proved at d = 4; left: the d-dimensional numerators for the scheme comparison
-- 1–5 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families and the counterterm density are proved, and (H6) follows from (HD6) and (HE6); the identity at fixed photon parameters is proved from nine relations, seven of them proved; left: two relations, the value of I1, and the seal audit
+- 1–4 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families and the counterterm density are proved, and (H6) follows from (HD6) and (HE6); the identity at fixed photon parameters is proved from nine relations, eight of them proved; left: one relation, the value of I1, and the seal audit
 <!-- HQ:threeloop:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters.
