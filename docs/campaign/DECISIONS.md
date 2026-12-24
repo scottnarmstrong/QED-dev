@@ -3358,3 +3358,9 @@ records (2026-12-02).
    fail: nested forest subtractions, route-α angular subtraction, or two dominations per family.
 4. **Masters.** sete-i1 is stopped (its parametric route has a measured obstruction); an offline route
    decision for I1 replaces it. sete-i7 continues with a stop rule (two more sessions).
+5. **Nested forest subtractions approved (author ruling of 2026-12-23, applying item 3).** The one-loop
+   UV subtractions are taken as a nested forest wherever UV-divergent subgraphs are nested or disjoint,
+   that is, in every family except f3c, as in SETE-E6P0.md (section 4). This is the first fallback of
+   item 3; this ruling decides nothing about the other two. It releases no per-family packet: the
+   author's hold on the f3j pilot and the per-family packets (HE6-LAUNCH.md, update of 2026-12-24)
+   stands.
