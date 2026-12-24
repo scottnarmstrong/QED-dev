@@ -8,9 +8,11 @@ lines. A cheaper version (A1f) starts with one integration by parts, J3 = I1 - d
 points, 56 digits), so int J3 = int I1 + 2 int B3. The boundary term B3 is done: three absolutely convergent
 pieces, no gluing, value to 130 digits. The main piece I1 is
 NOT done. In the conic chart (A1g) all its letters are multilinear except those of log q1, log q2, and without these
-two logs three of four steps go through for D > 0 and two for D < 0. An exact convergent split I1 = P + Q (A1h)
-separates them, but its new letters S = y0+y1+y2+y3, S' and the pole Sigma stop the integration of Q, so a variant
-is being sought. The estimate of 15,000 lines is withdrawn until a version integrates completely.
+two logs three of four steps go through for D > 0 and two for D < 0. Exact convergent splits
+I1 = P + Q (A1h, variants A, B, C; convergence tested independently on 132 rays each) separate them. For A and B, P
+integrates exactly through three of four steps, and the last step is known numerically (about 40 digits, no closed form yet).
+The integration of Q in the two regions is being tested. An earlier variant, with letters S, S' and a pole Sigma, failed
+there. The estimate of 15,000 lines is withdrawn until a version integrates completely.
 
 **Update 2026-12-23 (A1b, below).** The gluing in the inner integral holds, now also numerically at two base
 points. The parametric route with its last integral split in two charts is viable in principle and is the
@@ -959,3 +961,60 @@ table do not prove it). No golden-ratio constants.
 Estimate: about 36,000 terms in all, 5 lines per term: about 180,000 lines, of which 165,000 for the two B charts. The kernel memory of the B steps is the real limit.
 Version 2 (if the gluing of section 4 is found): ten letters 38 -> 470 -> 531 -> 40 (a1f), Z part 25 -> 334 -> 95 and 34 -> 799 -> 171, so about 2,500 terms plus B3 and the gluing:
 about 15,000 lines, steps all below 1,000 terms (4 chunks at most). New constants then: letters e^2+e+1 (sixth roots of unity) at weight <= 4 in region B.
+
+# The split I1 = P + Q and the integration of P (A1h, offline, 2026-12-23)
+
+# A1h: the blended counterterm for log q1, log q2 in I1 (offline, 2026-12-23)
+
+Status words: DERIVED (exact computation), NUMERICAL, ASSUMED. Nothing fitted.
+
+## 0. Current result: variant A (supersedes the first version with S = y0+y1+y2+y3)
+a = y1+y2, b = y3, q1 = y0 a + y0 b + a b, K1 = q1 - y0y1, C1 = y4 q1 + y0y1y3 (a pole of R_q1), M' = K1 + y3^2 + y3y4 (already a pole of I1).
+
+    phi = y3y4/M',   1-phi = (K1+y3^2)/M',   psi = y0/(y0+w),  1-psi = w/(y0+w)
+    P = R_q1 { log q1 - phi log(C1/y4) - (1-phi) [ log(y0+y3) + psi log(y1+y2+y3) + (1-psi) log(y1+y2) ] } + mirror,   Q = I1 - P.
+
+| variant | w | new poles in Q | new log letters in Q (same for all) | P at function level |
+|---|---|---|---|---|
+| **A** `Mp_b_B3` | y3 | y0+y3, y1+y4 (simple) | C1, y4, y1+y2 and mirrors C2, y0, y2+y3 | chart x, order y4,y0,y1: letters of the last variable only t, t+-1, 2t+1 |
+| B `Mp_a_B3` | y1+y2 | none (but y0+y1+y2, y2+y3+y4 become DOUBLE) | same | as A (section 1) |
+| C `Mp_y1_B3` | y1 | none, all poles simple | same | FAILS (quadratic letters in both charts, orders starting with y4) |
+
+- Data: `data/Q_<variant>.pkl` and `data/P_<variant>.pkl`, format of I1.pkl (letter -> (num, den)); Q has 15 letters, no q1, q2, S, S', and no Sigma. I1 = P+Q checked at 4 points, 57+ digits (`mkv.py`).
+- Convergence, DERIVED (`conv4.py`): every term is R_q1 * weight * (+-)log(1+x) with
+  C1/(y4 q1) = 1 + y0y1y3/(y4 q1);  q1/((y0+y3)(y1+y2)) = 1 + y0y3/((y0+y3)(y1+y2));  (y0+y3)(y1+y2+y3)/q1 = 1 + y3^2/q1.
+  log(1+x) <= 2 sqrt(x); all polynomials have coefficients >= 0; s(w) >= 1/2 on every ray of each common normal fan (21-29 rays, 48-69 cones). So P (each of the three terms) is absolutely integrable
+  for A, B, C, and Q = I1-P is as integrable as I1.
+- Multilinearity (`lin2.py`): in a1g's chart (a,b,x,w), region D>0, every new letter and pole of A, B, C (and mirrors) has degree <= 1 in each variable. For D<0 the same rescaled chart fails for
+  y1+y2, y1+y2+y3, K1, which are in I1 already; in (A,B,p,q) all are multilinear in both regions.
+- Also available with a Sigma pole: `Sig_b_B3` (phi = y4/Sigma), and `M_b_B3` (phi = y4(y1+y2)/(y1 Sigma + y2y4)).
+
+### Answers to the coordinator's questions
+- (1) yes: A, B, C. (2) yes: phi needs no Sigma pole, M' is a pole of I1; B and C have no new pole at all (B has double ones).
+- (3) **C1 cannot be replaced by a2 or another letter of I1** (DERIVED, `noa2.py`; for phi's whose denominators are products of poles/letters of I1, C1, or sums of y's).
+  Conflict: rays (1,1,1,1,0) (y4->oo) and (1,0,0,0,0) (y0->0). At y4->oo the letters with q1 in the leading form are C1, a2, a6 only, so without C1 (and without a6, not allowed in P) log a2 has weight 1 there.
+  On y0->0, R_q1 has a log divergence, q1 -> y3(y1+y2), a2 -> y3(y1y2+y1y4+y2y4), and no other letter contains this quadratic factor, so the weight of log a2 must vanish identically on y0=0.
+  But every denominator D has a top y4-coefficient that survives at y0=0, so the weight restricted to y0=0 still tends to 1 as y4->oo. Contradiction.
+- log S -> log Sigma (idea a) fails: at y3->0 with y4 finite (ray (0,0,0,1,0)) R_q1 has a log divergence and (S/Sigma) log(S/Sigma) is not 0 there (`conv2.py`: s = 0).
+
+## 1. Integral of P at function level (exact three steps; last step an exact one-dimensional integrand, evaluated numerically)
+Chart x: y = (u,p,1,t,q); int P = 2 int P_half by the mirror. Engine `hy.py` (unchanged copy of a1e's), `gen4.py`, order q (y4), u (y0), p (y1), then t (y3).
+| variant | (terms, words, prefactors): input, after q, after u, after p | int P_half (NUMERICAL, `last.py`) | quadrature (`pq.c`, h=0.04) |
+|---|---|---|---|
+| A | (10,6,3), (74,39,3), (1034,165,13), (255,57,6) | 1.9034917876685374598234148179038540696 | 1.9034917876685 |
+| B | (10,6,3), (74,39,3), (1196,165,13), (303,60,6) | 0.0180707027102326554492188430253873626 | 0.0180707027101 |
+- Letters after q: u, t, p, u+t, p+1, p+t+1, ut+pt+u+t, up+ut+pt+u+t, and ut+pt+t^2+u+t (quadratic only in t, the last variable); after u: p, t, t+1, p+1, p-t, p-t+1, p+t+1 and t^2-p-1
+  (linear in p); after p: t, t+1, t-1, 2t+1. Weight at most 4. t-1 and p-t are spurious (F is analytic at t=1: imaginary part 0 below). Same letters for A and B.
+  Prefactors after p (A): denominators t, t+1, 2t+1 only. Exact data of the 1-dim integrand: `data/F_A.pkl`, `data/F_B.pkl`.
+- Checks: F_A(t=0.2) = -0.64048776367462760 against 3-dim quadrature -0.64048776367463; the last integral is taken on the ray t = s e^{0.6i}, its imaginary part is 1e-43 (it must be 0).
+- **int P = 3.8069835753370749196468296358 (A), 0.0361414054204653108984376861 (B).**
+- **int Q = int I1 - int P = -0.699655370140011 (A), 3.071186799776599 (B)**, NUMERICAL, only as good as int I1 = 3.107328205197064 (about 10 digits confirmed).
+- OPEN: closed form of the last step. The engine stops there ("several constants at one scale"): in x = t/(1+t) the letters are 0, 1, 1/2, -1, so the constants are iterated integrals on {0,1,-1,1/2}
+  of weight <= 5, not in the engine's table. The letter t-1 occurs in 50 (A) / 108 (B) terms and in no prefactor. No fit was made.
+- Orders tried: variant C, all orders starting with y4 in charts x and ut, all fail (`gen4b.log`); first version (S, Sigma), all 24 orders in x and in ut, all fail (`pint_AB.log`).
+  Reason S is bad: at q1 = 0, S = (a^2+ab+b^2)/(a+b).
+- Numerical power counting, 8040 rays with entries -3..3, 400 digits (`rayschk2.log`): A, B, C: no divergent ray for P or Q (finite-scale slopes >= 0.9).
+
+## 2. For a1g and a1f
+Use `data/Q_Mp_b_B3.pkl` (A) or `data/Q_Mp_a_B3.pkl` (B): the full Q, format of I1.pkl. The extra terms alone are minus the entries of `data/P_*.pkl` for the letters other than q1, q2.
+Q has NOT been integrated here in either region.
