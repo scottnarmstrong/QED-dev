@@ -520,8 +520,8 @@ theorem eContr_sound {R : DomPoly} (h : eContr R = true) :
     X 9 * gE (eFor (eVal R)) ∈ eIdl [0, 1, 2] := by
   simp only [eContr, List.all_cons, List.all_nil, Bool.and_eq_true, and_true,
     List.zipWith_cons_cons, List.zipWith_nil_left] at h
-  obtain ⟨⟨⟨a1, a2⟩, ⟨b1, b2⟩, ⟨c1, c2⟩, ⟨d1, d2⟩, ⟨e1, e2⟩, ⟨f1, f2⟩, ⟨g1, g2⟩⟩, ⟨z1, z2, z3⟩, h⟩ :=
-    h
+  obtain ⟨⟨⟨a1, a2⟩, ⟨b1, b2⟩, ⟨c1, c2⟩, ⟨d1, d2⟩, ⟨e1, e2⟩, ⟨f1, f2⟩, ⟨g1, g2⟩⟩,
+    ⟨z1, z2, z3⟩, h⟩ := h
   have h0 := congrArg (fun l => eFor (eVal l)) (List.isEmpty_iff.1 h)
   have sm : ∀ k < 11, domSmall (domVar k) = true := domVar_small
   simp only [eVal_tree, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
