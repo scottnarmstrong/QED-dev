@@ -1,0 +1,15 @@
+f3h ['1', 'A', 'B', 'AB']
+  rays 32 max entry 4 1.3 s
+UV f3h forests 4 fan rays 32 test vectors 41 min margin -1 nonpositive 3 12.4 s
+     [-2, -2, 0, -1, -1, 0] margin 0 termwise 0
+     [-2, 0, -2, -1, 0, -1] margin 0 termwise 0
+     [-2, 0, 0, -1, 0, 0] margin -1 termwise -1
+f3b ['1', 'P', 'B', 'A', 'PA', 'BA']
+  rays 53 max entry 6 6.7 s
+UV f3b forests 6 fan rays 53 test vectors 71 min margin 0 nonpositive 2 45.4 s
+     [-2, -2, 0, -1, -1, -1, 0] margin 0 termwise 0
+     [0, -2, 0, 0, 0, -1, 0] margin 0 termwise 0
+f3g ['1', 'P', 'Q', 'A', 'PA', 'QA']
+  rays 66 max entry 6 6.9 s
+UV f3g forests 6 fan rays 66 test vectors 105 min margin 0 nonpositive 1 56.9 s
+     [-2, -2, 0, -1, -1, 0, -1] margin 0 termwise 0

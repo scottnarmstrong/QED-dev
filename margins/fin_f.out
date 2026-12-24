@@ -1,0 +1,6 @@
+f after cone sample 1 94
+f after cone sample 2 94
+f after cone sample 3 94
+f cap 5 rays 94 max 7 157 s
+f rays vectors 148 min margin 1 min margin/spread >= 0.4286 ([-4, -8, -2, -2, -4, -4, -2, -1], 99) 330 s
+f random vectors 43 min margin 1 min margin/spread >= 0.75 ([-2, 2, 1, 0, 0, 2, 0, 0], 99) 418 s

@@ -1,0 +1,4 @@
+f3i ['1', 'P', 'A', 'B', 'PA', 'PB']
+  rays 110 max entry 6 8.4 s
+UV f3i forests 6 fan rays 110 test vectors 187 min margin 0 nonpositive 1 205.4 s
+     [-2, 0, 0, -1, 0, 0, 0] margin 0 termwise 0

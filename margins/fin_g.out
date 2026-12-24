@@ -1,0 +1,3 @@
+g cap 8 rays 68 max 7 46 s
+g rays vectors 111 min margin 1 min margin/spread >= 0.4286 ([-4, -2, -8, -2, -2, -4, -1], 99) 127 s
+g random vectors 44 min margin 1 min margin/spread >= 0.75 ([-2, -4, -3, -1, -2, -1, 0], 99) 174 s

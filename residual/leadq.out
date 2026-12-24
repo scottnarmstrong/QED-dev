@@ -1,0 +1,3 @@
+f2b A check: excess 0 mm 4 equal True 0.7
+f2a (1, 3, 4) nu [1, 1, 2, 2, 2] excess 0 mm 3 terms 23 17.6
+f2a (0, 2, 3) nu [1, 1, 2, 2, 2] excess 0 mm 3 terms 23 17.6

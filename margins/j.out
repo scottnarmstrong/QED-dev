@@ -1,0 +1,6 @@
+bare f3j forests 1 fan rays 15 test vectors 65 min margin 0 nonpositive 4 0.7 s
+     [-2, -2, 0, -1, -1, 0] margin 0 termwise 0
+     [-2, 0, 0, -1, 0, 0] margin 0 termwise 0
+     [0, 0, 1, 0, 0, 1] margin 0 termwise 0
+     [0, 1, 1, 0, 1, 1] margin 0 termwise 0
+UV f3j forests 4 fan rays 36 test vectors 99 min margin 0 nonpositive 3 143.5 s

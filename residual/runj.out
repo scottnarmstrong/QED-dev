@@ -1,0 +1,14 @@
+d=987654321 start 0 done 167 of 518 spread reached 3 min margin 1 hist {1: 20, 2: 44, 3: 41, 4: 12, 5: 5, 6: 2, 7: 5, 99: 38} nonpositive 0 [] 60 s
+d=987654321 start 167 done 98 of 518 spread reached 3 min margin 2 hist {2: 3, 3: 3, 4: 21, 5: 16, 6: 6, 7: 5, 8: 2, 9: 1, 10: 1, 13: 1, 15: 1, 99: 38} nonpositive 0 [] 60 s
+d=987654321 start 265 done 93 of 518 spread reached 4 min margin 3 hist {3: 7, 4: 13, 5: 26, 6: 1, 7: 7, 8: 6, 9: 1, 10: 1, 13: 1, 14: 2, 99: 28} nonpositive 0 [] 62 s
+d=987654321 start 358 done 66 of 518 spread reached 4 min margin 2 hist {2: 3, 3: 4, 4: 1, 5: 7, 6: 1, 7: 6, 8: 4, 10: 2, 11: 1, 13: 3, 99: 34} nonpositive 0 [] 60 s
+d=987654321 start 424 done 83 of 518 spread reached 4 min margin 2 hist {2: 3, 3: 1, 5: 4, 7: 10, 8: 4, 9: 7, 10: 2, 11: 3, 14: 1, 16: 1, 17: 2, 19: 2, 22: 1, 99: 42} nonpositive 0 [] 60 s
+d=987654321 start 507 done 11 of 518 spread reached 6 min margin 3 hist {3: 1, 11: 1, 99: 9} nonpositive 0 [] 7 s
+d=987654321 COMPLETE 518
+d=55555555557 start 0 done 149 of 518 spread reached 2 min margin 1 hist {1: 19, 2: 41, 3: 37, 4: 11, 5: 5, 6: 2, 7: 4, 99: 30} nonpositive 0 [] 61 s
+d=55555555557 start 149 done 81 of 518 spread reached 3 min margin 1 hist {1: 1, 2: 4, 3: 7, 4: 16, 5: 9, 6: 3, 7: 2, 8: 2, 9: 1, 99: 36} nonpositive 0 [] 61 s
+d=55555555557 start 230 done 91 of 518 spread reached 4 min margin 2 hist {2: 2, 3: 5, 4: 16, 5: 23, 6: 3, 7: 9, 8: 5, 10: 1, 13: 2, 14: 2, 15: 1, 99: 22} nonpositive 0 [] 60 s
+d=55555555557 start 321 done 69 of 518 spread reached 4 min margin 3 hist {3: 4, 4: 4, 5: 14, 6: 1, 7: 3, 8: 4, 9: 1, 10: 2, 13: 1, 99: 35} nonpositive 0 [] 61 s
+d=55555555557 start 390 done 62 of 518 spread reached 4 min margin 2 hist {2: 3, 3: 3, 5: 3, 6: 1, 7: 8, 8: 4, 9: 3, 10: 2, 11: 1, 13: 2, 14: 1, 16: 1, 17: 1, 22: 1, 99: 28} nonpositive 0 [] 60 s
+d=55555555557 start 452 done 66 of 518 spread reached 6 min margin 2 hist {2: 3, 3: 1, 5: 4, 7: 7, 8: 1, 9: 4, 10: 1, 11: 4, 17: 1, 19: 2, 99: 38} nonpositive 0 [] 47 s
+d=55555555557 COMPLETE 518

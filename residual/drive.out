@@ -1,0 +1,66 @@
+i start 132 done 62 of 382 spread reached 2 min margin 1 hist {1: 3, 2: 8, 3: 17, 4: 7, 99: 27} nonpositive 0 [] 61 s
+i start 194 done 40 of 382 spread reached 3 min margin 1 hist {1: 1, 2: 1, 3: 2, 4: 6, 5: 5, 99: 25} nonpositive 0 [] 60 s
+i start 234 done 42 of 382 spread reached 3 min margin 3 hist {3: 2, 4: 4, 5: 6, 7: 3, 8: 3, 99: 24} nonpositive 0 [] 61 s
+i start 276 done 42 of 382 spread reached 3 min margin 3 hist {3: 4, 4: 11, 5: 7, 99: 20} nonpositive 0 [] 60 s
+i start 318 done 45 of 382 spread reached 3 min margin 3 hist {3: 10, 4: 9, 5: 13, 99: 13} nonpositive 0 [] 61 s
+i start 363 done 19 of 382 spread reached 4 min margin 2 hist {2: 3, 4: 2, 5: 5, 99: 9} nonpositive 0 [] 17 s
+i COMPLETE 382
+b start 148 done 50 of 1394 spread reached 2 min margin 1 hist {1: 1, 2: 3, 3: 8, 4: 5, 5: 3, 6: 2, 99: 28} nonpositive 0 [] 60 s
+b start 198 done 53 of 1394 spread reached 2 min margin 2 hist {2: 2, 3: 7, 4: 6, 5: 4, 6: 5, 7: 1, 8: 2, 99: 26} nonpositive 0 [] 60 s
+b start 251 done 45 of 1394 spread reached 2 min margin 3 hist {3: 11, 4: 7, 5: 3, 7: 3, 9: 2, 10: 1, 99: 18} nonpositive 0 [] 61 s
+b start 296 done 50 of 1394 spread reached 2 min margin 1 hist {1: 1, 2: 4, 3: 6, 4: 7, 5: 4, 6: 2, 7: 1, 99: 25} nonpositive 0 [] 61 s
+b start 346 done 38 of 1394 spread reached 2 min margin 2 hist {2: 2, 3: 5, 4: 9, 5: 7, 6: 3, 7: 4, 9: 1, 99: 7} nonpositive 0 [] 60 s
+b start 384 done 49 of 1394 spread reached 2 min margin 1 hist {1: 1, 2: 3, 3: 3, 4: 7, 5: 5, 6: 1, 7: 2, 99: 27} nonpositive 0 [] 61 s
+b start 433 done 44 of 1394 spread reached 2 min margin 2 hist {2: 1, 3: 4, 4: 5, 5: 6, 6: 4, 7: 5, 8: 1, 9: 1, 11: 1, 99: 16} nonpositive 0 [] 62 s
+b start 477 done 42 of 1394 spread reached 2 min margin 2 hist {2: 1, 3: 6, 4: 2, 5: 4, 6: 3, 7: 5, 8: 4, 9: 3, 99: 14} nonpositive 0 [] 61 s
+b start 519 done 50 of 1394 spread reached 3 min margin 1 hist {1: 1, 3: 1, 4: 3, 5: 3, 6: 3, 7: 5, 8: 7, 9: 1, 11: 1, 99: 25} nonpositive 0 [] 60 s
+b start 569 done 39 of 1394 spread reached 3 min margin 2 hist {2: 2, 4: 3, 5: 2, 6: 1, 99: 31} nonpositive 0 [] 61 s
+b start 608 done 32 of 1394 spread reached 3 min margin 3 hist {3: 2, 4: 7, 5: 6, 6: 1, 7: 1, 99: 15} nonpositive 0 [] 60 s
+b start 640 done 33 of 1394 spread reached 3 min margin 2 hist {2: 3, 4: 1, 5: 3, 8: 1, 9: 1, 10: 1, 99: 23} nonpositive 0 [] 61 s
+b start 673 done 44 of 1394 spread reached 3 min margin 3 hist {3: 3, 4: 1, 5: 2, 7: 2, 8: 2, 99: 34} nonpositive 0 [] 61 s
+b start 717 done 36 of 1394 spread reached 3 min margin 3 hist {3: 1, 4: 5, 5: 6, 6: 1, 7: 3, 8: 5, 9: 2, 99: 13} nonpositive 0 [] 61 s
+b start 753 done 35 of 1394 spread reached 3 min margin 2 hist {2: 3, 4: 4, 5: 1, 6: 1, 8: 2, 99: 24} nonpositive 0 [] 60 s
+b start 788 done 33 of 1394 spread reached 3 min margin 3 hist {3: 1, 4: 2, 5: 7, 6: 1, 11: 1, 99: 21} nonpositive 0 [] 61 s
+b start 821 done 43 of 1394 spread reached 3 min margin 4 hist {4: 2, 5: 3, 99: 38} nonpositive 0 [] 62 s
+b start 864 done 34 of 1394 spread reached 3 min margin 3 hist {3: 2, 4: 2, 5: 8, 11: 1, 13: 1, 14: 1, 99: 19} nonpositive 0 [] 61 s
+b start 898 done 31 of 1394 spread reached 3 min margin 3 hist {3: 1, 4: 2, 5: 6, 6: 4, 7: 2, 8: 3, 9: 1, 10: 4, 12: 1, 13: 1, 99: 6} nonpositive 0 [] 62 s
+b start 929 done 43 of 1394 spread reached 3 min margin 2 hist {2: 2, 3: 3, 5: 2, 6: 1, 7: 1, 8: 3, 99: 31} nonpositive 0 [] 60 s
+b start 972 done 34 of 1394 spread reached 3 min margin 4 hist {4: 1, 5: 7, 6: 1, 7: 1, 11: 1, 13: 1, 14: 1, 99: 21} nonpositive 0 [] 62 s
+b start 1006 done 37 of 1394 spread reached 3 min margin 2 hist {2: 1, 5: 3, 6: 3, 7: 6, 8: 2, 9: 1, 10: 3, 11: 2, 99: 16} nonpositive 0 [] 61 s
+b start 1043 done 35 of 1394 spread reached 3 min margin 3 hist {3: 1, 4: 1, 5: 6, 7: 2, 8: 1, 9: 1, 12: 1, 99: 22} nonpositive 0 [] 60 s
+b start 1078 done 29 of 1394 spread reached 3 min margin 5 hist {5: 2, 6: 4, 7: 9, 8: 1, 9: 1, 10: 3, 11: 1, 15: 1, 99: 7} nonpositive 0 [] 62 s
+b start 1107 done 39 of 1394 spread reached 3 min margin 3 hist {3: 1, 4: 4, 5: 2, 7: 1, 8: 1, 14: 1, 99: 29} nonpositive 0 [] 60 s
+b start 1146 done 35 of 1394 spread reached 3 min margin 4 hist {4: 2, 5: 1, 7: 3, 8: 6, 9: 1, 10: 2, 11: 2, 12: 1, 13: 2, 16: 1, 99: 14} nonpositive 0 [] 60 s
+b start 1181 done 35 of 1394 spread reached 3 min margin 3 hist {3: 2, 5: 3, 7: 1, 15: 1, 99: 28} nonpositive 0 [] 61 s
+b start 1216 done 35 of 1394 spread reached 3 min margin 5 hist {5: 2, 7: 4, 8: 1, 9: 6, 10: 2, 11: 1, 12: 1, 13: 2, 14: 2, 17: 1, 99: 13} nonpositive 0 [] 61 s
+b start 1251 done 34 of 1394 spread reached 3 min margin 3 hist {3: 2, 5: 1, 6: 1, 7: 1, 8: 2, 9: 1, 10: 1, 11: 2, 12: 2, 16: 1, 99: 20} nonpositive 0 [] 61 s
+b start 1285 done 32 of 1394 spread reached 3 min margin 7 hist {7: 1, 8: 1, 9: 5, 10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 22: 1, 99: 19} nonpositive 0 [] 61 s
+b start 1317 done 37 of 1394 spread reached 3 min margin 4 hist {4: 1, 5: 2, 8: 1, 9: 1, 10: 3, 11: 3, 12: 2, 13: 1, 14: 1, 17: 1, 99: 21} nonpositive 0 [] 61 s
+b start 1354 done 40 of 1394 spread reached 5 min margin 2 hist {2: 3, 3: 1, 4: 2, 5: 1, 7: 1, 11: 2, 14: 1, 99: 29} nonpositive 0 [] 48 s
+b COMPLETE 1394
+g start 137 done 44 of 1071 spread reached 2 min margin 2 hist {2: 1, 3: 8, 4: 5, 5: 1, 6: 2, 7: 2, 8: 1, 99: 24} nonpositive 0 [] 60 s
+g start 181 done 46 of 1071 spread reached 2 min margin 2 hist {2: 1, 3: 6, 4: 3, 5: 1, 6: 4, 8: 1, 99: 30} nonpositive 0 [] 61 s
+g start 227 done 43 of 1071 spread reached 2 min margin 2 hist {2: 2, 3: 9, 4: 10, 5: 1, 6: 2, 7: 3, 8: 1, 99: 15} nonpositive 0 [] 61 s
+g start 270 done 42 of 1071 spread reached 2 min margin 2 hist {2: 3, 3: 8, 4: 5, 5: 3, 6: 1, 7: 2, 99: 20} nonpositive 0 [] 61 s
+g start 312 done 45 of 1071 spread reached 2 min margin 1 hist {1: 1, 2: 3, 3: 2, 4: 5, 5: 4, 6: 1, 7: 2, 99: 27} nonpositive 0 [] 61 s
+g start 357 done 45 of 1071 spread reached 2 min margin 2 hist {2: 3, 3: 4, 4: 6, 5: 4, 6: 4, 7: 2, 9: 3, 99: 19} nonpositive 0 [] 61 s
+g start 402 done 50 of 1071 spread reached 2 min margin 2 hist {2: 1, 3: 7, 4: 3, 5: 2, 6: 8, 7: 2, 9: 3, 99: 24} nonpositive 0 [] 60 s
+g start 452 done 43 of 1071 spread reached 3 min margin 1 hist {1: 1, 3: 1, 4: 4, 5: 5, 6: 1, 7: 1, 99: 30} nonpositive 0 [] 61 s
+g start 495 done 40 of 1071 spread reached 3 min margin 3 hist {3: 1, 4: 4, 5: 3, 6: 1, 99: 31} nonpositive 0 [] 61 s
+g start 535 done 34 of 1071 spread reached 3 min margin 3 hist {3: 1, 4: 3, 5: 5, 6: 1, 7: 3, 8: 8, 9: 2, 99: 11} nonpositive 0 [] 61 s
+g start 569 done 32 of 1071 spread reached 3 min margin 3 hist {3: 1, 4: 4, 5: 2, 6: 1, 7: 1, 11: 1, 99: 22} nonpositive 0 [] 60 s
+g start 601 done 32 of 1071 spread reached 3 min margin 4 hist {4: 3, 5: 4, 11: 1, 99: 24} nonpositive 0 [] 60 s
+g start 633 done 37 of 1071 spread reached 3 min margin 3 hist {3: 1, 4: 3, 5: 4, 8: 1, 10: 1, 11: 1, 99: 26} nonpositive 0 [] 60 s
+g start 670 done 30 of 1071 spread reached 3 min margin 3 hist {3: 1, 4: 3, 5: 6, 6: 1, 10: 1, 99: 18} nonpositive 0 [] 60 s
+g start 700 done 35 of 1071 spread reached 3 min margin 2 hist {2: 1, 3: 2, 5: 1, 6: 3, 7: 2, 8: 3, 9: 3, 10: 4, 11: 1, 13: 1, 99: 14} nonpositive 0 [] 61 s
+g start 735 done 36 of 1071 spread reached 3 min margin 4 hist {4: 2, 5: 5, 7: 1, 8: 1, 10: 1, 11: 1, 13: 1, 99: 24} nonpositive 0 [] 61 s
+g start 771 done 33 of 1071 spread reached 3 min margin 2 hist {2: 1, 5: 2, 6: 3, 7: 4, 8: 2, 10: 3, 11: 3, 12: 1, 13: 1, 99: 13} nonpositive 0 [] 61 s
+g start 804 done 32 of 1071 spread reached 3 min margin 3 hist {3: 2, 5: 4, 6: 2, 7: 1, 10: 1, 99: 22} nonpositive 0 [] 61 s
+g start 836 done 29 of 1071 spread reached 3 min margin 5 hist {5: 4, 6: 2, 7: 7, 10: 3, 11: 2, 99: 11} nonpositive 0 [] 61 s
+g start 865 done 41 of 1071 spread reached 3 min margin 4 hist {4: 6, 5: 5, 7: 2, 9: 1, 11: 3, 99: 24} nonpositive 0 [] 62 s
+g start 906 done 35 of 1071 spread reached 3 min margin 3 hist {3: 2, 4: 2, 5: 3, 6: 1, 7: 3, 8: 1, 9: 1, 10: 2, 11: 1, 13: 2, 99: 17} nonpositive 0 [] 62 s
+g start 941 done 34 of 1071 spread reached 3 min margin 3 hist {3: 3, 5: 1, 7: 1, 8: 2, 9: 4, 11: 2, 13: 2, 14: 2, 99: 17} nonpositive 0 [] 61 s
+g start 975 done 34 of 1071 spread reached 3 min margin 3 hist {3: 3, 5: 2, 6: 2, 8: 2, 9: 2, 11: 2, 99: 21} nonpositive 0 [] 61 s
+g start 1009 done 45 of 1071 spread reached 3 min margin 4 hist {4: 2, 5: 4, 7: 3, 8: 2, 9: 2, 14: 2, 99: 30} nonpositive 0 [] 61 s
+g start 1054 done 17 of 1071 spread reached 4 min margin 2 hist {2: 2, 4: 2, 99: 13} nonpositive 0 [] 22 s
+g COMPLETE 1071

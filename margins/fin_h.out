@@ -1,0 +1,9 @@
+     [-2, -2, 0, -1, -1, 0] margin 0 termwise 0
+     [-2, 0, -2, -1, 0, -1] margin 0 termwise 0
+     [-2, 0, 0, -1, 0, 0] margin 0 termwise -1
+[1 A B AB] C[] f3h forests 4 rays 32 vectors 41 min margin 0 nonpositive 3 17.2 s
+     [-2, -4, 0, -1, -2, 0] margin 0 termwise 0
+     [-2, -2, 0, -1, -1, 0] margin 0 termwise 0
+     [-2, 0, -4, -1, 0, -2] margin 0 termwise 0
+     [-2, 0, -2, -1, 0, -1] margin 0 termwise 0
+     [0, -2, 0, 0, -1, 0] margin 0 termwise 0
