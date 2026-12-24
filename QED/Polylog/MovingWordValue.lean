@@ -26,7 +26,7 @@ namespace QED.Polylog
 namespace MwordSum
 
 /-- Value of a coefficient list at `s`. -/
-noncomputable def poly (s : ℝ) (c : List ℤ) : ℝ := c.foldr (fun a x => (a : ℝ) + s * x) 0
+noncomputable def poly (s : ℝ) (c : List ℤ) : ℝ := c.foldr (fun (a : ℤ) x => (a : ℝ) + s * x) 0
 
 /-- Value of a key: `Y` evaluates the word in the current variable, an atom `w` is the
 regularized value at infinity of the word with letters `Λ`. -/
