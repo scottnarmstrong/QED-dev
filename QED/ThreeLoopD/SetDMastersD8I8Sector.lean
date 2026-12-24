@@ -53,7 +53,7 @@ private theorem i8_reGt_abs {ε : ℂ} (hε : ε.re ∈ Ioo (9 / 25) (11 / 25)) 
   · nlinarith [mul_le_mul_of_nonneg_left hε.2.le hb]
   · nlinarith [mul_le_mul_of_nonpos_left hε.1.le (le_of_not_ge hb)]
 
-theorem d8_i8_eq_val8 {ε : ℂ} (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0) :
+theorem d8_i8_eq_val8_of_irr {ε : ℂ} (hε : |ε.re| < 1 / 2) (hd : TwoLoopSESector.Irr (4 - 2 * ε)) :
     d8UnitVal d8I8Sector ε = val8 (toVec 9 sdM8.1) (4 - 2 * ε) := by
   let n := toVec 9 sdM8.1
   have hn : ∀ i, 0 ≤ n i := by decide +kernel
@@ -63,11 +63,15 @@ theorem d8_i8_eq_val8 {ε : ℂ} (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0) :
     exact_mod_cast (show ∑ i : Fin 9, n i = 5 by decide +kernel)
   have hmax : ∀ i : Fin 9, max 1 (n i) = 1 := by decide +kernel
   obtain ⟨K, σ, hg⟩ := exists_equiv_mellinActiveEmb8 d8I8Emb d8I8Emb_ne_last
-  exact d8UnitVal_eq_val8 d8I8Sector d8I8Weight 2 (by decide)
+  exact d8UnitVal_eq_val8_of_irr d8I8Sector d8I8Weight 2 (by decide)
     d8I8Emb σ hg n hn h8 d8I8Emb_label d8I8Label_active hsum hmax
     (fun x => (d8I8Poly_eval x).symm) d8I8Poly_pos (face8_linear_witness _ hlin _ d8I8Emb_label)
-    (fun _ _ hp k => (i8Bounds hp k).1) him (d8_i8_reGt hε)
-    (d8Unit_regular d8I8Sector (fun _ _ hp k => (i8Bounds hp k).2.2.2.1) him)
+    (fun _ _ hp k => (i8Bounds hp k).1) hd (d8_i8_reGt hε)
+    (d8Unit_regular_of_irr d8I8Sector (fun _ _ hp k => (i8Bounds hp k).2.2.2.1) hd)
+
+theorem d8_i8_eq_val8 {ε : ℂ} (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0) :
+    d8UnitVal d8I8Sector ε = val8 (toVec 9 sdM8.1) (4 - 2 * ε) :=
+  d8_i8_eq_val8_of_irr hε (irr_dim him)
 
 /-- The absolutely convergent I₈ value is its unsubtracted Schwinger integral. -/
 theorem d8_i8_eq_schwinger {ε : ℂ} (hε : ε.re ∈ Ioo (9 / 25) (11 / 25)) :

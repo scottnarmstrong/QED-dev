@@ -7,6 +7,7 @@ module
 
 public import QED.ThreeLoopD.SetDMastersD8I15Poly
 public import QED.ThreeLoopD.SetDMastersD8I15Sunrise
+public import QED.DimReg.IrrDim
 import QED.DimReg.ThreeLoopVal8SectorComparison
 import QED.DimReg.ThreeLoopVal8ContPoint
 
@@ -108,7 +109,7 @@ private theorem i15_reGt_physical {ε : ℂ} (hε : |ε.re| < 13 / 20) :
   norm_num [sub_re, mul_re]
   linarith [(abs_lt.mp h).2]
 
-private theorem i15_regular_physical {ε : ℂ} (him : ε.im ≠ 0)
+private theorem i15_regular_physical_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε))
     (T : Finset (Fin 4)) (ps : List (Fin 4 × Fin 4)) (hp : ps ∈ (d8I15Sector.tree T).paths)
     (k : Fin 4) (j : ℕ) :
     d8I15Sector.leafS T ps (fun _ _ => 1) i15D ε k + j ≠ 0 := by
@@ -122,11 +123,12 @@ private theorem i15_regular_physical {ε : ℂ} (him : ε.im ≠ 0)
     have H' := congrArg Complex.re h
     simp only [hb, Int.cast_zero, zero_mul, sub_zero, add_re, intCast_re, natCast_re, zero_re] at H'
     linarith [Nat.cast_nonneg (α := ℝ) j]
-  · have hB : (f.2.2 : ℝ) ≠ 0 := by exact_mod_cast hb
-    have H := congrArg Complex.im h
-    simp only [add_im, sub_im, mul_im, intCast_im, intCast_re, natCast_im, zero_mul, add_zero,
-      zero_sub, zero_im, neg_eq_zero] at H
-    exact (mul_ne_zero hB him) H
+  · exact hd.exponent_ne_zero hb j h
+
+private theorem i15_regular_physical {ε : ℂ} (him : ε.im ≠ 0)
+    (T : Finset (Fin 4)) (ps : List (Fin 4 × Fin 4)) (hp : ps ∈ (d8I15Sector.tree T).paths)
+    (k : Fin 4) (j : ℕ) : d8I15Sector.leafS T ps (fun _ _ => 1) i15D ε k + j ≠ 0 :=
+  i15_regular_physical_of_irr (irr_dim him) T ps hp k j
 
 private theorem i15_reGt_shift {ε l : ℂ} (hε : |ε.re| < 13 / 20) (hl : |l.re| < 7 / 10) :
     d8I15Sector.ReGt i15Shift (fun _ => i15D ε) (-(5 : ℕ)) l := by
@@ -182,8 +184,8 @@ theorem meromorphicAt_d8I15PhysicalVal {ε : ℂ} (he : |ε.re| < 13 / 20) :
   exact ((g (f := fun z => 2 - z) (by fun_prop)).div
     (g (f := fun z => 4 - 4 * z) (by fun_prop))).mul h
 
-/-- The nonreal val8 values agree with the physical sector continuation. -/
-theorem d8I15PhysicalVal_eq_val8 {ε : ℂ} (he : |ε.re| < 13 / 20) (him : ε.im ≠ 0) :
+/-- The irrational val8 values agree with the physical sector continuation. -/
+theorem d8I15PhysicalVal_eq_val8_of_irr {ε : ℂ} (he : |ε.re| < 13 / 20) (hd : Irr (4 - 2 * ε)) :
     d8I15PhysicalVal ε = val8 (toVec 9 SetDCertFull.sdM15.1) (4 - 2 * ε) := by
   let n := toVec 9 SetDCertFull.sdM15.1
   have hn : ∀ i, 0 ≤ n i := by decide +kernel
@@ -192,17 +194,12 @@ theorem d8I15PhysicalVal_eq_val8 {ε : ℂ} (he : |ε.re| < 13 / 20) (him : ε.i
     funext i
     simp [n, d8I15Label_active]
   have hlin : SetDCertFull.face8HasLinearTerms SetDCertFull.sdM15.1 = true := by decide +kernel
-  have hd : Irr (i15D ε) := by
-    intro q hq
-    have H := congrArg Complex.im hq
-    norm_num [i15D, sub_im, mul_im] at H
-    exact him (by linarith)
   obtain ⟨K, σ, hg⟩ := exists_equiv_mellinActiveEmb8 d8I15Emb d8I15Emb_ne_last
   have hval := val8_eq_lpCont_active d8I15Sector d8I15Weight 3 (by decide)
     d8I15Emb σ hg n hn h8 d8I15Emb_label (fun x => (d8I15Poly_eval x).symm) d8I15Poly_pos
     (SetDCertFull.face8_linear_witness _ hlin _ d8I15Emb_label)
     (fun _ _ hp k => (i15Bounds hp k).1) (ν := fun _ _ => 1) (d := i15D) (z := ε)
-    5 hν hd (i15_reGt_physical he) (i15_regular_physical him)
+    5 hν hd (i15_reGt_physical he) (i15_regular_physical_of_irr hd)
   have hsum : ∑ i : Fin 9, (n i : ℂ) = 4 := by
     exact_mod_cast (show ∑ i : Fin 9, n i = 4 by decide +kernel)
   have hmax : ∀ i : Fin 9, max 1 (n i) = 1 := by decide +kernel
@@ -213,6 +210,11 @@ theorem d8I15PhysicalVal_eq_val8 {ε : ℂ} (he : |ε.re| < 13 / 20) (him : ε.i
   rw [show i15D ε / 2 = 2 - ε by unfold i15D; ring,
     show 2 * i15D ε - 4 = 4 - 4 * ε by unfold i15D; ring]
   rfl
+
+/-- The nonreal val8 values agree with the physical sector continuation. -/
+theorem d8I15PhysicalVal_eq_val8 {ε : ℂ} (he : |ε.re| < 13 / 20) (him : ε.im ≠ 0) :
+    d8I15PhysicalVal ε = val8 (toVec 9 SetDCertFull.sdM15.1) (4 - 2 * ε) :=
+  d8I15PhysicalVal_eq_val8_of_irr he (irr_dim him)
 
 private noncomputable def i15ShiftVal (ε l : ℂ) : ℂ :=
   d8I15Family.prefactor (i15Shift l) (i15D ε) *

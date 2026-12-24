@@ -110,9 +110,9 @@ private theorem i5Physical_eq_master {ε : ℂ} (ha : 0 < ε.re) (hb : ‖ε‖ 
   rw [i5_normalize, (d8_i5_eq_schwinger ha ((re_le_norm ε).trans_lt hb)).2,
     h.2, i5T_eq_radial ha h.1]
 
-/-- Near zero, at nonreal dimensions, I₅ agrees with its normalized val8 value. -/
-theorem setDMasterI5_eq_val8Normalized_of_nonreal :
-    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
+/-- Near zero, at irrational dimensions, I₅ agrees with its normalized val8 value. -/
+theorem setDMasterI5_eq_val8Normalized_of_irr :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), TwoLoopSESector.Irr (4 - 2 * ε) →
       setDMasterI5 ε = setDVal8Normalized SetDCertFull.sdM5.1 ε := by
   let G (ε : ℂ) := d8UnitVal d8I5Sector ε / Gamma (1 + ε) ^ 3
   have hG : MeromorphicAt G 0 :=
@@ -135,16 +135,18 @@ theorem setDMasterI5_eq_val8Normalized_of_nonreal :
     apply i5Physical_eq_master (by simpa using hr)
     simpa only [mem_ball, dist_zero_right, norm_real] using hB
   have he := (i5_meromorphicAt_master.frequently_eq_iff_eventuallyEq hG).mp hf
-  have hs : {z : ℂ | z.im ≠ 0} ⊆ {(0 : ℂ)}ᶜ := by
-    intro z hz hz0
-    exact hz (by simpa only [mem_singleton_iff.mp hz0] using zero_im)
-  filter_upwards [he.filter_mono (nhdsWithin_mono _ hs),
-    nhdsWithin_le_nhds (ball_mem_nhds (0 : ℂ) (by norm_num : (0 : ℝ) < 1 / 40)),
-    self_mem_nhdsWithin] with z hz hB hIm
+  filter_upwards [he,
+    nhdsWithin_le_nhds (ball_mem_nhds (0 : ℂ) (by norm_num : (0 : ℝ) < 1 / 40))] with z hz hB hd
   change setDMasterI5 z = d8UnitVal d8I5Sector z / Gamma (1 + z) ^ 3 at hz
   have hre : |z.re| < 1 / 2 := (abs_re_le_norm z).trans_lt
     ((by simpa only [mem_ball, dist_zero_right] using hB : ‖z‖ < 1 / 40).trans (by norm_num))
-  rw [d8_i5_eq_val8 hre hIm] at hz
+  rw [d8_i5_eq_val8_of_irr hre hd] at hz
   exact hz
+
+/-- Near zero, at nonreal dimensions, I₅ agrees with its normalized val8 value. -/
+theorem setDMasterI5_eq_val8Normalized_of_nonreal :
+    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
+      setDMasterI5 ε = setDVal8Normalized SetDCertFull.sdM5.1 ε :=
+  eventually_nonreal_of_irr setDMasterI5_eq_val8Normalized_of_irr
 
 end QED.ThreeLoopD

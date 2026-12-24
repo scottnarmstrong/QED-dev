@@ -37,10 +37,11 @@ theorem i3CertLabel_factor (dot : Bool) (d : ℂ) :
     · exact_mod_cast (show ∑ i : Fin 9, i3CertLabel true i = 7 by decide +kernel)
   simp only [mellinActiveFactor8, hs, hΓ, inv_one, Finset.prod_const_one, mul_one, div_eq_mul_inv]
 
-/-- At nonreal dimensions near four, the undotted certificate value is LR96's I₃. -/
-theorem setDMasterI3_eq_val8Normalized_of_nonreal {ε : ℂ} (hε : |ε.re| < 1 / 40)
-    (him : ε.im ≠ 0) : setDMasterI3 ε = setDVal8Normalized SetDCertI3.sdM3.1 ε := by
-  have hval := val8_i3CertLabel_eq_lp false hε him
+/-- At irrational dimensions near four, the undotted certificate value is LR96's I₃. -/
+theorem setDMasterI3_eq_val8Normalized_of_irr {ε : ℂ} (hε : |ε.re| < 1 / 40)
+    (hd : TwoLoopSESector.Irr (4 - 2 * ε)) :
+    setDMasterI3 ε = setDVal8Normalized SetDCertI3.sdM3.1 ε := by
+  have hval := val8_i3CertLabel_eq_lp_of_irr false hε hd
   rw [i3CertLabel_factor] at hval
   unfold setDVal8Normalized
   change _ = val8 (i3CertLabel false) (i3PhysDim ε) / Gamma (1 + ε) ^ 3
@@ -49,6 +50,11 @@ theorem setDMasterI3_eq_val8Normalized_of_nonreal {ε : ℂ} (hε : |ε.re| < 1 
     lr96LoopFactor_four_sub, mul_pow]
   exact mul_div_mul_left _ _ (pow_ne_zero _ (cpow_ne_zero_iff.mpr
     (Or.inl (ofReal_ne_zero.mpr Real.pi_ne_zero))))
+
+/-- At nonreal dimensions near four, the undotted certificate value is LR96's I₃. -/
+theorem setDMasterI3_eq_val8Normalized_of_nonreal {ε : ℂ} (hε : |ε.re| < 1 / 40)
+    (him : ε.im ≠ 0) : setDMasterI3 ε = setDVal8Normalized SetDCertI3.sdM3.1 ε :=
+  setDMasterI3_eq_val8Normalized_of_irr hε (irr_dim him)
 
 /-- The dotted certificate value is holomorphic near ε = 0 and is represented
 there by an absolutely convergent LP integral. -/

@@ -105,8 +105,7 @@ private theorem banana_regular_of_irr (vac : Bool) {ε : ℂ} (hd : Irr (4 - 2 *
 
 private theorem banana_regular (vac : Bool) {ε : ℂ} (him : ε.im ≠ 0)
     (T : Finset (Fin 4)) (ps : List (Fin 4 × Fin 4)) (hp : ps ∈ ((bananaSector vac).tree T).paths)
-    (k : Fin 4) (j : ℕ) :
-    (bananaSector vac).leafS T ps (fun _ _ => 1) i3PhysDim ε k + j ≠ 0 :=
+    (k : Fin 4) (j : ℕ) : (bananaSector vac).leafS T ps (fun _ _ => 1) i3PhysDim ε k + j ≠ 0 :=
   banana_regular_of_irr vac (irr_dim him) T ps hp k j
 
 theorem meromorphicOn_bananaLP (vac : Bool) : MeromorphicOn (bananaLP vac) bananaStrip := by

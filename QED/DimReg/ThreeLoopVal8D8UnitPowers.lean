@@ -123,8 +123,8 @@ theorem meromorphicAt_d8UnitVal (S : LPSectorData N) {ε : ℂ}
   exact ((g (f := fun z => d8UnitDim z / 2) (by unfold d8UnitDim; fun_prop)).div
     (g (f := fun z => 2 * d8UnitDim z - N) (by unfold d8UnitDim; fun_prop))).mul h
 
-/-- A checked unit-power sector value agrees with the corresponding nonreal val8 value. -/
-theorem d8UnitVal_eq_val8 {K : ℕ} (S : LPSectorData N) (w : Fin N → ℕ)
+/-- A checked unit-power sector value agrees with the corresponding irrational val8 value. -/
+theorem d8UnitVal_eq_val8_of_irr {K : ℕ} (S : LPSectorData N) (w : Fin N → ℕ)
     (h : ℕ) (hh : 0 < h) (g : Fin N ↪ Fin 9) (σ : Fin (N + K) ≃ Fin 8)
     (he : g = mellinActiveEmb K (σ.toEmbedding.trans Fin.castSuccEmb))
     (n : Fin 9 → ℤ) (hn : ∀ i, 0 ≤ n i) (h8 : n 8 = 0)
@@ -135,22 +135,35 @@ theorem d8UnitVal_eq_val8 {K : ℕ} (S : LPSectorData N) (w : Fin N → ℕ)
     (hlin : ∀ j ∉ range g, ∃ t ∈ lpPoly, 0 < t.2 ∧ t.1.getD j.val 0 = 1 ∧
       ∀ i ∉ range g, i ≠ j → t.1.getD i.val 0 = 0)
     (hs : ∀ T ps, ps ∈ (S.tree T).paths → ∀ k, 1 ≤ slopeZ w h (d8UnitForm S T ps k))
-    {ε : ℂ} (him : ε.im ≠ 0) (hr : S.ReGt (fun _ _ => 1) d8UnitDim (-(5 : ℕ)) ε)
+    {ε : ℂ} (hd : Irr (4 - 2 * ε)) (hr : S.ReGt (fun _ _ => 1) d8UnitDim (-(5 : ℕ)) ε)
     (hreg : ∀ T ps, ps ∈ (S.tree T).paths → ∀ k (j : ℕ),
       S.leafS T ps (fun _ _ => 1) d8UnitDim ε k + j ≠ 0) :
     d8UnitVal S ε = val8 n (d8UnitDim ε) := by
   have hν : (fun _ : Fin N => (1 : ℂ)) = fun i => (n (g i) : ℂ) := by
     funext i
     simp [hunit]
-  have hd : Irr (d8UnitDim ε) := by
-    intro q hq
-    have H := congrArg Complex.im hq
-    norm_num [d8UnitDim, sub_im, mul_im] at H
-    exact him (by linarith)
   rw [val8_eq_lpCont_active S w h hh g σ he n hn h8 ha hEq hp hlin hs
     (ν := fun _ _ => 1) (d := d8UnitDim) (z := ε) 5 hν hd hr hreg]
   simp only [d8UnitVal, mellinActiveFactor8, hsum, hmax, Int.cast_one, Gamma_one, inv_one,
     Finset.prod_const_one, mul_one, div_eq_mul_inv]
+
+/-- A checked unit-power sector value agrees with the corresponding nonreal val8 value. -/
+theorem d8UnitVal_eq_val8 {K : ℕ} (S : LPSectorData N) (w : Fin N → ℕ)
+    (h : ℕ) (hh : 0 < h) (g : Fin N ↪ Fin 9) (σ : Fin (N + K) ≃ Fin 8)
+    (he : g = mellinActiveEmb K (σ.toEmbedding.trans Fin.castSuccEmb)) (n : Fin 9 → ℤ)
+    (hn : ∀ i, 0 ≤ n i) (h8 : n 8 = 0) (ha : ∀ j, j ∈ range g ↔ 0 < n j)
+    (hunit : ∀ i, n (g i) = 1) (hsum : ∑ i : Fin 9, (n i : ℂ) = N) (hmax : ∀ i, max 1 (n i) = 1)
+    (hEq : ∀ x, S.G.eval x = lpPoly.eval (mellinZeroExtend g x))
+    (hp : ∀ x ∈ posOrthant N, 0 < S.G.eval x)
+    (hlin : ∀ j ∉ range g, ∃ t ∈ lpPoly, 0 < t.2 ∧ t.1.getD j.val 0 = 1 ∧
+      ∀ i ∉ range g, i ≠ j → t.1.getD i.val 0 = 0)
+    (hs : ∀ T ps, ps ∈ (S.tree T).paths → ∀ k, 1 ≤ slopeZ w h (d8UnitForm S T ps k))
+    {ε : ℂ} (him : ε.im ≠ 0) (hr : S.ReGt (fun _ _ => 1) d8UnitDim (-(5 : ℕ)) ε)
+    (hreg : ∀ T ps, ps ∈ (S.tree T).paths → ∀ k (j : ℕ),
+      S.leafS T ps (fun _ _ => 1) d8UnitDim ε k + j ≠ 0) :
+    d8UnitVal S ε = val8 n (d8UnitDim ε) :=
+  d8UnitVal_eq_val8_of_irr S w h hh g σ he n hn h8 ha hunit hsum hmax hEq hp hlin hs
+    (irr_dim him) hr hreg
 
 /-- At absolute convergence a checked unit-power value is the Schwinger integral. -/
 theorem d8UnitVal_eq_schwinger {m : ℕ} (S : LPSectorData (m + 1)) (P : FeynmanFamily (m + 1))

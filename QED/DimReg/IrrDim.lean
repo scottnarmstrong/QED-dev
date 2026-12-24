@@ -50,12 +50,10 @@ theorem eventually_nonreal_of_irr {p : ℂ → Prop}
     (h : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) → p ε) :
     ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ), p ε := by
   have hs : {z : ℂ | z.im ≠ 0} ⊆ {(0 : ℂ)}ᶜ := by rintro _ hz rfl; exact hz zero_im
-  filter_upwards [nhdsWithin_mono _ hs h, self_mem_nhdsWithin] with ε hε him
-  exact hε (irr_dim him)
+  filter_upwards [nhdsWithin_mono _ hs h, self_mem_nhdsWithin] with ε hε him using hε (irr_dim him)
 
 /-- Real `ε → 0` at irrational dimensions `4 - 2 ε`. -/
-noncomputable def irrNear : Filter ℂ :=
-  map ofReal (𝓝[{ε : ℝ | Irrational (4 - 2 * ε)}] 0)
+noncomputable def irrNear : Filter ℂ := map ofReal (𝓝[{ε : ℝ | Irrational (4 - 2 * ε)}] 0)
 
 /-- Real `ε → 0`, `ε < 0`, at irrational dimensions `4 - 2 ε > 4`. -/
 noncomputable def irrNearNeg : Filter ℂ :=
@@ -77,13 +75,11 @@ theorem irrNear_le : irrNear ≤ 𝓝[≠] (0 : ℂ) := by
   refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
   · simpa only [ofReal_zero] using (continuous_ofReal.tendsto 0).mono_left nhdsWithin_le_nhds
   · filter_upwards [self_mem_nhdsWithin] with ε hε h
-    rw [mem_singleton_iff, ofReal_eq_zero] at h
-    exact hε ⟨4, by simp [h]⟩
+    exact hε ⟨4, by simp [ofReal_eq_zero.1 h]⟩
 
 theorem irrNearNeg_le : irrNearNeg ≤ 𝓝[≠] (0 : ℂ) := irrNearNeg_le_irrNear.trans irrNear_le
 
 theorem eventually_irrNear : ∀ᶠ ε in irrNear, Irr (4 - 2 * ε) := eventually_map.2 <| by
-  filter_upwards [self_mem_nhdsWithin] with ε hε q hq
-  exact hε ⟨q, by exact_mod_cast hq.symm⟩
+  filter_upwards [self_mem_nhdsWithin] with ε hε q hq using hε ⟨q, by exact_mod_cast hq.symm⟩
 
 end QED.DimReg

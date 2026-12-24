@@ -91,8 +91,7 @@ theorem F3cIsUnitValue.eq_val8Normalized {M : ℕ} {P : (Fin M → ℝ) → ℝ}
     (ha : ∀ j, j ∈ Set.range g ↔ 0 < toVec 9 m j) (h1 : ∀ i, toVec 9 m (g i) = 1)
     (h0 : ∀ i, 0 ≤ toVec 9 m i) (hmax : ∀ i, max 1 (toVec 9 m i) = 1)
     (hsum : ∑ i, toVec 9 m i = M) (hlin : face8HasLinearTerms m = true)
-    (hP : ∀ x, lpPoly.eval (mellinZeroExtend g x) = P x)
-    (hpos : ∀ x ∈ posOrthant M, 0 < P x) :
+    (hP : ∀ x, lpPoly.eval (mellinZeroExtend g x) = P x) (hpos : ∀ x ∈ posOrthant M, 0 < P x) :
     f3cNormalized I n ε = setDVal8Normalized m ε :=
   hv.eq_val8Normalized_of_irr (irr_dim him) m g hg ha h1 h0 hmax hsum hlin hP hpos
 
