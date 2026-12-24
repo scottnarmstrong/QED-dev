@@ -9,7 +9,6 @@ public import QED.DimReg.FacetProjective
 public import QED.DimReg.FacetCone
 public import QED.ThreeLoopE.SetEMastersI4Def
 public import QED.ThreeLoopE.SetEMastersPhysicalShared
-import QED.ThreeLoopE.SetEMastersI4P1Red
 
 /-!
 # The master `I₄` is the line value of its label
@@ -65,49 +64,35 @@ def i4FacetRows : List (List ℤ) := [
 
 /-- The completeness certificate: new rows with their crossing vectors (generated). -/
 def i4FacetS : List (List ℤ × List (List ℤ)) := [
-  ([0, 0, 1, 1, 1, 0, -1], [
-    [0, 0, 0, 0, 1, 3, 1], [0, 3, 0, 0, 1, 0, 1], [3, 0, 0, 0, 1, 0, 1], [0, 0, 0, 0, 1, 0, 1],
-    [0, 0, 0, 1, 0, 3, 1], [0, 3, 0, 1, 0, 0, 1], [3, 0, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 0, 1],
-    [0, 0, 1, 0, 0, 3, 1], [0, 3, 1, 0, 0, 0, 1], [3, 0, 1, 0, 0, 0, 1], [0, 0, 1, 0, 0, 0, 1]]),
-  ([1, 1, 0, 1, 0, 0, -1], [
-    [1, 0, 1, 0, 0, 0, 1], [1, 0, 1, 0, 0, 2, 1], [1, 0, 3, 0, 0, 0, 1], [0, 1, 1, 0, 0, 0, 1],
-    [0, 1, 1, 0, 0, 2, 1], [0, 1, 3, 0, 0, 0, 1], [1, 0, 0, 0, 1, 0, 1], [1, 0, 0, 0, 1, 2, 1],
-    [1, 0, 0, 0, 3, 0, 1], [0, 1, 0, 0, 1, 0, 1], [0, 1, 0, 0, 1, 2, 1], [0, 1, 0, 0, 3, 0, 1],
-    [0, 0, 0, 1, 3, 0, 1], [0, 0, 3, 1, 0, 0, 1]]),
-  ([0, 0, 0, -1, 0, 0, 1], []),
-  ([0, 1, 1, 1, 1, 1, -2], [
-    [0, 0, 0, 1, 0, 1, 1], [0, 0, 1, 1, 0, 0, 1], [0, 0, 0, 1, 1, 0, 1], [2, 0, 0, 1, 0, 1, 1],
-    [0, 1, 0, 1, 0, 0, 1], [2, 1, 0, 1, 0, 0, 1], [2, 0, 1, 1, 0, 0, 1], [2, 0, 0, 1, 1, 0, 1],
-    [1, 0, 0, 0, 2, 0, 1], [2, 0, 0, 0, 2, 0, 1], [1, 0, 0, 0, 1, 1, 1], [2, 0, 0, 0, 1, 1, 1],
-    [1, 0, 2, 0, 0, 0, 1], [2, 0, 2, 0, 0, 0, 1], [1, 0, 1, 0, 0, 1, 1], [2, 0, 1, 0, 0, 1, 1],
-    [2, 1, 1, 0, 0, 0, 1], [2, 1, 0, 0, 1, 0, 1]]),
-  ([0, 0, -1, 0, -2, -2, 4], [
-    [0, 0, 0, 1, 0, 2, 1], [1, 0, 0, 1, 0, 2, 1], [0, 0, 0, 1, 2, 0, 1], [0, 0, 2, 1, 1, 0, 1],
-    [0, 0, 2, 1, 0, 1, 1], [0, 1, 0, 1, 0, 2, 1], [3, 0, 2, 0, 0, 3, 2], [2, 0, 2, 0, 0, 3, 2],
-    [1, 0, 0, 1, 2, 0, 1], [0, 1, 0, 0, 2, 0, 1], [0, 1, 0, 0, 1, 1, 1], [0, 2, 2, 0, 0, 3, 2],
-    [0, 1, 0, 1, 2, 0, 1], [0, 1, 2, 0, 1, 0, 1], [0, 1, 2, 0, 0, 1, 1], [1, 0, 2, 0, 1, 0, 1],
-    [1, 0, 2, 0, 0, 1, 1], [0, 3, 2, 0, 0, 3, 2], [0, 2, 0, 0, 2, 0, 1], [0, 2, 0, 0, 1, 1, 1]]),
-  ([0, 0, 0, 0, 0, -1, 1], [
-    [0, 0, 0, 1, 1, 1, 1], [0, 2, 0, 1, 0, 1, 1], [0, 1, 0, 1, 1, 1, 1], [1, 0, 0, 1, 1, 1, 1],
-    [0, 1, 1, 0, 0, 1, 1], [0, 2, 1, 0, 0, 1, 1]]),
-  ([0, 0, 0, 0, -1, 0, 1], [
-    [2, 0, 1, 0, 1, 0, 1], [1, 0, 1, 0, 1, 0, 1], [0, 2, 0, 1, 1, 0, 1]]),
-  ([0, 1, 1, 0, 0, 1, -1], [
-    [0, 0, 1, 1, 1, 0, 1], [1, 1, 0, 1, 1, 0, 1], [0, 1, 0, 1, 1, 0, 1], [1, 0, 1, 1, 1, 0, 1]]),
-  ([1, 1, 0, 1, 1, 1, -2], [
-    [1, 0, 1, 1, 0, 0, 1], [1, 0, 2, 1, 0, 0, 1], [1, 1, 1, 0, 0, 0, 1], [0, 1, 2, 1, 0, 0, 1],
-    [0, 2, 1, 0, 0, 0, 1], [0, 2, 2, 0, 0, 0, 1]]),
-  ([1, 1, 1, 1, 1, 1, -3], [
-    [1, 0, 0, 1, 0, 1, 1], [0, 0, 1, 1, 0, 1, 1], [1, 1, 0, 0, 1, 0, 1], [1, 1, 0, 1, 0, 0, 1],
-    [0, 1, 1, 0, 1, 0, 1], [0, 2, 0, 0, 1, 0, 1], [0, 1, 0, 1, 0, 1, 1], [0, 2, 0, 1, 0, 0, 1],
-    [0, 1, 1, 1, 0, 0, 1]]),
-  ([-1, 0, 0, -2, -2, 0, 4], [
-    [2, 0, 2, 3, 2, 3, 3]]),
-  ([-1, -1, -1, -2, -2, -2, 6], []),
-  ([1, 0, 0, 0, 1, 1, -1], [
-    [1, 2, 0, 1, 0, 0, 1], [1, 1, 2, 0, 0, 0, 1], [1, 2, 1, 0, 0, 0, 1]]),
-  ([1, 0, 1, 1, 1, 1, -2], [
-    [0, 2, 1, 0, 1, 0, 1], [1, 2, 0, 0, 1, 0, 1]]),
+  ([0, 0, 1, 1, 1, 0, -1], [ [0, 0, 0, 0, 1, 3, 1], [0, 3, 0, 0, 1, 0, 1], [3, 0, 0, 0, 1, 0, 1],
+  [0, 0, 0, 0, 1, 0, 1], [0, 0, 0, 1, 0, 3, 1], [0, 3, 0, 1, 0, 0, 1], [3, 0, 0, 1, 0, 0, 1],
+  [0, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 0, 3, 1], [0, 3, 1, 0, 0, 0, 1], [3, 0, 1, 0, 0, 0, 1],
+  [0, 0, 1, 0, 0, 0, 1]]), ([1, 1, 0, 1, 0, 0, -1], [ [1, 0, 1, 0, 0, 0, 1], [1, 0, 1, 0, 0, 2, 1],
+  [1, 0, 3, 0, 0, 0, 1], [0, 1, 1, 0, 0, 0, 1], [0, 1, 1, 0, 0, 2, 1], [0, 1, 3, 0, 0, 0, 1],
+  [1, 0, 0, 0, 1, 0, 1], [1, 0, 0, 0, 1, 2, 1], [1, 0, 0, 0, 3, 0, 1], [0, 1, 0, 0, 1, 0, 1],
+  [0, 1, 0, 0, 1, 2, 1], [0, 1, 0, 0, 3, 0, 1], [0, 0, 0, 1, 3, 0, 1], [0, 0, 3, 1, 0, 0, 1]]),
+  ([0, 0, 0, -1, 0, 0, 1], []), ([0, 1, 1, 1, 1, 1, -2], [ [0, 0, 0, 1, 0, 1, 1],
+  [0, 0, 1, 1, 0, 0, 1], [0, 0, 0, 1, 1, 0, 1], [2, 0, 0, 1, 0, 1, 1], [0, 1, 0, 1, 0, 0, 1],
+  [2, 1, 0, 1, 0, 0, 1], [2, 0, 1, 1, 0, 0, 1], [2, 0, 0, 1, 1, 0, 1], [1, 0, 0, 0, 2, 0, 1],
+  [2, 0, 0, 0, 2, 0, 1], [1, 0, 0, 0, 1, 1, 1], [2, 0, 0, 0, 1, 1, 1], [1, 0, 2, 0, 0, 0, 1],
+  [2, 0, 2, 0, 0, 0, 1], [1, 0, 1, 0, 0, 1, 1], [2, 0, 1, 0, 0, 1, 1], [2, 1, 1, 0, 0, 0, 1],
+  [2, 1, 0, 0, 1, 0, 1]]), ([0, 0, -1, 0, -2, -2, 4], [ [0, 0, 0, 1, 0, 2, 1],
+  [1, 0, 0, 1, 0, 2, 1], [0, 0, 0, 1, 2, 0, 1], [0, 0, 2, 1, 1, 0, 1], [0, 0, 2, 1, 0, 1, 1],
+  [0, 1, 0, 1, 0, 2, 1], [3, 0, 2, 0, 0, 3, 2], [2, 0, 2, 0, 0, 3, 2], [1, 0, 0, 1, 2, 0, 1],
+  [0, 1, 0, 0, 2, 0, 1], [0, 1, 0, 0, 1, 1, 1], [0, 2, 2, 0, 0, 3, 2], [0, 1, 0, 1, 2, 0, 1],
+  [0, 1, 2, 0, 1, 0, 1], [0, 1, 2, 0, 0, 1, 1], [1, 0, 2, 0, 1, 0, 1], [1, 0, 2, 0, 0, 1, 1],
+  [0, 3, 2, 0, 0, 3, 2], [0, 2, 0, 0, 2, 0, 1], [0, 2, 0, 0, 1, 1, 1]]), ([0, 0, 0, 0, 0, -1, 1],
+  [ [0, 0, 0, 1, 1, 1, 1], [0, 2, 0, 1, 0, 1, 1], [0, 1, 0, 1, 1, 1, 1], [1, 0, 0, 1, 1, 1, 1],
+  [0, 1, 1, 0, 0, 1, 1], [0, 2, 1, 0, 0, 1, 1]]), ([0, 0, 0, 0, -1, 0, 1], [ [2, 0, 1, 0, 1, 0, 1],
+  [1, 0, 1, 0, 1, 0, 1], [0, 2, 0, 1, 1, 0, 1]]), ([0, 1, 1, 0, 0, 1, -1], [ [0, 0, 1, 1, 1, 0, 1],
+  [1, 1, 0, 1, 1, 0, 1], [0, 1, 0, 1, 1, 0, 1], [1, 0, 1, 1, 1, 0, 1]]), ([1, 1, 0, 1, 1, 1, -2],
+  [ [1, 0, 1, 1, 0, 0, 1], [1, 0, 2, 1, 0, 0, 1], [1, 1, 1, 0, 0, 0, 1], [0, 1, 2, 1, 0, 0, 1],
+  [0, 2, 1, 0, 0, 0, 1], [0, 2, 2, 0, 0, 0, 1]]), ([1, 1, 1, 1, 1, 1, -3], [ [1, 0, 0, 1, 0, 1, 1],
+  [0, 0, 1, 1, 0, 1, 1], [1, 1, 0, 0, 1, 0, 1], [1, 1, 0, 1, 0, 0, 1], [0, 1, 1, 0, 1, 0, 1],
+  [0, 2, 0, 0, 1, 0, 1], [0, 1, 0, 1, 0, 1, 1], [0, 2, 0, 1, 0, 0, 1], [0, 1, 1, 1, 0, 0, 1]]),
+  ([-1, 0, 0, -2, -2, 0, 4], [ [2, 0, 2, 3, 2, 3, 3]]), ([-1, -1, -1, -2, -2, -2, 6], []),
+  ([1, 0, 0, 0, 1, 1, -1], [ [1, 2, 0, 1, 0, 0, 1], [1, 1, 2, 0, 0, 0, 1], [1, 2, 1, 0, 0, 0, 1]]),
+  ([1, 0, 1, 1, 1, 1, -2], [ [0, 2, 1, 0, 1, 0, 1], [1, 2, 0, 0, 1, 0, 1]]),
   ([0, 1, 0, 1, 1, 1, -1], [])]
 
 /-- **The facet family of the lines of `I₄`**, in the order `a, b, c, l, m, n`. -/
@@ -164,8 +149,7 @@ theorem i4_raised_eq {ε : ℂ} (hε : |ε.re| < 1 / 10) :
       Gamma (1 + 3 * ε) * Gamma (2 - 4 * ε) / Gamma (3 - ε) * i4PInt ε := by
   have hr := abs_lt.1 hε
   have hc : ∀ t ∈ i4FacetF, LPConvergent i4Facet.g (onePlus 6 t.1) (4 - 2 * ε + 2) := by
-    intro t ht
-    refine i4Facet.lpConvergent_of_slack fun u hu => ?_
+    refine fun t ht => i4Facet.lpConvergent_of_slack fun u hu => ?_
     rw [show 4 - 2 * ε + 2 = 2 * ((3 : ℤ) : ℂ) - 2 * ε by push_cast; ring]
     have h : ∀ t ∈ i4FacetF, ∀ u ∈ i4FacetRows, 1 ≤ ∑ i : Fin 6, u.getD i 0 *
         (1 + (t.1.getD i 0 : ℤ)) + u.getD 6 0 * 3 ∧ |u.getD 6 0| ≤ 10 := by decide +kernel
@@ -178,8 +162,7 @@ theorem i4_raised_eq {ε : ℂ} (hε : |ε.re| < 1 / 10) :
       intro t ht
       obtain ⟨s, hs, rfl⟩ := List.mem_map.1 ht
       exact ⟨(by decide +kernel : ∀ t ∈ i4FacetF, ∑ i : Fin 6, t.1.getD i 0 = 4) s hs, hc s hs⟩)).2
-  rw [ZPoly.ofN, List.map_map] at h
-  simp only [Function.comp_def, Int.cast_natCast] at h
+  simp only [ZPoly.ofN, List.map_map, Function.comp_def, Int.cast_natCast] at h
   refine h.trans ?_
   rw [show (4 - 2 * ε + 2) / 2 = 3 - ε by ring, i4PInt,
     ← i4Tuple_mp.setIntegral_preimage_emb i4Tuple.measurableEmbedding]
@@ -190,17 +173,16 @@ theorem i4_raised_eq {ε : ℂ} (hε : |ε.re| < 1 / 10) :
   rw [hs]
   refine congrArg _ (setIntegral_congr_fun LPChange.measurableSet_openSimplex fun x hx => ?_)
   have hy := LPChange.simplexPoint_pos hx
-  have hF : (i4FacetF.eval (simplexPoint x) : ℂ) ≠ 0 := by
-    rw [i4FacetF_eval]
-    exact ofReal_ne_zero.2 (i4F_pos (hy _) (hy _) (hy _) (hy _) (hy _) (hy _)).ne'
+  have hF : (i4FacetF.eval (simplexPoint x) : ℂ) ≠ 0 := ofReal_ne_zero.2
+    (npoly_eval_pos (by decide) (by decide +kernel) hy).ne'
   have h5 : simplexPoint x 5 = 1 - (x 0 + x 1 + x 2 + x 3 + x 4) := by
     rw [show (5 : Fin 6) = Fin.last 5 from rfl, QED.Integration.TwoLoop.simplexPoint_last]
     simp [Fin.sum_univ_succ, add_assoc]
   have hF' : (i4FacetF.eval (simplexPoint x) : ℂ) * (i4FacetF.eval (simplexPoint x) : ℂ) ^
       (-(1 + 3 * ε)) = (i4FacetF.eval (simplexPoint x) : ℂ) ^ (-3 * ε) := by
     rw [show -3 * ε = 1 + -(1 + 3 * ε) by ring, cpow_add _ _ hF, cpow_one]
-  change ((ZPoly.eval (ZPoly.ofN i4FacetF) (simplexPoint x) : ℝ) : ℂ) * _ * _ = _
-  rw [ZPoly.eval_ofN, mul_right_comm, hF', mul_comm, i4FacetU_eval, i4FacetF_eval, h5,
+  change npolyProj i4FacetU i4FacetF (ZPoly.ofN i4FacetF) _ _ _ = _
+  rw [npolyProj, ZPoly.eval_ofN, mul_right_comm, hF', mul_comm, i4FacetU_eval, i4FacetF_eval, h5,
     show -(2 - 4 * ε) = -2 + 4 * ε by ring, i4Tuple_apply]
   have hx (i : Fin 5) : simplexPoint x i.castSucc = x i :=
     QED.Integration.TwoLoop.simplexPoint_castSucc x i
@@ -211,21 +193,17 @@ theorem setEMasterI4_eq_of_irr {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ} {ε
     (hε : ‖ε‖ < 1 / 100) (hd : Irr (4 - 2 * ε)) (hv : F3cIsUnitValue i4LP I f3cLRI4 ε) :
     setEMasterI4 ε = f3cNormalized I f3cLRI4 ε := by
   have hr : |ε.re| < 1 / 10 := (abs_re_le_norm ε).trans_lt (hε.trans (by norm_num))
-  have h0 : ε ≠ 0 := by
-    rintro rfl
-    exact hd 4 (by simp)
+  have h0 : ε ≠ 0 := fun h => hd 4 (by simp [h])
   obtain ⟨w, h, v, -, hb, ⟨J, hM, hC, rfl, hJ⟩, hI⟩ := hv
   let σ : Equiv.Perm (Fin 6) := Equiv.addRight 3
   have hG : i4LP = fun x => i4Facet.g (x ∘ σ) := by
     funext x
     simp only [FacetFamily.g, i4Facet, NPoly.eval, List.map_append, List.sum_append]
     exact congrArg₂ (· + ·) (i4FacetU_eval (x ∘ σ)).symm (i4FacetF_eval (x ∘ σ)).symm
-  have hpos (x : Fin 6 → ℝ) (hx : x ∈ posOrthant 6) : 0 < i4LP x := by
-    rw [hG]
-    exact i4Facet.g_pos ((comp_perm_mem_posOrthant σ).2 hx)
+  have hpos (x : Fin 6 → ℝ) (hx : x ∈ posOrthant 6) : 0 < i4LP x :=
+    hG ▸ i4Facet.g_pos ((comp_perm_mem_posOrthant σ).2 hx)
   have hm : Measurable i4LP := by
-    unfold i4LP i4U i4F
-    fun_prop
+    unfold i4LP i4U i4F; fun_prop
   have hc : ∀ᶠ l in atRe, LPConvergent i4Facet.g (lineNu (w ∘ σ) (fun _ => 1) l)
       (lineD h (4 - 2 * ε) l) := by
     filter_upwards [hb (fun _ => 1) ((4 - 2 * ε).re / 2)] with l hl
@@ -241,8 +219,7 @@ theorem setEMasterI4_eq_of_irr {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ} {ε
     i4Facet.exists_lpLine_pos_of_eventually_converges (w ∘ σ) h (fun _ => 1) (fun _ => le_rfl) hd hc
   have hv : J 0 = i4Facet.Jline (fun _ => 1) (4 - 2 * ε) 0 :=
     IsLPLineValue.unique (P := i4Facet.g) (w := w ∘ σ) ⟨J, hM, hC, rfl, hJ.mono fun l hl => by
-      rw [hl, hG]
-      exact lpIntegral_perm σ i4Facet.g _ _⟩ ⟨J', hM', hC', hJ0, hJ'⟩
+      rw [hl, hG]; exact lpIntegral_perm σ i4Facet.g _ _⟩ ⟨J', hM', hC', hJ0, hJ'⟩
   have hf := i4Facet.slack_mul_Jline_zero [1, 1, 1, 1, 1, 1, -3] (fun _ => le_rfl) hd
   have hU : ∀ t ∈ i4FacetU, rowNat 6 [1, 1, 1, 1, 1, 1, -3] t.1 = 0 := by decide +kernel
   have hF : ∀ t ∈ i4FacetF, rowNat 6 [1, 1, 1, 1, 1, 1, -3] t.1 = 1 := by decide +kernel
@@ -253,24 +230,18 @@ theorem setEMasterI4_eq_of_irr {I : (Fin f3c.nProp → ℤ) → ℂ → ℂ} {ε
     rw [← hsum, show i4Facet.G = i4FacetU ++ i4FacetF from rfl, List.map_append, List.sum_append,
       List.sum_eq_zero, zero_add]
     · refine congrArg List.sum (List.map_congr_left fun t ht => ?_)
-      have he : (fun i : Fin 6 => ((1 + (t.1.getD i 0 : ℤ) : ℤ) : ℂ)) = onePlus 6 t.1 := by
-        funext i
-        simp [onePlus, natShift, expFn]
+      have he : (fun i : Fin 6 => ((1 + (t.1.getD i 0 : ℤ) : ℤ) : ℂ)) = onePlus 6 t.1 :=
+        funext fun i => by simp [onePlus, natShift, expFn]
       rw [hF t ht, i4Facet.Jline_zero_eq_lpIntegral (fun i => by omega) hd.add_two
         (he ▸ hconv t ht), he]
       simp
-    · intro y hy
-      obtain ⟨t, ht, rfl⟩ := List.mem_map.1 hy
-      simp [hU t ht]
+    · exact fun y hy => by obtain ⟨t, ht, rfl⟩ := List.mem_map.1 hy; simp [hU t ht]
   have hsl : slack [1, 1, 1, 1, 1, 1, -3] (fun _ : Fin 6 => ((1 : ℤ) : ℂ)) (4 - 2 * ε) = 3 * ε := by
     simp [slack, Fin.sum_univ_succ]
     ring
   rw [hsl, hs, ← hv] at hf
   have hn := abs_lt.1 hr
-  have h2 : (2 : ℂ) - ε ≠ 0 := fun h => by
-    have := congrArg re h
-    simp at this
-    linarith
+  have h2 : (2 : ℂ) - ε ≠ 0 := ne_zero_of_re_pos (by simp; linarith)
   have hG2 : Gamma (2 - ε) ≠ 0 := Gamma_ne_zero_of_re_pos (by simp; linarith)
   have hG4 : Gamma (2 - 4 * ε) ≠ 0 := Gamma_ne_zero_of_re_pos (by simp; linarith)
   have hG3 : Gamma (3 - ε) = (2 - ε) * Gamma (2 - ε) := by

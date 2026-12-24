@@ -64,14 +64,16 @@ theorem npolyFeynman_lpPoly (L : ℕ) (U F : NPoly) :
 
 theorem npoly_eval_pos {P : NPoly} (h0 : P ≠ []) (hc : ∀ t ∈ P, 1 ≤ t.2) {x : Fin N → ℝ}
     (hx : ∀ i, 0 < x i) : 0 < P.eval x := by
-  have hm (t : List ℕ × ℕ) (ht : t ∈ P) : 0 < (t.2 : ℝ) * mono t.1 x :=
-    mul_pos (by exact_mod_cast hc t ht) (Finset.prod_pos fun i _ => pow_pos (hx i) _)
   refine List.sum_pos _ (fun y hy => ?_) (by simpa using h0)
   obtain ⟨t, ht, rfl⟩ := List.mem_map.1 hy
-  exact hm t ht
+  exact mul_pos (by exact_mod_cast hc t ht) (Finset.prod_pos fun i _ => pow_pos (hx i) _)
 
 /-- The powers `1 + α`. -/
 def onePlus (N : ℕ) (α : List ℕ) : Fin N → ℂ := natShift (fun _ => 1) (expFn N α)
+
+/-- The projective integrand `A U ^ (-b) F ^ (-a)`. -/
+noncomputable def npolyProj (U F : NPoly) (A : ZPoly) (a b : ℂ) (y : Fin N → ℝ) : ℂ :=
+  ((ZPoly.eval A y : ℝ) : ℂ) * (U.eval y : ℂ) ^ (-b) * (F.eval y : ℂ) ^ (-a)
 
 /-- **The projective form of a homogeneous insertion.** -/
 theorem sum_lpIntegral_eq_proj {m : ℕ} (L k : ℕ) (U F : NPoly)
@@ -82,58 +84,41 @@ theorem sum_lpIntegral_eq_proj {m : ℕ} (L k : ℕ) (U F : NPoly)
     (ha0 : 0 < a.re) (hb0 : 0 < b.re) (A : ZPoly)
     (hA : ∀ t ∈ A, ∑ i : Fin (m + 1), t.1.getD i 0 = k ∧
       LPConvergent (fun x => (U ++ F).eval x) (onePlus (m + 1) t.1) D) :
-    IntegrableOn (fun x : Fin m → ℝ => ((ZPoly.eval A (simplexPoint x) : ℝ) : ℂ) *
-      (U.eval (simplexPoint x) : ℂ) ^ (-b) * (F.eval (simplexPoint x) : ℂ) ^ (-a))
-      (openSimplex m) ∧
+    IntegrableOn (fun x : Fin m → ℝ => npolyProj U F A a b (simplexPoint x)) (openSimplex m) ∧
     (A.map fun t => (t.2 : ℂ) *
       lpIntegral (fun x => (U ++ F).eval x) (onePlus (m + 1) t.1) D).sum =
-      Gamma a * Gamma b / Gamma (D / 2) * ∫ x in openSimplex m,
-        ((ZPoly.eval A (simplexPoint x) : ℝ) : ℂ) *
-          (U.eval (simplexPoint x) : ℂ) ^ (-b) * (F.eval (simplexPoint x) : ℂ) ^ (-a) := by
+      Gamma a * Gamma b / Gamma (D / 2) *
+        ∫ x in openSimplex m, npolyProj U F A a b (simplexPoint x) := by
   induction A with
-  | nil => simp [ZPoly.eval]
+  | nil => simp [ZPoly.eval, npolyProj]
   | cons t A ih =>
     obtain ⟨hi, hs⟩ := ih fun s hs => hA s (List.mem_cons_of_mem _ hs)
     obtain ⟨hk, hc⟩ := hA t List.mem_cons_self
     let P := npolyFeynman (m + 1) L U F
     have hP : P.IsHomogeneous := ⟨npoly_toMv_isHomogeneous U L hU,
       npoly_toMv_isHomogeneous F (L + 1) hF⟩
-    have hPU (y : Fin (m + 1) → ℝ) (hy : ∀ i, 0 < y i) : 0 < MvPolynomial.eval y P.U := by
-      rw [show P.U = NPoly.toMv U from rfl, NPoly.eval_toMv]
-      exact npoly_eval_pos hU0 hUc hy
-    have hPF (y : Fin (m + 1) → ℝ) (hy : ∀ i, 0 < y i) : 0 < MvPolynomial.eval y P.F := by
-      rw [show P.F = NPoly.toMv F from rfl, NPoly.eval_toMv]
-      exact npoly_eval_pos hF0 hFc hy
+    have hPU (y : Fin (m + 1) → ℝ) (hy : ∀ i, 0 < y i) : 0 < MvPolynomial.eval y P.U :=
+      (npoly_eval_pos hU0 hUc hy).trans_eq (NPoly.eval_toMv U y).symm
+    have hPF (y : Fin (m + 1) → ℝ) (hy : ∀ i, 0 < y i) : 0 < MvPolynomial.eval y P.F :=
+      (npoly_eval_pos hF0 hFc hy).trans_eq (NPoly.eval_toMv F y).symm
     have hsum : ∑ i, onePlus (m + 1) t.1 i = (m + 1 + k : ℕ) := by
-      simp only [onePlus, natShift, expFn, Finset.sum_add_distrib, ← hk]
-      simp
-    have hpa : P.projA (onePlus (m + 1) t.1) D = a := by
-      rw [FeynmanFamily.projA, hsum, ha]; rfl
-    have hpb : P.projB (onePlus (m + 1) t.1) D = b := by
-      rw [FeynmanFamily.projB, hsum, hb]; rfl
+      simp [onePlus, natShift, expFn, Finset.sum_add_distrib, ← hk]
+    have hpa : P.projA (onePlus (m + 1) t.1) D = a := by rw [FeynmanFamily.projA, hsum, ha]; rfl
+    have hpb : P.projB (onePlus (m + 1) t.1) D = b := by rw [FeynmanFamily.projB, hsum, hb]; rfl
     have hlp : P.lpPoly = fun x => (U ++ F).eval x := npolyFeynman_lpPoly L U F
     rw [← hlp] at hc
     have hI := (LPChange.lpConvergent_iff_proj P _ D hP hPU hPF (hpa ▸ ha0) (hpb ▸ hb0)).1 hc
     have hE := LPChange.lpIntegral_eq_proj P _ D hP hPU hPF (hpa ▸ ha0) (hpb ▸ hb0) hc
-    have hf : P.projIntegrand (onePlus (m + 1) t.1) D = fun x =>
-        ((mono t.1 (simplexPoint x) : ℝ) : ℂ) *
-          (U.eval (simplexPoint x) : ℂ) ^ (-b) * (F.eval (simplexPoint x) : ℂ) ^ (-a) := by
+    have hg : (fun x : Fin m → ℝ => npolyProj U F (t :: A) a b (simplexPoint x)) = fun x =>
+        (t.2 : ℂ) * P.projIntegrand (onePlus (m + 1) t.1) D x +
+          npolyProj U F A a b (simplexPoint x) := by
       funext x
       rw [FeynmanFamily.projIntegrand, hpa, hpb, show P.U = NPoly.toMv U from rfl,
-        show P.F = NPoly.toMv F from rfl, NPoly.eval_toMv, NPoly.eval_toMv]
+        show P.F = NPoly.toMv F from rfl, NPoly.eval_toMv, NPoly.eval_toMv, npolyProj, npolyProj,
+        ZPoly.eval_cons]
       simp [onePlus, natShift, expFn, mono]
-    rw [hf] at hI hE
-    rw [hpa, hpb, hlp] at hE
-    have hg : (fun x : Fin m → ℝ => ((ZPoly.eval (t :: A) (simplexPoint x) : ℝ) : ℂ) *
-        (U.eval (simplexPoint x) : ℂ) ^ (-b) * (F.eval (simplexPoint x) : ℂ) ^ (-a)) = fun x =>
-        (t.2 : ℂ) * (((mono t.1 (simplexPoint x) : ℝ) : ℂ) *
-          (U.eval (simplexPoint x) : ℂ) ^ (-b) * (F.eval (simplexPoint x) : ℂ) ^ (-a)) +
-        ((ZPoly.eval A (simplexPoint x) : ℝ) : ℂ) *
-          (U.eval (simplexPoint x) : ℂ) ^ (-b) * (F.eval (simplexPoint x) : ℂ) ^ (-a) := by
-      funext x
-      rw [ZPoly.eval_cons]
-      push_cast
       ring
+    rw [hpa, hpb, hlp] at hE
     rw [hg]
     refine ⟨(hI.const_mul _).add hi, ?_⟩
     rw [integral_add (hI.const_mul _) hi, integral_const_mul, List.map_cons, List.sum_cons, hs, hE]
@@ -142,20 +127,15 @@ theorem sum_lpIntegral_eq_proj {m : ℕ} (L k : ℕ) (U F : NPoly)
 /-! ### Relabelling -/
 
 /-- The integrand after a relabelling of the variables. -/
-theorem lpIntegrand_perm (σ : Equiv.Perm (Fin N)) (G : (Fin N → ℝ) → ℝ) (ν : Fin N → ℂ) (d : ℂ)
-    (x : Fin N → ℝ) :
-    lpIntegrand (fun y => G (y ∘ σ)) ν d x = lpIntegrand G (ν ∘ σ) d (x ∘ σ) := by
-  simp only [lpIntegrand, Function.comp_apply]
-  rw [Equiv.prod_comp σ fun i => (x i : ℂ) ^ (ν i - 1)]
-
 theorem indicator_lpIntegrand_perm (σ : Equiv.Perm (Fin N)) (G : (Fin N → ℝ) → ℝ)
     (ν : Fin N → ℂ) (d : ℂ) :
     (posOrthant N).indicator (lpIntegrand (fun y => G (y ∘ σ)) ν d) =
       fun x => (posOrthant N).indicator (lpIntegrand G (ν ∘ σ) d) (x ∘ σ) := by
   funext x
   by_cases hx : x ∈ posOrthant N
-  · rw [indicator_of_mem hx, indicator_of_mem ((comp_perm_mem_posOrthant σ).2 hx),
-      lpIntegrand_perm]
+  · rw [indicator_of_mem hx, indicator_of_mem ((comp_perm_mem_posOrthant σ).2 hx)]
+    simp only [lpIntegrand, Function.comp_apply]
+    rw [Equiv.prod_comp σ fun i => (x i : ℂ) ^ (ν i - 1)]
   · rw [indicator_of_notMem hx, indicator_of_notMem (mt (comp_perm_mem_posOrthant σ).1 hx)]
 
 /-- **Relabelling of a Lee–Pomeransky integral.** -/
@@ -218,11 +198,8 @@ theorem slack_mul_Jline_zero (u : List ℤ) {n : Fin N → ℤ} (hn : ∀ i, 1 �
   let g (l : ℂ) : ℂ := lineD F.h d l / 2 * (F.G.map fun t =>
     ((rowNat N u t.1 * t.2 : ℤ) : ℂ) * F.Jline (n' t) (d + 2) l).sum
   have hs : Differentiable ℂ fun l => slack u (lineNu F.w n l) (lineD F.h d l) := by
-    simp only [slack_line]
-    fun_prop
-  have hD : Differentiable ℂ fun l => lineD F.h d l / 2 := by
-    unfold lineD
-    fun_prop
+    simp only [slack_line]; fun_prop
+  have hD : Differentiable ℂ fun l => lineD F.h d l / 2 := by unfold lineD; fun_prop
   have hfm : MeromorphicOn f halfPlane := fun l hl =>
     (hs.analyticAt l).meromorphicAt.fun_mul (F.meromorphicOn_Jline n d l hl)
   have hgm : MeromorphicOn g halfPlane := fun l hl =>
