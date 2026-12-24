@@ -136,3 +136,39 @@ No objection of substance. **We would call `H3` final once T1 to T3 are correcte
 - One correction on our side: our review of version 3 had accepted the damping of all lines of a block. That was wrong; the photon parameters only, as in D-70.
 - Not checked: K1 and K3 on f2a, (FAM), (I'), the mixed region of Lemma F2 (e).
 
+
+# The rule for k1.k2 and the five Lean definitions, 2026-12-24
+
+All five definitions agree with the scans: f3a dfb9a42, f3b 62371fe, f3g f3f9ad3, f3h 9c14e9c, f3i 11f9bc6. Reruns by the orchestrator: same result. Lean formulas transcribed by hand; Lean was not run.
+
+## Marked-word rule for k1.k2, and the Lean definitions of f3i, f3a, f3g, f3b
+### 1. Is the splitting 2k1.k2 = D12 - D1 - D2 used in a truncation? NO. Theorems 1, 2, S2, F2(c) and c belong to the marked-word rule.
+- E = 0 / Theorem 2 [C, two.py]: numerators carry k1.k2 as r^2 cos (true order 2); D12 in denominators is an independent symbol, deliberately not D1+D2; orders by a contour in the common scale. Exactly the marked-word rule.
+- Theorem 1, Lemma M, insertion/soft row, finding 3 [H]: one soft photon; only p.k = (K-D)/2 occurs.
+- T_C table [H]: k1.k2 occurs only after Taylor expansion in k1, averaged to (p.k1)(p.k2). T_C1([3,0,1]-[3,1,0]) = -(1-p.k2)[2,2,0].
+- h pair = -(D1+2k1.k2)[3,1,1]: an identity used for a bound AFTER truncation. Consistent.
+- X = 2k1.k2[3,1,1]: T_C1 X = -p.k2 [2,2,0], T_C2 X = 0 [H]. int(X - T_C1 X) = 1.0989, 1.2066, 1.2286 at cutoffs e^{+-8}, e^{+-12}, e^{+-16}; Aitken 1.2343; pi^2/8 = 1.2337 [C, pi8.py, numerical support, not a proof].
+- It is not a missing term of S2 or E: the exact marked labels [3,0,1]-[3,1,0] contain -X, so its contribution is already inside 8 - 2pi^2 and c. A packet that uses the literal rule would shift by a finite amount.
+- CORRECTION OF MY v3 REVIEW (d): I endorsed H3-0 ("unique basis, substitution before truncation") without restriction. True for p.k, wrong for k1.k2 (pieces of order 0, true order 1). H3-v3/v4 need this restriction,
+  and "never lowers omega" holds for p.k only.
+### 2. Lean definitions against scan.py [C, mod 2^61-1]
+t2lean/leanside.py: my transcription of iTerm, aTerm, fgTerm, bTerm, with label tables parsed from the four commits; moments by own Stein recursion (t2lean/wick.cpp; = the literal gOp in 3 tests, gop.py).
+wk/t2cmp.py: each term against scan.py's pieces() at ray zero (own label tables from the trace, eng4). Compared per forest and per exponential: exponent, U, coefficient. The absolute normalisation is 1 (Lean omits 1/prod Gamma; so does the scan).
+Two random points at d = 987654321 (generic d mod p), one at d = 4:
+- f3i 11f9bc6: 12 of 12 equal, PC, PAC, PBC present and nonzero. f3a dfb9a42: 8 of 8. f3g f3f9ad3: 8 of 8. f3b 62371fe: 14 of 14; the four omitted (BD, ABD, BDE, ABDE) are zero in the scan. bIns of BE evaluates to 0, as it must.
+Controls that fail as they must: completion table left out (all four families); extra electron damping in P (i); wrong sign of c12 (i); P degree 5 for 6 in PA (a); d=4 rho at generic d (g); factor of BE (b).
+By reading only: the signs of the sums iSharp, aSharp, fgSharp, bSharp (= (-1)^{number of elements}); iConst = setEConst/2, and prod Gamma = 2 (i, g, b), 1 (a).
+Not covered: Lean itself was not run (hand transcription); f3h (he6-f3hdef 9c14e9c) not compared; equality of definitions says nothing on integrability.
+
+## Lean definition of f3h (he6-f3hdef, 9c14e9c): AGREES with hs.py T['all']
+[C, mod 2^61-1; wk/hcmp.py, t2lean/hside.py] two random points at d = 987654321, one at d = 4. Each class (exponent, U) compared separately.
+- Bare, independent of hs.py: objs.numer trace table (scan) with my Stein engine = fhBare (Lean labels + completion) = fhTermUv .one (fhTabN).
+- Full density: 9 of 9 classes equal, ratio 1. Also equal: T_A, T_B, T_AB; UV sum; C2; T_C of each of 1, A, B, AB; D letter; T_C(D letter); -Dt+CD; mirror -Et+CE. The 12 Lean terms left by fhSoft_eq (= 16 forests) give the same sum.
+- Damping: exponents equal in all classes, so photon parameter once per sharp block, on-shell exponent otherwise.
+- [3,1,0]: T_C acts on it and returns it, so AD = CAD and the pair cancels.
+- One term differs, harmless: hs.py takes DA = T_A(T_D N) (A after D, 4 classes), Lean takes T_D(T_A N) (UV first as in the rule, 2 classes). Each is invariant under T_C and cancels against its own C term.
+  So the full density does not test the order. Lean's AD coefficient was checked separately: H = G (soft coefficient of the A row = hard factor of D), and fhOs = d w/2 + 2x - x^2 is the exact lift of the D2 label.
+- Controls that fail: no T_C on [3,1,0]; A after D in the D term only (C term unchanged); f, rho of d = 4 at generic d (passes at d = 4, as it must); completion omitted.
+- Constant: prod Gamma = Gamma(4)Gamma(2)Gamma(2) = 6 [H]; neither density contains 1/6. setEConst(4) = 1/3072 in Lean, so 1/18432. The value of setEConst itself was not checked.
+By hand: all formulas of SetEF3hSharpDefs were transcribed to Python; all tables (f3hTarget, f3hScalelessCompletion, fhTabN, fhTabA, fhTabAB) were parsed from the commit. Lean not run.
+Reference dependence: the subtraction terms are compared with hs.py only; its insertions come from the trace (objs.numer), its T_C rule (orders <= 2) is the same rule as Lean's, so that rule is not independently tested here.
