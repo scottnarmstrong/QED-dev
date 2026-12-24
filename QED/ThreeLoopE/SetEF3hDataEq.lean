@@ -196,15 +196,62 @@ theorem tval_eq (h : ∀ i, 0 < α i) (d : ℂ) {k : ℕ} (hk : k < 9) {j : ℕ}
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, v1, fhE]
   cases p <;> cases q <;> simp [g1, g2, g3, g4, g5, g6, o] <;> ring
 
+theorem pre_eq (α : Fin 6 → ℝ) :
+    (∏ i : Fin 6, (α i : ℂ) ^ (data.nu.getD i 0 - 1)) = fhPre α := by
+  rw [geoN]; simp [fhPre, fhNu, Fin.prod_univ_succ]
+
 /-- **The bare term of the data is the unsubtracted density `fhBare`**, up to `d - 2` and `2`. -/
 theorem bare_eq (d : ℂ) (h : ∀ i, 0 < α i) :
     (d - 2) * ((∏ i : Fin 6, (α i : ℂ) ^ (data.nu.getD i 0 - 1)) *
       data.tval (data.tm 0) d (ext α)) = 2 * fhBare d α := by
-  have hp : (∏ i : Fin 6, (α i : ℂ) ^ (data.nu.getD i 0 - 1)) = fhPre α := by
-    rw [geoN]; simp [fhPre, fhNu, Fin.prod_univ_succ]
-  rw [hp, tval_eq h d (k := 0) (by norm_num) rfl, val_yNum, zP_zZ, zM_zZ,
+  rw [pre_eq, tval_eq h d (k := 0) (by norm_num) rfl, val_yNum, zP_zZ, zM_zZ,
     fhBare_eq_termUv d h, show zZ d α true true 9 = d from rfl]
   simp only [fhTermUv, fhShape, fhNumUv, FHUv.hasA, FHUv.hasB, Bool.not_false]
+  ring
+
+theorem fhShape_swap (d : ℂ) (b : ℝ) (α : Fin 6 → ℝ) (n : Bool → Bool → ℂ) :
+    fhShape d b (fhSwap α) n = fhShape d b α fun p q => n q p := by
+  have u : fhU b (fhSwap α) = fhU b α := by
+    simp only [fhU, fhSwap, Matrix.cons_val]; ring
+  have e (p q) : fhE p q b (fhSwap α) = fhE q p b α := by
+    cases p <;> cases q <;> simp [fhE, fhSwap] <;> ring
+  have p : fhPre (fhSwap α) = fhPre α := by
+    simp [-mul_eq_mul_left_iff, -mul_eq_mul_right_iff, fhPre, Fin.prod_univ_succ, fhNu, fhSwap]
+    ring
+  simp only [fhShape, u, e, p]; ring
+
+/-- **The data of f3h are the density `fhSharp`**, up to the factor `d - 2` and the scale `2`. -/
+theorem dens_eq (d : ℂ) (h : ∀ i, 0 < α i) :
+    (d - 2) * data.dens d α = 2 * fhSharp d α := by
+  have hl : data.terms.length = 9 := by simpa using congrArg List.length geoT
+  have ht : data.terms = (List.range 9).map data.tm := by
+    refine List.ext_getElem (by simp [hl]) fun i h1 h2 => ?_
+    rw [List.getElem_map, List.getElem_range, Data.tm, List.getD, List.getElem?_eq_getElem h1,
+      Option.getD_some]
+  have e2 (s t) : zZ d α s t 9 = d ∧ zZ d α s t 6 = fhDel true false α ∧
+      zZ d α s t 7 = fhDel false true α := ⟨rfl, rfl, rfl⟩
+  have s1 : fhDel true false (fhSwap α) = fhDel false true α := by simp [fhDel, fhSwap]
+  have s2 : fhPtC (fhSwap α) = (fhPtC α).swap := by simp [fhPtC, fhPt, fhSwap, FHPt.swap]
+  have s3 (b) : fhM d b (fhSwap α) = fhM d b α := rfl
+  have s4 : fhSwap α 3 = α 3 := rfl
+  have d0 : fhDel false false α = 0 := by simp [fhDel]
+  have d2 : fhDel true true α = fhDel true false α + fhDel false true α := by simp [fhDel]
+  have z (v M) : fhNumUv .one true false d v M = 0 ∧ fhNumUv .one false true d v M = 0 ∧
+      fhNumUv .one false false d v M = 0 ∧ fhNumUv .a true false d v M = 0 ∧
+      fhNumUv .a false false d v M = 0 ∧ fhNumUv .b false true d v M = 0 ∧
+      fhNumUv .b false false d v M = 0 := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  rw [Data.dens, pre_eq, ht, List.map_map, fhSharp, fhBare_eq_termUv d h, fhSoft_eq, fhSoft_eq]
+  simp only [List.range_succ, List.range_zero, List.nil_append, List.cons_append, List.map_cons,
+    List.map_nil, List.sum_cons, List.sum_nil, Function.comp_apply]
+  rw [tval_eq h d (k := 0) (by norm_num) rfl, tval_eq h d (k := 1) (by norm_num) rfl,
+    tval_eq h d (k := 2) (by norm_num) rfl, tval_eq h d (k := 3) (by norm_num) rfl,
+    tval_eq h d (k := 4) (by norm_num) rfl, tval_eq h d (k := 5) (by norm_num) rfl,
+    tval_eq h d (k := 6) (by norm_num) rfl, tval_eq h d (k := 7) (by norm_num) rfl,
+    tval_eq h d (k := 8) (by norm_num) rfl]
+  simp only [val_yNum, zP_zZ, zM_zZ, e2, fhTermUv, fhTermC, fhTermD, fhTermCD, fhShape_swap, s1, s2, s3,
+    s4, FHUv.hasA, FHUv.hasB, Bool.not_true, Bool.not_false, d0, add_zero, z, ite_true,
+    Bool.false_eq_true, ite_false, Complex.ofReal_zero, ← Complex.ofReal_add, ← d2]
+  simp only [fhShape, z, ite_true, Bool.false_eq_true, ite_false]
   ring
 
 end QED.ThreeLoopE.SetEF3h.R
