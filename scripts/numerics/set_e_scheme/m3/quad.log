@@ -1,0 +1,32 @@
+S 2b max r-degree 2 crit 2
+S 2b max r-degree 2 crit 2
+S 2b max r-degree 2 crit 2
+S 2b max r-degree 2 crit 2
+t 2b max r-degree 3 crit 3
+t 2b max r-degree 3 crit 3
+t 2b max r-degree 3 crit 3
+t 2b max r-degree 3 crit 3
+t 2b max r-degree 3 crit 3
+t 2b max r-degree 3 crit 3
+t 2a: max r11 3 max r00 3 max r-degree 4 crit 4 max k1-degree of leading
+t 2a: max r11 3 max r00 3 max r-degree 4 crit 4 max k1-degree of leading
+(('S', 'f2b', 1.0, 20), -80.67951403088738)
+t 2a: max r11 3 max r00 3 max r-degree 4 crit 4 max k1-degree of leading
+(('t', 'f2b', 1.0, 20), 559.5022388541498)
+S 2a: max r11 1 max r00 1 max r-degree 1 crit 1 max k1-degree of leading
+(('S', 'f2b', 1.0, 28), -80.69551373079517)
+S 2a: max r11 1 max r00 1 max r-degree 1 crit 1 max k1-degree of leading
+(('S', 'f2b', 0.7, 20), -80.67759506890026)
+S 2a: max r11 1 max r00 1 max r-degree 1 crit 1 max k1-degree of leading
+(('t', 'f2b', 1.0, 28), 559.5428883644468)
+(('t', 'f2b', 0.7, 20), 559.4913605837666)
+(('S', 'f2b', 0.7, 28), -80.69571947889774)
+(('t', 'f2b', 0.7, 28), 559.5375528443191)
+(('t', 'f2b', 0.5, 20), 559.4909852520448)
+(('S', 'f2a', 1.0, 18), 24.423352922746044)
+(('t', 'f2b', 0.5, 28), 559.5375050166673)
+(('S', 'f2a', 1.0, 24), 24.460141682549764)
+(('t', 'f2a', 1.0, 18), -199.4345910331727)
+(('S', 'f2a', 0.8, 20), 24.446817577726907)
+(('t', 'f2a', 1.0, 24), -199.51448954457848)
+(('t', 'f2a', 0.8, 20), -199.4956784407805)

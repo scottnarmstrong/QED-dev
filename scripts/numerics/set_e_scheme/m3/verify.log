@@ -1,0 +1,28 @@
+t 2b max r-degree 3 crit 3
+f2b t complete(exact) True kappa 6 cones 82 non-simplicial 22 mixed cones 31 critical rays 9 max critical per cone 3 hist {0: 12, 1: 28, 2: 36, 3: 6}
+   critical: [(-2, -4, -1, -2), (-2, -2, -1, -1), (-2, 0, -1, 0), (0, -2, 0, -1), (0, 0, 0, -1), (0, 1, 0, 1), (1, 0, 1, 0), (1, 1, 1, 0), (1, 1, 1, 1)]
+   d (4, 0) max log(|g|prod a/bound) by radius {4: 5.78, 8: 4.72, 16: 4.21, 32: 4.34}
+   d (4.05, 0.05) max log(|g|prod a/bound) by radius {4: 4.71, 8: 2.78, 16: 0.84, 32: -2.43}
+   d (3.93, -0.05) max log(|g|prod a/bound) by radius {4: 5.07, 8: 3.0, 16: 0.11, 32: -3.96}
+   control without D {4: 9.42, 8: 17.64, 16: 33.42, 32: 63.31}
+t 2a: max r11 3 max r00 3 max r-degree 4 crit 4 max k1-degree of leading
+f2a t complete(exact) False kappa 6 cones 445 non-simplicial 140 mixed cones 150 critical rays 14 max critical per cone 3 hist {0: 85, 1: 155, 2: 147, 3: 58}
+   critical: [(-4, -2, -2, -2, -1), (-2, -4, -1, -2, -2), (-2, -2, -1, -1, -1), (-2, 0, -1, -1, 0), (-2, 0, -1, 0, 0), (0, -2, 0, -1, -1), (0, -2, 0, 0, -1), (0, 0, 0, -1, 0), (0, 1, 0, 0, 1), (0, 1, 0, 1, 1), (1, 0, 1, 0, 0), (1, 0, 1, 1, 0), (1, 1, 1, 0, 1), (1, 1, 1, 1, 1)]
+   d (4, 0) max log(|g|prod a/bound) by radius {4: 3.02, 8: 3.44, 16: 3.13, 32: 2.73}
+   d (4.05, 0.05) max log(|g|prod a/bound) by radius {4: 2.13, 8: 1.52, 16: -0.54, 32: -5.66}
+   d (3.93, -0.05) max log(|g|prod a/bound) by radius {4: 2.06, 8: 1.7, 16: -0.37, 32: -3.28}
+   control without D {4: 5.24, 8: 8.51, 16: 16.1, 32: 32.8}
+S 2b max r-degree 2 crit 2
+f2b S complete(exact) True kappa 6 cones 94 non-simplicial 20 mixed cones 31 critical rays 6 max critical per cone 3 hist {0: 33, 1: 35, 2: 22, 3: 4}
+   critical: [(-2, 0, -1, 0), (0, 0, 0, -1), (0, 1, 0, 1), (1, 0, 1, 0), (1, 1, 1, 0), (1, 1, 1, 1)]
+   d (4, 0) max log(|g|prod a/bound) by radius {4: 3.5, 8: 4.32, 16: 4.57, 32: 4.69}
+   d (4.05, 0.05) max log(|g|prod a/bound) by radius {4: 2.64, 8: 2.58, 16: 1.06, 32: -2.21}
+   d (3.93, -0.05) max log(|g|prod a/bound) by radius {4: 2.48, 8: 2.31, 16: 0.6, 32: -3.2}
+   control without AF {4: 5.31, 8: 9.46, 16: 17.42, 32: 33.32}
+S 2a: max r11 1 max r00 1 max r-degree 1 crit 1 max k1-degree of leading
+f2a S complete(exact) False kappa 4 cones 294 non-simplicial 86 mixed cones 99 critical rays 5 max critical per cone 3 hist {0: 176, 1: 73, 2: 37, 3: 8}
+   critical: [(0, 1, 0, 0, 1), (0, 1, 0, 1, 1), (1, 0, 1, 0, 0), (1, 0, 1, 1, 0), (1, 1, 1, 1, 1)]
+   d (4, 0) max log(|g|prod a/bound) by radius {4: -0.4, 8: 0.49, 16: 1.44, 32: 1.85}
+   d (4.05, 0.05) max log(|g|prod a/bound) by radius {4: -0.93, 8: -0.63, 16: -0.91, 32: -2.72}
+   d (3.93, -0.05) max log(|g|prod a/bound) by radius {4: -1.13, 8: -0.9, 16: -1.05, 32: -3.59}
+   control without A {4: 1.67, 8: 5.56, 16: 13.28, 32: 29.28}

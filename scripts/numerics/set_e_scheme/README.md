@@ -4,7 +4,8 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 
 | file | content |
 |---|---|
-| `H3-v4.md` | **current, proposed as final**: the family statement with the forest lists; soft letters by the marked-word rule; section 9 lists the changes |
+| `H3-v4.md` | **final** (accepted by the laptop session on 2026-12-24): the family statement with the forest lists |
+| `m3/M3.md` | one integrable bound for the densities of j2 and y2, mixed UV and soft region included, with an exact certificate; not yet refereed. `m3/rays.json`: the rays for an independent test |
 | `H3-v3.md` | reviewed; superseded by version 4 |
 | `H3-v2.md` | reviewed; superseded by version 3 |
 | `CTDR.md` | the counterterm share in dimensional regularisation equals `setEBridgeCt`, derived independently (`cited/plans/schemeB/ctdr`). Not yet reviewed |
