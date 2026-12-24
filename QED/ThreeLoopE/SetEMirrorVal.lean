@@ -30,7 +30,6 @@ namespace QED.ThreeLoopE
   f3bVal fun i => vecGet n (f3eSigma.getD i 0)
 
 /-- The value function of `f3f`: that of `f3d` at the relabelled indices. -/
-/-- The value function of `f3f`: that of `f3d` at the relabelled indices. -/
 @[expose] noncomputable def f3fVal : (Fin f3f.nProp → ℤ) → ℂ → ℂ := fun n =>
   f3dVal fun i => vecGet n (f3fSigma.getD i 0)
 
