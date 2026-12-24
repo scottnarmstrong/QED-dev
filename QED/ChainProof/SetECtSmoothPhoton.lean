@@ -18,9 +18,10 @@ counterterm classes are those of `QED/ChainProof/SetEFixedCt.lean`.
 
 * `smoothVertex_class`: the open two-loop classes, from `exists_tendsto_diff`.
 * `smoothVertex_ctClass`: the counterterm classes. For `δ₂`, `δ_m`, `δ₃` one uses
-  `smoothLim_of_kinds`. The `δ₁` classes are multiples of the one-loop vertex, which has one line too few for that lemma;
-  with `D = k² + m² - iε`,
-  `D⁻¹ (m - k̸) = D⁻² k² (m - k̸) + D⁻² m² (m - k̸) - iε D⁻² (m - k̸)` on the outgoing line writes it as three products `pieceOne` (`vertexValue_split`).
+  `smoothLim_of_kinds`. The `δ₁` classes are multiples of the one-loop vertex, which has one
+  line too few for that lemma; with `D = k² + m² - iε`,
+  `D⁻¹ (m - k̸) = D⁻² k² (m - k̸) + D⁻² m² (m - k̸) - iε D⁻² (m - k̸)` on the outgoing
+  line writes it as three products `pieceOne` (`vertexValue_split`).
 -/
 
 @[expose] public section
@@ -208,7 +209,8 @@ theorem smoothVertex_d3Slot1 : SmoothVertex P.m fun ε => cv₂ { P with ε := �
   intro μ i j
   refine (smoothVertex_d3Slot0 P hm hmγ hΛ μ i j).congr fun y ε _ => ?_
   exact (contractionValue₂_d3Slot0_eq_d3Slot1 { P with ε := ε } (pOut := fun _ => y 0)
-    (pIn := fun _ => y 1) (kIn := fun _ => y 0 - y 1) (by simp) (fun _ => i) (fun _ => j) (fun _ => μ))
+    (pIn := fun _ => y 1) (kIn := fun _ => y 0 - y 1) (by simp) (fun _ => i)
+    (fun _ => j) (fun _ => μ))
 
 theorem smoothVertex_d1At1 : SmoothVertex P.m fun ε => cv₂ { P with ε := ε } repD1At1 := by
   intro μ i j

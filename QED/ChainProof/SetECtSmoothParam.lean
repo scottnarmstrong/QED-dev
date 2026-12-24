@@ -21,8 +21,9 @@ place of continuity. `exists_tendsto_diff` and `smoothLim_of_kinds` are the corr
 
 The step beyond `X1D` is `differentiableAt_integral_poly_div`: for families `A(x, ·)`, `V(x, ·)`
 polynomial in the momenta, `∫ A(x, y) / V(x, y)ᴺ` is a finite sum of
-`w_κ(y) ∫ A(x, y_κ) / V(x, y)ᴺ`, and `V(x, y) = ∑ w_λ(y) V(x, y_λ)` is linear in the weights with bounded coefficients, so that one
-differentiates under the integral sign in the weights (`differentiableAt_integral_linear_pow`).
+`w_κ(y) ∫ A(x, y_κ) / V(x, y)ᴺ`, and `V(x, y) = ∑ w_λ(y) V(x, y_λ)` is linear in
+the weights with bounded coefficients, so that one differentiates under the integral
+sign in the weights (`differentiableAt_integral_linear_pow`).
 -/
 
 @[expose] public section

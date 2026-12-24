@@ -13,8 +13,9 @@ public import QED.ChainProof.SetECtNumLinkLimit
 # The graphs with only `fermionCt`: limits differentiable at the rest pair
 
 `SmoothVertex m X`: near the rest pair `(P, P)`, on and off the mass shell, the vertex `X ε p' p`
-has an entrywise `ε → 0⁺` limit, and the limit is differentiable at `(P, P)` jointly in `p'`, `p`. It
-gives the vertex function `A` required by `SetECtNumLink.tendsto_pauliAtCanonical_linkProj`
+has an entrywise `ε → 0⁺` limit, and the limit is differentiable at `(P, P)` jointly in `p'`,
+`p`. It gives the vertex function `A` required by
+`SetECtNumLink.tendsto_pauliAtCanonical_linkProj`
 (`SmoothVertex.exists_linkDiff`), hence the soft Pauli limit `e⁻¹ * linkProj m A`
 (`SmoothVertex.exists_tendsto_pauli`).
 
