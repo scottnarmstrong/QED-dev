@@ -83,6 +83,20 @@ noncomputable def p1Coef (h D k : ℝ) : List ℕ → ℝ
   | [1, 3] | [3, 1] | [1, 7] | [7, 1] | [7, 6] | [2, 2] => 1
   | _ => -1
 
+/-- **Regrouping.** The two terms with `v₁` and the pole `δ` as in `i1J3GroupRest`; only the first
+term on the right has the pole. -/
+theorem p1_regroup {y : Fin 8 → ℝ} (hα : i1J3Alpha y ≠ 0) (hβ : i1J3Beta y ≠ 0)
+    (hδ : i1J3Alpha y - i1J3Beta y ≠ 0) (h9 : i1J3Ratio y 9 ≠ 0) (h10 : i1J3Ratio y 10 ≠ 0)
+    (h11 : i1J3Ratio y 11 ≠ 0) : y 2 / (2 * (i1J3Alpha y - i1J3Beta y)) *
+      (i1J3T y 9 10 1 / i1J3Beta y ^ 2 + i1J3T y 11 9 1 / i1J3Alpha y ^ 2) =
+    y 2 / (2 * (i1J3Alpha y - i1J3Beta y)) * (i1J3T y 11 10 1 / i1J3Beta y ^ 2) -
+      y 2 * (i1J3Alpha y + i1J3Beta y) / (2 * (i1J3Alpha y * i1J3Beta y) ^ 2) * i1J3T y 11 9 1 := by
+  have e : i1J3T y 11 10 1 = i1J3T y 9 10 1 + i1J3T y 11 9 1 := by
+    simp only [i1J3T, log_div h10 h11, log_div h10 h9, log_div h9 h11]; ring
+  rw [e]
+  field_simp
+  ring
+
 variable {h D k u : ℝ}
 
 theorem p1_fib (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hD : D ≠ 0)
