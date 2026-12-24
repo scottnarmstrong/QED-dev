@@ -76,7 +76,8 @@ theorem h2W_exp_le {η : ℝ} (hη : 0 ≤ η) (s : ℝ) : exp (η * |s|) ≤ h2
 theorem h2W_integrable {η : ℝ} (hη : 0 < η) :
     Integrable (fun x => h2W x ^ (-η)) dlogMeasure := by
   refine integrable_dlog_iff.2 ((integrable_exp_neg_mul_abs hη).mono'
-    ((h2W_measurable.comp measurable_exp).pow_const _).aestronglyMeasurable (.of_forall fun s => ?_))
+    ((h2W_measurable.comp measurable_exp).pow_const _).aestronglyMeasurable
+      (.of_forall fun s => ?_))
   rw [Real.norm_of_nonneg (rpow_nonneg (h2W_pos (exp_pos s)).le _)]
   exact h2W_neg_exp hη.le s
 
@@ -239,8 +240,8 @@ theorem h2Flat_raw {w : ℝ → ℝ → ℝ} {φ w₀ w₁ G : ℝ → ℝ} {η 
 
 /-- Limits in `y` at `0` and `∞`, at a power rate, uniformly in `x` up to small powers. -/
 def H2Edge (f : ℝ → ℝ → ℝ) : Prop := Measurable (Function.uncurry f) ∧ ∃ f₀ f₁ : ℝ → ℝ,
-  (Measurable f₀ ∧ H2Temp f₀) ∧ (Measurable f₁ ∧ H2Temp f₁) ∧ ∀ δ : ℝ, 0 < δ → ∃ η : ℝ, 0 < η ∧ ∃ C : ℝ, 0 ≤ C ∧
-    ∀ x > 0, ∀ y > 0,
+  (Measurable f₀ ∧ H2Temp f₀) ∧ (Measurable f₁ ∧ H2Temp f₁) ∧ ∀ δ : ℝ, 0 < δ →
+    ∃ η : ℝ, 0 < η ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ x > 0, ∀ y > 0,
       |f x y - if y < 1 then f₀ x else f₁ x| ≤ C * h2W x ^ δ * h2W y ^ (-η)
 
 theorem H2Edge.of_fst {a : ℝ → ℝ} (hm : Measurable a) (ha : H2Temp a) : H2Edge fun x _ => a x :=

@@ -84,7 +84,8 @@ def H2Low (B : ℝ → ℝ) : Prop := (∀ x > 0, 0 < B x) ∧ H2Pol fun x => (B
 
 theorem h2Low_quad {B : ℝ → ℝ} {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
     (h0 : 0 < a + b + c) (h : ∀ x, B x = a + b * x + c * (x * x)) : H2Low B := by
-  have hm : Measurable B := by rw [show B = fun x => a + b * x + c * (x * x) from funext h]; fun_prop
+  have hm : Measurable B := by
+    rw [show B = fun x => a + b * x + c * (x * x) from funext h]; fun_prop
   have key (x : ℝ) (hx : 0 < x) : a + b + c ≤ B x * h2W x ^ 2 := by
     have h1 := one_le_h2W hx
     have h2 : 1 ≤ x * h2W x := by unfold h2W; rw [mul_add, mul_inv_cancel₀ hx.ne']; nlinarith
@@ -138,7 +139,8 @@ private theorem ratio_aux {a₀ a₁ a₂ b₀ b₁ b₂ y : ℝ} (h0 : 0 < b₀
     (hy : 0 < y) (hy1 : y ≤ 1) :
     |(a₀ + a₁ * y + a₂ * y ^ 2) / (b₀ + b₁ * y + b₂ * y ^ 2) - a₀ * b₀⁻¹| ≤
       ((|a₁| + |a₂|) * b₀⁻¹ + |a₀| * (b₁ + b₂) * (b₀⁻¹ * b₀⁻¹)) * y := by
-  have hd : b₀ ≤ b₀ + b₁ * y + b₂ * y ^ 2 := by nlinarith [mul_nonneg h1 hy.le, mul_nonneg h2 (sq_nonneg y)]
+  have hd : b₀ ≤ b₀ + b₁ * y + b₂ * y ^ 2 := by
+    nlinarith [mul_nonneg h1 hy.le, mul_nonneg h2 (sq_nonneg y)]
   have hd0 := h0.trans_le hd
   have e : (a₀ + a₁ * y + a₂ * y ^ 2) / (b₀ + b₁ * y + b₂ * y ^ 2) - a₀ * b₀⁻¹ =
       ((a₁ + a₂ * y) - a₀ * (b₁ + b₂ * y) * b₀⁻¹) * y / (b₀ + b₁ * y + b₂ * y ^ 2) := by
@@ -162,7 +164,8 @@ theorem h2Lim_ratio {A₀ A₁ A₂ B₀ B₁ B₂ : ℝ → ℝ} (a0 : H2Pol A�
     (b0 : H2Pol B₀) (b1 : H2Pol B₁) (b2 : H2Pol B₂) (l0 : H2Low B₀) (l1 : ∀ x > 0, 0 ≤ B₁ x)
     (l2 : H2Low B₂) :
     H2Lim fun x y => (A₀ x + A₁ x * y + A₂ x * y ^ 2) / (B₀ x + B₁ x * y + B₂ x * y ^ 2) := by
-  have hE := (((a1.abs.add a2.abs).mul l0.2).add ((a0.abs.mul (b1.add b2)).mul (l0.2.mul l0.2))).abs.add
+  have hE :=
+    (((a1.abs.add a2.abs).mul l0.2).add ((a0.abs.mul (b1.add b2)).mul (l0.2.mul l0.2))).abs.add
     (((a1.abs.add a0.abs).mul l2.2).add ((a2.abs.mul (b1.add b0)).mul (l2.2.mul l2.2))).abs
   refine H2Lim.of_bounds ?_ (a0.mul l0.2) (a2.mul l2.2) hE (fun x hx y hy hy1 => ?_)
     fun x hx y hy => ?_
@@ -283,7 +286,8 @@ theorem H2Lim.comp {r : ℝ → ℝ → ℝ} {g : ℝ → ℝ} (hr : H2Lim r) (h
         ← rpow_mul w0.le, ← rpow_natCast, ← rpow_mul w0.le, inv_rpow v0.le, ← rpow_neg v0.le,
         ← mul_assoc, mul_rpow (by positivity) (by positivity),
         mul_rpow (x := K) hK (by positivity),
-        mul_rpow (x := C ^ (1 / 2 : ℝ) * h2W x ^ ((n : ℝ) * (1 / 2))) (by positivity) (by positivity),
+        mul_rpow (x := C ^ (1 / 2 : ℝ) * h2W x ^ ((n : ℝ) * (1 / 2))) (by positivity)
+          (by positivity),
         mul_rpow (x := C ^ (1 / 2 : ℝ)) (by positivity) (by positivity), ← rpow_mul w0.le,
         ← rpow_mul v0.le,
         show (n : ℝ) * (1 / 2) * θ = n * θ / 2 by ring,
@@ -341,7 +345,8 @@ theorem h2Fun_log : H2Fun fun z => log (1 + |z|) := by
     have h1 : (1 + |z|) / (1 + |w|) ≤ (1 + s) ^ 2 := by
       rw [div_le_iff₀ hw]
       have := abs_sub_abs_le_abs_sub z w
-      nlinarith [abs_nonneg w, mul_nonneg hs0 (abs_nonneg w), mul_nonneg (sq_nonneg s) (abs_nonneg w)]
+      nlinarith [abs_nonneg w, mul_nonneg hs0 (abs_nonneg w),
+        mul_nonneg (sq_nonneg s) (abs_nonneg w)]
     calc _ ≤ log ((1 + s) ^ 2) := log_le_log (by positivity) h1
       _ = 2 * log (1 + s) := by rw [log_pow]; norm_num
       _ ≤ 2 * s := by
@@ -608,7 +613,8 @@ theorem h2_removable {Δ : ℝ → ℝ → ℝ} {Δ₁ b E : ℝ → ℝ} {c K :
       field_simp
   refine H2Lim.exp_of_bdd (K := K) (H2Lim.of_bounds hm (r₀ := fun _ => 0) (r₁ := Δ₁)
     (E := fun x => K * c⁻¹ + (1 + K) * |E x|) (.const 0) ⟨h1, 0, K, hK0, fun x hx => by
-      simpa using hK x hx⟩ ((H2Pol.const _).add ((H2Pol.const _).mul hE.abs)) (fun x hx y hy _ => ?_)
+      simpa using hK x hx⟩ ((H2Pol.const _).add ((H2Pol.const _).mul hE.abs))
+      (fun x hx y hy _ => ?_)
       fun x hx y hy => ?_) (fun _ _ _ _ => rfl) fun x hx y hy => ?_
   · rw [sub_zero]
     refine (key x hx y hy).trans ?_
