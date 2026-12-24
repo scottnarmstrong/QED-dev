@@ -41,9 +41,10 @@ remaining Gaussian mean of `D₀ ^ i D₃ ^ j` is `fhMom`, with `r = 1 / (α₀ 
 * `D` stands for `D - BD`, that is `T_D` of `(1 - T_B) N`. It is the lift of the soft label
   `D₃⁻³ D₄⁻¹` with exact denominators, times a polynomial of the hard block `B` (`fhNumD`).
 * `CD` is `T_C` of this term as it stands, and not the product of the leading coefficients.
-* `AD` stands for `AD - ABD`: `T_D` of the on-shell row of `A`. It is the soft row label, `D₃⁻³` times
-  `D₄⁻¹` with the block `A` on shell (`fhNumAD`). The sharp part of `A` contains `exp (-α₁)` and takes no soft
-  letter. `CAD` is `T_C` of it and equals it, so the pair cancels (`SetEF3hSharpLift`).
+* `AD` stands for `AD - ABD`: `T_D` of the on-shell row of `A`. It is the soft row label, `D₃⁻³`
+  times `D₄⁻¹` with the block `A` on shell (`fhNumAD`). The sharp part of `A` contains `exp (-α₁)`
+  and takes no soft letter. `CAD` is `T_C` of it and equals it, so the pair cancels
+  (`SetEF3hSharpLift`).
 * `E`, `CE`, `BE`, `CBE` are the images of `D`, `CD`, `AD`, `CAD` under the exchange of the blocks.
 
 `fhSharp d` is the signed sum. This file contains only definitions. The tables and, at `d ≠ 4`,
