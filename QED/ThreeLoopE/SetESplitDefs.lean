@@ -46,14 +46,14 @@ def pow (P : CPoly) : ℕ → CPoly
 def prod (ps : List CPoly) : CPoly := ps.foldr mul one
 
 /-- A monomial at the polynomials `s` (and at `0` for the variables beyond the list). -/
-def monoSubst : List CPoly → Mono → CPoly
+def monoSubstL : List CPoly → Mono → CPoly
   | _, [] => one
-  | [], e :: m => bif e == 0 then monoSubst [] m else []
-  | q :: s, e :: m => bif e == 0 then monoSubst s m else mul (pow q e) (monoSubst s m)
+  | [], e :: m => bif e == 0 then monoSubstL [] m else []
+  | q :: s, e :: m => bif e == 0 then monoSubstL s m else mul (pow q e) (monoSubstL s m)
 
 /-- A polynomial at the polynomials `s`. -/
-def subst (s : List CPoly) (P : CPoly) : CPoly :=
-  sum (P.map fun t => smul t.2 (monoSubst s t.1))
+def substL (s : List CPoly) (P : CPoly) : CPoly :=
+  sum (P.map fun t => smul t.2 (monoSubstL s t.1))
 
 /-- Equality of polynomials. -/
 def eqv (P Q : CPoly) : Bool := allZero (sub (norm P) (norm Q))
@@ -62,7 +62,7 @@ def eqv (P Q : CPoly) : Bool := allZero (sub (norm P) (norm Q))
 def rawMul (P Q : CPoly) : CPoly := P.flatMap fun t => mulT t Q
 
 /-- Substitution without collection of equal monomials. -/
-def rawSubst (s : List CPoly) (P : CPoly) : CPoly := P.flatMap fun t => smul t.2 (monoSubst s t.1)
+def rawSubst (s : List CPoly) (P : CPoly) : CPoly := P.flatMap fun t => smul t.2 (monoSubstL s t.1)
 
 /-- The number with the digits `m` in base `64`. -/
 def code : Mono → ℕ
@@ -183,8 +183,8 @@ def exOK (D : ThmR.Data) (X : ThmR.Term) : Bool :=
 /-- The atoms of the data: the numerators and the denominators. -/
 def repsOK (D : ThmR.Data) (X : ThmR.Term) : Bool :=
   X.num.all (fun m => m.2.all fun q => C.reps.any (·.1 == q.1)) && C.reps.all fun r =>
-    eqv (subst (symNum C.N C.fs) r.2) (up (D.at r.1).1) &&
-      r.2.all fun t => eqv (monoSubst (symDen C.N C.fs) t.1) (up (D.p (D.at r.1).2))
+    eqv (substL (symNum C.N C.fs) r.2) (up (D.at r.1).1) &&
+      r.2.all fun t => eqv (monoSubstL (symDen C.N C.fs) t.1) (up (D.p (D.at r.1).2))
 
 /-- The numerator of the term, with the powers of the parameters, in the symbols. -/
 def numL (D : ThmR.Data) (X : ThmR.Term) : CPoly :=

@@ -262,11 +262,11 @@ theorem eval_rep {D : ThmR.Data} {X : ThmR.Term} (hr : C.repsOK D X = true) (h :
   rw [Bool.and_eq_true] at h2
   obtain ⟨hn, hd⟩ := h2
   have hn := eval_of_eqv hn (vcons h α)
-  rw [eval_up, eval_subst, e1] at hn
+  rw [eval_up, eval_substL, e1] at hn
   rw [e, ← hn, eval_eq_sum, eval_eq_sum, div_eq_mul_inv, ← List.sum_map_mul_right]
   refine congrArg _ (List.map_congr_left fun t ht => ?_)
   have hd := eval_of_eqv (List.all_eq_true.1 hd t ht) (vcons h α)
-  rw [eval_up, eval_monoSubst, e1] at hd
+  rw [eval_up, eval_monoSubstL, e1] at hd
   rw [← hd, show symVal C.N C.fs h α = fun i => ((symNum C.N C.fs).getD i []).eval (vcons h α) /
     ((symDen C.N C.fs).getD i []).eval (vcons h α) from rfl, Mono.eval_div]
   ring
