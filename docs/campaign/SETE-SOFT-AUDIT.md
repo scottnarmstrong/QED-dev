@@ -172,3 +172,32 @@ Not covered: Lean itself was not run (hand transcription); f3h (he6-f3hdef 9c14e
 - Constant: prod Gamma = Gamma(4)Gamma(2)Gamma(2) = 6 [H]; neither density contains 1/6. setEConst(4) = 1/3072 in Lean, so 1/18432. The value of setEConst itself was not checked.
 By hand: all formulas of SetEF3hSharpDefs were transcribed to Python; all tables (f3hTarget, f3hScalelessCompletion, fhTabN, fhTabA, fhTabAB) were parsed from the commit. Lean not run.
 Reference dependence: the subtraction terms are compared with hs.py only; its insertions come from the trace (objs.numer), its T_C rule (orders <= 2) is the same rule as Lean's, so that rule is not independently tested here.
+
+## Review of PROOF-SOFT-v5.md (7c45353) and FIN.md (e8a345b)
+### 1. PROOF-SOFT-v5
+- (a) Lemma P1: CORRECT for P, PA, PB, Q, QA in b, e, g, complex d with 3 < Re d < 5. Words, position of mu, K gamma_nu, one-loop density and rate a^{-(d-1)/2} rechecked [H]; numerics p1.py (d = 3.6, 4, 4.37; real d only).
+  Gap (low, wording): the statement covers b, e, g only. v5 dropped the general form of v4, so the outer photon of P, Q in f3a, c, d, f has no lemma ("no soft face" speaks of the letters).
+  The same proof applies: same position of the block. [C, p1acdf.py, d = 4.37] ratio 1 to 12 digits for a P, Q, PA; c P, Q; d P, Q, PA; f P, Q. Add these families to the statement.
+- (b) Renaming: use is CORRECT. w_eta has the cut a_i > eta and e^{-lambda^2 a}; every term is absolutely integrable (Lemma R_eta 1), so each moved term may be renamed. Reversal 0 1 1 2 0 2 -> 0 1 0 2 2 1 with (2,0,1)->(0,1,2) and the blocks agree [H].
+  2b + h = k2V1 - k1V2 [H]. Only for photon-symmetric weights: at (d,0,inf) with unequal regulator powers the exponents must be permuted as well; one sentence is missing.
+- (c) f3j, photon 2 in PA: CORRECT, order 1 [H]. The remark names X = {1}, {0,1} only. For {2} and {0,2}: the row factorises from the photon-0 factor, C on photon 0 makes that O(a0^{-(d-1)/2}), so the product is integrable. Add this.
+- (d) Consequence: CORRECT, three kinds separated properly, 16 terms correct with {D,A} defined as the row label.
+- (e) P0' step 2/3: correct for a_s >= eta. Step 4(i) lists only f3i, f3j as families with a letter for s'; b {B} (letter E), e {A} (letter E), h (letter C) belong there too (forests BE, AE exist). Wording only.
+  Marked-word wording in sections 1, 5, 6, 8, 9 consistent; nothing else found broken. Leftover "canonical", H3-v2, GAP-v2 only in the history sections 15, 16.
+### 2. FIN.md
+- The copy ends before the three-loop sum: neither 2.8112 +- 0.0148 nor the table of ten values is in it. The verdict below is on the procedure and on the number as quoted by the coordinator.
+- Procedure: SOUND. Rule, target error and definitions precede the sum. Later changes (sigma enlarged, new runs for c, e, i) were made after seeing family values and passes, but before a sum, and are disclosed. They were triggered by scatter, not by distance from the target.
+  Deviation 0.0085 = 0.6 sigma; with the smaller shift error 0.0092 still 0.9 sigma. So the enlargement does not make the PASS. The Tp_c miss is explained by an independent quadrature and recorded.
+  Blinding is weak: single-family values had been read before.
+- Normalisation 1/64 = 48/3072: consistent.
+- Cannot detect: (i) an error of c or of the ten integrals below about 0.03-0.045 (2-3 units of a3); e.g. a slip of 1/2 in j1 times a2* is 0.043; (ii) errors that cancel between families; (iii) a change of definition made in both c and the letters (harmless for a consistent scheme);
+  (iv) errors in the Lean densities other than f3c, f3j (natural, not lifted densities were integrated; rows of b, e, g, h compared at fixed photons); (v) majorants/absolute integrability; (vi) anything at d != 4, the point (d,0,inf), the photon-mass limits.
+- Independent reproduction [C, fin/gen.py, fin/integ.cpp]: own traces (Chisholm), own F2 projector (Barbieri-Remiddi, Delta by completing the square), own forests, tropical-sector Monte Carlo in double precision. No table or code of the project. Sign and factor (-1)^n/3 from the one-loop F.
+  units a3 = 64 fin f:   one loop 2.0002(4) [2];   f2a 1.4982 +- 0.0033 [1.4933];
+  f3c -121.561 +- 0.068 (second run, other sampling and cutoff: -121.61 +- 0.12); FIN M2: -121.490 +- 0.066. AGREES (0.06 percent).
+  f3d 76.27 +- 0.33, f3f 76.28 +- 0.23 (mirror pair agrees). FIN shows only its early test values 79.9 +- 2.1, 72.8 +- 1.1, 80.0 +- 4.0; compare with run M.
+  Disclosure: I had read their f3c value before running; nothing was adjusted to it. An early version of my generator (derivative as S gamma S) failed the one-loop test and was replaced before any three-loop comparison was kept.
+  Not reproduced: self-energy blocks, on-shell rows, sharp-mass P, all soft letters (families b, e, g, h, i, j), and f3a.
+- Lesson of that failure: in the form with an extra propagator the F2 integrand is only conditionally convergent on the soft side after the scale integral, and gives a wrong finite value (one loop: 0 instead of 2). FIN's one- and two-loop tests exclude this for its densities.
+
+Added by the orchestrator: the final values in FIN.md (section 3, errors by its rule) are f3c -121.490 +- 0.115, f3d 76.104 +- 0.162, f3f 76.164 +- 0.164. All three agree with the values above.
