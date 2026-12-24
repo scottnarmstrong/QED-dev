@@ -7,10 +7,13 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 | `H3-v3.md` | **current**: what each of the ten families must supply (O1 to O12), with status; section 8 lists the changes. Not yet reviewed |
 | `H3-v2.md` | reviewed; superseded by version 3 |
 | `CTDR.md` | the counterterm share in dimensional regularisation equals `setEBridgeCt`, derived independently (`cited/plans/schemeB/ctdr`). Not yet reviewed |
-| `ASSEMBLY-GAP-v2.md` | **current**: the cross statement that is to replace `hresM` and `hresD`, the counterterm share, and the open obligations. Not yet reviewed |
+| `ASSEMBLY-GAP-v3.md` | **current**: the cross statement, the counterterm share, product DR, and the obligations; section 8 lists the changes |
+| `ASSEMBLY-GAP-v2.md` | reviewed; superseded by version 3 |
 | `ASSEMBLY-GAP.md` | first version, reviewed; superseded by version 2 |
 | `PROOF-SOFT-v4.md` | **current** proof that the soft terms cancel; section 16 lists the changes. The new parts are not yet reviewed |
-| `DR1.md` | no pole at delta = 0 for d different from 4: check of the mixed-face lemma, and the exact fans of all ten families (`cited/plans/schemeB/dr1`) |
+| `DR1-v2.md` | **current**: no pole at delta = 0 for d different from 4, now with the overall UV ray |
+| `O12.md` | checks K1 and K3 on the two-loop graph f2a: both pass at two values of d |
+| `DR1.md` | reviewed; superseded by version 2 |
 | `PROOF-SOFT-v3.md` | reviewed; superseded by version 4 (its damping rule differed from D-70) |
 | `H3.md` | first version of the family statement, superseded by `H3-v2.md` |
 | `PROOF-SOFT-v2.md` | written proof that the soft terms cancel (E = 0), at fixed photon parameters, under (H1) to (H3) stated there. Two independent audits (2026-12-24): right for its densities, with repairs and gaps in the text; superseded by version 3. The files it cites are in `cited/` |
