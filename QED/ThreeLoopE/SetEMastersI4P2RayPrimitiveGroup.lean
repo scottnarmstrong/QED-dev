@@ -49,9 +49,49 @@ theorem I4P2RayTree.value_leaf (c : ℤ) (m : ℕ) (u : List I4RayLetter) (x : �
 
 namespace I4P2RayGroup
 
+/-- Position of a root. -/
+def rootCode : I4OuterRoot → ℕ
+  | .zero => 1
+  | .left => 2
+  | .right => 3
+  | .one => 4
+  | .prod => 5
+
+/-- Position of an outer part. -/
+def partCode : I4P2RayPart → ℕ
+  | .one => 6
+  | .lin => 7
+  | .pole e => rootCode e
+
+/-- Equality of words by positions. -/
+def sameWord : List I4OuterRoot → List I4OuterRoot → Bool
+  | [], [] => true
+  | a :: u, b :: v => bif Nat.beq (rootCode a) (rootCode b) then sameWord u v else false
+  | _, _ => false
+
 /-- Equality of outer part, word and weight. -/
 def same (g h : I4P2RayGroup) : Bool :=
-  Nat.beq g.weight h.weight && (decide (g.word = h.word) && decide (g.part = h.part))
+  bif Nat.beq (partCode g.part) (partCode h.part) then
+    bif sameWord g.word h.word then Nat.beq g.weight h.weight else false
+  else false
+
+private theorem eq_of_rootCode {a b : I4OuterRoot} (h : Nat.beq (rootCode a) (rootCode b) = true) :
+    a = b := by
+  revert h
+  cases a <;> cases b <;> decide
+
+private theorem eq_of_partCode {a b : I4P2RayPart} (h : Nat.beq (partCode a) (partCode b) = true) :
+    a = b := by
+  revert h
+  rcases a with _ | _ | (_ | _ | _ | _ | _) <;> rcases b with _ | _ | (_ | _ | _ | _ | _) <;> decide
+
+private theorem eq_of_sameWord : ∀ {u v : List I4OuterRoot}, sameWord u v = true → u = v
+  | [], [], _ => rfl
+  | [], _ :: _, h => by simp [sameWord] at h
+  | _ :: _, [], h => by simp [sameWord] at h
+  | a :: u, b :: v, h => by
+    simp only [sameWord, Bool.cond_false_right, Bool.and_eq_true] at h
+    rw [eq_of_rootCode h.1, eq_of_sameWord h.2]
 
 /-- Insert a group, adding coefficients of equal keys. -/
 def insert (g : I4P2RayGroup) : List I4P2RayGroup → List I4P2RayGroup
@@ -77,8 +117,10 @@ theorem pair_insert (z x : ℝ) (Φ : I4P2RayPart → List I4OuterRoot → ℝ) 
       rw [ih]
       ring
     · simp only [Bool.cond_true]
-      simp only [same, Bool.and_eq_true, decide_eq_true_eq, Nat.beq_eq] at hs
-      obtain ⟨h₁, h₂, h₃⟩ := hs
+      simp only [same, Bool.cond_false_right, Bool.and_eq_true] at hs
+      have h₁ := Nat.eq_of_beq_eq_true hs.2.2
+      have h₂ := eq_of_sameWord hs.2.1
+      have h₃ := eq_of_partCode hs.1
       simp only [pair, List.map_cons, List.sum_cons, I4P2RayPoly.value_add, ← h₁, ← h₂, ← h₃]
       ring
 
