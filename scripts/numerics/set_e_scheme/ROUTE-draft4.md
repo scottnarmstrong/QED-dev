@@ -1,4 +1,4 @@
-> **Draft 4 of 2026-12-24 by worker `scheme`, with the repairs of the independent audit. Section 6b is not audited. Not a ruling and not a Lean result.**
+> **Draft 4, second version, 2026-12-24, by worker `scheme`, with the repairs of the independent audit. Definitions D1 to D6 are in section 6a. Section 6b is not audited. Not a ruling and not a Lean result.**
 > Paths and script names without a file here refer to local work directories of the he6 session.
 
 # Scheme comparison for set (e): the large-Λ part
@@ -239,6 +239,21 @@ insertion. The ratio a does not see Z. The claim "bare = bare + O(1/Λ)" is ther
 
 **Values**
 
+*Definition of the two-loop residual.* `res := a₂ − I(f2a) − I(f2b)`, units x² with x = α/4π per loop, F_{2,1} = 2, no closed fermion loop. a₂ = −31 + 20π²/3 − 8π²ln2 + 12ζ(3) = −5.506662199. I is the subtracted
+integral at d = 4, λ = 0, Λ = ∞. Equivalently res = Σ_{S≠∅}(−1)^{|S|+1}T̂_S + m₁F2m − F_{1,1}F_{2,1}, with the **full on-shell** m₁, F2m = −F′ (→ −4), in either scheme. f2a has the letters P, Q; f2b has A, D.
+*Undamped* soft term D: (1/2)⟨D₃⟩ times the leading coefficient. *Damped*: the original one, with the extra factor (U_lead/U)⁴.
+
+| res | damping of P, Q and of A's graph and contact part | mass part of A | soft term D | I(f2a) | I(f2b) |
+|---|---|---|---|---|---|
+| −67/3 | e^{−Φ} | leading part only ("K mass"), e^{−Φ} | damped | 7.826671134 | 9 |
+| −127/3 | e^{−Φ} | leading part only, e^{−Φ} | undamped | 7.826671134 | 29 |
+| −15 | sharp, e^{−a} | leading part only, e^{−a} ("sharp mass") | undamped | 1.493337801 | 8 |
+| −10 | sharp | **row M**: (M/2)[u f_d + ρ_d]e^{−Vx²}, with u N s_d e^{−a} | undamped | 1.493337801 | 3 |
+| −9 | sharp | **true insertion**, (D2) of section 6a | undamped | 1.493337801 | 2 |
+
+*Source of the entries.* The residuals: next table. I(f2b) = 29 and 8 are computed directly (`e_f3j.py`). 2 = 8 − (3/2)·4 and, independently, 131/9 − 1 − (4/3)(26/3). The value 3 = 2 + (1/3)(3/2)·2, and 9 and I(f2a), follow from the residuals and a₂.
+With sharp damping I(f2b) does not depend on the lift of f2b (8 with ν = (1,1,3,2) and with (1,1,3,3)). **With e^{−Φ} it does**: 29 against 34.6667. So a comparison with e^{−Φ} must also state the lift; the table uses the native one.
+
 | check | result | mark |
 |---|---|---|
 | two-loop residual, undamped soft term, study's damping e^{−Vx²}, DR | a rational function of ε, regular, value **−127/3** at ε = 0 | [X] |
@@ -246,7 +261,7 @@ insertion. The ratio a does not see Z. The claim "bare = bare + O(1/Λ)" is ther
 | damped minus undamped soft faces, both schemes | exactly +20, so the original residual is **−67/3** | [X] |
 | sharp damping, sharp mass, both schemes | **−15** | [X] |
 | sharp damping, true mass insertion on shell | **−9** = −15 + (3/2)·4 | [P] |
-| sharp damping, study's lifted on-shell row M | **−10** = −15 + (3/2)(10/3); found by schemeB. M is 2·(mass insertion) − (2/3)·(graph), not the pure insertion | [P] |
+| sharp damping, study's lifted on-shell row M (contact part sharp) | **−10** = −15 + (3/2)(10/3); found by schemeB. M is 2·(mass insertion) − (2/3)·(graph), not the pure insertion | [P] |
 | Theorem A for the one-loop numbers of a₂ (`thmA_twoloop_check.py`): E = y₁∂_hF_{2,1} − R_{1,1}F_{2,1} at λ = 0.5 | DR 2.0421128385234602921262…; model differs by −9.6e−5, −2.0e−10, −4.0e−22 at Λ = 10³, 10⁶, 10¹² | [N] |
 | two-loop mass shift y₂ with the one-loop mass on shell, DR | both poles cancel; −14.05853560044257721549…, fitted by (39 − 37π² − 72ζ(3) + 48π² ln 2)/6 | [N], with m₂ from [S] |
 | the same number by quadrature at d = 4 without regulator (`mu2_quad.py`, `work/qc.py`) | −(20.174007 − 6.115474) = −14.058533 | [N], 6 digits |
@@ -320,18 +335,46 @@ not prove `hresM`, and using (HE₆) for that would be circular.
 
 ## 6a. The defect E with the true mass insertion
 
-Take the sharp damping in every UV block. For a one-loop self-energy block A with photon a and leading part (M/2)f_d + N s_d define
+### Definitions (exact; used by the proof and for margin runs)
 
-    T_A := [(M/2) f_d + N s_d] V^{-1} e^{−a}  +  Ins · { [f_d V^{-1} + ρ_d] e^{−Vx²} − f_d V^{-1} e^{−a} },     ρ_d = x(2−x)(2+(d−2)x),
+Notation for a one-loop self-energy block A with photon a_A and electron α: V = a_A + α, x = α/V. The leading part of the density along A, common weight removed, is u(c₀ + c₁x) with u = 1/V. Write
 
-up to the common weight. The first term is the whole sharp leading part. The bracket is the density of −y₁ (integral 3/2 at d = 4): the on-shell mass minus the sharp value of the
-**insertion** coefficient Q♯ − W♯ (not Q♯). *No contact term* means ∫s_d = 0 at fixed a; this holds for every d with s_d = (d+2)x − 4.
+    c₀ + c₁x = (M/2) f_d + N s_d,    f_d = 2 + (d²−4)x/2,    s_d = (d+2)x − 4,
+    M = ((d+2)c₀ + 4c₁)/((d+2)(d−1)),    N = (M − c₀)/4,    ρ_d = x(2−x)(2+(d−2)x).
 
-*Nested term of f3j.* **T_{PA} := T_A applied to T_P N**: first the leading part of the reduced outer block, then T_A with its on-shell density kept whole. The opposite reading, the
-leading part along P of the on-shell density, would drop e^{−Vx²} and ρ_d and leave the divergent defect Q♯₁y₁F′ (audit, item 1). In f3b, f3e, f3g the mass row of A is subleading along the vertex block P, and
-in f3h the blocks are disjoint, so there the order does not matter.
+**(D1) Insertion.** G is the density of the reduced graph (A contracted to a point on its line), **in the parent lift**, that is with the same powers of the remaining lines as in the family. For f3j this is f2b on
+the lines 0, 1, 3, 4 with ν = (1, 1, 3, 3), not its native (1, 1, 3, 2). Then
 
-Write K_f for the resulting UV-subtracted family f (no soft letters), and I_f for the interior integral. By definition J₃ is the x³ coefficient of K₂/S.
+    c = (d−2)²/(4(d−1)),    **Ins := M/2 + c G = ( M + (d−2)²/(2(d−1)) · G ) / 2.**
+
+**(D2) The operation T_A.** Sharp leading part, plus (on-shell mass density minus its leading part times e^{−a_A}) times Ins:
+
+    T_A = u[(M/2)f_d + N s_d] e^{−a_A} + Ins·{ [u f_d + ρ_d] e^{−Vx²} − u f_d e^{−a_A} }
+        = **Ins·[u f_d + ρ_d] e^{−Vx²}  +  u[N s_d − c G f_d] e^{−a_A}.**
+
+The second line shows that the mass part is exactly (on-shell density) × Ins. The rest is the sharp graph part, with integral −W♯G. "Mass part" always means the coefficient of Ins in the basis (G, Ins);
+its sharp value is Q♯ − W♯, not Q♯. The bracket { } is the density of −y₁, with integral 3/2 at d = 4.
+
+**(D3) Vertex blocks and two-loop self-energy blocks.** T_γ is the leading part times e^{−Σ_{photons of γ} a_i}. The two-loop blocks P of f3i, f3j keep the sharp mass; the on-shell value enters through y₂.
+
+**(D4) Nested blocks.** For P ⊃ A: **T_{PA} := T_A(T_P N)**, with M, N, G formed from T_P N, and T_P G for the graph. T_A keeps its two pieces, and they have **different exponentials**:
+
+| piece of T_{PA} (f3j: A = {2,5}, P = {1,2,4,5}) | block A | other photon of P | outside P |
+|---|---|---|---|
+| Ins·[u f_d + ρ_d] | e^{−Vx²} | e^{−a₁} | e^{−F/U} of the reduced block {0,3} |
+| u[N s_d − c G f_d] | **e^{−a₂}** | e^{−a₁} | the same |
+
+The opposite order, the leading part along P of the on-shell density, would drop e^{−Vx²} and ρ_d and leave the divergent defect Q♯₁y₁F′ (audit, item 1). In f3b, f3e, f3g the mass row of A is subleading along the
+vertex block P, and in f3h the blocks are disjoint, so there the order does not matter.
+
+**(D5) General rule for exponentials.** A block of the forest partition that lies in no UV element carries e^{−F/U}. Otherwise it carries e^{−(its photons)}, except in the Ins piece of a self-energy block, which is on shell.
+This is the function `options` of `sharp_margins.py`, with 'M' the on-shell choice and 'N' the sharp one.
+
+**(D6) Soft letters.** Undamped, as in the family packets. They act on G as on the family. E.g. T_C of f3j is (1/2)(2z − z² + d/(2T)) times the coefficient of z¹T⁰, with e^{−F/U} on {0,3}.
+
+*What `sharp_margins.py` implements.* Its 'M' row has weight M/2 and its 'N' row is N s_d. That is **row M, not (D2)**. For (D2) replace M/2 by Ins, and N s_d by N s_d − c G f_d. Line 66 has the old shape 3z − 2, which is right only at d = 4.
+
+Use these with the sharp damping in every UV block. Write K_f for the resulting UV-subtracted family f (no soft letters), and I_f for the interior integral. By definition J₃ is the x³ coefficient of K₂/S.
 
 **Proposition E [P, given (I′) and (N)].** For λ > 0, with d = 4, Λ < ∞, or 3 < d < 4, Λ = ∞ (at λ = 0 only as a limit, section 3a):
 1. Σ_f K_f is the x³ coefficient of R₂(x; y₁x). The UV part of the defect vanishes, family by family and not only in the sum.
@@ -437,7 +480,7 @@ same d = 4 integral. This does not use (HE₆). Without the majorants, equality 
 ## 9. Scripts
 
 `two_loop_exact.py`, `damped_exact.py`, `two_loop_sharp.py`, `ward_symbolic.py`, `mu2_check.py`, `mu2_quad.py`, `thmA_twoloop_check.py`,
-`vertex_faces.py`, `integrability_check.py`, `e_f3j.py`, `kappa_f3c.py`, `work/e_checks.py`, `sharp_margins.py` (`LAM=1 FULLM=1` for the rows with λ > 0); outputs in `work/`. `study/` is a copy of `origin/set-e-study-scripts`; the label data are read from the Lean files.
+`vertex_faces.py`, `integrability_check.py`, `e_f3j.py`, `kappa_f3c.py`, `work/e_checks.py`, `work/lift_check.py`, `sharp_margins.py` (`LAM=1 FULLM=1` for the rows with λ > 0); outputs in `work/`. `study/` is a copy of `origin/set-e-study-scripts`; the label data are read from the Lean files.
 
 ## 10. Answers to the audit
 
