@@ -300,13 +300,15 @@ theorem lk_term (hu : 0 < u) (hh : 0 < h) (hD : 0 < D) (hk : 0 < k)
   simp only [ex t ht] at H
   exact H
 
-/-- Partial fractions of the prefactor. -/
-theorem lk_pf (hu : 0 < u) (hh : 0 < h) (hD : 0 < D) (hk : 0 < k)
-    (hd : h * (h + D) - u * (D + k) * k ≠ 0) {t : ℝ} (ht : 0 < t) (hc : t + lkTd u h D k ≠ 0) :
-    lkK (h / (D + k)) ((h + D) / k) u t = (lkPf u h D k 0 * (t + 1)⁻¹ +
-      lkPf u h D k 1 * (t + lkTd u h D k)⁻¹ + -(lkPf u h D k 0 + lkPf u h D k 1) *
-        (t + lkTb h D)⁻¹ + lkPf u h D k 2 * ((t + lkTb h D) ^ 2)⁻¹) *
-          i1J3T (i1UChart (h / (D + k)) ((h + D) / k) t u) 10 8 2 := by
+/-- Partial fractions of the prefactor, for any term `τ` in place of `T(10,8;2)`. -/
+theorem lk_pf (hu : 0 < u) (hh : 0 < h) (hD : D ≠ 0) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k)
+    (hd : h * (h + D) - u * (D + k) * k ≠ 0) {t : ℝ} (ht : 0 < t) (hc : t + lkTd u h D k ≠ 0)
+    (τ : ℝ) : let y := i1UChart (h / (D + k)) ((h + D) / k) t u;
+    -(t * (1 + t) ^ 2 * (y 2 / (2 * (i1J3Alpha y - i1J3Beta y)) * (τ / i1J3Beta y ^ 2))) =
+      (lkPf u h D k 0 * (t + 1)⁻¹ + lkPf u h D k 1 * (t + lkTd u h D k)⁻¹ + -(lkPf u h D k 0 +
+        lkPf u h D k 1) * (t + lkTb h D)⁻¹ + lkPf u h D k 2 * ((t + lkTb h D) ^ 2)⁻¹) * τ := by
+  intro y
+  have n1 : (t + 1) * h + D ≠ 0 := by rw [add_mul, one_mul, add_assoc]; positivity
   have e1 : i1J3Beta (i1UChart (h / (D + k)) ((h + D) / k) t u) =
       (t + 1) * (h + (D + k)) * (h * t + h + D) / (k * (D + k)) := by
     simp [i1J3Beta, i1UChart]; field_simp; ring
@@ -318,7 +320,8 @@ theorem lk_pf (hu : 0 < u) (hh : 0 < h) (hD : 0 < D) (hk : 0 < k)
       i1J3Beta (i1UChart (h / (D + k)) ((h + D) / k) t u) = -(t + 1) * Δ / (k * (D + k)) := by
     rw [e1, hΔ]; simp [i1J3Alpha, i1UChart]; field_simp; ring
   have e4 : i1UChart (h / (D + k)) ((h + D) / k) t u 2 = 1 := by simp [i1UChart]
-  rw [lkK, e3, e1, e2, e4, inv_div]
+  simp only [y]
+  rw [e3, e1, e2, e4, inv_div]
   clear_value Δ
   simp only [lkPf, lkKap, lkTb]
   field_simp
@@ -424,7 +427,8 @@ theorem lk_principalValue (hs : 0 < s) (hg : 0 < g) (hu : 0 < u)
     exact congrArg List.sum (List.map_congr_left fun q _ => by ring)
   · have h0 : t + lkTd u (s * g ^ 2) (2 * g + 1) (g ^ 2) ≠ 0 := fun h => hne (by
       rw [← abs_neg, ← eq_neg_of_add_eq_zero_left h, abs_of_pos ht])
-    rw [e1, e2, lk_pf hu hh hD hk hd' ht h0, lk_term hu hh hD hk (fun h => hb (by
+    rw [e1, e2, lkK, lk_pf hu hh hD.ne' (by positivity) (by positivity) hk hd' ht h0,
+      lk_term hu hh hD hk (fun h => hb (by
       rw [hG] at h; linarith)) ht]
     ring
 

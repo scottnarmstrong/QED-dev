@@ -41,8 +41,9 @@ theorem pvWords_of_mem (hd : d ∉ S) (hw : ∀ i ∈ w, i ∈ S) (y : ℝ) :
 
 theorem PvLetters.pvWords_hasDerivAt {U : Set ℝ}
     (h : PvLetters c c' g (fun y => -c d y) (fun y => -c' d y) U S) (h0 : 0 ∈ S) (hd : d ∉ S)
-    (hg : ∀ i ∈ S, ∀ y ∈ U, g d i y = pvGap c c' (fun y => -c d y) (fun y => -c' d y) i y)
-    (hw : PvShape d S w) (hy : y ∈ U) : HasDerivAt (pvWords c d w)
+    (hw : PvShape d S w) (hg : d ∈ w → ∀ i ∈ S, ∀ y ∈ U,
+      g d i y = pvGap c c' (fun y => -c d y) (fun y => -c' d y) i y) (hy : y ∈ U) :
+      HasDerivAt (pvWords c d w)
       (mwordVar (fun i j => g i j y) 0 (pvWords c d · y) w) y := by
   have hJ (w : List ℕ) (hw : ∀ i ∈ w, i ∈ S) : HasDerivAt (fun y => mwordInf (w.map (c · y)))
       (mwordVar (fun i j => g i j y) 0 (fun u => mwordInf (u.map (c · y))) w) y := by
@@ -68,14 +69,15 @@ theorem PvLetters.pvWords_hasDerivAt {U : Set ℝ}
     simp only [neg_neg] at h1
     refine (h1.congr_of_eventuallyEq ((e []).trans (.of_forall fun z => by simp [pvCorr]))
       ).congr_deriv ?_
-    simp [mwordVar, mwordGapSum, hg 0 h0 y hy, pvWords]
+    simp [mwordVar, mwordGapSum, hg (by simp) 0 h0 y hy, pvWords]
   | [i], _, hv =>
     have hi : i ∈ S := hv i (by simp)
     have h1 := (h.pv_one h0 hi hy).sub_const (π ^ 2 / 2)
     simp only [neg_neg] at h1
     refine (h1.congr_of_eventuallyEq ((e [i]).trans (.of_forall fun z => by simp [pvCorr]))
       ).congr_deriv ?_
-    simp [mwordVar, mwordGapSum, hg i hi y hy, e', pvCorr, pvWords_of_mem hd (w := [i]) (by simpa)]
+    simp [mwordVar, mwordGapSum, hg (by simp) i hi y hy, e', pvCorr,
+      pvWords_of_mem hd (w := [i]) (by simpa)]
   | [i, j], _, hv =>
     have hi : i ∈ S := hv i (by simp)
     have hj : j ∈ S := hv j (by simp)
@@ -84,7 +86,7 @@ theorem PvLetters.pvWords_hasDerivAt {U : Set ℝ}
       h2.ne').add (hJ [j] (by simpa)) |>.const_mul (π ^ 2 / 2))
     simp only [neg_neg] at h1
     refine (h1.congr_of_eventuallyEq (e [i, j])).congr_deriv ?_
-    simp [mwordVar, mwordGapSum, hg i hi y hy, e', pvCorr, pvGap,
+    simp [mwordVar, mwordGapSum, hg (by simp) i hi y hy, e', pvCorr, pvGap,
       pvWords_of_mem hd (w := [i, j]) (by simp [hi, hj]), add_comm (-c d y), add_comm (-c' d y)]
     ring
 
@@ -129,5 +131,72 @@ theorem PvPole.pvWords_match (h : PvPole c q b d S) (h0 : 0 ∈ S) (hw : PvShape
     refine ((h.right_two hi hj h0).congr (.of_forall fun ε => ?_)).cast ?_
     · simp [pvCorr]
     · simp [mwordConv, hid, hjd]; ring
+
+/-- Words of the table `T` with the letter `d` at most in front of at most two letters. -/
+def PvOk (T : MwordTable) (d : ℕ) (w : List ℕ) : Prop := (∀ i ∈ w, i < T.lead.length) ∧
+  okWord T (w ++ [0]) = true ∧ d ∉ w.tail ∧ (d ∈ w → w.length ≤ 3)
+
+theorem PvOk.sublist {T : MwordTable} {u : List ℕ} (hw : PvOk T d w) (hu : u.Sublist w) :
+    PvOk T d u := ⟨fun i hi => hw.1 i (hu.subset hi),
+  MwordFamily.okWord_iff.2 ((MwordFamily.okWord_iff.1 hw.2.1).sublist (hu.append_right [0])),
+  fun hi => hw.2.2.1 (hu.tail.subset hi), fun hi => hu.length_le.trans (hw.2.2.2 (hu.subset hi))⟩
+
+/-- **Principal values are the glued fibration** where the letter `d = q / (b - y)` is negative. -/
+theorem pvWords_fib {T : MwordTable} {B s : ℝ} {R Λ : ℕ → ℝ} (hb : 0 < b) (hR0 : R 0 = 0)
+    (hR : ∀ k, 0 < k → 0 < R k ∨ R k = -b) (hT : T.ok = true)
+    (h₀ : MwordFamily T b s c c' (fun k y => (y + R k)⁻¹) Λ) (hq : ∀ y, c d y = q y / (b - y))
+    (hqd : DifferentiableAt ℝ q b) (hq0 : ∀ y ∈ Ico b B, 0 < q y) (hd0 : 0 < d)
+    (hdT : d < T.lead.length)
+    (hpos : ∀ i, 0 < i → i < T.lead.length → i ≠ d → ∀ y ∈ Ico b B, 0 < c i y)
+    (hd : ∀ i < T.lead.length, ∀ y ∈ Ico b B, (i = d → y ≠ b) →
+      HasDerivAt (c i) (c' i y) y) (hc : ∀ i, i < T.lead.length → ContinuousOn (c' i) (Ioo b B))
+    (hg : ∀ p ∈ T.gaps, ∀ y ∈ Ioo b B, (p.2.2.map fun k => (k.2 : ℝ) * (y + R k.1)⁻¹).sum *
+      (c p.1 y - c p.2.1 y) = c' p.1 y - c' p.2.1 y) (hw : PvOk T d w) (hy : y ∈ Ioo b B) :
+    pvWords c d w y = (fib T w.length w).value s Λ fun w => mwordGlue b mword (w.map R) y := by
+  obtain ⟨h, h1⟩ := mwordBehind_glue hb hR0 hR hT h₀ hg
+  have hl : ∀ᶠ y in 𝓝[<] b, y ∈ Ioo 0 b := Ioo_mem_nhdsLT hb
+  have hn (y : ℝ) (hy : y ∈ Ioo b B) : 0 < -c d y :=
+    neg_pos.2 (hq y ▸ div_neg_of_pos_of_neg (hq0 y ⟨hy.1.le, hy.2⟩) (sub_neg.2 hy.1))
+  refine h.fib_eq_of h₀ hb hT (hl.mono fun y hy => (h1 y hy).1) (H := pvWords c d) (P := PvOk T d)
+    (fun w hw => ⟨hw.1, fun u hu => hw.sublist hu⟩) (fun y _ => by simp [pvWords])
+    (fun w hw => ?_) (fun w hw y hy => ?_) _
+    (fun m _ w h2 hw => hl.mono fun y hy => (ite_eq_right fun h => h.2.not_gt
+      (h₀.pos d hd0 hdT y hy)).trans ((h1 y hy).2 m w h2 hw.1 hw.2.1)) w le_rfl hw y hy
+  all_goals
+    have hS : PvShape d (0 :: w.filter (· ≠ d)) w := by
+      match w, hw with
+      | [], _ => exact .inl (by simp)
+      | a :: v, hw =>
+        have hv : ∀ i ∈ v, i ≠ d := fun i hi e => hw.2.2.1 (e ▸ hi)
+        by_cases e : a = d
+        · exact .inr ⟨v, e ▸ rfl, Nat.le_of_lt_succ (hw.2.2.2 (by simp [e])),
+            by simp +contextual [hv]⟩
+        · exact .inl (by simp +contextual [e, hv])
+    have hi (i) (hi : i ∈ 0 :: w.filter (· ≠ d)) : i ∈ w ++ [0] ∧ i ≠ d ∧ i < T.lead.length := by
+      rcases List.mem_cons.1 hi with rfl | hi
+      · exact ⟨by simp, hd0.ne, hd0.trans hdT⟩
+      · have := List.mem_filter.1 hi
+        exact ⟨by simp [this.1], by simpa using this.2, hw.1 i this.1⟩
+  · have hb : b ∈ Ico b B := ⟨le_rfl, hy.1.trans hy.2⟩
+    exact PvPole.pvWords_match ⟨h₀.zero, hq, hqd, hq0 b hb, fun i h h0 => hpos i (Nat.pos_of_ne_zero
+      h0) (hi i h).2.2 (hi i h).2.1 b hb, fun i h => (hd i (hi i h).2.2 b hb fun e =>
+        absurd e (hi i h).2.1).differentiableAt, fun h => (hi d h).2.1 rfl⟩ (by simp) hS
+  · have hp := MwordFamily.okWord_iff.1 hw.2.1
+    have gap (y) (hy : y ∈ Ioo b B) := (hp.imp (h.gapValue_mul hy ·)).forall_of_forall_of_flip
+      (fun i _ => by simp) (hp.imp fun e => by
+        have := h.gapValue_mul hy e
+        rw [flip, MwordFamily.gapValue_symm]; linarith)
+    refine PvLetters.pvWords_hasDerivAt ⟨isOpen_Ioo, hn, fun y hy => (hd d hdT y ⟨hy.1.le, hy.2⟩
+      fun _ => hy.1.ne').neg, (hc d hdT).neg, h₀.zero, h₀.zero', fun i h h0 y hy => hpos i
+        (Nat.pos_of_ne_zero h0) (hi i h).2.2 (hi i h).2.1 y ⟨hy.1.le, hy.2⟩, fun i h y hy =>
+        hd i (hi i h).2.2 y ⟨hy.1.le, hy.2⟩ fun _ => hy.1.ne', fun i h => hc i (hi i h).2.2,
+      MwordFamily.gapValue_symm, MwordFamily.gapValue_self, fun i _ j _ =>
+        h.gapValue_continuousOn i j, fun i h j h' y hy => gap y hy (hi i h).1 (hi j h').1⟩
+      (by simp) (fun h => (hi d h).2.1 rfl) hS (fun hdw i h y hy => ?_) hy
+    have h2 := gap y hy (hi i h).1 (List.mem_append_left _ hdw)
+    have h3 : 0 ≤ c i y := i.eq_zero_or_pos.elim (fun e => (e ▸ h₀.zero y).ge) fun h0 =>
+      (hpos i h0 (hi i h).2.2 (hi i h).2.1 y ⟨hy.1.le, hy.2⟩).le
+    rw [MwordFamily.gapValue_symm, pvGap, eq_div_iff (by linarith [hn y hy])]
+    linarith
 
 end QED.Polylog

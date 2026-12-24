@@ -35,8 +35,7 @@ theorem mwordInfPV_neg_nil (ha : 0 < a) : mwordInfPV (-a) [] = -log a := by
 theorem mwordInfPV_neg_one (ha : 0 < a) (hx : 0 ≤ x) : mwordInfPV (-a) [x] =
     mwordInf [0, x + a] - mwordInf [1, x / (a + x)] -
       log a * (mwordInf [x / (a + x)] + pvTau a x) := by
-  have h1 : a + x ≠ 0 := by positivity
-  have h2 : x ≠ -a := by linarith
+  obtain ⟨h1, h2⟩ : a + x ≠ 0 ∧ x ≠ -a := ⟨by positivity, by linarith⟩
   simp [mwordInfPV, not_le.2 ha, mwordGlueInf, mwordConv, mwordAt, mwordTanV, mwordLeft, mwordVal,
     mwordTan, mwordMoebV, mwordComb, mwordInf_c0, mwordInf_c1, mwordInf_c11, ha.ne', h1, h2, pvTau]
   split_ifs <;> ring
@@ -48,10 +47,8 @@ theorem mwordInfPV_neg_two (ha : 0 < a) (hx : 0 ≤ x) (hy : 0 ≤ y) : mwordInf
       log a * (mwordInf [x / (a + x), y / (a + y)] - mwordInf [1, y / (a + y)] -
         mwordInf [x / (a + x), 1] + mwordInf [x / (a + x)] * pvTau a y +
           pvTau a x * pvTau a y / 2) := by
-  have h1 : a + x ≠ 0 := by positivity
-  have h2 : x ≠ -a := by linarith
-  have h3 : a + y ≠ 0 := by positivity
-  have h4 : y ≠ -a := by linarith
+  obtain ⟨h1, h2⟩ : a + x ≠ 0 ∧ x ≠ -a := ⟨by positivity, by linarith⟩
+  obtain ⟨h3, h4⟩ : a + y ≠ 0 ∧ y ≠ -a := ⟨by positivity, by linarith⟩
   have h5 : mwordInf [1, 1, 1] = 0 := by
     have := mwordInf_mul [1] [1, 1] (by simp) (by simp)
     simp [mwordInf_c1, HPL.shuffle, HPL.shuffleAux] at this
@@ -70,8 +67,7 @@ theorem mwordInf_eq_glue (ha : 0 < a) {w : List ℝ} (hw : ∀ r ∈ w, 0 ≤ r)
 
 theorem mwordInf_cut_one (ha : 0 < a) (hx : 0 ≤ x) :
     mwordInf [x] = mwordInf [x + a] + (mwordInf [x / (a + x)] + pvTau a x) := by
-  have h1 : a + x ≠ 0 := by positivity
-  have h2 : x ≠ -a := by linarith
+  obtain ⟨h1, h2⟩ : a + x ≠ 0 ∧ x ≠ -a := ⟨by positivity, by linarith⟩
   rw [mwordInf_eq_glue ha (by simpa using hx)]
   simp [mwordGlueInf, mwordConv, mwordAt, mwordTanV, mwordLeft, mwordVal,
     mwordTan, mwordMoebV, mwordComb, mwordInf_c1, h1, h2, pvTau]
@@ -83,10 +79,8 @@ theorem mwordInf_cut_two (ha : 0 < a) (hx : 0 ≤ x) (hy : 0 ≤ y) :
       (mwordInf [x / (a + x), y / (a + y)] - mwordInf [1, y / (a + y)] -
         mwordInf [x / (a + x), 1] + mwordInf [x / (a + x)] * pvTau a y +
           pvTau a x * pvTau a y / 2) := by
-  have h1 : a + x ≠ 0 := by positivity
-  have h2 : x ≠ -a := by linarith
-  have h3 : a + y ≠ 0 := by positivity
-  have h4 : y ≠ -a := by linarith
+  obtain ⟨h1, h2⟩ : a + x ≠ 0 ∧ x ≠ -a := ⟨by positivity, by linarith⟩
+  obtain ⟨h3, h4⟩ : a + y ≠ 0 ∧ y ≠ -a := ⟨by positivity, by linarith⟩
   rw [mwordInf_eq_glue ha (by simp [hx, hy])]
   simp [mwordGlueInf, mwordConv, mwordAt, mwordTanV, mwordLeft, mwordVal,
     mwordTan, mwordMoebV, mwordComb, mwordInf_c1, mwordInf_c11, h1, h2, h3, h4, pvTau]
@@ -193,8 +187,7 @@ theorem shift_hasDerivAt {w : List (Option ℕ)} (hw : ∀ i, some i ∈ w → i
     · simp [pvShiftGap, pvShift]
     · have := hp j (by simpa using hj) u hu
       simp only [pvShiftGap, pvGap, pvShift]; field_simp; ring
-    · have := hp i (by simpa using hi) u hu
-      simp only [pvShiftGap, pvGap, pvShift]; field_simp; ring
+    · simp [pvShiftGap, pvGap, pvShift, (hp i (by simpa using hi) u hu).ne']
     · simp only [pvShiftGap, pvShift, add_sub_add_right_eq_sub]
       exact h.gap i (hw i (by simpa using hi)) j (hw j (by simpa using hj)) u hu
 
@@ -236,32 +229,28 @@ theorem below_hasDerivAt {w : List (Option ℕ)} (h0 : 0 ∈ S) (hw : ∀ i, som
       · exact ((((h.gapC i (hs i hi) j (hs j hj)).add h0).sub (h.pvGapC (hs i hi))).sub
           (h.pvGapC (hs j hj))).congr fun u _ => by simp [pvBelowGap, e]
   · rintro (_ | i) (_ | j) u
-    · rfl
-    · rfl
-    · rfl
-    · simp only [pvBelowGap, eq_comm (a := i), h.symm i j]; split_ifs <;> ring
+    iterate 3 rfl
+    simp only [pvBelowGap, eq_comm (a := i), h.symm i j]; split_ifs <;> ring
   · have ha := h.pole u hu
+    have hs (i : ℕ) (hi : some i ∈ w ++ [some 0]) : i ∈ S := hs i (by simpa [or_comm] using hi)
     refine (List.pairwise_of_forall_mem_list (l := w ++ [some 0]) ?_).isChain
     rintro (_ | i) hi (_ | j) hj
     · simp [pvBelowGap, pvBelow, pvBelow']
-    · have := hp j (hs j (by simpa [or_comm] using hj)) u hu
-      have h1 : c j u + a u ≠ 0 := by linarith
+    · have h1 : c j u + a u ≠ 0 := by linarith [hp j (hs j hj) u hu]
+      have := hp j (hs j hj) u hu
       simp only [pvBelowGap, pvGap, pvBelow, pvBelow']; field_simp; ring
-    · have := hp i (hs i (by simpa [or_comm] using hi)) u hu
+    · have := hp i (hs i hi) u hu
       have h1 : c i u + a u ≠ 0 := by linarith
       simp only [pvBelowGap, pvGap, pvBelow, pvBelow']; field_simp; ring
     · by_cases e : i = j
       · simp [pvBelowGap, e]
-      · have h1 := hp j (hs j (by simpa [or_comm] using hj)) u hu
-        have h2 := hp i (hs i (by simpa [or_comm] using hi)) u hu
-        have h3 := h.gap i (hs i (by simpa [or_comm] using hi)) j
-          (hs j (by simpa [or_comm] using hj)) u hu
+      · have h1 := hp j (hs j hj) u hu
+        have h2 := hp i (hs i hi) u hu
+        have h3 := h.gap i (hs i hi) j (hs j hj) u hu
         simp only [pvBelowGap, pvGap, pvBelow, pvBelow', e, ite_false, add_comm (c _ u)]
         generalize g i j u = γ at h3 ⊢
         rw [← sub_eq_zero] at h3 ⊢
-        rw [← mul_zero (a u / ((a u + c i u) * (a u + c j u))), ← h3]
-        field_simp
-        ring
+        rw [← mul_zero (a u / ((a u + c i u) * (a u + c j u))), ← h3]; field_simp; ring
 
 variable {j : ℕ}
 
@@ -345,16 +334,13 @@ theorem pv_two (h0 : 0 ∈ S) (hi : i ∈ S) (hj : j ∈ S) (hu : u ∈ U) :
     simp only [mwordVar, mwordGapSum, pvShiftGap, pvBelowGap, pvShift, pvBelow, List.map_cons,
       List.map_nil, List.headD_cons, List.headD_nil, mwordInf_c0, mwordInf_c1, mwordInf_c11,
       mwordInf_nil, h.gap_zero, Pi.add_apply, Pi.mul_apply, Pi.sub_apply, hp, hq]
-    by_cases hij : i = j
-    · subst hij
-      by_cases hi0 : i = 0
-      · subst hi0; simp [h.gap_zero, h.self, h.zero, mwordInf_c0]; ring
-      · simp [hi0, h.self]; ring
-    · by_cases hj0 : j = 0
-      · subst hj0; simp [hij, h.gap_zero, h.self, h.zero, mwordInf_c0]; ring
-      · by_cases hi0 : i = 0
-        · subst hi0; simp [hij, hj0, h.gap_zero, h.zero, mwordInf_c0, h.symm j 0]; ring
-        · simp [hij, hi0, hj0]; ring
+    rcases eq_or_ne i j with rfl | hij <;> rcases eq_or_ne i 0 with rfl | hi0
+    · simp [h.gap_zero, h.self, h.zero, mwordInf_c0]; ring
+    · simp [hi0, h.self]; ring
+    · simp [hij, hij.symm, h.gap_zero, h.zero, mwordInf_c0, h.symm j 0]; ring
+    · rcases eq_or_ne j 0 with rfl | hj0
+      · simp [hij, h.gap_zero, h.self, h.zero, mwordInf_c0]; ring
+      · simp [hij, hi0, hj0]; ring
 
 end PvLetters
 

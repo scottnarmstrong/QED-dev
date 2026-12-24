@@ -456,9 +456,32 @@ theorem gapValue_continuousOn (h : MwordBehind T b B c c' K G) (i j : ℕ) :
     ContinuousOn (gapValue T K i j) (Ioo b B) :=
   continuousOn_list_sum _ fun k _ => continuousOn_const.mul (h.ker k.1)
 
+end MwordBehind
+
+namespace MwordCross
+
+variable {T : MwordTable} {b B B₀ s : ℝ} {c c' K K₀ : ℕ → ℝ → ℝ} {G : List ℕ → ℝ → ℝ} {Λ : ℕ → ℝ}
+
+theorem mwordInf_match (h : MwordCross T b B c c' K G) (hb : b < B) {w : List ℕ}
+    (hw : ∀ i ∈ w, i < T.lead.length) : MwordMatch b fun y => mwordInf (w.map (c · y)) := by
+  have key (σ : ℝ) (hσ : |σ| = 1) :
+      MwordReg (𝓝[>] 0) (fun ε => mwordInf (w.map (c · (b + σ * ε))))
+        (mwordInf (w.map (c · b))) := by
+    have hb' : b ∈ Ico b B := ⟨le_rfl, hb⟩
+    refine mwordInf_reg (e := fun i ε => c i (b + σ * ε)) (fun _ => h.zero _) (h.zero b)
+      (fun i hi h0 => h.pos i (Nat.pos_of_ne_zero h0) (hw i hi) b hb') fun i hi h0 => ?_
+    obtain ⟨C, hC⟩ := (h.deriv i (Nat.pos_of_ne_zero h0) (hw i hi) b hb').isBigO_sub.bound
+    have ht : Tendsto (fun ε => b + σ * ε) (𝓝[>] 0) (𝓝 b) :=
+      (Continuous.tendsto' (by fun_prop) 0 b (by simp)).mono_left nhdsWithin_le_nhds
+    refine ⟨C, ?_⟩
+    filter_upwards [ht.eventually hC, self_mem_nhdsWithin] with ε h1 (h2 : 0 < ε)
+    simpa [abs_mul, hσ, abs_of_pos h2] using h1
+  exact ⟨_, by simpa using key 1 (by simp), by simpa [← sub_eq_add_neg] using key (-1) (by simp)⟩
+
 /-- **Fibration across the root `b`** for functions `H` of a word with the derivative rule of the
 words at infinity, on a class `P` of words that contains the subwords. -/
-theorem fib_eq_of (h : MwordBehind T b B c c' K G) (h₀ : MwordFamily T B₀ s c c' K₀ Λ)
+theorem _root_.QED.Polylog.MwordBehind.fib_eq_of (h : MwordBehind T b B c c' K G)
+    (h₀ : MwordFamily T B₀ s c c' K₀ Λ)
     (hB₀ : 0 < B₀) (hT : T.ok = true) (hG : ∀ᶠ y in 𝓝[<] b, Mult (G · y)) {H : List ℕ → ℝ → ℝ}
     {P : List ℕ → Prop} (hP : ∀ w, P w → (∀ i ∈ w, i < T.lead.length) ∧ ∀ u, u.Sublist w → P u)
     (h1 : ∀ y ∈ Ioo b B, H [] y = 1) (hm : ∀ w, P w → MwordMatch b (H w))
@@ -497,38 +520,16 @@ theorem fib_eq_of (h : MwordBehind T b B c c' K G) (h₀ : MwordFamily T B₀ s 
       set A := (limit T T.scales v).value s Λ fun w => if w = [] then 1 else 0
       refine MwordMatch.eq_right (B := B) (hm v hPw) (h.value_match _) (hd v hPw)
         (fun y hy => ?_) (hl _ le_rfl v hw hPw) hy
-      have h1 := (h.value_hasDerivAt (s := s) (Λ := Λ) hy
-        (deletions T (fib T n) none [] v)).const_add A
-      rw [deletions_value] at h1
-      refine (h1.congr_deriv (mwordVar_congr _ 0 fun u hu hlen => (ih
-        (fun m hm => hl m (hm.trans n.le_succ)) u (by omega) ((hP v hPw).2 u hu)
+      · have h1 := (h.value_hasDerivAt (s := s) (Λ := Λ) hy
+          (deletions T (fib T n) none [] v)).const_add A
+        rw [MwordBehind.deletions_value] at h1
+        refine (h1.congr_deriv (mwordVar_congr _ 0 fun u hu hlen => (ih
+          (fun m hm => hl m (hm.trans n.le_succ)) u (by omega) ((hP v hPw).2 u hu)
           y hy).symm)).congr_of_eventuallyEq ?_
-      filter_upwards [isOpen_Ioo.mem_nhds hy] with t ht
-      rw [fib, collect_value, value_append]
-      exact congrArg (· + _) ((hlim ⟨h.nil t, (h.mul_eq hG · · t ht)⟩).unique_zero
-        (hlim mword_mult_zero))
-
-end MwordBehind
-
-namespace MwordCross
-
-variable {T : MwordTable} {b B B₀ s : ℝ} {c c' K K₀ : ℕ → ℝ → ℝ} {G : List ℕ → ℝ → ℝ} {Λ : ℕ → ℝ}
-
-theorem mwordInf_match (h : MwordCross T b B c c' K G) (hb : b < B) {w : List ℕ}
-    (hw : ∀ i ∈ w, i < T.lead.length) : MwordMatch b fun y => mwordInf (w.map (c · y)) := by
-  have key (σ : ℝ) (hσ : |σ| = 1) :
-      MwordReg (𝓝[>] 0) (fun ε => mwordInf (w.map (c · (b + σ * ε))))
-        (mwordInf (w.map (c · b))) := by
-    have hb' : b ∈ Ico b B := ⟨le_rfl, hb⟩
-    refine mwordInf_reg (e := fun i ε => c i (b + σ * ε)) (fun _ => h.zero _) (h.zero b)
-      (fun i hi h0 => h.pos i (Nat.pos_of_ne_zero h0) (hw i hi) b hb') fun i hi h0 => ?_
-    obtain ⟨C, hC⟩ := (h.deriv i (Nat.pos_of_ne_zero h0) (hw i hi) b hb').isBigO_sub.bound
-    have ht : Tendsto (fun ε => b + σ * ε) (𝓝[>] 0) (𝓝 b) :=
-      (Continuous.tendsto' (by fun_prop) 0 b (by simp)).mono_left nhdsWithin_le_nhds
-    refine ⟨C, ?_⟩
-    filter_upwards [ht.eventually hC, self_mem_nhdsWithin] with ε h1 (h2 : 0 < ε)
-    simpa [abs_mul, hσ, abs_of_pos h2] using h1
-  exact ⟨_, by simpa using key 1 (by simp), by simpa [← sub_eq_add_neg] using key (-1) (by simp)⟩
+        filter_upwards [isOpen_Ioo.mem_nhds hy] with t ht
+        rw [fib, collect_value, value_append]
+        exact congrArg (· + _) ((hlim ⟨h.nil t, (h.mul_eq hG · · t ht)⟩).unique_zero
+          (hlim mword_mult_zero))
 
 /-- **Fibration of one word across the root `b`**, for any weight and any position of the root.
 The words `G` may already be continued through roots on the left of `b`. -/
@@ -564,7 +565,43 @@ theorem fib_eq (h : MwordCross T b B c c' K G) (h₀ : MwordFamily T B₀ s c c'
 
 end MwordCross
 
-/-- **The words `mwordGlue b mword` satisfy the hypotheses.** On the left is the known expansion. -/
+/-- The words `mwordGlue b mword` satisfy the hypotheses. On the left is the known expansion. -/
+theorem mwordBehind_glue {T : MwordTable} {b B s : ℝ} {c c' : ℕ → ℝ → ℝ} {R Λ : ℕ → ℝ} (hb : 0 < b)
+    (hR0 : R 0 = 0) (hR : ∀ k, 0 < k → 0 < R k ∨ R k = -b) (hT : T.ok = true)
+    (h₀ : MwordFamily T b s c c' (fun k y => (y + R k)⁻¹) Λ)
+    (hg : ∀ p ∈ T.gaps, ∀ y ∈ Ioo b B, (p.2.2.map fun k => (k.2 : ℝ) * (y + R k.1)⁻¹).sum *
+      (c p.1 y - c p.2.1 y) = c' p.1 y - c' p.2.1 y) :
+    let G : List ℕ → ℝ → ℝ := fun w => mwordGlue b mword (w.map R)
+    MwordBehind T b B c c' (fun k y => (y + R k)⁻¹) G ∧ ∀ y ∈ Ioo 0 b, Mult (G · y) ∧
+      ∀ n, ∀ w : List ℕ, w.length ≤ n → (∀ i ∈ w, i < T.lead.length) →
+        okWord T (w ++ [0]) = true → mwordInf (w.map (c · y)) = (fib T n w).value s Λ (G · y) := by
+  intro G
+  have hP (w : List ℕ) : ∀ r ∈ w.map R, (0 ≤ r ∨ r ≤ -b) ∧ 0 ≤ r + b := fun r hr => by
+    obtain ⟨k, -, rfl⟩ := List.mem_map.1 hr
+    rcases k.eq_zero_or_pos with rfl | h
+    · simp [hR0, hb.le]
+    · rcases hR k h with h | h
+      · exact ⟨Or.inl h.le, by linarith⟩
+      · simp [h]
+  have hK (w : List ℕ) (y : ℝ) : mwordK (fun k y => (y + R k)⁻¹) 0 w y = mword (w.map R) y := by
+    refine mwordK_eq_mword (fun k _ => ⟨fun h => h ▸ hR0, fun h => ?_⟩) (fun _ _ _ => rfl) y
+    by_contra h0
+    rcases hR k (Nat.pos_of_ne_zero h0) with h1 | h1 <;> linarith
+  have h : MwordBehind T b B c c' (fun k y => (y + R k)⁻¹) G :=
+    { gap := hg
+      nil := (mwordCont_mword.glue hb).nil
+      ker := fun k => ContinuousOn.inv₀ (by fun_prop) fun y hy => by
+        have := (hP [k] (R k) (by simp)).2
+        linarith [hy.1]
+      word := fun k w y hy => (mwordCont_mword.glue hb).deriv _ _ (hP (k :: w)) y
+        (hb.trans hy.1) (by simpa using hy.1.ne')
+      glue := fun w => mwordCont_mword.glue_match hb (hP w) }
+  have hG {y : ℝ} (hy : y ∈ Ioo 0 b) : (G · y) = fun w => mwordK (fun k y => (y + R k)⁻¹) 0 w y :=
+    funext fun w => by rw [hK]; exact ite_eq_left hy.2
+  exact ⟨h, fun y hy => ⟨by rw [hG hy]; exact mwordK_mult h₀.good hy, fun m w h1 h2 h3 => by
+    rw [hG hy]; exact h₀.fib_eq hb hT m w h1 h2 h3 y hy⟩⟩
+
+/-- **Fibration of the words at infinity behind one simple root.** -/
 theorem mwordCross_glue {T : MwordTable} {b B s : ℝ} {c c' : ℕ → ℝ → ℝ} {R Λ : ℕ → ℝ} (hb : 0 < b)
     (hR0 : R 0 = 0) (hR : ∀ k, 0 < k → 0 < R k ∨ R k = -b) (hT : T.ok = true)
     (h₀ : MwordFamily T b s c c' (fun k y => (y + R k)⁻¹) Λ)
@@ -578,33 +615,12 @@ theorem mwordCross_glue {T : MwordTable} {b B s : ℝ} {c c' : ℕ → ℝ → �
       okWord T (w ++ [0]) = true →
         mwordInf (w.map (c · y)) = (fib T w.length w).value s Λ (G · y) := by
   intro G y hy
-  have hP (w : List ℕ) : ∀ r ∈ w.map R, (0 ≤ r ∨ r ≤ -b) ∧ 0 ≤ r + b := fun r hr => by
-    obtain ⟨k, -, rfl⟩ := List.mem_map.1 hr
-    rcases k.eq_zero_or_pos with rfl | h
-    · simp [hR0, hb.le]
-    · rcases hR k h with h | h
-      · exact ⟨Or.inl h.le, by linarith⟩
-      · simp [h]
-  have hK (w : List ℕ) (y : ℝ) : mwordK (fun k y => (y + R k)⁻¹) 0 w y = mword (w.map R) y := by
-    refine mwordK_eq_mword (fun k _ => ⟨fun h => h ▸ hR0, fun h => ?_⟩) (fun _ _ _ => rfl) y
-    by_contra h0
-    rcases hR k (Nat.pos_of_ne_zero h0) with h1 | h1 <;> linarith
-  have h : MwordCross T b B c c' (fun k y => (y + R k)⁻¹) G :=
-    { zero := h₀.zero, zero' := h₀.zero', pos := hpos, deriv := hd, cont := hc, gap := hg
-      nil := (mwordCont_mword.glue hb).nil
-      ker := fun k => ContinuousOn.inv₀ (by fun_prop) fun y hy => by
-        have := (hP [k] (R k) (by simp)).2
-        linarith [hy.1]
-      word := fun k w y hy => (mwordCont_mword.glue hb).deriv _ _ (hP (k :: w)) y
-        (hb.trans hy.1) (by simpa using hy.1.ne')
-      glue := fun w => mwordCont_mword.glue_match hb (hP w) }
+  obtain ⟨h, h1⟩ := mwordBehind_glue hb hR0 hR hT h₀ hg
   have hl : ∀ᶠ y in 𝓝[<] b, y ∈ Ioo 0 b := Ioo_mem_nhdsLT hb
-  have hG {y : ℝ} (hy : y ∈ Ioo 0 b) : (G · y) = fun w => mwordK (fun k y => (y + R k)⁻¹) 0 w y :=
-    funext fun w => by rw [hK]; exact ite_eq_left hy.2
-  have hm : ∀ᶠ y in 𝓝[<] b, Mult (G · y) :=
-    hl.mono fun y hy => by rw [hG hy]; exact mwordK_mult h₀.good hy
+  have hm : ∀ᶠ y in 𝓝[<] b, Mult (G · y) := hl.mono fun y hy => (h1 y hy).1
   exact ⟨⟨h.nil y, (h.mul_eq hm · · y hy)⟩, fun w hw hok =>
-    h.fib_eq h₀ hb hT hm _ (fun m _ w h1 h2 h3 => hl.mono fun y hy => by
-      rw [hG hy]; exact h₀.fib_eq hb hT m w h1 h2 h3 y hy) w le_rfl hw hok y hy⟩
+    MwordCross.fib_eq { h with
+      zero := h₀.zero, zero' := h₀.zero', pos := hpos, deriv := hd, cont := hc } h₀ hb hT hm _
+      (fun m _ w h2 h3 h4 => hl.mono fun y hy => (h1 y hy).2 m w h2 h3 h4) w le_rfl hw hok y hy⟩
 
 end QED.Polylog
