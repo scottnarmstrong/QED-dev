@@ -30,7 +30,7 @@ noncomputable def i1TabWA2 (q t : ℝ) : ℝ := s2F t q
 
 /-- A sum of words in `q` with the letters `0`, `1`; the coefficients are those of `1`, `ζ(2)` and
 `ζ(3)`. -/
-noncomputable def i1TabSum (L : List (List ℕ × ℤ × ℤ × ℤ)) (q : ℝ) : ℝ :=
+noncomputable def i1ATabSum (L : List (List ℕ × ℤ × ℤ × ℤ)) (q : ℝ) : ℝ :=
   (L.map fun a => (a.2.1 + a.2.2.1 * (π ^ 2 / 6) + a.2.2.2 * zeta3) *
     mword (a.1.map i1uRootT) q).sum
 
@@ -44,7 +44,7 @@ def i1TabWords3 : List (List ℕ × ℤ × ℤ × ℤ) :=
 
 /-- **The table after the `t` step.** -/
 noncomputable def i1TabWA3 (q : ℝ) : ℝ :=
-  1 / 2 * (i1TabSum i1TabWords3 q - 17 / 2 * (π ^ 2 / 6) ^ 2)
+  1 / 2 * (i1ATabSum i1TabWords3 q - 17 / 2 * (π ^ 2 / 6) ^ 2)
 
 /-- The words of `i1TabS1`, outermost letter first. -/
 def i1TabWordsS1 : List (List ℕ × ℤ × ℤ × ℤ) :=
@@ -56,9 +56,9 @@ def i1TabWordsS1 : List (List ℕ × ℤ × ℤ × ℤ) :=
 
 /-- **The correction for the exchange of `t` and `p` at fixed `q`.** -/
 noncomputable def i1TabS1 (q : ℝ) : ℝ :=
-  1 / 4 * (i1TabSum i1TabWordsS1 q + 31 / 5 * (π ^ 2 / 6) ^ 2)
+  1 / 4 * (i1ATabSum i1TabWordsS1 q + 31 / 5 * (π ^ 2 / 6) ^ 2)
 
-theorem i1TabSum_hasFP (L : List (List ℕ × ℤ × ℤ × ℤ)) : HasFP (i1TabSum L)
+theorem i1ATabSum_hasFP (L : List (List ℕ × ℤ × ℤ × ℤ)) : HasFP (i1ATabSum L)
     (L.map fun a => (a.2.1 + a.2.2.1 * (π ^ 2 / 6) + a.2.2.2 * zeta3) *
       mwordInf (0 :: a.1.map i1uRootT)).sum :=
   hasFP_list_sum L fun a _ => (hasFP_word_zero (List.forall_mem_map.2 fun k _ => by
@@ -70,7 +70,7 @@ theorem hasFP_const (c : ℝ) : HasFP (fun _ => c) 0 := by
 
 /-- **The last integral of side A.** -/
 theorem i1TabWA3_hasFP : HasFP i1TabWA3 (21 / 2 * zeta5 + 2 * (π ^ 2 / 6) * zeta3) := by
-  have h := ((i1TabSum_hasFP i1TabWords3).sub (hasFP_const (17 / 2 * (π ^ 2 / 6) ^ 2))).const_mul
+  have h := ((i1ATabSum_hasFP i1TabWords3).sub (hasFP_const (17 / 2 * (π ^ 2 / 6) ^ 2))).const_mul
     (1 / 2)
   refine h.congr_val ?_
   have z2 : mwordInf [0, 0] = 0 := mwordInf_zeros (by simp [MwordZeros]) (by simp)
@@ -82,7 +82,7 @@ theorem i1TabWA3_hasFP : HasFP i1TabWA3 (21 / 2 * zeta5 + 2 * (π ^ 2 / 6) * zet
 
 /-- **The integral of the correction.** -/
 theorem i1TabS1_hasFP : HasFP i1TabS1 (11 / 4 * zeta5 + 3 / 2 * (π ^ 2 / 6) * zeta3) := by
-  have h := ((i1TabSum_hasFP i1TabWordsS1).add (hasFP_const (31 / 5 * (π ^ 2 / 6) ^ 2))).const_mul
+  have h := ((i1ATabSum_hasFP i1TabWordsS1).add (hasFP_const (31 / 5 * (π ^ 2 / 6) ^ 2))).const_mul
     (1 / 4)
   refine h.congr_val ?_
   have z3 : mwordInf [0, 0, 0] = 0 := mwordInf_zeros (by simp [MwordZeros]) (by simp)
