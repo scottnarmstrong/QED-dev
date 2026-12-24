@@ -52,7 +52,7 @@ open QED.Algebra.IBPCert
 
 variable {d : ℂ} {s t : ℝ} {α : Fin 6 → ℝ}
 
-private theorem ev_sum (ls : List (Poly × LinComb)) : jpEv d s t α (jpSum ls) =
+theorem jsEv_sum (ls : List (Poly × LinComb)) : jpEv d s t α (jpSum ls) =
     (ls.map fun p => Poly.eval d p.1 * jpEv d s t α p.2).sum := by
   unfold jpEv jpSum
   rw [LinComb.eval_sumTree, List.map_map]
@@ -80,7 +80,7 @@ private theorem ev_XX (h : ∀ i, 0 < α i) (l : LinComb) : jpEv d s t α (jsXX 
 
 private theorem ev_Q (h : ∀ i, 0 < α i) : jpEv d s t α jsQ = jpEv d s t α jsQ1 +
     ((α 2 / jV α : ℝ) : ℂ) ^ 2 * jpEv d s t α jsQ0 := by
-  have e := ev_sum (d := d) (s := s) (t := t) (α := α)
+  have e := jsEv_sum (d := d) (s := s) (t := t) (α := α)
     [([-1], jsQ), ([1], jsQ1), ([1], jsQ0), ([1], jsXX jsQ0)]
   rw [List.isEmpty_iff.1 jsQ_split] at e
   have x := ev_XX (d := d) (s := s) (t := t) h jsQ0
@@ -123,7 +123,7 @@ private theorem term_A (S : JForest) (hA : S.hasA = true) (hd : (d + 2) * (d - 1
   have hD : (Poly.eval d jpDen : ℂ) = (d + 2) * (d - 1) := by simp [jpDen]; ring
   obtain ⟨h1, h2⟩ := mul_ne_zero_iff.1 hd
   simp only [jsTerm, jTerm, jsNum, jScale, pre_eq, hE, exp_E, hs, hn, hA, jForU, jsKL, jsKer,
-    jsR1, ev_sum, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, hD, fC, jsEA,
+    jsR1, jsEv_sum, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, hD, fC, jsEA,
     Bool.cond_true, Bool.cond_false, Poly.eval_cons, Poly.eval_nil]
   cases S.hasP <;> simp only [Bool.not_true, Bool.not_false, Bool.cond_true, Bool.cond_false] <;>
     push_cast <;> field_simp <;> ring
@@ -180,7 +180,7 @@ theorem jSharp_sub_eq (hd : (d + 2) * (d - 1) ≠ 0) (h : ∀ i, 0 < α i) :
   have s3 := jsTerm_soft (S := .D) rfl rfl d α
   have s4 := jsTerm_soft (S := .CD) rfl rfl d α
   have q := ev_Q (d := d) (s := 1) (t := 0) h
-  rw [jsQ, ev_sum] at q
+  rw [jsQ, jsEv_sum] at q
   have hd8 : (8 : ℂ) * ((d + 2) * (d - 1)) ≠ 0 := mul_ne_zero (by norm_num) hd
   have clear (X Y Z c : ℂ) : 8 * ((d + 2) * (d - 1)) * (c / (8 * ((d + 2) * (d - 1))) * X +
       c / 8 * Y - c / 4 * Z) = c * X + (d + 2) * (d - 1) * c * Y -
@@ -195,7 +195,7 @@ theorem jSharp_sub_eq (hd : (d + 2) * (d - 1) ≠ 0) (h : ∀ i, 0 < α i) :
   simp only [JForest.card, JForest.hasA, JForest.hasC, JForest.hasD, JForest.hasP, fC, jParT,
     jsBase, Bool.or_false, Bool.or_true, Bool.cond_false, Bool.cond_true, Bool.toNat_true,
     Bool.toNat_false, sub_self, mul_zero, jsKL, jsKer] at a1 a2 a3 a4 a5 a6 p1 p2 ⊢
-  simp only [jsLowDiff, jsProdT, jsPv, jsPu, jsKL, jsKer, jsSa, jsSb, jsSp, jsQM, jsQA, ev_sum,
+  simp only [jsLowDiff, jsProdT, jsPv, jsPu, jsKL, jsKer, jsSa, jsSb, jsSp, jsQM, jsQA, jsEv_sum,
     List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Poly.eval_cons, Poly.eval_nil,
     Poly.eval_smul, hD] at q ⊢
   generalize ((jV α * jdW 1 α * jdT 1 0 α : ℝ) : ℂ) ^ (-d / 2) = U₁ at *
