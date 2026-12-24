@@ -32,7 +32,7 @@ private theorem mn_ok : ∀ p ∈ prt, mOK us tab 4 p.1 p.2 = true := by
     mn_ok_19, mn_ok_20, mn_ok_21, mn_ok_22, mn_ok_23, fun _ h => by cases h⟩
 
 private theorem ex_ok : ∀ j < 6,
-    eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels vs intg j = true := by
+    eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels evs intg j = true := by
   intro j hj
   interval_cases j
   exacts [ex_ok_0, ex_ok_1, ex_ok_2, ex_ok_3, ex_ok_4, ex_ok_5]
