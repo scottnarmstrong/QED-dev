@@ -1,0 +1,13 @@
+family f3i rays 2059 max rounding of slope 4.03e-16
+  1C    no reg  least margin 0 on 5 rays, e.g. (0, 0, 1, 0, 0, 1, 1)
+  1C    reg     least margin 1 on 2 rays, e.g. (0, 0, 1, 0, 0, 1, 1)
+  AC    no reg  least margin 0 on 5 rays, e.g. (0, 1, 0, 0, 1, 0, 0)
+  AC    reg     least margin 1 on 2 rays, e.g. (0, 1, 0, 0, 1, 0, 0)
+  BC    no reg  least margin 0 on 5 rays, e.g. (0, 0, 1, 0, 0, 0, 1)
+  BC    reg     least margin 1 on 2 rays, e.g. (0, 0, 1, 0, 0, 0, 1)
+  PAC   no reg  least margin 0 on 5 rays, e.g. (0, 1, 0, 0, 1, 0, 0)
+  PAC   reg     least margin 1 on 2 rays, e.g. (0, 1, 0, 0, 1, 0, 0)
+  PBC   no reg  least margin 0 on 5 rays, e.g. (0, 0, 1, 0, 0, 0, 1)
+  PBC   reg     least margin 1 on 2 rays, e.g. (0, 0, 1, 0, 0, 0, 1)
+  PC    no reg  least margin 0 on 5 rays, e.g. (0, 0, 1, 0, 0, 1, 1)
+  PC    reg     least margin 1 on 2 rays, e.g. (0, 0, 1, 0, 0, 1, 1)

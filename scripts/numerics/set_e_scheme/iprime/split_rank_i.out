@@ -1,0 +1,6 @@
+f3i 1C        soft set (0, 3) rank 1 next pivot 6.4e-62 | next best sets [(26, (0, 3, 4)), (26, (0, 3, 5)), (26, (0, 3, 6))]
+f3i AC        soft set (0, 3) rank 1 next pivot 1.0e-61 | next best sets [(25, (0, 3, 6)), (26, (0, 3, 4)), (26, (0, 3, 5))]
+f3i BC        soft set (0, 3) rank 1 next pivot 1.7e-61 | next best sets [(25, (0, 3, 4)), (26, (0, 3, 5)), (26, (0, 3, 6))]
+f3i PAC       soft set (0, 3) rank 1 next pivot 3.4e-62 | next best sets [(25, (0, 3, 6)), (26, (0, 3, 4)), (26, (0, 3, 5))]
+f3i PBC       soft set (0, 3) rank 1 next pivot 1.5e-61 | next best sets [(26, (0, 3, 4)), (26, (0, 3, 5)), (26, (0, 3, 6))]
+f3i PC        soft set (0, 3) rank 1 next pivot 6.9e-62 | next best sets [(26, (0, 3, 4)), (26, (0, 3, 5)), (26, (0, 3, 6))]

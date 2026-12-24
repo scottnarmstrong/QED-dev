@@ -1,0 +1,11 @@
+S1 density J(a): J(a)/ln(1/a) at a = 1e-4,1e-8,1e-12: ['0.829032', '0.914378', '0.942919'] ;  2a J(a) at a = 1e2,1e4,1e6: ['0.955771', '0.995569', '0.999415']
+  eta 1e-1 int reg J = 0.5633804674
+  eta 1e-2 int reg J = 0.6158687813
+  eta 1e-3 int reg J = 0.6173358236
+  eta 1e-5 int reg J = 0.6173606073
+  eta 1e-8 int reg J = 0.6173606117
+  const/a would give int reg/(2a) = ln(L^2/l^2)/2 = 1.455287232606842
+
+real	1m3.297s
+user	1m3.232s
+sys	0m0.058s

@@ -1,0 +1,5 @@
+family f3g rays 2059 max rounding of slope 1.84e-17
+  ad    no reg  least margin 0 on 1 rays, e.g. (0, 0, 1, 0, 0, 1, 0)
+  ad    reg     least margin 1 on 1 rays, e.g. (0, 0, 1, 0, 0, 1, 0)
+  d     no reg  least margin 0 on 1 rays, e.g. (0, 0, 1, 0, 0, 1, 0)
+  d     reg     least margin 1 on 1 rays, e.g. (0, 0, 1, 0, 0, 1, 0)

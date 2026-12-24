@@ -1,0 +1,10 @@
+1122 gap 1 reducible (a line without photon)
+1122 gap 2 reducible (a line without photon)
+1122 gap 3 reducible (a line without photon)
+1212 gap 1 label [2, 1, 1] poles 4 both momenta in independent denominators: True
+1212 gap 2 label [1, 1, 2] poles 4 both momenta in independent denominators: True
+1212 gap 3 label [1, 2, 1] poles 4 both momenta in independent denominators: True
+1221 gap 1 label [3, 0, 1] poles 4 both momenta in independent denominators: True
+1221 gap 2 label [2, 0, 2] poles 4 both momenta in independent denominators: True
+1221 gap 3 label [3, 0, 1] poles 4 both momenta in independent denominators: True
+with photon names exchanged: [i,j,k] -> [j,i,k]; rows: [3,1,0], [1,3,0]; T_C images: [2,2,0], p.k2 [2,2,0], [3,1,0] (and exchanged)
