@@ -75,20 +75,35 @@ private theorem powW {W : ℝ} (hW : 0 < W) (n : ℕ) (σ : ℝ) :
 
 variable {a e p q : ℝ}
 
+/-- **The block `{2, 5}`** with a numerator `u ^ i (1 - x) ^ j`, a gain `σ` and a gate `κ`. -/
+private theorem blockV (ha : 0 < a) (he : 0 < e) (i j : ℕ) {σ κ G : ℝ}
+    (h1 : 1 - ((2 + i : ℕ) : ℝ) + σ - κ = -(7 / 4)) (h2 : κ ≤ 5 / 4) (h3 : κ ≤ j + 1 / 4)
+    (hG : G ≤ (a + e) ^ σ * jsX a e) : e * ((a + e)⁻¹ ^ 2 * jdTwo (a + e)) *
+      ((a + e)⁻¹ ^ i * (a / (a + e)) ^ j) * G *
+        ((a + e) * (e / (a + e)) * (a / (a + e))) ^ (-κ) ≤ jsB a e := by
+  have hV := add_pos ha he
+  have t0 := jdTwo_nonneg hV
+  have c := collect hV (div_pos he hV) (div_pos ha hV) (2 + i) j σ κ
+  rw [h1] at c
+  refine le_trans ?_ (jsB_core ha he (e := 1 - κ) (e' := j - κ) (by linarith) (by linarith))
+  rw [← c, mul_div_cancel₀ e hV.ne']
+  refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hG (by positivity))
+    (by positivity)).trans_eq ?_
+  rw [pow_add]; ring
+
+private theorem ph_le (a b : ℝ) : Real.exp (-a) ≤ (a + b) ^ (0 : ℝ) * jsX a b := by
+  rw [Real.rpow_zero, one_mul, jsX]; exact le_add_of_nonneg_right (Real.exp_pos _).le
+
+private theorem sh_le (a b : ℝ) : Real.exp (-(b ^ 2 / (a + b))) ≤ (a + b) ^ (0 : ℝ) * jsX a b := by
+  rw [Real.rpow_zero, one_mul, jsX]; exact le_add_of_nonneg_left (Real.exp_pos _).le
+
 /-! ### The unshifted line -/
 
 theorem jsOne_u (ha : 0 < a) (he : 0 < e) : e * ((a + e)⁻¹ ^ 2 * jdTwo (a + e)) * (a + e)⁻¹ *
     |Real.exp (-a) - Real.exp (-(e ^ 2 / (a + e)))| ≤ jsB a e := by
-  have hV := add_pos ha he
-  have t0 := jdTwo_nonneg hV
-  have x0 := div_pos he hV; have x0' := div_pos ha hV
-  have c := collect hV x0 x0' 3 0 (1 / 4) 0
-  rw [mul_div_cancel₀ _ hV.ne', neg_zero, Real.rpow_zero, mul_one, pow_zero, mul_one] at c
-  refine le_trans ?_ (jsB_core ha he (e := 1) (e' := 0) (by norm_num) (by norm_num))
-  calc _ ≤ e * ((a + e)⁻¹ ^ 2 * jdTwo (a + e)) * (a + e)⁻¹ * ((a + e) ^ (1 / 4 : ℝ) * jsX a e) :=
-        mul_le_mul_of_nonneg_left (jsGain ha he (by norm_num) (by norm_num)) (by positivity)
-    _ = jdTwo (a + e) * (e * (a + e)⁻¹ ^ 3 * (a + e) ^ (1 / 4 : ℝ) * jsX a e) := by ring
-    _ = _ := by rw [c]; norm_num
+  have := blockV ha he 1 0 (σ := 1 / 4) (κ := 0) (by norm_num) (by norm_num) (by norm_num)
+    (jsGain ha he (by norm_num) (by norm_num))
+  simpa using this
 
 theorem jsOne_x (ha : 0 < a) (he : 0 < e) : e * ((a + e)⁻¹ ^ 2 * jdTwo (a + e)) * (e / (a + e)) *
     Real.exp (-(e ^ 2 / (a + e))) ≤ jsB a e := by
@@ -149,22 +164,11 @@ theorem jsTwo_u (ha : 0 < a) (he : 0 < e) (hp : 0 < p) (hq : 0 < q) :
         |Real.exp (-a) - Real.exp (-(e ^ 2 / (a + e)))| *
       (q ^ 2 * ((p + (q + a * e / (a + e)))⁻¹ ^ 4 * jdTwo (p + (q + a * e / (a + e))) *
         Real.exp (-p))) ≤ jsB a e * jsB p (q + a * e / (a + e)) := by
-  have hV := add_pos ha he
-  have t0 := jdTwo_nonneg hV
-  have x0 := div_pos he hV; have x0' := div_pos ha hV
-  have c := collect hV x0 x0' 3 0 (1 / 2) (1 / 4)
-  rw [pow_zero, mul_one] at c
+  have t0 := jdTwo_nonneg (add_pos ha he)
   refine shifted ha he hp hq 4 (σ := 0) (κ := 1 / 4) (by norm_num) (by norm_num) (by positivity)
-    (by rw [Real.rpow_zero, one_mul, jsX]; exact le_add_of_nonneg_right (Real.exp_pos _).le)
-    (Real.exp_pos _).le ?_
-  refine le_trans ?_ (jsB_core ha he (e := 3 / 4) (e' := -(1 / 4)) (by norm_num) (by norm_num))
-  calc _ ≤ e * ((a + e)⁻¹ ^ 2 * jdTwo (a + e)) * (a + e)⁻¹ * ((a + e) ^ (1 / 2 : ℝ) * jsX a e) *
-        ((a + e) * (e / (a + e)) * (a / (a + e))) ^ (-(1 / 4) : ℝ) := by
-        gcongr; exact jsGain ha he (by norm_num) (by norm_num)
-    _ = jdTwo (a + e) * ((a + e) * (e / (a + e)) * (a + e)⁻¹ ^ 3 * (a + e) ^ (1 / 2 : ℝ) *
-        ((a + e) * (e / (a + e)) * (a / (a + e))) ^ (-(1 / 4) : ℝ) * jsX a e) := by
-        rw [mul_div_cancel₀ e hV.ne']; ring
-    _ = _ := by rw [c]; norm_num
+    (ph_le _ _) (Real.exp_pos _).le ?_
+  simpa using blockV ha he 1 0 (σ := 1 / 2) (κ := 1 / 4) (by norm_num) (by norm_num) (by norm_num)
+    (jsGain ha he (by norm_num) (by norm_num))
 
 theorem jsTwo_v (ha : 0 < a) (he : 0 < e) (hp : 0 < p) (hq : 0 < q) :
     e * ((a + e)⁻¹ ^ 2 * jdTwo (a + e)) * (a / (a + e)) ^ 2 *
@@ -172,42 +176,19 @@ theorem jsTwo_v (ha : 0 < a) (he : 0 < e) (hp : 0 < p) (hq : 0 < q) :
         |Real.exp (-a) * Real.exp (-p) - Real.exp (-(e ^ 2 / (a + e))) *
           Real.exp (-((q + a * e / (a + e)) ^ 2 / (p + (q + a * e / (a + e)))))|)) ≤
       2 * (jsB a e * jsB p (q + a * e / (a + e))) := by
-  have hV := add_pos ha he
-  have t0 := jdTwo_nonneg hV
-  have x0 := div_pos he hV; have x0' := div_pos ha hV
+  have t0 := jdTwo_nonneg (add_pos ha he)
   have hQ : 0 < q + a * e / (a + e) := by positivity
   have t1 := jdTwo_nonneg (add_pos hp hQ)
   have EA := Real.exp_pos (-(e ^ 2 / (a + e)))
+  have v1 := blockV ha he 0 2 (σ := 1 / 2) (κ := 5 / 4) (by norm_num) (by norm_num) (by norm_num)
+    (jsGain ha he (by norm_num) (by norm_num))
+  have v2 := blockV ha he 0 2 (σ := 0) (κ := 3 / 4) (by norm_num) (by norm_num) (by norm_num)
+    (sh_le a e)
+  rw [pow_zero, one_mul] at v1 v2
   have k1 := shifted ha he hp hq 5 (σ := 0) (κ := 5 / 4) (by norm_num) (by norm_num)
-    (F := e * ((a + e)⁻¹ ^ 2 * jdTwo (a + e)) * (a / (a + e)) ^ 2 *
-      |Real.exp (-a) - Real.exp (-(e ^ 2 / (a + e)))|) (G := Real.exp (-p)) (by positivity)
-    (by rw [Real.rpow_zero, one_mul, jsX]; exact le_add_of_nonneg_right (Real.exp_pos _).le)
-    (Real.exp_pos _).le (B := jsB a e) (by
-      have c := collect hV x0 x0' 2 2 (1 / 2) (5 / 4)
-      refine le_trans ?_ (jsB_core ha he (e := -(1 / 4)) (e' := 3 / 4) (by norm_num) (by norm_num))
-      calc _ ≤ e * ((a + e)⁻¹ ^ 2 * jdTwo (a + e)) * (a / (a + e)) ^ 2 *
-            ((a + e) ^ (1 / 2 : ℝ) * jsX a e) *
-            ((a + e) * (e / (a + e)) * (a / (a + e))) ^ (-(5 / 4) : ℝ) := by
-            gcongr; exact jsGain ha he (by norm_num) (by norm_num)
-        _ = jdTwo (a + e) * ((a + e) * (e / (a + e)) * (a + e)⁻¹ ^ 2 * (a / (a + e)) ^ 2 *
-            (a + e) ^ (1 / 2 : ℝ) *
-            ((a + e) * (e / (a + e)) * (a / (a + e))) ^ (-(5 / 4) : ℝ) * jsX a e) := by
-            rw [mul_div_cancel₀ e hV.ne']; ring
-        _ = _ := by rw [c]; norm_num)
+    (by positivity) (ph_le _ _) (Real.exp_pos _).le v1
   have k2 := shifted ha he hp hq 5 (σ := 1 / 2) (κ := 3 / 4) (by norm_num) (by norm_num)
-    (F := e * ((a + e)⁻¹ ^ 2 * jdTwo (a + e)) * (a / (a + e)) ^ 2 *
-      Real.exp (-(e ^ 2 / (a + e)))) (by positivity)
-    (jsGain hp hQ (by norm_num) (by norm_num)) (abs_nonneg _) (B := jsB a e) (by
-      have c := collect hV x0 x0' 2 2 0 (3 / 4)
-      rw [Real.rpow_zero, mul_one] at c
-      refine le_trans ?_ (jsB_core ha he (e := 1 / 4) (e' := 5 / 4) (by norm_num) (by norm_num))
-      calc _ ≤ e * ((a + e)⁻¹ ^ 2 * jdTwo (a + e)) * (a / (a + e)) ^ 2 * jsX a e *
-            ((a + e) * (e / (a + e)) * (a / (a + e))) ^ (-(3 / 4) : ℝ) := by
-            gcongr; unfold jsX; exact le_add_of_nonneg_left (Real.exp_pos _).le
-        _ = jdTwo (a + e) * ((a + e) * (e / (a + e)) * (a + e)⁻¹ ^ 2 * (a / (a + e)) ^ 2 *
-            ((a + e) * (e / (a + e)) * (a / (a + e))) ^ (-(3 / 4) : ℝ) * jsX a e) := by
-            rw [mul_div_cancel₀ e hV.ne']; ring
-        _ = _ := by rw [c]; norm_num)
+    (by positivity) (jsGain hp hQ (by norm_num) (by norm_num)) (abs_nonneg _) v2
   refine le_trans ?_ ((add_le_add k1 k2).trans_eq (by ring))
   generalize Real.exp (-((q + a * e / (a + e)) ^ 2 / (p + (q + a * e / (a + e))))) = EW
   generalize Real.exp (-(e ^ 2 / (a + e))) = E at EA ⊢
@@ -452,16 +433,9 @@ theorem jsTwo_d {d : ℂ} (hd : ‖d - 4‖ ≤ 1 / 50) (n : ℕ) (ha : 0 < a) (
   have hy : q ^ 2 = (p + q) ^ 2 * (q / (p + q)) ^ 2 := by field_simp
   have y0 := div_pos hq hW
   -- the block `{2, 5}` takes the power of the shift
-  have v : jdTwo (a + e) * (e * (a + e)⁻¹ ^ 3 * Real.exp (-(e ^ 2 / (a + e))) *
-      (a * e / (a + e)) ^ (1 / 4 : ℝ)) ≤ jsB a e := by
-    have c := collect hV x0 x0' 3 0 0 (-(1 / 4))
-    rw [Real.rpow_zero, pow_zero, mul_one, mul_one, neg_neg, eD, mul_div_cancel₀ e hV.ne'] at c
-    refine le_trans ?_ (jsB_core ha he (e := 5 / 4) (e' := 1 / 4) (by norm_num) (by norm_num))
-    calc _ = jdTwo (a + e) * (e * (a + e)⁻¹ ^ 3 * (a * e / (a + e)) ^ (1 / 4 : ℝ) *
-          Real.exp (-(e ^ 2 / (a + e)))) := by ring
-      _ ≤ jdTwo (a + e) * (e * (a + e)⁻¹ ^ 3 * (a * e / (a + e)) ^ (1 / 4 : ℝ) * jsX a e) := by
-          gcongr; unfold jsX; exact le_add_of_nonneg_left (Real.exp_pos _).le
-      _ = _ := by rw [c]; norm_num
+  have v := blockV ha he 1 0 (σ := 0) (κ := -(1 / 4)) (by norm_num) (by norm_num) (by norm_num)
+    (sh_le a e)
+  rw [pow_one, pow_zero, mul_one, neg_neg, eD] at v
   -- the block `{1, 4}`
   have w : (p + q) ^ (-(1 / 4) : ℝ) * (q ^ 2 * ((p + q)⁻¹ ^ 4 * jdTwo (p + q) *
       ((p + q) ^ (1 / 2 : ℝ) * jsX p q + (p + q) * Real.exp (-(q ^ 2 / (p + q)))))) ≤
@@ -483,8 +457,9 @@ theorem jsTwo_d {d : ℂ} (hd : ‖d - 4‖ ≤ 1 / 50) (n : ℕ) (ha : 0 < a) (
           ((p + q)⁻¹ ^ 4 * jdTwo (p + q) * ((p + q) ^ (1 / 2 : ℝ) * jsX p q +
             (p + q) * Real.exp (-(q ^ 2 / (p + q))))))) := by
         gcongr; exact jsMu_diff hd n hp hq hD
-    _ = (5 + n) * ((jdTwo (a + e) * (e * (a + e)⁻¹ ^ 3 * Real.exp (-(e ^ 2 / (a + e))) *
-          (a * e / (a + e)) ^ (1 / 4 : ℝ))) * ((p + q) ^ (-(1 / 4) : ℝ) *
+    _ = (5 + n) * ((e * ((a + e)⁻¹ ^ 2 * jdTwo (a + e)) * (a + e)⁻¹ *
+          Real.exp (-(e ^ 2 / (a + e))) * (a * e / (a + e)) ^ (1 / 4 : ℝ)) *
+          ((p + q) ^ (-(1 / 4) : ℝ) *
           (q ^ 2 * ((p + q)⁻¹ ^ 4 * jdTwo (p + q) * ((p + q) ^ (1 / 2 : ℝ) * jsX p q +
             (p + q) * Real.exp (-(q ^ 2 / (p + q)))))))) := by
         rw [Real.div_rpow hD.le hW.le, Real.rpow_neg hW.le]; ring

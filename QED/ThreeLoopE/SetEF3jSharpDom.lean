@@ -519,14 +519,16 @@ theorem jSharp_sub_jSub_dominated : SepDom volume jdOrth (closedBall (4 : ℂ) (
   have c1 : ContinuousOn (fun d : ℂ => -(d - 1) * (d - 2) / (8 * ((d + 2) * (d - 1))))
       (closedBall 4 (1 / 50)) := ContinuousOn.div (by fun_prop) (by fun_prop) fun d hd =>
     mul_ne_zero (by norm_num) (den d hd)
-  have c2 : ContinuousOn (fun d : ℂ => -(d - 1) * (d - 2) / 8) (closedBall 4 (1 / 50)) := by fun_prop
+  have c2 : ContinuousOn (fun d : ℂ => -(d - 1) * (d - 2) / 8) (closedBall 4 (1 / 50)) := by
+    fun_prop
   have c3 : ContinuousOn (fun d : ℂ => -(-(d - 1) * (d - 2) / 4)) (closedBall 4 (1 / 50)) := by
     fun_prop
   have m1 : ContinuousOn (fun _ : ℂ => (-1 : ℂ)) (closedBall 4 (1 / 50)) := continuousOn_const
   have t1 := ((dom_prod false hl.2.1).add (dom_prod false hl.1.2.2)).add
     ((dom_lowDiff false jsChk_a1 jsChk_b1).cont m1)
   have t2 := (dom_prod true hl.2.2).add ((dom_lowDiff true jsChk_a2 jsChk_b2).cont m1)
-  refine (((Dm.cont t1 c1).add (Dm.cont t2 c2)).add (Dm.cont (dom_Pv.add dom_Pu) c3)).mono fun d hd α hα =>
+  refine (((Dm.cont t1 c1).add (Dm.cont t2 c2)).add
+    (Dm.cont (dom_Pv.add dom_Pu) c3)).mono fun d hd α hα =>
     le_of_eq ?_
   rw [jSharp_sub_eq (den d hd) (mem_jdOrth.1 hα)]
   congr 1; ring
