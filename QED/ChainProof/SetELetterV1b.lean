@@ -61,7 +61,13 @@ theorem massVal_vN {d a b : ℝ} (hd : 0 < d) (ha : 0 < a) (hb : 0 < b) :
   have h1 := massVal_cert (C := cert) cert_check (massOK_iff (q := q) (by decide)) hd.le ha hb
     (fun _ => 1) (mem_orth.2 fun _ => one_pos) (by simp [cert, CPoly.eval, Mono.eval])
   have h2 := massVal_comb (q := q) (N := cert.value) (P₁ := jN) (P₂ := hN) (c₁ := [([], 6)])
-    (c₂ := [([], 8)]) (by decide) (by decide +kernel) (by decide) (by decide) hd ha hb
+    (c₂ := [([], 8)]) (by decide) (fun v => by
+      change (CPoly.smul 6 jN ++ CPoly.smul 8 hN).eval v = _
+      rw [CPoly.eval_append, CPoly.eval_smul, CPoly.eval_smul]
+      simp only [CPoly.eval_cons, CPoly.eval_nil, Mono.eval]
+      push_cast
+      ring)
+    (by decide) (by decide) hd ha hb
   rw [h2] at h1
   simp only [cert] at h1
   rw [h1]
