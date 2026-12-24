@@ -95,32 +95,12 @@ theorem hasFP_comp_affine (ha : 0 < a) (hb : 0 < b)
   simp only [exp_log (hpos _), eval_zero, intervalIntegral.integral_zero, sub_zero] at h
   simpa only [integral_dlog, logTail_exp] using h
 
-/-- The change of variable `x (2 + x)`. -/
-theorem hasFP_comp_quad (hf : Integrable (fun x => f x - logTail P Q x) dlogMeasure) :
-    HasFP (fun x => f (x * (2 + x)) * ((2 + 2 * x) / (2 + x)))
-      ((∫ x, (f x - logTail P Q x) ∂dlogMeasure) - ∫ u in (0)..log 2, P.eval u) := by
-  rw [integrable_dlog_iff] at hf
-  simp only [logTail_exp] at hf
-  have hpos (s : ℝ) : 0 < exp s * (2 + exp s) := by positivity
-  have hm (s t : ℝ) (h : exp s * (2 + exp s) = exp t * (2 + exp t)) : exp s = exp t := by
-    have h1 : (exp s - exp t) * (2 + exp s + exp t) = 0 := by linear_combination h
-    exact sub_eq_zero.1 ((mul_eq_zero.1 h1).resolve_right (by positivity))
+theorem reparEnd_quad_right : ReparEnd (fun s => log (exp s * (2 + exp s)))
+    (fun s => (2 + 2 * exp s) / (2 + exp s)) 2 0 := by
   have el (s : ℝ) : log (exp s * (2 + exp s)) = s + log (2 + exp s) := by
     rw [log_mul (exp_pos s).ne' (by positivity), log_exp]
-  have h := hasFPR_repar (H := fun s => f (exp s)) (σ := fun s => log (exp s * (2 + exp s)))
-    (σ' := fun s => (2 + 2 * exp s) / (2 + exp s)) (k := 2) (k' := 1) (α := 0) (β := log 2)
-    (P := P) (Q := Q)
-    (fun s => ((hasDerivAt_exp s).mul ((hasDerivAt_exp s).const_add 2)).log (hpos s).ne'
-      |>.congr_deriv (by simp only [Pi.mul_apply]; field_simp; ring))
-    (fun s => by positivity) (fun s t h => exp_injective (hm s t (log_injOn_pos (hpos s) (hpos t) h)))
-    ⟨zero_le_two, .of_le (c := 2) zero_le_two fun s _ => ?_,
-      .of_le (c := 2) zero_le_two fun s _ => ?_⟩
-    ⟨zero_le_one, .of_le (c := 1) zero_le_one fun s _ => ?_,
-      .of_le (c := 1) zero_le_one fun s _ => ?_⟩ hf (fun h => (two_ne_zero h).elim)
-    (fun h => (one_ne_zero h).elim)
-  · refine hasFP_iff.2 ?_
-    simp only [exp_log (hpos _), intervalIntegral.integral_same, zero_sub, ← sub_eq_add_neg] at h
-    simpa only [integral_dlog, logTail_exp] using h
+  refine ⟨zero_le_two, .of_le (c := 2) zero_le_two fun s _ => ?_,
+    .of_le (c := 2) zero_le_two fun s _ => ?_⟩
   · have e : log (exp s * (2 + exp s)) - (C (2 : ℝ) * X + C 0).eval s = log (1 + 2 * exp (-s)) := by
       rw [el, show 2 + exp s = exp s * (1 + 2 * exp (-s)) by
         rw [exp_neg]; field_simp; ring, log_mul (exp_pos s).ne' (by positivity), log_exp]
@@ -134,6 +114,13 @@ theorem hasFP_comp_quad (hf : Integrable (fun x => f x - logTail P Q x) dlogMeas
       ring
     rw [e, abs_neg, abs_of_pos (by positivity), exp_neg, ← div_eq_mul_inv]
     exact div_le_div_of_nonneg_left zero_le_two (exp_pos s) (by linarith)
+
+theorem reparEnd_quad_left : ReparEnd (fun s => -log (exp (-s) * (2 + exp (-s))))
+    (fun s => (2 + 2 * exp (-s)) / (2 + exp (-s))) 1 (-log 2) := by
+  have el (s : ℝ) : log (exp s * (2 + exp s)) = s + log (2 + exp s) := by
+    rw [log_mul (exp_pos s).ne' (by positivity), log_exp]
+  refine ⟨zero_le_one, .of_le (c := 1) zero_le_one fun s _ => ?_,
+    .of_le (c := 1) zero_le_one fun s _ => ?_⟩
   · have e : -log (exp (-s) * (2 + exp (-s))) - (C 1 * X + C (-log 2)).eval s =
         -log (1 + exp (-s) / 2) := by
       rw [el, show 2 + exp (-s) = 2 * (1 + exp (-s) / 2) by ring,
@@ -148,6 +135,78 @@ theorem hasFP_comp_quad (hf : Integrable (fun x => f x - logTail P Q x) dlogMeas
       ring
     rw [e, abs_of_pos (by positivity), one_mul]
     exact div_le_self (exp_pos _).le (by linarith [exp_pos (-s)])
+
+theorem quad_hasDerivAt (s : ℝ) : HasDerivAt (fun s => log (exp s * (2 + exp s)))
+    ((2 + 2 * exp s) / (2 + exp s)) s :=
+  ((hasDerivAt_exp s).mul ((hasDerivAt_exp s).const_add 2)).log
+    (show exp s * (2 + exp s) ≠ 0 by positivity)
+      |>.congr_deriv (by simp only [Pi.mul_apply]; field_simp; ring)
+
+theorem quad_injective : Function.Injective fun s => log (exp s * (2 + exp s)) := fun s t h => by
+  have h1 := log_injOn_pos (show 0 < exp s * (2 + exp s) by positivity)
+    (show 0 < exp t * (2 + exp t) by positivity) h
+  have h2 : (exp s - exp t) * (2 + exp s + exp t) = 0 := by linear_combination h1
+  exact exp_injective (sub_eq_zero.1 ((mul_eq_zero.1 h2).resolve_right (by positivity)))
+
+theorem quad_mem_range (x : ℝ) : x ∈ range fun s => log (exp s * (2 + exp s)) := by
+  have h1 : 1 < √(1 + exp x) := by
+    rw [lt_sqrt zero_le_one]
+    linarith [exp_pos x]
+  refine ⟨log (√(1 + exp x) - 1), ?_⟩
+  beta_reduce
+  rw [exp_log (by linarith)]
+  have h2 := sq_sqrt (show 0 ≤ 1 + exp x by positivity)
+  rw [show (√(1 + exp x) - 1) * (2 + (√(1 + exp x) - 1)) = exp x by linear_combination h2, log_exp]
+
+/-- The change of variable `x (2 + x)`. -/
+theorem hasFP_comp_quad (hf : Integrable (fun x => f x - logTail P Q x) dlogMeasure) :
+    HasFP (fun x => f (x * (2 + x)) * ((2 + 2 * x) / (2 + x)))
+      ((∫ x, (f x - logTail P Q x) ∂dlogMeasure) - ∫ u in (0)..log 2, P.eval u) := by
+  rw [integrable_dlog_iff] at hf
+  simp only [logTail_exp] at hf
+  have hpos (s : ℝ) : 0 < exp s * (2 + exp s) := by positivity
+  have h := hasFPR_repar (H := fun s => f (exp s)) quad_hasDerivAt (fun s => by positivity)
+    quad_injective reparEnd_quad_right reparEnd_quad_left hf (fun h => (two_ne_zero h).elim)
+    (fun h => (one_ne_zero h).elim)
+  refine hasFP_iff.2 ?_
+  simp only [exp_log (hpos _), intervalIntegral.integral_same, zero_sub, ← sub_eq_add_neg] at h
+  simpa only [integral_dlog, logTail_exp] using h
+
+/-- The converse: from the finite part in `x` to the one in `x (2 + x)`. -/
+theorem hasFP_of_quad {c : ℝ}
+    (hc : HasFP (fun x => f (x * (2 + x)) * ((2 + 2 * x) / (2 + x))) c) :
+    ∃ P Q : ℝ[X], Integrable (fun x => f x - logTail P Q x) dlogMeasure ∧
+      HasFP f (c + ∫ u in (0)..log 2, P.eval u) := by
+  obtain ⟨P', Q', hi, rfl⟩ := hc
+  have hc : HasFPR _ _ := hasFP_iff.1 ⟨P', Q', hi, rfl⟩
+  rw [integrable_dlog_iff] at hi
+  have hpos (s : ℝ) : 0 < exp s * (2 + exp s) := by positivity
+  set P : ℝ[X] := P'.comp (X - C (log 2)) with hP
+  set Q : ℝ[X] := C (1 / 2) * Q'.comp (C (1 / 2) * X) with hQ
+  have eP : C (1 : ℝ) * P.comp (C 1 * X + C (log 2)) = P' := by
+    simp [hP, comp_assoc]
+  have eQ : C (2 : ℝ) * Q.comp (C 2 * X + C 0) = Q' := by
+    have : (C (1 / 2) * X : ℝ[X]).comp (C 2 * X + C 0) = X := by
+      simp only [mul_comp, C_comp, X_comp, map_zero, add_zero]
+      rw [← mul_assoc, ← C_mul]
+      norm_num
+    rw [hQ, mul_comp, C_comp, comp_assoc, this, comp_X, ← mul_assoc, ← C_mul]
+    norm_num
+  have h1 : Integrable fun s => (fun s => f (exp s)) (log (exp s * (2 + exp s))) *
+      ((2 + 2 * exp s) / (2 + exp s)) - logTailR (C (1 : ℝ) * P.comp (C 1 * X + C (log 2)))
+        (C (2 : ℝ) * Q.comp (C 2 * X + C 0)) s := by
+    rw [eP, eQ]
+    simpa only [exp_log (hpos _), logTail_exp] using hi
+  have h2 := integrable_repar_symm (H := fun s => f (exp s)) quad_hasDerivAt
+    (fun s => by positivity) quad_injective reparEnd_quad_right reparEnd_quad_left h1
+    (fun x _ hx => (hx (quad_mem_range x)).elim) (fun x _ hx => (hx (quad_mem_range x)).elim)
+  have h3 := hasFPR_repar_symm (H := fun s => f (exp s)) quad_hasDerivAt
+    (fun s => by positivity) quad_injective reparEnd_quad_right reparEnd_quad_left h1
+    (fun x _ hx => (hx (quad_mem_range x)).elim) (fun x _ hx => (hx (quad_mem_range x)).elim)
+    (fun h => (two_ne_zero h).elim) (fun h => (one_ne_zero h).elim)
+    (by simpa only [exp_log (hpos _)] using hc)
+  refine ⟨P, Q, integrable_dlog_iff.2 (by simpa only [logTail_exp] using h2), hasFP_iff.2 ?_⟩
+  simpa only [intervalIntegral.integral_same, zero_sub, sub_neg_eq_add] using h3
 
 /-- Shifted tails. -/
 theorem repar_shift_integral (Q : ℝ[X]) (c : ℝ) :
