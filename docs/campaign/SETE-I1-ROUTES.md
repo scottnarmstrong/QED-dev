@@ -5,10 +5,11 @@ points. The parametric route with its last integral split in two charts is viabl
 fallback: every letter is linear, but constants at the golden ratio and at i appear in the parts, one corner
 correction is not computed, and the two largest steps have about 2,000 words each. No complete route yet.
 
-**A1c (last two parts of this file).** The independent search found no other complete route; one idea it had
-first left out, a slicing in the last loop momentum, is open and unchecked. The Laporta-Remiddi route now
-looks the most promising: an argument, resting on two unverified assumptions, says that the troublesome
-square root cancels in the total H1. Its numerical basis is not checked yet.
+**A1c (last two parts of this file): the Laporta-Remiddi route is the main line and is now confirmed
+numerically.** The sum of the three cuts reproduces the two-loop vertex with the numerator at four points to
+11-13 digits, and the two outer integrals, done numerically, give -0.74727427511 against the target
+-0.74727427517504. Still open: the key function H1 in closed form, its letters, and the outer integrals
+in closed form. The other slicing idea fails its test (genus 1).
 
 Offline notes (2026-12-23); the scripts named below are not in the repository. The target
 `i1PInt 0 = setELaurentI1 0` is open and no complete route is known yet.
@@ -492,11 +493,11 @@ dual-conformal shortcut.
   split and, as a check of feasibility only, Laporta-Remiddi's H1 (A1b section 5).
 
 
-# Laporta-Remiddi route, first assessment (A1c, offline, 2026-12-23)
+# Laporta-Remiddi route (A1c, offline, 2026-12-23)
 
 # A1c: does the Laporta-Remiddi 1995 method work for I1? (working file, 2026-12-23)
 
-STATUS: STOPPED, INCOMPLETE. Step 1 was neither completed nor failed: there is no 8-digit check of a dispersive representation.
+STATUS (update 2): step 1 DONE (11-13 digits at 4 points; end-to-end I1 to 10 digits). Assumptions (A), (B) checked at max-cut level. Candidate-4 slicing: NOT rational (elliptic in its chart).
 VERDICT: UNDECIDED, but leaning positive on the deciding question (step 2). A derived argument, with one numerical ingredient and two
 assumptions, says sqrt(u(u-4)) does NOT survive in the TOTAL H1 (it is present in single cuts). Steps 3 and 4 were not started,
 apart from a size basis.
@@ -510,17 +511,28 @@ e4 = r-k, e5 = r, k3 = p-r. In Minkowski with m = 1: p^2 = 1, q^2 = -Q, P = p-q,
   (Euclidean), A and U given in the script, N = N0 + N1 s.
 - Gram of the externals: G(p,q) = -R^2/4 (exact). So every cut of V carries the prefactor R^(-1+2eps) (Baikov).
 
-## 1. Step 1: dispersive representation. NOT COMPLETE
-- **Cuts in t (derived by hand):** (a) two-body {e3,e4} times a one-loop box (k2,e2,k3,e5) with the numerator; (b) three-body {e3,k2,e5}
-  is IR finite; (c) three-body {e2,k3,e4}. (a) and (c) are each IR divergent (soft k3 between two on-shell lines). This matches LR's
-  Fig. 4 and their remark that (a) and (c) diverge separately and need a photon mass lambda.
-- **Cut (a), derived:** proportional to (1/R) Int_{x-}^{x+} dx Box1(x), x = p.l2, x+- = u/4 +- R sqrt(t(t-4))/(4t). On the box's
-  quadruple cut p.k = 1-x, which cancels the double zero (x-1)^2 of the box Cayley determinant, i.e. the pole that gives the scalar its
-  1/sqrt(u(u-4)). With 2x-u = -(xi+1/xi) the measure is dxi/xi, and the endpoints are rational: xi = v/w or w/v, vw or 1/(vw) (`endpt.py`, exact).
-  Reduction: Box1 = (1-x) Box0 + Tri(no e5)/2 - Tri(no k3)/2 (derived).
-- **Parametric spectral form (derived, unchecked):** V1(s) = Int dnu [rho_a/(s+nu) + rho_b/(s+nu)^2], with rho_a, rho_b delta-function
-  integrals at C = nu A. So Im V1/pi = rho_a + d rho_b/dnu if the boundary terms vanish (not shown).
-- **Missing:** (b) and (c) with factors and signs; the IR cancellation; the 8-digit comparison with a direct evaluation of V1.
+## 1. Step 1: dispersive representation. DONE, checked to 11-13 digits
+**Representation (derived by hand, the code `imv.c` is the reference):** with the Euclidean V1 of `HVALUES.md` (measure d^4l/pi^2 per loop),
+  V1(s,Q) = (1/pi) Int_4^oo dt ImV1(t,Q)/(t+s),  ImV1 = (2 pi/R) [ virt + tri + real + b + c1 + c2 ],  R = sqrt((t+Q+1)^2-4t).
+- Cut (a) {e3,e4} (two-body, one variable x = p.l2 on [x-,x+]): the box with the numerator, reduced to (1-x) Box0 + triangles.
+  virt = the Feynman-parameter part, tri = the two triangles, real = the soft part of cut (c) integrated analytically with a photon
+  mass lambda on k3. The log(lambda) terms of (a) and (c) cancel analytically, so lambda never enters the code.
+- Cut (b) {e3,k2,e5} (three-body, IR finite) = b. Cut (c) {e2,k3,e4} = c1 + c2, with c1 the eikonal-subtracted soft part.
+  Three-body phase space: invariant mass M^2 of the pair in [1, (sqrt t - 1)^2], then x; angular averages <1/k.A>, <1/(k.A k.B)> in closed form.
+  End-point values come from exact products (`imv_poly.py`), so nothing cancels catastrophically up to t = 1e16.
+- Signs and factors are fixed by the check below. No constant was fitted.
+**Numerical check (`imv.c` 128-bit double-exponential; `direct.c` = the parametric form of `vert_red.py` with a3 done analytically, 4-D DE rule):**
+| (s, Q) | dispersion, n = 90 / 120 | direct, h = 0.04 / 0.03 | agreement |
+|---|---|---|---|
+| (1, 1) | -0.14987998086461 / -0.149879980864609 | -0.14987998086463 / -0.14987998086461 | 13 digits |
+| (2, 0.5) | -0.295184348599162 / same | -0.29518434859917 / -0.29518434859916 | 12 digits |
+| (0.5, 3) | 0.0766392645054435 / same | 0.076639264505409 / 0.076639264505442 | 11-12 digits |
+| (1, -0.5) (q timelike, below threshold) | -0.49428954236762 / same | -0.49428954236669 (h=.05) / -0.49428954236763 (h=.04) | 12 digits |
+(logs: `disp.log`, `direct.log`, `direct2.log`.) The direct value is limited by the 4-D double precision rule; the dispersion values
+converge to 15+ digits.
+**End-to-end check (numerical, not asked for):** the two outer integrals done on ImV1 directly (`imv outer`: dt/t and dQ with the
+hyperspherical kernel of LR eqs. (14)-(15), including the -1 < q^2 < 0 strip) give I1 = -0.747274232 (N=35), -0.7472742732 (N=50), -0.74727427511 (N=60); target
+-0.74727427517504: 10 digits at N=60, converging monotonically (N=70 running in the background, `outer.log`). So this ImV1 and its normalization are the right input for I1.
 
 ## 2. Step 2: letters of H1. Derived argument; one ingredient numerical
 **Numerical (`baikov.py` exact; `maxcut_de.py`, agreement to 1e-14 and 1e-25 at (u,eps) = (7,0.13), (5.5,-0.21)):**
@@ -547,7 +559,31 @@ canonical form (no elliptic sector). Supporting evidence for both, read not comp
 parity structure of item 2 with an odd top master.
 **Not established:** that H1's letters are K1..K12. They are only free of sqrt(u(u-4)). LR's eq. (29) only constrains the letters.
 
-## 3. Step 3: not started
+### 2b. Assumptions (A) and (B), checked at maximal-cut level (`sectors.py`, log `sectors.log`; exact, loop-by-loop Baikov)
+- Only sectors with a cut in t contribute to Disc_t V: a sector without a t-cut has zero discontinuity and drops out of the system
+  satisfied by Disc_t. So the elliptic equal-mass sunrise {e5,e4,e2} in the q^2 channel does NOT enter H1.
+- All 14 non-factorizing sectors with 4 or 5 lines and a t-cut were enumerated: one chain with both lines cut and one free invariant z,
+  the other loop integrated in closed form. In every sector the polynomial under the root has degree <= 2 in z, so the genus is 0.
+  Every leading singularity (leading coefficient, residues at the zeros of the twist factors) is RATIONAL in (v,w). None contains sqrt(u(u-4)).
+- The 3-line sectors with a t-cut are the sunrises {k2,e3,e5} and {e2,k3,e4} with masses (0,1,1): genus 0. The bubble {e3,e4} has
+  sqrt(t(t-4)), which is rational in v. Two on-shell bubbles vanish (lambda = 0).
+- One extra root appears, only as a discriminant (a possible letter, not a leading singularity): w(v^2-vw+1)(v^2w-v+w) = -Q v^2 w^2,
+  i.e. sqrt(q^2). LR's K1..K12 do not contain it, so presumably it cancels as well. Not checked.
+- So (A) holds and (B) holds for every sector that can enter H1, at the level of maximal cuts. The existence of a dlog form is
+  inferred from this, not constructed. The parity argument of section 2 then gives: no sqrt(u(u-4)) in H1. To be tested against a1d's H1.
+
+## 2c. Candidate-4 slicing (last loop K = k1+k2+k3), bounded test: FAILS in its chart (`sectors_K.py`, log `sectors_K.log`)
+- Chart: N = v+1/v, B = N(v-w)(1-vw)/(vw), s = (2w-N)(Nw-2)/w. Exact checks: c-2 = -N^2 and R = N(1/w-w).
+- The inner ladder DB(K) at fixed K, all 29 sectors: the top sector's leading singularity is rational (this confirms the hand derivation),
+  but two 5-line sectors are not:
+  - e2 (or, by mirror symmetry, e4) contracted: root of (v^2+1)(w^2+1)(v^2w^2+v^2-4vw+w^2+1), degree 4 in w;
+  - e5 contracted, mirror of e1 contracted: root of w(v^2+1)(v^6w-5v^4w+4v^3w^2+4v^3-5v^2w+w), degree 3 in w.
+  The second one is the TOP sector of the e1-contracted integral that I1 = J0[p.K] - 2 J0[p.k1] needs. Its fibre in w is genus 1.
+- Verdict: in this chart the letters are not rational in (v,w), and the e1-contracted term is elliptic in w. Another chart was not
+  tried. With step 1 done for LR, this slicing is not worth more time.
+- (The "outer Gram (fixed)" line for e1+e4|e5+e2|k2 in the log is a tooling artifact: that sector has a free variable.)
+
+## 3. Step 3: not started (H1 is derived by a1d; my side is HVALUES.md)
 Expected shape (derived, unchecked): the outer measures are dq^2/R = dw/w (with q^2+1+t = sqrt(t)(w+1/w)) and a dlog in v, so with
 rational letters each outer step is one mlib integration. Unknown: the letters in v after the w-integral, and whether they are positive
 on the range.
@@ -560,7 +596,6 @@ or the integrals done chart by chart. (iii) two outer integrals, one mlib kernel
 steps but adds (i) and (ii), for which I have no measured analogue. Estimate: 10,000 to 25,000 lines, low confidence.
 
 ## 5. Next steps, in order
-1. Step 1 numerics: direct V1 at 3 Euclidean points (integrate a2, a3 analytically, 3-D double-exponential quadrature), then sum the
-   cuts with lambda > 0 (or rho_a + rho_b'), then the dispersion integral, to 8 digits.
-2. Check assumption (A) on all sectors: Baikov leading singularities of the 4- and 3-line sectors.
-3. H1 from the cut representation, Int dxi/xi of weight-2 functions, with its symbol; check K1..K12 and linearity in w with mlib's `gen.py`.
+1. (done) Step 1. 2. (done) (A), (B) at maximal-cut level. 3. (done) candidate-4 bounded test.
+4. Compare HVALUES.md with a1d's H1; if they agree, his H1 is the function and its letters decide step 2 for good.
+5. H1 from the cut representation, Int dxi/xi of weight-2 functions, with its symbol; check K1..K12 and linearity in w with mlib's `gen.py`.
