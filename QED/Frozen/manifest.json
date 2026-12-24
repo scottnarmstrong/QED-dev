@@ -42365,7 +42365,7 @@
         "module": "QED.Provider.ThreeLoop.VertexSetEPauliLimit",
         "export": "QED.Provider.ThreeLoop.isFormFactorPair_vertexSetE_pauli_limit"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "62ba2c8fa3763a3236e19180b20bc651e2aa398a2cd73c8219e8227ca3365d24",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {
@@ -42688,7 +42688,7 @@
         "module": "QED.Provider.ThreeLoop.VertexOrderSevenPauliLimit",
         "export": "QED.Provider.ThreeLoop.isFormFactorPair_vertexOrderSeven_pauli_limit"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "e4a9d497c569ff5a920c4cd19c05dd69dcf0d911ed7ef26a7d0848896bfc567d",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {
