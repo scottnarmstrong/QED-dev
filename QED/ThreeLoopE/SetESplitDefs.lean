@@ -204,6 +204,21 @@ def check (D : ThmR.Data) (X : ThmR.Term) : Bool :=
         (Ns.getD b []).usesOnly (List.range (C.fac b).atoms.length)) &&
           eqvCode (C.numL D X) C.numR))))))
 
+/-- The structural part of the check: all of `check` but the comparison of the numerators. -/
+def shape (D : ThmR.Data) (X : ThmR.Term) : Bool :=
+  C.linesOK && (eqv (D.p X.u) (prod (C.fs.map Fac.U)) && (C.fs.all (fun f => pos f.U) &&
+    (C.fs.all (Fac.own C.p C.N) && (C.exOK D X && (C.repsOK D X &&
+      C.num.all (fun Ns => (List.range C.fs.length).all fun b =>
+        (Ns.getD b []).usesOnly (List.range (C.fac b).atoms.length)))))))
+
+/-- **A valid split**: the structural part of the check passes, and the two numerators have the
+same values. The second part may be proved by `check` or in another way. -/
+structure Valid (D : ThmR.Data) (X : ThmR.Term) : Prop where
+  /-- The structural part. -/
+  shape : C.shape D X = true
+  /-- The numerators are equal. -/
+  num : ∀ v : ℕ → ℝ, (C.numL D X).eval v = C.numR.eval v
+
 end Split
 
 /-! ### Values -/
