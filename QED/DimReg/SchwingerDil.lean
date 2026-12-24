@@ -265,6 +265,53 @@ theorem integrableOn_schw {n : Fin N → ℤ} {d : ℝ} (hd : 0 < d)
     exact (Real.norm_of_nonneg (mul_nonneg (mul_pos hp (Real.rpow_pos_of_pos (S.U_pos hx) _)).le
       (mul_pos (Real.rpow_pos_of_pos ht _) (Real.exp_pos _)).le)).symm
 
+/-- The hypotheses on a label and a dimension for the continuation along the word `L`. -/
+structure Good (F : FacetFamily N) (L : List (List ℤ)) (n : Fin N → ℤ) (d : ℝ) : Prop where
+  pos : ∀ i, 1 ≤ n i
+  nonRes : F.NonRes (fun i => (n i : ℂ)) d
+  slack : ∀ u ∈ F.U, 0 < slackR u n d + L.count u
+
+theorem slackR_shift (u : List ℤ) (n : Fin N → ℤ) (d : ℝ) (a : List ℕ) :
+    slackR u (shiftZ n a) (d + 2) = slackR u n d + rowNat N u a := by
+  simp only [slackR, shiftZ, rowNat, expFn, Int.cast_add, mul_add, Finset.sum_add_distrib,
+    Int.cast_sum, Int.cast_mul]
+  push_cast
+  ring
+
+theorem Good.shift {u : List ℤ} {L : List (List ℤ)} {n : Fin N → ℤ} {d : ℝ}
+    (h : Good F (u :: L) n d) {t : List ℕ × ℕ} (ht : t ∈ F.G) :
+    Good F (u :: L) (shiftZ n t.1) (d + 2) ∧
+      (rowNat N u t.1 ≠ 0 → Good F L (shiftZ n t.1) (d + 2)) := by
+  have h1 : ∀ i, 1 ≤ shiftZ n t.1 i := fun i =>
+    (h.pos i).trans (le_add_of_nonneg_right (Int.natCast_nonneg _))
+  have h2 : F.NonRes (fun i => (shiftZ n t.1 i : ℂ)) ((d + 2 : ℝ) : ℂ) := by
+    simpa only [natShift_cast, Complex.ofReal_add, Complex.ofReal_ofNat] using h.nonRes.shift ht
+  refine ⟨⟨h1, h2, fun w hw => ?_⟩, fun h0 => ⟨h1, h2, fun w hw => ?_⟩⟩ <;>
+  · have h3 := h.slack w hw
+    have h4 := F.valid w hw t ht
+    have h5 : (0 : ℝ) ≤ rowNat N w t.1 := by exact_mod_cast h4
+    rw [slackR_shift]
+    first
+    | linarith
+    | by_cases he : u = w
+      · subst he
+        have h6 : (1 : ℝ) ≤ rowNat N u t.1 := by exact_mod_cast (by omega : 1 ≤ rowNat N u t.1)
+        rw [List.count_cons_self] at h3
+        push_cast at h3
+        linarith
+      · rw [List.count_cons_of_ne he] at h3
+        linarith
+
+theorem psi_add_two (d : ℝ) {x : Fin N → ℝ} (hx : x ∈ orth (Fin N)) :
+    S.psi (d + 2) x = S.psi d x / S.U.eval x := by
+  rw [psi, psi, show -((d + 2) / 2) = -(d / 2) - 1 by ring, Real.rpow_sub_one (S.U_pos hx).ne']
+  ring
+
+/-- The logarithmic derivative of `psi` along the row `u`. -/
+noncomputable def psi' (u : List ℤ) (d : ℝ) (x : Fin N → ℝ) : ℝ :=
+  -(d / 2) * (rowSum N u S.U x * S.psi (d + 2) x) - rowSum N u S.Φ x * S.psi (d + 2) x +
+    S.Φ.eval x * (rowSum N u S.U x * S.psi (d + 2 + 2) x)
+
 end FacetFamily.Split
 
 end QED.DimReg.LineCont
