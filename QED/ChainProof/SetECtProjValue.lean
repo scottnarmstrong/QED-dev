@@ -59,7 +59,8 @@ def ContourValue (β : Fin L → ℝ) (R : (Fin L → Fin 4 → ℝ) → ℂ) (v
 
 theorem ae_energy_ne_zero : ∀ᵐ ℓ : Fin L → Fin 4 → ℝ, ∀ s, ℓ s 0 ≠ 0 :=
   ae_all_iff.2 fun s => (Measure.quasiMeasurePreserving_eval (fun _ : Fin L =>
-    (volume : Measure (Fin 4 → ℝ))) s).ae (Measure.ae_eval_ne (μ := fun _ : Fin 4 => (volume : Measure ℝ)) 0 0)
+    (volume : Measure (Fin 4 → ℝ))) s).ae 
+      (Measure.ae_eval_ne (μ := fun _ : Fin 4 => (volume : Measure ℝ)) 0 0)
 
 /-- The continuation is unique on the contour. -/
 theorem continuation_unique {β : Fin L → ℝ} {F G : (Fin L → Fin 4 → ℂ) → ℂ}
@@ -78,8 +79,10 @@ theorem continuation_unique {β : Fin L → ℝ} {F G : (Fin L → Fin 4 → ℂ
   refine AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq
     (f := fun a => F (shiftPt a β ℓ)) (g := fun a => G (shiftPt a β ℓ)) (U := U)
     (z₀ := ((0 : ℝ) : ℂ))
-    (fun a ha => (hF a ((hU a ha).trans_le (min_le_left _ _))).comp (f := fun a => shiftPt a β ℓ) (hs a))
-    (fun a ha => (hG a ((hU a ha).trans_le (min_le_right _ _))).comp (f := fun a => shiftPt a β ℓ) (hs a))
+    (fun a ha => (hF a ((hU a ha).trans_le (min_le_left _ _))).comp
+      (f := fun a => shiftPt a β ℓ) (hs a))
+    (fun a ha => (hG a ((hU a ha).trans_le (min_le_right _ _))).comp
+      (f := fun a => shiftPt a β ℓ) (hs a))
     ((convex_Ioo _ _).linear_preimage _).isPreconnected ?_ ?_ ?_
   · simpa [U] using hm
   · have ht : Tendsto (fun t : ℝ => (t : ℂ)) (𝓝[≠] 0) (𝓝[≠] (((0 : ℝ) : ℂ))) :=
@@ -283,7 +286,8 @@ theorem powerCount_of_pick {N : Matrix (Fin L) (Fin L) ℤ} (hN : IsUnit N.det)
     · refine Continuous.aestronglyMeasurable (continuous_finsetProd _ fun i _ => ?_)
       have := continuous_rowv (E := E) ((projLines O Q row side).row i)
       exact ((continuous_const.add this.norm).pow _).mul
-        (((continuous_const.add this.norm).pow 2).inv₀ fun ℓ => pow_ne_zero 2 (add_pos_of_pos_of_nonneg one_pos (norm_nonneg _)).ne')
+        (((continuous_const.add this.norm).pow 2).inv₀ fun ℓ =>
+          pow_ne_zero 2 (add_pos_of_pos_of_nonneg one_pos (norm_nonneg _)).ne')
     · rw [Real.norm_eq_abs, abs_of_nonneg (ProjLines.maj_nonneg _ _)]
       exact hle E ℓ
   exact ⟨key ℝ (by simp) (abs_det_matrixAct hN).1, key (Fin 4 → ℝ) (by simp)

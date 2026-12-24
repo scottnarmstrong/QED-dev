@@ -167,7 +167,8 @@ theorem exists_le_norm_den_one {b : Fin L → ℝ} {i : ι} (hb : S.off b i ^ 2 
     have h7 : κ * (1 + ‖r‖ ^ 2) ≤ Y + g + (1 / 4) ^ 2 * r 0 ^ 2 := by
       have h8 : κ * (1 + ‖r‖ ^ 2) ≤ κ * (1 + r 0 ^ 2 + 2 * Y + 2 * Q) :=
         mul_le_mul_of_nonneg_left (by linarith) hmin.le
-      nlinarith [mul_le_mul_of_nonneg_right hκ1 hY, mul_le_mul_of_nonneg_right hκ1 (sq_nonneg (r 0)),
+      nlinarith [mul_le_mul_of_nonneg_right hκ1 hY,
+        mul_le_mul_of_nonneg_right hκ1 (sq_nonneg (r 0)),
         mul_nonneg hmin.le hQ0]
     calc c₀ * (1 + ‖r‖) ^ 2 ≤ c₀ * (2 * (1 + ‖r‖ ^ 2)) := mul_le_mul_of_nonneg_left h6 hc₀0.le
       _ = 1 / 8 * (κ * (1 + ‖r‖ ^ 2)) := by rw [hc₀]; ring

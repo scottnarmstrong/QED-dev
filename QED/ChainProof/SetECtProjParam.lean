@@ -258,7 +258,8 @@ theorem integral_shift_quad (hA : A.PosDef) (hV : e ⬝ᵥ A *ᵥ e < V)
       fun ℓ => pow_ne_zero _ (hne ζ h1 ℓ))
     exact (MvPolynomial.continuous_eval P).comp (continuous_pi fun j =>
       ((hcons j.1 j.2).comp (Continuous.prodMk_right ζ)).sub continuous_const)
-  have hdiff : ∀ ζ : ℂ, |ζ.re| ≤ r → ∀ ℓ, DifferentiableAt ℂ (fun ζ => quadK A V e σ P n ζ ℓ) ζ := by
+  have hdiff : ∀ ζ : ℂ, |ζ.re| ≤ r → ∀ ℓ,
+      DifferentiableAt ℂ (fun ζ => quadK A V e σ P n ζ ℓ) ζ := by
     intro ζ h1 ℓ
     have hq : DifferentiableAt ℂ (fun ζ : ℂ =>
         quadC A (fun s => I * ℓ s 0 + ζ * e s) (fun s c => ℓ s c.succ) + V) ζ := by
@@ -659,7 +660,8 @@ theorem integral_eq_pvL {b : Fin L → ℝ} (hb : S.Gap b)
         exact Finset.sum_pos' (fun i _ => mul_nonneg (h0 i) (hpos _ i).le)
           ⟨i, Finset.mem_univ i, mul_pos hi (hpos _ i)⟩
       rw [h1] at h2
-      have h3 : quadC (symanzikMatrix S.α (simplexPoint x)) (fun s => I * ((-u) s 0 : ℝ) + (e s : ℂ))
+      have h3 : quadC (symanzikMatrix S.α (simplexPoint x))
+          (fun s => I * ((-u) s 0 : ℝ) + (e s : ℂ))
           (fun s c => (-u) s c.succ + spatialShift S.α S.q (simplexPoint x) s c) =
           ((-(e ⬝ᵥ symanzikMatrix S.α (simplexPoint x) *ᵥ e) : ℝ) : ℂ) := by
         simp [quadC, u, quadForm_eq, dot_mulVec_eq]

@@ -230,7 +230,8 @@ noncomputable def projLines : ProjLines L (Fin n ⊕ Fin L × Bool) where
 
 /-- The numerator of the entry `μ i j`. -/
 noncomputable def projNum (a : Fin 3) (μ i j : Fin 4) (t : ℂ) (w : Fin L → Fin 4 → ℂ) : ℂ :=
-  (((2 * Real.pi) ^ (4 * L) : ℝ) : ℂ)⁻¹ * (∏ _c : Fin L, (1 / I) * ((Q.Λ : ℂ) ^ 2 - (Q.mγ : ℂ) ^ 2)) *
+  (((2 * Real.pi) ^ (4 * L) : ℝ) : ℂ)⁻¹ * 
+    (∏ _c : Fin L, (1 / I) * ((Q.Λ : ℂ) ^ 2 - (Q.mγ : ℂ) ^ 2)) *
     ∑ r : Fin L → Fin 4, (∏ c, sdTraceMetricSign (r c)) *
       lineProd n (fun l => vtxC Q (κ (O.ord l)) (O.lab μ r (O.ord l))
           (OpenData.prev 0 (fun l => (projLines O Q row side).qx a t w (.inl l)) l))
@@ -283,7 +284,8 @@ theorem numer_projNum (a : Fin 3) (μ i j : Fin 4) :
 variable {O row side} {ext : Line C → Fin 2 → ℤ}
 
 /-- The incoming (`σ = -1`) and outgoing (`σ = 1`) momentum at the transfer `t e_a`. -/
-theorem qx_projLines (R : Route O ext side) (a : Fin 3) (t : ℝ) (ℓ : Fin L → Fin 4 → ℝ) (l : Fin n) :
+theorem qx_projLines (R : Route O ext side) (a : Fin 3) (t : ℝ) (ℓ : Fin L → Fin 4 → ℝ)
+    (l : Fin n) :
     (projLines O Q row side).qx a t (fun s μ => (ℓ s μ : ℂ)) (.inl l) =
       cx (rowMom row ext (restMomentum Q.m - (t / 2) • axis a) (restMomentum Q.m + (t / 2) • axis a)
         ℓ (.inl (O.line l))) := by
@@ -314,7 +316,8 @@ theorem linkIntegrand_eq_ratF (R : Route O ext side) (a : Fin 3) (ε t : ℝ)
   set p' := restMomentum Q.m + (t / 2) • axis a
   have hph : ∀ c : Fin L, photonScalar Q.mγ Q.Λ ε (rowMom row ext p p' ℓ (.inr (O.phot c))) =
       ((Q.Λ : ℂ) ^ 2 - (Q.mγ : ℂ) ^ 2) *
-        ∏ b : Bool, ((projLines O Q row side).den a ε t (fun s μ => (ℓ s μ : ℂ)) (.inr (c, b)))⁻¹ := by
+        ∏ b : Bool,
+          ((projLines O Q row side).den a ε t (fun s μ => (ℓ s μ : ℂ)) (.inr (c, b)))⁻¹ := by
     intro c
     have h1 := hD (.inr (c, false))
     have h2 := hD (.inr (c, true))
