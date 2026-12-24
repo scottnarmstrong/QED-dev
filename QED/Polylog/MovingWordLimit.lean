@@ -74,7 +74,8 @@ theorem mem (h : MwordSplit d k b m M N S) {w : List ι} (hw : ∀ i ∈ w, i �
       MwordIn (m * y ^ N) M (w.map (d · y)) := by
   filter_upwards [h.ev, mword_eventually_unit] with y h1 hy
   have hp := pow_pos hy.1 N
-  refine ⟨hy, mul_pos h.m_pos hp, (mul_le_of_le_one_left hp.le h.m_le).trans (pow_le_one₀ hy.1.le hy.2.le),
+  refine ⟨hy, mul_pos h.m_pos hp, (mul_le_of_le_one_left hp.le h.m_le).trans
+    (pow_le_one₀ hy.1.le hy.2.le),
     fun r hr => ?_⟩
   obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr
   exact (h1 i (hw i hi)).1.imp_right fun e => ⟨e, (h1 i (hw i hi)).2.1⟩

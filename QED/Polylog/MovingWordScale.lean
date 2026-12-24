@@ -131,7 +131,8 @@ theorem mwordReg_scale {o : ι} {r : ι → ℝ → ℝ} {w : List ι} {A : List
   refine h2.congr ?_
   filter_upwards [hr, self_mem_nhdsWithin] with y hy (hy0 : 0 < y)
   have e : y ^ p = exp (log y * p) := by rw [← rpow_def_of_pos hy0, rpow_intCast]
-  rw [e, mwordInf_exp (r := fun i => r i y) (h0 y) (w.length + 1) w (by omega) hy, Finset.sum_range_succ',
+  rw [e, mwordInf_exp (r := fun i => r i y) (h0 y) (w.length + 1) w (by omega) hy,
+    Finset.sum_range_succ',
     ← List.sum_toFinset _ List.nodup_range, List.toFinset_range]
   congr 1
   · refine Finset.sum_congr rfl fun j _ => ?_
