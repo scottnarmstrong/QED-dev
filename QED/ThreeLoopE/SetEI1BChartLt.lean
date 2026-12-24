@@ -183,7 +183,8 @@ theorem i1BLt_letters_top (i : ℕ) : (∀ Y, 0 ≤ Y → i1WB2SLt (i1BG (exp Y)
         simp only [i1WB2SLt]; field_simp
   | 6 =>
     exact fk 6 (fun g => (g + 1) ^ 2 / (2 * g ^ 2 + 2 * g + 1))
-      (by fun_prop) (fun x h0 h1 => bd (by positivity) (by nlinarith) (by nlinarith [pow_nonneg h0 3])
+      (by fun_prop) (fun x h0 h1 => bd (by positivity) (by nlinarith)
+        (by nlinarith [pow_nonneg h0 3])
         (by nlinarith [pow_nonneg h0 3])) fun g hg => by
         simp only [i1WB2SLt]; field_simp
   | 7 =>
@@ -195,7 +196,8 @@ theorem i1BLt_letters_top (i : ℕ) : (∀ Y, 0 ≤ Y → i1WB2SLt (i1BG (exp Y)
         simp only [i1WB2SLt]; field_simp
   | n + 8 =>
     exact fk (n + 8) (fun g => (g + 1) ^ 3 / (3 * g ^ 2 + 3 * g + 1))
-      (by fun_prop) (fun x h0 h1 => bd (by positivity) (by nlinarith [pow_nonneg h0 2, pow_nonneg h0 3])
+      (by fun_prop) (fun x h0 h1 => bd (by positivity)
+        (by nlinarith [pow_nonneg h0 2, pow_nonneg h0 3])
         (by nlinarith [pow_nonneg h0 2, pow_nonneg h0 3,
           mul_nonneg (pow_nonneg h0 2) (sub_nonneg.2 h1)])
         (by nlinarith [pow_nonneg h0 2, pow_nonneg h0 3])) fun g hg => by

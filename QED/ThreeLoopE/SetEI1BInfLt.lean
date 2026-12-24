@@ -42,7 +42,8 @@ noncomputable def i1BLtAsym (T : List I1TabTerm) (g : ℝ) : ℝ[X] :=
 
 variable {T U : List I1TabTerm} {g : ℝ}
 
-theorem i1BLtAsym_append : i1BLtAsym (T ++ U) g = i1BLtAsym T g + i1BLtAsym U g := by simp [i1BLtAsym]
+theorem i1BLtAsym_append : i1BLtAsym (T ++ U) g = i1BLtAsym T g + i1BLtAsym U g := by
+  simp [i1BLtAsym]
 
 theorem i1BLtAsym_coeff_zero : (i1BLtAsym T g).coeff 0 = i1BLtInf T g := by
   induction T with
@@ -144,8 +145,8 @@ theorem i1BLtVanish_of_zero (h : ∀ S G s g, i1TabSum S G T s g = 0) : I1BLtVan
 
 /-- **The row pair is in the class**, if the regularized values at `s = ∞` of four tables are
 zero. -/
-theorem i1BLtA_mem_of_inf (hA : I1BLtInfZero i1BLtA) (h0 : I1BLtInfZero i1BLtE0) (h1 : I1BLtInfZero i1BLtE1)
-    (h00 : I1BLtInfZero i1BLtE00) : WexpMem {0, 1} (i1BLtRho i1BLtA) := by
+theorem i1BLtA_mem_of_inf (hA : I1BLtInfZero i1BLtA) (h0 : I1BLtInfZero i1BLtE0)
+    (h1 : I1BLtInfZero i1BLtE1) (h00 : I1BLtInfZero i1BLtE00) : WexpMem {0, 1} (i1BLtRho i1BLtA) := by
   have lE {T : List I1TabTerm} (h : i1BLetters 9 T) : i1BLetters 9 (i1BLtE T) :=
     h.strip.append h.strip
   have mem {l : ℕ} (hl : l ∈ Finset.Ico 3 9) : l ∈ Finset.Ico 2 9 := by
