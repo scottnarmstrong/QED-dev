@@ -564,4 +564,37 @@ theorem OvSizes.top_bound (H : OvSizes S L zl soft v) {l₃ l₆ l₈ : ℕ} {R 
 
 end
 
+/-! ### The leading monomials -/
+
+/-- The sizes of `c₂₂, c₂₃, c₃₃` for the inner blocks alone. -/
+@[expose] def ovSz₀ : ℕ → List (List ℤ)
+  | 6 => [[1], [0, 1, 0, 0, 0, 2]]
+  | 7 => [[0, 1, 0, 0, 0, 1]]
+  | _ => [[0, 1]]
+
+/-- Whether `R` covers the leading monomials with the limits `l₆`, `l₈`. -/
+@[expose] noncomputable def ovLeadOk (l₆ l₈ : ℕ) (R : List (List ℤ)) : Bool :=
+  (ovTri 6).all fun t => bif Nat.ble t.1 l₆ && Nat.ble t.2.2 l₈ then
+    ovAllCov R (ovMulPow (ovSz₀ 6) t.1 (ovMulPow (ovSz₀ 7) t.2.1 (ovMulPow (ovSz₀ 8) t.2.2 [[]])))
+      else true
+
+/-- **The leading monomials are bounded by the list.** -/
+theorem ovLead_bound {ι : Type*} {S : Set ι} {L : ι → List ℝ} {l₆ l₈ : ℕ} {R : List (List ℤ)}
+    (h : ovLeadOk l₆ l₈ R = true) (hL : ∀ i ∈ S, ∀ x ∈ (L i).drop 3, x ≤ 0) {v : ℕ → ι → ℝ}
+    (h0 : ∀ k, ∀ i ∈ S, 0 ≤ v k i) (hv : ∀ k, 6 ≤ k → k ≤ 8 → OvLe S L (v k) (ovSz₀ k))
+    {n₆ n₇ n₈ : ℕ} (hP : n₆ + n₇ + n₈ = 6) (h₆ : n₆ ≤ l₆) (h₈ : n₈ ≤ l₈) :
+    OvLe S L (fun i => v 6 i ^ n₆ * (v 7 i ^ n₇ * (v 8 i ^ n₈ * 1))) R := by
+  have one : OvLe S L (fun _ => (1 : ℝ)) [[]] := OvLe.of_const zero_le_one fun _ _ => le_rfl
+  have p : ∀ k n, ∀ i ∈ S, 0 ≤ v k i ^ n := fun k n i hi => pow_nonneg (h0 k i hi) n
+  have p8 : ∀ i ∈ S, 0 ≤ v 8 i ^ n₈ * 1 := fun i hi => mul_nonneg (p 8 _ i hi) zero_le_one
+  have c8 := (hv 8 (by norm_num) le_rfl).mulPow (h0 8) one (fun _ _ => zero_le_one) n₈
+  have c7 := (hv 7 (by norm_num) (by norm_num)).mulPow (h0 7) c8 p8 n₇
+  have c6 := (hv 6 le_rfl (by norm_num)).mulPow (h0 6) c7
+    (fun i hi => mul_nonneg (p 7 _ i hi) (p8 i hi)) n₆
+  have ok := List.all_eq_true.1 h _ (tri_mem hP)
+  have e : (Nat.ble n₆ l₆ && Nat.ble n₈ l₈) = true := by
+    rw [Bool.and_eq_true]; exact ⟨Nat.ble_eq_true_of_le h₆, Nat.ble_eq_true_of_le h₈⟩
+  simp only [e, Bool.cond_true] at ok
+  exact c6.cov hL ok
+
 end QED.ThreeLoopE.SetEOv

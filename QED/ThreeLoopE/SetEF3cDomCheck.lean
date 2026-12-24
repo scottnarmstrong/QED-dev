@@ -410,6 +410,9 @@ end
       (ovShiftV.map (fun q => ovAdd (ovSmul 3 q) [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15]) ++
         ovShiftV.map (fun q => ovAdd (ovSmul 6 q) [0, 0, 0, 0, 0, 0, 0, 0, 0, -3, 12])))
 
+/-- The factor `z`. -/
+@[expose] def ovZ : List ℤ := [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12]
+
 /-- The problems of a region: the class `R`, the corner and the factors `Q`. -/
 @[expose] def ovProbs (co : ℕ) (b : List ℤ) (R Q : List (List ℤ)) : List (List ℤ) :=
   R.flatMap fun e => (ovChoices co e).flatMap fun c => Q.map fun q => ovAdd b (ovAdd c q)
