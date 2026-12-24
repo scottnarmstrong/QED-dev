@@ -143,7 +143,7 @@ theorem fpable_of_reg {c₀ c₁ : ℝ} {S : Set ℝ} (hS : S.Finite)
     refine IsBigO.of_bound 2 ?_
     filter_upwards [h.abs.eventually_le_const (show |(0 : ℝ)| < 1 by simp), h'] with s h1 h2
     have h3 : 0 < 1 + s ^ 2 := by positivity
-    rw [Real.norm_eq_abs, Real.norm_of_nonneg (inv_nonneg.2 h3.le), ← div_eq_mul_inv, le_div_iff₀ h3]
+    rw [norm_eq_abs, Real.norm_of_nonneg (inv_nonneg.2 h3.le), ← div_eq_mul_inv, le_div_iff₀ h3]
     rw [abs_mul, abs_of_nonneg (sq_nonneg s)] at h1
     nlinarith [abs_nonneg (F s)]
   have hg (l : Filter ℝ) : IntegrableAtFilter (fun s : ℝ => (1 + s ^ 2)⁻¹) l :=

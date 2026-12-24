@@ -201,8 +201,8 @@ theorem sl_principalValue (hs : 0 < s) (hg : 0 < g) :
   have H := HasPVFP.list_sum h0 slWords fun a ha => HasPVFP.list_sum h0 (splits a.1.reverse)
     fun p hp => HasPVFP.list_sum h0 (pathWords slCodeU p.1) fun x hx =>
       (sl_word hs hg (x := x) (by
-        have h := List.all_eq_true.1 (List.all_eq_true.1 (List.all_eq_true.1 slX_mem a ha) p hp) x hx
-        simpa using h)).const_mul (-(a.2 : ℝ) * slPath s g p.2)
+        have := List.all_eq_true.1 (List.all_eq_true.1 (List.all_eq_true.1 slX_mem a ha) p hp) x hx
+        simpa using this)).const_mul (-(a.2 : ℝ) * slPath s g p.2)
   rw [← e9]
   convert H.congr (b := 0) h9 (ψ := slDensity s g) fun u hu hua _ => ?_ using 1
   · rw [← slRaw_value hs hg]
