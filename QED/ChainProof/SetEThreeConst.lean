@@ -33,11 +33,12 @@ all factors `i`, `-e⁷ / ((2 π)¹² m¹²) · 1/48` times photon factors and l
 product of these factors with `i³` (contour), `1/i` (`diagVertex`) and `e⁻¹` (projection), which is
 `setEConst 4 · e⁶ / (64 π⁶)` (`three_arith`).
 
-**Assumed** (`SetEThreeOpen`, not proved for any family): `contour`, the limits `ε → 0` of the
-diagrams, their covariance, and their Pauli projection as a contour integral; `schwinger`, the
-contour integral at unit mass as `i³` times the parametric integral of the Gaussian momentum
-integral `gaussMom` with insertions. These assumptions display no power of `π`, `e` or `2`, but the
-weight `w` and the signs `sg` are free: an instance must give them without a hidden constant.
+**Assumed** (`SetEThreeOpen`; `f3c_schwinger` proves the second field for f3c): `contour`, the
+limits `ε → 0` of the diagrams, their covariance, and their Pauli projection as a contour integral;
+`schwinger`, the contour integral at unit mass as `i³` times the parametric integral of the Gaussian
+momentum integral `gaussMom` with insertions. These assumptions display no power of `π`, `e` or `2`,
+but the weight `w` and the signs `sg` are free: an instance must give them without a hidden
+constant.
 -/
 
 @[expose] public section
@@ -167,26 +168,37 @@ theorem densThree_gaussMom {n : ℕ} (f : Fin 10) {ext : (Fin n → ℝ) → Fin
   simp only [densThree, gInsPow_gaussMom f _ hα, mul_left_comm _ ((Real.pi : ℂ) ^ 6),
     List.sum_map_mul_left]
 
-/-- **What is still assumed about the family `f`**, for a parametrization `ext` of the nine
-parameters on the set `S`, with photon parameters `ph`, weight `w`, signs `sg` and powers `kk`. -/
-structure SetEThreeOpen (P₀ : Params) (f : Fin 10) {n : ℕ} (ph : Finset (Fin n))
-    (S : Set (Fin n → ℝ)) (ext : (Fin n → ℝ) → Fin 9 → ℝ) (w : (Fin n → ℝ) → ℂ)
-    (sg : List ℤ → ℂ) (kk : List ℤ → Fin 9 → ℕ) : Prop where
-  /-- The limits `ε → 0`, their covariance, and the contour integral of the projected integrand. -/
-  contour : ∀ M₁ M₂ c₁ c₂ mγ Λ : ℝ, P₀.m < M₁ → P₀.m < M₂ → 1 + c₁ + c₂ = 0 →
+/-- **The Schwinger form of the contour integral at unit mass**, for the family `f`. -/
+def SchwingerForm (P₀ : Params) (f : Fin 10) {n : ℕ} (ph : Finset (Fin n)) (S : Set (Fin n → ℝ))
+    (ext : (Fin n → ℝ) → Fin 9 → ℝ) (w : (Fin n → ℝ) → ℂ) (sg : List ℤ → ℂ)
+    (kk : List ℤ → Fin 9 → ℕ) : Prop :=
+  ∀ mγ Λ : ℝ, 0 < mγ → mγ < Λ → mγ < 2 * P₀.m → ∀ β, ShiftThree (mγ / P₀.m) β →
+    ∀ (R : (Fin 3 → Fin 4 → ℝ) → ℂ) (v : ℂ),
+      (∀ ℓ, (∀ i, seTraceDen f (cx (ℓ 0)) (cx (ℓ 1)) (cx (ℓ 2)) i ≠ 0) →
+        R ℓ = unitThree f (mγ / P₀.m) (Λ / P₀.m) ℓ) → ContourValue β R v →
+      v = I ^ 3 * ∫ α in S, (setERegulator ph P₀.m (mγ, Λ) α : ℂ) *
+        densThree f ext w sg kk (gaussMom f) α
+
+/-- **The contour part**, for the family `f`: the limits `ε → 0`, their covariance, and the contour
+integral of the projected integrand. -/
+def ContourForm (P₀ : Params) (f : Fin 10) : Prop :=
+  ∀ M₁ M₂ c₁ c₂ mγ Λ : ℝ, P₀.m < M₁ → P₀.m < M₂ → 1 + c₁ + c₂ = 0 →
     P₀.m ^ 2 + c₁ * M₁ ^ 2 + c₂ * M₂ ^ 2 = 0 → 0 < mγ → mγ < Λ → mγ < 2 * P₀.m →
     ∀ D : Graded.Counterterms (Fin 3 ⊕ Fin 0 × Fin 3),
       let P := regParams P₀ M₁ M₂ c₁ c₂ mγ Λ
       let Φ := regFlavors P₀ M₁ M₂ c₁ c₂ mγ Λ
       ∃ β, ShiftThree (mγ / P₀.m) β ∧ ∃ v, PauliValue P₀.m
         (fun ε => famDiag { P with ε := ε } Φ D f) β (projThree (ctParamsLevel P Φ D 0) f) v
+
+/-- **What is still assumed about the family `f`**, for a parametrization `ext` of the nine
+parameters on the set `S`, with photon parameters `ph`, weight `w`, signs `sg` and powers `kk`. -/
+structure SetEThreeOpen (P₀ : Params) (f : Fin 10) {n : ℕ} (ph : Finset (Fin n))
+    (S : Set (Fin n → ℝ)) (ext : (Fin n → ℝ) → Fin 9 → ℝ) (w : (Fin n → ℝ) → ℂ)
+    (sg : List ℤ → ℂ) (kk : List ℤ → Fin 9 → ℕ) : Prop where
+  /-- The limits `ε → 0`, their covariance, and the contour integral of the projected integrand. -/
+  contour : ContourForm P₀ f
   /-- The Schwinger form of the contour integral at unit mass. -/
-  schwinger : ∀ mγ Λ : ℝ, 0 < mγ → mγ < Λ → mγ < 2 * P₀.m → ∀ β, ShiftThree (mγ / P₀.m) β →
-    ∀ (R : (Fin 3 → Fin 4 → ℝ) → ℂ) (v : ℂ),
-      (∀ ℓ, (∀ i, seTraceDen f (cx (ℓ 0)) (cx (ℓ 1)) (cx (ℓ 2)) i ≠ 0) →
-        R ℓ = unitThree f (mγ / P₀.m) (Λ / P₀.m) ℓ) → ContourValue β R v →
-      v = I ^ 3 * ∫ α in S, (setERegulator ph P₀.m (mγ, Λ) α : ℂ) *
-        densThree f ext w sg kk (gaussMom f) α
+  schwinger : SchwingerForm P₀ f ph S ext w sg kk
 
 theorem contourValue_mul {L : ℕ} {β : Fin L → ℝ} {R : (Fin L → Fin 4 → ℝ) → ℂ} {v : ℂ}
     (h : ContourValue β R v) (z : ℂ) : ContourValue β (fun k => z * R k) (z * v) := by
