@@ -165,17 +165,17 @@
   },
   {
    "set": "e",
-   "item": "masters: all proved except the value of I1 (stages 1, 2 and the first terms of the t integration are proved); also left: the link of I1 and I4 to family values",
-   "spent": 40,
+   "item": "masters: all proved except the value of I1, which is derived from eleven statements (two proved, nine open); the link of I1 and I4 to the family values is proved",
+   "spent": 43,
    "lo": 21,
-   "hi": 63
+   "hi": 55
   },
   {
    "set": "e",
-   "item": "analytic layer: data, bridges and sharp densities of all ten families, and the bounds of f3a, f3c, f3d, f3f, f3j are proved; left: the bounds of f3b (f3e), f3g, f3h, f3i, and the link of the family integrals to the masters (first step proved)",
-   "spent": 35,
-   "lo": 5,
-   "hi": 20
+   "item": "analytic layer: data, bridges, sharp densities and bounds of all ten families are proved, and the link of the family integrals to the masters; left: for f3g, that the data of the bound belong to its density (for f3i proved, to be landed)",
+   "spent": 46,
+   "lo": 0,
+   "hi": 2
   },
   {
    "set": "e",
@@ -193,10 +193,10 @@
   },
   {
    "set": "asm",
-   "item": "model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (reviewed on paper, first Lean test running) and the seal audit",
-   "spent": 42,
-   "lo": 6,
-   "hi": 20
+   "item": "model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (the final theorem is reduced to the value of I1, two properties of the counterterm density, and one identity at fixed photon parameters, which follows from the values of the terms of the families, mostly not yet proved) and the seal audit",
+   "spent": 64,
+   "lo": 3,
+   "hi": 14
   },
   {
    "set": "asm",
@@ -206,7 +206,7 @@
    "hi": 0
   }
  ],
- "note": "Effort-weighted estimate, not a milestone count. Each item has worker-sessions spent and a lo-hi range for the remaining effort; completion = spent / (spent + midpoint remaining). Estimates are judgements and change as work reveals scope. Set (e) and assembly re-estimated on 2026-12-24: spent = earlier entries plus one session per packet merged on he6 since 2026-12-23; remaining = current line estimates at about 1,000 hand-written lines per session, plus one session per 10,000 generated lines of I1. Paper work is not counted. The largest uncertainty is I1.",
+ "note": "Effort-weighted estimate, not a milestone count. Each item has worker-sessions spent and a lo-hi range for the remaining effort; completion = spent / (spent + midpoint remaining). Estimates are judgements and change as work reveals scope. Set (e) and assembly re-estimated on 2026-12-24: spent = earlier entries plus one session per packet merged on he6 since 2026-12-23; remaining = current line estimates at about 1,000 hand-written lines per session, plus one session per 10,000 generated lines of I1. Paper work is not counted. The remaining range of the last item was corrected upwards on 2026-12-24: it had been lowered for link work although it consists mostly of the scheme comparison. The largest uncertainties are I1 and the scheme comparison.",
  "sets": {
   "a": {
    "name": "the two-loop vacuum-polarization insertion",
