@@ -6,7 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.DimReg.ThreeLoopLineRel
-public import QED.DimReg.ThreeLoopFace8Convergence
+public import QED.DimReg.ThreeLoopFace8MellinLine
 import QED.DimReg.ThreeLoopPolyEval
 
 /-!
@@ -28,80 +28,24 @@ namespace QED.DimReg.LineCont
 
 variable {N : ℕ}
 
-private def fixedCoefficient (z : ℂ) (t : PowTerm N) : PowTerm N :=
-  ⟨fun _ => t.c z, t.Q, t.j⟩
-
-private theorem fixedCoefficient_deriv (P : MvPolynomial (Fin N) ℝ) (a : ℂ → ℂ) (z : ℂ)
-    (i : Fin N) (t : PowTerm N) :
-    (t.deriv P a i).map (fixedCoefficient z) =
-      (fixedCoefficient z t).deriv P (fun _ => a z) i := rfl
-
-private theorem fixedCoefficient_powTerms (P : MvPolynomial (Fin N) ℝ) (a : ℂ → ℂ) (z : ℂ)
-    (w : List (Fin N)) :
-    (powTerms P a w).map (fixedCoefficient z) = powTerms P (fun _ => a z) w := by
-  induction w using List.reverseRecOn with
-  | nil => rfl
-  | append_singleton w i ih =>
-    rw [powTerms_append, powTerms_append, List.map_flatMap, ← ih, List.flatMap_map]
-    simp only [fixedCoefficient_deriv]
-
-private theorem powFamily_const_at (P : MvPolynomial (Fin N) ℝ) (a : ℂ → ℂ) (z : ℂ)
-    (w : List (Fin N)) : powFamily P a w z = powFamily P (fun _ => a z) w z := by
-  funext y
-  unfold powFamily
-  rw [← fixedCoefficient_powTerms P a z, List.map_map]
-  rfl
-
-private theorem cubeCont_congr_at {D D' : List (Fin N) → ℂ → (Fin N → ℝ) → ℂ}
-    {s s' : ℂ → Fin N → ℂ} {z : ℂ} (hD : ∀ w, D w z = D' w z) (hs : s z = s' z) :
-    ∀ L w E, cubeCont D s L w E z = cubeCont D' s' L w E z
-  | [], w, E => by
-    rw [cubeCont, cubeCont, hD w]
-    congr 1
-    funext j
-    simp only [contExp, hs]
-  | i :: L, w, E => by
-    simp only [cubeCont, cubeCont_congr_at hD hs L, hs]
-
-private theorem lpCont_congr_at (S : LPSectorData N) (K : ℕ) {ν ν' : ℂ → Fin N → ℂ}
-    {d d' : ℂ → ℂ} {z : ℂ} (hν : ν z = ν' z) (hd : d z = d' z) :
-    S.lpCont K ν d z = S.lpCont K ν' d' z := by
-  unfold LPSectorData.lpCont
-  refine Finset.sum_congr rfl fun T _ => congrArg List.sum ?_
-  refine List.map_congr_left fun ps _ => ?_
-  unfold LPSectorData.leafCont cubeMellinCont
-  refine cubeCont_congr_at (fun w => ?_) ?_ _ _ _
-  · rw [powFamily_const_at _ (fun l => d l / 2) z w,
-      powFamily_const_at _ (fun l => d' l / 2) z w, hd]
-  · funext i
-    simp only [LPSectorData.leafS, hν, hd]
-
 namespace LineFamily
 
-private theorem lpCont_eq_Jline_near (F : LineFamily N) (n : Fin N → ℤ) (d : ℂ)
-    (K : ℕ) (hK : F.Kof n d ≤ K) :
-    F.Jline n d =ᶠ[𝓝[≠] (0 : ℂ)] F.S.lpCont K (lineNu F.w n) (lineD F.h d) := by
-  refine eventuallyEq_nhdsNE_of_atRe (F.meromorphicOn_Jline n d) (fun l hl => ?_) ?_
-    zero_mem_halfPlane
-  · refine F.S.meromorphicAt_lpCont K (differentiable_lineNu _ _) (differentiable_lineD _ _)
-      (fun T ps hps i => ?_)
-    exact lt_of_le_of_lt (neg_le_neg (by exact_mod_cast hK)) (F.reGt_Kof n d hl T ps hps i)
-  · filter_upwards [F.eventually_Jline_eq n d, F.eventually_reGt n d 0] with l hj hl
-    exact hj.2.symm.trans (F.S.lpIntegral_eq_lpCont K (differentiable_lineD _ _) hl)
+private theorem Jline_eq_of_same_sector (F H : LineFamily N) (hS : F.S = H.S) (n : Fin N → ℤ)
+    (hn : ∀ i, 1 ≤ n i) {d : ℂ} (hd : Irr d) : F.Jline n d 0 = H.Jline n d 0 := by
+  have hc := H.eventually_Jline_eq n d
+  rw [← hS] at hc
+  obtain ⟨J, hm, hJ, h0, he⟩ := F.exists_lpLine_pos_of_eventually_converges H.w H.h n hn hd
+    (hc.mono fun _ h => h.1)
+  have hJH := eventuallyEq_nhdsNE_of_atRe hm (H.meromorphicOn_Jline n d)
+    ((he.and hc).mono fun _ h => h.1.trans h.2.2) zero_mem_halfPlane
+  rw [← h0]
+  exact tendsto_nhds_unique ((hJ.tendsto.mono_left nhdsWithin_le_nhds).congr' hJH)
+    ((H.continuousAt_Jline_pos hn hd).tendsto.mono_left nhdsWithin_le_nhds)
 
-private theorem val_pos_eq_norm_mul_cont (F : LineFamily N) (n : Fin N → ℤ)
-    (hn : ∀ i, 1 ≤ n i) {d : ℂ} (hd : Irr d) (K : ℕ) (hK : F.Kof n d ≤ K) :
-    F.val n d = F.normF n d 0 * F.S.lpCont K (lineNu F.w n) (lineD F.h d) 0 := by
-  have hc : ContinuousAt (F.S.lpCont K (lineNu F.w n) (lineD F.h d)) 0 := by
-    refine (F.S.analyticAt_lpCont K (differentiable_lineNu _ _) (differentiable_lineD _ _)
-      (fun T ps hps i => ?_) (fun _ _ hps i j => F.leafS_ne_neg hn hd hps i j)).continuousAt
-    exact lt_of_le_of_lt (neg_le_neg (by exact_mod_cast hK))
-      (F.reGt_Kof n d zero_mem_halfPlane T ps hps i)
-  have he : F.Iline n d =ᶠ[𝓝[≠] (0 : ℂ)] fun l =>
-      F.normF n d l * F.S.lpCont K (lineNu F.w n) (lineD F.h d) l :=
-    (F.lpCont_eq_Jline_near n d K hK).mono fun l hl => by rw [Iline, hl]
-  exact tendsto_nhds_unique ((F.tendsto_Iline n hd).congr' he)
-    (((F.continuousAt_normF hd).mul hc).tendsto.mono_left nhdsWithin_le_nhds)
+private theorem val_pos_eq (F : LineFamily N) (n : Fin N → ℤ) (hn : ∀ i, 1 ≤ n i) {d : ℂ}
+    (hd : Irr d) : F.val n d = F.normF n d 0 * F.Jline n d 0 :=
+  tendsto_nhds_unique (F.tendsto_Iline n hd)
+    ((F.continuousAt_Iline_pos hn hd).tendsto.mono_left nhdsWithin_le_nhds)
 
 private theorem val_eq_raised_sum (F : LineFamily N) (i : Fin N) (n : Fin N → ℤ)
     {d : ℂ} (hd : Irr d) :
@@ -125,7 +69,7 @@ private theorem val_eq_raised_sum (F : LineFamily N) (i : Fin N) (n : Fin N → 
         nhdsWithin_le_nhds)).mul (F.tendsto_Iline _ hd.add_two)
   exact tendsto_nhds_unique ((F.tendsto_Iline n hd).congr' he) ht
 
-/-- Two certified line directions on the same sector data give the same normalized
+/-- Two line directions for the same polynomial give the same normalized
 value at any integer label and irrational dimension. -/
 theorem val_eq_of_same_sector (F H : LineFamily N) (hS : F.S = H.S)
     (hLp : F.Lp = H.Lp) (hR : F.R = H.R) (n : Fin N → ℤ)
@@ -137,12 +81,9 @@ theorem val_eq_of_same_sector (F H : LineFamily N) (hS : F.S = H.S)
   | _ k ih =>
     intro n hk d hd
     by_cases hn : ∀ i, 1 ≤ n i
-    · let K := max (F.Kof n d) (H.Kof n d)
-      rw [F.val_pos_eq_norm_mul_cont n hn hd K (le_max_left _ _),
-        H.val_pos_eq_norm_mul_cont n hn hd K (le_max_right _ _)]
+    · rw [F.val_pos_eq n hn hd, H.val_pos_eq n hn hd, F.Jline_eq_of_same_sector H hS n hn hd]
       have hν : lineNu F.w n 0 = lineNu H.w n 0 := by funext i; simp [lineNu]
       have hD : lineD F.h d 0 = lineD H.h d 0 := by simp [lineD]
-      rw [hS, lpCont_congr_at H.S K hν hD]
       simp only [normF, hLp, hν, hD]
     · push Not at hn
       obtain ⟨i, hi⟩ := hn
@@ -180,7 +121,7 @@ private theorem leafForm_diagonal_ne_zero8 (D : List ℕ) (fl : List Bool)
 
 /-- Convergence along the proposed direction through all integer labels
 certifies strictly positive leaf slopes for that direction. -/
-theorem LineFamily.slope_ge_of_eventually_converges (F : LineFamily N)
+theorem TreeFamily.slope_ge_of_eventually_converges (F : TreeFamily N)
     (w : Fin N → ℕ) (h : ℕ)
     (hconv : ∀ n : Fin N → ℤ, ∀ᶠ l in atRe,
       LPConvergent (fun x => F.S.G.eval x) (lineNu w n l) (lineD h 0 l))
@@ -217,13 +158,22 @@ theorem LineFamily.slope_ge_of_eventually_converges (F : LineFamily N)
   obtain ⟨hlr, hleaf⟩ := hV l hl
   linarith [mul_nonpos_of_nonpos_of_nonneg hl' hlr.le]
 
-/-- Reuse the same certified polynomial and raising data with a different
-direction, justified by convergence through all shifted labels. -/
-@[expose] def LineFamily.withCertifiedDirection (F : LineFamily N)
+/-- `TreeFamily.slope_ge_of_eventually_converges` for a line family with sector trees. -/
+theorem LineFamily.slope_ge_of_eventually_converges (F : LineFamily N) [hF : F.Tree]
+    (w : Fin N → ℕ) (h : ℕ)
+    (hconv : ∀ n : Fin N → ℤ, ∀ᶠ l in atRe,
+      LPConvergent (fun x => F.S.G.eval x) (lineNu w n l) (lineD h 0 l))
+    {T : Finset (Fin N)} {ps : List (Fin N × Fin N)} (hps : ps ∈ (F.S.tree T).paths)
+    (k : Fin N) : 1 ≤ slopeZ w h (leafForm F.S.D (flagsOf T) ps (F.S.leafMin T ps) k) := by
+  obtain ⟨T, rfl⟩ := hF
+  exact T.slope_ge_of_eventually_converges w h hconv hps k
+
+/-- The certified trees with another direction along which the integrals converge. -/
+@[expose] def TreeFamily.withDirection (F : TreeFamily N)
     (w : Fin N → ℕ) (h : ℕ) (hw : ∀ i, 1 ≤ w i) (hh : 1 ≤ h)
     (hconv : ∀ n : Fin N → ℤ, ∀ᶠ l in atRe,
       LPConvergent (fun x => F.S.G.eval x) (lineNu w n l) (lineD h 0 l)) :
-    LineFamily N where
+    TreeFamily N where
   S := F.S
   w := w
   h := h
@@ -243,5 +193,14 @@ direction, justified by convergence through all shifted labels. -/
     · simp only [hz, bne_self_eq_false, Bool.false_or, List.all_eq_true, decide_eq_true_eq]
       exact fun i _ => (F.dfree hp k hz).1 i
     · simp [hz]
+
+/-- Reuse the same certified polynomial and raising data with a different
+direction, justified by convergence through all shifted labels. -/
+@[expose] noncomputable def LineFamily.withCertifiedDirection (F : LineFamily N) [hF : F.Tree]
+    (w : Fin N → ℕ) (h : ℕ) (hw : ∀ i, 1 ≤ w i) (hh : 1 ≤ h)
+    (hconv : ∀ n : Fin N → ℤ, ∀ᶠ l in atRe,
+      LPConvergent (fun x => F.S.G.eval x) (lineNu w n l) (lineD h 0 l)) :
+    LineFamily N :=
+  (hF.T.withDirection w h hw hh (by rw [hF.eq] at hconv; exact hconv)).toLineFamily
 
 end QED.DimReg.LineCont
