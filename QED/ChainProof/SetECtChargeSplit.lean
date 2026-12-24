@@ -75,7 +75,8 @@ private theorem chP_eq_sandwich (V : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ) :
   have h : ∑ a, (1 + Dirac.gamma 0) a ⬝ᵥ (V 0 *ᵥ fun i => (1 + Dirac.gamma 0) i a) =
       ((1 + Dirac.gamma 0) * (V 0 * (1 + Dirac.gamma 0))).trace := rfl
   have h2 : (1 + Dirac.gamma 0) * (1 + Dirac.gamma 0) = (2 : ℂ) • (1 + Dirac.gamma 0) := by
-    rw [Matrix.add_mul, Matrix.mul_add, Matrix.mul_add, QED.ThreeLoopE.SetETrace.Check.gamma_zero_sq,
+    rw [Matrix.add_mul, Matrix.mul_add, Matrix.mul_add,
+      QED.ThreeLoopE.SetETrace.Check.gamma_zero_sq,
       two_smul]
     simp only [Matrix.one_mul, Matrix.mul_one]
     abel
