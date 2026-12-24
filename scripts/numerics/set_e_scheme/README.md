@@ -5,7 +5,8 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 | file | content |
 |---|---|
 | `H3-v2.md` | **current**: what each of the ten families must supply (O1 to O11), with status. Not yet reviewed |
-| `ASSEMBLY-GAP.md` | the argument at (d, 0, infinity): what the Lean theorem needs, what `hresM` has to prove, and a proposal with two open inputs. Not yet reviewed |
+| `ASSEMBLY-GAP-v2.md` | **current**: the cross statement that is to replace `hresM` and `hresD`, the counterterm share, and the open obligations. Not yet reviewed |
+| `ASSEMBLY-GAP.md` | first version, reviewed; superseded by version 2 |
 | `PROOF-SOFT-v4.md` | **current** proof that the soft terms cancel; section 16 lists the changes. The new parts are not yet reviewed |
 | `DR1.md` | no pole at delta = 0 for d different from 4: check of the mixed-face lemma, and the exact fans of all ten families (`cited/plans/schemeB/dr1`) |
 | `PROOF-SOFT-v3.md` | reviewed; superseded by version 4 (its damping rule differed from D-70) |
