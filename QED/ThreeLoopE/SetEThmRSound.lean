@@ -6,7 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.ThreeLoopE.SetEThmRTree
-public import QED.ThreeLoopE.SetEThmRVan
+public import QED.ThreeLoopE.SetEThmRFst
 import Mathlib.Data.Nat.Bitwise
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -178,7 +178,8 @@ theorem l1_le (n : ℕ) : ∀ v : List ℤ, ∑ i ∈ range n, |(v.getD i 0 : �
       push_cast
       linarith [ih v]
 
-variable (hw : S.wfOK n = true) (hF : R.all S.rayF = true) (hV : R.all S.rayV = true)
+variable (hw : S.wfOK n = true) (hF : R.all S.rayF = true) 
+  (hV : ∀ r ∈ R, S.rayV r = true ∨ ∃ f, S.rayV1 r f = true)
 
 include hw hF
 
@@ -238,15 +239,28 @@ theorem simplex_bound {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b)
     rw [List.getD, List.getElem?_eq_getElem (c1 _ (hs j))]; exact List.getElem_mem _
   have mem' : ∀ j, R.getD (sx j) ray0 ∈ c.rs.map fun i => R.getD i ray0 := fun j =>
     List.mem_map.2 ⟨_, hs j, rfl⟩
-  have rV := fun j => List.all_eq_true.1 hV _ (mem j)
-  simp only [Data.rayV, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq, Bool.or_eq_true,
-    beq_iff_eq] at rV
-  have good : ∀ X ∈ S.terms, Good S (fun j => R.getD (sx j) ray0) X := fun X hX =>
+  obtain ⟨σ, rV⟩ : ∃ σ : Fin n → ℕ, ∀ j, let r := R.getD (sx j) ray0
+      ((∀ X ∈ S.terms, r.flat X = true ∨ ∀ m ∈ X.num, 0 ≤ S.oM r X m.2 + σ j) ∧
+        r.rep.length = S.atoms.length ∧ S.repOK r 0 r.rep = true ∧
+        ∀ c ∈ r.cls, S.classOK r (σ j) c = true) ∧ (σ j = 0 ∨ σ j = 1 ∧ ∃ f, S.rayV1 r f = true) := by
+    refine ⟨fun j => if S.rayV (R.getD (sx j) ray0) = true then 0 else 1, fun j => ?_⟩
+    by_cases h : S.rayV (R.getD (sx j) ray0) = true
+    · simp only [h, ite_true]
+      simp only [Data.rayV, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq, Bool.or_eq_true,
+        beq_iff_eq] at h
+      exact ⟨⟨by simpa using h.1.1.1, h.1.1.2, h.1.2, h.2⟩, .inl trivial⟩
+    · obtain ⟨f, hf⟩ := (hV _ (mem j)).resolve_left h
+      simp only [h]
+      refine ⟨?_, .inr ⟨rfl, f, hf⟩⟩
+      simp only [Data.rayV1, Data.class1OK, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq,
+        Bool.or_eq_true, beq_iff_eq] at hf
+      exact ⟨by simpa using hf.1.1.1.1, hf.1.1.1.2, hf.1.1.2, fun c hc => (hf.2 c hc).1.1.1⟩
+  have good : ∀ X ∈ S.terms, Good S (fun j => R.getD (sx j) ray0) σ X := fun X hX =>
     ⟨(w5 X hX).1, fun e he => (c4 X hX e he).imp (fun h j => h _ (mem' j)) fun h j => h _ (mem' j),
-      fun j hj => ((rV j).1.1.1 X hX).resolve_left (Bool.ne_true_of_eq_false hj)⟩
+      fun j hj => ((rV j).1.1 X hX).resolve_left (Bool.ne_true_of_eq_false hj)⟩
   have tmem : ∀ k < S.terms.length, S.tm k ∈ S.terms := fun k hk => by
     rw [Data.tm, List.getD, List.getElem?_eq_getElem hk]; exact List.getElem_mem _
-  refine cone_bound (V := fun j => (((R.getD (sx j) ray0).v.foldr (fun x s => |x| + s) 0 : ℤ) : ℝ))
+  refine cone_bound (σ := σ) (V := fun j => (((R.getD (sx j) ray0).v.foldr (fun x s => |x| + s) 0 : ℤ) : ℝ))
     g (by positivity) w1 w2 (fun j => by simpa using List.all_eq_true.1 hl _ (mem j))
     (fun j => by rw [← sum_range fun i => |((R.getD (sx j) ray0).v.getD i 0 : ℝ)|]; exact l1_le _ _)
     (c.gr.map fun G => G.map S.tm) ?_ fun G₁ hG₁ => ?_
@@ -257,7 +271,7 @@ theorem simplex_bound {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b)
   have lt : ∀ k ∈ G, k < S.terms.length := fun k hk =>
     List.mem_range.1 (c5.subset (List.mem_flatten.2 ⟨G, hG, hk⟩))
   rcases G with _ | ⟨k₀, G⟩
-  · exact ⟨fun _ => true, fun _ => 0, by simp, by simp, by simp, by simp, by simp⟩
+  · exact ⟨fun _ => true, fun _ => 0, by simp, by simp, by simp, by simp, by simp, by simp⟩
   set g₀ := k₀ :: G
   have k0 : k₀ ∈ g₀ := by simp [g₀]
   have cg := c6 g₀ hG
@@ -266,7 +280,7 @@ theorem simplex_bound {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b)
   have cg := fun j => cg _ (mem' j)
   refine ⟨fun j => (R.getD (sx j) ray0).flat (S.tm k₀), fun j =>
     (R.getD (sx j) ray0).oP.getD (S.tm k₀).u 0, fun X hX => ?_, fun X hX j => ?_, fun X hX j => ?_,
-    fun j hj => ?_, fun d z i hi hz hn => ?_⟩
+    fun j hj => ?_, fun d z i hi hz hn => ?_, fun d z i hi hz hn => ?_⟩
   · obtain ⟨k, hk, rfl⟩ := List.mem_map.1 hX; exact good _ (tmem k (lt k hk))
   · obtain ⟨k, hk, rfl⟩ := List.mem_map.1 hX; exact ((cg j).1 k hk).1
   · obtain ⟨k, hk, rfl⟩ := List.mem_map.1 hX; exact ((cg j).1 k hk).2
@@ -284,7 +298,7 @@ theorem simplex_bound {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b)
     exact div_nonneg (sub_nonneg.2 h3) (by positivity)
   · have h2 := (cg i).2.resolve_left (Bool.ne_true_of_eq_false hi)
     have h3 : ∀ L : List (List ℕ), (∀ C ∈ L, C ∈ (R.getD (sx i) ray0).cls ∧ ∀ k ∈ C, k ∈ g₀) →
-        (L.flatten.map fun k => S.rtm (fun j => R.getD (sx j) ray0) (S.tm k) d
+        (L.flatten.map fun k => S.rtm (fun j => R.getD (sx j) ray0) σ (S.tm k) d
           (Function.update z i 0)).sum = 0 := by
       intro L
       induction L with
@@ -294,26 +308,58 @@ theorem simplex_bound {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b)
         obtain ⟨h4, h5⟩ := h C (by simp)
         rw [List.flatten_cons, List.map_append, List.sum_append,
           ih fun C' h' => h C' (by simp [h']), add_zero]
-        refine class_van g hz hn hA (rV i).1.2 C ((rV i).2 C h4) (fun k hk => ?_) _
+        refine class_van g hz hn hA (rV i).1.2.2.1 C ((rV i).1.2.2.2 C h4) (fun k hk => ?_) _
           (fun k hk j => ((cg j).1 k (h5 k hk)).2) d
         have h6 := w5 _ (tmem k (lt k (h5 k hk)))
-        exact ⟨fun e he => (h6.1.2.1 e he).2, by rw [(rV i).1.1.2]; exact h6.2⟩
+        exact ⟨fun e he => (h6.1.2.1 e he).2, by rw [(rV i).1.2.1]; exact h6.2⟩
     have h4 := h3 ((R.getD (sx i) ray0).cls.filter fun c => c.all g₀.contains) fun C hC =>
       ⟨(List.mem_filter.1 hC).1, fun k hk => by
       simpa using List.all_eq_true.1 (List.mem_filter.1 hC).2 k hk⟩
     rw [List.map_map, ← (h2.map _).sum_eq]
     exact h4
+  · refine (rV i).2.imp_right fun h => ⟨h.1, ?_⟩
+    obtain ⟨hσ, f, hf⟩ := h
+    have h2 := (cg i).2.resolve_left (Bool.ne_true_of_eq_false hi)
+    simp only [Data.rayV1, Bool.and_eq_true, List.all_eq_true, List.mem_range] at hf
+    have h3 : ∀ L : List (List ℕ), (∀ C ∈ L, C ∈ (R.getD (sx i) ray0).cls ∧ ∀ k ∈ C, k ∈ g₀) →
+        HasDerivAt (fun w => (L.flatten.map fun k => S.rtm (fun j => R.getD (sx j) ray0) σ (S.tm k) d
+          (Function.update z i w)).sum) 0 0 := by
+      intro L
+      induction L with
+      | nil => intro _; simpa using hasDerivAt_const (0 : ℂ) (0 : ℂ)
+      | cons C L ih =>
+        intro h
+        obtain ⟨h4, h5⟩ := h C (by simp)
+        have h7 := class_der g hz hn hA (rV i).1.2.2.1 (fun a ha => hf.1.2 a ((rV i).1.2.1 ▸ ha)) hσ C
+          (hf.2 C h4).1 (fun k hk => ?_) _ (fun k hk j => ((cg j).1 k (h5 k hk)).2) d
+        · refine ((h7.add (ih fun C' h' => h C' (by simp [h']))).congr_deriv (add_zero _))
+            |>.congr_of_eventuallyEq (Filter.Eventually.of_forall fun w => ?_)
+          simp only [List.flatten_cons, List.map_append, List.sum_append]; rfl
+        have h6 := w5 _ (tmem k (lt k (h5 k hk)))
+        have h8 := ((cg i).1 k (h5 k hk)).1.trans hi
+        exact ⟨h6.1, by rw [(rV i).1.2.1]; exact h6.2, by
+          simpa only [hσ, Nat.cast_one] using (good _ (tmem k (lt k (h5 k hk)))).ord i h8,
+          fun e he => pc_nonneg h8 he, (hf.2 C h4).2 k hk⟩
+    have h4 := h3 ((R.getD (sx i) ray0).cls.filter fun c => c.all g₀.contains) fun C hC =>
+      ⟨(List.mem_filter.1 hC).1, fun k hk => by
+      simpa using List.all_eq_true.1 (List.mem_filter.1 hC).2 k hk⟩
+    refine h4.congr_of_eventuallyEq (Filter.Eventually.of_forall fun w => ?_)
+    simp only [List.map_map]
+    exact ((h2.map _).sum_eq).symm
 
-/-- **Theorem R.** A density that passes the checks is dominated by an integrable function, with one
-constant for all `d` in the disc of radius `p / q` around `4`. -/
-theorem dominated {C : List Cone} {T : Tree} {vs : List (List ℤ)} {cs : List (List ℕ)}
-    {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b) (hM : R.all (S.margOK p q a b) = true)
+/-- The density is dominated where the forms of the path are nonnegative, in logarithmic
+coordinates. -/
+@[expose] def Bd (S : Data) (n p q a b : ℕ) (path : List (List ℤ)) : Prop :=
+  ∃ K : ℝ, 0 ≤ K ∧ ∀ x : ℕ → ℝ, (∀ f ∈ path, 0 ≤ lf f x) → ∀ d : ℂ, ‖d - 4‖ ≤ (p / q : ℝ) →
+    ∀ α : Fin n → ℝ, (∀ i, 0 < α i) → (∀ i : Fin n, x i = -Real.log (α i)) →
+      ‖S.dens d α‖ ≤ K * SetEPC.pMaj (a / b) α
+
+/-- A subtree with its own cones gives the bound on its region. -/
+theorem part {C : List Cone} {T : Tree} {path : List (List ℤ)} {p q a b : ℕ} (hq : 0 < q)
+    (hb : 0 < b) (hM : R.all (S.margOK p q a b) = true)
     (hl : (R.all fun r => decide (r.v.length ≤ n)) = true) (hC : C.all (S.coneOK R) = true)
-    (hvs : R.map Ray.v = vs) (hcs : C.map Cone.rs = cs) (hT : treeOK n vs cs [] T = true) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ d : ℂ, ‖d - 4‖ ≤ (p / q : ℝ) → ∀ α : Fin n → ℝ, (∀ i, 0 < α i) →
-      ‖S.dens d α‖ ≤ K * SetEPC.pMaj (a / b) α := by
-  subst hvs hcs
-  obtain ⟨K, h0, H⟩ := tree_sound (n := n) (Q := fun K x => ∀ d : ℂ, ‖d - 4‖ ≤ (p / q : ℝ) →
+    (hT : treeOK n (R.map Ray.v) (C.map Cone.rs) path T = true) : Bd S n p q a b path :=
+  tree_sound (n := n) (Q := fun K x => ∀ d : ℂ, ‖d - 4‖ ≤ (p / q : ℝ) →
       ∀ α : Fin n → ℝ, (∀ i, 0 < α i) → (∀ i : Fin n, x i = -Real.log (α i)) →
       ‖S.dens d α‖ ≤ K * SetEPC.pMaj (a / b) α)
     (fun K L x hKL h d hd α hα hx => (h d hd α hα hx).trans
@@ -330,8 +376,44 @@ theorem dominated {C : List Cone} {T : Tree} {vs : List (List ℤ)} {cs : List (
       have e2 : (R.map Ray.v).getD (sx j) [] = (R.getD (sx j) ray0).v := by
         simp only [List.getD, List.getElem?_map]
         cases R[sx j]? <;> rfl
-      rw [e2]) T [] hT
+      rw [e2]) T path hT
+
+omit hw hF hV in
+/-- The bounds on both sides of a node give the bound at the node. -/
+theorem Bd.node {p q a b : ℕ} {path : List (List ℤ)} (h : List ℤ) (h1 : Bd S n p q a b (h :: path))
+    (h2 : Bd S n p q a b (h.map (fun x => -x) :: path)) : Bd S n p q a b path := by
+  obtain ⟨K, hK, H1⟩ := h1
+  obtain ⟨L, hL, H2⟩ := h2
+  refine ⟨K + L, by positivity, fun x hx d hd α hα e => ?_⟩
+  have hp := SetEPC.pMaj_nonneg (δ := a / b) hα
+  rw [add_mul]
+  rcases le_total 0 (lf h x) with h0 | h0
+  · exact (H1 x (by simpa using ⟨h0, hx⟩) d hd α hα e).trans
+      (le_add_of_nonneg_right (mul_nonneg hL hp))
+  · refine (H2 x (List.forall_mem_cons.2 ⟨?_, hx⟩) d hd α hα e).trans
+      (le_add_of_nonneg_left (mul_nonneg hK hp))
+    have e : lf (h.map fun y => -y) x = -lf h x := by simpa [neg_one_mul] using lf_smul (-1) h x
+    rw [e]; linarith
+
+omit hw hF hV in
+/-- The bound at the root, for all positive parameters. -/
+theorem Bd.all {p q a b : ℕ} (h : Bd S n p q a b []) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ d : ℂ, ‖d - 4‖ ≤ (p / q : ℝ) → ∀ α : Fin n → ℝ, (∀ i, 0 < α i) →
+      ‖S.dens d α‖ ≤ K * SetEPC.pMaj (a / b) α := by
+  obtain ⟨K, h0, H⟩ := h
   refine ⟨K, h0, fun d hd α hα => H (fun i => if h : i < n then -Real.log (α ⟨i, h⟩) else 0)
     (by simp) d hd α hα fun i => by simp⟩
+
+omit hV in
+/-- **Theorem R.** A density that passes the checks is dominated by an integrable function, with one
+constant for all `d` in the disc of radius `p / q` around `4`. -/
+theorem dominated (hV : R.all S.rayV = true) {C : List Cone} {T : Tree} {vs : List (List ℤ)} {cs : List (List ℕ)}
+    {p q a b : ℕ} (hq : 0 < q) (hb : 0 < b) (hM : R.all (S.margOK p q a b) = true)
+    (hl : (R.all fun r => decide (r.v.length ≤ n)) = true) (hC : C.all (S.coneOK R) = true)
+    (hvs : R.map Ray.v = vs) (hcs : C.map Cone.rs = cs) (hT : treeOK n vs cs [] T = true) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ d : ℂ, ‖d - 4‖ ≤ (p / q : ℝ) → ∀ α : Fin n → ℝ, (∀ i, 0 < α i) →
+      ‖S.dens d α‖ ≤ K * SetEPC.pMaj (a / b) α := by
+  subst hvs hcs
+  exact (part hw hF (fun r hr => .inl (List.all_eq_true.1 hV r hr)) hq hb hM hl hC hT).all
 
 end QED.ThreeLoopE.ThmR
