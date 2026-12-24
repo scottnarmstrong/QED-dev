@@ -334,6 +334,11 @@ f3j domination.
 
 ### 9b.1 On-shell mass at generic d [C]
 
+> **Correction, 2026-12-24.** The non-mass shape that matches the counterterms exactly away from d = 4 is
+> **(d+2)x − 4**, not 3x − 2 (they agree at d = 4 up to a factor 2). The mass row `f_d`, `ρ_d` stands, but
+> the coefficient M must be read off with the new shape. The margins stated here are 1 with the new shape
+> too. Reason, evidence and consequences: [SETE-MARGINS-D.md](SETE-MARGINS-D.md).
+
 The one-loop on-shell mass integrand is `[2 + (d−2)x]·V^(−d/2)·e^(−Vx²)` (labels of `F1aS0`: 4, d−2, 2−d on (1,1), (0,1), (1,0),
 fitted at d = 3…7). Lifted to the parent powers (1,2) it is, exactly,
 
