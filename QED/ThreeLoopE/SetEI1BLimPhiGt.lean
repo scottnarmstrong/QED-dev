@@ -99,7 +99,7 @@ noncomputable def i1BGtTop (T : List I1TabTerm) (s Y : ℝ) : ℝ :=
       h6Pow (-1 * Y + 0) (c.2.2.2.2.map i1WB2GGt)).sum
 
 theorem i1BGtT_top (T : List I1TabTerm) {s : ℝ} (hs : 0 < s) :
-    S2Eq (fun Y => i1BGtT T s (exp (2 * Y))) (i1BGtTop T s) := by
+    S2Eq (fun Y => i1BGtRow T s (exp (2 * Y))) (i1BGtTop T s) := by
   have hG : ∀ v : List ℕ, ∀ r ∈ v.map i1WB2GGt, 0 ≤ r := fun v r hr => by
     obtain ⟨b, -, rfl⟩ := List.mem_map.1 hr
     exact (i1WB2GGt_nonneg b).elim (fun h => h.ge) le_of_lt
@@ -108,7 +108,7 @@ theorem i1BGtT_top (T : List I1TabTerm) {s : ℝ} (hs : 0 < s) :
     (L := fun v Y => h6Pow (-1 * Y + 0) (v.map i1WB2GGt)) (fun Y i => by simp)
     (fun v => s2Eq_word_bot (by norm_num) (fun Y => i1BGtG_pos (exp_pos _)) i1BGtG_log (hG v)) T
   refine h.congr (fun Y _ => ?_) fun Y => rfl
-  rw [i1BGtT, i1BG_exp_two, zero_mul, exp_zero, one_mul]
+  rw [i1BGtRow, i1BG_exp_two, zero_mul, exp_zero, one_mul]
 
 /-- **The density for `w = exp (2 Y)`**, up to an exponentially small error. -/
 theorem i1BGt_top {s : ℝ} (hs : 0 < s) :
@@ -138,11 +138,11 @@ theorem i1BGt_top {s : ℝ} (hs : 0 < s) :
   have hg := i1BG_pos hw
   have e := i1BG_eq hw
   rw [i1BGt]
-  generalize i1BGtT i1WB2Gt1 _ _ = c1
-  generalize i1BGtT i1WB2Gt2 _ _ = c2
-  generalize i1BGtT i1WB2Gt3 _ _ = c3
-  generalize i1BGtT i1BA _ _ = c4
-  generalize i1BGtT i1WB2Gt6 _ _ = c6
+  generalize i1BGtRow i1WB2Gt1 _ _ = c1
+  generalize i1BGtRow i1WB2Gt2 _ _ = c2
+  generalize i1BGtRow i1WB2Gt3 _ _ = c3
+  generalize i1BGtRow i1BA _ _ = c4
+  generalize i1BGtRow i1WB2Gt6 _ _ = c6
   generalize i1BG (exp (2 * Y)) = g at *
   generalize i1BGtN s g = N
   rw [← e]

@@ -151,7 +151,7 @@ noncomputable def table (T : List I1TabTerm) (v Y : ℝ) : ℝ :=
       (mwordAsym (c.2.2.2.2.map i1WB2GGt)).eval (1 * Y + log 2)).sum
 
 theorem table_ray {v : ℝ} (hv : 0 < v) (T : List I1TabTerm) :
-    S2Eq (fun Y => i1BGtT T (exp (-1 * Y) * v) (exp (-Y))) (table T v) := by
+    S2Eq (fun Y => i1BGtRow T (exp (-1 * Y) * v) (exp (-Y))) (table T v) := by
   refine letters.table (-1) hv (S := fun Y => i1WB2SGt (i1BG (exp (-Y)))) (fun Y i => ?_)
     (fun w => s2Eq_word_top one_pos (fun Y => i1BG_pos (exp_pos _)) i1BG_log_zero
       (List.forall_mem_map.2 fun i _ => (i1WB2GGt_nonneg i).elim (fun h => h.ge) le_of_lt)) T
@@ -200,11 +200,11 @@ theorem i1BGt_ray {v : ℝ} (hv : 0 < v) :
   · have hy := exp_pos (-Y)
     have h := u_pos (exp (-Y))
     simp only [i1BGt, i1BGtN, g_eq, neg_one_mul]
-    generalize i1BGtT i1WB2Gt1 _ _ = c1
-    generalize i1BGtT i1WB2Gt2 _ _ = c2
-    generalize i1BGtT i1WB2Gt3 _ _ = c3
-    generalize i1BGtT i1BA _ _ = c4
-    generalize i1BGtT i1WB2Gt6 _ _ = c6
+    generalize i1BGtRow i1WB2Gt1 _ _ = c1
+    generalize i1BGtRow i1WB2Gt2 _ _ = c2
+    generalize i1BGtRow i1WB2Gt3 _ _ = c3
+    generalize i1BGtRow i1BA _ _ = c4
+    generalize i1BGtRow i1WB2Gt6 _ _ = c6
     generalize u (exp (-Y)) = t at *
     generalize exp (-Y) = y at *
     have a1 : y * v + (1 + y * v) * y = y * (v + 1 + v * y) := by ring
