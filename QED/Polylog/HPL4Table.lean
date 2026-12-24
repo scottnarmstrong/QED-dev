@@ -5,6 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
+public import QED.Polylog.HPL4Decode
 public import QED.Polylog.HPL4FinitePart
 public import QED.Polylog.WordTrie
 import Mathlib.Analysis.Calculus.Deriv.Comp
@@ -150,11 +151,12 @@ noncomputable def vEval (κ : Dig → ℝ) (V : List VTerm) : ℝ :=
 /-- The check that a table equals a list of rows in the variable `y`. -/
 def rowsOK (G : ℕ → List (ℤ × Letter4)) (T : List GRow) (R : List YRow) : Bool :=
   (WTrie.add
-    (WTrie.sum (fun t : GRow => WTrie.sum (fun r => WTrie.sum (fun c => WTrie.sum (fun s =>
-      WTrie.single (r.1 * c.1 * (s.1 : ℚ)) (c.2.1 :: Fac4.dig r.2 :: codeWord s.2))
-      (wordImage G c.2.2)) t.2) t.1) T)
+    (WTrie.sum (fun t : GRow =>
+      let u := WTrie.sum (fun c => WTrie.sum (fun s =>
+        WTrie.single (c.1 * (s.1 : ℚ)) (c.2.1 :: codeWord s.2)) (wordImage G c.2.2)) t.2
+      WTrie.sum (fun r => ((u.smul r.1).push (Fac4.dig r.2))) t.1) T)
     (WTrie.sum (fun r : YRow =>
-      WTrie.single (-r.1) (r.2.1 :: Fac4.dig r.2.2.1 :: codeWord r.2.2.2)) R)).isZero
+      WTrie.single (-r.1) (Fac4.dig r.2.2.1 :: r.2.1 :: codeWord r.2.2.2)) R)).isZero
 
 /-- The check of the values. -/
 def valOK (R : List YRow) (V : List VTerm) : Bool :=
@@ -202,9 +204,10 @@ theorem rowsOK_sound {K : ℕ → ℝ → ℝ} {G : ℕ → List (ℤ × Letter4
     {T : List GRow} {R : List YRow} (h : rowsOK G T R = true) {g : ℝ} (hg : 0 < g) :
     (T.map fun t => gRowFun K κ t g).sum = yRowsFun κ R g := by
   have h1 := WTrie.eval_eq_zero _ h fun w => match w with
-    | k :: f :: w => κ k * (gFac (digFac f) g * hpl4 (w.map digLetter) (gy g))
+    | f :: k :: w => κ k * (gFac (digFac f) g * hpl4 (w.map digLetter) (gy g))
     | _ => 0
-  simp only [WTrie.eval_add, WTrie.eval_sum, WTrie.eval_single, digFac_dig, map_codeWord] at h1
+  simp only [WTrie.eval_add, WTrie.eval_sum, WTrie.eval_single, WTrie.eval_push, WTrie.eval_smul,
+    digFac_dig, map_codeWord] at h1
   have e1 : (R.map fun r : YRow => ((-r.1 : ℚ) : ℝ) *
       (κ r.2.1 * (gFac r.2.2.1 g * hpl4 r.2.2.2 (gy g)))).sum = -yRowsFun κ R g := by
     rw [yRowsFun, ← neg_one_mul, ← List.sum_map_mul_left]
@@ -216,10 +219,10 @@ theorem rowsOK_sound {K : ℕ → ℝ → ℝ} {G : ℕ → List (ℤ × Letter4
   refine congrArg List.sum (List.map_congr_left fun t _ => ?_)
   rw [gRowFun, ← List.sum_map_mul_right]
   refine congrArg List.sum (List.map_congr_left fun r _ => ?_)
-  rw [← List.sum_map_mul_left]
+  rw [← List.sum_map_mul_left, ← List.sum_map_mul_left]
   refine congrArg List.sum (List.map_congr_left fun c _ => ?_)
   rw [mwordK_eq_wordImage hgood hK _ hg, hpl4Eval, ← List.sum_map_mul_left,
-    ← List.sum_map_mul_left]
+    ← List.sum_map_mul_left, ← List.sum_map_mul_left]
   refine congrArg List.sum (List.map_congr_left fun s _ => ?_)
   push_cast
   ring
@@ -287,6 +290,37 @@ theorem hasFP_of_checks {K : ℕ → ℝ → ℝ} {G : ℕ → List (ℤ × Lett
   simp only [List.map_map] at h
   rw [← valOK_sound κ hV]
   exact h.congr fun g hg => (rowsOK_sound κ hgood hK hR hg).symm
+
+/-! ### Splitting a value by constants -/
+
+/-- The value of a list of parts: a coefficient, a constant, an integral combination of words. -/
+noncomputable def splitVal (κ : Dig → ℝ) (L : List (ℚ × Dig × List (ℤ × List Letter4))) : ℝ :=
+  (L.map fun p => (p.1 : ℝ) * κ p.2.1 * combEval (fun w => hpl4 w 1) p.2.2).sum
+
+/-- The check that a value is the sum of its parts. -/
+def splitOK (V : List VTerm) (L : List (ℚ × Dig × List (ℤ × List Letter4))) : Bool :=
+  (WTrie.add
+    (WTrie.sum (fun p : ℚ × Dig × List (ℤ × List Letter4) => WTrie.sum (fun t =>
+      WTrie.single (p.1 * (t.1 : ℚ)) (p.2.1 :: codeWord t.2)) p.2.2) L)
+    (WTrie.sum (fun r : VTerm => WTrie.single (-r.1) (r.2.1 :: codeWord r.2.2)) V)).isZero
+
+theorem vEval_split (κ : Dig → ℝ) {V : List VTerm}
+    {L : List (ℚ × Dig × List (ℤ × List Letter4))} (h : splitOK V L = true) :
+    vEval κ V = splitVal κ L := by
+  have h1 := WTrie.eval_eq_zero _ h fun w => match w with
+    | k :: w => κ k * hpl4 (w.map digLetter) 1
+    | _ => 0
+  simp only [WTrie.eval_add, WTrie.eval_sum, WTrie.eval_single, map_codeWord] at h1
+  rw [sum_neg_vterm, add_neg_eq_zero] at h1
+  rw [← h1]
+  refine congrArg List.sum (List.map_congr_left fun p _ => ?_)
+  rw [combEval, ← List.sum_map_mul_left]
+  refine congrArg List.sum (List.map_congr_left fun t _ => ?_)
+  push_cast
+  ring
+
+theorem vEval_append (κ : Dig → ℝ) (V W : List VTerm) :
+    vEval κ (V ++ W) = vEval κ V + vEval κ W := by simp [vEval]
 
 end QED.Polylog.HPL4
 
