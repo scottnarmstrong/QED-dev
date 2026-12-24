@@ -58,6 +58,25 @@ def subst (s : List CPoly) (P : CPoly) : CPoly :=
 /-- Equality of polynomials. -/
 def eqv (P Q : CPoly) : Bool := allZero (sub (norm P) (norm Q))
 
+/-- The product without collection of equal monomials. -/
+def rawMul (P Q : CPoly) : CPoly := P.flatMap fun t => mulT t Q
+
+/-- Substitution without collection of equal monomials. -/
+def rawSubst (s : List CPoly) (P : CPoly) : CPoly := P.flatMap fun t => smul t.2 (monoSubst s t.1)
+
+/-- The number with the digits `m` in base `64`. -/
+def code : Mono → ℕ
+  | [] => 0
+  | e :: m => Nat.add e (Nat.mul 64 (code m))
+
+/-- Equality of large polynomials: the monomials (at most `32` variables, exponents below `64`)
+are replaced by numbers, so that the kernel compares numbers and not lists. -/
+def eqvCode (P Q : CPoly) : Bool :=
+  P.all (fun t => Nat.ble t.1.length 32 && t.1.all (Nat.ble · 63)) &&
+    (Q.all (fun t => Nat.ble t.1.length 32 && t.1.all (Nat.ble · 63)) &&
+      allZero (sum (P.map (fun t => [([code t.1], t.2)]) ++
+        Q.map fun t => [([code t.1], Int.neg t.2)])))
+
 /-- The variables moved up by one place. -/
 def up (P : CPoly) : CPoly := P.map fun t => (0 :: t.1, t.2)
 
@@ -169,13 +188,13 @@ def repsOK (D : ThmR.Data) (X : ThmR.Term) : Bool :=
 
 /-- The numerator of the term, with the powers of the parameters, in the symbols. -/
 def numL (D : ThmR.Data) (X : ThmR.Term) : CPoly :=
-  mulT (0 :: (List.range C.N).map fun i => D.nu.getD i 0 - 1, 1) (sum (X.num.map fun m =>
-    mul (m.2.foldr (fun q r => mul (pow (C.rep q.1) q.2) r) one) (dPoly 0 1 m.1)))
+  mulT (0 :: (List.range C.N).map fun i => D.nu.getD i 0 - 1, 1) (X.num.flatMap fun m =>
+    mul (m.2.foldr (fun q r => mul (pow (C.rep q.1) q.2) r) one) (dPoly 0 1 m.1))
 
 /-- The numerator of the certificate in the symbols. -/
 def numR : CPoly :=
-  sum (C.num.map fun Ns =>
-    prod ((List.range C.fs.length).map fun b => subst (C.glob b) (Ns.getD b [])))
+  C.num.flatMap fun Ns => ((List.range C.fs.length).map fun b =>
+    rawSubst (C.glob b) (Ns.getD b [])).foldr rawMul one
 
 /-- **The check**, run by the kernel. -/
 def check (D : ThmR.Data) (X : ThmR.Term) : Bool :=
@@ -183,7 +202,7 @@ def check (D : ThmR.Data) (X : ThmR.Term) : Bool :=
     (C.fs.all (Fac.own C.p C.N) && (C.exOK D X && (C.repsOK D X &&
       (C.num.all (fun Ns => (List.range C.fs.length).all fun b =>
         (Ns.getD b []).usesOnly (List.range (C.fac b).atoms.length)) &&
-          eqv (C.numL D X) C.numR))))))
+          eqvCode (C.numL D X) C.numR))))))
 
 end Split
 
