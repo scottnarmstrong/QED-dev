@@ -187,7 +187,8 @@ theorem measurable_jZ : Measurable jZ := by
   unfold jZ; fun_prop
 
 private theorem measurable_list_sum' {A ι : Type*} [MeasurableSpace A] (L : List ι)
-    (f : ι → A → ℂ) (h : ∀ i, Measurable (f i)) : Measurable fun x => (L.map fun i => f i x).sum := by
+    (f : ι → A → ℂ) (h : ∀ i, Measurable (f i)) :
+    Measurable fun x => (L.map fun i => f i x).sum := by
   induction L with
   | nil => exact measurable_const
   | cons a L ih =>
