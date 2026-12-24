@@ -47,8 +47,8 @@ def ctLine2a : Fin 9 → Fin 3 → ℤ :=
 /-- The coefficients of `p` in the lines of `f2a`. -/
 def ctExt2a : Fin 9 → ℤ := ![0, 0, 0, 1, 1, 1, 0, 0, 0]
 
-/-- The momenta `k₁, k₂; k₃; p + k₁, p + k₁ + k₂` of `f2b` and its numerator line `k₁ + k₂`, with one
-additional loop. -/
+/-- The momenta `k₁, k₂; k₃; p + k₁, p + k₁ + k₂` of `f2b` and its numerator line `k₁ + k₂`, with
+one additional loop. -/
 def ctLine2b : Fin 9 → Fin 3 → ℤ :=
   ![![1, 0, 0], ![0, 1, 0], ![0, 0, 1], ![1, 0, 0], ![1, 1, 0], ![1, 1, 0], 0, 0, 0]
 

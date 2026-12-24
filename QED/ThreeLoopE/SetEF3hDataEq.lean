@@ -248,8 +248,8 @@ theorem dens_eq (d : ℂ) (h : ∀ i, 0 < α i) :
     tval_eq h d (k := 4) (by norm_num) rfl, tval_eq h d (k := 5) (by norm_num) rfl,
     tval_eq h d (k := 6) (by norm_num) rfl, tval_eq h d (k := 7) (by norm_num) rfl,
     tval_eq h d (k := 8) (by norm_num) rfl]
-  simp only [val_yNum, zP_zZ, zM_zZ, e2, fhTermUv, fhTermC, fhTermD, fhTermCD, fhShape_swap, s1, s2, s3,
-    s4, FHUv.hasA, FHUv.hasB, Bool.not_true, Bool.not_false, d0, add_zero, z, ite_true,
+  simp only [val_yNum, zP_zZ, zM_zZ, e2, fhTermUv, fhTermC, fhTermD, fhTermCD, fhShape_swap, s1, s2,
+    s3, s4, FHUv.hasA, FHUv.hasB, Bool.not_true, Bool.not_false, d0, add_zero, z, ite_true,
     Bool.false_eq_true, ite_false, Complex.ofReal_zero, ← Complex.ofReal_add, ← d2]
   simp only [fhShape, z, ite_true, Bool.false_eq_true, ite_false]
   ring

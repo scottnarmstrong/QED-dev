@@ -11,6 +11,7 @@ public import QED.ThreeLoopE.SetEF3cSharp
 public import QED.ThreeLoopE.SetEF3jSharpDom
 public import QED.ThreeLoopE.SetEThmRF3hTree
 public import QED.ThreeLoopE.SetEThmRJ1
+public import QED.ThreeLoopE.SetEF3iRBd
 public import QED.ThreeLoopE.SetEThmRF1
 public import QED.ThreeLoopE.SetEThmRF1p
 public import QED.ThreeLoopE.SetEThmRA2a
@@ -179,6 +180,10 @@ theorem dom_f3j : (⟨3, c, SetEF3j.jSharp⟩ : ETerm 3).Dom := by
 theorem dom_f3h : (⟨3, c, SetEF3h.R.data.dens⟩ : ETerm 3).Dom :=
   ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) SetEF3h.R.data_le
 
+/-- The data of f3i for Theorem R. -/
+theorem dom_f3i : (⟨4, c, SetEF3i.R.data.dens⟩ : ETerm 3).Dom :=
+  ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) SetEF3i.R.data_le
+
 /-- The data of `-8 j₁` for Theorem R. -/
 theorem dom_j1 : (⟨1, c, ThmR.J1.data.dens⟩ : ETerm 1).Dom :=
   ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) ThmR.J1.dominated
@@ -236,11 +241,13 @@ noncomputable def crossProd : List (ETerm 1 × ETerm 2) :=
     (f' fun d => projP d / 4, ⟨2, 1, ThmR.Y2b.data.dens⟩)]
 
 /-- **The sum for the ten families.** The arguments are the terms of f3b (which stands for f3b and
-f3e, total weight `1`), f3g and f3i (weight `1 / 2` each), with their weights. The density of f3d
-stands for f3d and f3f. The data of f3h are `2 / (d - 2)` times its density, with weight `1 / 6`. -/
-noncomputable def crossSum (b g i : ETerm 3) : CrossSum where
+f3e, total weight `1`) and f3g (weight `1 / 2`), with their weights. The density of f3d stands for
+f3d and f3f. The data of f3h are `2 / (d - 2)` times its density, with weight `1 / 6`, and those of
+f3i twice its density, with weight `1 / 2`. -/
+noncomputable def crossSum (b g : ETerm 3) : CrossSum where
   three := [⟨5, 1, SetEF3a.aSharp⟩, b, ⟨5, 1, SetEF3c.cSharp⟩, ⟨5, fun _ => 2, SetEF3d.dSharp⟩, g,
-    ⟨3, fun d => (d - 2) / 12, SetEF3h.R.data.dens⟩, i, ⟨3, fun _ => 1 / 4, SetEF3j.jSharp⟩]
+    ⟨3, fun d => (d - 2) / 12, SetEF3h.R.data.dens⟩,
+    ⟨4, fun _ => 1 / 4, SetEF3i.R.data.dens⟩, ⟨3, fun _ => 1 / 4, SetEF3j.jSharp⟩]
   prod := crossProd
 
 theorem crossProd_dom : ∀ T ∈ crossProd, T.1.Dom ∧ T.2.Dom := by
@@ -252,13 +259,13 @@ theorem crossProd_dom : ∀ T ∈ crossProd, T.1.Dom ∧ T.2.Dom := by
     ⟨dom_f1 (hP.neg.div_const _), dom_j2a h1⟩, ⟨dom_f1 (hP.neg.div_const _), dom_j2b h1⟩,
     ⟨dom_f1p (hP.div_const _), dom_y2a h1⟩, ⟨dom_f1p (hP.div_const _), dom_y2b h1⟩⟩
 
-/-- **Every term of the sum is dominated**, if this holds for f3b, f3g and f3i. -/
-theorem crossSum_dom {b g i : ETerm 3} (hb : b.Dom) (hg : g.Dom) (hi : i.Dom) :
-    (crossSum b g i).Dom := by
+/-- **Every term of the sum is dominated**, if this holds for f3b and f3g. -/
+theorem crossSum_dom {b g : ETerm 3} (hb : b.Dom) (hg : g.Dom) :
+    (crossSum b g).Dom := by
   refine ⟨?_, crossProd_dom, by simp [crossSum]⟩
   simp only [crossSum, List.forall_mem_cons, List.not_mem_nil, false_imp_iff, implies_true,
     and_true]
   exact ⟨dom_f3a continuousAt_const, hb, dom_f3c continuousAt_const, dom_f3d continuousAt_const, hg,
-    dom_f3h (by fun_prop), hi, dom_f3j continuousAt_const⟩
+    dom_f3h (by fun_prop), dom_f3i continuousAt_const, dom_f3j continuousAt_const⟩
 
 end QED.ChainProof.SetECrossMaj
