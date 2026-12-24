@@ -28,14 +28,14 @@ list of letters is complete is part of the proof (`FamEq.of_data`).
 `famI` is `FamI` for `W.i = iVals`; all eleven letters are proved.
 -/
 
-public section
+@[expose] public section
 
 open QED.ThreeLoopE J2aFix OneFix OneBlock
 
 namespace QED.ChainProof.SetECrossMaj
 
 /-- The letter with the number `k` of f3i has the value `L`. -/
-@[expose] def F3i.IsLetter (k : ℕ) (L : List LVal) : Prop :=
+def F3i.IsLetter (k : ℕ) (L : List LVal) : Prop :=
   LetterEq (q := 4) (dataLetter (fun _ => 1 / 2) SetEF3i.R.data k) L
 
 /-- **f3i from its open letters.** The hypotheses are the letters `P`, `A`, `B`, `C`, `PC`, `AC`
