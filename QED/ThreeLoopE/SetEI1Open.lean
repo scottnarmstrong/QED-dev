@@ -10,6 +10,7 @@ public import QED.ThreeLoopE.SetEI1H7
 public import QED.ThreeLoopE.SetEI1H8Inst
 public import QED.ThreeLoopE.SetEI1Pieces
 import QED.ThreeLoopE.SetEI1BLimHGt
+import QED.ThreeLoopE.SetEI1BLimLt
 import QED.ThreeLoopE.SetEI1BLimPhiGtVal
 import QED.ThreeLoopE.SetEI1H9
 
@@ -18,8 +19,7 @@ import QED.ThreeLoopE.SetEI1H9
 
 `I1Open` collects the statements about side B that are not proved yet, for the fixed tables
 `i1TabWB1`, `i1TabWB2`, `i1BTabWB3gt`, `i1BTabWB3lt`. `i1PInt_zero_of_open` is **conditional** on
-them. The pieces `I1H1` to `I1H6`, `I1H9`, `I1H11` and, up to two corner limits, `I1H10` are put in.
-Of the 29 terms of `I1H7` one is open.
+them. The pieces `I1H1` to `I1H6` and `I1H9` to `I1H11` are put in. Of the 29 terms of `I1H7` one is open.
 -/
 
 public section
@@ -41,15 +41,11 @@ structure I1Open : Prop where
   h8_valueGt : H8.ValueGt
   /-- The `u` step: the value in the chart `lt`. -/
   h8_valueLt : H8.ValueLt
-  /-- The change of the cut on `p < q`: the corner at the origin. -/
-  h10_ltLimH : I1BLtLimH
-  /-- The change of the cut on `p < q`: the corner at infinity. -/
-  h10_ltLimPhi : I1BLtLimPhi
 
 /-- **The first set (e) master, conditionally on the open statements about side B.** -/
 theorem i1PInt_zero_of_open (h : I1Open) : i1PInt 0 = setELaurentI1 0 :=
   i1PInt_zero_of_open_pieces (h.h7.elim fun _ h7 => i1H7_of_open h7.1 h7.2)
     (i1H8_of h.h8_secondGt h.h8_secondLt h.h8_valueGt h.h8_valueLt)
-    i1H9 (i1H10_of_corners i1BGt_limH i1BGt_limPhi h.h10_ltLimH h.h10_ltLimPhi)
+    i1H9 (i1H10_of_corners i1BGt_limH i1BGt_limPhi i1BLt_limH i1BLt_limPhi)
 
 end QED.ThreeLoopE
