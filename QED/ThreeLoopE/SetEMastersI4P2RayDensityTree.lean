@@ -6,7 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.ThreeLoopE.SetEMastersI4P2RayDensityWords
-public import QED.ThreeLoopE.SetEMastersI4P2RayWordTree
+public import QED.ThreeLoopE.SetEMastersI4P2RayWord
 
 /-!
 # Set (e), master I₄: ray words of the density as integer tries
@@ -38,11 +38,11 @@ private theorem kernel_toRay (a : I4P2RayLetter) (x : ℝ) :
     i4P2RayKernel a x = a.toSign * a.toRay.kernel x := by
   cases a
   · simp [i4P2RayKernel, I4P2RayLetter.toSign, I4P2RayLetter.toRay, I4RayLetter.kernel,
-      QED.Polylog.Letter.kernel]
+      QED.Polylog.HPL.Letter.kernel]
   · simp [i4P2RayKernel, I4P2RayLetter.toSign, I4P2RayLetter.toRay, I4RayLetter.kernel,
-      QED.Polylog.Letter.kernel]
+      QED.Polylog.HPL.Letter.kernel]
   · simp only [i4P2RayKernel, I4P2RayLetter.toSign, I4P2RayLetter.toRay, I4RayLetter.kernel,
-      QED.Polylog.Letter.kernel]
+      QED.Polylog.HPL.Letter.kernel]
     rw [← neg_sub 1 x, inv_neg]
     push_cast
     simp
@@ -84,7 +84,8 @@ theorem i4_p2_ray_word_toRay (u : List I4P2RayLetter) (x : ℝ) :
         ← intervalIntegral.integral_const_mul]
       congr 1
       funext t
-      rw [ih, kernel_toRay, i4P2RaySign, List.map_cons, List.prod_cons, ← i4P2RaySign, i4RayWord]
+      have hs : i4P2RaySign (a :: u) = a.toSign * i4P2RaySign u := rfl
+      rw [ih, kernel_toRay, hs, i4RayWord]
       push_cast
       ring
 
