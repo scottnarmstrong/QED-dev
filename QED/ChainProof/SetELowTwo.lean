@@ -13,8 +13,8 @@ public import QED.ChainProof.SetECrossDeduce
 
 * `phAll_sepDom`: a dominated density is integrable over the electrons for almost every photon point,
   for any number of photons.
-* `integrableOn_letter_head`: the first letter of data converges, if the density and the other
-  letters do. The unsubtracted term needs no bound of its own.
+* `integrableOn_letter_of`: a letter of data converges, if the density and the
+  other letters do.
 * `lowEq₂_of`: `LowEq₂` from the equality at almost every photon point.
 -/
 
@@ -51,9 +51,9 @@ theorem ETerm.Dom.phAll {p q : ℕ} {c : ℂ → ℂ} {D : ThmR.Data}
   obtain ⟨-, N, hN, h⟩ := h
   exact phAll_sepDom hN h (measurable_dens D)
 
-/-- **The first letter converges** if the density and the other letters do. -/
-theorem integrableOn_letter_head {p q : ℕ} {D : ThmR.Data} {X : ThmR.Term} {l : List ThmR.Term}
-    (hT : D.terms = X :: l) {d : ℂ} {a : Fin p → ℝ}
+/-- **A letter converges** if the density and the other letters do. -/
+theorem integrableOn_letter_of {p q : ℕ} {D : ThmR.Data} {X : ThmR.Term} {l : List ThmR.Term}
+    (hT : D.terms.Perm (X :: l)) {d : ℂ} {a : Fin p → ℝ}
     (h : IntegrableOn (fun y : Fin q → ℝ => D.dens d (Fin.append a y)) (orth (Fin q)))
     (hl : ∀ Y ∈ l, IntegrableOn (fun y : Fin q → ℝ => D.letter Y d (Fin.append a y))
       (orth (Fin q))) :
@@ -61,8 +61,8 @@ theorem integrableOn_letter_head {p q : ℕ} {D : ThmR.Data} {X : ThmR.Term} {l 
   have e (y : Fin q → ℝ) : D.letter X d (Fin.append a y) = D.dens d (Fin.append a y) -
       (l.map fun Y => D.letter Y d (Fin.append a y)).sum := by
     rw [eq_sub_iff_add_eq]
-    simp only [ThmR.Data.dens, ThmR.Data.letter, List.sum_map_mul_left, hT, List.map_cons,
-      List.sum_cons, mul_add]
+    simp only [ThmR.Data.dens, ThmR.Data.letter, List.sum_map_mul_left, (hT.map _).sum_eq,
+      List.map_cons, List.sum_cons, mul_add]
   have hs : IntegrableOn (fun y : Fin q → ℝ =>
       (l.map fun Y => D.letter Y d (Fin.append a y)).sum) (orth (Fin q)) := by
     clear hT e
