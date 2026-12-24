@@ -40,3 +40,6 @@ f3e and f3f were computed from their own traces and also equal the mirrors of f3
 **Reproduce.** `QED_ROOT=<repository> PY=python3 sh run.sh 7`, then `python3 fit.py 7` (families a..j are
 0..9; needs python-flint and a C++17 compiler). `python3 check_d4.py` needs only Python;
 `QED_ROOT=<repository> python3 explicit.py 7 5` (family, dimension) needs numpy.
+
+**Lean tables.** `python3 gen_lean.py` writes `QED/ThreeLoopE/SetETraceCompletion{ABC,DEFG,HIJ}.lean`
+from `data/`. Lean checks the value at d = 4 and the zero sectors, not the trace identity.
