@@ -85,4 +85,29 @@ theorem certVal_isUnitValue_of_irr {M N : ℕ} (A : JetFamily N 9) (hLp : A.F.Lp
   refine ⟨w, h, v, hh, hbase, hv, ?_⟩
   rw [← hm.1, he, hLp, show ((4 : ℕ) : ℂ) * (4 - 2 * ε) / 2 = 2 * (4 - 2 * ε) by push_cast; ring]
 
+/-- **A line value on six lines**, in the form of the masters `I₆` and `I₇` of `f3c`: `g` lists the
+six lines with power one. -/
+theorem certVal_isLineValue_of_irr {N : ℕ} (S : SetESixLine) (A : JetFamily N 9)
+    (hLp : A.F.Lp = 4) {G : NPoly} (hG : A.F.S.G = G) (n m : List ℤ)
+    (hm : ∑ b, toVec 9 m b = n.sum ∧ ∀ b, 0 ≤ toVec 9 m b) (q : List ℤ)
+    (hq : ∀ i, toVec 9 m (A.g i) = toVec N q i) (g : Fin 6 ↪ Fin N)
+    (ha : ∀ j, j ∈ Set.range g ↔ 0 < toVec N q j)
+    (h1 : (∀ i, toVec N q (g i) = 1) ∧ (∀ i, 0 ≤ toVec N q i) ∧ ∀ i, max 1 (toVec N q i) = 1)
+    (hsum : ∑ i, toVec N q i = 6) (hlin : lineFaceHasLinearTerms N G q = true)
+    (hP : ∀ x, G.eval (mellinZeroExtend g x) = S.G.eval x) {ε : ℂ} (hd : Irr (4 - 2 * ε)) :
+    F3cIsLineValue S false (fun _ d => A.certVal (toVec 9 m) d) n ε := by
+  obtain ⟨v, hv, hval⟩ := lineFamily_exists_isLPLineValue_face A.F hG (toVec N q) h1.2.1 hd g ha
+    (fun x hx => (hP x).symm ▸ S.eval_pos hx) (lineFace_linear_witness hlin g ha) S.w S.h
+    S.one_le_h (by simpa only [hP] using S.eventually_integrableOn_line)
+  simp only [hP] at hv
+  refine ⟨v, S.isLineValue_of_lp ?_, ?_⟩
+  · rw [show S.label false = toVec N q ∘ g from funext fun i => (h1.1 i).symm]
+    exact hv
+  have hs : ∑ i, (toVec N q i : ℂ) = 6 := by exact_mod_cast hsum
+  rw [← hm.1, A.certVal_of_nonneg hm.2,
+    show toVec 9 m ∘ A.g = toVec N q from funext hq, hval, LineFamily.activeFactor, hLp, hs]
+  simp only [h1.2.2, Int.cast_one, Gamma_one, inv_one, Finset.prod_const_one, mul_one]
+  rw [show ((4 : ℕ) : ℂ) * (4 - 2 * ε) / 2 = 2 * (4 - 2 * ε) by push_cast; ring,
+    ite_eq_right Bool.false_ne_true, div_eq_mul_inv (Gamma _)]
+
 end QED.ThreeLoopE
