@@ -23,7 +23,7 @@ The proof shows that the eleven letters are all terms of `jSharp` besides the un
 A letter carries its sign in `jSharp` and not the weight `1 / 4` of the family.
 -/
 
-public section
+@[expose] public section
 
 open MeasureTheory Set
 open QED.DimReg.DilVal QED.ThreeLoopE QED.ThreeLoopE.SetEF3j
