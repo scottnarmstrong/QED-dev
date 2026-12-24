@@ -180,11 +180,15 @@ def Data.grpOK (S : Data) (rs : List Ray) (g : List ℕ) : Bool :=
     (g.all fun i => r.flat (S.tm i) == f && r.oP.getD (S.tm i).u 0 == r.oP.getD X.u 0) &&
       (f || (r.cls.filter fun c => c.all g.contains).flatten.isPerm g)
 
+/-- The ray used for a number out of range. -/
+def ray0 : Ray := ⟨[], [], [], [], [], []⟩
+
 /-- All conditions on a cone. -/
 def Data.coneOK (S : Data) (R : List Ray) (c : Cone) : Bool :=
-  let rs := c.rs.map fun i => R.getD i ⟨[], [], [], [], [], []⟩
+  let rs := c.rs.map fun i => R.getD i ray0
   let M := masks rs
-  (M.length == S.P.length) && (M.all fun k => k != 0) &&
+  (c.rs.all fun i => decide (i < R.length)) && (M.length == S.P.length) &&
+    (M.all fun k => k != 0) &&
     (S.terms.all fun X => X.ex.all fun e =>
       (rs.all fun r => decide (0 ≤ r.pc e)) || rs.all fun r => decide (r.pc e ≤ 0)) &&
     c.gr.flatten.isPerm (List.range S.terms.length) && c.gr.all (S.grpOK rs)
