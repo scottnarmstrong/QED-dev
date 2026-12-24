@@ -1,0 +1,87 @@
+# Set (e): independent audit of the soft-sum proof (PROOF-SOFT-v2.md, 665b63e)
+
+Date: 2026-12-24. Auditor: a separate agent of the laptop session that had worked on neither side's argument, with
+its own code. It did not see the earlier reader's verdict or the first version. Offline; **no Lean**.
+The orchestrator checked findings 2 and 3 by hand and read finding 5 against the proof; the auditor's numerical
+tests were not rerun. Scripts named below are in the auditor's scratch folder, not in the repository.
+
+
+Marks: [C] verified by my own computation, [H] checked by hand, [S] suspected.
+
+## Verdict: SOUND WITH GAPS
+Theorem S is correct as a statement about the **chain densities** (electron-integrated, UV letters = true counterterm insertions, canonical labels).
+I found no wrong step in sections 2-7. It is **not** yet a statement about the ten family packets (H3), nor about the point (d,0,infinity).
+"E = 0" is therefore proved for the chain system only.
+
+What is claimed: at fixed positive photon parameters, after electron integration and symmetrisation over photon names,
+sum_{b,e,g,h,i,j} [sum T_C N + sum (T_D N - T_DC N)] = S1 J2 + S2 F, J2 = K_{2,2} - S1 F.
+S2 is *defined* as S1^2 + X_{F1}/8, so the content is exactly (i) one-soft sum = S1 K_{2,2} and (ii) two-soft sum(F2) = F x two-soft sum(F1)/8.
+E = 0 cannot detect a wrong nested rule used on both sides; only integrability (rule 4) can.
+
+## Findings, by severity
+1. **H3 is open, and it carries the link to Lean.** [H] See the list below. I tested it only for f3h at d = 4, where it holds [C].
+2. **Point (d,0,inf) (sections 0, 13; ASSEMBLY 1, 4, 5).** Separate terms converge for no d. "Integrate the difference" makes E = 0 empty there: the formula
+   a3 = sum I_f - j1 a2 - j2 F + y2 F' at (d,0,inf) needs one linear functional for bare, face and lower-loop terms. Missing: that functional, or E = 0 at (d,lambda,inf), d < 4,
+   plus a3(d,lambda,inf) -> a3(d,0,inf) as lambda -> 0 (ROUTE-A 3a says it is not proved). [H]
+3. **T_C is not uniquely defined by rule 3 of section 1.** p.k must be replaced by (k^2-D)/2 *before* truncating. Counterexample inside the proof: in Lemma M the terms
+   8 p.k/D^3 + 4/D^2 both have order 0. Kept as they stand they give 4k^2/D^3, whose integral (photon cancelled: 4 int 1/D^3) is not 0. Then f3i, f3j would leave m_res x a finite constant
+   and E would not vanish. With canonical monomials in (k^2, D) the result is 0. Labels in the D_i satisfy this automatically, but the definition must say it. [H; the zero itself C]
+4. **The soft terms of section 1 and the forest lists differ.** Section 1 applies T_C, T_D to N with *all* its UV letters; the lists have no {D,P} or {C,P} with the soft photon inside P
+   (e.g. f3g P, Q with D). The proof says only "in no forest with it". Needed: these terms vanish. Argument: the UV coefficient of P is homogeneous of log type; for a_s -> inf at fixed inner
+   photon its order is >= 0, and each electron line carrying only s adds nu >= 1, so the block has order >= 1; the contracted graph has order >= 0 up to the unit insertion, which has no F2. [H, not computed]
+5. **Lemma F2 is stated for F2 family densities and a1 >= a2 >= 1.** j2 is an F1 function, so its soft integrability is not covered; nor is a1 -> inf with a2 <= 1.
+   For the charge side the needed input (no negative order after rows) is true: [C] for f2a, f2b. The estimate still has to be written. ASSEMBLY lists the j2 majorant as open.
+6. **Finite regulators (sections 0, 7).** "For which the terms converge" is not proved. It can be avoided: with a symmetric cut-off a_i > eta and lambda > 0 all terms are finite and E_eta = 0
+   exactly, so only (I') for the subtracted sum is needed. This should be written. [H]
+7. Imported steps. ROUTE-A Prop. I: proved in the cited file *given* (N); (N) is a computation, not a proof; (I') is assumed. CHAIN 1-5 (rows, insertion, gaps, pairs): proved there, and recomputed here.
+   ANALYSIS 1-3 (Gaussian bounds, Taylor remainders used in section 8): argued there in outline; I read it and found no error, but did not referee it line by line.
+8. Minor. (a) Section 5: "with fixed names the sum is k2F(V1)-k1F(V2), not zero" depends on the naming. Naming the hard photons by first opening gives b = -k1V2, e = -k2V1, h = k1V2+k2V1:
+   zero without symmetrising [C]. (b) The nested rule matters only for f3h (and f2b): in b, e, j the exact T_C(T_D) equals the product label [2,2,0] [H]. So packets that lift the product there are fine.
+   (c) ASSEMBLY 5 still quotes (H4) and PROOF-TWOSOFT; it should cite H1-H3 of v2.
+
+## Definitions against D-68 / D-70 [H]
+On-shell mass with true insertion M/2 + cG, c = (d-2)^2/(4(d-1)); sharp factor on the subtracted leading part; shape (d+2)x-4; sharp mass in P of f3i, f3j; P before A; soft letters undamped;
+T_DC = T_C(T_D N): all agree. Mixed terms with a sharp factor on a soft photon: f3b {D,B}, f3e {D,A} vanish singly by counting (block order >= 2, rest >= -1); f3h {D,A}, {E,B} do not vanish singly but
+drop out of T_D - T_DC. For f3h the packet's own data confirm this [C]. The laptop applies A to D instead of D to T_A; the result is the same in f3h [C].
+
+## Hypotheses
+H1, H2: hold for the D-70 definitions (not for the Lean pilots f3c, f3j, which use other damping; ASSEMBLY says so). H3: open.
+**What a family must prove for H3:** (a) labels + completion = full trace for complex d near 4; (b) each UV letter, integrated over its block, equals the sharp constant (or on-shell mass x true insertion) times
+the reduced graph *with its remaining letters*; (c) every coefficient of soft order <= 0, for every photon and pair, is removed or shown to vanish, including letters not in the forest list;
+(d) each soft letter is the exact label in canonical monomials, with the hard factor integrating to the chain value (k, F2(V), F); (e) T_DC as rule 4, sharp factors outside; (f) Fubini at a_i > eta, then (I').
+Plausible for all: (a), (b) have support in the cited computations. h is confirmed below. j is the simplest (labels [2,0,2], (1,2)). g has no one-soft letter. b, e are the least tested:
+their one-soft letter has one self-energy and one vertex end, checked by the authors only for bare/mass rows at d = 4, 7, 9, 11. i needs that P leaves nothing in T_C.
+
+## Own tests (own code from the words; explicit gamma matrices; one-loop blocks integrated numerically) [C]
+| test | result |
+|---|---|
+| rows: residue k of the rowed self-energy, end block = -k, d = 4, 5, 6 | agree to 1e-8 or better |
+| one-soft F2, disjoint hard photons, all words/gaps/soft choices; d = 4 (two points), 5, 6, 4.37 | orders -2, -1 vanish per family; order 0: a = 0 (noise up to 4e-5 at d = 5), b+e+h = 0 with sums 1e-9 to 1e-8 (d = 4), 4e-7 (d = 5), 8e-7 (d = 6, terms only 0.1), 1e-9 (4.37); terms at d = 4 are 20-50 |
+| two connected hard photons, random covariant blocks, d = 4, 5 | mu-block gives 4 sigma F2(V) (ratio 1 - 6e-9 at d = 4); random two-loop ends, two-loop self-energy, leftover mass: 0; two insertions: -8/D^3 |
+| one-soft F1 (f2a, f2b), d = 4, 5, 6 | S1 K_{1,1}, ratio 1 to 1e-11 |
+| two-soft F2, D12 independent of D1+D2; d = 4 (two points), 5, 4.37 | every family = 16F x table of section 6 to about 1e-6, with and without soft rows; F1 side equals the table; difference < 1e-6 relative |
+| packet data of f3h, d = 4 (polynomials of SETE-MARGINS-SHARP 5 and hs.py) | 768K = -4[k1V2+k2V1] at 3 points (1e-8); T_D - T_DC with all sharp factors = -16F([3,0,1]-[3,1,0]+J1(J2-U2)) (1e-8) |
+| section 9, S2, section 10 | F, F', j1 = 2, 4, 9/2; remainder of rule 4 falls like a1^(-3/2); 8(B-...) integral -10.79, -11.55 at cut-offs e^10, e^14, tending to 8-2pi^2; f3h power -257.399 = 48(-8m1m2+8(m1V2+m2V1)) |
+
+Controls, all fail as they should: no rows (-504 at d = 4); vertex rows omitted (5.96, 12.7 at d = 4; 4.59 at d = 5; 1.43 at d = 6; 2.9 at 4.37 in units /((d-1)(d-2))); family g or b omitted (78-370 against 4e-4 or less);
+nested term as product of leading coefficients in f3h: at a1 = 1000, -1.05e-4 against -8.2e-7, a tail 1/a1, hence a logarithm.
+Scripts: eng.py, one.py, t1.py, t1b.py, t1d.py, t2.py, charge.py, two.py, twob.py, two_d.py, scal.py, s2.py, c2h3.py, hsrun/dint.py, hsrun/ctrl.py.
+
+Limits of these tests: rows were inserted as counterterms, that is H3 was assumed, except for f3h. d = 4.37 is by polynomial interpolation in the gamma dimension (stable under a change of nodes).
+Connected two-loop blocks were random covariant matrices, not the actual integrals. Placements with a hard block over two or more skeleton points were dropped by power counting. Numerical, not exact arithmetic.
+The f3h packet test uses the authors' polynomials and helper code; only integrals and chain values are mine.
+
+## Use in ASSEMBLY
+Model path: E = 0 is needed exactly at each (4,lambda,Lambda), so no uniformity in lambda is needed for E; uniformity sits in (F2), j2, y2. Still to show:
+(1) H3 for each of b, e, g, h, i, j (h at d != 4); (2) (I') on the model side; (3) finding 2 for (d,0,inf); (4) (F2) for all parameters; (5) j2, y2 majorants; (6) TOT-M, TOT-D.
+
+## Not checked
+H3 for b, e, g, i, j; f3h at d != 4; numerators (N); values j2*, y2*, c, E_f3c, E_f3j; TOT-M; any majorant; section 11 beyond reading; terms {D,P}, {C,P} numerically; ANALYSIS in detail.
+I did not see the earlier reader's verdict or the first version of the proof. Quotations of an earlier audit inside ROUTE-A were seen and not used.
+
+# Follow-up, 2026-12-24 (version 3 of the proof, absent terms)
+- **Finding 4 closed numerically.** The absent terms {P,D}, {Q,D}, {PA,D}, {QA,D} (f3g), {P,D}, {PA,D}, {P,E}, {PA,E} (f3b), {P,D}, {PB,D}, {P,E}, {PB,E} (f3e), {P,D}, {PA,D} (f3j) have positive soft order or vanish, at d = 4 and one random d. f3i has none; f3h was not part of this test.
+- **Other one-soft faces.** In f3b, f3e, f3g the P and Q terms have order at least 1 for each photon and every choice of soft electron lines, same two d.
+- **Lemma P0'** is stated too widely: it does not cover the true on-shell row of a one-loop self-energy, and its rule 1 damps with electron lines, against D-70. Not proved until repaired.
+- **Findings 3, 5, 6:** repaired in version 3 at fixed parameters. The mixed UV and soft region stays open.
+- Ray tests, not proofs. Scripts: branch set-e-study-scripts, sharp/absent.py and sharp/onesoft.py.
