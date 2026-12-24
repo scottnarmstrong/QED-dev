@@ -10,5 +10,6 @@ modules or read data files that are not included (`trace2b`, `lower`'s inputs, `
 | `plans/schemeB/` | `ROUTE.md` ("ROUTE-B") and the author's checks in `soft/` |
 | `plans/scheme/` | `ROUTE.md` ("ROUTE-A"), `ASSEMBLY.md`, and the scripts for the lower-loop functions |
 
-**Left out on purpose:** the reader's verdict on the first version of the proof (`plans/astra3/RESULT.md`), so that a second audit stays
-independent; and the first version itself with its corrections. None of these files has the status of a proof in the repository.
+**Added after both audits of PROOF-SOFT-v2 were final (2026-12-24):** the first reader's verdicts, `plans/astra3/RESULT.md` on the first version
+and `RESULT2.md` on version 2, with `V2CHECKS.md`, `S2.md`, and frozen copies (`*.snapshot.md`) of the files that were audited, the superseded
+first version among them. None of these files has the status of a proof in the repository.

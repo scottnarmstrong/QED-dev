@@ -17,7 +17,7 @@ In particular κ = −F₁ + W♯ in ROUTE-A's positive W♯ convention. The cha
     I_−1 = 1+I₀−a(2I₀−I₁),
     a(2I_n−I_(n+1)) = n I_(n−2)−(2n+1) I_(n−1)+(n+1) I_n       (n=1,2,3).
 
-[sharp_check.py](sharp_check.py) substitutes these identities into the printed 768K polynomial. [sharp.out](sharp.out) gives the zero **rational expression** for 768K+4(κ₁V₂+κ₂V₁). The two factors of the raw Pauli normalization and the Euclidean soft-label sign are accounted for by V=48F and −4J=4σ. There is no spectator tadpole here. ∫V da=96 follows exactly. For other d the comparison in item 12 supplies sampled identities [X, reported], with no all-d conclusion from those samples.
+[sharp_check.py](sharp_check.py) substitutes these identities into the printed 768K polynomial. [sharp.out](sharp.out) gives the zero **rational expression** for 768K+4(κ₁V₂+κ₂V₁). V=48F supplies the raw Pauli normalization and −4J=4σ supplies the Euclidean sign. There is no spectator tadpole here. ∫V da=96 follows exactly. For other d the comparison in item 12 supplies sampled identities [X, reported], with no all-d conclusion from those samples.
 
 ## 13. A UV block inside the soft set, lines 41–47
 

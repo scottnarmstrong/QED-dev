@@ -1,0 +1,14 @@
+crossed vertex 0 cut D (-1, -2, 0, 0, -1) degree 1
+crossed vertex 0 cut DC0 (-3, -2, -1, 0, -1) degree 1
+crossed vertex 0 cut DC1 (-1, -4, 0, 0, -2) degree 1
+crossed vertex 1 cut D (-2, -1, -1, 0, 0) degree 1
+crossed vertex 1 cut DC0 (-4, -1, -2, 0, 0) degree 1
+crossed vertex 1 cut DC1 (-2, -3, -1, 0, -1) degree 1
+control without the vertex 0 (-2, -2, -1, -1, -1) prefactor degree -2
+control without the vertex 1 (-4, -2, -2, -1, -1) prefactor degree -2
+control without the vertex 2 (-2, -4, -1, -1, -2) prefactor degree -2
+rainbow outer X^(-3) coefficients: unit 16 kinetic 0
+leading and sharp compensation D = 0 DC_inner = 0 DC_outer = 0
+kinetic D = 0 DC_inner = 0 DC_outer = 0
+true mass D = 64*x DC_inner = 0 DC_outer = 64*x
+post-D rainbow row: unchanged by outer C, zero under inner C

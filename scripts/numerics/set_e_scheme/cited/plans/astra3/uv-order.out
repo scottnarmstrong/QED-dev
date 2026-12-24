@@ -1,0 +1,10 @@
+abbHmHa avHmHa hard coefficients of Dl and DI agree at seed 812743
+aHmHbba aHmHva hard coefficients of Dl and DI agree at seed 812743
+sharp C_outer unchanged, C_inner zero. Coefficient: -X*w*(h - 1)*(h*x + x - 1)
+mass C_outer unchanged, C_inner zero. Coefficient: -X*(-h**2*w*x + h*x**3 - 2*h*x**2 + w*x - w - x**3 + 3*x**2 - 2*x)
+integral of sharp / (X exp(-b) b^(1-h)) = -1/h
+b    d=4: sharp     mass minus J11       difference of row integrals
+1.0 -0.1839397205857212 0.1584317849292286 -0.02550793565649258
+2.0 -0.03383382080915317 0.05324515166807011 0.01941133085891694
+10.0 -2.269996488124243e-6 0.003333807058947158 0.003331537062459033
+100.0 -1.860038016118627e-46 4.383257229856985e-5 4.383257229856985e-5
