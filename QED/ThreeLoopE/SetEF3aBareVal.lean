@@ -57,11 +57,8 @@ theorem hasVal_aRho {d : ℝ} (hd : Irr d) (h4 : 4 < d) :
     one_mul] at h
 
 /-- **The density of `f3a`, integrated over the electron parameters, in the masters**, for real
-`ε → 0`, `ε < 0`, with `4 - 2 ε` irrational.
-**Conditional** on the numerator relations `f3aNumRels` for `f3aVal`. -/
+`ε → 0`, `ε < 0`, with `4 - 2 ε` irrational. -/
 theorem hasVal_aRho_masters : ∀ᶠ ε in irrNearNeg,
-    (∀ e ∈ f3aNumRels, LinComb.eval (fun l => f3aVal (toVec f3a.nProp l) (4 - 2 * ε))
-      (4 - 2 * ε) e.1 = 0) →
     HasVal (fun a : Fin 3 → ℝ => ∫ y in orth (Fin 5), aTerm .one (4 - 2 * ε) (Fin.append a y))
       (Gamma (1 + ε) ^ 3 *
         (-setECoeff f3aMasters f3aDen 0 (4 - 2 * ε) * setEPhysicalMasters.I18 ε
@@ -82,9 +79,8 @@ theorem hasVal_aRho_masters : ∀ᶠ ε in irrNearNeg,
     irrNearNeg_le f3aVal_I10, irrNearNeg_le f3aVal_I12, irrNearNeg_le f3aVal_I7,
     irrNearNeg_le f3aVal_I13, irrNearNeg_le f3aVal_I3, irrNearNeg_le f3aVal_I8]
     with ε ⟨hd, h⟩ hq h18 h16 h15 h14 h10 h12 h7 h13 h3 h8
-  intro hn
   simp only [setETargetValue] at h
-  rw [f3aVal_reduction hd hq hn, sum_masters (ls := [
+  rw [f3aVal_reduction hd hq, sum_masters (ls := [
     [0, 0, 0, 1, 0, 1, 0, 1, 0], [1, 1, 0, 0, 1, 0, 0, 1, 0], [0, 0, 0, 1, 1, 1, 0, 1, 0],
     [1, 0, 1, 0, 1, 0, 1, 0, 0], [1, 1, 1, 0, 1, 0, 1, 0, 0], [0, 0, 1, 1, 1, 0, 1, 0, 0],
     [1, 1, 1, 1, 1, 0, 1, 0, 0], [0, 0, 0, 1, 1, 0, 1, 1, 0], [1, 0, 1, 1, 1, 0, 1, 1, 0],
