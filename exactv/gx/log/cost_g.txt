@@ -1,0 +1,8 @@
+g labels 1009 nodes 1179 max |a| 7 ray u_P [0, 1, 1, 0, 1, 1, 1, 0, 0]
+g depth 1 terms of the lowest coefficient 28 degree 8 0.0 s
+g depth 2 terms of the lowest coefficient 548 degree 16 0.0 s
+g depth 3 terms of the lowest coefficient 4359 degree 24 0.0 s
+g depth 4 terms of the lowest coefficient 24296 degree 32 0.01 s
+g depth 5 terms of the lowest coefficient 83136 degree 40 0.02 s
+g depth 6 terms of the lowest coefficient 230643 degree 48 0.07 s
+g depth 7 terms of the lowest coefficient 551475 degree 56 0.17 s

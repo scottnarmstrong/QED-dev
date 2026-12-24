@@ -1,0 +1,14 @@
+noA true
+noB true
+noC true
+noD true
+noE true
+altA true
+altC true
+altD true
+altE true
+noCD true
+uv true
+bare true
+all half
+all zero
