@@ -6,9 +6,11 @@ nothing fitted; a few parts have numerical values only. The worker's estimate at
 lines. A cheaper version (A1f) starts with one integration by parts, J3 = I1 - div(K v), to weight one
 (checked independently by the orchestrator at seven
 points, 56 digits), so int J3 = int I1 + 2 int B3. The boundary term B3 is done: three absolutely convergent
-pieces, no gluing, value to 130 digits. In I1 only one of eleven logarithms, log a_6, needs a chart of its own;
-a convergent split is being sought. (An exact split with an extra piece C0 was dropped: it creates seven more
-nonlinear dilogarithms.) With I1 done the estimate is about 15,000 lines.
+pieces, no gluing, value to 130 digits. The main piece I1 is
+NOT done. In the conic chart (A1g) all its letters are multilinear except those of log q1, log q2, and without these
+two logs three of four steps go through for D > 0 and two for D < 0. An exact convergent split I1 = P + Q (A1h)
+separates them, but its new letters S = y0+y1+y2+y3, S' and the pole Sigma stop the integration of Q, so a variant
+is being sought. The estimate of 15,000 lines is withdrawn until a version integrates completely.
 
 **Update 2026-12-23 (A1b, below).** The gluing in the inner integral holds, now also numerically at two base
 points. The parametric route with its last integral split in two charts is viable in principle and is the
