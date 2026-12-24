@@ -34,7 +34,7 @@ theorem famB_of_letters {W : LetterVals} (G : List (List ℕ × List LVal))
   refine FamEq.of_data (c := fun _ => 1 / 4) (by norm_num) G
     (PhAll.of_pMaj (by norm_num) (by norm_num) SetEF3b.R.data_le) (fun d α h => ?_) hG hL
   have := SetEF3b.R.bare_eq d h
-  rw [dterm]
+  rw [dterm_eq]
   linear_combination 1 / 4 * this
 
 /-- **f3i from the terms of its data**: nothing but the values of the letters is left. -/
@@ -47,7 +47,7 @@ theorem famI_of_letters {W : LetterVals} (G : List (List ℕ × List LVal))
   refine FamEq.of_data (c := fun _ => 1 / 4) (by norm_num) G
     (PhAll.of_pMaj (by norm_num) (by norm_num) SetEF3i.R.data_le) (fun d α h => ?_) hG hL
   have := SetEF3i.R.bare_eq d α
-  rw [dterm]
+  rw [dterm_eq]
   linear_combination 1 / 4 * this
 
 end QED.ChainProof.SetECrossMaj

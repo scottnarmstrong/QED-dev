@@ -47,11 +47,14 @@ inductive LVal
   | two (c : ℂ → ℂ) (f : ℂ → ℝ → ℂ) (g : ℂ → ℝ → ℝ → ℂ)
   /-- Three functions of one photon. -/
   | three (c : ℂ → ℂ) (f g h : ℂ → ℝ → ℂ)
+  /-- A function of the three photons, for a letter that is not evaluated yet. -/
+  | raw (f : ℂ → (Fin 3 → ℝ) → ℂ)
 
 /-- The value at the photon parameters `a`. -/
 def LVal.val : LVal → ℂ → (Fin 3 → ℝ) → ℂ
   | .two c f g, d, a => c d * (f d (a 0) * g d (a 1) (a 2))
   | .three c f g h, d, a => c d * (f d (a 0) * g d (a 1) * h d (a 2))
+  | .raw f, d, a => f d a
 
 /-- A finite sum of values. -/
 def lsum (L : List LVal) (d : ℂ) (a : Fin 3 → ℝ) : ℂ := (L.map fun v => v.val d a).sum

@@ -5,8 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ChainProof.SetELetterForm
-public import QED.ChainProof.SetECrossDeduce
+public import QED.ChainProof.SetELetterVtx
 public import QED.ThreeLoopE.SetECrossConv
 import Mathlib.Tactic.Ring
 
@@ -28,17 +27,6 @@ open QED.DimReg.DilVal QED.ThreeLoopE QED.ChainProof.SetECrossDom
 open OneBlock GaussLetter
 
 namespace QED.ChainProof.SetECrossMaj
-
-/-- `LetterEq` from the value at positive photon parameters, with the photons renamed. This is
-`letterEq_perm` of `SetELetterVtx`; private here, so that this file does not import that one. -/
-private theorem letterEq_ad (σ : Equiv.Perm (Fin 3)) {q : ℕ} {T : ℂ → (Fin (3 + q) → ℝ) → ℂ}
-    {L : List LVal} (h : ∀ d : ℝ, 4 < d → d < 5 → ∀ a : Fin 3 → ℝ, (∀ i, 0 < a i) →
-      IntegrableOn (fun y => T d (Fin.append a y)) (orth (Fin q)) ∧
-        eInt (T d) a = lsum L d (a ∘ σ)) : LetterEq T L := by
-  refine ⟨phAll_of fun d h4 h5 a ha => (h d h4 h5 a ha).1, phAll_of fun d h4 h5 a ha => ?_⟩
-  rw [← photonSym_comp (lsum L d) a σ]
-  simp only [photonSym]
-  exact congrArg _ (Finset.sum_congr rfl fun s _ => (h d h4 h5 _ fun i => ha _).2)
 
 /-- A real function of `d` and of two photon parameters, as a factor of `LVal`. -/
 noncomputable def cx₂ (f : ℝ → ℝ → ℝ → ℝ) (d : ℂ) (b c : ℝ) : ℂ := (f d.re b c : ℂ)
@@ -68,7 +56,7 @@ private theorem exp_two (x y : ℝ) : Real.exp (-(x + y)) = Real.exp (-x) * Real
 
 /-- The letter `A` of f3a. -/
 theorem f3a_A : LetterEq (q := 5) (fun d α => -SetEF3a.aTerm .a d α) [valCross] :=
-  letterEq_ad (finRotate 3)⁻¹ fun d h4 _ a ha => by
+  letterEq_perm (finRotate 3)⁻¹ fun d h4 _ a ha => by
     refine ⟨(SetEF3a.integrableOn_aLetter_ab h4 ha).1.neg, ?_⟩
     have e : (a ∘ ⇑(finRotate 3)⁻¹) 0 = a 2 ∧ (a ∘ ⇑(finRotate 3)⁻¹) 1 = a 0 ∧
       (a ∘ ⇑(finRotate 3)⁻¹) 2 = a 1 := ⟨congrArg a (by decide), congrArg a (by decide),
@@ -79,7 +67,7 @@ theorem f3a_A : LetterEq (q := 5) (fun d α => -SetEF3a.aTerm .a d α) [valCross
 
 /-- The letter `B` of f3a. -/
 theorem f3a_B : LetterEq (q := 5) (fun d α => -SetEF3a.aTerm .b d α) [valCross] :=
-  letterEq_ad 1 fun d h4 _ a ha => by
+  letterEq_perm 1 fun d h4 _ a ha => by
     refine ⟨(SetEF3a.integrableOn_aLetter_ab h4 ha).2.neg, ?_⟩
     rw [eInt_neg, eInt, (SetEF3a.aLetter_b h4 ha).2, lsum_cross, ← Complex.ofReal_neg, expSh]
     simp only [Function.comp_apply, Equiv.Perm.coe_one, id]
@@ -87,7 +75,7 @@ theorem f3a_B : LetterEq (q := 5) (fun d α => -SetEF3a.aTerm .b d α) [valCross
 
 /-- The letter `AB` of f3a. -/
 theorem f3a_AB : LetterEq (q := 5) (fun d α => SetEF3a.aTerm .ab d α) [valNest] :=
-  letterEq_ad (Equiv.swap 0 1) fun d h4 _ a ha => by
+  letterEq_perm (Equiv.swap 0 1) fun d h4 _ a ha => by
     refine ⟨(SetEF3a.aLetter_ab h4 ha).1, ?_⟩
     have e : (a ∘ Equiv.swap 0 1) 0 = a 1 ∧ (a ∘ Equiv.swap 0 1) 1 = a 0 ∧
       (a ∘ Equiv.swap 0 1) 2 = a 2 := ⟨congrArg a (by decide), congrArg a (by decide),
@@ -97,7 +85,7 @@ theorem f3a_AB : LetterEq (q := 5) (fun d α => SetEF3a.aTerm .ab d α) [valNest
 
 /-- The letter `PA` of f3a. -/
 theorem f3a_PA : LetterEq (q := 5) (fun d α => SetEF3a.aTerm .pa d α) [valNest] :=
-  letterEq_ad 1 fun d h4 _ a ha => by
+  letterEq_perm 1 fun d h4 _ a ha => by
     refine ⟨(SetEF3a.aLetter_pa h4 ha).1, ?_⟩
     rw [eInt, (SetEF3a.aLetter_pa h4 ha).2, lsum_nest, exp_two, expSh, expSh]
     simp only [Function.comp_apply, Equiv.Perm.coe_one, id]
@@ -105,7 +93,7 @@ theorem f3a_PA : LetterEq (q := 5) (fun d α => SetEF3a.aTerm .pa d α) [valNest
 
 /-- The letter `QB` of f3a. -/
 theorem f3a_QB : LetterEq (q := 5) (fun d α => SetEF3a.aTerm .qb d α) [valNest] :=
-  letterEq_ad (Equiv.swap 0 2) fun d h4 _ a ha => by
+  letterEq_perm (Equiv.swap 0 2) fun d h4 _ a ha => by
     refine ⟨(SetEF3a.aLetter_qb h4 ha).1, ?_⟩
     have e : (a ∘ Equiv.swap 0 2) 0 = a 2 ∧ (a ∘ Equiv.swap 0 2) 1 = a 1 ∧
       (a ∘ Equiv.swap 0 2) 2 = a 0 := ⟨congrArg a (by decide), congrArg a (by decide),
@@ -115,7 +103,7 @@ theorem f3a_QB : LetterEq (q := 5) (fun d α => SetEF3a.aTerm .qb d α) [valNest
 
 /-- The letter `A` of f3d. -/
 theorem f3d_A : LetterEq (q := 5) (fun d α => -SetEF3d.dTerm .a d α) [valCross] :=
-  letterEq_ad (finRotate 3)⁻¹ fun d h4 _ a ha => by
+  letterEq_perm (finRotate 3)⁻¹ fun d h4 _ a ha => by
     refine ⟨(SetEF3d.integrableOn_dLetter_a h4 ha).neg, ?_⟩
     have e : (a ∘ ⇑(finRotate 3)⁻¹) 0 = a 2 ∧ (a ∘ ⇑(finRotate 3)⁻¹) 1 = a 0 ∧
       (a ∘ ⇑(finRotate 3)⁻¹) 2 = a 1 := ⟨congrArg a (by decide), congrArg a (by decide),
@@ -126,7 +114,7 @@ theorem f3d_A : LetterEq (q := 5) (fun d α => -SetEF3d.dTerm .a d α) [valCross
 
 /-- The letter `PA` of f3d. -/
 theorem f3d_PA : LetterEq (q := 5) (fun d α => SetEF3d.dTerm .pa d α) [valNest] :=
-  letterEq_ad 1 fun d h4 _ a ha => by
+  letterEq_perm 1 fun d h4 _ a ha => by
     refine ⟨(SetEF3d.dLetter_pa h4 ha).1, ?_⟩
     rw [eInt, (SetEF3d.dLetter_pa h4 ha).2, lsum_nest, exp_two, expSh, expSh]
     simp only [Function.comp_apply, Equiv.Perm.coe_one, id]
@@ -134,7 +122,7 @@ theorem f3d_PA : LetterEq (q := 5) (fun d α => SetEF3d.dTerm .pa d α) [valNest
 
 /-- The letter `QA` of f3d. -/
 theorem f3d_QA : LetterEq (q := 5) (fun d α => SetEF3d.dTerm .qa d α) [valNest] :=
-  letterEq_ad (Equiv.swap 0 1) fun d h4 _ a ha => by
+  letterEq_perm (Equiv.swap 0 1) fun d h4 _ a ha => by
     refine ⟨(SetEF3d.dLetter_qa h4 ha).1, ?_⟩
     have e : (a ∘ Equiv.swap 0 1) 0 = a 1 ∧ (a ∘ Equiv.swap 0 1) 1 = a 0 ∧
       (a ∘ Equiv.swap 0 1) 2 = a 2 := ⟨congrArg a (by decide), congrArg a (by decide),
