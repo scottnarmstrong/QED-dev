@@ -8,6 +8,7 @@ module
 public import QED.Polylog.HPL4Image
 public import QED.Polylog.FinitePartEval
 public import QED.Polylog.WordExpansionClass
+public import QED.Polylog.WordExpansionSwap
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -73,29 +74,6 @@ theorem WexpE.reg_atTop {h : ℝ → ℝ} (hh : WexpE h) :
   refine (k (log x) 0 le_rfl).trans (le_of_eq ?_)
   rw [rpow_def_of_pos hx]
   ring_nf
-
-/-- A function of the class, in the coordinate `x = exp X`, is of class E. -/
-theorem WexpE.classE {h : ℝ → ℝ} (hh : WexpE h) : ClassE fun x => h (log x) := by
-  obtain ⟨P, Q, ⟨e, he, k⟩, e', he', k'⟩ := hh.expansion
-  obtain ⟨C, hC, k⟩ := k (e / 2) (half_pos he) (half_lt_self he)
-  obtain ⟨C', hC', k'⟩ := k' (e' / 2) (half_pos he') (half_lt_self he')
-  have hc : Continuous h := WexpFam.cont hh 0 le_rfl
-  refine classE_iff.2 ⟨by simpa using hc.aestronglyMeasurable, min (e / 2) (e' / 2),
-    lt_min (half_pos he) (half_pos he'), max C C', P, Q, fun s => ?_⟩
-  simp only [log_exp]
-  have hm1 := min_le_left (e / 2) (e' / 2)
-  have hm2 := min_le_right (e / 2) (e' / 2)
-  by_cases hs : s < 0
-  · rw [logTailR, ite_eq_left hs]
-    refine (k s 0 le_rfl).trans (mul_le_mul (le_max_left _ _) (exp_le_exp.2 ?_) (exp_pos _).le
-      (hC.trans (le_max_left _ _)))
-    rw [abs_of_neg hs]
-    nlinarith
-  · rw [logTailR, ite_eq_right hs]
-    refine (k' s 0 le_rfl).trans (mul_le_mul (le_max_right _ _) (exp_le_exp.2 ?_) (exp_pos _).le
-      (hC.trans (le_max_left _ _)))
-    rw [abs_of_nonneg (not_lt.1 hs)]
-    nlinarith [not_lt.1 hs]
 
 namespace HPL4
 
