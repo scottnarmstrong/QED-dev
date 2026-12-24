@@ -148,7 +148,7 @@ K₁(x) = R₁(x; y₁x), 1 + j = (1 + K₁)/S, S = 1 + S₁x + S₂x². So **j�
 
     K_{1,2} = F_{1,2} + h₁∂_hF_{1,1} − V♯₂ − V♯₁F_{1,1} + (V♯₁)²,     S₁ = −4J(1,2),     S₂ = L + S₁² − T_C L.
 
-L is the sum of the four D labels of F₁ (f2a: (2,1,1), (1,1,2); f2b: (2,2), (3,1), with the mass row of the inner photon):
+L is the sum of the five D labels of F₁ (f2a: (2,1,1), (1,2,1), (1,1,2); f2b: (2,2), (3,1), with the mass row of the inner photon):
 L = 16(J₂₂ + J₁₂₁ + J₁₁₂ + J₂₁₁) + 32(J₃₁ − J₁₃·J₁₁), and T_C L = 48J₁₂² + 32J₁₂B′, B′ = −∫y(1−y)D dy = −J₁₂ + ∫y²D dy; in DR ∫y²D = 1/(1−2ε). As a density j₂ has 13 forests for f2a and 10 for f2b.
 
 - *DR* [X]: all poles cancel. S₂ = 2/ε² + (8 − 2π²) + O(ε). The finite value was obtained with about 15 digits and fitted (PSLQ) by (−35 + 29π² + 48ζ(3) − 32π² ln 2)/2. The program reproduces the known a₂, the known two-loop constants of Z₂ and δm, and y₂.
