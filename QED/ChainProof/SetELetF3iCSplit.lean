@@ -33,12 +33,16 @@ def cR : List (ℕ × CPoly) :=
   [(21, CPoly.var 8), (22, [([0, 0, 0, 0, 1, 0, 0, 0, 1], 1)]), (25, CPoly.var 9),
     (27, CPoly.var 10), (37, CPoly.var 11), (36, CPoly.var 12), (26, CPoly.smul (-1) (CPoly.var 13))]
 
-theorem c_check : (massSplit ⟨0, [3], true⟩ 1 2 4 mom [4, 5, 6] [[0], [1]] cR cE dataP).check
-    SetEF3i.R.data (SetEF3i.R.data.terms.getD 6 ⟨0, [], []⟩) = true := by decide +kernel
+/-- The split with the numerator `P` of the soft block. -/
+noncomputable def cS (P : CPoly) : Split :=
+  ⟨3, 4, massFs 7 0 1 2 true [3] mom [4, 5, 6], [[0], [1]], cR, [[P, dataP]]⟩
+
+theorem c_check : (cS cE).check SetEF3i.R.data (SetEF3i.R.data.terms.getD 6 ⟨0, [], []⟩) = true := by
+  decide +kernel
 
 /-- **Control**: with one changed coefficient the check fails. -/
-theorem c_control : (massSplit ⟨0, [3], true⟩ 1 2 4 mom [4, 5, 6] [[0], [1]] cR
-    (([], 1) :: cE) dataP).check
-    SetEF3i.R.data (SetEF3i.R.data.terms.getD 6 ⟨0, [], []⟩) = false := by decide +kernel
+theorem c_control : (cS (([], 1) :: cE)).check SetEF3i.R.data
+    (SetEF3i.R.data.terms.getD 6 ⟨0, [], []⟩) = false := by
+  decide +kernel
 
 end QED.ChainProof.SetECrossMaj.F3i

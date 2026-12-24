@@ -5,7 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ChainProof.SetELetterForm
+public import QED.ChainProof.SetELetterVtx
 public import QED.ThreeLoopE.SetECrossConv
 import Mathlib.Tactic.Ring
 
@@ -27,23 +27,6 @@ open QED.DimReg.DilVal QED.ThreeLoopE QED.ChainProof.SetECrossDom
 open OneBlock GaussLetter
 
 namespace QED.ChainProof.SetECrossMaj
-
-/-- The mean over the photon names does not depend on the names. -/
-theorem photonSym_comp (g : (Fin 3 → ℝ) → ℂ) (σ : Equiv.Perm (Fin 3)) (a : Fin 3 → ℝ) :
-    photonSym (fun a => g (a ∘ σ)) a = photonSym g a := by
-  simp only [photonSym, Function.comp_assoc]
-  refine congrArg _ (Fintype.sum_equiv (Equiv.mulRight σ) _ _ fun s => ?_)
-  rfl
-
-/-- **`LetterEq` from the value at positive photon parameters**, with the photons renamed. -/
-theorem letterEq_perm (σ : Equiv.Perm (Fin 3)) {q : ℕ} {T : ℂ → (Fin (3 + q) → ℝ) → ℂ}
-    {L : List LVal} (h : ∀ d : ℝ, 4 < d → d < 5 → ∀ a : Fin 3 → ℝ, (∀ i, 0 < a i) →
-      IntegrableOn (fun y => T d (Fin.append a y)) (orth (Fin q)) ∧
-        eInt (T d) a = lsum L d (a ∘ σ)) : LetterEq T L := by
-  refine ⟨phAll_of fun d h4 h5 a ha => (h d h4 h5 a ha).1, phAll_of fun d h4 h5 a ha => ?_⟩
-  rw [← photonSym_comp (lsum L d) σ a]
-  simp only [photonSym]
-  exact congrArg _ (Finset.sum_congr rfl fun s _ => (h d h4 h5 _ fun i => ha _).2)
 
 /-- A real function of `d` and of two photon parameters, as a factor of `LVal`. -/
 noncomputable def cx₂ (f : ℝ → ℝ → ℝ → ℝ) (d : ℂ) (b c : ℝ) : ℂ := (f d.re b c : ℂ)

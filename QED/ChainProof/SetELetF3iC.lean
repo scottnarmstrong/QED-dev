@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.ChainProof.SetELetF3iCSplit
+public import QED.ChainProof.SetELetterMassVal
 public import QED.ChainProof.SetELetF3ad
 public import QED.ThreeLoopE.SetECrossLink
 import Mathlib.Tactic.FinCases
@@ -81,17 +82,18 @@ theorem massVal_valueP {d a b : ℝ} (hd : 0 < d) (ha : 0 < a) (hb : 0 < b) :
 /-- **The letter `C` of f3i.** -/
 theorem letter_C : LetterEq (q := 4) (dataLetter (fun _ => 1 / 2) SetEF3i.R.data 6)
     [.two (fun d => 128 * (d - 1) * (d - 2)) (cx eikFix) (cx₂ crossFix)] := by
-  have h := letterEq_mass (w := fun _ => 1 / 2) (fun _ => 1 / 2) (fun d => by push_cast; ring)
-    1 (m := true) (ks := [3]) c_check (by decide +kernel) (by decide) rfl (by decide)
-    (by decide) mom_pos (V := valueP) (fun d a b h4 ha hb => massVal_dataP h4 ha hb)
-    (c := fun d => 16 * (d - 1) * (d - 2)) (f := eikFix) fun d b h4 hb => by
+  have h := letterEq_mass₁ (w := 1 / 2) (r := 6) (n := 4) 1 (m := true) (l₁ := [3])
+    (l₂ := [4, 5, 6]) (q := mom) (P := cE) (G := dataP) c_check (by decide +kernel) (by decide) rfl
+    (by decide) (by decide) (by decide) (by decide) (c := fun _ => -1) (f := eikFix)
+    fun d b h4 hb => by
       rw [show [3].length = 1 from rfl, cE_val h4 hb]
-      simp only [Bool.cond_true]
-      push_cast
-      ring
+      simp [damp]
+  have hw : (fun _ : ℂ => ((1 / 2 : ℝ) : ℂ)) = fun _ => 1 / 2 := by funext; push_cast; ring
+  rw [hw] at h
   exact h.congr_val fun d a h4 ha => by
-    simp only [lsum, LVal.val, List.map_cons, List.map_nil, List.sum_singleton, massTwo, cx₂,
-      Complex.ofReal_re, massVal_valueP (by linarith : 0 < d) (ha 1) (ha 2)]
+    simp only [lsum, LVal.val, List.map_cons, List.map_nil, List.sum_singleton, massC, cx₂,
+      Complex.ofReal_re, massVal_dataP h4 (ha 1) (ha 2),
+      massVal_valueP (by linarith : 0 < d) (ha 1) (ha 2)]
     push_cast
     ring
 
