@@ -39,6 +39,22 @@ def addLit {α : Type} [ToExpr α] (n : Name) (v : α) : CommandElabM Unit := li
       hints := .abbrev
       safety := .safe }
 
+/-- Add the list `l` as `n`, the join of the definitions `n_0`, `n_1`, .. with at most `k` entries
+each. -/
+def addList {α : Type} [ToExpr α] (n : Name) (k : ℕ) (l : List α) : CommandElabM Unit := do
+  let ns := (List.range ((l.length + k - 1) / k)).map fun i => (i, n.appendAfter s!"_{i}")
+  for (i, m) in ns do addLit m ((l.drop (k * i)).take k)
+  let p ← getCurrNamespace
+  let t := toTypeExpr (List α)
+  liftCoreM <| addDecl (forceExpose := true) <| .defnDecl
+    { name := p ++ n
+      levelParams := []
+      type := t
+      value := ns.foldr (fun m e => mkApp3 (mkConst ``List.append [0]) (toTypeExpr α)
+        (mkConst (p ++ m.2)) e) (toExpr ([] : List α))
+      hints := .abbrev
+      safety := .safe }
+
 /-! ### Labels -/
 
 /-- An integer literal. -/
