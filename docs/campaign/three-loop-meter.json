@@ -173,9 +173,9 @@
   {
    "set": "e",
    "item": "analytic layer: data, bridges, sharp densities and bounds of all ten families are proved, and the link of the family integrals to the masters; left: for f3g, that the data of the bound belong to its density (for f3i proved, to be landed)",
-   "spent": 44,
-   "lo": 1,
-   "hi": 5
+   "spent": 46,
+   "lo": 0,
+   "hi": 2
   },
   {
    "set": "e",
@@ -194,9 +194,9 @@
   {
    "set": "asm",
    "item": "model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (the final theorem is reduced to the value of I1, two properties of the counterterm density, and one identity at fixed photon parameters, which follows from the values of the terms of the families, mostly not yet proved) and the seal audit",
-   "spent": 61,
-   "lo": 4,
-   "hi": 16
+   "spent": 64,
+   "lo": 3,
+   "hi": 14
   },
   {
    "set": "asm",
