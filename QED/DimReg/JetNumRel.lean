@@ -363,6 +363,8 @@ theorem numSum_eq_eval {G : NPoly} (hG : A.F.S.G = G) {n : List ℤ}
       rw [h1, h2, h3, h4, numTerm, numJ, List.getD_cons_zero, List.tail_cons, Int.toNat_natCast,
         A.val_numCanon hG h _ (by simpa using irr_add_two_mul hd 1)]
       simp only [Poly.eval, Nat.cast_one, mul_one, pow_one]
+      generalize ((List.ofFn fun i => (A.g i : ℕ)).map fun i =>
+        pochN (n.getD i 0).toNat (t.1.getD i 0)).prod = q
       push_cast
       ring
     · rw [ite_eq_right h', ite_eq_right (mt hon.1 h')]
@@ -425,7 +427,6 @@ theorem certVal_numRel {L : ℕ} (hL : A.F.Lp = L) {P : ZPoly} (hP : A.P = jetPo
       rw [List.map_cons, LinComb.eval_cons, ih h2.2, hp, hq, map_add, map_smul, smul_eq_mul,
         certVal, hs, toVec_numLab, h5]
       simp only [Poly.eval]
-      push_cast
       ring
   have h6 := LinComb.eval_ofTerms (J := A.numJ (toVec K n) d) (d := d) (((numRelPoly K L P T).filter
     (numOn K (List.ofFn fun i => (A.g i : ℕ)))).map (numTerm K (List.ofFn fun i => (A.g i : ℕ)) n σ))
