@@ -72,8 +72,8 @@ theorem idU_step (hT : T.ok = true) (hG : Gaps.ok T G = true)
 /-- The words of a product have letters below `n` only. -/
 noncomputable def idLowP (At : Table) (n : ℕ) : ℕ → ℕ → Bool
   | 0, p => Nat.beq p 0
-  | f + 1, p => cond (Nat.beq p 0) true (cond ((dec 5 (At.code (p % 4096))).all fun i => Nat.blt i n)
-      (idLowP At n f (p / 4096)) false)
+  | f + 1, p => cond (Nat.beq p 0) true
+      (cond ((dec 5 (At.code (p % 4096))).all fun i => Nat.blt i n) (idLowP At n f (p / 4096)) false)
 
 /-- All words of a sum of products have letters below `n` only. -/
 noncomputable def idLowS (At : Table) (n : ℕ) : Sum → Bool
@@ -93,8 +93,8 @@ theorem idLowS_eval {n : ℕ} {c c' : ℕ → ℝ} (h : ∀ i < n, c i = c' i) {
       | true => obtain rfl := Nat.eq_of_beq_eq_true h2; simp
       | false =>
         rw [h2, Bool.cond_false, Bool.cond_false_right, Bool.and_eq_true, List.all_eq_true] at hp
-        rw [digitProd_step (idVal_zero At c) p, digitProd_step (idVal_zero At c') p, ih _ hp.2, idVal,
-          idVal, List.map_congr_left fun i hi => h i (Nat.le_of_ble_eq_true (hp.1 i hi))]
+        rw [digitProd_step (idVal_zero At c) p, digitProd_step (idVal_zero At c') p, ih _ hp.2,
+          idVal, idVal, List.map_congr_left fun i hi => h i (Nat.le_of_ble_eq_true (hp.1 i hi))]
   induction S with
   | nil => rfl
   | cons k a b S ih =>

@@ -79,7 +79,7 @@ theorem idGt_familyS (hg : 0 < g) (B : ℝ) : MwordFamily idGtS B 0 (fun i => (i
   · interval_cases i <;> sl_unfold [idGtS, idGtRatG] <;> positivity
   · interval_cases i <;> sl_unfold [idGtS, idGtRatS, idGtRatG] <;>
       refine ⟨by positivity, by norm_num, ?_⟩ <;>
-      first | trivial | ring1 | (field_simp; done) | (field_simp; ring1)
+      first | trivial | ring1 | field_simp
 
 /-- Limits of the letters in `g`. -/
 noncomputable def idGtLimG (i : ℕ) : ℝ := if i = 0 then 0 else 1
@@ -100,8 +100,25 @@ theorem idGt_familyG (B : ℝ) : MwordFamily idGtG B 0 (fun i => (idGtRatG i).va
 theorem idGt_lim (hs : 0 < s) (hg : 0 < g) {i : ℕ} (hi : i < 26) :
     i1IdLim (s * (1 + g) ^ 2 + 2 * g + 1) (-(2 * g + 1)) ((1 + g) ^ 2) i =
       (idGtRatS g i).val s := by
-  interval_cases i <;> sl_unfold [i1IdLim, idGtRatS] <;>
-    first | rfl | ring1 | (field_simp; done) | (field_simp; ring1)
+  obtain ⟨h, eh⟩ : ∃ h, h = s * (1 + g) ^ 2 + 2 * g + 1 := ⟨_, rfl⟩
+  obtain ⟨D, eD⟩ : ∃ D, D = -(2 * g + 1) := ⟨_, rfl⟩
+  obtain ⟨k, ek⟩ : ∃ k, k = (1 + g) ^ 2 := ⟨_, rfl⟩
+  rw [← eh, ← eD, ← ek]
+  have e1 : h + D = s * (1 + g) ^ 2 := by rw [eh, eD]; ring
+  have e2 : D + k = g ^ 2 := by rw [eD, ek]; ring
+  have e3 : s * (1 + g) ^ 2 + k = (s + 1) * (1 + g) ^ 2 := by rw [ek]; ring
+  have e4 : h ^ 2 + 2 * h * D + 2 * h * k + D ^ 2 + D * k =
+      (1 + g) ^ 2 * ((1 + g) ^ 2 * s ^ 2 + 2 * (1 + g) ^ 2 * s + 2 * g + 1) := by
+    rw [eh, eD, ek]; ring
+  have e5 : h * D + 2 * h * k + D ^ 2 + D * k =
+      (1 + g) ^ 2 * (2 * g + 1 + (2 * g ^ 2 + 2 * g + 1) * s) := by
+    rw [eh, eD, ek]; ring
+  have e6 : h * D + 2 * h * k + D ^ 2 + 2 * D * k + k ^ 2 =
+      (1 + g) ^ 2 * ((1 + g) ^ 2 + (2 * g ^ 2 + 2 * g + 1) * s) := by
+    rw [eh, eD, ek]; ring
+  interval_cases i <;> simp only [i1IdLim, e1, e2, e3, e4, e5, e6] <;> (try rw [eh]) <;>
+    (try rw [ek]) <;> sl_unfold [idGtRatS] <;>
+    first | ring1 | (field_simp; done) | (field_simp; ring1)
 
 end QED.ThreeLoopE
 

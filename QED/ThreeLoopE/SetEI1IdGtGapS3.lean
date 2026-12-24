@@ -79,7 +79,7 @@ theorem idGtGapS_2_12 {s g : ℝ} (hg : 0 < g) (hs : 0 < s) :
   · simpa [SlGap] using H
   · have hz' : (0 : ℝ) < z := hz
     simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, zpow_neg,
-      zpow_one, Nat.ofNat_lt_ofNat_iff, Nat.reduceLT, ite_true, idGtRootS, add_zero]
+      zpow_one, Nat.reduceLT, ite_true, idGtRootS, add_zero]
     sl_unfold [idGtRatS]
     field_simp
     ring

@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Scott Armstrong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICE9E.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Armstrong
 -/
 module
@@ -30,14 +30,14 @@ variable {s g u : ℝ}
 /-- Values of the constants of the step in `g`. -/
 theorem idGt_const (i : ℕ) (hi : i < idGtT.length) : idVal idGtC1 idGtLimG i =
     ((idGtT.getD i (1, 7)).1 : ℝ) * i1WB2Const (idGtT.getD i (1, 7)).2 := by
-  obtain ⟨h1, h2, h3, h4⟩ := idConst_values
+  obtain ⟨h1, h2, h3, -⟩ := idConst_values
   have hd : ∀ i < 11, dec 5 (idGtC1.code i) =
       ([[], [1], [1, 0], [1, 1], [0, 1], [0, 0, 1],
         [0, 1, 1], [1, 1, 1], [1, 0, 1], [1, 1, 0], [0, 1, 0]] : List (List ℕ)).getD i [] := by
     decide +kernel
   rw [idVal, hd i hi]
   simp only [idGtT, List.length_cons, List.length_nil] at hi
-  interval_cases i <;> simp [idGtT, idGtLimG, i1WB2Const, h1, h2, h3, h4, mwordInf_c1, mwordInf_c11,
+  interval_cases i <;> simp [idGtT, idGtLimG, i1WB2Const, h1, h2, h3, mwordInf_c1, mwordInf_c11,
     mwordInf_c01, mwordInf_c10, mwordInf_c001, mwordInf_c010, mwordInf_c011]
 
 theorem idGt_letS0 (hg : 0 < g) : ∀ x < 9, (idGtRs.getD x 0).pred = 0 ↔ i1BSGt g x = 0 := by
@@ -52,7 +52,7 @@ theorem idGt_letG0 : ∀ x < 3, (idGtRg.getD x 0).pred = 0 ↔ i1BGGt x = 0 := b
   intro x hx
   interval_cases x <;> simp [idGtRg, i1BGGt]
 
-theorem idGt_letS (hg : 0 < g) :
+theorem idGt_letS :
     ∀ x < 9, ∀ t, idGtKerS g (idGtRs.getD x 0).pred t = (t + i1BSGt g x)⁻¹ := by
   intro x hx t
   interval_cases x <;> simp [idGtRs, i1BSGt, idGtKerS, idKer, idGtRootS]
@@ -69,7 +69,8 @@ theorem idGt_sum (hs : 0 < s) (hg : 0 < g)
     (hN : idGtN.eval (keyVal (fun v => mwordK (idGtKerS g) 0 (v.map Nat.pred) s)
       (idVal idGtA1 fun i => (idGtRatS g i).val s)) = 0) :
     i1IdSum (i1IdL (s * (1 + g) ^ 2 + 2 * g + 1) (-(2 * g + 1)) ((1 + g) ^ 2) ((1 + g) * g))
-      (s * (1 + g) ^ 2 + 2 * g + 1) (-(2 * g + 1)) ((1 + g) ^ 2) ((1 + g) * g) u idUAll = i1B1Gt s g u := by
+      (s * (1 + g) ^ 2 + 2 * g + 1) (-(2 * g + 1)) ((1 + g) ^ 2) ((1 + g) * g) u idUAll =
+        i1B1Gt s g u := by
   have hU : ∀ w : List ℕ, (∀ x ∈ w, x < 15) →
       idY (s * (1 + g) ^ 2 + 2 * g + 1) (-(2 * g + 1)) ((1 + g) ^ 2) ((1 + g) * g) u
         ((w.map (idGtRu.getD · 0)).map Nat.pred) =
@@ -80,7 +81,7 @@ theorem idGt_sum (hs : 0 < s) (hg : 0 < g)
     interval_cases x <;> rfl
   have hS : ∀ w : List ℕ, (∀ x ∈ w, x < 9) → mwordK (idGtKerS g) 0
       ((w.map (idGtRs.getD · 0)).map Nat.pred) s = mword (w.map (i1BSGt g)) s := fun w hw =>
-    idWord (N := 9) (idGt_letS0 hg) (idGt_letS hg) hw s
+    idWord (N := 9) (idGt_letS0 hg) idGt_letS hw s
   have hG : ∀ w : List ℕ, (∀ x ∈ w, x < 3) → mwordK idGtKerG 0
       ((w.map (idGtRg.getD · 0)).map Nat.pred) g = mword (w.map i1BGGt) g := fun w hw =>
     idWord (N := 3) idGt_letG0 idGt_letG hw g
