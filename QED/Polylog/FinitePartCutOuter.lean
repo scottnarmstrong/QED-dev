@@ -371,7 +371,8 @@ theorem poly_eq_of_integrable {M : ℝ → ℝ} {P Q R : Polynomial ℝ}
       have hc0 : c ≠ 0 := fun h => hS0 (by rw [← hc, h, Polynomial.C_0])
       exact ⟨|c|, abs_pos.2 hc0, .of_forall fun s => by rw [← hc, Polynomial.eval_C]⟩
     · exact ⟨1, one_pos, (S.tendsto_norm_atTop
-        (Polynomial.natDegree_pos_iff_degree_pos.1 h) tendsto_norm_atTop_atTop).eventually_ge_atTop 1⟩
+        (Polynomial.natDegree_pos_iff_degree_pos.1 h)
+        tendsto_norm_atTop_atTop).eventually_ge_atTop 1⟩
   obtain ⟨δ, hδ, h3⟩ := h3
   have h4 : ∀ᶠ s in atTop, δ / 2 ≤ ‖M (exp (-s)) - logTailR P Q (-s)‖ := by
     filter_upwards [h3, h2.eventually (Metric.ball_mem_nhds 0 (half_pos hδ)),
