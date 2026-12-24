@@ -146,7 +146,7 @@ Used in: M = §3, D = §4, L = §5. Owners as in A5 §7 and the coordinator's lo
 | 2 | Values of `onePv`, `twoPv` = lower functions (input (i) of 1) | M | [P], INPUTS §§1–2; parts audited (A1 §§5, 6) | laptop |
 | 3 | Propositions A, B | M, L | [P], audited with repairs | laptop |
 | 4 | Proposition C and the splitting lemma | M, L | [P] given 5–7; proposed by the reader, refutation failed (SOFT). SOFT §3 has had no second reader | schemeB |
-| 5 | (N), three loops: labels + completion = full trace, for d near 4 | M (d = 4), D | [CA], d symbolic, two programs; explicit matrices at d = 11, 12, 13 (see below). At d = 4 trace identities for the ten families are in `QED/ThreeLoopE` (names read, not built; not compared with (N) here) | family packets |
+| 5 | (N), three loops: labels + completion = full trace, for d near 4 | M (d = 4), D | [CA], d symbolic, two programs; exact modular traces at d = 11, 12, 13 (see below). At d = 4 trace identities for the ten families are in `QED/ThreeLoopE` (names read, not built; not compared with (N) here) | family packets |
 | 6 | (N), two loops: F₁, F₂, Σ of f2a, f2b, for d near 4 | M, D, L | a₂: [CA] in the a₂ note. F₁, Σ: no comparison on record for d ≠ 4 | none |
 | 7 | Prop. I (a), (b), (c) and ROUTE Lemma 3 (forest sum = R₂) | M, D, L | [P], audited, given 5, 6 | scheme |
 | 8 | (H1)–(H3), sharp letters, ten families, and O12 for f2a, f2b | M, D, L | lists and letters final (`H3-v4.md`); O2–O6 by [P] and finite [CA], [X] | schemeB; laptop reviewed |
@@ -164,7 +164,7 @@ Used in: M = §3, D = §4, L = §5. Owners as in A5 §7 and the coordinator's lo
 | 20 | (L3): a₂; j₂, y₂ | L | a₂ [P + CA]; j₂, y₂ being written; F, F′, j₁ need one line | laptop; scheme (`LOWER.md`) |
 | 21 | ring identity (R) | M, D | [CA] and [P] | done |
 
-**Input 5, a contradiction in the files settled.** `H3-v4.md` §2.1 says that the three-loop traces were compared at d = 4 only, and v4 repeated it. ROUTE §3a, `SETE-MARGINS-D.md` §1 and `plans/schemeaudit/AUDIT.md` record more: both completions were computed with d symbolic by separate programs and agree for all ten families, with explicit matrices at d = 11, 12, 13. The second statement is right. I read these records and did not rerun the programs.
+**Input 5, a contradiction in the files settled.** `H3-v4.md` §2.1 says that the three-loop traces were compared at d = 4 only, and v4 repeated it. ROUTE §3a, `SETE-MARGINS-D.md` §1 and `plans/schemeaudit/AUDIT.md` record more: both completions were computed with d symbolic by separate programs and agree for all ten families, with exact modular traces at d = 11, 12, 13. The second statement is right. I read these records and did not rerun the programs.
 
 **Not inputs of hcross:** hdiag, the diagram meaning of F_{2,3}, hmodel, hasm, h1, B.6, CT_DR = `setEBridgeCt`, (I′), Lemma R_η, (DR2), any numerical value.
 

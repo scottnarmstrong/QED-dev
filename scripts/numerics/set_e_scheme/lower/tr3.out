@@ -1,0 +1,60 @@
+f3a labels 2725 completion 99 Lean table = json: True degree in d 5
+ point 1 d=1678848285815415325 : trace-(target+completion)=0   control trace-target=914331966543877794   memo 304465
+ point 2 d=2008473404792527973 : trace-(target+completion)=0   control trace-target=2180735081724099985   memo 304465
+ point 3 d=668128265109158803 : trace-(target+completion)=0   control trace-target=436249828095596436   memo 304465
+ point 4 d=664262369334004074 : trace-(target+completion)=0   control trace-target=841065501000370917   memo 304465
+
+f3b labels 788 completion 121 Lean table = json: True degree in d 5
+ point 1 d=1678848285815415325 : trace-(target+completion)=0   control trace-target=2048793329949896799   memo 147404
+ point 2 d=2008473404792527973 : trace-(target+completion)=0   control trace-target=308155062218530535   memo 147404
+ point 3 d=668128265109158803 : trace-(target+completion)=0   control trace-target=1153635616343248764   memo 147404
+ point 4 d=664262369334004074 : trace-(target+completion)=0   control trace-target=1365732500145565996   memo 147404
+
+f3c labels 3710 completion 110 Lean table = json: True degree in d 5
+ point 1 d=1678848285815415325 : trace-(target+completion)=0   control trace-target=53672841322508137   memo 455638
+ point 2 d=2008473404792527973 : trace-(target+completion)=0   control trace-target=1364626243684580507   memo 455638
+ point 3 d=668128265109158803 : trace-(target+completion)=0   control trace-target=1291898698049551874   memo 455638
+ point 4 d=664262369334004074 : trace-(target+completion)=0   control trace-target=914497809772276662   memo 455638
+
+f3d labels 2657 completion 58 Lean table = json: True degree in d 5
+ point 1 d=1678848285815415325 : trace-(target+completion)=0   control trace-target=1541178671761341280   memo 387913
+ point 2 d=2008473404792527973 : trace-(target+completion)=0   control trace-target=93091023942112613   memo 387913
+ point 3 d=668128265109158803 : trace-(target+completion)=0   control trace-target=1466887179051565223   memo 387913
+ point 4 d=664262369334004074 : trace-(target+completion)=0   control trace-target=952425019060990460   memo 387913
+
+f3e labels 788 completion 121 Lean table = json: True degree in d 5
+ point 1 d=1678848285815415325 : trace-(target+completion)=0   control trace-target=47646782871308879   memo 148567
+ point 2 d=2008473404792527973 : trace-(target+completion)=0   control trace-target=1284521314501049756   memo 148567
+ point 3 d=668128265109158803 : trace-(target+completion)=0   control trace-target=1608123312566424467   memo 148567
+ point 4 d=664262369334004074 : trace-(target+completion)=0   control trace-target=232376943140864639   memo 148567
+
+f3f labels 2657 completion 58 Lean table = json: True degree in d 5
+ point 1 d=1678848285815415325 : trace-(target+completion)=0   control trace-target=166615407713156829   memo 359536
+ point 2 d=2008473404792527973 : trace-(target+completion)=0   control trace-target=1910504344281068348   memo 359536
+ point 3 d=668128265109158803 : trace-(target+completion)=0   control trace-target=1568239662314703500   memo 359536
+ point 4 d=664262369334004074 : trace-(target+completion)=0   control trace-target=532924871792661200   memo 359536
+
+f3g labels 882 completion 127 Lean table = json: True degree in d 5
+ point 1 d=1678848285815415325 : trace-(target+completion)=0   control trace-target=435789966188222858   memo 162578
+ point 2 d=2008473404792527973 : trace-(target+completion)=0   control trace-target=2119771292156882951   memo 162578
+ point 3 d=668128265109158803 : trace-(target+completion)=0   control trace-target=51504754433066676   memo 162578
+ point 4 d=664262369334004074 : trace-(target+completion)=0   control trace-target=1992614326524177290   memo 162578
+
+f3h labels 219 completion 66 Lean table = json: True degree in d 5
+ point 1 d=1678848285815415325 : trace-(target+completion)=0   control trace-target=1416382906926565396   memo 79464
+ point 2 d=2008473404792527973 : trace-(target+completion)=0   control trace-target=541581411666675208   memo 79464
+ point 3 d=668128265109158803 : trace-(target+completion)=0   control trace-target=2069616375237524108   memo 79464
+ point 4 d=664262369334004074 : trace-(target+completion)=0   control trace-target=1492466628888912439   memo 79464
+
+f3i labels 1103 completion 34 Lean table = json: True degree in d 5
+ point 1 d=1678848285815415325 : trace-(target+completion)=0   control trace-target=1379153456005441026   memo 216782
+ point 2 d=2008473404792527973 : trace-(target+completion)=0   control trace-target=1745265384652959350   memo 216782
+ point 3 d=668128265109158803 : trace-(target+completion)=0   control trace-target=410772657351428168   memo 216782
+ point 4 d=664262369334004074 : trace-(target+completion)=0   control trace-target=1226776618434206378   memo 216782
+
+f3j labels 348 completion 0 Lean table = json: True degree in d 5
+ point 1 d=1678848285815415325 : trace-(target+completion)=0   control trace-target=0   memo 106604
+ point 2 d=2008473404792527973 : trace-(target+completion)=0   control trace-target=0   memo 106604
+ point 3 d=668128265109158803 : trace-(target+completion)=0   control trace-target=0   memo 106604
+ point 4 d=664262369334004074 : trace-(target+completion)=0   control trace-target=0   memo 106604
+

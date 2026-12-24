@@ -1,0 +1,16 @@
+('j2', 'f2b') hyperplanes 34 subsets 5984 directions tested 856
+  mode R smallest margin 0.0 {'1': 0.5, 'AF': 0.5, 'AS': 0.5, 'P': 0.0, 'PAS': 0.5, 'C': 0.5, 'CAF': 0.5, 'CAS': 0.5, 'D': 0.5, 'DA': 0.5, 'DC': 0.5, 'DAC': 0.5}
+  mode Q smallest margin -0.1667 {'1': 1.9444, 'AF': 2.0, 'AS': 0.8333, 'P': -0.1667, 'PAS': 0.8333, 'C': 2.0, 'CAF': 2.0, 'CAS': 0.8333, 'D': 2.0, 'DA': 2.0, 'DC': 2.0, 'DAC': 2.0}
+  mode none (control) smallest margin -0.3333 {'1': -0.3333, 'AF': -0.3333, 'AS': 0.0, 'P': 0.0, 'PAS': 0.0, 'C': -0.3333, 'CAF': -0.3333, 'CAS': 0.0, 'D': -0.3333, 'DA': -0.3333, 'DC': -0.3333, 'DAC': -0.3333}
+('y2', 'f2b') hyperplanes 34 subsets 5984 directions tested 856
+  mode R smallest margin 0.0 {'1': 0.5, 'AF': 0.5, 'AS': 0.5, 'P': 0.0, 'PAF': 0.5, 'PAS': 0.5}
+  mode Q smallest margin -0.1667 {'1': 1.9444, 'AF': 2.0, 'AS': 0.8333, 'P': -0.1667, 'PAF': 0.8333, 'PAS': 0.8333}
+  mode none (control) smallest margin 0.0 {'1': 0.0, 'AF': 0.0, 'AS': 0.0, 'P': 0.0, 'PAF': 0.0, 'PAS': 0.0}
+('y2', 'f2a') hyperplanes 109 subsets 5563251 directions tested 184646
+  mode R smallest margin 0.3333 {'1': 0.3333, 'A': 0.3333, 'B': 0.3333, 'P': 0.3333, 'PA': 0.3333, 'PB': 0.3333}
+  mode Q smallest margin 0.4167 {'1': 1.0, 'A': 0.4167, 'B': 0.4167, 'P': 0.5556, 'PA': 0.4167, 'PB': 0.4167}
+  mode none (control) smallest margin 0.0 {'1': 0.0, 'A': 0.0, 'B': 0.0, 'P': 0.0, 'PA': 0.0, 'PB': 0.0}
+('j2', 'f2a') hyperplanes 109 subsets 5563251 directions tested 184646
+  mode R smallest margin 0.0 {'1': 0.3333, 'A': 0.3333, 'B': 0.3333, 'P': 0.0, 'PA': 0.3333, 'PB': 0.3333, 'D': 0.6667, 'C': 0.3333, 'CA': 0.3333, 'E': 0.3333, 'EB': 0.3333, 'DC': 0.6667, 'DE': 0.6667}
+  mode Q smallest margin -0.1667 {'1': 1.6111, 'A': 0.4167, 'B': 0.4167, 'P': -0.1667, 'PA': 0.4167, 'PB': 0.4167, 'D': 1.9444, 'C': 1.6111, 'CA': 0.4167, 'E': 1.6111, 'EB': 0.4167, 'DC': 1.9444, 'DE': 1.9444}
+  mode none (control) smallest margin 0.0 {'1': 0.0, 'A': 0.0, 'B': 0.0, 'P': 0.0, 'PA': 0.0, 'PB': 0.0, 'D': 0.0, 'C': 0.0, 'CA': 0.0, 'E': 0.0, 'EB': 0.0, 'DC': 0.0, 'DE': 0.0}

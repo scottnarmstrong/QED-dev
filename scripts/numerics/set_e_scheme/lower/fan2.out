@@ -1,0 +1,34 @@
+f2a F1 (1, 1, 2, 2, 2) rays  13 polar  12 | mixed photon signs 0 | h=0:  5, min order 1 | order<=0:  6, with h=0: 0 | max|h| on order<=0 rays 4, on all 4  OK
+f2a F2 (1, 1, 2, 2, 2) rays  13 polar  12 | mixed photon signs 0 | h=0:  5, min order 1 | order<=0:  2, with h=0: 0 | max|h| on order<=0 rays 1, on all 4  OK
+f2a Sigma (1, 1, 1, 1, 1) rays  13 polar  12 | mixed photon signs 0 | h=0:  5, min order 1 | order<=0:  3, with h=0: 0 | max|h| on order<=0 rays 2, on all 4  OK
+f2a F1 mass ins. (1, 1, 3, 3, 3) rays  13 polar  12 | mixed photon signs 0 | h=0:  5, min order 1 | order<=0:  5, with h=0: 0 | max|h| on order<=0 rays 4, on all 4  OK
+f2a F2 mass ins. (1, 1, 3, 3, 3) rays  13 polar  12 | mixed photon signs 0 | h=0:  5, min order 1 | order<=0:  4, with h=0: 0 | max|h| on order<=0 rays 2, on all 4  OK
+f2a Sigma mass ins. (1, 1, 2, 2, 2) rays  13 polar  12 | mixed photon signs 0 | h=0:  5, min order 1 | order<=0:  6, with h=0: 0 | max|h| on order<=0 rays 4, on all 4  OK
+f2b F1 (1, 1, 3, 2, 0) rays  10 polar   9 | mixed photon signs 0 | h=0:  3, min order 1 | order<=0:  4, with h=0: 0 | max|h| on order<=0 rays 4, on all 4  OK
+f2b F2 (1, 1, 3, 2, 0) rays  10 polar   9 | mixed photon signs 0 | h=0:  3, min order 1 | order<=0:  2, with h=0: 0 | max|h| on order<=0 rays 2, on all 4  OK
+f2b Sigma (1, 1, 2, 1, 0) rays  10 polar   9 | mixed photon signs 0 | h=0:  3, min order 1 | order<=0:  3, with h=0: 0 | max|h| on order<=0 rays 2, on all 4  OK
+f2b F1 mass ins. (1, 1, 4, 3, 0) rays  10 polar   9 | mixed photon signs 0 | h=0:  3, min order 1 | order<=0:  3, with h=0: 0 | max|h| on order<=0 rays 4, on all 4  OK
+f2b F2 mass ins. (1, 1, 4, 3, 0) rays  10 polar   9 | mixed photon signs 0 | h=0:  3, min order 1 | order<=0:  2, with h=0: 0 | max|h| on order<=0 rays 2, on all 4  OK
+f2b Sigma mass ins. (1, 1, 3, 2, 0) rays  10 polar   9 | mixed photon signs 0 | h=0:  3, min order 1 | order<=0:  4, with h=0: 0 | max|h| on order<=0 rays 4, on all 4  OK
+f1 F1 0 ins. (1, 0, 2, 0, 0) rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 1 | order<=0:  2, with h=0: 0 | max|h| on order<=0 rays 2, on all 2  OK
+f1 F1 1 ins. (1, 0, 3, 0, 0) rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 1 | order<=0:  1, with h=0: 0 | max|h| on order<=0 rays 2, on all 2  OK
+f1 F1 2 ins. (1, 0, 4, 0, 0) rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 1 | order<=0:  1, with h=0: 0 | max|h| on order<=0 rays 2, on all 2  OK
+f1 F2 0 ins. (1, 0, 2, 0, 0) rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 1 | order<=0:  0, with h=0: 0 | max|h| on order<=0 rays 0, on all 2  OK
+f1 F2 1 ins. (1, 0, 3, 0, 0) rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 1 | order<=0:  0, with h=0: 0 | max|h| on order<=0 rays 0, on all 2  OK
+f1 F2 2 ins. (1, 0, 4, 0, 0) rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 1 | order<=0:  1, with h=0: 0 | max|h| on order<=0 rays 2, on all 2  OK
+f1 Sigma 0 ins. (1, 0, 1, 0, 0) rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 1 | order<=0:  1, with h=0: 0 | max|h| on order<=0 rays 1, on all 2  OK
+f1 Sigma 1 ins. (1, 0, 2, 0, 0) rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 1 | order<=0:  2, with h=0: 0 | max|h| on order<=0 rays 2, on all 2  OK
+f1 Sigma 2 ins. (1, 0, 3, 0, 0) rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 1 | order<=0:  1, with h=0: 0 | max|h| on order<=0 rays 2, on all 2  OK
+label J(1, 1)          rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 1 | order<=0:  1, with h=0: 0 | max|h| on order<=0 rays 1, on all 2  OK
+label J(1, 2)          rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 1 | order<=0:  1, with h=0: 0 | max|h| on order<=0 rays 2, on all 2  OK
+label J(1, 3)          rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 1 | order<=0:  1, with h=0: 0 | max|h| on order<=0 rays 2, on all 2  OK
+label delta*J(1,1)  (B') rays   4 polar   3 | mixed photon signs 0 | h=0:  1, min order 2 | order<=0:  1, with h=0: 0 | max|h| on order<=0 rays 2, on all 2  OK
+label J(2, 1, 1)       rays  13 polar  12 | mixed photon signs 0 | h=0:  5, min order 1 | order<=0:  2, with h=0: 0 | max|h| on order<=0 rays 4, on all 4  OK
+label J(1, 2, 1)       rays  13 polar  12 | mixed photon signs 0 | h=0:  5, min order 1 | order<=0:  1, with h=0: 0 | max|h| on order<=0 rays 4, on all 4  OK
+label J(1, 1, 2)       rays  13 polar  12 | mixed photon signs 0 | h=0:  5, min order 1 | order<=0:  2, with h=0: 0 | max|h| on order<=0 rays 4, on all 4  OK
+label J(2, 2) rainbow  rays  10 polar   9 | mixed photon signs 0 | h=0:  3, min order 1 | order<=0:  2, with h=0: 0 | max|h| on order<=0 rays 4, on all 4  OK
+label J(3, 1) rainbow  rays  10 polar   9 | mixed photon signs 0 | h=0:  3, min order 1 | order<=0:  3, with h=0: 0 | max|h| on order<=0 rays 4, on all 4  OK
+('j2', 'f2a') sharp two-loop P rays  17 polar  12 | h=0:  5, min order 1 | order<=0: 3 with h [1, 2, 1]  OK
+('j2', 'f2b') sharp two-loop P rays  12 polar   8 | h=0:  3, min order 1 | order<=0: 2 with h [1, 2]  OK
+('y2', 'f2a') sharp two-loop P rays  17 polar  12 | h=0:  5, min order 1 | order<=0: 3 with h [1, 2, 1]  OK
+('y2', 'f2b') sharp two-loop P rays  12 polar   8 | h=0:  3, min order 1 | order<=0: 2 with h [1, 2]  OK

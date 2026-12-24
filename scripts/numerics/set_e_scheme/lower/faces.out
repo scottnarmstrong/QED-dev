@@ -1,0 +1,35 @@
+F11 {('h1', 1): '-d^2 + 3*d - 2', ('h1', 2): '4*d - 4', ('b', 1): '2*d - 4', ('h0', 1): '-4*d + 4'}
+m1 {('h0', 0): 'd', ('h1', 1): '-d + 2'}
+## j2 f2a
+## j2 f2b
+## y2 f2a
+## y2 f2b
+y2 f2a A {('h0', 0, 'x', 1): '8*d - 16', ('h1', 1, 'x', 1): 'frac'}
+y2 f2a B {('x', 1, 'h0', 0): '8*d - 16', ('x', 1, 'h1', 1): 'frac'}
+y2 f2a PA {('x', 1, 'x', 1): 'frac'}
+y2 f2a PB {('x', 1, 'x', 1): 'frac'}
+y2 f2b AF 8
+y2 f2b AS {('h0', 0, 'x', 1): '-8*d + 16', ('h1', 1, 'x', 1): 'frac'}
+y2 f2b PAF {('x', 1, 'h0', 0): 'frac', ('x', 1, 'h1', 1): '8*d'}
+y2 f2b PAS {('x', 1, 'x', 1): 'frac'}
+('j2', 'f2a') P = top r-degree part: True
+('j2', 'f2b') P = top r-degree part: True
+('y2', 'f2a') P = top r-degree part: True
+('y2', 'f2b') P = top r-degree part: True
+j2 f2a A,B exact: True 
+j2 f2a PA,PB exact: True 
+j2 f2a C,E exact: True 
+j2 f2a CA,EB exact: True 
+j2 f2a DC,DE exact: True 
+j2 f2b AS exact: True 
+j2 f2b AF exact: True 
+j2 f2b PAS exact: True 
+j2 f2b CAS exact: True 
+j2 f2b C+CAF exact: True 
+j2 f2b DA exact: True 
+j2 f2b DAC+DC exact: True 
+y2 f2a A,B  = 4*V1*(m1) *c exact: True 
+y2 f2b AS exact: True 
+y2 f2b AF exact: True 
+y2 f2b PAF exact: True 
+y2 PA+PB+PAS = 4(W1^2-Q1 W1) exact: True 
