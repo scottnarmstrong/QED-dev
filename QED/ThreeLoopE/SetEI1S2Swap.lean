@@ -106,115 +106,76 @@ theorem s2F_mem (h0 : 0 ∈ M) (hς : ς = 1 ∨ ς = -1) {m : ℝ} (hm : m ∈ 
 
 /-! ### The limit on the ray -/
 
-/-- `g` equals `g'` up to `O(q ^ a)`, `a < 1 / 4`, and `g'` is smaller than every power of `1 / q`;
-here `q = exp (-Y)`. -/
-def S2Eq (g g' : ℝ → ℝ) : Prop :=
-  (∀ a > 0, ∃ C : ℝ, 0 ≤ C ∧ ∀ Y, 0 ≤ Y → |g' Y| ≤ C * exp (a * Y)) ∧
-    ∀ a > 0, a < 1 / 4 → ∃ C : ℝ, 0 ≤ C ∧ ∀ Y, 0 ≤ Y → |g Y - g' Y| ≤ C * exp (-a * Y)
+/-- `g Y` equals `g' Y`, a polynomial in `Y`, up to terms that are smaller than every power of
+`1 / Y`; here `q = exp (-Y)`. -/
+def S2Eq (g g' : ℝ → ℝ) : Prop := ∃ P : Polynomial ℝ, (∀ Y, P.eval Y = g' Y) ∧
+  I4OuterLogExpansion atTop (fun x => g (log x)) P
 
 namespace S2Eq
 
 variable {g g' h h' : ℝ → ℝ}
 
 theorem const (c : ℝ) : S2Eq (fun _ => c) fun _ => c :=
-  ⟨fun a ha => ⟨|c|, abs_nonneg c, fun Y hY => le_mul_of_one_le_right (abs_nonneg c)
-    (one_le_exp (by positivity))⟩, fun a _ _ => ⟨0, le_rfl, fun Y _ => by simp⟩⟩
+  ⟨.C c, by simp, i4_outer_log_expansion_const _ c⟩
 
-theorem add (hg : S2Eq g g') (hh : S2Eq h h') :
-    S2Eq (fun Y => g Y + h Y) fun Y => g' Y + h' Y := by
-  constructor
-  · intro a ha
-    obtain ⟨C, hC, h1⟩ := hg.1 a ha
-    obtain ⟨D, hD, h2⟩ := hh.1 a ha
-    exact ⟨C + D, by positivity, fun Y hY => (abs_add_le _ _).trans
-      (add_mul C D _ ▸ add_le_add (h1 Y hY) (h2 Y hY))⟩
-  · intro a ha ha'
-    obtain ⟨C, hC, h1⟩ := hg.2 a ha ha'
-    obtain ⟨D, hD, h2⟩ := hh.2 a ha ha'
-    refine ⟨C + D, by positivity, fun Y hY => ?_⟩
-    rw [add_sub_add_comm, add_mul]
-    exact (abs_add_le _ _).trans (add_le_add (h1 Y hY) (h2 Y hY))
+theorem add : S2Eq g g' → S2Eq h h' → S2Eq (fun Y => g Y + h Y) fun Y => g' Y + h' Y :=
+  fun ⟨P, h1, h2⟩ ⟨Q, h3, h4⟩ => ⟨P + Q, by simp [h1, h3], i4_outer_log_expansion_add h2 h4⟩
 
-theorem mul (hg : S2Eq g g') (hh : S2Eq h h') :
-    S2Eq (fun Y => g Y * h Y) fun Y => g' Y * h' Y := by
-  constructor
-  · intro a ha
-    obtain ⟨C, hC, h1⟩ := hg.1 _ (half_pos ha)
-    obtain ⟨D, hD, h2⟩ := hh.1 _ (half_pos ha)
-    refine ⟨C * D, by positivity, fun Y hY => ?_⟩
-    rw [abs_mul, show C * D * exp (a * Y) = C * exp (a / 2 * Y) * (D * exp (a / 2 * Y)) by
-      rw [mul_mul_mul_comm, ← exp_add]; ring_nf]
-    exact mul_le_mul (h1 Y hY) (h2 Y hY) (abs_nonneg _) (by positivity)
-  · intro a ha ha'
-    obtain ⟨b, hb, hab⟩ : ∃ b > 0, a + b < 1 / 4 := ⟨(1 / 4 - a) / 2, by linarith, by linarith⟩
-    obtain ⟨C, hC, h1⟩ := hg.1 b hb
-    obtain ⟨D, hD, h2⟩ := hh.1 b hb
-    obtain ⟨C', hC', h1'⟩ := hg.2 _ (add_pos ha hb) hab
-    obtain ⟨D', hD', h2'⟩ := hh.2 _ (add_pos ha hb) hab
-    refine ⟨C' * D' + C' * D + C * D', by positivity, fun Y hY => ?_⟩
-    have e1 : exp (-(a + b) * Y) * exp (b * Y) = exp (-a * Y) := by rw [← exp_add]; ring_nf
-    have e2 : exp (-(a + b) * Y) * exp (-(a + b) * Y) ≤ exp (-a * Y) := by
-      rw [← exp_add]; exact exp_le_exp.2 (by nlinarith [mul_nonneg ha.le hY, mul_nonneg hb.le hY])
-    rw [show g Y * h Y - g' Y * h' Y = (g Y - g' Y) * (h Y - h' Y) + (g Y - g' Y) * h' Y +
-      g' Y * (h Y - h' Y) by ring]
-    refine (abs_add_three _ _ _).trans ?_
-    simp only [abs_mul]
-    have q1 := mul_le_mul (h1' Y hY) (h2' Y hY) (abs_nonneg _) (by positivity)
-    have q2 := mul_le_mul (h1' Y hY) (h2 Y hY) (abs_nonneg _) (by positivity)
-    have q3 := mul_le_mul (h1 Y hY) (h2' Y hY) (abs_nonneg _) (by positivity)
-    have q4 := mul_le_mul_of_nonneg_left e2 (mul_nonneg hC' hD')
-    rw [← e1] at q4 ⊢
-    linarith
+theorem mul : S2Eq g g' → S2Eq h h' → S2Eq (fun Y => g Y * h Y) fun Y => g' Y * h' Y :=
+  fun ⟨P, h1, h2⟩ ⟨Q, h3, h4⟩ => ⟨P * Q, by simp [h1, h3], i4_outer_log_expansion_mul h2 h4⟩
+
+theorem tendsto : S2Eq g g' → Tendsto (fun Y => g Y - g' Y) atTop (𝓝 0) := fun ⟨P, h1, h2⟩ =>
+  ((h2 0).comp tendsto_exp_atTop).congr fun Y => by simp [h1]
+
+theorem of_le {C δ : ℝ} (hδ : 0 < δ) (h' : ∃ P : Polynomial ℝ, ∀ Y, P.eval Y = g' Y)
+    (h : ∀ Y, 0 ≤ Y → |g Y - g' Y| ≤ C * exp (-δ * Y)) : S2Eq g g' := by
+  obtain ⟨P, hP⟩ := h'
+  refine ⟨P, hP, mword_remainder_atTop (A := C) hδ ?_⟩
+  filter_upwards [eventually_ge_atTop 1] with x hx
+  rw [hP, rpow_def_of_pos (one_pos.trans_le hx), mul_comm (log x)]
+  exact h _ (log_nonneg hx)
 
 /-- Functions of `t` and `q` with the rate of `s2_ray_word`. -/
 theorem of_rate {f f' : ℝ → ℝ → ℝ} (h : ∀ b, 0 < b → WexpRateAt 1 1 b fun X Y =>
-      f X Y - f' (X + 1 * Y) Y) (h' : ∀ b, 0 < b → WexpFam b fun X Y => f' (X + 1 * Y) Y) (T : ℝ) :
-    S2Eq (fun Y => f (T - Y) Y) fun Y => f' T Y := by
-  have e (Y : ℝ) : T - Y + 1 * Y = T := by ring
-  constructor
-  · intro a ha
-    obtain ⟨C, hC, h1⟩ := (h' _ (half_pos ha)).grow _ (half_pos ha)
-    refine ⟨C * exp (a / 2 * |T|), by positivity, fun Y hY => ?_⟩
-    have := h1 (T - Y) Y hY
-    simp only [e] at this
-    refine this.trans ?_
-    rw [mul_assoc, ← exp_add]
-    refine mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) hC
-    have h3 := abs_sub T Y
-    rw [abs_of_nonneg hY] at h3
-    nlinarith
-  · intro a _ ha
-    obtain ⟨C, hC, h1⟩ := h (1 / 4) (by norm_num) (1 / 2) (by norm_num) (by norm_num)
-    refine ⟨C * exp (1 / 2 * T), by positivity, fun Y hY => ?_⟩
-    have := h1 (T - Y) Y hY
-    simp only [e] at this
-    refine this.trans ?_
-    rw [mul_assoc C, ← exp_add]
-    exact mul_le_mul_of_nonneg_left (exp_le_exp.2 (by nlinarith)) hC
+      f X Y - f' (X + 1 * Y) Y) {T : ℝ} (h' : ∃ P : Polynomial ℝ, ∀ Y, P.eval Y = f' T Y) :
+    S2Eq (fun Y => f (T - Y) Y) (f' T) := by
+  obtain ⟨C, hC, h1⟩ := h (1 / 4) (by norm_num) (1 / 2) (by norm_num) (by norm_num)
+  refine of_le (C := C * exp (1 / 2 * T)) (δ := 1 / 4) (by norm_num) h' fun Y hY => ?_
+  have := h1 (T - Y) Y hY
+  simp only [show T - Y + 1 * Y = T by ring] at this
+  refine this.trans (le_of_eq ?_)
+  rw [mul_assoc C, ← exp_add]
+  ring_nf
 
 end S2Eq
+
+theorem s2_poly_pow (p : Prop) [Decidable p] (n : ℕ) : ∃ P : Polynomial ℝ, ∀ Y, P.eval Y =
+    if p then (-Y) ^ n / (n.factorial : ℝ) else 0 := by
+  split_ifs
+  exacts [⟨(-.X) ^ n * .C (n.factorial : ℝ)⁻¹, fun Y => by simp [div_eq_mul_inv]⟩, ⟨0, by simp⟩]
+
+theorem s2Ray_poly (T : ℝ) (w : List ℕ) : ∃ P : Polynomial ℝ, ∀ Y, P.eval Y = s2Ray T Y w :=
+  mwordConv_rec (β := ℝ) (P := fun G => ∃ P : Polynomial ℝ, ∀ Y, P.eval Y = G Y)
+    (fun _ _ ⟨P, h⟩ ⟨Q, h'⟩ => ⟨P + Q, by simp [h, h']⟩) (F := fun _ => s2RayT T) (G := s2RayZ)
+    fun u v _ => (s2_poly_pow (∀ i ∈ v, i = 0) v.length).imp' (.C (s2RayT T u) * ·)
+      fun P h Y => by simp [h, s2RayZ]
 
 /-- The part in `q` on the ray: powers of `log q`, for words without the letter `q + 1`. -/
 noncomputable def s2RayQ (Y : ℝ) (u : List ℕ) : ℝ :=
   if ∀ i ∈ u, i = 1 ∨ i = 4 then (-Y) ^ u.length / (u.length.factorial : ℝ) else 0
 
 theorem s2RayQ_eq (u : List ℕ) : S2Eq (fun Y => s2InQ (exp (-1 * Y)) u) fun Y => s2RayQ Y u := by
+  suffices h : ∃ C, ∀ Y, 0 ≤ Y → |s2InQ (exp (-1 * Y)) u - s2RayQ Y u| ≤ C * exp (-(1 / 4) * Y) from
+    h.elim fun C h => .of_le (by norm_num) (s2_poly_pow _ _) h
   by_cases hu : ∀ i ∈ u, i = 1 ∨ i = 4
-  · have e (Y : ℝ) : s2InQ (exp (-1 * Y)) u = s2RayQ Y u := by
-      have h1 : MwordZeros (0 : ℝ) (u.map fun i => if i = 3 then (1 : ℝ) else 0) := fun r hr => by
-        obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr
-        rcases hu i hi with rfl | rfl <;> simp
-      rw [s2InQ, ite_eq_left fun i hi => (hu i hi).imp_right .inr, s2RayQ, ite_eq_left hu, mword,
-        mwordK_of_zeros h1, log_exp, List.length_map, neg_one_mul]
-    simp only [e]
-    refine ⟨fun a ha => ?_, fun a _ _ => ⟨0, le_rfl, fun Y _ => by simp⟩⟩
-    obtain ⟨C, hC, h2⟩ := wexp_pow_le u.length ha
-    refine ⟨C, hC, fun Y hY => ?_⟩
-    simp only [s2RayQ, ite_eq_left hu, abs_div, abs_pow, abs_neg, Nat.abs_cast]
-    exact (div_le_self (by positivity) (Nat.one_le_cast.2 (Nat.factorial_pos _))).trans
-      (by simpa only [abs_of_nonneg hY] using h2 Y)
+  · refine ⟨0, fun Y _ => ?_⟩
+    have h1 : MwordZeros (0 : ℝ) (u.map fun i => if i = 3 then (1 : ℝ) else 0) := fun r hr => by
+      obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr
+      rcases hu i hi with rfl | rfl <;> simp
+    rw [s2InQ, ite_eq_left fun i hi => (hu i hi).imp_right .inr, s2RayQ, ite_eq_left hu, mword,
+      mwordK_of_zeros h1, log_exp, List.length_map, neg_one_mul]
+    simp
   · simp only [s2RayQ, ite_eq_right hu]
-    refine ⟨(S2Eq.const 0).1, fun a _ ha => ?_⟩
     by_cases hu' : ∀ i ∈ u, i = 1 ∨ i = 3 ∨ i = 4
     · simp only [s2InQ, ite_eq_left hu', sub_zero]
       have hz : ¬MwordZeros (0 : ℝ) (u.map fun i => if i = 3 then (1 : ℝ) else 0) := fun h => by
@@ -226,11 +187,11 @@ theorem s2RayQ_eq (u : List ℕ) : S2Eq (fun Y => s2InQ (exp (-1 * Y)) u) fun Y 
       obtain ⟨C, hC, h1⟩ := mwordK_local_bound (K := mwordKernel) (o := 0) (B := 2) (b := 1)
         (fun r hr => mwordGood_real (.inl (s2_nonneg u 3 r hr))) one_lt_two (ε := 1 / 4)
         (by norm_num) le_rfl
-      refine ⟨C, hC, fun Y hY => ?_⟩
+      refine ⟨C, fun Y hY => ?_⟩
       refine ((h1 _ ⟨exp_pos _, exp_le_one_iff.2 (by linarith)⟩).2 hz).trans ?_
       rw [← exp_mul]
       exact mul_le_mul_of_nonneg_left (exp_le_exp.2 (by nlinarith)) hC
-    · exact ⟨0, le_rfl, fun Y _ => by simp [s2InQ, hu']⟩
+    · exact ⟨0, fun Y _ => by simp [s2InQ, hu']⟩
 
 /-- A word of the table on the ray. -/
 noncomputable def s2RayWord (T Y : ℝ) (w : List ℕ) : ℝ :=
@@ -247,8 +208,7 @@ theorem s2RayWord_eq (T : ℝ) (w : List ℕ) :
   refine S2Eq.mul ?_ (s2RayQ_eq v)
   by_cases hu : ∀ i ∈ u, i = 0 ∨ i = 2 ∨ i = 4
   · simp only [ite_true, Bool.false_eq_true, ite_false, s2InT, ite_eq_left hu, neg_one_mul]
-    exact .of_rate (f' := fun T Y => s2Ray T Y u) (fun b hb => s2_ray_word hu hb)
-      (fun b hb => s2Ray_grow u hb) T
+    exact .of_rate (f' := fun T Y => s2Ray T Y u) (fun b hb => s2_ray_word hu hb) (s2Ray_poly T u)
   · simpa only [ite_true, Bool.false_eq_true, ite_false, s2InT, ite_eq_right hu] using .const 0
 
 end QED.ThreeLoopE
