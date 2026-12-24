@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.ThreeLoopE.SetEF3gRTree
+public import QED.ThreeLoopE.SetEThmRElabTree
 public meta import QED.ThreeLoopE.SetEThmRElabTree
 
 /-!
@@ -62,8 +63,7 @@ theorem c7 : conesP_7.all (coneP 196 26 maskT grpT exT') = true := by decide +ke
 
 /-- **All cones pass.** -/
 theorem cone_ok : cones.all (data.coneOK rays) = true :=
-  cones_part <| by
-    change (conesP.all (coneP 196 26 maskT grpT exT')) = true
-    simp only [List.all_append, List.all_nil, c0, c1, c2, c3, c4, c5, c6, c7, Bool.and_self]
+  cones_part <| all_app c0 <| all_app c1 <| all_app c2 <| all_app c3 <| all_app c4 <|
+      all_app c5 <| all_app c6 <| all_app c7 <| rfl
 
 end QED.ThreeLoopE.SetEF3g.R
