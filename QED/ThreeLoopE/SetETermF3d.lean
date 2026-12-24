@@ -32,7 +32,8 @@ variable {α : Fin 8 → ℝ}
 /-! ### The term `p` -/
 
 private theorem mat_p (α : Fin 8 → ℝ) : gMat (dLineX .p) (dPad α) =
-    !![α 0 + α 3, 0, 0; 0, α 1 + α 4 + α 5 + α 6 + α 7, α 5 + α 6; 0, α 5 + α 6, α 2 + α 5 + α 6] := by
+    !![α 0 + α 3, 0, 0; 0, α 1 + α 4 + α 5 + α 6 + α 7, α 5 + α 6;
+      0, α 5 + α 6, α 2 + α 5 + α 6] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [gMat, dLineX, dPad, Fin.sum_univ_succ] <;> ring
 
