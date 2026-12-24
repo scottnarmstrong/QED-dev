@@ -1,0 +1,72 @@
+== 2a: lines 5 (photons 0..1), matroid connected True, base point strict on all rays True
+   uncut: rays 13 polar 12 one sign True max|h| 4 h=0: [(1, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 0, 1, 0, 0), (0, 0, 0, 1, 0), (0, 1, 0, 0, 0)]
+   rays of U+F alone 13 polar 12 | nonpolar with (f,h): [((-1, -1, -1, -1, -1), -3, -2)]
+   cut: polar 12 added 0 | added h=0: [] | of these with a negative entry: [] | max|h| 4
+   added, mixed signs: []
+   polar cut rays with all photon entries 0: [(0, 0, 1, 0, 0), (0, 0, 0, 0, 1), (0, 0, 0, 1, 0)]
+== 2b: lines 4 (photons 0..1), matroid connected True, base point strict on all rays True
+   uncut: rays 10 polar 9 one sign True max|h| 4 h=0: [(1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0)]
+   rays of U+F alone 10 polar 9 | nonpolar with (f,h): [((-1, -1, -1, -1), -3, -2)]
+   cut: polar 11 added 2 | added h=0: [(0, 0, 0, 1)] | of these with a negative entry: [] | max|h| 4
+   added, mixed signs: []
+   polar cut rays with all photon entries 0: [(0, 0, 0, 1), (0, 0, 1, 0)]
+== a: lines 8 (photons 0..2), matroid connected True, base point strict on all rays True
+   uncut: rays 26 polar 25 one sign True max|h| 6 h=0: [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0)]
+   rays of U+F alone 26 polar 25 | nonpolar with (f,h): [((-1, -1, -1, -1, -1, -1, -1, -1), -4, -3)]
+   cut: polar 25 added 0 | added h=0: [] | of these with a negative entry: [] | max|h| 6
+   added, mixed signs: []
+   polar cut rays with all photon entries 0: [(0, 0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0, 0)]
+== b: lines 7 (photons 0..2), matroid connected True, base point strict on all rays True
+   uncut: rays 21 polar 20 one sign True max|h| 6 h=0: [(0, 0, 1, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0), (0, 1, 0, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0)]
+   rays of U+F alone 21 polar 20 | nonpolar with (f,h): [((-1, -1, -1, -1, -1, -1, -1), -4, -3)]
+   cut: polar 24 added 4 | added h=0: [(0, 0, 0, 0, 0, 0, 1)] | of these with a negative entry: [] | max|h| 6
+   added, mixed signs: []
+   polar cut rays with all photon entries 0: [(0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0)]
+== c: lines 8 (photons 0..2), matroid connected True, base point strict on all rays True
+   uncut: rays 27 polar 26 one sign True max|h| 6 h=0: [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0)]
+   rays of U+F alone 27 polar 26 | nonpolar with (f,h): [((-1, -1, -1, -1, -1, -1, -1, -1), -4, -3)]
+   cut: polar 28 added 2 | added h=0: [] | of these with a negative entry: [] | max|h| 6
+   added, mixed signs: []
+   polar cut rays with all photon entries 0: [(0, 0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0, 0)]
+== d: lines 8 (photons 0..2), matroid connected True, base point strict on all rays True
+   uncut: rays 27 polar 26 one sign True max|h| 6 h=0: [(0, 0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 0, 0, 0, 1, 0), (1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0)]
+   rays of U+F alone 27 polar 26 | nonpolar with (f,h): [((-1, -1, -1, -1, -1, -1, -1, -1), -4, -3)]
+   cut: polar 28 added 2 | added h=0: [] | of these with a negative entry: [] | max|h| 6
+   added, mixed signs: []
+   polar cut rays with all photon entries 0: [(0, 0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0)]
+== e: lines 7 (photons 0..2), matroid connected True, base point strict on all rays True
+   uncut: rays 21 polar 20 one sign True max|h| 6 h=0: [(0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 1, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0), (0, 0, 1, 0, 0, 0, 0)]
+   rays of U+F alone 21 polar 20 | nonpolar with (f,h): [((-1, -1, -1, -1, -1, -1, -1), -4, -3)]
+   cut: polar 24 added 4 | added h=0: [(0, 0, 0, 0, 1, 0, 0)] | of these with a negative entry: [] | max|h| 6
+   added, mixed signs: []
+   polar cut rays with all photon entries 0: [(0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 1, 0, 0, 0)]
+== f: lines 8 (photons 0..2), matroid connected True, base point strict on all rays True
+   uncut: rays 27 polar 26 one sign True max|h| 6 h=0: [(1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 1, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 1), (0, 0, 1, 0, 0, 0, 0, 0)]
+   rays of U+F alone 27 polar 26 | nonpolar with (f,h): [((-1, -1, -1, -1, -1, -1, -1, -1), -4, -3)]
+   cut: polar 28 added 2 | added h=0: [] | of these with a negative entry: [] | max|h| 6
+   added, mixed signs: []
+   polar cut rays with all photon entries 0: [(0, 0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0, 0)]
+== g: lines 7 (photons 0..2), matroid connected True, base point strict on all rays True
+   uncut: rays 20 polar 19 one sign True max|h| 6 h=0: [(1, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 1, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0), (0, 0, 1, 0, 0, 0, 0)]
+   rays of U+F alone 20 polar 19 | nonpolar with (f,h): [((-1, -1, -1, -1, -1, -1, -1), -4, -3)]
+   cut: polar 23 added 4 | added h=0: [(0, 0, 0, 0, 0, 1, 0)] | of these with a negative entry: [] | max|h| 6
+   added, mixed signs: []
+   polar cut rays with all photon entries 0: [(0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 1, 0, 0, 0)]
+== h: lines 6 (photons 0..2), matroid connected True, base point strict on all rays True
+   uncut: rays 17 polar 16 one sign True max|h| 6 h=0: [(1, 0, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 0, 1, 0, 0, 0), (0, 1, 0, 0, 0, 0)]
+   rays of U+F alone 17 polar 16 | nonpolar with (f,h): [((-1, -1, -1, -1, -1, -1), -4, -3)]
+   cut: polar 23 added 7 | added h=0: [(0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] | of these with a negative entry: [] | max|h| 6
+   added, mixed signs: []
+   polar cut rays with all photon entries 0: [(0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1), (0, 0, 0, 1, 0, 0)]
+== i: lines 7 (photons 0..2), matroid connected True, base point strict on all rays True
+   uncut: rays 25 polar 24 one sign True max|h| 6 h=0: [(0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 1, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0), (0, 0, 1, 0, 0, 0, 0)]
+   rays of U+F alone 25 polar 24 | nonpolar with (f,h): [((-1, -1, -1, -1, -1, -1, -1), -4, -3)]
+   cut: polar 27 added 3 | added h=0: [] | of these with a negative entry: [] | max|h| 6
+   added, mixed signs: []
+   polar cut rays with all photon entries 0: [(0, 0, 0, 0, 0, 0, 1), (0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 1, 0, 0)]
+== j: lines 6 (photons 0..2), matroid connected True, base point strict on all rays True
+   uncut: rays 17 polar 16 one sign True max|h| 6 h=0: [(0, 0, 1, 0, 0, 0), (1, 0, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 1, 0, 0), (0, 1, 0, 0, 0, 0)]
+   rays of U+F alone 17 polar 16 | nonpolar with (f,h): [((-1, -1, -1, -1, -1, -1), -4, -3)]
+   cut: polar 22 added 6 | added h=0: [(0, 0, 0, 0, 0, 1)] | of these with a negative entry: [] | max|h| 6
+   added, mixed signs: []
+   polar cut rays with all photon entries 0: [(0, 0, 0, 0, 0, 1), (0, 0, 0, 0, 1, 0), (0, 0, 0, 1, 0, 0)]

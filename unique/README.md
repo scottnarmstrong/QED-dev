@@ -1,0 +1,1 @@
+Programs for docs/campaign/SETE-VALUE-UNIQUE.md (hd6-local). run.py makes the ray lists (*_unc: fan S, *_cut: fan cut at a_i = 1) with ../fans/ref, compiled from ../fans/ref.cpp. ana.py, lists.py: tables. lemma.py, ineq.py: tests of the sign lemma. facet.py, ibplab.py: facet recursion against the reduction at two loops. region1.py: regional value at one loop.
