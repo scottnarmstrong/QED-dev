@@ -142,8 +142,8 @@ theorem Target.value_toMw (Y : List ℕ → ℝ) {F : Target} (h : F.small = tru
       | true =>
         rw [h1, h2] at h
         rw [show (Target.node k m f n).toMw At u = m.toMwAt At (u ++ [k - 1]) ++
-          (f.toMw At (u ++ [k - 1]) ++ n.toMw At u) from rfl, value_append, value_append, Sum.value_toMwAt Y _ h1, iF h2, ih h,
-          Target.value]
+          (f.toMw At (u ++ [k - 1]) ++ n.toMw At u) from rfl, value_append, value_append,
+          Sum.value_toMwAt Y _ h1, iF h2, ih h, Target.value]
         simp only [List.map_cons, List.map_nil, List.append_assoc, List.singleton_append,
           Nat.pred_eq_sub_one]
         ring
