@@ -121,8 +121,8 @@ end FacetFamily
 
 /-- The check that the label `n` has the entries `q` on the lines `gA` of the family and `0` off
 them, that `q` is `1` on the face `g` and `0` off it, and that `E` is the polynomial of the face. -/
-@[expose] def faceOneOk {K : ℕ} (gA : Fin N → Fin K) (g : Fin M → Fin N) (G E : NPoly) (n q : List ℤ) :
-    Bool :=
+@[expose] def faceOneOk {K : ℕ} (gA : Fin N → Fin K) (g : Fin M → Fin N) (G E : NPoly)
+    (n q : List ℤ) : Bool :=
   decide ((∀ b, 0 ≤ toVec K n b) ∧ ∑ b, toVec K n b = M ∧
     (∀ i, toVec K n (gA i) = toVec N q i) ∧ (∀ i, toVec N q (g i) = 1) ∧
     ∀ j, 0 < toVec N q j → ∃ i, g i = j) &&
