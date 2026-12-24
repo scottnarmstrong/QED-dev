@@ -1,0 +1,10 @@
+hard lines at k0=0 [0, E0, 0, E1, E0] linear parts [0, 0, -2, E0 - E1 - 2, E0 - E1]
+order -1 coefficient 0
+pointwise: soft-leading {(0, 2): -64*(d - 2)*(3*d - 5), (0, 1): -16*(d - 2)**2*(d + 3), (1, 0): 32*(d - 2)**2, (-1, 2): 16*(d - 2)**2*(d + 1), (1, 1): 64*(d - 2)*(d - 1)}
+pointwise: one-loop table {(0, 2): -16*(d - 2)*(2*d - 3), (0, 1): -8*d*(d - 2)**2, (1, 0): 4*d*(d - 2)**2, (1, 1): 16*(d - 2)*(d - 1), (-1, 2): 4*d*(d - 2)**2}
+masters [(0, 1), (1, 0), (1, 1)]
+  (0, 1) ratio 4
+  (1, 0) ratio 4
+  (1, 1) ratio 4
+lambda 4, difference zero in Q(d,mu): True
+control (+1 on one coefficient) zero: False

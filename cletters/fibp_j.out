@@ -1,0 +1,18 @@
+j targets 43 seeds 4140 equations 24840
+needed 490 masters (mod p) [(0, 0, 1, 1, 0), (0, 1, 0, 1, 0), (0, 1, 1, 0, 0), (0, 1, 1, 1, 0), (1, 0, 0, 1, 0), (1, 0, 1, 1, 0), (1, 1, -2, 1, 0), (1, 1, -1, 1, 0), (1, 1, 0, 0, 0), (1, 1, 0, 1, -1), (1, 1, 0, 1, 0), (1, 1, 1, 0, 0), (1, 1, 1, 1, 0)] 6.5
+symbolic done 10.7
+ master (0, 0, 1, 1, 0) soft-leading / two-loop = 4
+ master (0, 1, 0, 1, 0) soft-leading / two-loop = 4
+ master (0, 1, 1, 0, 0) soft-leading / two-loop = 4
+ master (0, 1, 1, 1, 0) soft-leading / two-loop = 4
+ master (1, 0, 0, 1, 0) soft-leading / two-loop = 4
+ master (1, 0, 1, 1, 0) soft-leading / two-loop = 4
+ master (1, 1, -2, 1, 0) soft-leading / two-loop = 4
+ master (1, 1, -1, 1, 0) soft-leading / two-loop = 4
+ master (1, 1, 0, 0, 0) soft-leading / two-loop = 4
+ master (1, 1, 0, 1, -1) soft-leading / two-loop = 4
+ master (1, 1, 0, 1, 0) soft-leading / two-loop = 4
+ master (1, 1, 1, 0, 0) soft-leading / two-loop = 4
+ master (1, 1, 1, 1, 0) soft-leading / two-loop = 4
+j lambda=4: difference zero in Q(d,mu1,mu2): True
+j control (one label coefficient +1): zero? False | t 13.0

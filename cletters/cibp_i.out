@@ -1,0 +1,15 @@
+targets 97 dropped (zero sectors) 8
+seeds 4421 equations 26526
+needed equations 547 masters mod p [(0, 0, 0, 1, 1), (0, 0, 1, 0, 1), (0, 0, 1, 1, 0), (0, 0, 1, 1, 1), (1, 1, 0, 0, 1)] 3.2
+symbolic done 3.4
+masters soft-leading [(0, 0, 0, 1, 1), (0, 0, 1, 0, 1), (0, 0, 1, 1, 0), (0, 0, 1, 1, 1), (1, 1, 0, 0, 1)]
+masters two-loop [(0, 0, 0, 1, 1), (0, 0, 1, 0, 1), (0, 0, 1, 1, 0), (0, 0, 1, 1, 1), (1, 1, 0, 0, 1)]
+(0, 0, 0, 1, 1) ratio 4
+(0, 0, 1, 0, 1) ratio 4
+(0, 0, 1, 1, 0) ratio 4
+(0, 0, 1, 1, 1) ratio 4
+(1, 1, 0, 0, 1) ratio 4
+lambda 4 difference zero in Q(d): True
+lambda -4 difference zero in Q(d): False
+lambda 8 difference zero in Q(d): False
+t 3.5

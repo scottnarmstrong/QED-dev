@@ -1,0 +1,33 @@
+i targets 136 seeds 7621 equations 45726
+needed 931 masters (mod p) [(0, 0, 0, 1, 1), (0, 0, 1, 0, 1), (0, 0, 1, 1, 0), (0, 0, 1, 1, 1), (0, 1, 0, 0, 1), (0, 1, 0, 1, 1), (0, 1, 1, 0, 0), (0, 1, 1, 0, 1), (0, 1, 1, 1, 0), (0, 1, 1, 1, 1), (1, 0, 0, 0, 1), (1, 0, 0, 1, 0), (1, 0, 0, 1, 1), (1, 0, 1, 0, 1), (1, 0, 1, 1, 0), (1, 0, 1, 1, 1), (1, 1, -2, 0, 1), (1, 1, -1, 0, 1), (1, 1, 0, -1, 1), (1, 1, 0, 0, 0), (1, 1, 0, 0, 1), (1, 1, 0, 1, 0), (1, 1, 0, 1, 1), (1, 1, 1, 0, 0), (1, 1, 1, 0, 1), (1, 1, 1, 1, 0), (1, 1, 1, 1, 1)] 10.4
+symbolic done 18.7
+ master (0, 0, 0, 1, 1) soft-leading / two-loop = 4
+ master (0, 0, 1, 0, 1) soft-leading / two-loop = 4
+ master (0, 0, 1, 1, 0) soft-leading / two-loop = 4
+ master (0, 0, 1, 1, 1) soft-leading / two-loop = 4
+ master (0, 1, 0, 0, 1) soft-leading / two-loop = 4
+ master (0, 1, 0, 1, 1) soft-leading / two-loop = 4
+ master (0, 1, 1, 0, 0) soft-leading / two-loop = 4
+ master (0, 1, 1, 0, 1) soft-leading / two-loop = 4
+ master (0, 1, 1, 1, 0) soft-leading / two-loop = 4
+ master (0, 1, 1, 1, 1) soft-leading / two-loop = 4
+ master (1, 0, 0, 0, 1) soft-leading / two-loop = 4
+ master (1, 0, 0, 1, 0) soft-leading / two-loop = 4
+ master (1, 0, 0, 1, 1) soft-leading / two-loop = 4
+ master (1, 0, 1, 0, 1) soft-leading / two-loop = 4
+ master (1, 0, 1, 1, 0) soft-leading / two-loop = 4
+ master (1, 0, 1, 1, 1) soft-leading / two-loop = 4
+ master (1, 1, -2, 0, 1) soft-leading / two-loop = 4
+ master (1, 1, -1, 0, 1) soft-leading / two-loop = 4
+ master (1, 1, 0, -1, 1) soft-leading / two-loop = 4
+ master (1, 1, 0, 0, 0) soft-leading / two-loop = 4
+ master (1, 1, 0, 0, 1) soft-leading / two-loop = 4
+ master (1, 1, 0, 1, 0) soft-leading / two-loop = 4
+ master (1, 1, 0, 1, 1) soft-leading / two-loop = 4
+ master (1, 1, 1, 0, 0) soft-leading / two-loop = 4
+ master (1, 1, 1, 0, 1) soft-leading / two-loop = 4
+ master (1, 1, 1, 1, 0) soft-leading / two-loop = 4
+ master (1, 1, 1, 1, 1) soft-leading / two-loop = 4
+i lambda=4: difference zero in Q(d,mu1,mu2): True
+i control (one label coefficient +1): zero? False | t 24.2
+timeout 900 python3 fibp.py i  24.78s user 0.11s system 99% cpu 24.927 total

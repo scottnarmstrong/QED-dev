@@ -1,0 +1,5 @@
+hard lines at k0=0 in two-loop denominators [0, E0, E1, 0, E2, E3, E0, E1, E4]
+linear parts [0, 0, 0, -2, E0 - E2 - 2, -E3 + E4 - 2, E0 - E2, -E0 + E2 - E3 + E4, 0]
+order -1 coefficient, exact: {}
+labels: soft-leading 38 two-loop table 38
+ratios on labels with the 4 propagators positive: {}
