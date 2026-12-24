@@ -36,7 +36,8 @@ product of these factors with `i³` (contour), `1/i` (`diagVertex`) and `e⁻¹`
 **Assumed** (`SetEThreeOpen`, not proved for any family): `contour`, the limits `ε → 0` of the
 diagrams, their covariance, and their Pauli projection as a contour integral; `schwinger`, the
 contour integral at unit mass as `i³` times the parametric integral of the Gaussian momentum
-integral `gaussMom` with insertions. No power of `π`, `e` or `2` is contained in these assumptions.
+integral `gaussMom` with insertions. These assumptions display no power of `π`, `e` or `2`, but the
+weight `w` and the signs `sg` are free: an instance must give them without a hidden constant.
 -/
 
 @[expose] public section
@@ -197,7 +198,7 @@ theorem contourValue_mul {L : ℕ} {β : Fin L → ℝ} {R : (Fin L → Fin 4 �
 
 /-- **The link of a family with the factor `setEConst 4 = 1/3072`, conditional on
 `SetEThreeOpen`.** The value `a` of the diagrams is `setEConst 4` times the regulated parametric
-integral, whose density has no other constant. See the docstring of the file for what is proved. -/
+integral; the weight `w` and the signs `sg` are those of `H`. See the file docstring. -/
 theorem familyDiagLink_of_open {P₀ : Params} (he : P₀.e ≠ 0) (hm : 0 < P₀.m) {f : Fin 10} {n : ℕ}
     {ph : Finset (Fin n)} {S : Set (Fin n → ℝ)} {ext : (Fin n → ℝ) → Fin 9 → ℝ}
     {w : (Fin n → ℝ) → ℂ} {sg : List ℤ → ℂ} {kk : List ℤ → Fin 9 → ℕ}
