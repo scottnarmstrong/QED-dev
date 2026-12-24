@@ -148,7 +148,6 @@ theorem t4N0_val {d b : ℝ} (h4 : 4 < d) (_ : d < 5) (hb : 0 < b) : oneVal true
     (d ^ 2 - 11 * d + 12) * fFix d b + 32 * (d - 3) * (d - 1) * (d + 2) * (d + 4) * (d - 2) ^ 3 *
     fmFix d b := by
   have k0 : d ^ 2 - 11 * d + 12 ≠ 0 := (by nlinarith : d ^ 2 - 11 * d + 12 < 0).ne
-  have k' : d * (d - 11) + 12 ≠ 0 := fun h => k0 (by linarith)
   have j0 : d * (d - 11) + 12 ≠ 0 := by
     intro h; apply k0; rw [← h]; ring
   have hK : CPoly.eval [([], 6), ([1], -11), ([2], 2)] (cst d b) =
@@ -224,7 +223,6 @@ theorem t4N3_val {d b : ℝ} (h4 : 4 < d) (_ : d < 5) (hb : 0 < b) : oneVal true
     * d + 72) / (d ^ 2 - 11 * d + 12) * fFix d b + 8 * (d - 3) * (d - 1) * (d + 4) * (d + 2) ^ 2 *
     (d - 2) ^ 4 * fmFix d b := by
   have k0 : d ^ 2 - 11 * d + 12 ≠ 0 := (by nlinarith : d ^ 2 - 11 * d + 12 < 0).ne
-  have k' : d * (d - 11) + 12 ≠ 0 := fun h => k0 (by linarith)
   have j0 : d * (d - 11) + 12 ≠ 0 := by
     intro h; apply k0; rw [← h]; ring
   have hK : CPoly.eval [([], 6), ([1], -11), ([2], 2)] (cst d b) =
@@ -274,7 +272,6 @@ theorem letter_PA : LetterEq (q := 4) (dataLetter (fun _ => 1 / 2) SetEF3i.R.dat
     have k2 : d + 2 ≠ 0 := (by linarith : (0 : ℝ) < d + 2).ne'
     have k3 : d + 4 ≠ 0 := (by linarith : (0 : ℝ) < d + 4).ne'
     have k4 : d ^ 2 - 11 * d + 12 ≠ 0 := (by nlinarith : d ^ 2 - 11 * d + 12 < 0).ne
-    have k' : d * (d - 11) + 12 ≠ 0 := fun h => k4 (by linarith)
     have j4 : d * (d - 11) + 12 ≠ 0 := by
       intro h; apply k4; rw [← h]; ring
     rw [hx, t4N0_val h4 h5 (ha 0), t4N1_val h4 h5 (ha 1), t4N2_val h4 h5 (ha 2), t4N3_val h4
