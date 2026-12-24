@@ -76,12 +76,12 @@ theorem famD_of_open {W : LetterVals} {LP LQ : List LVal}
   simpa using h
 
 /-- The values of the letters of f3a: `A`, `B`, `P`, `Q`, `AB`, `PA`, `QB`. -/
-noncomputable def aVals : List LVal :=
+@[expose] noncomputable def aVals : List LVal :=
   [valCross, valCross] ++ [.two F3a.aCo (cx OneBlock.fFix) (vtxDamp Engine.aPq Engine.aPV)] ++
     [.two F3a.aCo (cx OneBlock.fFix) (vtxDamp Engine.aQq Engine.aQV)] ++ [valNest, valNest, valNest]
 
 /-- The values of the letters of f3d: `A`, `P`, `Q`, `PA`, `QA`. -/
-noncomputable def dVals : List LVal :=
+@[expose] noncomputable def dVals : List LVal :=
   [valCross] ++ [.two F3a.aCo (cx OneBlock.fFix) (vtxDamp Engine.dPq Engine.dPV)] ++
     [.two F3a.aCo (cx OneBlock.fFix) (vtxDamp Engine.dQq Engine.dQV)] ++ [valNest, valNest]
 

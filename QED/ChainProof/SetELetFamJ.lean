@@ -69,7 +69,7 @@ theorem famJ_of_letters {W : LetterVals} {P A PA C PC AC PAC D AD CD ACD : List 
   simpa using h
 
 /-- The value of the letter `C`. -/
-noncomputable def F3j.jValC : List LVal :=
+@[expose] noncomputable def F3j.jValC : List LVal :=
   [.two (fun d => 32 * (d - 1) * (d - 2)) (cx J2aFix.eikFix) F3j.a2bBare]
 
 /-- **The family f3j** from the letters `P`, `A`, `D`, `A D`. -/
