@@ -173,7 +173,8 @@ theorem sharpAtom_h (x : Fin n → ℝ) : sharpAtom S s (hIdx n) x = s := by
   simp [sharpAtom, hIdx]
 
 theorem sharpAtom_cases (a : ℕ) :
-    (∃ i j : Fin n, a = xIdx n i j) ∨ (∃ i j : Fin n, a = cIdx n i j) ∨ a = hIdx n ∨ n * n + n * n < a := by
+    (∃ i j : Fin n, a = xIdx n i j) ∨ (∃ i j : Fin n, a = cIdx n i j) ∨ a = hIdx n ∨
+      n * n + n * n < a := by
   by_cases h : a < n * n
   · have hn := pos_of_lt_mul h
     refine .inl ⟨⟨a / n, (Nat.div_lt_iff_lt_mul hn).2 h⟩, ⟨a % n, Nat.mod_lt _ hn⟩, ?_⟩
