@@ -237,7 +237,8 @@ def jsMass : LinComb := LinComb.add (jpM 0 [2, 1] jpN) (jpM 1 [4] jpN)
 
 /-- The check: `2 ((d + 2) c₀ + 4 c₁) - 4 (d + 2) (d - 1) Δ + (d + 2) (d - 2) ^ 2 G = 0`. -/
 theorem jsMass_check :
-  (jpSum [([2], jsMass), ([8, -4, -4], jsDel), ([8, -4, -2, 1], jsG)]).isEmpty = true := by decide +kernel
+    (jpSum [([2], jsMass), ([8, -4, -4], jsDel), ([8, -4, -2, 1], jsG)]).isEmpty = true := by
+  decide +kernel
 
 /-- **The insertion of the sharp density is the mass coefficient of f3j plus a multiple of f2b.** -/
 theorem jsDel_eq {d : ℂ} (h₁ : d + 2 ≠ 0) (h₂ : d - 1 ≠ 0) (s t : ℝ) (α : Fin 6 → ℝ) :
