@@ -187,6 +187,10 @@ def addTree (k : ℕ) (T : Tree) : CommandElabM Unit := do
       hints := .abbrev
       safety := .safe }
 
+theorem all_app {α : Type} {f : α → Bool} {a b : List α} (h1 : a.all f = true)
+    (h2 : b.all f = true) : (List.append a b).all f = true := by
+  rw [List.append_eq, List.all_append, h1, h2, Bool.and_self]
+
 theorem node_ok {n : ℕ} {R : List (List ℤ)} {C : List (List ℕ)} {path : List (List ℤ)}
     {h : List ℤ} {p q : Tree} (h1 : treeOK n R C (h :: path) p = true)
     (h2 : treeOK n R C (h.map (fun x => -x) :: path) q = true) :
