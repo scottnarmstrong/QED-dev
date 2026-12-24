@@ -28,10 +28,13 @@ open MeasureTheory Set Real Filter Topology
 
 namespace QED.Polylog
 
-/-- `g` decays exponentially in the direction `-ς X`, at every small rate. -/
-def WexpRate (ς a : ℝ) (g : ℝ → ℝ → ℝ) : Prop :=
-  ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε, 0 < ε → ε < ε₀ → ∃ C : ℝ, 0 ≤ C ∧ ∀ X Y : ℝ, 0 ≤ Y →
+/-- `g` decays exponentially in the direction `-ς X`, at every rate below `e`. -/
+def WexpRateAt (e ς a : ℝ) (g : ℝ → ℝ → ℝ) : Prop :=
+  ∀ ε, 0 < ε → ε < e → ∃ C : ℝ, 0 ≤ C ∧ ∀ X Y : ℝ, 0 ≤ Y →
     |g X Y| ≤ C * exp (ς * ε * X + a * Y)
+
+/-- `g` decays exponentially in the direction `-ς X`, at every small rate. -/
+def WexpRate (ς a : ℝ) (g : ℝ → ℝ → ℝ) : Prop := ∃ e : ℝ, 0 < e ∧ WexpRateAt e ς a g
 
 /-- `f` grows more slowly than every exponential in `X`. -/
 def WexpGrow (a : ℝ) (f : ℝ → ℝ → ℝ) : Prop :=
@@ -55,6 +58,35 @@ theorem wexp_pow_le (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
   rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
   rw [div_le_iff₀ (by positivity)] at h
   linarith
+
+/-- A rate absorbs slow growth. -/
+theorem WexpRateAt.mul_grow {e : ℝ} (hς : ς = 1 ∨ ς = -1) (h : WexpRateAt e ς a f)
+    (hg : WexpGrow b g) :
+    WexpRateAt e ς (a + b) fun X Y => f X Y * g X Y := by
+  intro ε h1 h2
+  obtain ⟨δ, hδ, hδ1, hδ2⟩ : ∃ δ, 0 < δ ∧ δ < ε ∧ ε + δ < e :=
+    ⟨min ε (e - ε) / 2, by have := lt_min h1 (sub_pos.2 h2); linarith,
+      by have := min_le_left ε (e - ε); linarith, by have := min_le_right ε (e - ε); linarith⟩
+  obtain ⟨C₁, hC₁, k₁⟩ := h (ε - δ) (by linarith) (by linarith)
+  obtain ⟨C₂, hC₂, k₂⟩ := h (ε + δ) (by linarith) hδ2
+  obtain ⟨C₃, hC₃, k₃⟩ := hg δ hδ
+  refine ⟨(C₁ + C₂) * C₃, by positivity, fun X Y hY => ?_⟩
+  have key : |f X Y| ≤ (C₁ + C₂) * exp (ς * ε * X - δ * |X| + a * Y) := by
+    have p₁ := mul_nonneg hC₁ (exp_pos (ς * ε * X - δ * |X| + a * Y)).le
+    have p₂ := mul_nonneg hC₂ (exp_pos (ς * ε * X - δ * |X| + a * Y)).le
+    rw [add_mul]
+    rcases hς with rfl | rfl <;> rcases abs_cases X with ⟨hX, _⟩ | ⟨hX, _⟩ <;>
+      rw [hX] at p₁ p₂ ⊢
+    · refine (k₁ X Y hY).trans (le_add_of_le_of_nonneg (le_of_eq ?_) p₂); ring_nf
+    · refine (k₂ X Y hY).trans (le_add_of_nonneg_of_le p₁ (le_of_eq ?_)); ring_nf
+    · refine (k₂ X Y hY).trans (le_add_of_nonneg_of_le p₁ (le_of_eq ?_)); ring_nf
+    · refine (k₁ X Y hY).trans (le_add_of_le_of_nonneg (le_of_eq ?_) p₂); ring_nf
+  rw [abs_mul]
+  calc
+    _ ≤ (C₁ + C₂) * exp (ς * ε * X - δ * |X| + a * Y) * (C₃ * exp (δ * |X| + b * Y)) :=
+      mul_le_mul key (k₃ X Y hY) (abs_nonneg _) (by positivity)
+    _ = (C₁ + C₂) * C₃ * (exp (ς * ε * X - δ * |X| + a * Y) * exp (δ * |X| + b * Y)) := by ring
+    _ = _ := by rw [← exp_add]; ring_nf
 
 namespace WexpRate
 
@@ -87,32 +119,7 @@ theorem mono (h : WexpRate ς a f) (hab : a ≤ b) : WexpRate ς b f := by
 
 /-- A rate absorbs slow growth. -/
 theorem mul_grow (hς : ς = 1 ∨ ς = -1) (hf : WexpRate ς a f) (hg : WexpGrow b g) :
-    WexpRate ς (a + b) fun X Y => f X Y * g X Y := by
-  obtain ⟨e, he, h⟩ := hf
-  refine ⟨e, he, fun ε h1 h2 => ?_⟩
-  obtain ⟨δ, hδ, hδ1, hδ2⟩ : ∃ δ, 0 < δ ∧ δ < ε ∧ ε + δ < e :=
-    ⟨min ε (e - ε) / 2, by have := lt_min h1 (sub_pos.2 h2); linarith,
-      by have := min_le_left ε (e - ε); linarith, by have := min_le_right ε (e - ε); linarith⟩
-  obtain ⟨C₁, hC₁, k₁⟩ := h (ε - δ) (by linarith) (by linarith)
-  obtain ⟨C₂, hC₂, k₂⟩ := h (ε + δ) (by linarith) hδ2
-  obtain ⟨C₃, hC₃, k₃⟩ := hg δ hδ
-  refine ⟨(C₁ + C₂) * C₃, by positivity, fun X Y hY => ?_⟩
-  have key : |f X Y| ≤ (C₁ + C₂) * exp (ς * ε * X - δ * |X| + a * Y) := by
-    have p₁ := mul_nonneg hC₁ (exp_pos (ς * ε * X - δ * |X| + a * Y)).le
-    have p₂ := mul_nonneg hC₂ (exp_pos (ς * ε * X - δ * |X| + a * Y)).le
-    rw [add_mul]
-    rcases hς with rfl | rfl <;> rcases abs_cases X with ⟨hX, _⟩ | ⟨hX, _⟩ <;>
-      rw [hX] at p₁ p₂ ⊢
-    · refine (k₁ X Y hY).trans (le_add_of_le_of_nonneg (le_of_eq ?_) p₂); ring_nf
-    · refine (k₂ X Y hY).trans (le_add_of_nonneg_of_le p₁ (le_of_eq ?_)); ring_nf
-    · refine (k₂ X Y hY).trans (le_add_of_nonneg_of_le p₁ (le_of_eq ?_)); ring_nf
-    · refine (k₁ X Y hY).trans (le_add_of_le_of_nonneg (le_of_eq ?_) p₂); ring_nf
-  rw [abs_mul]
-  calc
-    _ ≤ (C₁ + C₂) * exp (ς * ε * X - δ * |X| + a * Y) * (C₃ * exp (δ * |X| + b * Y)) :=
-      mul_le_mul key (k₃ X Y hY) (abs_nonneg _) (by positivity)
-    _ = (C₁ + C₂) * C₃ * (exp (ς * ε * X - δ * |X| + a * Y) * exp (δ * |X| + b * Y)) := by ring
-    _ = _ := by rw [← exp_add]; ring_nf
+    WexpRate ς (a + b) fun X Y => f X Y * g X Y := hf.imp fun _ h => ⟨h.1, h.2.mul_grow hς hg⟩
 
 theorem const_mul (hς : ς = 1 ∨ ς = -1) (hf : WexpRate ς a f) (c : ℝ) :
     WexpRate ς a fun X Y => c * f X Y := by

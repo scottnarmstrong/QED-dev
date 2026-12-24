@@ -270,6 +270,14 @@ theorem prim (h0 : 0 ∈ M) (hf : WexpMem M f) : ∃ G, WexpMem M G ∧ WexpPrim
     obtain ⟨G, h1, h2⟩ := h1
     exact ⟨G, h1, fun Y hY => ⟨fun X => hfg X Y hY ▸ (h2 Y hY).1 X, (h2 Y hY).2⟩⟩
 
+/-- The restriction to `y = 1`. -/
+theorem restrict (hf : WexpMem M f) : WexpE fun X => f X 0 := by
+  induction hf with
+  | @ray k m hm h hh => simpa [mul_comm] using hh.mul (.const ((0 : ℝ) ^ k))
+  | small _ hs => exact .of_fam hs
+  | add _ _ h1 h2 => exact h1.add h2
+  | congr _ hfg h1 => simpa only [hfg _ 0 le_rfl] using h1
+
 end WexpMem
 
 /-! ### Letters and words -/
@@ -283,6 +291,10 @@ def WexpLetter (m : ℝ) (c : ℝ → ℝ) : Prop :=
 theorem WexpLetter.pos {m : ℝ} {c : ℝ → ℝ} (h : WexpLetter m c) {Y : ℝ} (hY : 0 ≤ Y) : 0 < c Y := by
   obtain ⟨_, γ, μ, C, δ, _, hμ, _, _, h⟩ := h
   exact (mul_pos hμ (exp_pos _)).trans_le (h Y hY).1
+
+/-- The letter `1`. -/
+theorem wexpLetter_one : WexpLetter 0 fun _ => 1 :=
+  ⟨measurable_const, 1, 1, 0, 1, one_pos, one_pos, le_rfl, one_pos, fun Y _ => by simp⟩
 
 /-- `min (u, 1 / u)` at `u = exp T` is below both exponentials of rate at most one. -/
 theorem wexp_min_le {ς ε T : ℝ} (hς : ς = 1 ∨ ς = -1) (h0 : 0 < ε) (h1 : ε < 1) :
