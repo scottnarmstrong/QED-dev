@@ -218,4 +218,92 @@ theorem fib_roots {T : MwordTable} {Z : Finset ℝ} {B₀ s : ℝ} {c c' : ℕ �
       (fun m _ w hw' hPw => hev.mono fun y' h => (ih y' h.1 h.2.1 h.2.2).2 m w hw' hPw)
       w hn hw y hyI⟩
 
+/-! ### Principal values at the other roots -/
+
+theorem MwordMatch.sub {b : ℝ} {f g : ℝ → ℝ} (hf : MwordMatch b f) (hg : MwordMatch b g) :
+    MwordMatch b fun y => f y - g y := by
+  simpa [sub_eq_add_neg] using hf.add ((mwordMatch_const b (-1)).mul hg)
+
+theorem mwordMatch_diff {b : ℝ} {f : ℝ → ℝ} (h : DifferentiableAt ℝ f b) : MwordMatch b f := by
+  have key (σ : ℝ) : MwordReg (𝓝[>] 0) (fun ε => f (b + σ * ε)) (f b) := by
+    simpa [Function.comp_def] using mwordReg_of_hasDerivAt (DifferentiableAt.comp (g := f)
+      (f := fun ε : ℝ => b + σ * ε) 0 (by simpa using h) (by fun_prop)).hasDerivAt
+  exact ⟨_, by simpa using key 1, by simpa [← sub_eq_add_neg] using key (-1)⟩
+
+theorem mwordInf_match_of {ι : Type*} [DecidableEq ι] {o : ι} {e : ι → ℝ → ℝ} {w : List ι} {b : ℝ}
+    (h0 : ∀ y, e o y = 0) (h : ∀ i ∈ w, i ≠ o → 0 < e i b ∧ DifferentiableAt ℝ (e i) b) :
+    MwordMatch b fun y => mwordInf (w.map (e · y)) := by
+  have key (σ : ℝ) := mwordInf_reg (o := o) (e := fun i ε => e i (b + σ * ε)) (k := (e · b))
+    (w := w) (fun _ => h0 _) (h0 b) (fun i hi h1 => (h i hi h1).1) fun i hi h1 =>
+      mword_rate (F := fun ε => e i (b + σ * ε)) (DifferentiableAt.comp (0 : ℝ)
+        (by simpa using (h i hi h1).2) (by fun_prop)) (by simp) fun _ _ => rfl
+  exact ⟨_, by simpa using key 1, by simpa [← sub_eq_add_neg] using key (-1)⟩
+
+/-- **Principal values match at every point behind the pole**, also where two letters of the word
+coincide and the derivative rule fails. -/
+theorem pvWords_match_of {c : ℕ → ℝ → ℝ} {d : ℕ} {S w : List ℕ} {b : ℝ} (h0 : ∀ y, c 0 y = 0)
+    (ha : c d b < 0) (hd : DifferentiableAt ℝ (c d) b) (hdS : d ∉ S)
+    (hS : ∀ i ∈ S, i ≠ 0 → 0 < c i b) (hSd : ∀ i ∈ S, DifferentiableAt ℝ (c i) b)
+    (hw : PvShape d S w) : MwordMatch b (pvWords c d w) := by
+  rcases hw with hw | ⟨v, rfl, hl, hv⟩
+  · exact (mwordInf_match_of h0 fun i hi h1 => ⟨hS i (hw i hi) h1, hSd i (hw i hi)⟩).congr
+      (.of_forall fun y => (pvWords_of_mem hdS hw y).symm)
+  have ha' : ∀ᶠ y in 𝓝 b, 0 < -c d y := hd.neg.continuousAt.eventually_const_lt (neg_pos.2 ha)
+  have hn (i) (hi : i ∈ S) : ∀ᶠ y in 𝓝 b, 0 ≤ c i y ∧ (i ≠ 0 → c i y ≠ 0) := by
+    by_cases e : i = 0
+    · simp [e, h0]
+    · filter_upwards [(hSd i hi).continuousAt.eventually_const_lt (hS i hi e)] with y hy
+      exact ⟨hy.le, fun _ => hy.ne'⟩
+  have hp (i) (hi : i ∈ S) : 0 < -c d b + c i b := by linarith [(hn i hi).self_of_nhds.1]
+  have L : MwordMatch b fun y => log (-c d y) := mwordMatch_diff (hd.neg.log (by simpa using ha.ne))
+  have Sh (w : List (Option ℕ)) (hw : ∀ i, some i ∈ w → i ∈ S) :=
+    mwordInf_match_of (o := none) (e := pvShift c fun y => -c d y) (w := w) (b := b) (fun _ => rfl)
+      (by rintro (_ | i) hi h1
+          exacts [absurd rfl h1, ⟨by simpa [pvShift, add_comm] using hp i (hw i hi),
+            (hSd i (hw i hi)).add hd.neg⟩])
+  have Be (w : List (Option ℕ)) (hw : ∀ i, some i ∈ w → i ∈ S) :=
+    mwordInf_match_of (o := some 0) (e := pvBelow c fun y => -c d y) (w := w) (b := b)
+      (fun y => by simp [pvBelow, h0])
+      (by rintro (_ | i) hi h1
+          exacts [⟨one_pos, differentiableAt_const _⟩, ⟨div_pos (hS i (hw i hi) (by simpa using h1))
+            (hp i (hw i hi)), (hSd i (hw i hi)).div (hd.neg.add (hSd i (hw i hi)))
+              (hp i (hw i hi)).ne'⟩])
+  have Ta (i) (hi : i ∈ S) : MwordMatch b fun y => pvTau (-c d y) (c i y) := by
+    by_cases e : i = 0
+    · simpa [e, h0, pvTau] using L
+    · exact (mwordMatch_const b 0).congr ((hn i hi).mono fun y hy => by simp [pvTau, hy.2 e])
+  have e (v : List ℕ) : ∀ᶠ y in 𝓝 b, pvWords c d (d :: v) y = mwordInfPV (- -c d y)
+      (v.map (c · y)) - π ^ 2 / 2 * pvCorr (-c d y) (v.map (c · y)) :=
+    ha'.mono fun y hy => by simp [pvWords, neg_pos.1 hy]
+  match v, hl, hv with
+  | [], _, _ =>
+    refine ((mwordMatch_const b (-1)).mul L).congr ?_
+    filter_upwards [e [], ha'] with y h1 h2
+    rw [h1, List.map_nil, mwordInfPV_neg_nil h2]; simp [pvCorr]
+  | [i], _, hv =>
+    have hi : i ∈ S := hv i (by simp)
+    refine ((((Sh [none, some i] (by simpa)).sub (Be [none, some i] (by simpa))).sub (L.mul
+      ((Be [some i] (by simpa)).add (Ta i hi)))).sub (mwordMatch_const b (π ^ 2 / 2))).congr ?_
+    filter_upwards [e [i], ha', hn i hi] with y h1 h2 h3
+    rw [h1, show [i].map (c · y) = [c i y] from rfl, mwordInfPV_neg_one h2 h3.1]
+    simp [pvCorr, pvShift, pvBelow]
+  | [i, j], _, hv =>
+    have hi : i ∈ S := hv i (by simp)
+    have hj : j ∈ S := hv j (by simp)
+    have B1 := Be [some j] (by simpa)
+    have B2 := Be [none, some i] (by simpa)
+    refine (((((Sh [none, some i, some j] (by simp [hi, hj])).add ((Sh [none, some i]
+      (by simpa)).mul (B1.add (Ta j hj)))).add (((Be [none, none, some j] (by simpa)).add
+      (Be [none, some i, none] (by simpa))).sub (Be [none, some i, some j] (by simp [hi, hj])))).sub
+      (B2.mul (Ta j hj))).sub (L.mul (((((Be [some i, some j] (by simp [hi, hj])).sub
+      (Be [none, some j] (by simpa))).sub (Be [some i, none] (by simpa))).add ((Be [some i]
+      (by simpa)).mul (Ta j hj))).add (((Ta i hi).mul (Ta j hj)).mul (mwordMatch_const b (1 / 2)))))
+      |>.sub ((mwordMatch_const b (π ^ 2 / 2)).mul ((mwordMatch_diff ((hd.neg.add (hSd i hi)).log
+        (hp i hi).ne')).add (mwordInf_match_of (w := [j]) h0 (by simpa using fun h => ⟨hS j hj h,
+          hSd j hj⟩))))).congr ?_
+    filter_upwards [e [i, j], ha', hn i hi, hn j hj] with y h1 h2 h3 h4
+    rw [h1, show [i, j].map (c · y) = [c i y, c j y] from rfl, mwordInfPV_neg_two h2 h3.1 h4.1]
+    simp only [pvCorr, List.map_cons, List.map_nil, pvShift, pvBelow, Pi.add_apply, Pi.neg_apply]
+    ring
+
 end QED.Polylog
