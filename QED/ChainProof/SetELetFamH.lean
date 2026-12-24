@@ -22,7 +22,8 @@ and `3` are proved.
 
 * `F3h.val5`, `F3h.val6`, `F3h.val7`, `F3h.val8`: the values of the proved terms.
 * `F3h.val1`: the value of the proved terms `1` and `3`.
-* `famH_of_open`: **conditional** family f3h; the terms `2` and `4`, with any values, are hypotheses.
+* `famH_of_open`: **conditional** family f3h; the terms `2` and `4`, with any values, are
+  hypotheses.
 -/
 
 @[expose] public section
@@ -103,7 +104,7 @@ theorem famH_of_open {W : LetterVals} {L₂ L₄ : List LVal}
     (n ▸ .refl (List.range 9)) fun l hl => ?_
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hl
   rcases hl with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  exacts [c F3h.letter_1, c h₂, c F3h.letter_3, c h₄, c F3h.letter_5, c F3h.letter_6, c F3h.letter_7,
-    c F3h.letter_8]
+  exacts [c F3h.letter_1, c h₂, c F3h.letter_3, c h₄, c F3h.letter_5, c F3h.letter_6,
+    c F3h.letter_7, c F3h.letter_8]
 
 end QED.ChainProof.SetECrossMaj

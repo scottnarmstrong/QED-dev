@@ -13,7 +13,9 @@ public import QED.ChainProof.SetELetF3bAos
 public import QED.ChainProof.SetELetF3bB
 public import QED.ChainProof.SetELetF3bD
 public import QED.ChainProof.SetELetF3bP
+public import QED.ChainProof.SetELetF3gA
 public import QED.ChainProof.SetELetF3gAfw
+public import QED.ChainProof.SetELetF3gAos
 public import QED.ChainProof.SetELetF3gD
 public import QED.ChainProof.SetELetF3gPQ
 public import QED.ChainProof.SetELetF3bT12
@@ -37,10 +39,10 @@ import QED.ThreeLoopE.SetEF3gDatEq
 # The families f3b and f3g from their letters
 
 * `FamEq.of_dataLetters`: one family from its data, with every term a letter of its own.
-* `famB_of_open`: **conditional** `FamB termB` with any values of the terms 3, 4, 5 (the letter `A`).
+* `famB_of_open`: **conditional** `FamB termB` with any values of the terms 3, 4, 5.
 * `famB`: `FamB termB` for `W.b = bVals`; all nineteen letters are proved.
-* `famG_of_open`: **conditional** `FamG termG`. Open are the undamped part of the letter `A` and its
-  part on the mass shell (the terms 3 and 4). The other seven terms are proved letters.
+* `famG_of_open`: **conditional** `FamG termG` with any values of the terms 3 and 4.
+* `famG`: `FamG termG` for `W.g = gVals`; all nine letters are proved.
 
 The kernel checks that the numbers of the letters, with the term `0`, are all terms of the data.
 -/
@@ -299,5 +301,21 @@ theorem famG_of_open {W : LetterVals} {LA LAos : List LVal}
       const_letter F3g.letter_Afw, F3g.letter_PA,
       F3g.letter_QA, const_letter F3g.letter_D, const_letter F3g.letter_AD,
       List.forall_mem_nil _⟩
+
+/-- The value of the letter `A` of f3g. -/
+noncomputable def gValA : List LVal :=
+  [.two (fun d => 256 * (d - 1) / d) (cx expSh) (massC [(1, 0), (1, 1), (0, 1)] F3g.AN)]
+
+/-- The value of the letter `A_os` of f3g. -/
+noncomputable def gValAos : List LVal :=
+  [.two (fun d => 16 * (d - 2) * (d - 1)) (cx m1Fix)
+    (massC [(1, 0), (1, 1), (0, 1)] F3g.AosG0)]
+
+/-- The values of the letters of f3g. -/
+noncomputable def gVals : List LVal := (gLetters gValA gValAos).flatMap Prod.snd
+
+/-- **The family f3g.** -/
+theorem famG {W : LetterVals} (hW : W.g = gVals) : FamG termG W :=
+  famG_of_open hW (const_letter F3g.letter_A) (const_letter F3g.letter_Aos)
 
 end QED.ChainProof.SetECrossMaj

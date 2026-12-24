@@ -9,6 +9,7 @@ public import QED.ChainProof.SetECrossDeduce
 public import QED.ChainProof.SetELetF3iOne
 public import QED.ChainProof.SetELetF3iAB
 public import QED.ChainProof.SetELetF3iC
+public import QED.ChainProof.SetELetF3iP
 public import QED.ChainProof.SetELetF3iT8
 public import QED.ChainProof.SetELetF3iT9
 import all QED.ChainProof.SetECrossDeduce
@@ -23,8 +24,8 @@ The data of f3i have twelve terms: the unsubtracted term `0` and the letters `P`
 letters `P`, `A`, `B`, `C`, `PC`, `AC`, `BC`; the other four are proved (`f3i_oneLetters`). That the
 list of letters is complete is part of the proof (`FamEq.of_data`).
 
-`famI_of_P_PC` is `famI_of_open` with the proved letters `A`, `B`, `C`, `AC`, `BC`; it is
-**conditional** on the letters `P` and `PC`.
+`famI_of_PC` is `famI_of_open` with the proved letters `P`, `A`, `B`, `C`, `AC`, `BC`; it is
+**conditional** on the letter `PC`.
 -/
 
 public section
@@ -90,10 +91,9 @@ noncomputable def F3i.valAC : List LVal :=
 noncomputable def F3i.valBC : List LVal :=
   [.three (fun d => -128 * (d - 1) * (d - 2) ^ 2 / d) (cx eikFix) (cx expSh) (cx fFix)]
 
-/-- **f3i from the letters `P` and `PC`.** -/
-theorem famI_of_P_PC {W : LetterVals} {P PC : List LVal} (hP : F3i.IsLetter 1 P)
-    (hPC : F3i.IsLetter 7 PC)
-    (hW : W.i = P ++ F3i.valA ++ F3i.valB ++ F3i.valPA ++ F3i.valPA ++ F3i.valC ++ PC ++
+/-- **f3i from the letter `PC`.** -/
+theorem famI_of_PC {W : LetterVals} {PC : List LVal} (hPC : F3i.IsLetter 7 PC)
+    (hW : W.i = F3i.valP ++ F3i.valA ++ F3i.valB ++ F3i.valPA ++ F3i.valPA ++ F3i.valC ++ PC ++
       F3i.valAC ++ F3i.valBC) : FamI W := by
   have w : (fun _ : ℂ => ((1 / 2 : ℝ) : ℂ)) = fun _ => 1 / 2 := by
     funext _
@@ -101,6 +101,6 @@ theorem famI_of_P_PC {W : LetterVals} {P PC : List LVal} (hP : F3i.IsLetter 1 P)
   have hA := F3i.letter_A
   have hB := F3i.letter_B
   rw [w] at hA hB
-  exact famI_of_open hP hA hB F3i.letter_C hPC F3i.letter_AC F3i.letter_BC hW
+  exact famI_of_open F3i.letter_P hA hB F3i.letter_C hPC F3i.letter_AC F3i.letter_BC hW
 
 end QED.ChainProof.SetECrossMaj
