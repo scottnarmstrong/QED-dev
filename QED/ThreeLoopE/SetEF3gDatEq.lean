@@ -140,21 +140,58 @@ theorem sub_eq (d : ℂ) (α : Fin 7 → ℝ) (v : Fin 10) :
     atV α 11 = a11, atV α 12 = a12, atV α 13 = a13, atV α 14 = a14
   fin_cases v <;> simp <;> ring
 
+/-- The point of the density, by numerators over a common denominator. -/
+theorem gPt_of {L : Fin 9 → Fin 3 → ℤ} {e : Fin 9 → ℤ} {β : Fin 9 → ℝ} {U n6 n7 n8 n9 n10 n11 n12 n13
+    n14 : ℂ} (hU : U ≠ 0) (h : (gU L β : ℂ) = U)
+    (hm : let v := (gMat L β).adjugate.mulVec (gVec L e β)
+      (v 0 : ℂ) = -n12 ∧ (v 1 : ℂ) = n13 ∧ (v 2 : ℂ) = U + n12 - n13 - n14)
+    (hc : let c := (gMat L β).adjugate
+      (c 0 0 : ℂ) = n6 ∧ (c 0 1 : ℂ) = -n7 ∧ (c 0 2 : ℂ) = -(n8 + n6 - n7) ∧ (c 1 1 : ℂ) = n9 ∧
+      (c 1 2 : ℂ) = -(n10 + n9 - n7) ∧ (c 2 2 : ℂ) = n11 + n6 + n9 - 2 * n7 + 2 * n8 + 2 * n10)
+    (d : ℂ) : gPt L e d β = ![-(n12 / U), n13 / U, 1 + n12 / U - n13 / U - n14 / U, n6 / U / 2,
+      -(n7 / U) / 2, -(n8 / U + n6 / U - n7 / U) / 2, n9 / U / 2,
+      -(n10 / U + n9 / U - n7 / U) / 2,
+      (n11 / U + n6 / U + n9 / U - 2 * (n7 / U) + 2 * (n8 / U) + 2 * (n10 / U)) / 2, d] := by
+  obtain ⟨m0, m1, m2⟩ := hm
+  obtain ⟨c0, c1, c2, c3, c4, c5⟩ := hc
+  simp only [gPt, gS, gC, Complex.ofReal_div, Complex.ofReal_mul, Complex.ofReal_ofNat, m0, m1, m2,
+    c0, c1, c2, c3, c4, c5, h]
+  congr 1
+  · ring
+  congr 1
+  congr 1
+  · field_simp
+  congr 1
+  · ring
+  congr 1
+  · ring
+  congr 1
+  · ring
+  congr 1
+  · ring
+  congr 1
+  · ring
+  congr 1
+  ring
+
+theorem at_nu {a : ℕ} (ha : (data.at a).2 = 2) (α : Fin 7 → ℝ) :
+    atV α a = nuV α a / (gU fgLine (fgPad α) : ℂ) := by rw [atV, ha, ev_U', nuV]
+
 /-- The point of the density in the new loop momenta. -/
 theorem pt_eq (d : ℂ) (h : ∀ i, 0 < α i) (v : Fin 10) : gPt fgLine fgExt d (fgPad α) v =
     aeval (pt d α) (gShS shi (gPhi bas (X v))) := by
   have hU : (gU fgLine (fgPad α) : ℂ) ≠ 0 := mod_cast (fgUX_one_pos h).ne'
-  have hd : ∀ a, (data.at a).2 = 2 → atV α a = nuV α a / (gU fgLine (fgPad α) : ℂ) :=
-    fun a ha => by rw [atV, ha, ev_U', nuV]
-  obtain ⟨m0, m1, m2⟩ := mean_eq α
-  obtain ⟨c0, c1, c2, c3, c4, c5⟩ := cov_eq α
-  rw [sub_eq, hd 6 rfl, hd 7 rfl, hd 8 rfl, hd 9 rfl, hd 10 rfl, hd 11 rfl, hd 12 rfl, hd 13 rfl,
-    hd 14 rfl]
-  revert v
-  simp only [Fin.forall_fin_succ, gPt, gS, gC, Complex.ofReal_div, Complex.ofReal_mul,
-    Complex.ofReal_ofNat, m0, m1, m2, c0, c1, c2, c3, c4, c5]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, rfl, fun i => i.elim0⟩ <;>
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_succ] <;> field_simp
+  rw [sub_eq, gPt_of hU rfl (mean_eq α) (cov_eq α) d]
+  have a6 := at_nu (a := 6) rfl α
+  have a7 := at_nu (a := 7) rfl α
+  have a8 := at_nu (a := 8) rfl α
+  have a9 := at_nu (a := 9) rfl α
+  have a10 := at_nu (a := 10) rfl α
+  have a11 := at_nu (a := 11) rfl α
+  have a12 := at_nu (a := 12) rfl α
+  have a13 := at_nu (a := 13) rfl α
+  have a14 := at_nu (a := 14) rfl α
+  rw [a6, a7, a8, a9, a10, a11, a12, a13, a14]
 
 end Bare
 
