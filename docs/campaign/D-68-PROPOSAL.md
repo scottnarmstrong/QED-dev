@@ -1,7 +1,7 @@
 # Proposal: amend D-67 (set (e), route K)
 
-Drafted 2026-12-24 by the laptop session for Scott. **This is not a decision.** Nothing here is in force
-until Scott rules and the ruling is recorded in `DECISIONS.md`. Evidence: `SETE-E6P0.md` and
+Drafted 2026-12-24 by the laptop session for Scott. **Accepted by Scott on 2026-12-24 and recorded as D-68
+in `DECISIONS.md`**, which is the version in force; this file keeps the reasons and the risks. Evidence: `SETE-E6P0.md` and
 `SETE-RESIDUAL.md`, both offline computations, not formal proofs.
 
 ## What the studies found

@@ -3358,3 +3358,24 @@ records (2026-12-02).
    fail: nested forest subtractions, route-α angular subtraction, or two dominations per family.
 4. **Masters.** sete-i1 is stopped (its parametric route has a measured obstruction); an offline route
    decision for I1 replaces it. sete-i7 continues with a stop rule (two more sessions).
+
+## D-68. Ruling of 2026-12-24: amendment of D-67, set (e) route K (author ruling)
+
+The author accepted the proposal `docs/campaign/D-68-PROPOSAL.md`. Basis: the offline studies
+`SETE-E6P0.md` (margins) and `SETE-RESIDUAL.md` (cancellation of the divergent residual); neither is
+a formal proof. D-67 stays in force except as amended here.
+
+1. **Nested forests.** Nested forest subtractions are used in every family except f3c.
+2. **Undamped soft terms.** The closed-form damped soft terms of D-67.1 are replaced by lifts of plain
+   labels, with the coefficients of `SETE-RESIDUAL.md` sections 7a and 8.
+3. **On-shell mass.** All five one-loop self-energy blocks use the on-shell mass subtraction; f3h also
+   uses the two-order soft terms of section 8.
+4. **Close by the sum.** A family exports its domination and its face terms. Only the ten-family sum with
+   the counterterm diagrams has a finite residual, on the dimensional-regularization side too.
+5. **New packets.** The scheme comparison, preferably in the form of `SETE-RESIDUAL.md` section 9c, and
+   the d-dependent scaleless completions for the nine families other than f3j.
+6. **Pilot.** f3j is released for its domination theorem only, with the undamped terms. Its measured
+   cost decides whether f3c follows as a second pilot. No other family starts before that.
+
+The frozen statement (HE₆) and its sealed companions are unchanged (D-67.2). Known risks: no majorant has
+been built for any family, and the scheme comparison is argued, not proved (see the proposal).
