@@ -11,7 +11,7 @@ import Mathlib.Data.List.GetD
 /-!
 # A fast check of the cones
 
-`coneP` is a version of `coneOK` with tables that are computed once: for each ray its masks of
+`coneP` checks a cone with tables that are computed once: for each ray its masks of
 minimal monomials in one number (base `2 ^ 64`); for each partition of the terms the set of rays
 where it is allowed; for each exponent piece the two sets of rays where it has a sign.
 `coneOK_of_coneP`: if the fast check succeeds, then so does `coneOK`.
@@ -49,9 +49,6 @@ noncomputable def coneP (N NP : ℕ) (RM GM : Tab ℕ) (E : List (ℕ × ℕ)) (
     Nat.blt 0 m && Nat.blt m (Nat.pow 2 N) && nz M NP && sub m (Tab.get 0 GM c.2) &&
       allR (fun e => sub m e.1 || sub m e.2) E
 
-/-- A partition of the terms is allowed on a ray. -/
-def grAll (S : Data) (G : List (List ℕ)) (r : Ray) : Bool := G.all (S.grpOK [r])
-
 /-- The table of the exponent pieces. -/
 def exT (R : List Ray) (exs : List (ℕ × ℕ)) : List (ℕ × ℕ) :=
   exs.map fun e => (msk R fun r => decide (0 ≤ r.pc e), msk R fun r => decide (r.pc e ≤ 0))
@@ -64,8 +61,6 @@ def sideC (S : Data) (R : List Ray) (Gs : List (List (List ℕ))) (exs : List (�
 
 /-- The cone with given rays and the number of its partition. -/
 def mkCone (Gs : List (List (List ℕ))) (c : List ℕ × ℕ) : Cone := ⟨c.1, Gs.getD c.2 []⟩
-
-/-! ### Bit masks -/
 
 theorem testBit_msk (f : Ray → Bool) : ∀ (R : List Ray) (i : ℕ),
     (msk R f).testBit i = true → i < R.length ∧ f (R.getD i ray0) = true
@@ -121,8 +116,6 @@ theorem nz_imp {M : ℕ} : ∀ {n : ℕ}, nz M n = true → ∀ k < n, ∃ j < 6
         Nat.testBit_shiftRight] at hj
       exact ⟨j, hj.2, hj.1⟩
 
-/-! ### Common minimal monomials -/
-
 theorem zland_spec : ∀ a b : List ℕ, (zland a b).length = min a.length b.length ∧
     ∀ k, (zland a b).getD k 0 = a.getD k 0 &&& b.getD k 0
   | [], b => by simp [zland]
@@ -149,7 +142,7 @@ theorem masks_spec {n : ℕ} : ∀ {rs : List Ray}, rs ≠ [] → (∀ r ∈ rs,
 theorem coneOK_of_coneP {S : Data} {R : List Ray} {Gs : List (List (List ℕ))}
     {exs E : List (ℕ × ℕ)} {RM GM : Tab ℕ} {N NP : ℕ} (hs : sideC S R Gs exs = true)
     (hN : N = R.length) (hP : NP = S.P.length) (hR : RM = Tab.of (R.map fun r => pkN r.ms))
-    (hG : GM = Tab.of (Gs.map fun G => msk R (grAll S G))) (hE : E = exT R exs)
+    (hG : GM = Tab.of (Gs.map fun G => msk R fun r => G.all (S.grpOK [r]))) (hE : E = exT R exs)
     {c : List ℕ × ℕ} (h : coneP N NP RM GM E c = true) : S.coneOK R (mkCone Gs c) = true := by
   subst hN hP hR hG hE
   simp only [sideC, Bool.and_eq_true, List.all_eq_true, beq_iff_eq, decide_eq_true_eq,
@@ -164,43 +157,35 @@ theorem coneOK_of_coneP {S : Data} {R : List Ray} {Gs : List (List (List ℕ))}
     rw [(testBit_orS _ _).2 hi] at this; cases this
   have b2 : c.1 ≠ [] := fun h => by rw [h] at h1; exact absurd h1 (lt_irrefl 0)
   have b3 : ∀ {f : Ray → Bool}, sub (orS c.1) (msk R f) = true →
-      ∀ r ∈ c.1.map fun i => R.getD i ray0, f r = true := fun {f} hf r hr => by
-    obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr
-    exact (testBit_msk f R i (sub_imp hf ((testBit_orS _ _).2 hi))).2
-  have b4 : ∀ i ∈ c.1, R.getD i ray0 ∈ R := fun i hi => by
-    rw [List.getD_eq_getElem _ _ (b1 i hi)]; exact List.getElem_mem _
+      ∀ r ∈ c.1.map fun i => R.getD i ray0, f r = true := fun {f} hf => List.forall_mem_map.2
+    fun i hi => (testBit_msk f R i (sub_imp hf ((testBit_orS _ _).2 hi))).2
+  have b4 : ∀ i ∈ c.1, R.getD i ray0 ∈ R := fun i hi =>
+    List.getD_eq_getElem _ _ (b1 i hi) ▸ List.getElem_mem _
   obtain ⟨m1, m2⟩ := masks_spec (n := S.P.length) (rs := c.1.map fun i => R.getD i ray0)
     (by simpa using b2) (by simpa using fun i hi => (s1 _ (b4 i hi)).1)
   have b5 : c.2 < Gs.length := by
     by_contra hc
     obtain ⟨i, hi⟩ := List.exists_mem_of_ne_nil _ b2
     have := sub_imp h4 ((testBit_orS _ _).2 hi)
-    rw [List.getD_eq_default _ _ (by simpa using hc)] at this
-    simp at this
+    rw [List.getD_eq_default _ _ (by simpa using hc), Nat.zero_testBit] at this; cases this
   rw [List.getD_eq_getElem _ _ (by simpa using b5), List.getElem_map] at h4
-  have b6 := b3 h4
   simp only [Data.coneOK, mkCone, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq,
     beq_iff_eq, bne_iff_ne, Bool.or_eq_true, List.getD_eq_getElem _ _ b5]
   refine ⟨⟨⟨⟨⟨b1, m1⟩, fun a ha => ?_⟩, fun X hX e he => ?_⟩, s3 _ (List.getElem_mem b5)⟩,
     fun g hg => ?_⟩
   · obtain ⟨k, hk, rfl⟩ := List.getElem_of_mem ha
     obtain ⟨j, hj, h6⟩ := nz_imp h3 k (hk.trans_eq m1)
-    have h7 := m2 k j (by
-      intro r hr
-      obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr
+    have h7 := m2 k j (List.forall_mem_map.2 fun i hi => by
       have h8 := (testBit_landS h6).2 i hi
-      rw [Tab.get_of, List.getD_eq_getElem _ _ (by simpa using b1 i hi), List.getElem_map,
-        ← List.getD_eq_getElem _ ray0 (b1 i hi), testBit_pkN hj _ _ (s1 _ (b4 i hi)).2] at h8
-      exact h8)
+      rwa [Tab.get_of, show (R.map fun r => pkN r.ms).getD i 0 = pkN (R.getD i ray0).ms from
+        List.getD_map R ray0 fun r => pkN r.ms, testBit_pkN hj _ _ (s1 _ (b4 i hi)).2] at h8)
     rw [List.getD_eq_getElem _ _ hk] at h7
-    intro h0
-    rw [h0, Nat.zero_testBit] at h7; cases h7
+    exact fun h0 => by rw [h0, Nat.zero_testBit] at h7; cases h7
   · rcases h5 _ (List.mem_map_of_mem (s2 X hX e he)) with h | h
     · exact .inl fun r hr => of_decide_eq_true (b3 h r hr)
     · exact .inr fun r hr => of_decide_eq_true (b3 h r hr)
-  · rw [Data.grpOK, List.all_eq_true]
-    intro r hr
-    have := List.all_eq_true.1 (b6 r hr) g hg
+  · refine List.all_eq_true.2 fun r hr => ?_
+    have := List.all_eq_true.1 (b3 h4 r hr) g hg
     rwa [Data.grpOK, List.all_cons, List.all_nil, Bool.and_true] at this
 
 end QED.ThreeLoopE.ThmR.Fast
