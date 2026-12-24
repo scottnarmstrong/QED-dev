@@ -7,7 +7,10 @@ module
 
 public import QED.ThreeLoopE.SetEF3jDomPiece
 public import QED.ThreeLoopE.SetEF3jDomEval
-import QED.ThreeLoopE.SetEF3jDomCheck
+import QED.ThreeLoopE.SetEF3jDomCheckY1
+import QED.ThreeLoopE.SetEF3jDomCheckY2
+import QED.ThreeLoopE.SetEF3jDomCheckY3
+import QED.ThreeLoopE.SetEF3jDomCheckY4
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.LinearCombination
@@ -21,7 +24,8 @@ The forest formula of f3j has twelve terms, the sets
 `{1, P, A, P A} × {1, C} ∪ {1, A} × {D, C D}`. Here `A` (lines `2, 5`) and `P` (lines
 `1, 2, 4, 5`) are the ultraviolet subtractions, with the on-shell mass in `A` for every `d`; `C`
 (lines `0, 3`) and `D` (lines `0, 1, 3, 4`) are the soft subtractions, by the undamped lifts of
-plain labels.
+plain labels. The mass coefficient in `A` is taken with the non-mass shape `(d + 2) x - 4`
+(`jShape_split`; `docs/campaign/SETE-MARGINS-D.md`, section 2).
 
 * `jTerm S d α` is the term of the set `S`; the numerators are the computable operations of
   `QED.ThreeLoopE.SetEF3jDomPoly`, applied to the numerator of f3j, and the exponent is that of
@@ -92,9 +96,9 @@ or from the soft term `jpD`, then apply `C`, then `P`, then `A`. -/
   let n₂ := bif S.hasP then jpP n₁ else n₁
   bif S.hasA then jpA2 n₂ else n₂
 
-/-- The scalar factor: `1 / 4` for `jpC4` and `1 / (2 (d² + 2))` for `jpA2`. -/
+/-- The scalar factor: `1 / 4` for `jpC4` and `1 / (2 (d + 2) (d - 1))` for `jpA2`. -/
 @[expose] noncomputable def jScale (S : JForest) (d : ℂ) : ℂ :=
-  (bif S.hasC then 1 / 4 else 1) * (bif S.hasA then 1 / (2 * (d ^ 2 + 2)) else 1)
+  (bif S.hasC then 1 / 4 else 1) * (bif S.hasA then 1 / (2 * ((d + 2) * (d - 1))) else 1)
 
 /-- The factor of the shift of line `4`: it is absent when `A` or `D` is subtracted. -/
 @[expose] def jParS (S : JForest) : ℝ := bif S.hasA || S.hasD then 0 else 1
@@ -213,18 +217,37 @@ private theorem jTerm_eq (S : JForest) (d : ℂ) {α : Fin 6 → ℝ} (h : ∀ i
   rw [jTerm, pre_eq, jpF, jdKer_eq d (par_nonneg S).1 (par_nonneg S).2 h, jForU, jForE]
   ring
 
+/-- The split of a self-energy coefficient used in `jpA2`: the mass row `2 + (d² - 4) x / 2` and
+the non-mass shape `(d + 2) x - 4` (`docs/campaign/SETE-MARGINS-D.md`, section 2) determine the mass
+coefficient `M`. -/
+theorem jShape_split {d : ℂ} (hd : (d + 2) * (d - 1) ≠ 0) {c₀ c₁ M N : ℂ} :
+    (∀ x : ℂ, c₀ + c₁ * x = M * (2 + (d ^ 2 - 4) * x / 2) / 2 + N * ((d + 2) * x - 4)) ↔
+      M = ((d + 2) * c₀ + 4 * c₁) / ((d + 2) * (d - 1)) ∧ N = (M - c₀) / 4 := by
+  constructor
+  · intro h
+    have h0 := h 0
+    have h1 := h 1
+    refine ⟨?_, by linear_combination (1 / 4) * h0⟩
+    rw [eq_div_iff hd]
+    linear_combination (-(d + 2) + 4) * h0 - 4 * h1
+  · rintro ⟨hM, hN⟩ x
+    rw [eq_div_iff hd] at hM
+    rw [hN]
+    linear_combination (-x / 4) * hM
+
 /-! ### Regrouping -/
 
 /-- **The four-corner identity**, with the exact kernels: `jpF d s t α l` is the numerator `l`
 times `(V W T) ^ (-d / 2) exp (-Φ)` at the parameters `s, t` (`jdKer_eq`), and the sum of the
 twelve terms is the mixed difference of `jpY1`, the difference in `s` of `jpY2`, the difference in
 `t` of `jpY3`, and the value of `jpY4` at `(1, 1)`. -/
-theorem jSub_eq (d : ℂ) (hd : d ^ 2 + 2 ≠ 0) {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) :
-    jSub d α = -(d - 1) * (d - 2) / (8 * (d ^ 2 + 2)) * ((jdPre α : ℂ) *
+theorem jSub_eq (d : ℂ) (hd : (d + 2) * (d - 1) ≠ 0) {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) :
+    jSub d α = -(d - 1) * (d - 2) / (8 * ((d + 2) * (d - 1))) * ((jdPre α : ℂ) *
       ((jpF d 1 1 α jpY1 - jpF d 0 1 α jpY1 - (jpF d 1 0 α jpY1 - jpF d 0 0 α jpY1)) +
         (jpF d 1 1 α jpY2 - jpF d 0 1 α jpY2) + (jpF d 1 1 α jpY3 - jpF d 1 0 α jpY3) +
         jpF d 1 1 α jpY4)) := by
-  have n1 (s t : ℝ) : jpF d s t α jpN1 = 8 * (d ^ 2 + 2) * jpF d s t α jpN := by
+  obtain ⟨hd₁, hd₂⟩ := mul_ne_zero_iff.1 hd
+  have n1 (s t : ℝ) : jpF d s t α jpN1 = 8 * ((d + 2) * (d - 1)) * jpF d s t α jpN := by
     unfold jpF jpEv jpN1
     rw [LinComb.eval_smul]
     simp [Poly.eval_smul, jpS, jpDen]; ring
@@ -335,24 +358,24 @@ private theorem jdQ_nonneg (d : ℂ) (L : List (ℂ × JMon)) (si ti : Bool) {α
     obtain ⟨q, -, rfl⟩ := List.mem_map.1 hx
     exact mul_nonneg (norm_nonneg _) (jdP_nonneg d q.2 si ti h)
 
-private theorem dom_Ds {m : JMon} {ti : Bool} (h : (jpDs m).all (jdOk true ti) = true) :
+private theorem dom_Ds {m : JMon} {ti : Bool} (h : (jpDs m).all (jpOk true ti) = true) :
     Dom fun d α => jdQ d (jdDs d m) true ti α := by
   obtain ⟨L, e, hL⟩ := jdDs_fun m
   simp only [jdQ, e, List.map_map, Function.comp_def]
   exact Dom.terms (f := fun m d α => jdP d m true ti α)
     (fun m d α hα => jdP_nonneg d m _ _ (mem_jdOrth.1 hα)) hL
-    fun m' hm' => jdP_dom (List.all_eq_true.1 h m' hm')
+    fun m' hm' => jdP_dom (jdOk_of_jpOk (List.all_eq_true.1 h m' hm'))
 
-private theorem dom_Dt {m : JMon} (h : (jpDt m).all (jdOk false true) = true) :
+private theorem dom_Dt {m : JMon} (h : (jpDt m).all (jpOk false true) = true) :
     Dom fun d α => jdQ d (jdDt d m) false true α := by
   obtain ⟨L, e, hL⟩ := jdDt_fun m
   simp only [jdQ, e, List.map_map, Function.comp_def]
   exact Dom.terms (f := fun m d α => jdP d m false true α)
     (fun m d α hα => jdP_nonneg d m _ _ (mem_jdOrth.1 hα)) hL
-    fun m' hm' => jdP_dom (List.all_eq_true.1 h m' hm')
+    fun m' hm' => jdP_dom (jdOk_of_jpOk (List.all_eq_true.1 h m' hm'))
 
 private theorem dom_DsDt {m : JMon}
-    (h : ((jpDt m).all fun m' => (jpDs m').all (jdOk true true)) = true) :
+    (h : ((jpDt m).all fun m' => (jpDs m').all (jpOk true true)) = true) :
     Dom fun d α => ((jdDt d m).map fun q => ‖q.1‖ * jdQ d (jdDs d q.2) true true α).sum := by
   obtain ⟨L, e, hL⟩ := jdDt_fun m
   simp only [e, List.map_map, Function.comp_def]
@@ -437,17 +460,17 @@ private theorem dom_Y3 : Dom fun d α => jdPre α * ‖jpF d 1 1 α jpY3 - jpF d
 private theorem dom_Y4 : Dom fun d α => jdPre α * ‖jpF d 1 1 α jpY4‖ := by
   have hm := (jpChk_sound (d := 4) (s := 1) (t := 1) jpChk_Y4 one_pos_orth zero_le_one).2
   refine (dom_split (L := jpSplit jpY4) (fun d m α => jdK d m 1 1 α)
-    (B := fun m d α => jdP d m false false α) (fun p hp => jdP_dom (hm p hp).2)
+    (B := fun m d α => jdP d m false false α) (fun p hp => jdP_dom (jdOk_of_jpOk (hm p hp).2))
     fun p hp d α hα => (jdK_le d p.2).le).mono fun d α hα => ?_
   rw [(jpChk_sound (d := d) (s := 1) (t := 1) jpChk_Y4 (mem_jdOrth.1 hα) zero_le_one).1]
   exact le_rfl
 
-private theorem den_ne {d : ℂ} (hd : ‖d - 4‖ ≤ 1 / 50) : d ^ 2 + 2 ≠ 0 := by
+private theorem den_ne {d : ℂ} (hd : ‖d - 4‖ ≤ 1 / 50) : (d + 2) * (d - 1) ≠ 0 := by
   intro h0
-  have e : (d - 4) * (d - 4) + 8 * (d - 4) + 18 = 0 := by linear_combination h0
-  have h1 : (18 : ℝ) ≤ ‖d - 4‖ * ‖d - 4‖ + 8 * ‖d - 4‖ := by
-    calc (18 : ℝ) = ‖(d - 4) * (d - 4) + 8 * (d - 4)‖ := by
-          rw [show (d - 4) * (d - 4) + 8 * (d - 4) = -18 by linear_combination e]; simp
+  have e : (d - 4) * (d - 4) + 9 * (d - 4) + 18 = 0 := by linear_combination h0
+  have h1 : (18 : ℝ) ≤ ‖d - 4‖ * ‖d - 4‖ + 9 * ‖d - 4‖ := by
+    calc (18 : ℝ) = ‖(d - 4) * (d - 4) + 9 * (d - 4)‖ := by
+          rw [show (d - 4) * (d - 4) + 9 * (d - 4) = -18 by linear_combination e]; simp
       _ ≤ _ := (norm_add_le _ _).trans (by simp)
   nlinarith [norm_nonneg (d - 4)]
 
@@ -460,7 +483,7 @@ theorem jSub_dominated : ∃ δ > (0 : ℝ), ∃ g : (Fin 6 → ℝ) → ℝ,
   obtain ⟨g₂, i₂, b₂⟩ := dom_Y2
   obtain ⟨g₃, i₃, b₃⟩ := dom_Y3
   obtain ⟨g₄, i₄, b₄⟩ := dom_Y4
-  have hc : ContinuousOn (fun d : ℂ => -(d - 1) * (d - 2) / (8 * (d ^ 2 + 2)))
+  have hc : ContinuousOn (fun d : ℂ => -(d - 1) * (d - 2) / (8 * ((d + 2) * (d - 1))))
       (Metric.closedBall 4 (1 / 50)) := by
     refine ContinuousOn.div (by fun_prop) (by fun_prop) fun d hd => ?_
     exact mul_ne_zero (by norm_num) (den_ne (by rwa [← dist_eq_norm]))
