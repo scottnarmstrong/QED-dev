@@ -81,9 +81,12 @@ theorem bU_conv (ha : 0 < a) (hb : 0 < b) {s : ℝ} (hs : 3 / 2 < s) :
       (mul_pos h4 h5).le, mul_nonneg (sub_nonneg.2 k0) (mul_pos h4 h6).le,
       mul_nonneg (sub_nonneg.2 k0) (mul_pos h5 h6).le]
   have h8 : P ^ 2 ≤ e ^ 3 := by
-    have i1 : (1 + x 0) * (1 + x 1) ≤ e := by simp only [e]; nlinarith [mul_pos h4 h6, mul_pos h5 h6]
-    have i2 : (1 + x 0) * (1 + x 2) ≤ e := by simp only [e]; nlinarith [mul_pos h4 h5, mul_pos h5 h6]
-    have i3 : (1 + x 1) * (1 + x 2) ≤ e := by simp only [e]; nlinarith [mul_pos h4 h6, mul_pos h4 h5]
+    have i1 : (1 + x 0) * (1 + x 1) ≤ e := by
+      simp only [e]; nlinarith [mul_pos h4 h6, mul_pos h5 h6]
+    have i2 : (1 + x 0) * (1 + x 2) ≤ e := by
+      simp only [e]; nlinarith [mul_pos h4 h5, mul_pos h5 h6]
+    have i3 : (1 + x 1) * (1 + x 2) ≤ e := by
+      simp only [e]; nlinarith [mul_pos h4 h6, mul_pos h4 h5]
     calc P ^ 2 = ((1 + x 0) * (1 + x 1)) * ((1 + x 0) * (1 + x 2)) * ((1 + x 1) * (1 + x 2)) := by
           simp only [P]; ring
       _ ≤ e * e * e := by gcongr
@@ -94,7 +97,8 @@ theorem bU_conv (ha : 0 < a) (hb : 0 < b) {s : ℝ} (hs : 3 / 2 < s) :
     rw [← rpow_natCast, ← rpow_mul he.le]; norm_num
   rw [norm_of_nonneg (by positivity), finsetProd_rpow _ _ fun i _ => by linarith [hx i]]
   rw [show ∏ i, (1 + x i) = P by simp [Fin.prod_univ_three, P],
-    show -(2 * s / 3) = 2 / 3 * -s by ring, rpow_mul hP.le, ← mul_rpow (by positivity) (by positivity)]
+    show -(2 * s / 3) = 2 / 3 * -s by ring, rpow_mul hP.le,
+    ← mul_rpow (by positivity) (by positivity)]
   exact rpow_le_rpow_of_nonpos (by positivity)
     ((mul_le_mul_of_nonneg_left h9 (by positivity)).trans h7) (by linarith)
 
@@ -107,7 +111,8 @@ noncomputable def block (ha : 0 < a) (hb : 0 < b) : Block 3 where
   U_pos x hx := bU_pos ha hb (mem_orth.1 hx)
   cont_U := by unfold bU; fun_prop
   cont_R i j := by
-    refine ContinuousOn.div ?_ (by unfold bU; fun_prop) fun x hx => (bU_pos ha hb (mem_orth.1 hx)).ne'
+    refine ContinuousOn.div ?_ (by unfold bU; fun_prop) fun x hx =>
+      (bU_pos ha hb (mem_orth.1 hx)).ne'
     fin_cases i <;> fin_cases j <;> simp [bN] <;> fun_prop
   deriv_U x hx k := by
     simpa only [mul_div_cancel₀ _ (bU_pos ha hb (mem_orth.1 hx)).ne'] using hasDerivAt_bU x k

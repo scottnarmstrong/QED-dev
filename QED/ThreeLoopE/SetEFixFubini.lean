@@ -15,8 +15,8 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # Two electron lines with the same momentum
 
-`integral_split2`: a function of the sum of two parameters, with the weight `g h`, is integrated over
-the sum, with the weight `s³/6`. `integral_split3` is the case of three electron parameters: a
+`integral_split2`: a function of the sum of two parameters, with the weight `g h`, is integrated
+over the sum, with the weight `s³/6`. `integral_split3` is the case of three electron parameters: a
 function of the first times such a function of the two others.
 -/
 
