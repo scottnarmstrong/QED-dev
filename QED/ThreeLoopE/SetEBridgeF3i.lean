@@ -15,8 +15,6 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # Set (e), family `f3i`: the reduction in the Laporta-Remiddi basis
 
-**WIP, UNVERIFIED: this file has never been built. None of its statements is proved.**
-
 The `f3i` reduction (`QED.ThreeLoopE.SetECert.f3i_reduction_of_den`) has nine masters: eight
 corner integrals and one numerator master.
 
@@ -277,7 +275,23 @@ theorem f3cLRI11_eq {K : Type*} [Field K] [CharZero K] (d : K)
         - 2 / 3 * J (toVec f3c.nProp [0, 0, 0, 1, 1, 0, 1, 0, 0]) d
         + 2 * ((2 * d - 5) / (3 * (d - 2))) * J (toVec f3c.nProp f3cLRI14) d := by
     push_cast at hX
-    field_simp at hX ⊢
+    have c14 : (-240 + d * (296 + d * (-120 + d * (16 + d * 0)))) / (12 * (d - 2) ^ 2 * (d - 3))
+        = 2 * ((2 * d - 5) / (3 * (d - 2))) := by
+      field_simp
+      ring
+    have c16 : (240 + d * (-296 + d * (120 + d * (-16 + d * 0)))) / (12 * (d - 2) ^ 2 * (d - 3))
+        = -(2 * ((2 * d - 5) / (3 * (d - 2)))) := by
+      rw [← c14]
+      ring
+    have c18 : (96 + d * (-128 + d * (56 + d * (-8 + d * 0)))) / (12 * (d - 2) ^ 2 * (d - 3))
+        = -(2 / 3) := by
+      rw [div_eq_iff hqx]
+      ring
+    have c12 : (-384 + d * (512 + d * (-224 + d * (32 + d * 0)))) / (12 * (d - 2) ^ 2 * (d - 3))
+        = 8 / 3 := by
+      rw [div_eq_iff hqx]
+      ring
+    rw [c14, c16, c18, c12] at hX
     linear_combination hX
   unfold f3cN2 f3cLRI11
   rw [← e12, ← e18]
