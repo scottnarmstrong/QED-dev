@@ -25,15 +25,13 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   smaller contributions from muon and tau loops.
 - **Three loops: in progress.** <!-- HQ:tlstatus:start -->
   The target is the exact result of Laporta and Remiddi (1996), which sums 72 Feynman diagrams in
-  five groups. Three groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
-  the chain of two one-loop bubbles (1 diagram) and the vacuum-polarization insertion in the
-  two-loop vertex (12 diagrams). The light-by-light diagrams (6 diagrams) are about 99% done:
-  their exact Lean statements are frozen, four of their five goals are proved and sealed, all
-  their master integrals are proved equal to their published values, and the link back to the
-  model is partly proved. The diagrams without fermion loops (50 diagrams) are about 26% done:
-  their exact Lean statements are frozen, the five companion goals are proved and sealed, and
-  their master integrals and link back to the model are in progress. Overall, about 70% of the
-  estimated work is done ([meter](#three-loop-effort-meter)).
+  five groups. Four groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
+  the chain of two one-loop bubbles (1 diagram), the vacuum-polarization insertion in the two-loop
+  vertex (12 diagrams) and the light-by-light diagrams (6 diagrams). The diagrams without fermion
+  loops (50 diagrams) are about 26% done: their exact Lean statements are frozen, the five
+  companion goals are proved and sealed, and their master integrals and link back to the model are
+  in progress. Overall, about 71% of the estimated work is done
+  ([meter](#three-loop-effort-meter)).
   <!-- HQ:tlstatus:end -->
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
@@ -57,7 +55,7 @@ The longer-term milestone lists will be refined as their sources and statements
 become precise; changes to their scope must be recorded.
 
 <!-- HQ:progress:start -->
-**Ledger updated:** 2026-12-23. Only milestones marked `done` contribute to the meters.
+**Ledger updated:** 2026-12-24. Only milestones marked `done` contribute to the meters.
 
 | Workstream | Complete | Milestone meter | State |
 | --- | ---: | --- | --- |
@@ -66,11 +64,11 @@ become precise; changes to their scope must be recorded.
 | Complete one-loop calculation | 8/8 | `██████████` 100% | Complete |
 | Numerical certification pilot | 4/4 | `██████████` 100% | Complete |
 | Complete two-loop calculation | 4/4 | `██████████` 100% | Complete |
-| Complete three-loop calculation | 5/9 | `█████░░░░░` 56% | In progress |
+| Complete three-loop calculation | 6/9 | `██████░░░░` 67% | In progress |
 | Higher loops toward five-loop QED | 0/4 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 5083. **Total lines of Lean code:** 1,449,736.
+**Tracked Lean source files:** 5083. **Total lines of Lean code:** 1,449,787.
 <!-- HQ:progress:end -->
 
 ### Three-loop effort meter
@@ -89,14 +87,13 @@ worker-sessions spent and a range for what is left, and
 | Set (a) | 53 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (b) | 10 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (c) | 87 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Set (d) | 132 | 1–2 | 99% | 99–99% | `████████████████████` |
+| Set (d) | 133 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (e) | 31 | 59–115 | 26% | 21–34% | `█████░░░░░░░░░░░░░░░` |
 | Model link and assembly | 17 | 32–70 | 25% | 20–35% | `█████░░░░░░░░░░░░░░░` |
-| **Total** | 330 | 92–187 | **70%** | 64–78% | `██████████████░░░░░░` |
+| **Total** | 331 | 91–185 | **71%** | 64–78% | `██████████████░░░░░░` |
 
 Open items (remaining range, part, item):
 
-- 1–2 (Set (d)): model link for set (d): complete and audited (2026-12-24, QED/ChainProof/SetDHeadline.lean); open: author approval, sealing and the seal checks (earlier link sessions are counted in the set (e) and total link row)
 - 25–48 (Set (e)): masters: I17, I10 done; I6 conditional on its relation I6Rel (F(0), F'(0) proved); I3 lacks F'(0); I7 lacks F'(0) and its relation I7Rel; I4 and I1 open
 - 25–49 (Set (e)): analytic layer: generic layer, per-family data, identifications with the masters (plan 2026-12-02)
 - 9–18 (Set (e)): diagram expressions, projection, counterterms in d dims (plan 2026-12-02)
@@ -259,12 +256,11 @@ python3 scripts/frozen_abi.py --check        # elaborated ABI hashes of frozen e
 `lake build` should print no warnings beyond the `sorry` warnings of the draft anchors. The frozen-anchor guard fails on any `sorry`
 not registered as a `DRAFT_SORRY` body, on any change to frozen bytes, on a sealed
 body other than `by exact <provider export>`, and on any import of a draft anchor or
-its provider outside the allowlist. Three `DRAFT_SORRY` bodies are registered at present, the sixth-order
-headlines of set (d) (HD₆), of set (e) (HE₆) and of the total (H₆) (decisions D-59, D-64). (HD₆) has an
-audited proof ([audit](docs/campaign/HD6-AUDIT.md)) that awaits author approval and sealing; the other
-two are unproved. (H₆) is proved conditionally on (HD₆) and (HE₆)
+its provider outside the allowlist. Two `DRAFT_SORRY` bodies are registered at present, the sixth-order
+headlines of set (e) (HE₆) and of the total (H₆) (decision D-64); both are unproved. (H₆) is proved
+conditionally on (HE₆) and the sealed (HD₆)
 ([QED/TotalProof/Assembly.lean](QED/TotalProof/Assembly.lean)). Every other frozen theorem is sealed,
-including the set (a), (b) and (c) headlines, the two-loop headline with heavy leptons (HM₂)
+including the set (a), (b), (c) and (d) headlines, the two-loop headline with heavy leptons (HM₂)
 (decision D-51), the two-loop headline theorem (decisions D-41, D-43, D-46) and its companion (HV₀),
 that every term of the order-$e^5$ vertex is a genuine integral (decision D-45).
 

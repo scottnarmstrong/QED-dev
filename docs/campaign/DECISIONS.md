@@ -3385,3 +3385,32 @@ a formal proof. D-67 stays in force except as amended here.
 
 The frozen statement (HE₆) and its sealed companions are unchanged (D-67.2). Known risks: no majorant has
 been built for any family, and the scheme comparison is argued, not proved (see the proposal).
+
+## D-69. Record of 2026-12-24: seal of the set (d) headline (HD₆)
+
+1. **Seal of (HD₆).** The author approved the seal on 2026-12-24 ("I approve the seal"). The frozen goal
+   `QED.ThreeLoop.isFormFactorPair_vertexSetD_pauli_limit` (statement approved in D-59) is sealed with body
+   `by exact QED.Provider.ThreeLoop.isFormFactorPair_vertexSetD_pauli_limit`. The provider applies
+   `QED.ChainProof.SetDHeadline.isFormFactorPair_vertexSetD_pauli_limit`, which combines four results
+   proved without open inputs:
+   - the fixed-regulator link `fixedLink_setD`;
+   - the heavy-loop decay `regLimitPV_sdPauliValue`;
+   - the domination of the merged integral, `sdMerged_dominated` (D9, route β, D-66);
+   - its value, `ainf_eq_a1SixSetD`.
+
+   The frozen bytes changed only in the proof body and the manifest state. Checks: the full `lake build`
+   passes (8297 jobs, incremental); the guard passes; the axioms are standard (`propext`,
+   `Classical.choice`, `Quot.sound`). `frozen_abi.py --check` passed for all 279 exports just before the
+   seal, and the hash of this export was recomputed after it, unchanged. Kernel replay deferred (D-61.2).
+
+2. **Audits.** The proof was audited independently before the seal ([HD6-AUDIT.md](HD6-AUDIT.md): PASS WITH
+   NOTES). A second independent, refute-first seal audit (2026-12-24): APPROVE WITH NOTES, no blocker.
+   All 279 anchors compared, only this state differs; the provider and frozen types agree on the compiled
+   declarations; the closure (121,033 constants) has no `sorryAx`, no unsafe, partial or opaque QED
+   declaration and neither remaining draft anchor; the quarantine holds; the definitions in the statement are
+   all sealed; the frozen theorem is non-vacuous with F₂ ≠ 0 (proved in Lean in the audit's scratch). Its
+   notes asked for this record and the status updates. Not checked: Comparator, external checkers, full
+   kernel replay, numerical integration of the diagrams.
+
+   With (HD₆), sets (a), (b), (c) and (d) are proved and sealed in their stated scope. Of the frozen
+   theorems, (HE₆) and (H₆) remain draft; (H₆) follows from (HE₆) by `QED/TotalProof/Assembly.lean`.
