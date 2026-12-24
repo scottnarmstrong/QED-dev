@@ -79,10 +79,11 @@ noncomputable def Forest.get (k : ℕ) (f : Forest) : Tree :=
   Forest.rec (motive := fun _ => Tree) .nil
     (fun _ q t _ il ir => cond (Nat.beq k q) t (cond (Nat.ble k q) il ir)) f
 
-/-- The terms with nonzero coefficient, in front of a sum. -/
+/-- The terms with nonzero coefficient, in front of a sum. The root comes first: when the result is
+inserted in a tree again, the new tree is as balanced as the old one. -/
 noncomputable def Tree.toSum (t : Tree) : Sum → Sum :=
   Tree.rec (motive := fun _ => Sum → Sum) (fun S => S)
-    (fun _ q a b _ il ir S => il (cond (Nat.beq a b) (ir S) (.cons q a b (ir S)))) t
+    (fun _ q a b _ il ir S => cond (Nat.beq a b) (il (ir S)) (.cons q a b (il (ir S)))) t
 
 /-- The empty sum. -/
 noncomputable def Sum.isNil (E : Sum) : Bool :=
@@ -148,17 +149,22 @@ noncomputable def addLimit (W : Table) (fuel : ℕ) :
             mwpForce (Nat.add (Nat.mul a d) (Nat.mul b u)) fun b' =>
             ih p' c a' b' t fun t => ih' t K) m t K)) fuel
 
+/-- One term of `Sum.build`; `N = 2 ^ 24` and `M = 64`. -/
+noncomputable def buildStep (N M : ℕ) (W : Table) (sel key a b : ℕ)
+    (ih : Forest → Tree → (Forest → Tree → Bool) → Bool) (f : Forest) (t : Tree)
+    (K : Forest → Tree → Bool) : Bool :=
+  mwpForce (Nat.mod key N) fun y => mwpForce (Nat.div key N) fun p =>
+    addFactors W sel y p a b 5 1 f fun f => cond (Nat.beq y 0)
+      (cond (Nat.beq sel 0) (addLimit W 5 p 0 a b t fun t => ih f t K) (ih f t K))
+      (cond (cond (Nat.beq sel 0) true (Nat.beq sel (Nat.mod y M)))
+        (mwpForce (Nat.add (Nat.div y M) (Nat.mul N p)) fun key' =>
+          f.ins (Nat.mod y M) key' a b fun f => ih f t K) (ih f t K))
+
 /-- Derivatives along the kernels, and the limits if `sel = 0`. -/
 noncomputable def Sum.build (W : Table) (sel : ℕ) (E : Sum) :
     Forest → Tree → (Forest → Tree → Bool) → Bool :=
   Sum.rec (motive := fun _ => Forest → Tree → (Forest → Tree → Bool) → Bool) (fun f t K => K f t)
-    (fun key a b _ ih f t K => mwpForce (Nat.mod key 16777216) fun y =>
-      mwpForce (Nat.div key 16777216) fun p =>
-      addFactors W sel y p a b 5 1 f fun f => cond (Nat.beq y 0)
-        (cond (Nat.beq sel 0) (addLimit W 5 p 0 a b t fun t => ih f t K) (ih f t K))
-        (cond (cond (Nat.beq sel 0) true (Nat.beq sel (Nat.mod y 64)))
-          (mwpForce (Nat.add (Nat.div y 64) (Nat.mul 16777216 p)) fun key' =>
-            f.ins (Nat.mod y 64) key' a b fun f => ih f t K) (ih f t K))) E
+    (fun key a b _ ih => buildStep 16777216 64 W sel key a b ih) E
 
 /-- `k` is one of the first letters of the target. -/
 noncomputable def Target.has (k : ℕ) (F : Target) : Bool :=
