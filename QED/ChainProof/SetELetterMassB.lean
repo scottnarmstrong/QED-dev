@@ -41,6 +41,6 @@ theorem massB_eq {d x y : ℝ} (hd : 0 < d) (hx : 0 < x) (hy : 0 < y) :
 
 /-- **The mass insertions of f3j and f3h are the part f2b of the form factor.** -/
 theorem relMassB : RelMassB := fun d h4 _ x y hx hy => by
-  rw [massB_eq (by linarith) hx hy, massB_eq (by linarith) hy hx]
+  exact congrArg₂ (· + ·) (massB_eq (by linarith) hx hy) (massB_eq (by linarith) hy hx)
 
 end QED.ChainProof.SetECrossMaj
