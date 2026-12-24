@@ -18,7 +18,7 @@ equal to words in `g`, by the check of derivatives.
 
 open QED.Polylog QED.Polylog.MwordPacked
 
-namespace QED.ThreeLoopE
+namespace QED.ThreeLoopE.H9Gt
 
 /-- Input, a part. -/
 def i1BGt1E_38 : Sum := (.cons 42463141953 0 400 (.cons 42463146049 200 0 (.cons 42463142017 0 80
@@ -928,37 +928,21 @@ def i1BGt1M : Sum := i1BGt1m_8
 /-- The words of the target. -/
 def i1BGt1F : Target := i1BGt1F_0
 
-theorem i1BGt1_pack : packOk i1BGtW i1BGtZ (fun a => a) i1BGt1P i1BGt1E = true := by
+theorem i1BGt1_pack : packOk i1BGtW i1BGtZ i1BGtR i1BGt1P i1BGt1E = true := by
   decide +kernel
 
 theorem i1BGt1_top : checkTop i1BGtW i1BGt1E i1BGt1M i1BGt1F = true := by
   decide +kernel
 
-/-- Constants of one word. -/
-def i1BGt1m_9 : Sum := (.cons 10 20 0 (.cons 5 0 120 (.cons 26 0 60 (.cons 25 60 0 (.cons 22 60 0
-  (.cons 20 0 20 (.cons 6 0 140 (.cons 4098 20 0 (.cons 11 0 40 (.cons 19 20 0 (.cons 7 160 0
-  (.cons 24 20 0 (.cons 23 0 20 (.cons 4103 0 80 (.cons 21 0 60 (.cons 8 20 0 .nil))))))))))))))))
-
-theorem i1BGt1_branch1 : along i1BGtW [1] i1BGt1E (fun E => check i1BGtW 5 E i1BGt1m_9 i1BGt1F_00)
+theorem i1BGt1_branch1 : along i1BGtW [1] i1BGt1E (fun E => check i1BGtW 5 E i1BGt1m_7 i1BGt1F_00)
   = true := by
   decide +kernel
 
-/-- Constants of one word. -/
-def i1BGt1m_10 : Sum := (.cons 11 0 220 (.cons 24 20 0 (.cons 4103 40 0 (.cons 23 0 40 (.cons 25 20
-  0 (.cons 9 140 0 (.cons 5 80 0 (.cons 7 0 100 (.cons 19 20 0 (.cons 8 0 200 (.cons 10 220 0
-  (.cons 22 0 20 (.cons 8196 80 0 (.cons 8195 0 80 (.cons 4098 0 60 .nil)))))))))))))))
-
-theorem i1BGt1_branch2 : along i1BGtW [2] i1BGt1E (fun E => check i1BGtW 5 E i1BGt1m_10 i1BGt1F_10)
+theorem i1BGt1_branch2 : along i1BGtW [2] i1BGt1E (fun E => check i1BGtW 5 E i1BGt1m_4 i1BGt1F_10)
   = true := by
   decide +kernel
 
-/-- Constants of one word. -/
-def i1BGt1m_11 : Sum := (.cons 5 20 0 (.cons 8 90 0 (.cons 23 30 0 (.cons 4098 20 0 (.cons 22 0 20
-  (.cons 7 0 30 (.cons 10 0 120 (.cons 8195 40 0 (.cons 24 0 20 (.cons 19 0 20 (.cons 11 130 0
-  (.cons 6 70 0 (.cons 26 30 0 (.cons 21 30 0 (.cons 4103 20 0 (.cons 20 10 0 (.cons 25 0 40 (.cons
-  9 0 70 (.cons 8196 0 40 .nil)))))))))))))))))))
-
-theorem i1BGt1_branch3 : along i1BGtW [3] i1BGt1E (fun E => check i1BGtW 5 E i1BGt1m_11 i1BGt1F_20)
+theorem i1BGt1_branch3 : along i1BGtW [3] i1BGt1E (fun E => check i1BGtW 5 E i1BGt1m_1 i1BGt1F_20)
   = true := by
   decide +kernel
 
@@ -966,6 +950,6 @@ theorem i1BGt1_branch4 : along i1BGtW [4] i1BGt1E (fun E => check i1BGtW 5 E .ni
   true := by
   decide +kernel
 
-end QED.ThreeLoopE
+end QED.ThreeLoopE.H9Gt
 
 end

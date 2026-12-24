@@ -19,7 +19,7 @@ equal to words in `g`, by the check of derivatives.
 
 open QED.Polylog QED.Polylog.MwordPacked
 
-namespace QED.ThreeLoopE
+namespace QED.ThreeLoopE.H9Gt
 
 /-- Input, a part. -/
 def i1BGt1E_1 : Sum := (.cons 19780337794 0 80 (.cons 19780337858 20 0 (.cons 19780337731 0 20
@@ -1317,6 +1317,6 @@ def i1BGt1E_37 : Sum := (.cons 21760049152 3270 0 (.cons 24981274624 0 4350 (.co
   i1BGt1E_36))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
   ))))))))))))))))))))))))))))))))
 
-end QED.ThreeLoopE
+end QED.ThreeLoopE.H9Gt
 
 end

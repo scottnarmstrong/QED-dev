@@ -6,7 +6,8 @@ Authors: Scott Armstrong
 module
 
 public import QED.ThreeLoopE.SetEI1BPack
-public import QED.ThreeLoopE.SetEI1TabWB3
+public import QED.ThreeLoopE.SetEI1BKer
+import Mathlib.Tactic.IntervalCases
 
 /-!
 # The `s` step of side B: from the target of the check to the table `WB3`
@@ -46,6 +47,11 @@ theorem pack_eq_of_eval {T : MwordTable} {W At : Table} {Z ρ : ℕ → ℕ} {B 
   simp only [List.map_map]
   rfl
 
+theorem holds_node {A : ℕ → ℝ} {x : ℕ → WordSeries} {lo k : ℕ} {m : Sum} {s n : Target}
+    (h : lo ≤ k) (e : x k = WordSeries.const (m.eval (digitProd A)) + s.eval A)
+    (hn : n.Holds A x (k + 1)) : (Target.node k m s n).Holds A x lo :=
+  ⟨h, e, hn⟩
+
 /-- Words depend only on the kernels of their letters. -/
 theorem mwordK_congr_kernel {K K' : ℕ → ℝ → ℝ} {w : List ℕ} (h : ∀ a ∈ w, K a = K' a) :
     mwordK K 0 w = mwordK K' 0 w := by
@@ -54,6 +60,10 @@ theorem mwordK_congr_kernel {K K' : ℕ → ℝ → ℝ} {w : List ℕ} (h : ∀
   | cons a w ih =>
     funext x
     rw [mwordK, mwordK, h a List.mem_cons_self, ih fun b hb => h b (List.mem_cons_of_mem _ hb)]
+
+/-- The kernels `0` to `3` of the check are those of `WB3`. -/
+theorem i1BKerX_eq {a : ℕ} (h : a < 4) : i1BKerX a = i1BKer a := by
+  interval_cases a <;> rfl
 
 /-! ### Conversion of the constants -/
 
