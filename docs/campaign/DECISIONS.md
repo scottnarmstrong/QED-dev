@@ -3427,6 +3427,15 @@ in force except as made precise here.
    shape (d+2)x − 4 and the true mass insertion. The subtracted leading part carries the same sharp factor.
    The two-loop blocks P of f3i and f3j use the sharp mass. In f3j the leading term along P is taken before A.
 3. **Soft terms** stay undamped (D-68.2). The C₂ term of f3h is the one of `SETE-MARGINS-SHARP.md` section 5.
+4. **Nested soft terms** (author approval, 2026-12-24, on `he6`). The UV terms are taken first, then the two-soft
+   term D, then the one-soft term C. The nested term is T_C applied to the D term as it stands, with its exact
+   denominators and exponentials: T_DC := T_C(T_D N). The product of the two leading coefficients is not allowed:
+   it leaves a logarithm in f3h and in the two-loop F1 function.
+5. **Releases** (author approval, 2026-12-24, on `he6`). f3d is released as the first of the eight families, and
+   its cost is reported before others start. The bound of f3c is to be adapted to sharp damping. f3a, f3b/f3e,
+   f3g, f3h, f3i stay on hold until the numerical test of the finite parts, the audit of the rewritten soft-term
+   proof, the scan of the two-loop F1 function and the final family statement are done. f3f, the mirror image of
+   f3d, waits for the cost report.
 
 Unchanged: the frozen statement (HE₆), and the release of families (D-68.6). Open when this was recorded: the
 audit of the soft-sum cancellation, which has one argued step and must cover the two-soft terms damped through a
