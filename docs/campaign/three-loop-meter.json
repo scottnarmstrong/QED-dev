@@ -165,17 +165,17 @@
   },
   {
    "set": "e",
-   "item": "masters: all proved except the value of I1, which is derived from eleven statements (two proved, nine open); the link of I1 and I4 to the family values is proved",
-   "spent": 43,
-   "lo": 21,
-   "hi": 55
+   "item": "masters: all proved except the value of I1, which is derived from eleven statements (six proved, five open); the link of I1 and I4 to the family values is proved",
+   "spent": 48,
+   "lo": 17,
+   "hi": 45
   },
   {
    "set": "e",
-   "item": "analytic layer: data, bridges, sharp densities and bounds of all ten families are proved, and the link of the family integrals to the masters; left: for f3g, that the data of the bound belong to its density (for f3i proved, to be landed)",
-   "spent": 46,
+   "item": "analytic layer: data, bridges, sharp densities and bounds of all ten families are proved, the link of the family integrals to the masters, and that the data of the bounds belong to the densities",
+   "spent": 47,
    "lo": 0,
-   "hi": 2
+   "hi": 0
   },
   {
    "set": "e",
@@ -193,10 +193,10 @@
   },
   {
    "set": "asm",
-   "item": "model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (the final theorem is reduced to the value of I1, two properties of the counterterm density, and one identity at fixed photon parameters, which follows from the values of the terms of the families, mostly not yet proved) and the seal audit",
-   "spent": 64,
-   "lo": 3,
-   "hi": 14
+   "item": "model link for set (e) and the total: the diagram limits of all ten families and the counterterm density are proved, and (H6) follows from (HD6) and (HE6); left: one identity at fixed photon parameters (three of eight families and five of six lower functions proved, the final algebra open), the value of I1, and the seal audit",
+   "spent": 68,
+   "lo": 2,
+   "hi": 10
   },
   {
    "set": "asm",
