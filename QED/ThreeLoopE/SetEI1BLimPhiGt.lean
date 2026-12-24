@@ -12,7 +12,8 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 /-!
 # Side B, chart `gt`: the limit `w → ∞` at fixed `s`
 
-With `w = exp (2 Y)` the chart parameter `g` is `i1BGtPhiG (exp (-Y))`, and `i1BGtPhiG` is smooth at `0`.
+With `w = exp (2 Y)` the chart parameter `g` is `i1BGtPhiG (exp (-Y))`, and `i1BGtPhiG` is smooth
+at `0`.
 Every nonzero letter tends to `1`, and of the prefactors only the one of row 6 has a nonzero limit.
 
 * `i1BGt_top`: the expansion of the density in `Y`, by the table of row 6 with the limit letters.
