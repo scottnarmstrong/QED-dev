@@ -95,7 +95,7 @@ theorem letterEq_mass {w : ℝ} {D : ThmR.Data} {r n : ℕ} (t : Equiv.Perm (Fin
       ((w * (Real.exp (-(ks.map (ph a)).sum) * (num.map fun p =>
         oneVal m l₁.length d (a (t 0)) p.1 * massVal q p.2 d (a (t 1)) (a (t 2))).sum) : ℝ) : ℂ) =
           lsum L d (a ∘ t)) :
-    LetterEq (q := n) (dataLetter w D r) L := by
+    LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) L := by
   refine letterEq_split t (fun _ => (w : ℂ)) (fun d α _ => rfl) h hc
     (fun d a => num.map fun p => [oneVal m l₁.length d (a (t 0)) p.1,
       massVal q p.2 d (a (t 1)) (a (t 2))]) (fun d h4 _ a ha => ?_) fun d h4 h5 a ha => ?_
@@ -153,7 +153,7 @@ theorem letterEq_mass₁ {P G : CPoly}
     (hu : P.usesOnly (List.range (l₁.length + 3)) = true) {c : ℂ → ℂ} {f : ℝ → ℝ → ℝ}
     (hv : ∀ d b : ℝ, 4 < d → 0 < b →
       ((w * (damp m b * oneVal m l₁.length d b P) : ℝ) : ℂ) = c d * f d b) :
-    LetterEq (q := n) (dataLetter w D r) [.two c (cx f) (massC q G)] :=
+    LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) [.two c (cx f) (massC q G)] :=
   letterEq_mass t (num := [(P, G)]) h hc h1 hn hd hp hq (by simpa using hu)
     fun d h4 _ a ha => by
       rw [damp_eq m (t 0).2, lsum_massC, Fin.eta]
@@ -172,7 +172,7 @@ theorem letterEq_mass₀ {P G : CPoly}
     (hp : ∀ l ∈ l₂, 3 ≤ l ∧ l < 3 + n) (hq : massOK q = true)
     (hu : P.usesOnly (List.range (l₁.length + 3)) = true)
     (hv : ∀ d b : ℝ, 4 < d → 0 < b → oneVal m l₁.length d b P = 0) :
-    LetterEq (q := n) (dataLetter w D r) [] :=
+    LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) [] :=
   letterEq_mass t (num := [(P, G)]) h hc h1 hn hd hp hq (by simpa using hu)
     fun d h4 _ a ha => by simp [lsum, hv d (a (t 0)) h4 (ha _)]
 
@@ -195,7 +195,7 @@ theorem letterEq_mass₂ {P₁ G₁ P₂ G₂ N c₁ c₂ : CPoly}
       c d * f d b * (c₁.eval fun _ => d / 2 : ℝ))
     (v₂ : ∀ d b : ℝ, 4 < d → 0 < b → ((w * (damp m b * oneVal m l₁.length d b P₂) : ℝ) : ℂ) =
       c d * f d b * (c₂.eval fun _ => d / 2 : ℝ)) :
-    LetterEq (q := n) (dataLetter w D r) [.two c (cx f) (massC q N)] :=
+    LetterEq (q := n) (dataLetter (fun _ => (w : ℂ)) D r) [.two c (cx f) (massC q N)] :=
   letterEq_mass t (num := [(P₁, G₁), (P₂, G₂)]) h hc h1 hn hd hp hq (by simpa using hu)
     fun d h4 _ a ha => by
       rw [damp_eq m (t 0).2, lsum_massC, Fin.eta,

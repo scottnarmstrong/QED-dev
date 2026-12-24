@@ -90,7 +90,7 @@ theorem A_v0 (d b : ℝ) (h4 : 4 < d) (hb : 0 < b) :
   ring
 
 /-- **The letter `A` of f3i.** -/
-theorem letter_A : LetterEq (q := 4) (dataLetter (1 / 2 : ℝ) SetEF3i.R.data 2)
+theorem letter_A : LetterEq (q := 4) (dataLetter (fun _ => ((1 / 2 : ℝ) : ℂ)) SetEF3i.R.data 2)
     [.two (fun d => 128 * (d - 2) ^ 2 * (d - 1) / d) (cx expSh)
       (massC [(1, 0), (1, 1)] AG0)] :=
   letterEq_mass₁ rot A_check (by decide +kernel) (by decide) rfl (by decide) (by decide)
@@ -158,7 +158,7 @@ theorem B_v0 (d b : ℝ) (h4 : 4 < d) (hb : 0 < b) :
   ring
 
 /-- **The letter `B` of f3i.** -/
-theorem letter_B : LetterEq (q := 4) (dataLetter (1 / 2 : ℝ) SetEF3i.R.data 3)
+theorem letter_B : LetterEq (q := 4) (dataLetter (fun _ => ((1 / 2 : ℝ) : ℂ)) SetEF3i.R.data 3)
     [.two (fun d => 128 * (d - 2) ^ 2 * (d - 1) / d) (cx expSh)
       (massC [(1, 0), (1, 1)] BG0)] :=
   letterEq_mass₁ (Equiv.swap 0 1) B_check (by decide +kernel) (by decide) rfl (by decide) (by decide)
