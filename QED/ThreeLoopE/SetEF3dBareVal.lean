@@ -12,6 +12,7 @@ public import QED.ThreeLoopE.SetEF3dLift
 public import QED.ThreeLoopE.SetEF3dValLabels
 public import QED.ThreeLoopE.SetEMastersPhysical
 import QED.ThreeLoopE.SetEFamilyKit
+import QED.ThreeLoopE.SetEI4Families
 
 /-!
 # The value of the unsubtracted density of `f3d`
@@ -55,11 +56,8 @@ theorem hasVal_dRho {d : ℝ} (hd : Irr d) (h4 : 4 < d) :
     one_mul] at h
 
 /-- **The density of `f3d`, integrated over the electron parameters, in the masters**, for real
-`ε → 0`, `ε < 0`, with `4 - 2 ε` irrational.
-**Conditional** on the physical value of the master `I₄` of `f3d`. -/
+`ε → 0`, `ε < 0`, with `4 - 2 ε` irrational. -/
 theorem hasVal_dRho_masters : ∀ᶠ ε in irrNearNeg,
-    f3dVal (toVec f3d.nProp [1, 1, 1, 0, 1, 1, 1, 0, 0]) (4 - 2 * ε) =
-      Gamma (1 + ε) ^ 3 * setEPhysicalMasters.I4 ε →
     HasVal (fun a : Fin 3 → ℝ => ∫ y in orth (Fin 5), dTerm .one (4 - 2 * ε) (Fin.append a y))
       (Gamma (1 + ε) ^ 3 *
         (setECoeff f3dMasters f3dDen 0 (4 - 2 * ε) * setEPhysicalMasters.I16 ε
@@ -84,10 +82,9 @@ theorem hasVal_dRho_masters : ∀ᶠ ε in irrNearNeg,
     irrNearNeg_le f3dVal_I18, irrNearNeg_le f3dVal_I14, irrNearNeg_le f3dVal_I10,
     irrNearNeg_le f3dVal_I12, irrNearNeg_le f3dVal_I7, irrNearNeg_le f3dVal_I15,
     irrNearNeg_le f3dVal_I17, irrNearNeg_le f3dVal_I6, irrNearNeg_le f3dVal_I9,
-    irrNearNeg_le f3dVal_I5, irrNearNeg_le f3dVal_I2, irrNearNeg_le f3dVal_I13,
-    irrNearNeg_le f3dVal_I8]
-    with ε ⟨hd, h⟩ hq h16 h18 h14 h10 h12 h7 h15 h17 h6 h9 h5 h2 h13 h8
-  intro h4
+    irrNearNeg_le f3dVal_I5, irrNearNeg_le f3dVal_I4, irrNearNeg_le f3dVal_I2,
+    irrNearNeg_le f3dVal_I13, irrNearNeg_le f3dVal_I8]
+    with ε ⟨hd, h⟩ hq h16 h18 h14 h10 h12 h7 h15 h17 h6 h9 h5 h4 h2 h13 h8
   simp only [setETargetValue] at h
   rw [f3dVal_reduction hd hq, sum_masters (ls := [
     [0, 1, 1, 1, 0, 0, 1, 0, 0], [0, 0, 0, 1, 0, 0, 1, 1, 0], [1, 0, 1, 0, 1, 0, 1, 0, 0],
@@ -98,8 +95,8 @@ theorem hasVal_dRho_masters : ∀ᶠ ε in irrNearNeg,
     (by decide +kernel) _ _ fun l => f3dVal (toVec f3d.nProp l) _] at h
   simp only [List.zipIdx_cons, List.zipIdx_nil, List.map_cons, List.map_nil, List.sum_cons,
     List.sum_nil, zero_add, Nat.reduceAdd] at h
-  rw [h16 hd, h18 hd, h14 hd, h10 hd, h12 hd, h7 hd, h15 hd, h17 hd, h6 hd, h9 hd, h5 hd, h4, h2 hd,
-    h13 hd, h8 hd] at h
+  rw [h16 hd, h18 hd, h14 hd, h10 hd, h12 hd, h7 hd, h15 hd, h17 hd, h6 hd, h9 hd, h5 hd,
+    h4 hd, h2 hd, h13 hd, h8 hd] at h
   convert h using 1
   simp only [setEPhysicalMasters, setDPhysicalMasters]
   ring
