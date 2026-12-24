@@ -11,7 +11,11 @@ public import QED.ThreeLoopE.SetEF3gDatM2
 public import QED.ThreeLoopE.SetEF3gDatM3
 public import QED.ThreeLoopE.SetEF3gDatM4
 
-/-! # The data of f3g for Theorem R: all parts of the integrand and of the numerator (generated) -/
+/-!
+# The data of f3g for Theorem R: all parts of the integrand and of the numerator
+
+Generated, and then edited by hand (the namespace `Bare`): do not run the generator over this file.
+-/
 
 @[expose] public section
 

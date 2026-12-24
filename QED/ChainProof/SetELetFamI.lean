@@ -7,6 +7,12 @@ module
 
 public import QED.ChainProof.SetECrossDeduce
 public import QED.ChainProof.SetELetF3iOne
+public import QED.ChainProof.SetELetF3iAB
+public import QED.ChainProof.SetELetF3iC
+public import QED.ChainProof.SetELetF3iP
+public import QED.ChainProof.SetELetF3iPC
+public import QED.ChainProof.SetELetF3iT8
+public import QED.ChainProof.SetELetF3iT9
 import all QED.ChainProof.SetECrossDeduce
 import QED.ThreeLoopE.SetEF3iDatEq
 import Mathlib.Tactic.LinearCombination
@@ -18,11 +24,13 @@ The data of f3i have twelve terms: the unsubtracted term `0` and the letters `P`
 `PB`, `C`, `PC`, `AC`, `BC`, `PAC`, `PBC`, in this order. `famI_of_open` proves `FamI` from the
 letters `P`, `A`, `B`, `C`, `PC`, `AC`, `BC`; the other four are proved (`f3i_oneLetters`). That the
 list of letters is complete is part of the proof (`FamEq.of_data`).
+
+`famI` is `FamI` for `W.i = iVals`; all eleven letters are proved.
 -/
 
 public section
 
-open QED.ThreeLoopE
+open QED.ThreeLoopE J2aFix OneFix OneBlock
 
 namespace QED.ChainProof.SetECrossMaj
 
@@ -62,5 +70,41 @@ theorem famI_of_open {W : LetterVals} {P A B C PC AC BC : List LVal}
       exact ⟨hP, hA, hB, h4, h5, hC, hPC, hAC, hBC, h10, h11, by simp⟩)
   rw [FamI, hW]
   simpa using h
+
+/-- The value of the letter `A`. -/
+noncomputable def F3i.valA : List LVal :=
+  [.two (fun d => 128 * (d - 2) ^ 2 * (d - 1) / d) (cx expSh) (massC [(1, 0), (1, 1)] F3i.AG0)]
+
+/-- The value of the letter `B`. -/
+noncomputable def F3i.valB : List LVal :=
+  [.two (fun d => 128 * (d - 2) ^ 2 * (d - 1) / d) (cx expSh) (massC [(1, 0), (1, 1)] F3i.BG0)]
+
+/-- The value of the letter `C`. -/
+noncomputable def F3i.valC : List LVal :=
+  [.two (fun d => 128 * (d - 1) * (d - 2)) (cx eikFix) (cx₂ GaussLetter.crossFix)]
+
+/-- The value of the letter `AC`. -/
+noncomputable def F3i.valAC : List LVal :=
+  [.three (fun d => -128 * (d - 1) * (d - 2) ^ 2 / d) (cx eikFix) (cx fFix) (cx expSh)]
+
+/-- The value of the letter `BC`. -/
+noncomputable def F3i.valBC : List LVal :=
+  [.three (fun d => -128 * (d - 1) * (d - 2) ^ 2 / d) (cx eikFix) (cx expSh) (cx fFix)]
+
+/-- The values of the letters of f3i. -/
+noncomputable def iVals : List LVal :=
+  F3i.valP ++ F3i.valA ++ F3i.valB ++ F3i.valPA ++ F3i.valPA ++ F3i.valC ++ F3i.valAC ++ F3i.valBC
+
+/-- **The family f3i.** -/
+theorem famI {W : LetterVals} (hW : W.i = iVals) : FamI W := by
+  have w : (fun _ : ℂ => ((1 / 2 : ℝ) : ℂ)) = fun _ => 1 / 2 := by
+    funext _
+    norm_num
+  have hA := F3i.letter_A
+  have hB := F3i.letter_B
+  rw [w] at hA hB
+  exact famI_of_open F3i.letter_P hA hB F3i.letter_C F3i.letter_PC F3i.letter_AC F3i.letter_BC
+    (by simp only [hW, iVals, F3i.valA, F3i.valB, F3i.valC, F3i.valAC, F3i.valBC,
+      List.append_nil])
 
 end QED.ChainProof.SetECrossMaj
