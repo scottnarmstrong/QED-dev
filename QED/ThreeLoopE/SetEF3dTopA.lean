@@ -780,7 +780,10 @@ def dTopAL25 : DomPoly :=
 
 /-- The packed leading part along `A` (2059 monomials). -/
 def dTopAL : DomPoly :=
-  dTopAL0 ++ (dTopAL1 ++ (dTopAL2 ++ (dTopAL3 ++ (dTopAL4 ++ (dTopAL5 ++ (dTopAL6 ++ (dTopAL7 ++ (dTopAL8 ++ (dTopAL9 ++ (dTopAL10 ++ (dTopAL11 ++ (dTopAL12 ++ (dTopAL13 ++ (dTopAL14 ++ (dTopAL15 ++ (dTopAL16 ++ (dTopAL17 ++ (dTopAL18 ++ (dTopAL19 ++ (dTopAL20 ++ (dTopAL21 ++ (dTopAL22 ++ (dTopAL23 ++ (dTopAL24 ++ (dTopAL25)))))))))))))))))))))))))
+  dTopAL0 ++ (dTopAL1 ++ (dTopAL2 ++ (dTopAL3 ++ (dTopAL4 ++ (dTopAL5 ++ (dTopAL6 ++ (dTopAL7 ++
+    (dTopAL8 ++ (dTopAL9 ++ (dTopAL10 ++ (dTopAL11 ++ (dTopAL12 ++ (dTopAL13 ++ (dTopAL14 ++
+    (dTopAL15 ++ (dTopAL16 ++ (dTopAL17 ++ (dTopAL18 ++ (dTopAL19 ++ (dTopAL20 ++ (dTopAL21 ++
+    (dTopAL22 ++ (dTopAL23 ++ (dTopAL24 ++ (dTopAL25)))))))))))))))))))))))))
 
 theorem chkTopA : eTop dLine dExt dLiftSign dNuL dLabels ![0, 0, 1] 6
     [(7, 0), (0, 0), (3, 0), (4, 0), (1, 0), (5, 2), (6, 2), (8, 2), (2, 2)]

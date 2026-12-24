@@ -114,8 +114,8 @@ theorem aeval_compL_eFor (L : List ((Fin 10 → ℕ) × ℕ)) (v : ℕ → ℝ) 
     simp [topP, this]
   | t :: q => by
     have h1 : eFor ((t.2 : ERing) * eMono t.1) = monomial (eExpF t.1) t.2 := by
-      rw [map_mul, map_intCast, eFor_eMono, ← map_intCast (C : ℤ →+* _), MvPolynomial.C_mul_monomial, mul_one,
-        Int.cast_id]
+      rw [map_mul, map_intCast, eFor_eMono, ← map_intCast (C : ℤ →+* _),
+        MvPolynomial.C_mul_monomial, mul_one, Int.cast_id]
     have h2 : compL L (monomial (eExpF t.1) t.2) =
         bif inTop L t.1 then monomial (eExpF t.1) t.2 else 0 := by
       classical
@@ -156,7 +156,8 @@ theorem aeval_compL {P : MvPolynomial (Fin 10) ℤ} {q : DomPoly} {ω : Fin 3 �
     {v : ℕ → ℝ} (hv : ∀ x ∈ ks, v x = 0) :
     aeval (fun x : Fin 10 => (v x : ℂ)) (compL L P) = ((topP L q).eval v : ℂ) := by
   have e : P = (P - eFor (eVal q)) + eFor (eVal q) := by ring
-  rw [e, compL_add, map_add, aeval_compL_eFor, add_eq_right, MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']
+  rw [e, compL_add, map_add, aeval_compL_eFor, add_eq_right, MvPolynomial.aeval_def,
+    MvPolynomial.eval₂_eq']
   refine Finset.sum_eq_zero fun m hm => ?_
   rw [MvPolynomial.mem_support_iff, coeff_compL] at hm
   split_ifs at hm with h1
