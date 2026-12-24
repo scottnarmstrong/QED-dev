@@ -106,4 +106,82 @@ theorem trm1 (hd : 0 < d) (ha : 0 < a) (hb : 0 < b) :
       ring
     · simp [Y2b.data, Data.p, ev, evM, ThmR.ext, add_comm]
 
+/-- **The ultraviolet subtraction of photon `0`**: the mass factor of photon `0` and a sharp factor of
+photon `1`. -/
+theorem trm2 (hd : 2 < d) (ha : 0 < a) (hb : 0 < b) :
+    IntegrableOn (fun y => trm 2 d ![a, b, y 0, y 1]) (orth (Fin 2)) ∧
+      ∫ y in orth (Fin 2), trm 2 d ![a, b, y 0, y 1] =
+        (-(4 * (d - 2) / d) * m1Fix d a * (b ^ (1 - d / 2) * exp (-b)) : ℝ) := by
+  have h0 : 0 < d := by linarith
+  obtain ⟨i1, e1⟩ := integral_sharp hd hb (-1) 1
+  have h := integral_prod ((tame_nNum d ha).integrableOn h0 ha)
+    (i1.const_mul (-(d ^ 2 - 4) * exp (-b)))
+    (F := fun y => trm 2 d ![a, b, y 0, y 1]) fun y hy => ?_
+  · refine ⟨h.1, h.2.trans (congrArg _ ?_)⟩
+    rw [integral_nNum h0 ha, integral_const_mul, e1]
+    have : d - 2 ≠ 0 := by linarith
+    have : d + 2 ≠ 0 := by linarith
+    field_simp
+    ring
+  · have hy := mem_orth.1 hy
+    rw [trm_split (N := -(d ^ 2 - 4) * ((b + y 1)⁻¹ * (-1 + 1 * (y 1 / (b + y 1)))) *
+      nNum d (a + y 0)⁻¹ (y 0 / (a + y 0))) (E := y 0 ^ 2 / (a + y 0) + b)
+      ha hb (hy 0) (hy 1) rfl ?_ ?_]
+    · rw [neg_add, exp_add, oneW]
+      congr 1; ring
+    · simp [Y2b.data, Data.evA, Data.at, Data.p, ev, evM, evC, ThmR.ext, nNum]
+      ring
+    · simp [Y2b.data, Data.p, ev, evM, ThmR.ext, add_comm]
+
+/-- **The product of the ultraviolet subtraction of photon `0` and the mass subtraction.** -/
+theorem trm4 (hd : 2 < d) (ha : 0 < a) (hb : 0 < b) :
+    IntegrableOn (fun y => trm 4 d ![a, b, y 0, y 1]) (orth (Fin 2)) ∧
+      ∫ y in orth (Fin 2), trm 4 d ![a, b, y 0, y 1] =
+        (-(4 * d / (d - 2)) * (a ^ (1 - d / 2) * exp (-a)) * m1Fix d b : ℝ) := by
+  have h0 : 0 < d := by linarith
+  obtain ⟨i1, e1⟩ := integral_sharp hd ha 1 0
+  have h := integral_prod (i1.const_mul (d ^ 2 * exp (-a)))
+    ((tame_nNum d hb).integrableOn h0 hb)
+    (F := fun y => trm 4 d ![a, b, y 0, y 1]) fun y hy => ?_
+  · refine ⟨h.1, h.2.trans (congrArg _ ?_)⟩
+    rw [integral_nNum h0 hb, integral_const_mul, e1]
+    have : d - 2 ≠ 0 := by linarith
+    field_simp
+    ring
+  · have hy := mem_orth.1 hy
+    rw [trm_split (N := d ^ 2 * ((a + y 0)⁻¹ * (1 + 0 * (y 0 / (a + y 0)))) *
+      nNum d (b + y 1)⁻¹ (y 1 / (b + y 1))) (E := a + y 1 ^ 2 / (b + y 1))
+      ha hb (hy 0) (hy 1) rfl ?_ ?_]
+    · rw [neg_add, exp_add, oneW]
+      congr 1; ring
+    · simp [Y2b.data, Data.evA, Data.at, Data.p, ev, evM, evC, ThmR.ext, nNum]
+      ring
+    · simp [Y2b.data, Data.p, ev, evM, ThmR.ext, add_comm]
+
+/-- **The product of the two ultraviolet subtractions.** -/
+theorem trm5 (hd : 2 < d) (ha : 0 < a) (hb : 0 < b) :
+    IntegrableOn (fun y => trm 5 d ![a, b, y 0, y 1]) (orth (Fin 2)) ∧
+      ∫ y in orth (Fin 2), trm 5 d ![a, b, y 0, y 1] =
+        (64 * (d - 1) / d ^ 2 * (a ^ (1 - d / 2) * exp (-a)) * (b ^ (1 - d / 2) * exp (-b)) : ℝ) := by
+  have h0 : 0 < d := by linarith
+  obtain ⟨i1, e1⟩ := integral_sharp hd ha 4 (d ^ 2 - 4)
+  obtain ⟨i2, e2⟩ := integral_sharp hd hb (-1) 1
+  have h := integral_prod (i1.const_mul (-(d ^ 2 - 4) * exp (-a))) (i2.const_mul (exp (-b)))
+    (F := fun y => trm 5 d ![a, b, y 0, y 1]) fun y hy => ?_
+  · refine ⟨h.1, h.2.trans (congrArg _ ?_)⟩
+    rw [integral_const_mul, integral_const_mul, e1, e2]
+    have : d - 2 ≠ 0 := by linarith
+    have : d + 2 ≠ 0 := by linarith
+    field_simp
+    ring
+  · have hy := mem_orth.1 hy
+    rw [trm_split (N := -(d ^ 2 - 4) * ((a + y 0)⁻¹ * (4 + (d ^ 2 - 4) * (y 0 / (a + y 0)))) *
+      ((b + y 1)⁻¹ * (-1 + 1 * (y 1 / (b + y 1))))) (E := a + b)
+      ha hb (hy 0) (hy 1) rfl ?_ ?_]
+    · rw [neg_add, exp_add]
+      congr 1; ring
+    · simp [Y2b.data, Data.evA, Data.at, Data.p, ev, evM, evC, ThmR.ext]
+      ring
+    · simp [Y2b.data, Data.p, ev, evM, ThmR.ext, add_comm]
+
 end QED.ThreeLoopE.Y2bFix
