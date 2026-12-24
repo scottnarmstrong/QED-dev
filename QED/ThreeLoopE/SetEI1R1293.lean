@@ -104,8 +104,8 @@ theorem r1293_fib (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k)
       simpa [r1293Z, hy] using hyZ
     simp only [r1293Tab, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true,
       and_true]
-    and_intros <;> simp only [SlGap, List.map_nil, List.sum_nil
-      ] <;> sl_unfold [r1293Rat, r1293Root]
+    and_intros <;> simp only [SlGap, List.map_nil, List.sum_nil] <;>
+      sl_unfold [r1293Rat, r1293Root]
   · simp only [r1293Tab, List.length_cons, List.length_nil] at hi
     interval_cases i <;> sl_unfold [r1293Tab, r1293Lim] <;> positivity
   · simp only [r1293Tab, List.length_cons, List.length_nil] at hi
