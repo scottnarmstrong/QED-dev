@@ -1,6 +1,6 @@
 # Scheme comparison for set (e): the large-Λ part
 
-Packet `scheme`, stage 1. **Draft 5, 2026-12-24**: draft 4 with the repairs asked for by `plans/softaudit/AUDIT.md` (section 6b, answers in section 10). No Lean here. Not refereed.
+Packet `scheme`, stage 1. **Draft 5, 2026-12-24**: draft 4 with the repairs asked for by `plans/softaudit/AUDIT.md` (section 6b, answers in section 10), and with the **engine warning** in section 5: some margin rows are void. No Lean here. Not refereed.
 The infrared step and the deduction of `hresM` and `hresD` belong to packet `schemeB`. **(HE₆), `hresM` and `hresD` are open.**
 
 Marks: **[P]** proved on paper here; **[X]** computed exactly (computer algebra); **[N]** numerical;
@@ -271,40 +271,74 @@ A complete a₂ or a₃ at finite (λ, Λ) was not computed.
 
 Mass rows. *none*: the family has no one-loop self-energy block. *sharp*: mass part subtracted at the sharp point like the k̸ part (Q♯).
 *M*: the study's lifted on-shell row. **The true mass insertion was not tested in any run.** Two-loop self-energy blocks (P of f3i, f3j) always have the sharp mass.
-"Bound" is the largest ray entry enumerated. All runs in the table are complete.
+"Bound" is the largest ray entry enumerated. All runs in the table ran to the end of their list of vectors.
 
-| family | forest | λ | d | mass row | vectors | bound | min margin |
-|---|---|---|---|---|---|---|---|
-| f3a | UV | > 0 | 4 | none | 108 | 1 | 1 |
-| f3a | all letters (UV only) | 0 | 4 | none | 126 | 1 | 1 |
-| f3b (f3e mirror) | UV | > 0 | 4 | sharp | 114 | 2 | 1 |
-| f3b | all letters | 0 | 4 | M | 1543 | 2 | 1 |
-| f3c | UV | > 0 | 4 | none | 82 | 2 | 1 |
-| f3c | all letters (UV only) | 0 | 4 | none | 109 | 3 | 1 |
-| f3d (f3f mirror) | UV | > 0 | 4 | none | 143 | 2 | 1 |
-| f3d | all letters (UV only) | 0 | 4 | none | 90 | 1 | 1 |
-| f3g | UV | > 0 | 4 | sharp | 107 | 2 | 1 |
-| f3g | all letters | 0 | 4 | M | 1286 | 2 | 1 |
-| f3h | UV | > 0 | 4 | sharp | 60 | 4 | 1 |
-| f3h | all letters | 0 | – | – | not run | – | C₂ must be recomputed first |
-| f3i | UV | > 0 | 4 | none | 116 | 2 | 1 |
-| f3i | all letters | 0 | 4 | none | 337 | 2 | 1 |
-| f3j | UV | > 0 | 4 | sharp | 58 | 4 | 1 |
-| f3j | UV | > 0 | random mod p | sharp | 55 | 3 | 1 |
-| f3j | all letters | 0 | 4 | M | 679 | 3 | 1 |
-| f2a: F₂; F₂ + mass insertion; self-energy | UV | > 0 | 4 | none | 60; 60; 60 | 4 | 1 |
-| f2a: F₁ | UV | > 0 | 4 | none | 58 | 3 | 1 |
-| f2b: F₂; F₂ + mass insertion | UV | > 0 | 4 | sharp | 27; 27 | 4 | 1 |
-| f2b: F₁; self-energy | UV | > 0 | 4 | sharp | 26; 26 | 3 | 1 |
+**WARNING: some rows do not count.** The laptop session found that the study's engine (`eng3` with `forest.py`), on which `sharp_margins.py` is built, can silently drop series terms when the soft terms or the self-energy prefactor have
+negative order. So the λ = 0 rows of f3b, f3g, f3i, f3j (and f3e as mirror of f3b) are **void**: they are kept as a record and are no evidence. By the same report f3a, f3c, f3d, f3f, f3h are not affected.
+The λ > 0 rows have no soft terms and, being run with `FULLM=1`, no on-shell self-energy prefactor, so neither trigger occurs in them [read from the code, not rerun].
+
+| family | forest | λ | d | mass row | vectors | bound | min margin | counts? |
+|---|---|---|---|---|---|---|---|---|
+| f3a | UV | > 0 | 4 | none | 108 | 1 | 1 | yes, no trigger |
+| f3a | all letters (UV only) | 0 | 4 | none | 126 | 1 | 1 | yes |
+| f3b (f3e mirror) | UV | > 0 | 4 | sharp | 114 | 2 | 1 | yes, no trigger |
+| f3b | all letters | 0 | 4 | M | 1543 | 2 | 1 | **NO (engine)** |
+| f3c | UV | > 0 | 4 | none | 82 | 2 | 1 | yes, no trigger |
+| f3c | all letters (UV only) | 0 | 4 | none | 109 | 3 | 1 | yes |
+| f3d (f3f mirror) | UV | > 0 | 4 | none | 143 | 2 | 1 | yes, no trigger |
+| f3d | all letters (UV only) | 0 | 4 | none | 90 | 1 | 1 | yes |
+| f3g | UV | > 0 | 4 | sharp | 107 | 2 | 1 | yes, no trigger |
+| f3g | all letters | 0 | 4 | M | 1286 | 2 | 1 | **NO (engine)** |
+| f3h | UV | > 0 | 4 | sharp | 60 | 4 | 1 | yes, no trigger |
+| f3h | all letters | 0 | – | – | not run | – | C₂ must be recomputed first | – |
+| f3i | UV | > 0 | 4 | none | 116 | 2 | 1 | yes, no trigger |
+| f3i | all letters | 0 | 4 | none | 337 | 2 | 1 | **NO (engine)** |
+| f3j | UV | > 0 | 4 | sharp | 58 | 4 | 1 | yes, no trigger |
+| f3j | UV | > 0 | random mod p | sharp | 55 | 3 | 1 | yes, no trigger |
+| f3j | all letters | 0 | 4 | M | 679 | 3 | 1 | **NO (engine)** |
+| f2a: F₂; F₂ + mass insertion; self-energy | UV | > 0 | 4 | none | 60; 60; 60 | 4 | 1 | yes, no trigger |
+| f2a: F₁ | UV | > 0 | 4 | none | 58 | 3 | 1 | yes, no trigger |
+| f2b: F₂; F₂ + mass insertion | UV | > 0 | 4 | sharp | 27; 27 | 4 | 1 | yes, no trigger |
+| f2b: F₁; self-energy | UV | > 0 | 4 | sharp | 26; 26 | 3 | 1 | yes, no trigger |
 
 | control | result |
 |---|---|
 | f3h, UV, λ > 0, sharp mass, **B terms left out**, bound 2 | margin 0 on 1 of 35 vectors: **fails, as it should** |
-| f3j, all letters, λ = 0, row M, **D terms left out**, bound 2 | **inconclusive**: 102 of the 104 vectors of one third done, no failure; the rest not run |
-| f3j with the study's damping e^{−Φ}, row M, λ = 0, bound 2 | margin 1, but only 121 of 157 vectors done |
+| f3j, all letters, λ = 0, row M, **D terms left out**, bound 2 | **does not count (engine)**; it was inconclusive anyway: 102 of the 104 vectors of one third done, no failure |
+| f3j with the study's damping e^{−Φ}, row M, λ = 0, bound 2 | **does not count (engine)**; margin 1 on 121 of 157 vectors |
 
-So the λ = 0 rows have no failing control yet. f3e and f3f were not run; they rest on the mirror symmetry. At random d the engine keeps the power U⁻² of d = 4.
-Margins on rays are not a majorant. For the study's damping, `SETE-MARGINS-D.md` section 4 now has complete scans at random d for all ten families, minimum margin 1, with controls that fail. **Further scans (f3h with soft terms, the true mass insertion) are on hold by instruction.**
+The f3h control stands. The λ = 0 rows that count (f3a, f3c, f3d) have no failing control in this table. f3e and f3f were not run; they rest on the mirror symmetry. At random d the engine keeps the power U⁻² of d = 4.
+Margins on rays are not a majorant.
+
+**`SETE-MARGINS-D.md` section 4** (study's damping, random d) lists scans with minimum margin 1 for all ten families. **Only those of f3a, f3c, f3d, f3f, f3h stand.** Those of f3b, f3e, f3g, f3i, f3j contain soft terms and used the same engine, so they do not count,
+nor do their controls. An earlier draft of this file called the scans complete for all ten families; that is withdrawn.
+
+**New interim result of the laptop session [S]: reported to us, not checked by us.** Setting: sharp damping, true insertion, undamped soft letters, exact powers of U, λ = 0, three values of d.
+
+| families | reported |
+|---|---|
+| f3a, f3c, f3d, f3f, f3h, f3i, f3j | margin 1, complete scans |
+| f3g, f3b | partial, at one d only |
+| f3e | not done |
+
+- *Agreement with (D2).* They also find that the leading part in T_A must carry e^{−a_A}; without it the margin is 0. (D2) has this factor on the leading part.
+- *Limit.* **Margins do not see the insertion coefficient.** So this supports the powers and the exponentials of (D2), but not the value c = (d−2)²/(4(d−1)) nor the choice of Ins against row M. Those rest on the algebra of section 6a and on the two-loop values.
+
+**What else in this file rests on that engine** (imports traced; nothing rerun)
+
+| statement | uses `forest.py` / `eng3`? | consequence |
+|---|---|---|
+| λ = 0 rows of f3b, f3g, f3i, f3j and the two f3j controls | yes, with soft terms | void |
+| other margin rows, f3h control | yes, without the triggers | stand |
+| section 6: margins of row M "carry over" to the insertion | rested on the void rows | replaced by the interim result [S] |
+| section 6: the study's margin 1 for j₂ and y₂ [S] | study's two-loop scans load `forest.py` | not relied on until rechecked |
+| section 3a: factorization and block integrals of f3a, f3c, f3d; κ_P, E_f3c (`vertex_faces.py`, `kappa_f3c.py`) | yes, for leading UV coefficients only; no soft term, no self-energy block | stand: unaffected families; integrals match an own momentum-space computation, and κ_P the audit's separate code |
+| section 3a: class counts and the bound on Φ (`integrability_check.py`) | imports the block lists only | stand |
+| section 6a: one-soft faces at d = 7, 9, 11 (`SETE-MARGINS-D.md` section 3) [S] | not known to us, the scripts are not published | not used in any proof here |
+| **two-loop values** (`two_loop_exact.py`, `damped_exact.py`, `two_loop_sharp.py`), y₂, V♯ and W♯, Theorem A check | **no** | stand |
+| n♯, g♯, b, E_f3j (`e_f3j.py`) | no | stand |
+
+The two-loop residuals **−9, −10, −15**, and **−127/3** for the study's damping, are now also reproduced independently [S, reported by the coordinator].
 
 ## 6. What Theorem A does not give: the joint limit
 
@@ -324,8 +358,8 @@ with J, j the subtracted integrals and y₂ as above. Suppose each is **∫R_u g
   f_d = 2 + (d²−4)x/2. Put `Ins := M/2 + (d−2)²/(4(d−1)) · G`, with G the density of the reduced graph. For λ > 0 its integral is F′ (at two loops), and Ins has the powers of the parent lift.
   The plain mass derivative is **not** admissible: at λ = 0 its x-integrand is identically 0, while its value tends to 4. Ins gives 10/3 + 2/3 = 4 directly at λ = 0.
   F′ in the formula above always means ∫Ins.
-- So row M and the insertion differ by a density times the reduced graph, with coefficient (d−2)²/(4(d−1)), and the margins above should carry over [argued, not tested]. With the old shape 3x − 2 this is false at d ≠ 4.
-- This form needs, beyond the family packets, majorants for j₂ and y₂. The study reports margin 1 for its versions [S].
+- So row M and the insertion differ by a density times the reduced graph, with coefficient (d−2)²/(4(d−1)), and this does not change the powers. For the insertion itself the only margin evidence is the interim result of section 5 [S]; margins do not see the coefficient. With the old shape 3x − 2 this is false at d ≠ 4.
+- This form needs, beyond the family packets, majorants for j₂ and y₂. The study reports margin 1 for its versions [S], but with the engine of the warning in section 5, so this does not count until rechecked.
 
 **Remark on `hresD` [P].** Given `hDR`, `hasm`, `hM`, `hN` and `hN0`, `hresD` holds automatically with
 c = a1SixSetE − Σ fin f, since Σ rd = Σ dr − Σ(dr − rd). So the content of the comparison is that `hresM` holds with this same c. This does
@@ -370,7 +404,7 @@ This is the function `options` of `sharp_margins.py`, with 'M' the on-shell choi
 
 **(D6) Soft letters.** Undamped, as in the family packets. They act on G as on the family. E.g. T_C of f3j is (1/2)(2z − z² + d/(2T)) times the coefficient of z¹T⁰, with e^{−F/U} on {0,3}.
 
-*What `sharp_margins.py` implements.* Its 'M' row has weight M/2 and its 'N' row is N s_d. That is **row M, not (D2)**. For (D2) replace M/2 by Ins, and N s_d by N s_d − c G f_d. Line 66 has the old shape 3z − 2, which is right only at d = 4.
+*What `sharp_margins.py` implements.* Its 'M' row has weight M/2 and its 'N' row is N s_d. That is **row M, not (D2)**. See also the engine warning in section 5. For (D2) replace M/2 by Ins, and N s_d by N s_d − c G f_d. Line 66 has the old shape 3z − 2, which is right only at d = 4.
 
 Use these with the sharp damping in every UV block. Write K_f for the resulting UV-subtracted family f (no soft letters), and I_f for the interior integral. By definition J₃ is the x³ coefficient of K₂/S.
 
@@ -400,7 +434,7 @@ the f3i, f3j and two-soft groups. The result is conditional on:
 - The integration by parts in the hard loop momenta (Lemma H there) is argued, not proved.
 
 Even with E = 0, the defect of the campaign is Σ_f E_f as long as the pilots keep their damping (section 6b).
-- The bare one-soft faces of f3h C₂, f3b E, f3e E are now known at d = 7, 9, 11 (`SETE-MARGINS-D.md` section 3). That does not close the identity: the values use row M, and the nested terms are not covered.
+- The bare one-soft faces of f3h C₂, f3b E, f3e E are now known at d = 7, 9, 11 (`SETE-MARGINS-D.md` section 3; engine not known to us, see section 5). That does not close the identity: the values use row M, and the nested terms are not covered.
 
 ## 6b. What the pilots' damping costs
 
@@ -493,10 +527,11 @@ This does not use (HE₆). **No such G is proved for E_f3c or E_f3j.** Until the
 3. The step from bare d < 4 integrals to the merged density uses continuation label by label; the merged density is what (UV_λ) bounds.
 4. Not proved here: that a₃(4, λ, Λ) is the model sum of `SetEAssemblyLimit.lean` (up to the factor 64), and that massless DR is `setECombination`.
    These belong to `FamilyFixedLink` and `hasm`.
-5. The joint limit and λ → 0 are open here. The soft-sum identity E = 0 is an input from `plans/schemeB/SOFT.md`: conditional on (H1)–(H4), step P-d3 only argued, not yet audited (section 6a).
+5. Ray margins with soft terms: our rows for f3b, f3e, f3g, f3i, f3j are void (section 5). The laptop's new scans are interim and unchecked; f3b and f3g are partial, f3e is missing.
+6. The joint limit and λ → 0 are open here. The soft-sum identity E = 0 is an input from `plans/schemeB/SOFT.md`: conditional on (H1)–(H4), step P-d3 only argued, not yet audited (section 6a).
    The bounds for E_f3c and E_f3j that make their values scheme-independent are not proved (section 6b).
-6. The closed forms and V₂ = W₂ use the study's trace builder (`heavy2.py`) for the integrands. The Gamma-function reduction is new code.
-7. y₂ in DR uses the closed form of m₂ from the study.
+7. The closed forms and V₂ = W₂ use the study's trace builder (`heavy2.py`) for the integrands. The Gamma-function reduction is new code.
+8. y₂ in DR uses the closed form of m₂ from the study.
 
 **Where section 9c needs correction.** (a) It gives no bound uniform in λ, so it yields the iterated limit and not the joint one.
 (b) "Equal up to O(1/Λ)" is safe for a₃ and for the subtracted functions; for bare functions the error is multiplied by divergent constants.
