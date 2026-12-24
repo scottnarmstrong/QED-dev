@@ -1,0 +1,13 @@
+f3j d 4 {'A': ('UV', (2, 5)), 'P': ('UV', (1, 2, 4, 5)), 'C': ('IR', (0, 3)), 'D': ('IR', (0, 1, 3, 4))}
+  C     order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  PC    order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  AC    order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  PAC   order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  D     order 0 soft lines [0, 1, 3, 4]  K1 (R_S free of soft parameters): True   control (hard line 2 changed -> differs): True
+  AD    order 0 soft lines [0, 1, 3, 4]  K1 (R_S free of soft parameters): True   control (hard line 2 changed -> differs): True
+  CD    order 0 soft lines [0, 1, 3, 4]  K1 (R_S free of soft parameters): True   control (hard line 2 changed -> differs): True
+  ACD   order 0 soft lines [0, 1, 3, 4]  K1 (R_S free of soft parameters): True   control (hard line 2 changed -> differs): True
+  K3: R_CD = R_C : False
+  K3: R_ACD = R_AC : False
+  K3: R_CD = R_D : True
+  K3: R_ACD = R_AD : True

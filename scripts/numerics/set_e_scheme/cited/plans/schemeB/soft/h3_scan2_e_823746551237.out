@@ -1,0 +1,17 @@
+f3e d 823746551237 {'A': ('UV', (2, 5, 6)), 'B': ('UV', (1, 4)), 'P': ('UV', (0, 1, 3, 4, 5)), 'D': ('IR', (0, 2, 3, 5, 6)), 'E': ('IR', (0, 3))}
+  D     order 0 soft lines [0, 2, 3, 5, 6]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  AD    leading coefficient zero
+  BD    order 0 soft lines [0, 2, 3, 5, 6]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  ABD   leading coefficient zero
+  E     order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  AE    order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  BE    order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  ABE   order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  DE    order 0 soft lines [0, 2, 3, 5, 6]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  ADE   leading coefficient zero
+  BDE   order 0 soft lines [0, 2, 3, 5, 6]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  ABDE  leading coefficient zero
+  K3: R_DE = R_D : True
+  K3: R_BDE = R_BD : True
+  K3: R_DE = R_E : False
+  K3: R_BDE = R_BE : False

@@ -1,0 +1,3 @@
+d 4  D-lead not of label form, terms per mode: {('K', 'F'): 0, ('K', 'S'): 0}  insertion part not of label form: {('K', 'F'): 0, ('K', 'S'): 0}
+   G nonzero modes ['F', 'S']  H nonzero modes ['F', 'S']
+   T_A(D) - T_C T_A(D) = {}    control T_D - T_C T_D nonzero modes: [('K', 'F'), ('K', 'S'), ('F', 'F'), ('F', 'S')]

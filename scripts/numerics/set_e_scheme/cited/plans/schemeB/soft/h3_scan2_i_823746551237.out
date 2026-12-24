@@ -1,0 +1,7 @@
+f3i d 823746551237 {'A': ('UV', (2, 5, 6)), 'B': ('UV', (1, 4, 5)), 'P': ('UV', (1, 2, 4, 5, 6)), 'C': ('IR', (0, 3))}
+  C     order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  PC    order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  AC    order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  BC    order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  PAC   order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True
+  PBC   order 0 soft lines [0, 3]  K1 (R_S free of soft parameters): True   control (hard line 1 changed -> differs): True

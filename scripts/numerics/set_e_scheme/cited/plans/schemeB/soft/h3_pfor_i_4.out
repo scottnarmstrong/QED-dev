@@ -1,0 +1,12 @@
+f3i d 4 P = [1, 2, 4, 5, 6] UV terms with P: ['P', 'PA', 'PB']
+  photon 1 soft, electrons (4,)                bare None   terms with P: {'P': 2, 'PA': 2, 'PB': None}
+  photon 1 soft, electrons (5, 6)              bare 0   terms with P: {'P': None, 'PA': None, 'PB': None}
+  photon 2 soft, electrons (6,)                bare None   terms with P: {'P': 2, 'PA': None, 'PB': 2}
+  photon 2 soft, electrons (4, 5)              bare 0   terms with P: {'P': None, 'PA': None, 'PB': None}
+  photons (0, 1) soft, electrons (3, 4)        bare 1   terms with P: {'P': 2, 'PA': 2, 'PB': None}
+  photons (0, 2) soft, electrons (3, 6)        bare 1   terms with P: {'P': 2, 'PA': None, 'PB': 2}
+  photons (1, 2) soft, electrons (3, 4, 5)     bare 0   terms with P: {'P': None, 'PA': None, 'PB': None}
+  photons (1, 2) soft, electrons (3, 4, 6)     bare 0   terms with P: {'P': None, 'PA': None, 'PB': None}
+  photons (1, 2) soft, electrons (3, 5, 6)     bare 0   terms with P: {'P': None, 'PA': None, 'PB': None}
+  smallest order of a term with P on these rays: 2 -> no soft letter needed (all > 0)
+  rays tested 59 (printed: rays where a P-term has order <= 2 or the bare density order <= 0; None = no term up to the cut, order > 2)
