@@ -19,7 +19,7 @@ numerators of `f3h` are not included here.
 
 @[expose] public section
 
-open QED.DimReg.Sector QED.DimReg.F3cJet
+open QED.Algebra.IBPCert QED.DimReg QED.DimReg.Sector QED.DimReg.F3cJet
 open QED.DimReg.TwoLoopSESector (Irr)
 
 namespace QED.ThreeLoopE
