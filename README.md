@@ -69,7 +69,7 @@ become precise; changes to their scope must be recorded.
 | Higher loops toward five-loop QED | 0/4 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 5671. **Total lines of Lean code:** 1,572,282.
+**Tracked Lean source files:** 5747. **Total lines of Lean code:** 1,586,088.
 <!-- HQ:progress:end -->
 
 ### Three-loop effort meter
@@ -95,10 +95,10 @@ worker-sessions spent and a range for what is left, and
 
 Open items (remaining range, part, item):
 
-- 21–55 (Set (e)): masters: all proved except the value of I1 (stages 1, 2 and the first terms of the t integration are proved); the link of I1 and I4 to the family values is proved
-- 1–5 (Set (e)): analytic layer: data, bridges and sharp densities of all ten families, and the bounds of f3a, f3c, f3d, f3f, f3j are proved; left: the bounds of f3b (f3e), f3g, f3h, f3i; the link of the family integrals to the masters is proved for all ten families
+- 21–55 (Set (e)): masters: all proved except the value of I1, which is derived from eleven statements (two proved, nine open); the link of I1 and I4 to the family values is proved
+- 1–5 (Set (e)): analytic layer: data, bridges, sharp densities and bounds of all ten families are proved, and the link of the family integrals to the masters; left: for f3g, that the data of the bound belong to its density (for f3i proved, to be landed)
 - 2–6 (Set (e)): diagram expressions, projection and counterterms: proved at d = 4; left: the d-dimensional numerators for the scheme comparison
-- 4–16 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (the final theorem is reduced to one uniform bound and explicit inputs; the letters of the three-loop families are not yet proved) and the seal audit
+- 4–16 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (the final theorem is reduced to the value of I1, two properties of the counterterm density, and one identity at fixed photon parameters, which follows from the values of the terms of the families, mostly not yet proved) and the seal audit
 <!-- HQ:threeloop:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters.
