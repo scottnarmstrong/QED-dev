@@ -13,8 +13,8 @@ public import QED.ThreeLoopE.SetEMastersPhysicalRemaining
 
 `isFormFactorPair_vertexSetE_pauli_limit_of_physicalMasters` is
 `isFormFactorPair_vertexSetE_pauli_limit_of_familyLinks` at `QED.ThreeLoopE.setEPhysicalMasters`.
-The seventeen expansions are replaced by the two inputs about these masters that are still open
-(`QED.ThreeLoopE.setEPhysicalMasters_expansions_of_two`).
+The seventeen expansions are replaced by the one input about these masters that is still open
+(`QED.ThreeLoopE.setEPhysicalMasters_expansions_of_I1`).
 -/
 
 public section
@@ -37,8 +37,7 @@ obligations:
 * `hmodel`, `hDR`, `hres`: the regulator limits and residuals of the families, described at
   `SetEFam.tendsto_sum_a1SixSetE_of_families`;
 * `hasm`: the assembly identity, with the physical masters;
-* `h1`: the value at `0` of the finite master `I₁`;
-* `h7`: the derivative at `0` of the dotted companion of `I₇`. -/
+* `h1`: the value at `0` of the finite master `I₁`. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_physicalMasters [l.NeBot]
     (hl : l ≤ 𝓝[≠] (0 : ℂ)) (P₀ : Params) (hfam : ∀ f, FamilyFixedLink P₀ f (a f))
     (hmodel : ∀ f, Tendsto (fun r : ℝ × ℝ => (a f r.1 r.2 : ℂ) - res f (unit r.1 r.2))
@@ -49,7 +48,6 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_physicalMasters [l.NeBot]
     (hasm : ∀ᶠ ε in l, ∑ f, dr f (4 - 2 * ε) =
       N ε * QED.ThreeLoopE.setECombination setEPhysicalMasters ε)
     (h1 : QED.ThreeLoopE.i1PInt 0 = QED.ThreeLoopE.setELaurentI1 0)
-    (h7 : deriv QED.ThreeLoopE.setEI7F 0 = QED.ThreeLoopE.setEI7F1)
     (hN : ContinuousAt N 0) (hN0 : N 0 = 1)
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
     ∃ RM : ℝ, ∀ M₁ M₂ c₁ c₂ : ℝ, P₀.m < M₁ → P₀.m < M₂ → RM < M₁ → RM < M₂ →
@@ -97,7 +95,7 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_physicalMasters [l.NeBot]
                 ‖64 * (Real.pi : ℂ) ^ 6 * F.2 / (P₀.e : ℂ) ^ 6 -
                   (QED.ThreeLoop.a1SixSetE : ℂ)‖ < η :=
   isFormFactorPair_vertexSetE_pauli_limit_of_familyLinks hl P₀ hfam hmodel hDR hres hasm
-    (QED.ThreeLoopE.setEPhysicalMasters_expansions_of_two h1 h7) hN hN0 he hm η hη
+    (QED.ThreeLoopE.setEPhysicalMasters_expansions_of_I1 h1) hN hN0 he hm η hη
 
 end QED.ChainProof.SetEFixed
 

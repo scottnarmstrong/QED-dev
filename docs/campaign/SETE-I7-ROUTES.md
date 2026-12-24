@@ -1,7 +1,7 @@
 # I₇ derivative (packet A7a): routes and stop-rule report
 
-**Update 2026-12-24: session 3 confirms the known route. The fiber identity is derived offline with
-exact constants and equals the Lean lists; its Lean proof is open.**
+**Update: proved in Lean 2026-12-23, `deriv_setEI7F_zero` (`SetEMastersI7FibFinal.lean`), by the route of session 3.
+The notes below are kept as the record of the search.**
 
 Offline notes of the two sessions allowed by D-67 and of a third approved by the author. The target
 `deriv setEI7F 0 = setEI7F1` is open; it is proved conditionally on one fiber identity
