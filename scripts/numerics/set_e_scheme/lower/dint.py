@@ -30,7 +30,7 @@ def gen(key,fn):
     c+='int K=(int)(R/h+.5),W=2*K+1; double T=0; long nb=0;\n#pragma omp parallel for collapse(2) reduction(+:T,nb) schedule(dynamic)\nfor(int i=0;i<W;i++)for(int j=0;j<W;j++)for(int k=0;k<W;k++)'+('for(int l=0;l<W;l++)' if v5 else '{int l=0;')+'{L o[2];dens(1,expl(h*(i-K)),expl(h*(j-K)),expl(h*(k-K)),'+('expl(h*(l-K))' if v5 else '0')+',o); if(!std::isfinite((double)o[0])||fabsl(o[0])<3e-17L*o[1]){nb++;continue;} T+=o[0];}'+('' if v5 else '}')+f'\nprintf("%.8f skipped %ld\\n",T*pow(h,{4 if v5 else 3}),nb);}}\n'
     open(fn+'.cpp','w').write(c.replace('#include <cmath>','#include <cmath>\n#include <math.h>')); subprocess.run(['g++','-O2','-fopenmp','-o',fn,fn+'.cpp'],check=True)
 if __name__=='__main__':
-    S='/tmp/claude-1000/s/882929286318/scratchpad/'; os.makedirs(S,exist_ok=True); env=dict(os.environ,OMP_NUM_THREADS=sys.argv[1])
+    S='./scratch/'; os.makedirs(S,exist_ok=True); env=dict(os.environ,OMP_NUM_THREADS=sys.argv[1])
     for a,b in(('j2','f2b'),('j2','f2a'),('y2','f2b'),('y2','f2a')): gen((a,b),S+a+b)
     for d in sys.argv[2].split(','):
         for f,n in(('j2',8),('y2',4)):
