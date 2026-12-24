@@ -59,6 +59,17 @@ theorem pvCut_atTop (ha : 0 < a) (ε : ℝ) (f : ℝ → ℝ) : pvCut a ε f =�
 /-- Bounded on compact subsets of `(0, ∞)`. -/
 def BddLoc (f : ℝ → ℝ) : Prop := ∀ m M : ℝ, 0 < m → ∃ C, ∀ u ∈ Icc m M, |f u| ≤ C
 
+/-- Local bounds from bounds near every point. -/
+theorem bddLoc_of_nhds {f : ℝ → ℝ} (h : ∀ u > 0, ∃ C, ∀ᶠ x in 𝓝 u, |f x| ≤ C) : BddLoc f := by
+  intro m M hm
+  refine isCompact_Icc.induction_on (p := fun s => ∃ C, ∀ u ∈ s, |f u| ≤ C) ⟨0, by simp⟩
+    (fun s t hst ⟨C, hC⟩ => ⟨C, fun u hu => hC u (hst hu)⟩)
+    (fun s t ⟨C, hC⟩ ⟨D, hD⟩ => ⟨max C D, fun u hu => hu.elim
+      (fun h => (hC u h).trans (le_max_left _ _)) fun h => (hD u h).trans (le_max_right _ _)⟩)
+    fun u hu => ?_
+  obtain ⟨C, hC⟩ := h u (hm.trans_le hu.1)
+  exact ⟨_, nhdsWithin_le_nhds hC, C, fun x hx => hx⟩
+
 /-- Class E from the two ends. -/
 theorem classE_of_ends (hm : Measurable f) (hb : BddLoc f) {η C : ℝ} (hη : 0 < η) {P Q : ℝ[X]}
     (h0 : ∀ᶠ u in 𝓝[>] 0, |f u - P.eval (log u)| ≤ C * u ^ η)
