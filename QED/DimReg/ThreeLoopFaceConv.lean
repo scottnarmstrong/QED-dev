@@ -125,7 +125,7 @@ theorem g7_le_G {x : Fin 9 → ℝ} (hx : ∀ k, 0 ≤ x k) : g7.eval (res7 x) �
 
 theorem g7_pos {x : Fin 7 → ℝ} (hx : x ∈ posOrthant 7) : 0 < g7.eval x := by
   have := F7.pos x hx
-  rwa [show F7.S = S7 from rfl, S7_G] at this
+  rwa [show F7.S.G = S7.G from rfl, S7_G] at this
 
 theorem mem_lpPoly_x7 : ([0, 0, 0, 0, 0, 1, 1, 1, 0], 1) ∈ lpPoly := by
   rw [lpPoly_eq_lit]; decide +kernel
@@ -380,7 +380,7 @@ theorem abs_re_eval_sub_le {N : ℕ} (f : AffForm) {ν ν₀ : Fin N → ℂ} {d
 
 /-- **Positivity of the leaf exponents near the line**: for `re λ` large, every point within
 `ρ` of `(n + λw, d₀ + 2hλ)` (in real parts) has all leaf exponents with positive real part. -/
-theorem eventually_reGt_near {N : ℕ} (F : LineFamily N) (n : Fin N → ℤ) (d₀ : ℂ) (ρ : ℝ) :
+theorem eventually_reGt_near {N : ℕ} (F : LineFamily N) [F.Tree] (n : Fin N → ℤ) (d₀ : ℂ) (ρ : ℝ) :
     ∀ᶠ l in atRe, ∀ (ν : Fin N → ℂ) (e : ℂ),
       (∀ i, |(ν i).re - (lineNu F.w n l i).re| ≤ ρ) → |e.re - (lineD F.h d₀ l).re| ≤ ρ →
       F.S.ReGt (fun _ => ν) (fun _ => e) 0 0 := by
