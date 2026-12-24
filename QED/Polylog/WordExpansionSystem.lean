@@ -97,7 +97,8 @@ theorem WexpMem.of_near (h0 : 0 ∈ M) {k : ℝ → ℝ} (hc : ContinuousOn k (I
 theorem WexpMem.at_zero (h0 : 0 ∈ M) (hf : WexpMem M f) : WexpMem M fun _ Y => f 0 Y := by
   induction hf with
   | @ray k m hm h hh =>
-    refine ((WexpMem.poly_right h0 (.X ^ k) 0 1).mul (WexpMem.of_near h0 (k := fun Y => h (0 + m * Y))
+    refine ((WexpMem.poly_right h0 (.X ^ k) 0 1).mul (WexpMem.of_near h0
+      (k := fun Y => h (0 + m * Y))
       ?_ (hh.near 0 m).choose_spec)).congr fun X Y _ => by simp
     have : Continuous h := WexpFam.cont hh 0 le_rfl
     fun_prop
@@ -114,7 +115,8 @@ theorem WexpMem.at_zero (h0 : 0 ∈ M) (hf : WexpMem M f) : WexpMem M fun _ Y =>
 on the line `X = 0` is a polynomial up to an exponentially small error, is in the class. -/
 theorem WexpMem.of_deriv (h0 : 0 ∈ M) (hX : WexpMem M fX)
     (hdX : ∀ Y, 0 ≤ Y → ∀ X, HasDerivAt (fun X => f X Y) (fX X Y) X) {g : ℝ → ℝ}
-    {q : Polynomial ℝ} (hg : ReparNear g q) (hdY : ∀ Y, 0 ≤ Y → HasDerivAt (fun Y => f 0 Y) (g Y) Y) :
+    {q : Polynomial ℝ} (hg : ReparNear g q)
+    (hdY : ∀ Y, 0 ≤ Y → HasDerivAt (fun Y => f 0 Y) (g Y) Y) :
     WexpMem M f := by
   obtain ⟨G, hG, hG'⟩ := hX.prim h0
   obtain ⟨p, _, hp⟩ := hg.of_hasDerivAt hdY

@@ -202,7 +202,8 @@ theorem repar_right (hd : ∀ s, HasDerivAt σ (σ' s) s) (h0 : ∀ s, 0 ≤ σ'
       rw [mul_zero, zero_add, ← intervalIntegral.integral_const_mul] at this
       rw [← this]
       simp
-    rw [intervalIntegral.integral_sub c1 ((C k * Q.comp (C k * X + C α)).continuous.intervalIntegrable
+    rw [intervalIntegral.integral_sub c1
+      ((C k * Q.comp (C k * X + C α)).continuous.intervalIntegrable
       _ _), c2, c3, intervalIntegral.integral_sub (hl _ _) (hQi _ _),
       ← intervalIntegral.integral_interval_sub_left (hl 0 (σ A)) (hl 0 (σ 0)),
       ← intervalIntegral.integral_interval_sub_left (hQi 0 (k * A + α)) (hQi 0 α)]
