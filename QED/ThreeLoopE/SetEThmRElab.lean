@@ -161,14 +161,15 @@ def mdeg (m : ℕ) : ℕ := dg m 0 + 2 * dg m 3 + dg m 4 + dg m 5 +
   32 * (dg m 1 + dg m 4 + 2 * dg m 6 + dg m 7) + 1024 * (dg m 2 + dg m 5 + dg m 7 + 2 * dg m 8)
 
 /-- Split into parts which are sums of components for `mdeg`; a part has at most `k` terms or one
-component. The Gaussian mean of a part is a part of the Gaussian mean. -/
+component, sorted. The Gaussian mean of a part is a part of the Gaussian mean. -/
 def split (k : ℕ) (p : Pk) : List (List (ℕ × ℤ)) :=
   let l := (p.toList.map fun t => (mdeg t.1, t)).mergeSort fun a b =>
     a.1 < b.1 || a.1 == b.1 && a.2.1 ≤ b.2.1
   let g := (l.splitBy fun a b => a.1 == b.1).map (·.map (·.2))
-  (g.foldr (init := []) fun a s => match s with
+  let g := g.foldr (init := []) fun a s => match s with
     | b :: s => if a.length + b.length ≤ k then (a ++ b) :: s else a :: b :: s
-    | [] => [a])
+    | [] => [a]
+  g.map (·.mergeSort fun a b => a.1 ≤ b.1)
 
 /-! ### Numerators of the terms -/
 
