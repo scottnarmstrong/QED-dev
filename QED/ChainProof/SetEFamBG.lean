@@ -27,6 +27,7 @@ public import QED.ChainProof.SetELetF3bT9
 public import QED.ChainProof.SetELetF3gT6
 public import QED.ChainProof.SetELetF3gT7
 import QED.ThreeLoopE.SetEF3bDataBare
+import QED.ThreeLoopE.SetEF3gDatEq
 
 /-!
 # The families f3b and f3g from their letters
@@ -34,8 +35,8 @@ import QED.ThreeLoopE.SetEF3bDataBare
 * `FamEq.of_dataLetters`: one family from its data, with every term a letter of its own.
 * `famB_of_open`: **conditional** `FamB termB`. Open is the letter `A` (the terms 3, 4, 5).
   The other sixteen terms are proved letters.
-* `famG_of_open`: **conditional** `FamG termG`. Open are the first term of the data (`h0`) and
-  the letter `A` (the terms 3, 4, 5).
+* `famG_of_open`: **conditional** `FamG termG`. Open is the letter `A` (the terms 3, 4, 5).
+  The other six terms are proved letters.
 
 The kernel checks that the numbers of the letters, with the term `0`, are all terms of the data.
 -/
@@ -252,8 +253,6 @@ theorem g_perm (LA LAos LAfw : List LVal) :
 /-- **f3g from its open letters**: `FamG` for every `W` with these values. -/
 theorem famG_of_open {W : LetterVals} {LA LAos LAfw : List LVal}
     (hW : W.g = (gLetters LA LAos LAfw).flatMap Prod.snd)
-    (h0 : ∀ (d : ℂ) (α : Fin 7 → ℝ), (∀ i, 0 < α i) →
-      dterm SetEF3g.R.data 0 d α = 4 * SetEF3g.fgTerm .one d α)
     (hA : LetterEq (q := 4) (dataLetter (fun _ => 1 / 4) SetEF3g.R.data 3) LA)
     (hAos : LetterEq (q := 4) (dataLetter (fun _ => 1 / 4) SetEF3g.R.data 4) LAos)
     (hAfw : LetterEq (q := 4) (dataLetter (fun _ => 1 / 4) SetEF3g.R.data 5) LAfw) :
@@ -262,7 +261,9 @@ theorem famG_of_open {W : LetterVals} {LA LAos LAfw : List LVal}
   refine FamEq.of_dataLetters (c := fun _ => 1 / 8) (v := fun _ => 1 / 4)
     (by norm_num : (1 / 2 : ℂ) ≠ 0) (fun _ => by norm_num) _
     (PhAll.of_pMaj (by norm_num) (by norm_num) SetEF3g.R.data_le) (fun d α h => ?_) (g_perm ..) ?_
-  · linear_combination 1 / 8 * h0 d α h
+  · have := SetEF3g.R.bare_eq d h
+    rw [dterm]
+    linear_combination 1 / 8 * this
   · simp only [gLetters, List.forall_mem_cons]
     exact ⟨const_letter F3g.letter_P, const_letter F3g.letter_Q, hA, hAos, hAfw, F3g.letter_PA,
       F3g.letter_QA, const_letter F3g.letter_D, const_letter F3g.letter_AD,
