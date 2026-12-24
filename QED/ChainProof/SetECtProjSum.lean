@@ -18,8 +18,8 @@ statements of `QED/ChainProof/SetECtProjClass.lean` for the graphs with a `gauge
 
 `PauliValue m X β R v`: the canonical Pauli projections of the `ε → 0⁺` limits of the vertex
 functions `X ε` tend to `e⁻¹ m ^ (4 L) v` at zero transfer, and `v` is the contour value of the real
-integrand `R`. The limit exists and is differentiable at the rest pair by `smoothVertex_*`, and it is
-a covariant family by `covFamily_*`, for all 71 graphs: no hypothesis `IsLim` remains.
+integrand `R`. The limit exists and is differentiable at the rest pair by `smoothVertex_*`, and it
+is a covariant family by `covFamily_*`, for all 71 graphs: no hypothesis `IsLim` remains.
 `pauliValue_twoG`, …, `pauliValue_levelOneF` are the statements for the sums over the classes. The
 hypotheses are positivity of the electron mass, of the photon mass and of `Λ`, and `Shift`.
 -/
@@ -156,7 +156,8 @@ theorem pauliValue_twoG (hmγ : 0 < P.mγ) (hΛ : 0 < P.Λ) (hσ : Shift (ctPara
       (fun ε p' p μ => ∑ j, ∑ v, valE P Φ D (seTwoG s j v) 0 ε p' p μ) (fun _ => σ)
       (fun k => linkTwoK (ctParamsLevel P Φ D 0) (k 0) (k 1) *
         ∑ j, ∑ v, seCtTwoG s j v (ctParamsLevel P Φ D 0).δ₁ (cx (k 0)) (cx (k 1))) v :=
-  PauliValue.congr (PauliValue.exists_sum hσ.hm fun j => PauliValue.exists_sum hσ.hm fun v => PauliValue.of_smooth
+  PauliValue.congr (PauliValue.exists_sum hσ.hm fun j =>
+    PauliValue.exists_sum hσ.hm fun v => PauliValue.of_smooth
     (smoothVertex_seTwoG P Φ D hσ.hm hmγ hΛ s j v) (covFamily_seTwoG P Φ D hσ.hm hmγ hΛ s j v)
     fun _ hA => contourValue_seTwoG hσ s j v hA) fun k => by simp only [Finset.mul_sum]
 
@@ -167,7 +168,8 @@ theorem pauliValue_twoF (hmγ : 0 < P.mγ) (hΛ : 0 < P.Λ) (hσ : Shift (ctPara
       (fun k => linkTwoK (ctParamsLevel P Φ D 0) (k 0) (k 1) *
         ∑ j, ∑ l, seCtTwoF s j l (ctParamsLevel P Φ D 0).δ₂ (ctParamsLevel P Φ D 0).δm
           (cx (k 0)) (cx (k 1))) v :=
-  PauliValue.congr (PauliValue.exists_sum hσ.hm fun j => PauliValue.exists_sum hσ.hm fun l => PauliValue.of_smooth
+  PauliValue.congr (PauliValue.exists_sum hσ.hm fun j =>
+    PauliValue.exists_sum hσ.hm fun l => PauliValue.of_smooth
     (smoothVertex_seTwoF P Φ D hσ.hm hmγ hΛ s j l) (covFamily_seTwoF P Φ D hσ.hm hmγ hΛ s j l)
     fun _ hA => contourValue_seTwoF hσ s j l hA) fun k => by simp only [Finset.mul_sum]
 
@@ -188,7 +190,8 @@ theorem pauliValue_oneGF (hmγ : 0 < P.mγ) (hΛ : 0 < P.Λ) (hσ : Shift (ctPar
       (fun k => linkOneK (ctParamsLevel P Φ D 0) (k 0) *
         ∑ v, ∑ l, seCtOneGF v l (ctParamsLevel P Φ D 0).δ₁ (ctParamsLevel P Φ D 0).δ₂
           (ctParamsLevel P Φ D 0).δm (cx (-k 0))) v :=
-  PauliValue.congr (PauliValue.exists_sum hσ.hm fun v => PauliValue.exists_sum hσ.hm fun l => PauliValue.of_smooth
+  PauliValue.congr (PauliValue.exists_sum hσ.hm fun v =>
+    PauliValue.exists_sum hσ.hm fun l => PauliValue.of_smooth
     (smoothVertex_seOneGF P Φ D hσ.hm hmγ hΛ v l) (covFamily_seOneGF P Φ D hσ.hm hmγ hΛ v l)
     fun _ hA => contourValue_seOneGF hσ v l hA) fun k => by simp only [Finset.mul_sum]
 

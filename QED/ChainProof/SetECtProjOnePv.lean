@@ -20,8 +20,8 @@ at most `6`, with
 `oneP Q c / ∏ D = linkOneK Q k * ∑ₙ c n * seCtTarget1 n (-k)`.
 
 `eq_pvL_one` proves every hypothesis of `ContourValue.eq_pvL` for this list and this polynomial.
-Hence the limits at zero transfer of the canonical Pauli projections of the five one-loop classes are
-`e⁻¹ m⁴ pvL …` (`tendsto_oneFF`, `tendsto_oneGF`, `tendsto_oneGG`, `tendsto_levelOneF`,
+Hence the limits at zero transfer of the canonical Pauli projections of the five one-loop classes
+are `e⁻¹ m⁴ pvL …` (`tendsto_oneFF`, `tendsto_oneGF`, `tendsto_oneGG`, `tendsto_levelOneF`,
 `tendsto_levelOneG`), for positive electron mass, photon mass and `Λ`, without other hypotheses.
 -/
 
