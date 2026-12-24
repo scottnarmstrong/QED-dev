@@ -85,7 +85,8 @@ def convHas (C : List (ℕ × List (ℤ × ℕ))) : Sum → Bool
 /-- All products of a target are in the list. -/
 def convHasT (C : List (ℕ × List (ℤ × ℕ))) : Target → Bool
   | .nil => true
-  | .node _ m s n => bif convHas C m then (bif convHasT C s then convHasT C n else false) else false
+  | .node _ m s n =>
+    bif convHas C m then (bif convHasT C s then convHasT C n else false) else false
 
 /-- Constants in front of the word `v`, times ten; the number of the constant is put in front of
 the word. -/
@@ -255,7 +256,8 @@ theorem conv_eq {A : ℕ → ℝ} (hA : D = digitProd A) {N : ℤ} {m : Sum} {F 
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
   have H := MwordSum.value_eq_of_equal (s := 0) (Λ := fun _ => 0)
     (Y := convY fun v => mwordK K 0 (v.map Nat.pred) g) h4
-  rw [value_deal, value_deal, MwordSum.value_append, convSum_eval hC _ _ h1, convTarget_eval hC hA _ _ h2,
+  rw [value_deal, value_deal, MwordSum.value_append, convSum_eval hC _ _ h1,
+    convTarget_eval hC hA _ _ h2,
     convTab_eval _ h3 hK] at H
   simp only [List.map_nil, mwordK_nil, mul_one, List.nil_append, hA] at H
   linarith
