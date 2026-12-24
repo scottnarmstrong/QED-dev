@@ -33,9 +33,10 @@ Notation: z_k = ζ(k), L = log 2, A4 = Li4(1/2), A5 = Li5(1/2), FP = finite part
       Gb = T(10,8;0)−T(10,8;2)+T(8,13;4)−T(8,13;6)+T(9,10;1)−T(9,10;3)+T(9,13;7)−T(9,13;5)
       Ga = T(8,11;0)−T(8,12;2)−T(8,11;4)+T(8,12;6)+T(11,9;1)−T(12,9;3)−T(11,9;5)+T(12,9;7)
 
-  The coefficients d and signs of the rows are not recorded in the repository.
-- **[N, O]** The pointwise identity `i1LastPhotonGrouped` = J3 is checked numerically only (20–30 digits
-  at two points; the audit compares J3 with quadrature of Q/(U F²) to 14 digits). Lean needs a proof.
+  The coefficients d and signs of the rows are in `SetEI1J3Def.lean`.
+- **[L]** (added later on 2026-12-24) The identity `i1LastPhotonGrouped` = J3 holds almost everywhere, and `i1PInt 0` = −int J3
+  (`i1PInt_zero_eq_neg_integral_i1J3`, `SetEI1J3*.lean`; the row coefficients d are in `i1J3D`). Before that it was checked numerically only (20–30 digits
+  at two points; the audit compares J3 with quadrature of Q/(U F²) to 14 digits). 
 
 ## 2. The old route (recommended)
 
@@ -135,7 +136,7 @@ in q.
 
 Update, later on 2026-12-24: paper proofs of G1, G2, G3, G5 and of the change-of-cut theorem ("G6") were written
 and audited independently: **proved on paper, conditional on G4**, after repairs. The audit also tested C3, C4', E1'
-and C6' one by one with its own quadratures; all agree. G4 and the identity `i1LastPhotonGrouped` = J3 stay open.
+and C6' one by one with its own quadratures; all agree. G4 stays open; the identity `i1LastPhotonGrouped` = J3 is now proved in Lean.
 The proofs are not in the repository.
 
 ### 2.5 What a Lean proof needs beyond elementary steps
