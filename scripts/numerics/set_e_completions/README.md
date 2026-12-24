@@ -20,20 +20,23 @@ fitted through dimensions 4 to 10. `fit.py` writes a data file only if all of th
 | every label of the completion lies in a declared zero sector | passed, all ten |
 | value at d = 4 equals `f3XScalelessRemainder` | passed, all ten; repeated with separate code (`check_d4.py`) |
 | mirror pairs b/e and d/f agree for all d under one relabelling | passed (`check_d4.py`) |
-| explicit gamma matrices at random momenta (`explicit.py`) | see below |
+| explicit gamma matrices at random momenta (`explicit.py`) | passed, all ten families, two random points per dimension, largest relative error 8e-14 (`explicit_results.txt`) |
 
 | family | labels | degree in d | explicit gamma matrices |
 |---|---|---|---|
-| f3a | 99 | 5 | running |
-| f3b | 121 | 5 | running |
+| f3a | 99 | 5 | passed at d = 4, 5, 6, 7 |
+| f3b | 121 | 5 | passed at d = 4, 5, 6, 7 |
 | f3c | 110 | 5 | passed at d = 4, 5, 6, 7 |
-| f3d | 58 | 5 | running |
-| f3e | 121 | 5 | mirror of f3b |
-| f3f | 58 | 5 | mirror of f3d |
-| f3g | 127 | 5 | running |
-| f3h | 66 | 5 | running |
-| f3i | 34 | 5 | running |
-| f3j | 0 | - | the target is already complete for all d |
+| f3d | 58 | 5 | passed at d = 4, 5, 6, 7 |
+| f3e | 121 | 5 | passed at d = 4, 5, 6 |
+| f3f | 58 | 5 | passed at d = 4, 5, 6 |
+| f3g | 127 | 5 | passed at d = 4, 5, 6, 7 |
+| f3h | 66 | 5 | passed at d = 4, 5, 6, 7, 8 |
+| f3i | 34 | 5 | passed at d = 4, 5, 6, 7 |
+| f3j | 0 (the target is already complete for all d) | - | passed at d = 4, 5, 6, 7 |
+
+f3e and f3f were computed from their own traces and also equal the mirrors of f3b and f3d.
 
 **Reproduce.** `QED_ROOT=<repository> PY=python3 sh run.sh 7`, then `python3 fit.py 7` (families a..j are
-0..9; needs python-flint and a C++17 compiler). `python3 check_d4.py` needs only Python.
+0..9; needs python-flint and a C++17 compiler). `python3 check_d4.py` needs only Python;
+`QED_ROOT=<repository> python3 explicit.py 7 5` (family, dimension) needs numpy.
