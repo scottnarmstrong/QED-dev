@@ -11,8 +11,8 @@ public import QED.ThreeLoopE.SetEI1H8LinkWord
 /-!
 # The numbers of the letters of the `u` step
 
-`letChk L V n`: the letter with the number `n.1` (a difference of two entries of `V` or a quotient of
-two such differences) is the letter `n.2` of the list `L`, both given by quotients of polynomials.
+`letChk L V n`: the letter with the number `n.1` (a difference of two entries of `V` or a quotient
+of two such differences) is the letter `n.2` of the list `L`, both given by quotients of polynomials.
 `letChk_ok`: if all pairs of a tree pass, the tree satisfies `NTree.Ok`.
 -/
 
@@ -102,7 +102,8 @@ theorem letChk_ext (hx : 0 < x) (hy : 0 < y) (hΛ : ∀ n, Λ n = qv (L.getD n (
     have hs' := sgnd_ne hx hy hs
     have e := BPoly.ev_eqv (y := y) (x := x) h
     simp only [BPoly.ev_mul] at e
-    rw [ite_eq_right h4, hU _ hi, hU _ ho, hU _ ha, sub_qv hi' ho', sub_qv hi' ha', div_div_eq_mul_div,
+    rw [ite_eq_right h4, hU _ hi, hU _ ho, hU _ ha, sub_qv hi' ho', sub_qv hi' ha',
+      div_div_eq_mul_div,
       div_mul_eq_mul_div, div_div, div_eq_div_iff hc' (by positivity)]
     linear_combination (-(BPoly.ev (V.getD (n.1 % 16) ([], [])).2 y x)) * e
 

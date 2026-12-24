@@ -28,11 +28,11 @@ import QED.ThreeLoopE.SetECtDensVal
 import QED.ThreeLoopE.SetEI1Open
 
 /-!
-# Everything that is still open for (HE₆)
+# The assembly of (HE₆)
 
 `isFormFactorPair_vertexSetE_pauli_limit_of_open` is (HE₆) for the counterterm density `ctDens`.
-Besides `e ≠ 0` and `0 < m`, its only hypothesis is `RelMassA` (`SetELetterOk.lean`), a relation between functions of two photon
-parameters that is not proved yet. The master `I₁` is `i1PInt_zero` (`SetEI1Open.lean`).
+Its only hypotheses are `e ≠ 0`, `0 < m` and `0 < η`. The algebraic statement is `letterAlg`
+(`SetELetterThree.lean`), and the master `I₁` is `i1PInt_zero` (`SetEI1Open.lean`).
 
 The values of the letters and of the six lower functions are `closedVals.W`; all of them are proved.
 -/
@@ -47,8 +47,8 @@ open QED.ChainProof.SetECtProj QED.ThreeLoopE.SetEShp
 
 namespace QED.ChainProof.SetECrossMaj
 
-/-- **The hypotheses of the deduction**, from the open relation. -/
-theorem letterIds_of_rel (mA : RelMassA) :
+/-- **The hypotheses of the deduction** hold for the closed values. -/
+theorem letterIds_closed :
     LetterIds ctDens termB termG closedVals.W where
   famA := famA rfl
   famB := famB rfl
@@ -64,11 +64,11 @@ theorem letterIds_of_rel (mA : RelMassA) :
   lowJ₂ := lowJ₂_eq rfl
   lowY₂ := lowY₂_eq rfl
   lowA₂ := lowA₂_eq rfl
-  alg := letterAlg_of_massA mA
+  alg := letterAlg
 
-/-- **(HE₆), conditional on the statements that are still open.** -/
+/-- **(HE₆)** for the counterterm density `ctDens`. The name is from the time when statements were
+still open; there are none now. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_open (P₀ : Params)
-    (mA : RelMassA)
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
     ∃ RM : ℝ, ∀ M₁ M₂ c₁ c₂ : ℝ, P₀.m < M₁ → P₀.m < M₂ → RM < M₁ → RM < M₂ →
       1 + c₁ + c₂ = 0 → P₀.m ^ 2 + c₁ * M₁ ^ 2 + c₂ * M₂ ^ 2 = 0 →
@@ -116,7 +116,7 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_open (P₀ : Params)
                   (QED.ThreeLoop.a1SixSetE : ℂ)‖ < η := by
   exact isFormFactorPair_vertexSetE_pauli_limit_of_ct P₀ (isCtDensity_ctDens P₀ he)
     tendsto_ctDens_irrNearNeg (crossB_dom_of_sum crossSum_bg_dom
-      (crossEq_of_letters (letterIds_of_rel mA)))
+      (crossEq_of_letters letterIds_closed))
     i1PInt_zero he hm η hη
 
 end QED.ChainProof.SetECrossMaj
