@@ -20,21 +20,19 @@ public import QED.ChainProof.SetELowJ2
 public import QED.ChainProof.SetELowOne
 public import QED.ChainProof.SetELowY2
 public import QED.ThreeLoopE.SetECtDensInt
-public import QED.ThreeLoopE.SetEI1Open
 import QED.ChainProof.SetEFinal
 import QED.ChainProof.SetELetterThree
 import QED.ThreeLoopE.SetECtDensCont
 import QED.ThreeLoopE.SetECtDensOneInt
 import QED.ThreeLoopE.SetECtDensVal
+import QED.ThreeLoopE.SetEI1Open
 
 /-!
 # Everything that is still open for (HE₆)
 
 `isFormFactorPair_vertexSetE_pauli_limit_of_open` is (HE₆) for the counterterm density `ctDens`.
-Besides `e ≠ 0` and `0 < m`, its hypotheses are the statements that are not proved yet:
-
-* one relation between functions of two photon parameters: `RelMassA` (`SetELetterOk.lean`);
-* `I1Open`: the open statements about side B of the master `I₁` (`SetEI1Open.lean`).
+Besides `e ≠ 0` and `0 < m`, its only hypothesis is `RelMassA` (`SetELetterOk.lean`), a relation between functions of two photon
+parameters that is not proved yet. The master `I₁` is `i1PInt_zero` (`SetEI1Open.lean`).
 
 The values of the letters and of the six lower functions are `closedVals.W`; all of them are proved.
 -/
@@ -70,7 +68,7 @@ theorem letterIds_of_rel (mA : RelMassA) :
 
 /-- **(HE₆), conditional on the statements that are still open.** -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_open (P₀ : Params)
-    (mA : RelMassA) (hI₁ : I1Open)
+    (mA : RelMassA)
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
     ∃ RM : ℝ, ∀ M₁ M₂ c₁ c₂ : ℝ, P₀.m < M₁ → P₀.m < M₂ → RM < M₁ → RM < M₂ →
       1 + c₁ + c₂ = 0 → P₀.m ^ 2 + c₁ * M₁ ^ 2 + c₂ * M₂ ^ 2 = 0 →
@@ -119,6 +117,6 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_open (P₀ : Params)
   exact isFormFactorPair_vertexSetE_pauli_limit_of_ct P₀ (isCtDensity_ctDens P₀ he)
     tendsto_ctDens_irrNearNeg (crossB_dom_of_sum crossSum_bg_dom
       (crossEq_of_letters (letterIds_of_rel mA)))
-    (i1PInt_zero_of_open hI₁) he hm η hη
+    i1PInt_zero he hm η hη
 
 end QED.ChainProof.SetECrossMaj
