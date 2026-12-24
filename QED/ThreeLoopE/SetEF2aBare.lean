@@ -111,10 +111,14 @@ theorem chkA : nChk line lineExt sgn [1, 1, 2, 2, 2, 0, 0, 0, 0]
     (pad9 (SetECert.f2aV0pTarget ++ v0pCompletion)) blk (tab ordA) 4
     (numN (ThmR.A2a.data.tm 0)) = true := by decide +kernel
 
-/-- The unsubtracted term of `a₂`, family f2b; the atoms are `y, r, x, w`.
-The factor `2` is `4 / Γ(3)`. -/
+/-- The unsubtracted term of `a₂`, family f2b, times `8 (d - 1) (d - 2)`, with the atoms in the order
+`y, x, r, w` of `F2bBare.atm`. -/
+def numB : List (List ℤ × List (ℕ × ℕ)) := (ThmR.A2b.data.tm 0).num.map fun m =>
+  (mulN m.1, m.2.map fun p => ([0, 2, 1, 3].getD p.1 4, p.2))
+
+/-- The unsubtracted term of `a₂`, family f2b. The factor `2` is `4 / Γ(3)`. -/
 theorem chkB : nChk F2bBare.line F2bBare.lineExt sgn [1, 1, 3, 2, 0, 0, 0, 0, 0]
-    (pad9 (SetECert.f2bV0pTarget ++ v0pCompletionB)) F2bBare.blk [(0, 1), (2, 2), (1, 1), (3, 2)] 2
-    (numN (ThmR.A2b.data.tm 0)) = true := by decide +kernel
+    (pad9 (SetECert.f2bV0pTarget ++ v0pCompletionB)) F2bBare.blk F2bBare.atm 2 numB = true := by
+  decide +kernel
 
 end QED.ThreeLoopE.F2aBare
