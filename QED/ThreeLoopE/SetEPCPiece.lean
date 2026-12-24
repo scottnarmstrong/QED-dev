@@ -425,12 +425,35 @@ theorem mono_diff (h : PAt t b R k lev β x y) (h' : PAt t' b R' k' lev' β x y)
 
 end Diff
 
-/-- **The difference of two terms in one chart.** -/
+/-- There is no gain, and none is needed, if the block is large. -/
+private theorem one_le_pH {t : PTerm} {b : Fin 3 → Fin 9} {R : Fin 3 → Fin 3 → ℤ}
+    {k : Fin 8 → PKind} {lev : Fin 8 → Fin 3} {β : Fin 9 → ℝ} {x : Fin 3 → ℝ} {y : Fin 8 → ℝ}
+    {o i : Fin 3} (h : PAt t b R k lev β x y) (hoi : o ≤ i) (hi : 0 ≤ x i) :
+    1 ≤ pH true o i x := by
+  have xoi : x i ≤ x o := by
+    have h1 := h.x01; have h2 := h.x12
+    fin_cases o <;> fin_cases i <;> simp at hoi ⊢ <;>
+      first | exact h1 | exact h2 | exact h2.trans h1
+  have : pGap x o i = 0 := by
+    rw [pGap, min_eq_right hi, min_eq_right (hi.trans xoi), sub_zero]
+  simp only [pH, ite_true, this]
+  exact Real.one_le_exp (by linarith [le_max_right (x 0) 0])
+
+/-- The monomial `m` has a covariance between the two groups of momenta and no mean of the inner
+one, so it vanishes in the decoupled term. -/
+@[expose] def PCross (I : Fin 3 → Bool) (m : Fin 10 →₀ ℕ) : Prop :=
+  (∀ r, I r = true → m (![0, 1, 2] r) = 0) ∧ ∃ r q, I r ≠ I q ∧
+    m ((![![3, 4, 5], ![4, 6, 7], ![5, 7, 8]] : Fin 3 → Fin 3 → Fin 10) r q) ≠ 0
+
+/-- **The difference of two terms in one chart.** The monomials of the leading part gain in the
+difference; so do those with a covariance between block and outside, which vanish in the second
+term; for the others the numerator has a smaller degree. -/
 theorem diff_le {ν : Fin 8 → ℕ} (hν : ∀ e, 1 ≤ ν e) (t t' : PTerm) (b : Fin 3 → Fin 9)
     (R R' : Fin 3 → Fin 3 → ℤ) (k k' : Fin 8 → PKind) (lev lev' : Fin 8 → Fin 3)
     (cr : Fin 3 → Bool) (I O : Fin 3 → Bool) {o i : Fin 3} (hoi : o ≤ i) (w : Fin 10 → ℕ) (n : ℕ)
     (hP : t'.P = weightedHomogeneousComponent w n t.P)
-    (low : ∀ m ∈ t.P.support, Finsupp.weight w m ≠ n → PCond ν k lev cr false o i m)
+    (low : ∀ m ∈ t.P.support, Finsupp.weight w m ≠ n → PCond ν k lev cr false o i m ∨
+      PCond ν k lev cr true o i m ∧ PCross I m)
     (top : ∀ m ∈ t.P.support, Finsupp.weight w m = n → PCond ν k lev cr true o i m ∧
       PCond ν k' lev' cr true o i m ∧ ∀ r, I r = true → m (![0, 1, 2] r) = 0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ β x y d, PAt t b R k lev β x y → PAt t' b R' k' lev' β x y →
@@ -471,15 +494,7 @@ theorem diff_le {ν : Fin 8 → ℕ} (hν : ∀ e, 1 ≤ ν e) (t t' : PTerm) (b
         refine mul_le_mul_of_nonneg_right ?_ M0
         have : 0 ≤ |(t.P.coeff m : ℝ)| * (c * C₁) + |(t.P.coeff m : ℝ)| * (c * C₂) := by positivity
         linarith
-      · have hH : 1 ≤ pH true o i x := by
-          have xoi : x i ≤ x o := by
-            have h1 := h.x01; have h2 := h.x12
-            fin_cases o <;> fin_cases i <;> simp at hoi ⊢ <;>
-              first | exact h1 | exact h2 | exact h2.trans h1
-          have : pGap x o i = 0 := by
-            rw [pGap, min_eq_right hi, min_eq_right (hi.trans xoi), sub_zero]
-          simp only [pH, ite_true, this]
-          exact Real.one_le_exp (by linarith [le_max_right (x 0) 0])
+      · have hH := one_le_pH h hoi hi
         have g : ∀ {X Z C : ℝ}, 0 ≤ X → 0 ≤ Z → X * Z * pH true o i x ≤ C → X * Z ≤ C :=
           fun hX hZ hb => (le_mul_of_one_le_right (mul_nonneg hX hZ) hH).trans hb
         have n1 := mono_norm h hd m
@@ -502,14 +517,47 @@ theorem diff_le {ν : Fin 8 → ℕ} (hν : ∀ e, 1 ≤ ν e) (t t' : PTerm) (b
         have : 0 ≤ |(t.P.coeff m : ℝ)| * (N * C₃) * Real.exp (-∑ e, 1 / 400 * |y e|) := by
           positivity
         linarith
-    · obtain ⟨C, hC, b₁⟩ := mono_le hν k lev cr false hoi hK m (∑ i, m i) (low m hm hw)
-      refine ⟨|(t.P.coeff m : ℝ)| * (c * C), by positivity, fun β x y d h _ hcr _ hd => ?_⟩
-      rw [ite_eq_right hw, sub_zero]
-      have h1 := mono_norm h hd m
-      have h2 := b₁ x y (t.ex β) d h.x01 h.x12 h.hy h.kill h.dec h.ex_nonneg hcr hd
-      rw [← hc] at h1
-      simp only [pH, Bool.false_eq_true, ite_false, mul_one] at h2
-      exact term_fin c0 (Real.exp_pos _).le h1 h2
+    · rcases low m hm hw with t1 | ⟨t1, t3, r, q, hrq, hmc⟩
+      · obtain ⟨C, hC, b₁⟩ := mono_le hν k lev cr false hoi hK m (∑ i, m i) t1
+        refine ⟨|(t.P.coeff m : ℝ)| * (c * C), by positivity, fun β x y d h _ hcr _ hd => ?_⟩
+        rw [ite_eq_right hw, sub_zero]
+        have h1 := mono_norm h hd m
+        have h2 := b₁ x y (t.ex β) d h.x01 h.x12 h.hy h.kill h.dec h.ex_nonneg hcr hd
+        rw [← hc] at h1
+        simp only [pH, Bool.false_eq_true, ite_false, mul_one] at h2
+        exact term_fin c0 (Real.exp_pos _).le h1 h2
+      · obtain ⟨C₁, hC₁, b₁⟩ := mono_le hν k lev cr true hoi hK m (∑ i, m i) t1
+        obtain ⟨C₃, hC₃, b₃⟩ := mono_le hν k lev cr true hoi hA m (∑ i, m i) t1
+        obtain ⟨N, hN⟩ : ∃ N : ℝ, N = (2 * pC 162 + 9 + (∑ i, m i : ℕ)) * c *
+          Real.exp (pC 162 + 9) := ⟨_, rfl⟩
+        have N0 : 0 ≤ N := by rw [hN]; have := pC_nonneg; positivity
+        refine ⟨|(t.P.coeff m : ℝ)| * (c * C₁) + |(t.P.coeff m : ℝ)| * (N * C₃), by positivity,
+          fun β x y d h h' hcr hD hd => ?_⟩
+        have M0 := (Real.exp_pos (-∑ e, 1 / 400 * |y e|)).le
+        rw [ite_eq_right hw, sub_zero]
+        rcases le_total (x i) 0 with hi | hi
+        · have h1 := mono_diff h h' hD hoi hi hd t3
+          have z : ∏ i, gPt t'.L t'.e d β i ^ m i = 0 := by
+            refine Finset.prod_eq_zero (Finset.mem_univ
+              ((![![3, 4, 5], ![4, 6, 7], ![5, 7, 8]] : Fin 3 → Fin 3 → Fin 10) r q)) ?_
+            rw [gPt_c d h'.mat, hD.pp.inv_dec hrq, zero_div, Complex.ofReal_zero, zero_pow hmc]
+          rw [z, mul_zero, sub_zero, ← hc, ← hN] at h1
+          have h2 := b₃ x y (t.ex β) d h.x01 h.x12 h.hy h.kill h.dec h.ex_nonneg hcr hd
+          rw [mul_assoc] at h2
+          refine (term_fin N0 (Real.exp_pos _).le h1 h2).trans ?_
+          refine mul_le_mul_of_nonneg_right ?_ M0
+          exact le_add_of_nonneg_left (by positivity)
+        · have n1 := mono_norm h hd m
+          rw [← hc] at n1
+          have h1 := (le_mul_of_one_le_right (mul_nonneg (Real.exp_pos _).le (by
+            have : 0 ≤ ∏ i, pSz x i ^ m i :=
+              Finset.prod_nonneg fun i _ => pow_nonneg (pSz_nonneg x i) _
+            have := h.ex_nonneg
+            positivity)) (one_le_pH h hoi hi)).trans
+            (b₁ x y (t.ex β) d h.x01 h.x12 h.hy h.kill h.dec h.ex_nonneg hcr hd)
+          refine (term_fin c0 (Real.exp_pos _).le n1 h1).trans ?_
+          refine mul_le_mul_of_nonneg_right ?_ M0
+          exact le_add_of_nonneg_right (by positivity)
   choose! C hC0 hC using key
   refine ⟨∑ m ∈ t.P.support, C m, Finset.sum_nonneg hC0, fun β x y d h h' hcr hD hd => ?_⟩
   have e : t.val d β - t'.val d β = ∑ m ∈ t.P.support, (t.P.coeff m : ℂ) *
