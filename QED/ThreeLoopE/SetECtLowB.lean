@@ -19,8 +19,7 @@ import Mathlib.Tactic.LinearCombination
 
 As `SetECtLowA`, for the factors `ctTwoB`: `ctB`, `intB` for `a₂`; `ctJB` for `j₂`, where the first
 term of `J2b.data` contains the two-soft letter too, `F2bBare.softD`. The proofs do not use
-`SetEF2bDens`, which cannot be imported together with `SetECtDens` (two modules declare
-`f2bSplit`).
+`SetEF2bDens`.
 -/
 
 public section
