@@ -3,7 +3,7 @@
 Packets P5 and P5b, 2026-12-24. The file name is that of the pilot's cost notes, which this summary
 replaces. All theorems below build without warnings and use only `propext`, `Classical.choice`,
 `Quot.sound`. All are **conditional**: their hypotheses are properties of the dimensionally
-regularized integrals, and no value function of a whole family is defined in Lean yet. The offline
+regularized integrals, and this branch has no value function of a whole family. The offline
 scripts are not in the repository.
 
 ## 1. Common form
