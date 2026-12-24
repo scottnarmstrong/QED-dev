@@ -108,15 +108,15 @@ variable (C : Split)
 /-- The powers of the parameters in the data. -/
 def shiftM (D : ThmR.Data) : Mono := 0 :: (List.range C.N).map fun i => D.nu.getD i 0 - 1
 
-/-- The size conditions. -/
+/-- The size conditions (the powers of the parameters in the data are at most `3`). -/
 def fastSize (p : Fast.Par) (D : ThmR.Data) (X : ThmR.Term) : Bool :=
   (Nat.ble 1 p.n && (C.reps.all (fun r => polyS p.e p.n r.2) &&
     ((List.range C.fs.length).all (fun b => (C.glob b).all (polyS p.e p.n)) &&
-      polyS p.e p.n [(C.shiftM D, 1)]))) &&
+      polyS 3 p.n [(C.shiftM D, 1)]))) &&
   ((X.num.all (fun m => Nat.ble (msum (m.2.map Prod.snd)) p.T && Nat.ble m.1.length p.T) &&
     C.num.all fun Ns => (List.range C.fs.length).all fun b => (Ns.getD b []).all fun t =>
       Nat.ble (msum t.1) p.T) &&
-  ((Nat.ble (p.e + (p.T * p.e + p.T)) 63 && Nat.ble (C.fs.length * (p.T * p.e)) 63) &&
+  ((Nat.ble (3 + (p.T * p.e + p.T)) 63 && Nat.ble (C.fs.length * (p.T * p.e)) 63) &&
     Nat.blt (p.n * (p.n ^ p.T * psum (fun m => dnrm m.1) X.num) +
       psum (fun Ns => (List.range C.fs.length).foldr (fun b s =>
         Pack.norm1 (Ns.getD b []) * p.n ^ p.T * s) 1) C.num) (2 ^ p.K)))
@@ -390,11 +390,13 @@ theorem val_pk (K : ℕ) (l : CL) : Pack.PPoly.val (par K) (pk K l) = CL.val (2 
   rw [Function.comp_apply, Pack.val_push]
   simp [par, pow_mul, Pack.PPoly.val]
 
-theorem val_mulT (K : ℕ) (t : ℕ × ℤ) (Q : Pack.PPoly) : Pack.PPoly.val (par K) (Pack.mulT (par K) t Q)
-    = t.2 * (2 ^ K) ^ t.1 * Pack.PPoly.val (par K) Q := by
+theorem val_mulT (K : ℕ) (t : ℕ × ℤ) (Q : Pack.PPoly) :
+    Pack.PPoly.val (par K) (Pack.mulT (par K) t Q) =
+      t.2 * (2 ^ K) ^ t.1 * Pack.PPoly.val (par K) Q := by
   rw [Pack.val_mulT, ← pow_mul]; rfl
 
-theorem dval_eq (K : ℕ) : ∀ c : List ℤ, ((dval K c : ℤ) : ℝ) = (dPoly 0 1 c).eval (at64 (2 ^ K)) := by
+theorem dval_eq (K : ℕ) : ∀ c : List ℤ,
+    ((dval K c : ℤ) : ℝ) = (dPoly 0 1 c).eval (at64 (2 ^ K)) := by
   have h : ∀ (c : List ℤ) (k : ℕ), (dPoly k (2 ^ k) c).eval (at64 (2 ^ K)) =
       (2 * 2 ^ K) ^ k * (dval K c : ℝ) := by
     intro c
@@ -441,7 +443,8 @@ theorem small_dPoly {T : ℕ} (c : List ℤ) (h : c.length ≤ T) :
           have := (i1 t ht).2 x hx
           simp only [List.length_cons]
           omega
-      · have : Pack.nrm (dPoly k q (a :: c)) = (a * q).natAbs + Pack.nrm (dPoly (k + 1) (2 * q) c) := by
+      · have : Pack.nrm (dPoly k q (a :: c)) =
+            (a * q).natAbs + Pack.nrm (dPoly (k + 1) (2 * q) c) := by
           simp [dPoly, Pack.nrm]
         rw [this, i2, dnrm, Int.natAbs_mul, Int.natAbs_mul]
         simp only [Nat.add_eq, Nat.mul_eq]
