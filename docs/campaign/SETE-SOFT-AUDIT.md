@@ -201,3 +201,44 @@ Reference dependence: the subtraction terms are compared with hs.py only; its in
 - Lesson of that failure: in the form with an extra propagator the F2 integrand is only conditionally convergent on the soft side after the scale integral, and gives a wrong finite value (one loop: 0 instead of 2). FIN's one- and two-loop tests exclude this for its densities.
 
 Added by the orchestrator: the final values in FIN.md (section 3, errors by its rule) are f3c -121.490 +- 0.115, f3d 76.104 +- 0.162, f3f 76.164 +- 0.164. All three agree with the values above.
+
+## Extension: families with self-energy blocks and soft letters (own code), plan fixed before looking at FIN-latest.md
+
+**Plan, fixed before the production runs and before opening FIN-latest.md.**
+- Families: f3a, f2b (test, 2.0000), f3h, f3j, f3i, f3g. Tables: `fin/gen.py` (f3a), `fin/gen2.py` (others). Integrators `fin/integc`, `fin/integ2c`.
+- Per family 4 chunks of 2^25 points, seeds 101–104, cut 1e13, WSCALE 0.5, CAP 0.7 (the sampler was chosen on 2^20-point pilots by error, all pilots listed below).
+- Value = mean of the 4 chunks × (−1)^n/3. Error = max(combined batch error, chunk scatter/√4). Pilots are not combined with it. No change of tables or rule after the comparison.
+- Seen before this plan: own pilots (units a₃): f3a ≈ 43.2 ± 0.7 (2^26, old sampler), f3h ≈ 34 ± 2, f3j ≈ 5 ± 2, f3i ≈ 17 ± 2.5, f3g ≈ 4.7 ± 1.1, f2b 1.998 ± 0.008.
+  From the old FIN.md: tests f3a 45.1 ± 5.3, 45.4 ± 4.7, f3i 18.5 ± 6.5, 17.7 ± 7.9, and the value f3i 17.732. For f3g, f3h, f3j no reference value seen.
+- Two code errors were found by the slope table (not by a value) and fixed before this plan: an array overflow in integ2.cpp; one power of α₀ too many in the f3h D/E nested letter.
+- **Numerical failure in the first production run, repaired before any comparison.** Four f3h chunks finished (units ×(−3): −100.22 ± 0.87, −100.58 ± 1.17, −99.66 ± 0.94, −98.38 ± 0.89), four f3j chunks gave −22.39 ± 0.87, −14.1 ± 7.6, −23.0 ± 1.0 and 164 ± 185: single points with garbage weight. Cause (shown on the points with 80 digits): U, y, C computed by numerical inversion lose all digits where one line parameter dominates by more than 10^8. New `integ4.cpp`: U, C, y, Z, Φ from exact integer polynomials (Cauchy–Binet, symbolic cancellation), double-double sum where |Σ| < 10⁻⁸ Σ|terms|; agrees with 80 digits to 10⁻⁹ relative on the 37 worst f3j points. Tables and rule unchanged; all chunks repeated with new seeds 201–204. The first-run chunks do not enter the values.
+
+**Own values, written before opening FIN-latest.md** (4 × 2^25 points, seeds 201–204, integ4; units a₃; f2b: integral)
+
+| family | value | error (rule) | parts |
+|---|---|---|---|
+| f2b | 2.000 | 0.006 | batch 0.004, scatter 0.006 |
+| f3a | 42.985 | 0.204 | batch 0.204, scatter 0.135 |
+| f3h | 33.673 | 0.159 | batch 0.149, scatter 0.159 |
+| f3j | 7.490 | 0.142 | batch 0.142, scatter 0.019 |
+| f3i | 17.927 | 0.171 | batch 0.171, scatter 0.133 |
+| f3g | 4.210 | 0.097 | batch 0.077, scatter 0.097 |
+Thu Dec 24 17:35:23 CET 2026
+
+**Comparison with FIN-latest.md, opened after the values above were written.** (reference error = error by their rule × 64; in brackets with their shift error)
+
+| family | own | he6 | difference | σ |
+|---|---|---|---|---|
+| f2b | 2.000 ± 0.006 | 2 (exact) | 0.000 | 0.0 |
+| f3a | 42.985 ± 0.204 | 43.361 ± 0.315 (0.115) | −0.376 | −1.0 (−1.6) |
+| f3h | 33.673 ± 0.159 | 33.728 ± 0.367 (0.141) | −0.055 | −0.1 (−0.3) |
+| f3j | 7.490 ± 0.142 | 7.630 ± 0.561 (0.237) | −0.140 | −0.2 (−0.5) |
+| f3i | 17.927 ± 0.171 | 17.732 ± 0.265 (0.073) | +0.195 | +0.6 (+1.1) |
+| f3g | 4.210 ± 0.097 | 4.338 ± 0.214 (0.055) | −0.128 | −0.5 (−1.2) |
+
+- Soft coefficients from the own traces, looked at after the code was fixed: D (f3g [1,1,2], f3h [3,0,1] and its row, f3j [2,0,2]) = 16 × the one-loop F₂ polynomial, monomial by monomial; C (f3i, f3j) = 4.000000 × α₀ × two-loop F₂ density at 3 random points each.
+- f3c, f3d, f3f repeated with integ4 (2 × 2^25, seeds 301, 302), NOT blind, because the old integrator had the same inversion weakness: values in fin/prod5.out, printed by fin/fin5.py.
+- Limits: slope tables test uniform scalings of parameter subsets only; the forest lists and the choice of labels are taken from the documents; f3b and f3e have no own run, so the letters with labels [2,1,1], [1,2,1] are not tested by a value.
+| f3c | -121.580 | 0.114 | batch 0.114, scatter 0.070 |
+| f3d | 76.129 | 0.135 | batch 0.135, scatter 0.035 |
+| f3f | 76.334 | 0.193 | batch 0.119, scatter 0.193 |

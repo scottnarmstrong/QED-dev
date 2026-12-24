@@ -1,4 +1,4 @@
-<!-- Written 2026-12-24. The key lemma was read by the orchestrator. The he6 session found the same conclusion and the same error in the first sketch separately. No referee of the full text yet. Programs: set-e-study-scripts, folder unique. -->
+<!-- Written 2026-12-24. The key lemma was read by the orchestrator. The he6 session found the same conclusion and the same error in the first sketch separately. Read by the he6 session (AUDIT-UNIQUE.md on he6-scheme-notes): the theorem holds. For the link to the Lean value, K = d/2 must move together with s; that continuation is Lemma 4 of ASSEMBLY-GAP-v6.md. Programs: set-e-study-scripts, folder unique. -->
 # The value defined by the facet relations equals the regional value DR[.]
 
 2026-12-24. Task: refute, then prove, the sketch in issue 1 of the repository. Not refereed.
