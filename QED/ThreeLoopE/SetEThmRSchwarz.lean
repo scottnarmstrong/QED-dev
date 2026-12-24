@@ -56,7 +56,8 @@ theorem iterSchwarz {f : (ι → ℂ) → ℂ} {t : ι → ℂ} {I : Finset ι} 
     have hjI := hJ (Finset.mem_insert_self j J)
     obtain ⟨-, hzj⟩ := hz.1 j hjI
     have hC : 0 ≤ C := (norm_nonneg _).trans (hb z hz)
-    have hprod : ∀ w, ∏ i ∈ J, (‖update z j w i‖ / ρ) ^ (σ i + 1) = ∏ i ∈ J, (‖z i‖ / ρ) ^ (σ i + 1) := fun w =>
+    have hprod : ∀ w, ∏ i ∈ J, (‖update z j w i‖ / ρ) ^ (σ i + 1) =
+        ∏ i ∈ J, (‖z i‖ / ρ) ^ (σ i + 1) := fun w =>
       Finset.prod_congr rfl fun i hi => by rw [update_of_ne (by rintro rfl; exact hj hi)]
     have hP : 0 ≤ C * ∏ i ∈ J, (‖z i‖ / ρ) ^ (σ i + 1) :=
       mul_nonneg hC (Finset.prod_nonneg fun i _ => by positivity)
@@ -69,7 +70,8 @@ theorem iterSchwarz {f : (ι → ℂ) → ℂ} {t : ι → ℂ} {I : Finset ι} 
       · have := ih ((Finset.subset_insert _ _).trans hJ) _
           (hz.update hjI hw0 (mem_ball_zero_iff.1 hw))
         rwa [hprod] at this
-    have key := Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO (n := σ j) (hd z hz j hjI) hm
+    have key := Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO (n := σ j)
+      (hd z hz j hjI) hm
       (by simpa only [h0 z hz j hjI, sub_zero] using hv z hz j hjI) (mem_ball_zero_iff.2 hzj)
     rw [h0 z hz j hjI, update_eq_self, dist_zero_right, dist_zero_right] at key
     rw [Finset.prod_insert hj]
