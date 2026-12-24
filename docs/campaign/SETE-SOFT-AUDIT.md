@@ -242,3 +242,56 @@ Thu Dec 24 17:35:23 CET 2026
 | f3c | -121.580 | 0.114 | batch 0.114, scatter 0.070 |
 | f3d | 76.129 | 0.135 | batch 0.135, scatter 0.035 |
 | f3f | 76.334 | 0.193 | batch 0.119, scatter 0.193 |
+
+## f3b, f3e, second f3a run, and the independent total. Rules fixed before these runs (17:50)
+
+- **Not blind.** FIN-latest.md had been opened (17:36) before this part, and he6's f3b 21.086 and f3e 21.264 had been seen.
+- **f3b and f3e** are built separately in `fin/gen2.py`, each in its own photon names, not by the mirror identity. Each family has these letters:
+  - the one-loop self-energy with its on-shell row and the true insertion (A on k₁ in f3b, B on k₀ in f3e);
+  - the end vertex block (B, A) and the two-loop vertex block P (sharp), and the nested letters PA, BA (f3b) and PB, AB (f3e);
+  - with μ inside the photon around μ: D, E, E∘D, and E with the end-block letter.
+  Checks:
+  - The slope tables give minimum median slopes 0.978 (b) and 0.996 (e).
+  - D coefficients, taken from the trace: [1,2,1] (b) and [2,1,1] (e), each 16 × the one-loop F₂ polynomial, monomial by monomial (`soft3.py`).
+  - E factorizes exactly into a soft factor and a hard factor at fixed photon parameters (`soft5.py`, ratio 1 to 10⁻¹⁵). No hand coefficient enters.
+  - The other tables are unchanged (md5 before and after the edit).
+- **Runs:** 4 × 2^25 points each, seeds 401–404, integ4 with `1e13 .5 .7`. f3a: 4 further chunks, seeds 401–404. The f3a value is the mean of all 8 chunks, fixed in advance.
+- **Error rule** per family: max(combined batch error, chunk scatter/√k).
+- **Total** = Σ of the ten own values/64, with the per-family errors added in quadrature (independent seeds). Members:
+  - c, d, f: the integ4 repeats (prod5);
+  - a: 8 chunks;
+  - b, e: prod6;
+  - g, h, i, j: prod4.
+  Prediction 2.802738.
+| family | own (a3) | error | chunks | he6 | diff/σ_comb |
+|---|---|---|---|---|---|
+| f3a | 43.266 | 0.151 | 8 | 43.361 | -0.27 |
+| f3b | 21.025 | 0.192 | 4 | 21.086 | -0.16 |
+| f3c | -121.580 | 0.114 | 2 | -121.490 | -0.55 |
+| f3d | 76.129 | 0.135 | 2 | 76.104 | +0.12 |
+| f3e | 21.308 | 0.202 | 4 | 21.264 | +0.15 |
+| f3f | 76.334 | 0.193 | 2 | 76.164 | +0.67 |
+| f3g | 4.210 | 0.097 | 4 | 4.338 | -0.54 |
+| f3h | 33.673 | 0.159 | 4 | 33.728 | -0.14 |
+| f3i | 17.927 | 0.171 | 4 | 17.732 | +0.62 |
+| f3j | 7.490 | 0.142 | 4 | 7.630 | -0.24 |
+f3a run 1 (201-204) 42.985 ± 0.204; run 2 (401-404) 43.548 ± 0.221
+mirror f3b − f3e = -0.283 ± 0.279
+**total of ten own values (1/64 units): 2.80912 ± 0.00786; prediction 2.802738; difference +0.00638 = +0.81σ**;  χ² against he6 per family 1.6 for 10
+
+(Table above: the own values written first, then the he6 column added from FIN-latest.md; σ_comb = own error ⊕ he6's error by their rule.)
+
+**Comparison and limits of the total.**
+- The two f3a runs differ by 0.563 ± 0.30 (1.9σ). The rule fixed in advance (mean of 8 chunks) gives 43.266 ± 0.151, −0.3σ from he6. The difference between the runs points to errors near the upper end of what is quoted.
+- Mirror pair, computed separately: f3b − f3e = −0.28 ± 0.28 (1.0σ) [verified by computation].
+- Total of the ten own values = 2.80912 ± 0.00786 (1/64 units), against the prediction 2.802738: +0.81σ.
+- What the total tests: a₁-side value of c to about ±0.008 at 1σ, with densities, letters and soft coefficients that do not use project tables or code. All ten families are from integ4.
+- Limits:
+  1. Not blind for b and e, nor for the second f3a run, nor for c, d, f with integ4.
+  2. c, d, f have only 2 chunks, so their scatter has 1 degree of freedom; there the batch error decides.
+  3. The forest lists, the assignment of labels to families, and rule F0 are taken from the documents.
+  4. Convergence is supported only by sampling and by the slope tables (uniform scalings of parameter subsets). There is no majorant.
+  5. Everything is at d = 4 and λ = 0, Λ = ∞: nothing about DR, finite regulators or TOT-D.
+  6. The f3i/f3j residual-mass term on the soft line has no separate letter (coefficient 0). It is integrable without one in my representation, by the slopes only.
+  7. The errors assume independent chunks; heavy tails are not excluded (the largest single-point share is ≤ 8·10⁻³ of a chunk).
+- Rerun instructions: `fin/README.md`.
