@@ -25,14 +25,14 @@ public import QED.ThreeLoopE.SetESelfE
 letters. Each is a definition here, for every real `d` in `(4, 5)` and all positive photon
 parameters; a relation "in the mean" is for the sum of the two orders of the photons.
 
-| relation | content | status |
+| relation | content | proved in |
 |---|---|---|
-| `RelRows` | rows of the self-energy block (`RowRel`) | hypothesis; offline, exact modulo a prime |
-| `RelVtxA`, `RelVtxB`, `RelVtxQ`, `RelVtxG` | the vertex blocks | hypothesis; exact offline |
-| `RelWardA`, `RelWardB` | `V` against `W`, crossed and rainbow | hypothesis; **numerical only** |
-| `RelHardB`, `RelHardIA`, `RelHardIB` | hard blocks of f3b `B`, f3i `A`, `B` | **numerical only** |
-| `RelYP` | the letters `P` of `y₂` in `W` and `M` | hypothesis; **numerical only** in this form |
-| `relBareA`, `relBareB` | the two parts of `ctV0Two` | proved here |
+| `RelRows` | rows of the self-energy block (`RowRel`) | for the values: see `SetELetterOk` |
+| `RelVtxA`, `RelVtxB`, `RelVtxQ`, `RelVtxG` | the vertex blocks | `SetELetterRelVtx` |
+| `RelWardA`, `RelWardB` | `V` against `W`, crossed and rainbow | `SetERelWard` |
+| `RelHardB`, `RelHardIA`, `RelHardIB` | hard blocks of f3b `B`, f3i `A`, `B` | `SetELetRelHard` |
+| `RelYP` | the letters `P` of `y₂` in `W` and `M` | `SetERelYP` |
+| `relBareA`, `relBareB` | the two parts of `ctV0Two` | here |
 -/
 
 @[expose] public section
@@ -97,29 +97,28 @@ theorem vtxSum_eq (hA : RelVtxA) (hB : RelVtxB) (hQ : RelVtxQ) (hG : RelVtxG) :
 
 /-! ### Relation 3: the vertex and the coefficient of `p̸` in the self-energy -/
 
-/-- **The crossed block**: `V = -2 W`, in each order of the photons. Numerical only. -/
+/-- **The crossed block**: `V = -2 W`, in each order of the photons. -/
 def RelWardA : Prop := ForPh₂ fun d x y =>
   vtxDamp j2aPq j2aPCert.value d x y = -2 * vtxDamp j2aPq crW d x y
 
-/-- **The rainbow block**: `V = -4 W` in the normalization of `rbW`, in each order of the photons.
-Numerical only. -/
+/-- **The rainbow block**: `V = -4 W` in the normalization of `rbW`,
+in each order of the photons. -/
 def RelWardB : Prop := ForPh₂ fun d x y =>
   vtxDamp j2bPq j2bPCert.value d x y = -4 * vtxDamp j2bPq rbW d x y
 
 /-! ### Relation 4: the hard blocks -/
 
-/-- **The hard block of the letter `B` of f3b** is the bare rainbow function, in the mean.
-Numerical only. -/
+/-- **The hard block of the letter `B` of f3b** is the bare rainbow function, in the mean. -/
 def RelHardB : Prop := ForPh₂ fun d x y =>
   16 * (massC [(1, 0), (1, 1)] F3b.BG0 d x y + massC [(1, 0), (1, 1)] F3b.BG0 d y x) =
     -(F3j.a2bBare d x y + F3j.a2bBare d y x)
 
-/-- **The hard block of the letter `A` of f3i**, in the mean. Numerical only. -/
+/-- **The hard block of the letter `A` of f3i**, in the mean. -/
 def RelHardIA : Prop := ForPh₂ fun d x y =>
   16 * (massC [(1, 0), (1, 1)] F3i.AG0 d x y + massC [(1, 0), (1, 1)] F3i.AG0 d y x) =
     -(F3j.a2bBare d x y + F3j.a2bBare d y x)
 
-/-- **The hard block of the letter `B` of f3i**, in the mean. Numerical only. -/
+/-- **The hard block of the letter `B` of f3i**, in the mean. -/
 def RelHardIB : Prop := ForPh₂ fun d x y =>
   16 * (massC [(1, 0), (1, 1)] F3i.BG0 d x y + massC [(1, 0), (1, 1)] F3i.BG0 d y x) =
     -(F3j.a2bBare d x y + F3j.a2bBare d y x)
@@ -127,7 +126,7 @@ def RelHardIB : Prop := ForPh₂ fun d x y =>
 /-! ### The letters `P` of `y₂` -/
 
 /-- **The letters `P` of `y₂`** in the functions `W` and `M` of the two self-energy blocks, in the
-mean. Numerical only in this form. -/
+mean. -/
 def RelYP : Prop := ForPh₂ fun d x y =>
   2 * d * (lowYP d x y + lowYP d y x) =
     (vtxDamp j2aPq crW d x y + vtxDamp j2bPq rbW d x y +
