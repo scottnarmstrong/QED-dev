@@ -431,26 +431,8 @@ theorem deletions_value (Y : List ℕ → ℝ) (F : List ℕ → MwordSum) (w : 
 
 theorem gapValue_mul (h : MwordBehind T b B c c' K G) (hy : y ∈ Ioo b B) {i j : ℕ}
     (hij : i = j ∨ (findGap i j T.gaps).isSome = true) :
-    gapValue T K i j y * (c i y - c j y) = c' i y - c' j y := by
-  by_cases e : i = j
-  · subst e; simp
-  have hs := hij.resolve_left e
-  rw [gapValue, MwordTable.gap, Bool.eq_false_iff.2 (mt Nat.eq_of_beq_eq_true e), Bool.cond_false]
-  have hg := h.gap
-  generalize T.gaps = L at hs hg
-  induction L with
-  | nil => simp [findGap] at hs
-  | cons p L ih =>
-    rw [findGap] at hs ⊢
-    cases hp : (Nat.beq p.1 i && Nat.beq p.2.1 j) || (Nat.beq p.1 j && Nat.beq p.2.1 i) with
-    | false =>
-      rw [hp] at hs
-      exact ih hs fun q hq => hg q (List.mem_cons_of_mem _ hq)
-    | true =>
-      have h1 := hg p List.mem_cons_self y hy
-      simp only [Bool.or_eq_true, Bool.and_eq_true, Nat.beq_eq] at hp
-      rw [Bool.cond_true, Option.getD_some]
-      rcases hp with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> linarith
+    gapValue T K i j y * (c i y - c j y) = c' i y - c' j y :=
+  gapValue_mul_of (fun p hp => h.gap p hp y hy) hij
 
 theorem gapValue_continuousOn (h : MwordBehind T b B c c' K G) (i j : ℕ) :
     ContinuousOn (gapValue T K i j) (Ioo b B) :=
