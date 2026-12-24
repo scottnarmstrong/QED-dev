@@ -35,7 +35,8 @@ theorem n86_br_pole1 (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k)
   rw [← h3] at n3
   simp only [n86Pole1, List.cons.injEq, Prod.mk.injEq, and_true]
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp only [i1IdCoef, i1IdC0, i1IdC1, i1IdC2, i1Id_den_forms h D k u, ← add_assoc h D k, ← h3] <;>
+    simp only [i1IdCoef, i1IdC0, i1IdC1, i1IdC2, i1Id_den_forms h D k u, ← add_assoc h D k,
+      ← h3] <;>
     field_simp
   ring
 
