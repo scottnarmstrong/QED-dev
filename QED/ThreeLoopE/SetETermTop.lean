@@ -44,6 +44,9 @@ noncomputable def lOK (tab : List (ℕ × ℕ × ℤ)) (z : ℤ) (q : DomPoly) (
     (addE (tree 40 (n.map fun m => (lRow tab m).getD []))
       (eShift (fun _ => true) 0 (-z) q)).isEmpty)
 
+/-- The labels with the powers `js` of `d`. -/
+def lPows (js : List ℕ) (T : LinComb) : LinComb := js.flatMap fun j => lPow j T
+
 end Run
 
 /-! ### Homogeneous parts -/
@@ -102,6 +105,42 @@ theorem top_eq {L : Fin 9 → Fin 3 → ℤ} {e : Fin 9 → ℤ} {ω : Fin 3 →
     · exact hx0 (h3 h4 x hx)
   rw [map_sub, wPart_val, hq, sub_eq_zero] at h1
   exact h1
+
+theorem gScalP_pows (P : Fin 9 → MvPolynomial (Fin 10) ℤ) (sg : List ℤ → ℤ) (k : List ℤ → Fin 9 → ℕ)
+    (T : LinComb) : ∀ js : List ℕ,
+      gScalP P sg k (lPows js T) = (js.map fun j => gScalP P sg k (lPow j T)).sum
+  | [] => by simp [lPows, gScalP]
+  | j :: js => by
+    rw [List.map_cons, List.sum_cons, ← gScalP_pows P sg k T js]
+    simp [lPows, gScalP]
+
+/-- `top_eq` with a separate check for each group `p.1` of powers of `d` in the labels. -/
+theorem tops_eq {L : Fin 9 → Fin 3 → ℤ} {e : Fin 9 → ℤ} {ω : Fin 3 → ℕ} (hω : ∀ a, ω a < 8)
+    {sg : List ℤ → ℤ} {ν : List ℤ} {T : LinComb} {vs us : List (ℕ × ℕ)} {N M J : ℕ} {ks : List ℕ}
+    {w : Fin 10 → ℕ} {G : List (List ℕ × DomPoly)}
+    (hw : ∀ m : Fin 10 →₀ ℕ, Finsupp.weight w m = M → N ≤ Finsupp.weight (gWt ω) m ∧
+      (Finsupp.weight (gWt ω) m = N → ∀ x : Fin 10, x.val ∈ ks → m x = 0))
+    (hJ : ∀ t ∈ T, t.2.length ≤ J) (hG : G.flatMap Prod.fst = List.range J)
+    (hq : ∀ p ∈ G, wPart w M p.2 = p.2)
+    (h : ∀ p ∈ G, eTop L e sg ν (lPows p.1 T) ω N vs ks us p.2 = true) :
+    weightedHomogeneousComponent w M (gE (gScal L e sg (gPow ν) T)) =
+      eFor (eVal (tree 40 (G.map Prod.snd))) := by
+  have h1 : gScalP (gDen L e) sg (gPow ν) T =
+      (G.map fun p => gScalP (gDen L e) sg (gPow ν) (lPows p.1 T)).sum := by
+    have h0 (f : ℕ → MvPolynomial (Fin 10) ℤ) :
+        ∑ j ∈ Finset.range J, f j = ((List.range J).map f).sum := Multiset.sum_coe _
+    rw [gScalP_pow _ sg ν hJ, h0, ← hG]
+    clear hG hq h
+    induction G with
+    | nil => rfl
+    | cons p G ih =>
+      rw [List.flatMap_cons, List.map_append, List.sum_append, ih, List.map_cons, List.sum_cons,
+        gScalP_pows]
+  have h2 : gScal L e sg (gPow ν) T = gScalP (gDen L e) sg (gPow ν) T := rfl
+  rw [h2, h1, eVal_tree, map_list_sum, map_list_sum, map_list_sum]
+  simp only [List.map_map]
+  refine congrArg _ (List.map_congr_left fun p hp => ?_)
+  exact top_eq hω hw (hq p hp) (h p hp)
 
 /-! ### The numerator literal -/
 

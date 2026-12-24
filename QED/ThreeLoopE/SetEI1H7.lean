@@ -21,8 +21,8 @@ public import QED.ThreeLoopE.SetEI1Terms
 parameters `i1BTri p q`.
 
 * `i1J3GroupRest_eq_sum`: the density of side B is the sum of the 29 terms of `i1J3_terms`.
-* `i1H7_sum`: `I1H7` for `u p q` times the sum of the 29 values. The 24 proved terms are put in;
-  the 6 open terms are hypotheses.
+* `i1H7_sum`: `I1H7` for `u p q` times the sum of the 29 values. The 28 proved terms are put in;
+  the open term `T(12,13;6)` is a hypothesis.
 * `i1H7_of_open`: `I1H7 i1TabWB1`. One more hypothesis is open, the identity of this sum with the
   table.
 
@@ -247,7 +247,7 @@ theorem I1H7Term.neg (h : I1H7Term F v) :
   · ring
   · ring
 
-/-! ### The 24 proved terms -/
+/-! ### The 28 proved terms -/
 
 theorem i1H7_d2 : I1H7Term (fun y => -i1BTD 10 12 2 y) i1BValG2 :=
   .of_point g2Z fun G hZ => by
@@ -308,6 +308,12 @@ theorem i1H7_n95 : I1H7Term (fun y => -i1BTN 1 9 5 y) i1BValN95 :=
 theorem i1H7_n122 : I1H7Term (i1BTN 2 12 2) i1BValN122 :=
   .of_point n122Z fun G hZ => n122_value G.hh G.hH G.hG G.hk G.hu hZ G.td_pos
 
+theorem i1H7_n126 :
+    I1H7Term (fun y => -i1BTN 2 12 6 y) fun h D k u => i1BValN126 h D k √(k * (D + k)) u :=
+  .of_point (fun h D k => n126Z h D k √(k * (D + k))) fun G hZ => by
+    have hp := mul_pos G.hk G.hG
+    exact n126_value G.hh G.hH G.hG G.hk (Real.sqrt_pos.2 hp) (Real.sq_sqrt hp.le) G.hu hZ G.td_pos
+
 theorem i1H7_n127 : I1H7Term (i1BTN 2 12 7) i1BValN127 :=
   .of_point n127Z fun G hZ => n127_value G.hh G.hH G.hG G.hk G.hu hZ G.td_pos
 
@@ -323,33 +329,55 @@ theorem i1H7_n137 : I1H7Term (i1BTN 3 13 7) i1BValN137 :=
 theorem i1H7_n135 : I1H7Term (fun y => -i1BTN 3 13 5 y) i1BValN135 :=
   .of_point n135Z fun G hZ => n135_value G.hh G.hH G.hG G.hk G.hD G.hu hZ G.td_pos
 
+theorem i1H7_n86 :
+    I1H7Term (i1BTN 0 8 6) fun h D k u => i1BValN86 h D k √(k * (D + k)) u :=
+  .of_point (fun h D k => n86Z h D k √(k * (D + k))) fun G hZ => by
+    have hp := mul_pos G.hk G.hG
+    exact n86_value G.hh G.hH G.hG G.hk (Real.sqrt_pos.2 hp) (Real.sq_sqrt hp.le) G.hD G.hu hZ
+      G.td_pos
+
+theorem i1H7_n136 :
+    I1H7Term (fun y => -i1BTN 3 13 6 y) fun h D k u => i1BValN136 h D k √(k * (D + k)) u :=
+  .of_point (fun h D k => n136Z h D k √(k * (D + k))) fun G hZ => by
+    have hp := mul_pos G.hk G.hG
+    exact n136_value G.hh G.hH G.hG G.hk (Real.sqrt_pos.2 hp) (Real.sq_sqrt hp.le) G.hD G.hu hZ
+      G.td_pos
+
+theorem i1H7_r6 :
+    I1H7Term (fun y => -i1BTR 8 12 6 y) fun h D k u => i1BValR8126 h D k √(k * (D + k)) u :=
+  .of_point (fun h D k => r8126Z h D k √(k * (D + k))) fun G hZ => by
+    have hp := mul_pos G.hk G.hG
+    exact r8126_value G.hh G.hH G.hG G.hk (Real.sqrt_pos.2 hp) (Real.sq_sqrt hp.le) G.hD G.hu hZ
+      G.td_pos
+
 /-! ### The assembly -/
 
-/-- The sum of the 29 values. The arguments are the values of the terms that are still open, with
-their signs. -/
-noncomputable def i1BVal29 (d6 r6 n86 n126 n136 : ℝ → ℝ → ℝ → ℝ → ℝ) (h D k u : ℝ) : ℝ :=
+/-- The sum of the 29 values. The argument is the value of the term that is still open, with its
+sign. -/
+noncomputable def i1BVal29 (d6 : ℝ → ℝ → ℝ → ℝ → ℝ) (h D k u : ℝ) : ℝ :=
   i1BValG2 h D k u + i1BValG4 h D k u + d6 h D k u + i1BValP1 h D k u + i1BValP3 h D k u +
     i1BValG7 h D k u + i1BValG5 h D k u +
-  i1BValR8122 h D k u + i1BValR8114 h D k u + r6 h D k u + i1BValR1191 h D k u +
+  i1BValR8122 h D k u + i1BValR8114 h D k u + i1BValR8126 h D k √(k * (D + k)) u +
+    i1BValR1191 h D k u +
     i1BValR1293 h D k u + i1BValR1195 h D k u + i1BValR1297 h D k u +
-  n86 h D k u + i1BValN82 h D k u + i1BValN84 h D k u +
+  i1BValN86 h D k √(k * (D + k)) u + i1BValN82 h D k u + i1BValN84 h D k u +
     i1BValN9 0 h D k u + i1BValN9 2 h D k u + -i1BValN9 1 h D k u + i1BValN95 h D k u +
-    i1BValN122 h D k u + i1BValN127 h D k u + i1BValN123 h D k u + n126 h D k u +
-    i1BValN134 h D k u + i1BValN137 h D k u + i1BValN135 h D k u + n136 h D k u
+    i1BValN122 h D k u + i1BValN127 h D k u + i1BValN123 h D k u +
+    i1BValN126 h D k √(k * (D + k)) u +
+    i1BValN134 h D k u + i1BValN137 h D k u + i1BValN135 h D k u +
+    i1BValN136 h D k √(k * (D + k)) u
 
-variable {d6 r6 n86 n126 n136 : ℝ → ℝ → ℝ → ℝ → ℝ}
+variable {d6 : ℝ → ℝ → ℝ → ℝ → ℝ}
 
 /-- The value of the sum of the 29 terms, as a principal value at the pole of `δ`. -/
-theorem i1H7_terms (hd6 : I1H7Term (fun y => -i1BTD 12 13 6 y) d6)
-    (hr6 : I1H7Term (fun y => -i1BTR 8 12 6 y) r6) (hn86 : I1H7Term (i1BTN 0 8 6) n86)
-    (hn126 : I1H7Term (fun y => -i1BTN 2 12 6 y) n126)
-    (hn136 : I1H7Term (fun y => -i1BTN 3 13 6 y) n136) :
-    I1H7Term i1BSum29 (i1BVal29 d6 r6 n86 n126 n136) :=
+theorem i1H7_terms (hd6 : I1H7Term (fun y => -i1BTD 12 13 6 y) d6) :
+    I1H7Term i1BSum29 (i1BVal29 d6) :=
   i1H7_d2.add i1H7_d4 |>.add hd6 |>.add i1H7_d1 |>.add i1H7_d3 |>.add i1H7_d7 |>.add i1H7_d5
-    |>.add i1H7_r2 |>.add i1H7_r4 |>.add hr6 |>.add i1H7_r1 |>.add i1H7_r3 |>.add i1H7_r5
-    |>.add i1H7_r7 |>.add hn86 |>.add i1H7_n82 |>.add i1H7_n84 |>.add (i1H7_n9 0)
+    |>.add i1H7_r2 |>.add i1H7_r4 |>.add i1H7_r6 |>.add i1H7_r1 |>.add i1H7_r3 |>.add i1H7_r5
+    |>.add i1H7_r7 |>.add i1H7_n86 |>.add i1H7_n82 |>.add i1H7_n84 |>.add (i1H7_n9 0)
     |>.add (i1H7_n9 2) |>.add (i1H7_n9 1).neg |>.add i1H7_n95 |>.add i1H7_n122 |>.add i1H7_n127
-    |>.add i1H7_n123 |>.add hn126 |>.add i1H7_n134 |>.add i1H7_n137 |>.add i1H7_n135 |>.add hn136
+    |>.add i1H7_n123 |>.add i1H7_n126 |>.add i1H7_n134 |>.add i1H7_n137 |>.add i1H7_n135
+    |>.add i1H7_n136
 
 /-- **From the sum of the terms to the density.** Integrability of the fibre gives a finite part in
 `t` of the whole density; it is the principal value of the sum. -/
@@ -376,28 +404,22 @@ theorem i1H7_of_term {v : ℝ → ℝ → ℝ → ℝ → ℝ} (hv : I1H7Term i1
   have h4 := i1f_hasPVFP_congr_ae (hvu.const_mul (u * x.1 * x.2)) hE.symm
   exact i1f_hasPVFP_unique (h2_hasPVFP_of_hasFP ha hbu) h4 ▸ hbu
 
-/-- **`I1H7` for the sum of the 29 values.** Five terms are hypotheses. -/
-theorem i1H7_sum (hd6 : I1H7Term (fun y => -i1BTD 12 13 6 y) d6)
-    (hr6 : I1H7Term (fun y => -i1BTR 8 12 6 y) r6) (hn86 : I1H7Term (i1BTN 0 8 6) n86)
-    (hn126 : I1H7Term (fun y => -i1BTN 2 12 6 y) n126)
-    (hn136 : I1H7Term (fun y => -i1BTN 3 13 6 y) n136) :
-    I1H7 fun p q u => u * p * q * i1BVal29 d6 r6 n86 n126 n136
+/-- **`I1H7` for the sum of the 29 values.** One term is a hypothesis. -/
+theorem i1H7_sum (hd6 : I1H7Term (fun y => -i1BTD 12 13 6 y) d6) :
+    I1H7 fun p q u => u * p * q * i1BVal29 d6
       (i1BTri p q).1 (i1BTri p q).2.1 (i1BTri p q).2.2 u :=
-  i1H7_of_term (i1H7_terms hd6 hr6 hn86 hn126 hn136)
+  i1H7_of_term (i1H7_terms hd6)
 
 /-- The identity of the sum of the 29 values with the table `i1TabWB1`, almost everywhere. -/
 def I1H7Table (v : ℝ → ℝ → ℝ → ℝ → ℝ) : Prop :=
   ∀ᵐ x ∂i1fDlog2, ∀ᵐ u ∂dlogMeasure, u * x.1 * x.2 *
     v (i1BTri x.1 x.2).1 (i1BTri x.1 x.2).2.1 (i1BTri x.1 x.2).2.2 u = i1TabWB1 x.1 x.2 u
 
-/-- **`I1H7` for the table `i1TabWB1`**, from the five open terms and the identity of the sum of
+/-- **`I1H7` for the table `i1TabWB1`**, from the open term and the identity of the sum of
 the values with the table. -/
 theorem i1H7_of_open (hd6 : I1H7Term (fun y => -i1BTD 12 13 6 y) d6)
-    (hr6 : I1H7Term (fun y => -i1BTR 8 12 6 y) r6) (hn86 : I1H7Term (i1BTN 0 8 6) n86)
-    (hn126 : I1H7Term (fun y => -i1BTN 2 12 6 y) n126)
-    (hn136 : I1H7Term (fun y => -i1BTN 3 13 6 y) n136)
-    (hT : I1H7Table (i1BVal29 d6 r6 n86 n126 n136)) : I1H7 i1TabWB1 := by
-  filter_upwards [i1H7_sum hd6 hr6 hn86 hn126 hn136, hT] with x hx hTx
+    (hT : I1H7Table (i1BVal29 d6)) : I1H7 i1TabWB1 := by
+  filter_upwards [i1H7_sum hd6, hT] with x hx hTx
   filter_upwards [hx, hTx] with u hu hTu
   exact hTu ▸ hu
 
