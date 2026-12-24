@@ -14,8 +14,8 @@ import Mathlib.Tactic.Ring
 /-!
 # The f2b part of the counterterm function `V₁` as a value of the massive block
 
-`ctTwoB_V1`: the lines are `(1, 0)`, `(1, 1)` with the powers `4`, `3`. The numerator `v1bN` contains
-the powers of the electron parameters. The integral converges for every numerator and every
+`ctTwoB_V1`: the lines are `(1, 0)`, `(1, 1)` with the powers `4`, `3`. The numerator `v1bN`
+contains the powers of the electron parameters. The integral converges for every numerator and every
 nonnegative dimension (`massTwoBlock`).
 -/
 
