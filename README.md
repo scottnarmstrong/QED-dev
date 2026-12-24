@@ -72,6 +72,9 @@ become precise; changes to their scope must be recorded.
 **Tracked Lean source files:** 4849. **Total lines of Lean code:** 1,392,787.
 <!-- HQ:progress:end -->
 
+The count above is for `main`. The branch `he6`, where set (e) is being proved, has **5,929** tracked Lean
+files and **1,633,065** lines of Lean code (2026-12-24); it is not yet merged into `main`.
+
 ### Three-loop effort meter
 
 The milestone meter above moves only when a whole set is finished. This second meter
