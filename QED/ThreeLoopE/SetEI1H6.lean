@@ -166,8 +166,8 @@ theorem h6In_value (hq : 0 < q) : h6InVal q h6In = 2 * i1TabS1 q := by
       4 * i1TabS1 q := by
     have sum (L : List (List ℕ × ℤ × ℤ × ℤ)) : value 0 i1uRootT
         (fun w => mwordK (i7FibKernel i1uRootT) 0 w q)
-        (L.flatMap fun a => (h6Cst a).map fun b => (a.1 :: b.2, [b.1])) = i1TabSum L q := by
-      rw [value, h6_sum_flatMap, i1TabSum]
+        (L.flatMap fun a => (h6Cst a).map fun b => (a.1 :: b.2, [b.1])) = i1ATabSum L q := by
+      rw [value, h6_sum_flatMap, i1ATabSum]
       refine congrArg List.sum (List.map_congr_left fun a _ => ?_)
       simp [h6Cst, keyValue, h6_mword_root, mwordInf_c01, mwordInf_c011, i1uRootT]
       ring
