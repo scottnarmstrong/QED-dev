@@ -14,7 +14,7 @@ import Mathlib.Tactic.LinearCombination
 # Rotation of the loop energies around real shifts
 
 The joint energy-first integral of a function `G ε` of complex loop momenta is moved to the contour
-`ℓ⁰ = b + i ℓ⁴` with real shifts `b`, and `ε → 0⁺` is taken there (`tendsto_jointEnergyFirst_shift`).
+`ℓ⁰ = b + i ℓ⁴` with real shifts `b`, and `ε → 0⁺` is taken there (`ShiftBound.tendsto`).
 
 The denominators are `ω² - (a t + b)² - i ε` with `b² < ω²`. For `a = x + i y` they satisfy
 
@@ -210,7 +210,7 @@ theorem integral_join {K : (Fin L → Fin 4 → ℝ) → ℂ} (hK : Integrable K
       (by rw [h.map_eq]; exact hK.aestronglyMeasurable)]
   rfl
 
-/-- The hypotheses of `tendsto_jointEnergyFirst_shift`: holomorphy of `G ε` on the two parts of the
+/-- The hypotheses of `ShiftBound.tendsto`: holomorphy of `G ε` on the two parts of the
 rotation, bounds at fixed spatial momenta there, and an integrable bound in all momenta at the
 angles `1 + i` and `i`. -/
 structure ShiftBound (G : ℝ → (Fin L → Fin 4 → ℂ) → ℂ) (b : Fin L → ℝ) : Prop where
