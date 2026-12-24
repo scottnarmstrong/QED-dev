@@ -61,6 +61,37 @@ theorem mwordInfPV_neg_two (ha : 0 < a) (hx : 0 ≤ x) (hy : 0 ≤ y) : mwordInf
     h5, pvTau]
   split_ifs <;> simp_all <;> ring
 
+/-- Words in nonnegative letters, cut at `a`. -/
+theorem mwordInf_eq_glue (ha : 0 < a) {w : List ℝ} (hw : ∀ r ∈ w, 0 ≤ r) :
+    mwordInf w = mwordGlueInf a mwordInf w :=
+  (mword_reg_atTop hw).unique_atTop (((mwordCont_mword.glue ha).atTop w fun r hr =>
+    ⟨Or.inl (hw r hr), add_nonneg (hw r hr) ha.le⟩).congr
+      ((eventually_gt_atTop a).mono fun _ hu => mwordGlue_of_nonneg ha hw hu.ne'))
+
+theorem mwordInf_cut_one (ha : 0 < a) (hx : 0 ≤ x) :
+    mwordInf [x] = mwordInf [x + a] + (mwordInf [x / (a + x)] + pvTau a x) := by
+  have h1 : a + x ≠ 0 := by positivity
+  have h2 : x ≠ -a := by linarith
+  rw [mwordInf_eq_glue ha (by simpa using hx)]
+  simp [mwordGlueInf, mwordConv, mwordAt, mwordTanV, mwordLeft, mwordVal,
+    mwordTan, mwordMoebV, mwordComb, mwordInf_c1, h1, h2, pvTau]
+  split_ifs <;> ring
+
+theorem mwordInf_cut_two (ha : 0 < a) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    mwordInf [x, y] = mwordInf [x + a, y + a] +
+      mwordInf [x + a] * (mwordInf [y / (a + y)] + pvTau a y) +
+      (mwordInf [x / (a + x), y / (a + y)] - mwordInf [1, y / (a + y)] -
+        mwordInf [x / (a + x), 1] + mwordInf [x / (a + x)] * pvTau a y +
+          pvTau a x * pvTau a y / 2) := by
+  have h1 : a + x ≠ 0 := by positivity
+  have h2 : x ≠ -a := by linarith
+  have h3 : a + y ≠ 0 := by positivity
+  have h4 : y ≠ -a := by linarith
+  rw [mwordInf_eq_glue ha (by simp [hx, hy])]
+  simp [mwordGlueInf, mwordConv, mwordAt, mwordTanV, mwordLeft, mwordVal,
+    mwordTan, mwordMoebV, mwordComb, mwordInf_c1, mwordInf_c11, h1, h2, h3, h4, pvTau]
+  split_ifs <;> simp_all <;> ring
+
 /-! ### The derivative rule -/
 
 section Rule
@@ -231,6 +262,99 @@ theorem below_hasDerivAt {w : List (Option ℕ)} (h0 : 0 ∈ S) (hw : ∀ i, som
         rw [← mul_zero (a u / ((a u + c i u) * (a u + c j u))), ← h3]
         field_simp
         ring
+
+variable {j : ℕ}
+
+theorem tau_eq (hi : i ∈ S) (hu : u ∈ U) :
+    pvTau (a u) (c i u) = if i = 0 then log (a u) else 0 := by
+  by_cases h0 : i = 0
+  · simp [pvTau, h0, h.zero]
+  · simp [pvTau, h0, (h.pos i hi h0 u hu).ne']
+
+theorem gap_zero : pvGap c c' a a' 0 u = a' u / a u := by
+  simp [pvGap, h.zero, h.zero']
+
+theorem log_deriv (hu : u ∈ U) : HasDerivAt (fun u => log (a u)) (a' u / a u) u :=
+  (h.pole' u hu).log (h.pole u hu).ne'
+
+/-- Derivative rule for `[-a]`. -/
+theorem pv_nil (hu : u ∈ U) :
+    HasDerivAt (fun u => mwordInfPV (-a u) []) (-pvGap c c' a a' 0 u) u := by
+  rw [h.gap_zero]
+  refine (h.log_deriv hu).neg.congr_of_eventuallyEq ?_
+  filter_upwards [h.isOpen.mem_nhds hu] with v hv using mwordInfPV_neg_nil (h.pole v hv)
+
+/-- Derivative rule for `[-a, x]`. -/
+theorem pv_one (h0 : 0 ∈ S) (hi : i ∈ S) (hu : u ∈ U) :
+    HasDerivAt (fun u => mwordInfPV (-a u) [c i u])
+      (-pvGap c c' a a' i u * mwordInf [c i u] +
+        (pvGap c c' a a' i u - g i 0 u) * mwordInfPV (-a u) []) u := by
+  have e (v : ℝ) (hv : v ∈ U) := mwordInfPV_neg_one (h.pole v hv) (h.nonneg hi hv)
+  have h1 := h.shift_hasDerivAt (w := [none, some i]) (by simpa using hi) hu
+  have h2 := h.below_hasDerivAt (w := [none, some i]) h0 (by simpa using hi) hu
+  have h3 := h.below_hasDerivAt (w := [some i]) h0 (by simpa using hi) hu
+  have h5 := ((h1.sub h2).sub ((h.log_deriv hu).mul h3)).sub
+    (((h.log_deriv hu).pow 2).const_mul (if i = 0 then 1 else 0))
+  refine (h5.congr_of_eventuallyEq ?_).congr_deriv ?_
+  · filter_upwards [h.isOpen.mem_nhds hu] with v hv
+    simp only [e v hv, h.tau_eq hi hv, pvShift, pvBelow, List.map_cons, List.map_nil, Pi.sub_apply,
+      Pi.mul_apply, Pi.pow_apply]
+    split_ifs <;> ring
+  · rw [mwordInfPV_neg_nil (h.pole u hu), mwordInf_cut_one (h.pole u hu) (h.nonneg hi hu),
+      h.tau_eq hi hu]
+    simp only [mwordVar, mwordGapSum, pvShiftGap, pvBelowGap, pvShift, pvBelow, List.map_cons,
+      List.map_nil, List.headD_cons, List.headD_nil, mwordInf_c0, mwordInf_c1,
+      mwordInf_nil, h.gap_zero]
+    by_cases hi0 : i = 0
+    · subst hi0; simp [h.gap_zero, h.self, h.zero, mwordInf_c0]; ring
+    · simp [hi0]; ring
+
+/-- Derivative rule for `[-a, x, y]`. -/
+theorem pv_two (h0 : 0 ∈ S) (hi : i ∈ S) (hj : j ∈ S) (hu : u ∈ U) :
+    HasDerivAt (fun u => mwordInfPV (-a u) [c i u, c j u])
+      (-pvGap c c' a a' i u * mwordInf [c i u, c j u] +
+        ((pvGap c c' a a' i u - g i j u) * mwordInfPV (-a u) [c j u] +
+          (g i j u - g j 0 u) * mwordInfPV (-a u) [c i u])) u := by
+  have e (v : ℝ) (hv : v ∈ U) :=
+    mwordInfPV_neg_two (h.pole v hv) (h.nonneg hi hv) (h.nonneg hj hv)
+  have hs (w : List (Option ℕ)) (hw : ∀ k, some k ∈ w → k = i ∨ k = j) :=
+    h.shift_hasDerivAt (w := w) (fun k hk => (hw k hk).elim (· ▸ hi) (· ▸ hj)) hu
+  have hb (w : List (Option ℕ)) (hw : ∀ k, some k ∈ w → k = i ∨ k = j) :=
+    h.below_hasDerivAt (w := w) h0 (fun k hk => (hw k hk).elim (· ▸ hi) (· ▸ hj)) hu
+  have hl := h.log_deriv hu
+  set p : ℝ := if i = 0 then 1 else 0 with hp
+  set q : ℝ := if j = 0 then 1 else 0 with hq
+  have h1 := (((hs [none, some i, some j] (by simp)).add ((hs [none, some i] (by simp)).mul
+    ((hb [some j] (by simp)).add (hl.const_mul q)))).add
+      (((hb [none, none, some j] (by simp)).add (hb [none, some i, none] (by simp))).sub
+        (hb [none, some i, some j] (by simp)))).sub
+          ((hb [none, some i] (by simp)).mul (hl.const_mul q))
+  have h2 := h1.sub (hl.mul (((((hb [some i, some j] (by simp)).sub
+    (hb [none, some j] (by simp))).sub (hb [some i, none] (by simp))).add
+      ((hb [some i] (by simp)).mul (hl.const_mul q))).add ((hl.pow 2).const_mul (p * q / 2))))
+  refine (h2.congr_of_eventuallyEq ?_).congr_deriv ?_
+  · filter_upwards [h.isOpen.mem_nhds hu] with v hv
+    simp only [e v hv, h.tau_eq hi hv, h.tau_eq hj hv, pvShift, pvBelow, List.map_cons,
+      List.map_nil, Pi.sub_apply, Pi.mul_apply, Pi.pow_apply, Pi.add_apply, hp, hq]
+    split_ifs <;> ring
+  · have ha := h.pole u hu
+    have h3 := h.nonneg hi hu
+    have h4 := h.nonneg hj hu
+    rw [mwordInfPV_neg_one ha h3, mwordInfPV_neg_one ha h4, mwordInf_cut_two ha h3 h4,
+      h.tau_eq hi hu, h.tau_eq hj hu]
+    simp only [mwordVar, mwordGapSum, pvShiftGap, pvBelowGap, pvShift, pvBelow, List.map_cons,
+      List.map_nil, List.headD_cons, List.headD_nil, mwordInf_c0, mwordInf_c1, mwordInf_c11,
+      mwordInf_nil, h.gap_zero, Pi.add_apply, Pi.mul_apply, Pi.sub_apply, hp, hq]
+    by_cases hij : i = j
+    · subst hij
+      by_cases hi0 : i = 0
+      · subst hi0; simp [h.gap_zero, h.self, h.zero, mwordInf_c0]; ring
+      · simp [hi0, h.self]; ring
+    · by_cases hj0 : j = 0
+      · subst hj0; simp [hij, h.gap_zero, h.self, h.zero, mwordInf_c0]; ring
+      · by_cases hi0 : i = 0
+        · subst hi0; simp [hij, hj0, h.gap_zero, h.zero, mwordInf_c0, h.symm j 0]; ring
+        · simp [hij, hi0, hj0]; ring
 
 end PvLetters
 
