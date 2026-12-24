@@ -3,13 +3,10 @@
 Written 2026-12-23 against `main` at `9a2ed7b`. Current repository state and later author
 decisions take precedence over this file.
 
-**Update 2026-12-24: hold the pilot.** The margin study has reported (`docs/campaign/SETE-E6P0.md`):
-after subtraction every tested ray has margin at least 1, with f3j recommended as the pilot. But it
-did not test whether the divergent residual cancels in the same way in the model and in dimensional
-regularization. The laptop session is checking that now, as packet `sete-residual`. **Do not start
-the pilot or any per-family packet until its result is on `hd6-local`** as
-`docs/campaign/SETE-RESIDUAL.md` and Scott has released the hold. Track A (the masters) is not
-affected: continue it.
+**Update 2026-12-24: the f3j pilot is released (D-68).** Read D-68 in `docs/campaign/DECISIONS.md`,
+then `SETE-E6P0.md` and `SETE-RESIDUAL.md`. The pilot covers the domination theorem of f3j only, with
+the undamped soft terms. Report its cost before starting any other family. Track A (the masters) is
+not affected: continue it.
 
 ## Prompt
 
@@ -22,8 +19,8 @@ marked "ready" below.
 
 ### Read first
 
-1. `AGENTS.md`, then decisions D-60 to D-67 in `docs/campaign/DECISIONS.md` (D-63, D-64, D-66 and
-   D-67 matter most).
+1. `AGENTS.md`, then decisions D-60 to D-68 in `docs/campaign/DECISIONS.md` (D-63, D-64, D-66, D-67
+   and D-68 matter most).
 2. `QED/ChainProof/SetERegLink.lean`, `QED/ThreeLoopE/SetEMastersLaurent.lean` and
    `QED/ThreeLoopE/SetEMasters.lean`.
 3. Any `plans/` notes on this machine, especially `SETE-OUTLOOK.md` and `sete-notes/`. The decisions
@@ -86,15 +83,17 @@ if the test is clearly smaller or faster; do not hold those packets back for it.
 D-67 organizes the link by the ten self-energy families f3a–f3j, each with one subtracted merged
 integrand and one uniform integrable majorant.
 
-1. **Gate:** launch no per-family packet until `sete-e6p0` has reported and one pilot family has
-   measured the cost. If the study shows that route K fails somewhere, use the D-67 fallbacks and
-   bring Scott the choice.
+1. **Gate (D-68):** `sete-e6p0` and `sete-residual` have reported. Launch no per-family packet other
+   than the f3j pilot until the pilot has measured the cost.
 2. **Ready now, because it does not depend on the study's outcome:** an exact inventory, as a
    document, of what each family needs: routing, projected numerator, labels, counterterms, and which
    declarations already exist (`SetECertF3*`, `SetETrace*`, `SetEBridge*`, and the two-loop pilot
    `QED/DimReg/LadderBridge*`). Include the precise Lean statement that a finished family must export
    and how ten of them give `FixedLinkE` and the limit.
-3. **Then the pilot,** then the other families in parallel.
+3. **The f3j pilot (released, domination only, D-68.6).** Then report to Scott; the other families wait.
+4. **The limits `hmodel` and `hDR` are yours,** one packet per family for both, after its domination and
+   face packets. Owners, exact content, a correction to the assembly theorem and two tested shared
+   lemmas are in `docs/campaign/SETE-FAMILY-LIMITS.md`. The shared-lemma packet is ready now.
 
 Study the set (d) versions first (`SetDFixedLink`, `SetDPhotonLim*`, `SetDModel*`, `SetDLift*`). Set (e)
 adds counterterms and subtractions, which set (d) does not have.
@@ -138,5 +137,4 @@ adds counterterms and subtractions, which set (d) does not have.
 2. Launch A0, A3, A4 (sizing), A7a, A1 (offline), the shared-integrator test and the track B
    inventory in parallel. That is seven workers.
 3. When the A0 interface is fixed, launch A6 and A7b.
-4. Read `SETE-E6P0.md`, but hold the pilot until `sete-residual` reports and Scott releases it (see
-   the update at the top).
+4. Read `SETE-E6P0.md` and `SETE-RESIDUAL.md`, then launch the f3j pilot (see the update at the top).
