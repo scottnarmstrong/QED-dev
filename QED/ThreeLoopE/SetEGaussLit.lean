@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.ThreeLoopE.SetEF3hNum
+public import QED.ThreeLoopE.SetEGaussShiftRun
 public import QED.ThreeLoopE.SetEThmRDefs
 import all QED.ThreeLoopE.SetEGaussBound
 import all QED.ThreeLoopE.SetEGaussTop
@@ -70,11 +71,12 @@ def lPow (j : ℕ) (T : LinComb) : LinComb :=
 def lDeg (J : ℕ) (T : LinComb) (R : DomPoly) : Bool :=
   T.all (fun t => Nat.ble t.2.length J) && R.all fun t => Nat.blt (domDigit 9 t.1) J
 
-/-- The labels with the power `j` of `d` have the integrand `R` with this power. -/
-noncomputable def eOK (L : Fin 9 → Fin 3 → ℤ) (e : Fin 9 → ℤ) (sg : List ℤ → ℤ) (ν : List ℤ)
-    (T : LinComb) (vs : List (ℕ × ℕ)) (R : DomPoly) (j : ℕ) : Bool :=
-  eMatOk ν (lPow j T) && (eDensOk (eDens L e fun _ => 0) vs &&
-    match eExpand (eDens L e fun _ => 0) true 0 vs (eMat sg ν (lPow j T)) with
+/-- The labels with the power `j` of `d` have the integrand `R` with this power, where `D` is
+the table of the nine denominators. -/
+noncomputable def eOK (D : List DomPoly) (sg : List ℤ → ℤ) (ν : List ℤ) (T : LinComb)
+    (vs : List (ℕ × ℕ)) (R : DomPoly) (j : ℕ) : Bool :=
+  eMatOk ν (lPow j T) && (eDensOk D vs &&
+    match eExpand D true 0 vs (eMat sg ν (lPow j T)) with
     | some X => (addE X (tree 40 ((R.filter fun t => Nat.beq (domDigit 9 t.1) j).map
         fun t => [(t.1, Int.neg t.2)]))).isEmpty
     | none => false)
@@ -177,12 +179,6 @@ theorem mOK_sound (hA : ∀ a t, tab.lookup a = some t → A a = t.2 * x (Fin.of
 
 /-! ### The expansion -/
 
-theorem eFor_eRec (ω : Fin 3 → ℕ) (P : MvPolynomial (Fin 10) ℤ) : eFor (eRec ω P) = P := by
-  have : eFor.comp (eRec ω) = AlgHom.id ℤ _ := algHom_ext fun x => by
-    rw [AlgHom.comp_apply, eRec, aeval_X, map_mul, eFor_X, map_pow, eFor, aeval_X,
-      show (10 : Fin 11) = Fin.last 10 from rfl, Fin.snoc_last, one_pow, mul_one]; rfl
-  exact DFunLike.congr_fun this P
-
 theorem gDim_pow (j : ℕ) (a : ℤ) : gDim (List.replicate j 0 ++ [a]) = C a * X 9 ^ j := by
   induction j with
   | zero => simp [gDim]
@@ -201,21 +197,21 @@ theorem gDim_sum : ∀ (J : ℕ) (p : Poly), p.length ≤ J →
     simp only [List.getD_cons_succ, List.getD_cons_zero, pow_zero, mul_one]
     exact congrArg (· + _) (Finset.sum_congr rfl fun j _ => by ring)
 
-theorem gScal_pow (L : Fin 9 → Fin 3 → ℤ) (e : Fin 9 → ℤ) (sg : List ℤ → ℤ) (ν : List ℤ) {J : ℕ} :
-    ∀ {T : LinComb}, (∀ t ∈ T, t.2.length ≤ J) → gScal L e sg (gPow ν) T =
-      ∑ j ∈ Finset.range J, gScal L e sg (gPow ν) (lPow j T)
-  | [], _ => by simp [gScal, lPow]
+theorem gScalP_pow (P : Fin 9 → MvPolynomial (Fin 10) ℤ) (sg : List ℤ → ℤ) (ν : List ℤ) {J : ℕ} :
+    ∀ {T : LinComb}, (∀ t ∈ T, t.2.length ≤ J) → gScalP P sg (gPow ν) T =
+      ∑ j ∈ Finset.range J, gScalP P sg (gPow ν) (lPow j T)
+  | [], _ => by simp [gScalP, lPow]
   | t :: T, h => by
-    have ih := gScal_pow L e sg ν (T := T) fun u hu => h u (List.mem_cons_of_mem _ hu)
-    have h1 : gScal L e sg (gPow ν) (t :: T) = C (sg t.1) * gDim t.2 * gDenPow L e (gPow ν t.1) +
-      gScal L e sg (gPow ν) T := by simp [gScal]
+    have ih := gScalP_pow P sg ν (T := T) fun u hu => h u (List.mem_cons_of_mem _ hu)
+    have h1 : gScalP P sg (gPow ν) (t :: T) = C (sg t.1) * gDim t.2 * (∏ i, P i ^ gPow ν t.1 i) +
+      gScalP P sg (gPow ν) T := by simp [gScalP]
     rw [h1, ih, gDim_sum J t.2 (h t List.mem_cons_self), Finset.mul_sum, Finset.sum_mul,
       ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
     have h2 : (List.replicate j 0 ++ [t.2.getD j 0]).getD j 0 = t.2.getD j 0 := by simp [List.getD]
     simp only [lPow, List.map_cons, List.filter_cons, h2]
     split_ifs with h3
-    · rw [← gDim_pow]; simp [gScal]
+    · rw [← gDim_pow]; simp [gScalP]
     · have h4 : t.2.getD j 0 = 0 := eq_zero_of_intIsZero (by simpa using h3)
       rw [h4]; simp
 
@@ -241,36 +237,36 @@ theorem eVal_parts {J : ℕ} : ∀ {R : DomPoly}, (∀ t ∈ R, domDigit 9 t.1 <
     simp only [h1, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_range,
       h t List.mem_cons_self, ite_true, eVal_cons, ih]
 
-variable {L : Fin 9 → Fin 3 → ℤ} {e : Fin 9 → ℤ} {sg : List ℤ → ℤ} {ν : List ℤ} {T : LinComb}
+variable {D : List DomPoly} {P : Fin 9 → MvPolynomial (Fin 10) ℤ} {sg : List ℤ → ℤ} {ν : List ℤ}
+  {T : LinComb}
 
 /-- **Soundness of the check of the expansion**, for one power of `d`. -/
-theorem eOK_sound {vs : List (ℕ × ℕ)} {R : DomPoly} {j : ℕ} (h : eOK L e sg ν T vs R j = true) :
-    gScal L e sg (gPow ν) (lPow j T) =
+theorem eOK_sound (hP : ∀ i : Fin 9, eVal (D.getD i []) = eRec (fun _ => 0) (P i))
+    {vs : List (ℕ × ℕ)} {R : DomPoly} {j : ℕ} (h : eOK D sg ν T vs R j = true) :
+    gScalP P sg (gPow ν) (lPow j T) =
       eFor (eVal (R.filter fun t => Nat.beq (domDigit 9 t.1) j)) := by
   simp only [eOK, Bool.and_eq_true] at h
   obtain ⟨h1, h2, h3⟩ := h
   split at h3
   · rename_i X hX
-    have h4 := eExpand_sound L e (ω := fun _ => 0) (fun _ => by norm_num) sg h1 h2 hX
-    have h5 := sub_eq_zero.1 (support_eq_empty.1 (Finset.eq_empty_of_forall_notMem fun m hm =>
-      Nat.not_lt_zero (m 10 + 0) (Nat.le_of_ble_eq_true (h4 m hm))))
     have h6 := (eVal_addE _ _).symm.trans (congrArg eVal (List.isEmpty_iff.1 h3))
     rw [eVal_tree, eVal_neg, eVal_nil, ← sub_eq_add_neg, sub_eq_zero] at h6
-    rw [← h6, ← h5, eFor_eRec]
+    rw [← h6, eExpand_table hP sg h1 h2 hX]
   · cases h3
 
-/-- **The Gaussian mean of the labels is the literal.** `Rs` are the parts of the integrand with the
-parts of the numerator. -/
-theorem lit_sound (hA : ∀ a t, tab.lookup a = some t → A a = t.2 * x (Fin.ofNat 10 t.1))
+/-- **The Gaussian mean of the labels is the literal**, at any point `x`. `Rs` are the parts of the
+integrand with the parts of the numerator, and `P` are the denominators. -/
+theorem lit_sound (hP : ∀ i : Fin 9, eVal (D.getD i []) = eRec (fun _ => 0) (P i))
+    (hA : ∀ a t, tab.lookup a = some t → A a = t.2 * x (Fin.ofNat 10 t.1))
     {us vs : List (ℕ × ℕ)} {z : ℤ} {J : ℕ} {R : DomPoly} {n : NumL} {Rs : List (DomPoly × NumL)}
     (hR : Rs.flatMap Prod.fst = R) (hn : Rs.flatMap Prod.snd = n) (hJ : lDeg J T R = true)
-    (hE : ∀ j < J, eOK L e sg ν T vs R j = true) (hM : ∀ p ∈ Rs, mOK us tab z p.1 p.2 = true) :
-    z * aeval x (lNum L e sg ν T) = lVal A (x 9) n := by
+    (hE : ∀ j < J, eOK D sg ν T vs R j = true) (hM : ∀ p ∈ Rs, mOK us tab z p.1 p.2 = true) :
+    z * aeval x (gE (gScalP P sg (gPow ν) T)) = lVal A (x 9) n := by
   simp only [lDeg, Bool.and_eq_true, List.all_eq_true, Nat.ble_eq, Nat.blt_eq] at hJ
-  have h1 : gScal L e sg (gPow ν) T = eFor (eVal R) := by
-    rw [gScal_pow L e sg ν hJ.1, eVal_parts hJ.2, map_sum]
-    exact Finset.sum_congr rfl fun j hj => eOK_sound (hE j (Finset.mem_range.1 hj))
-  rw [lNum, ← gE_gScal, h1, ← hR, ← hn]
+  have h1 : gScalP P sg (gPow ν) T = eFor (eVal R) := by
+    rw [gScalP_pow P sg ν hJ.1, eVal_parts hJ.2, map_sum]
+    exact Finset.sum_congr rfl fun j hj => eOK_sound hP (hE j (Finset.mem_range.1 hj))
+  rw [h1, ← hR, ← hn]
   clear hR hn h1 hJ hE
   have h0 (p q : DomPoly) : eVal (p ++ q) = eVal p + eVal q := by
     induction p with
@@ -282,5 +278,11 @@ theorem lit_sound (hA : ∀ a t, tab.lookup a = some t → A a = t.2 * x (Fin.of
     rw [List.flatMap_cons, List.flatMap_cons, h0, map_add, map_add, map_add, mul_add,
       mOK_sound hA (hM p List.mem_cons_self), ih fun q hq => hM q (List.mem_cons_of_mem _ hq)]
     simp [lVal]
+
+/-- The integrand of the labels on the lines `L`, `e`, with the table `eDens`. -/
+theorem gE_gScalP (L : Fin 9 → Fin 3 → ℤ) (e : Fin 9 → ℤ) :
+    (∀ i : Fin 9, eVal ((eDens L e fun _ => 0).getD i []) = eRec (fun _ => 0) (gDen L e i)) ∧
+      gE (gScalP (gDen L e) sg (gPow ν) T) = lNum L e sg ν T :=
+  ⟨fun i => eDens_getD L e (fun _ => by norm_num) i, gE_gScal L e sg (gPow ν) T⟩
 
 end QED.ThreeLoopE.SetEGauss
