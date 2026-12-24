@@ -277,7 +277,7 @@ theorem exists_chTwo (hσ : Shift Q σ) (s : Fin 2) (j : Fin 3) :
   rw [cv₂_innerRep]
 
 /-- The one-loop vertex at the parameters `Q`. -/
-noncomputable def oneV (Q : Params) : VertexFun := fun p' p μ =>
+@[expose] noncomputable def oneV (Q : Params) : VertexFun := fun p' p μ =>
   Matrix.of fun i j => vertexValue Q p' p μ i j
 
 /-- The one-loop vertex is `seOneGG 0` with unit `δ₁`. -/
