@@ -7,6 +7,7 @@ module
 
 public import QED.ThreeLoopE.SetEI1PStepData
 public import QED.ThreeLoopE.SetEI1PStepFP
+public import QED.ThreeLoopE.SetEI1S2Ray
 public import QED.ThreeLoopE.SetEI1UStep
 import Mathlib.Tactic.FieldSimp
 
@@ -48,7 +49,7 @@ theorem i1p_gapsQ {t : ℝ} (ht : 0 < t) {y : ℝ} (hy : 0 < y) :
     ∀ p ∈ i1pTabQ.gaps, I1UGap (i1uKerQ t) (i1pRatQ t) y p := by
   simp only [i1pTabQ, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true,
     and_true, I1UGap, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
-    Int.cast_one, Int.cast_neg, Int.cast_ofNat]
+    Int.cast_one, Int.cast_neg]
   and_intros <;> i1u_unfold [i1pRatQ, i1uKerQ] <;> i1u_frac
 
 theorem i1p_gapsT {y : ℝ} (hy : 0 < y) :
@@ -89,13 +90,15 @@ theorem i1p_familyT (B : ℝ) : MwordFamily i1pTabT B 0 (fun i => i1uRat (i1pRat
   · simp only [i1pTabT, List.length_cons, List.length_nil] at hi
     interval_cases i <;> i1u_lead [i1pTabT, i1pRatT, i1uRootT, ite_true, one_ne_zero, ite_false]
   · have h := mwordInf_mul [1] [0, 0] (by simp) (by simp)
-    have z2 : mwordInf [0, 0] = 0 := mwordInf_zeros (by simp [MwordZeros]) (by simp)
-    simp [HPL.shuffle, HPL.shuffleAux, mwordInf_c1, mwordInf_c010, mwordInf_c001, z2] at h
+    have h1 : mwordInf [1, 0, 0] = 0 := by
+      simp [HPL.shuffle, HPL.shuffleAux, mwordInf_c1, mwordInf_c010, mwordInf_c001] at h
+      linarith
+    have e : [1, 0, 0].map i1uRootT = [1, 0, 0] := by simp [i1uRootT]
     simp only [i1pTabT, List.forall_mem_cons]
     refine ⟨?_, ?_, ?_, (i1u_familyT 1).atom⟩
     · simp [i1uRootT, mwordInf_c001]
     · simp [i1uRootT, mwordInf_c010]
-    · simp [i1uRootT, h]
+    · rw [e, h1]; rfl
 
 /-! ### Values of formal sums -/
 
@@ -135,8 +138,9 @@ theorem i1pVal_flatMap {α : Type} (L : List α) (f : α → MwordSum) :
   | cons a L ih => rw [List.flatMap_cons, i1pVal_append, ih, List.map_cons, List.sum_cons]
 
 theorem i1pVal_mul (hq : 0 < q) (ht : 0 < t) (S T : MwordSum) :
-    i1pVal q t (mul S T) = i1pVal q t S * i1pVal q t T :=
-  mul_value _ _ (mwordK_mult (i1uKerQ_good ht (q + 1)) ⟨hq, by linarith⟩) S T
+    i1pVal q t (i1pMul S T) = i1pVal q t S * i1pVal q t T := by
+  rw [i1pMul, forceSum_eq]
+  exact mul_value _ _ (mwordK_mult (i1uKerQ_good ht (q + 1)) ⟨hq, by linarith⟩) S T
 
 @[simp] theorem i1pVal_nil : i1pVal q t [] = 0 := rfl
 
@@ -148,19 +152,23 @@ theorem i1pVal_mul (hq : 0 < q) (ht : 0 < t) (S T : MwordSum) :
   simp [i1pVal, i1pInt, keyValue]
 
 /-- A formal sum whose check succeeds has the value `0`. -/
-theorem i1p_checked (hq : 0 < q) (ht : 0 < t) {b : ℕ} (h : i1pCheck b = true) :
-    i1pVal q t (i1pAll b) = 0 := by
-  rw [i1pCheck, forceSum_eq] at h
+theorem i1p_checked_sum (hq : 0 < q) (ht : 0 < t) {S : MwordSum}
+    (h : mwordChain₂ i1pTabQ i1pTabT i1pV (i1pInput (collect S)) [] = true) :
+    i1pVal q t S = 0 := by
   have H := mwordChain₂_sound (i1p_familyQ ht (q + 1)) (i1p_familyT (t + 1))
     (by decide +kernel) (by decide +kernel) ⟨hq, by linarith⟩ ⟨ht, by linarith⟩
     (by decide +kernel) h
   rw [i1pVal, ← collect_value]
   simp only [List.map_nil, List.sum_nil] at H
-  rw [← H, MwordTable.inputValue, i1pInput, List.map_map, value]
+  refine Eq.trans ?_ H
+  rw [MwordTable.inputValue, i1pInput, List.map_map, value]
   congr 1
-  refine List.map_congr_left fun p _ => ?_
-  simp only [Function.comp_apply, keyValue, i1pC]
-  ring
+  exact List.map_congr_left fun p _ => congrArg _ (mul_comm _ _)
+
+theorem i1p_checked (hq : 0 < q) (ht : 0 < t) {b : ℕ} (h : i1pCheck b = true) :
+    i1pVal q t (i1pAll b) = 0 := by
+  rw [i1pCheck, forceSum_eq] at h
+  exact i1p_checked_sum hq ht h
 
 /-! ### Words at the point `t` -/
 
@@ -273,9 +281,12 @@ theorem i1pRest_value (hq : 0 < q) (ht : 0 < t) {w : List ℕ} (hw : w.length �
   congr 1
   refine List.map_congr_left fun v hv => ?_
   have hl := wordCuts_length _ v hv
-  rw [i1pVal_mul hq ht, i1pVal_word, i1uInT_eq, wordCode_eq, i1pVal_flatMap, mul_left_comm,
-    ← List.sum_map_mul_left]
-  congr 2
+  have e : i1pVal q t ((wordTrans i1uCodeT v.2).flatMap (i1pFin i1pLetT)) =
+      6 * ((wordTrans i1uCodeT v.2).map fun u => mwordK (i7FibKernel i1uRootT) 0 u t).sum := ?_
+  · rw [i1pVal_mul hq ht, i1pVal_word, i1uInT_eq, wordCode_eq, e]
+    ring
+  rw [i1pVal_flatMap, ← List.sum_map_mul_left]
+  congr 1
   refine List.map_congr_left fun x hx => ?_
   have hl' := wordTrans_length _ x hx
   rw [i1pFin_value hq ht (ℓ := i1uRootT) (fun k => by unfold i1uRootT; split_ifs <;> simp)
@@ -286,15 +297,41 @@ theorem i1pRest_value (hq : 0 < q) (ht : 0 < t) {w : List ℕ} (hw : w.length �
 
 /-! ### The 201 terms -/
 
-theorem i1p_s2InT (hq : 0 < q) (w : List ℕ) : s2InT q t w = wordCode i1pCodeT (fun u =>
-    mword (u.map fun k => if k = 0 then 0 else if k = 1 then 1 else q / (1 + q)) t) w := by
-  have h := wordCode_ite (f := i1pCodeT) (g := s2Let q)
-    (r := fun k => if k = 0 then 0 else if k = 1 then 1 else q / (1 + q)) (S := [0, 2, 4])
+/-- The letters in `t` of `s2F`. -/
+noncomputable def i1pRootS (q : ℝ) : ℕ → ℝ
+  | 0 => 0
+  | 1 => 1
+  | _ => q / (1 + q)
+
+theorem i1pRootS_nonneg (hq : 0 < q) : ∀ k, 0 ≤ i1pRootS q k
+  | 0 => le_rfl
+  | 1 => zero_le_one
+  | _ + 2 => (by positivity : 0 ≤ q / (1 + q))
+
+theorem i1pRootS_zero (hq : 0 < q) : ∀ k, i1pRootS q k = 0 ↔ k = 0
+  | 0 => by simp [i1pRootS]
+  | 1 => by simp [i1pRootS]
+  | k + 2 => by
+    have : q / (1 + q) ≠ 0 := by positivity
+    simpa [i1pRootS] using this
+
+theorem i1pRootS_letter (hq : 0 < q) (ht : 0 < t) :
+    ∀ k, i1pC q t (i1pLetS k) = i1pRootS q k / (t + i1pRootS q k)
+  | 0 => by simp [i1pLetS, i1pC_zero, i1pRootS]
+  | 1 => by simp [i1pLetS, i1pC_three, i1pRootS]
+  | k + 2 => by
+    simp only [i1pLetS, i1pC_two, i1pRootS]
+    field_simp
+    ring
+
+theorem i1p_s2InT (w : List ℕ) : s2InT q t w = wordCode i1pCodeT (fun u =>
+    mword (u.map (i1pRootS q)) t) w := by
+  have h := wordCode_ite (f := i1pCodeT) (g := s2Let q) (r := i1pRootS q) (S := [0, 2, 4])
     (fun i hi => ?_) (fun i hi => ?_) (fun v => mword v t) w
   · rw [← h, s2InT]
     simp only [List.mem_cons, List.not_mem_nil, or_false]
   · simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl | rfl <;> exact ⟨_, rfl, by simp [s2Let]⟩
+    rcases hi with rfl | rfl | rfl <;> exact ⟨_, rfl, by simp [s2Let, i1pRootS]⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at hi
     unfold i1pCodeT; split <;> simp_all
 
@@ -313,11 +350,25 @@ theorem i1p_s2InQ (w : List ℕ) :
       all_goals
         have h := hu k hk
         simp only [mem_insert_iff, mem_singleton_iff] at h
-        rcases h with rfl | rfl <;> simp [i1uKerQ, mwordKernel]
+        rcases h with rfl | rfl <;> simp [i1uKerQ]
   · simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl | rfl <;> exact ⟨_, rfl, by simp⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at hi
     unfold i1pCodeQ; split <;> simp_all
+
+/-- Value of one term of `s2F`. -/
+theorem i1pRight_term (hq : 0 < q) (ht : 0 < t) {w : List ℕ} (hw : w.length ≤ 3) :
+    ((wordCuts i1pCodeT w).map fun u => i1pVal q t (i1pFin i1pLetS u.1) *
+      i1pVal q t ((wordTrans i1pCodeQ u.2).flatMap fun v => [([v], [1])])).sum =
+        6 * mwordConv (s2InT q t) (s2InQ q) w := by
+  rw [show s2InT q t = _ from funext i1p_s2InT, mwordConv_code, ← List.sum_map_mul_left]
+  congr 1
+  refine List.map_congr_left fun u hu => ?_
+  have hl := wordCuts_length _ u hu
+  rw [i1pFin_value hq ht (i1pRootS_nonneg hq) (i1pRootS_zero hq) (i1pRootS_letter hq ht)
+    (by omega), i1pVal_flatMap, i1p_s2InQ (t := t), wordCode_eq]
+  simp only [i1pVal_word]
+  ring
 
 /-- Value of a list of terms of `s2F`. -/
 theorem i1pRight_value (hq : 0 < q) (ht : 0 < t) (e : ℤ) {L : List (List ℕ × ℤ × ℤ × ℤ)}
@@ -325,28 +376,10 @@ theorem i1pRight_value (hq : 0 < q) (ht : 0 < t) (e : ℤ) {L : List (List ℕ �
   rw [i1pRight, i1pVal_flatMap, s2Sum, ← List.sum_map_mul_left]
   congr 1
   refine List.map_congr_left fun a ha => ?_
-  rw [s2Word, show s2InT q t = _ from funext (i1p_s2InT hq), mwordConv_code, i1pVal_flatMap,
-    ← List.sum_map_mul_left, ← List.sum_map_mul_left]
-  congr 1
-  refine List.map_congr_left fun u hu => ?_
-  have hl := wordCuts_length _ u hu
-  have hl' := hL a ha
-  rw [List.length_reverse] at hl
-  have h1 : 0 < q / (1 + q) := by positivity
-  rw [i1pVal_mul hq ht, i1pVal_mul hq ht, i1pVal_mul hq ht, i1pVal_int, i1pCst_value,
-    i1pVal_flatMap, i1p_s2InQ (t := t), wordCode_eq,
-    i1pFin_value hq ht (ℓ := fun k => if k = 0 then 0 else if k = 1 then 1 else q / (1 + q))
-      (fun k => by split_ifs <;> positivity)
-      (fun k => by split_ifs <;> simp [*, h1.ne']) (fun k => ?_) (by omega)]
-  · simp only [i1pVal_word]
-    ring
-  · match k with
-    | 0 => simp [i1pLetS, i1pC_zero]
-    | 1 => simp [i1pLetS, i1pC_three]
-    | k + 2 =>
-      simp only [i1pLetS, i1pC_two]
-      simp
-      field_simp
-      ring
+  have h := i1pRight_term hq ht (w := a.1.reverse) (by simpa using hL a ha)
+  rw [i1pVal_flatMap, s2Word, ← i1pCst_value (q := q) (t := t)]
+  simp only [i1pVal_mul hq ht, i1pVal_int, List.sum_map_mul_left]
+  rw [h]
+  ring
 
 end QED.ThreeLoopE

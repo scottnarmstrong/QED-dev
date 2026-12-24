@@ -53,6 +53,9 @@ def i1pAt (c : ℤ) (w : List ℕ) : MwordSum := [([[], w], [c])]
 /-- An integer. -/
 def i1pInt (c : ℤ) : MwordSum := [([[]], [c])]
 
+/-- The product; the second factor is evaluated only once. -/
+def i1pMul (S T : MwordSum) : MwordSum := forceSum T fun T => mul S T
+
 /-- The letters in `p` as letters in `q`. -/
 def i1pLet : ℕ → ℕ
   | 0 => 0
@@ -82,7 +85,7 @@ def i1pRow (k b : ℕ) (u : List ℕ) : MwordSum :=
   | 2 => i1pDouble b u
   | 3 => if b = 1 then i1pAt 1 (0 :: u) ++ i1pAt (-1) (2 :: u) else []
   | 4 => if b = 2 then i1pAt 1 (2 :: u) else []
-  | _ => i1pAt (i1pCoef 4 b) (2 :: u) ++ mul (i1pInt (-1)) (i1pDouble b u)
+  | _ => i1pAt (i1pCoef 4 b) (2 :: u) ++ i1pMul (i1pInt (-1)) (i1pDouble b u)
 
 /-- The words of `mwordMoeb`, with `μ` for the letters. -/
 def i1pMoeb (μ : ℕ → ℕ) : List ℕ → List (ℤ × List ℕ)
@@ -100,7 +103,7 @@ def i1pLog : ℕ → MwordSum
 /-- `6` times a word at the point `t`. -/
 def i1pFin (μ : ℕ → ℕ) (w : List ℕ) : MwordSum :=
   (splits w).flatMap fun p => if p.2.all (Nat.beq 0) then
-    mul ((i1pMoeb μ p.1).flatMap fun a => if a.2 = [] then i1pInt a.1 else i1pAt a.1 a.2)
+    i1pMul ((i1pMoeb μ p.1).flatMap fun a => if a.2 = [] then i1pInt a.1 else i1pAt a.1 a.2)
       (i1pLog p.2.length) else []
 
 /-- The coefficient of a term. -/
@@ -114,13 +117,13 @@ def i1pLetT : ℕ → ℕ
 
 /-- `6` times the part of a word in `q` and `t`. -/
 def i1pRest (w : List ℕ) : MwordSum :=
-  (wordCuts i1uCodeQ w).flatMap fun v => mul [([v.1], [1])]
+  (wordCuts i1uCodeQ w).flatMap fun v => i1pMul [([v.1], [1])]
     ((wordTrans i1uCodeT v.2).flatMap (i1pFin i1pLetT))
 
 /-- A list of terms, integrated over `p`. -/
 def i1pLeft (k b : ℕ) (L : List (List ℕ × ℤ × ℤ × ℤ)) : MwordSum :=
   L.flatMap fun a => (wordCuts i1uCodeP a.1.reverse).flatMap fun u =>
-    mul (i1pRow k b (u.1.map i1pLet)) (mul (i1pCst a) (i1pRest u.2))
+    i1pMul (i1pRow k b (u.1.map i1pLet)) (i1pMul (i1pCst a) (i1pRest u.2))
 
 /-- The letters of `s2InT`. -/
 def i1pCodeT : ℕ → Option ℕ
@@ -145,7 +148,7 @@ def i1pLetS : ℕ → ℕ
 /-- `6 e` times a list of terms of `s2F`. -/
 def i1pRight (e : ℤ) (L : List (List ℕ × ℤ × ℤ × ℤ)) : MwordSum :=
   L.flatMap fun a => (wordCuts i1pCodeT a.1.reverse).flatMap fun u =>
-    mul (i1pInt e) (mul (i1pCst a) (mul (i1pFin i1pLetS u.1)
+    i1pMul (i1pInt e) (i1pMul (i1pCst a) (i1pMul (i1pFin i1pLetS u.1)
       ((wordTrans i1pCodeQ u.2).flatMap fun v => [([v], [1])])))
 
 /-- All terms with the prefactor `b`, the 201 terms subtracted. -/

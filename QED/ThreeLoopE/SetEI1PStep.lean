@@ -31,8 +31,9 @@ noncomputable def i1pPre (q t : ℝ) (k : ℕ) (p : ℝ) : ℝ :=
   | 2 => p * q * t / (2 * (t + 1) * i1UDen p q t ^ 2)
   | 3 => q * t / (2 * (t + 1) * i1UDen p q t)
   | 4 => p * q / (2 * i1UDen p q t)
-  | _ => p * t * (q * t + q + t) * (p * q * t + p * q + p * t + p + q) /
+  | 5 => p * t * (q * t + q + t) * (p * q * t + p * q + p * t + p + q) /
       (2 * (t + 1) * i1UDen p q t ^ 2)
+  | _ => 0
 
 /-- The sum over the three prefactors `1 / (t + 1)`, `t / (t + 1)`, `q / (q t + q + t)`. -/
 noncomputable def i1pSum (q t : ℝ) (f : ℕ → ℝ) : ℝ :=
@@ -56,13 +57,12 @@ theorem i1pC_nonneg (hq : 0 < q) (ht : 0 < t) (k : ℕ) : 0 ≤ i1pC q t (i1pLet
   | 0 => exact i1pC_zero.ge
   | 1 => rw [i1pLet, i1pC_three]; positivity
   | 2 => rw [i1pLet, i1pC_four]; positivity
-  | k + 3 => rw [i1pLet, i1pC_five]; positivity
+  | k + 3 => change 0 ≤ i1pC q t 5; rw [i1pC_five]; positivity
 
 theorem i1pDen_eq (hq : 0 < q) (ht : 0 < t) : i1UDen p q t =
     (q * t + q + t) * (p + q / (q * t + q + t)) := by
   unfold i1UDen
   field_simp
-  ring
 
 /-- The coefficients of the double pole. -/
 theorem i1pCoef_sum (hq : 0 < q) (ht : 0 < t) {x : ℕ} (hx : x = 0 ∨ x = 3 ∨ x = 4) :
@@ -112,8 +112,8 @@ theorem i1pDouble_value (hq : 0 < q) (ht : 0 < t) {u : List ℕ} (hu : u.head? �
       have h3 : k < 3 := by omega
       interval_cases k <;> simp [i1pLet]
     obtain ⟨h1, h2⟩ := i1pCoef_sum hq ht hk
-    rw [List.map_cons, List.map_cons, mwordPole_one_cons h1.symm, div_eq_mul_inv,
-      mul_comm (_ - _), ← mul_assoc, ← h2, ← i1pSum_mul]
+    rw [List.map_cons, List.map_cons, mwordPole_one_cons h1.symm,
+      div_eq_mul_inv (mwordInf _ - mwordInf _), mul_comm (mwordInf _ - mwordInf _), ← mul_assoc, ← h2, ← i1pSum_mul]
     congr 1
     funext b
     simp only [i1pDouble, i1pVal_append, i1pVal_at, List.map_cons, i1pC_two]
@@ -143,13 +143,14 @@ theorem i1pRow_hasFP (hq : 0 < q) (ht : 0 < t) {k : ℕ} (hk : 1 ≤ k ∧ k ≤
       field_simp
       ring
     · simp [i1pSum, i1pRow, i1pVal_append, i1pC_zero, i1pC_two, ← hm]
+      field_simp
       ring
   · refine ((f2.const_mul (q * t / (2 * (t + 1) * m ^ 2))).congr fun p hp => ?_).congr_val ?_
     · have : p + q / m ≠ 0 := by positivity
       rw [i1pPre, hD]
       field_simp
     · simp only [i1pRow]
-      rw [s2 (.inl rfl)]
+      rw [s2 (.inl rfl), ← hm]
       field_simp
   · refine ((((f0.sub f1).const_mul (t / (2 * (t + 1)))).congr fun p hp => ?_)).congr_val ?_
     · have : p + q / m ≠ 0 := by positivity
@@ -157,13 +158,14 @@ theorem i1pRow_hasFP (hq : 0 < q) (ht : 0 < t) {k : ℕ} (hk : 1 ≤ k ∧ k ≤
       field_simp
       ring
     · simp [i1pSum, i1pRow, i1pVal_append, i1pC_zero, i1pC_two, ← hm]
+      field_simp
       ring
   · refine ((f1.const_mul (q / (2 * m))).congr fun p hp => ?_).congr_val ?_
     · have : p + q / m ≠ 0 := by positivity
       rw [i1pPre, hD]
       field_simp
     · simp [i1pSum, i1pRow, i1pC_two, ← hm]
-      ring
+      field_simp
   · refine (((f1.const_mul (t / (2 * (t + 1)) * (1 + 1 / m))).sub
       (f2.const_mul (q * t / (2 * (t + 1) * m ^ 2)))).congr fun p hp => ?_).congr_val ?_
     · have : p + q / m ≠ 0 := by positivity
@@ -183,7 +185,7 @@ theorem i1pRow_hasFP (hq : 0 < q) (ht : 0 < t) {k : ℕ} (hk : 1 ≤ k ∧ k ≤
       have e' (V : ℝ) (f : ℕ → ℝ) : i1pSum q t (fun b => (i1pCoef 4 b : ℝ) * V +
           ((-1 : ℤ) : ℝ) * f b) = i1pSum q t (fun b => (i1pCoef 4 b : ℝ)) * V - i1pSum q t f := by
         unfold i1pSum; push_cast; ring
-      rw [e', e, h2]
+      rw [e', e, h2, ← hm]
       field_simp
 
 /-- The condition on the words of the parts `2` and `5`. -/
@@ -191,7 +193,7 @@ def i1pHead (k : ℕ) (L : List (List ℕ × ℤ × ℤ × ℤ)) : Bool :=
   L.all fun a => Nat.ble a.1.length 3 && (wordCuts i1uCodeP a.1.reverse).all fun u =>
     u.1.all (fun i => Nat.ble i 3) && (!(k == 2 || k == 5) || !(u.1.headD 0 == 3))
 
-theorem i1p_inP (hq : 0 < q) (ht : 0 < t) (w : List ℕ) : i1uInP p q t w =
+theorem i1p_inP (w : List ℕ) : i1uInP p q t w =
     wordCode i1uCodeP (fun u => mword ((u.map i1pLet).map (i1pC q t)) p) w := by
   simp only [List.map_map]
   refine wordCode_ite (g := i1uLetP q t) (r := i1pC q t ∘ i1pLet) (S := [2, 6, 7, 8])
@@ -218,7 +220,7 @@ theorem i1pLeft_hasFP (hq : 0 < q) (ht : 0 < t) {k : ℕ} (hk : 1 ≤ k ∧ k �
     · rw [i1uSum, ← List.sum_map_mul_left]
       congr 1
       refine List.map_congr_left fun a _ => ?_
-      rw [i1uWord, show i1uInP p q t = _ from funext (i1p_inP hq ht), mwordConv_code,
+      rw [i1uWord, show i1uInP p q t = _ from funext i1p_inP, mwordConv_code,
         ← List.sum_map_mul_left, ← List.sum_map_mul_left]
       congr 1
       refine List.map_congr_left fun u _ => ?_
