@@ -32,9 +32,42 @@ def fac : CPoly :=
 def linkPar : Pack.Par :=
   ⟨[3, 3, 3, 1, 1, 6, 6, 11, 11, 7, 13], [2, 2, 2, 0, 0, 5, 5, 10, 10, 6, 10], 1001, 40⟩
 
-/-- **The numerator of the counterterm function** is a multiple of `uN`. -/
+private theorem link0 : Pack.mulEq linkPar fac [(6, 6), (7, 11)] (Pack.part 5 0 v1aN)
+    (Pack.part 5 0 uN) = true := by decide +kernel
+
+private theorem link1 : Pack.mulEq linkPar fac [(6, 6), (7, 11)] (Pack.part 5 1 v1aN)
+    (Pack.part 5 1 uN) = true := by decide +kernel
+
+private theorem link2 : Pack.mulEq linkPar fac [(6, 6), (7, 11)] (Pack.part 5 2 v1aN)
+    (Pack.part 5 2 uN) = true := by decide +kernel
+
+private theorem link3 : Pack.mulEq linkPar fac [(6, 6), (7, 11)] (Pack.part 5 3 v1aN)
+    (Pack.part 5 3 uN) = true := by decide +kernel
+
+private theorem link4 : Pack.mulEq linkPar fac [(6, 6), (7, 11)] (Pack.part 5 4 v1aN)
+    (Pack.part 5 4 uN) = true := by decide +kernel
+
+private theorem link5 : Pack.mulEq linkPar fac [(6, 6), (7, 11)] (Pack.part 5 5 v1aN)
+    (Pack.part 5 5 uN) = true := by decide +kernel
+
+private theorem link_deg : (v1aN.all (fun t => Nat.blt (t.1.getD 5 0) 6) &&
+    uN.all fun t => Nat.blt (t.1.getD 5 0) 6) = true := by decide +kernel
+
+/-- **The numerator of the counterterm function** is a multiple of `uN`. The kernel compares the
+parts with the powers `0, .., 5` of `R₀₀` one after the other, to use less memory. -/
 theorem v1aN_uN : Pack.mulEq linkPar fac [(5, 6), (6, 6), (7, 11)] v1aN uN = true := by
-  decide +kernel
+  have h := link_deg
+  rw [Bool.and_eq_true] at h
+  rw [Pack.mulEq, h.1, h.2, Bool.true_and, Bool.true_and, List.all_eq_true]
+  intro k hk
+  have hk := List.mem_range.1 hk
+  match k, hk with
+  | 0, _ => exact link0
+  | 1, _ => exact link1
+  | 2, _ => exact link2
+  | 3, _ => exact link3
+  | 4, _ => exact link4
+  | 5, _ => exact link5
 
 /-- **Control**: with the constant part of the factor alone the comparison fails, already for the
 highest power of `R₀₀`. -/
