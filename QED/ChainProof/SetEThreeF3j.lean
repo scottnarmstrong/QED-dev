@@ -19,7 +19,8 @@ denominators give `1 / Γ(3)² = 1/4`.
 
 * `densThree_f3j`: the density of the link is `1/4 * jBare 4`.
 * `linkConst_f3j`: the factor of `jBare 4` in the link is `jConst 4 = 1/12288`.
-* `familyDiagLink_f3j_of_contour`: the link, conditional on `ContourForm P₀ 9`, which is not proved.
+* `familyDiagLink_f3j_of_contour`: the link, from `ContourForm P₀ 9`, which
+  `contourForm` proves in `SetEThreeContour.lean`.
 -/
 
 @[expose] public section
@@ -94,9 +95,9 @@ times the factor of the Schwinger integrals is `jConst 4 = 1/12288`. -/
 theorem linkConst_f3j : setEConst 4 * facT jNu = jConst 4 ∧ jConst 4 = ((1 / 12288 : ℝ) : ℂ) :=
   ⟨by rw [facT_f3j, jConst, mul_one_div], jConst_four⟩
 
-/-- **The link of f3j, conditional on the contour part.** The value of the diagrams of f3j is
-`jConst 4 = 1/12288` times the regulated integral of `jBare 4`. The hypothesis `H` is not
-proved. -/
+/-- **The link of f3j, from the contour part.** The value of the diagrams of f3j is
+`jConst 4 = 1/12288` times the regulated integral of `jBare 4`. The hypothesis `H` is
+proved in `contourForm`. -/
 theorem familyDiagLink_f3j_of_contour {P₀ : Params} (he : P₀.e ≠ 0) (hm : 0 < P₀.m)
     (H : ContourForm P₀ 9) {a : ℝ → ℝ → ℝ}
     (ha : ∀ mγ Λ, 0 < mγ → mγ < Λ → mγ < 2 * P₀.m → (a mγ Λ : ℂ) = jConst 4 *

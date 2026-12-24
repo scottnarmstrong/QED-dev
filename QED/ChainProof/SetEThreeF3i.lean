@@ -19,7 +19,8 @@ The family f3i has the lines `ν = (1, 1, 1, 3, 2, 2, 2)`. The Schwinger integra
 * `densThree_f3i`: the density of the link is `1/2` times the unsubtracted term
   `iTerm .one false 4`.
 * `linkConst_f3i`: the factor of `iTerm .one false 4` in the link is `iConst 4 = 1/6144`.
-* `familyDiagLink_f3i_of_contour`: the link, conditional on `ContourForm P₀ 8`, which is not proved.
+* `familyDiagLink_f3i_of_contour`: the link, from `ContourForm P₀ 8`, which
+  `contourForm` proves in `SetEThreeContour.lean`.
 -/
 
 @[expose] public section
@@ -74,9 +75,9 @@ families times the factor of the Schwinger integrals is `iConst 4 = 1/6144`. -/
 theorem linkConst_f3i : setEConst 4 * facT iNu = iConst 4 ∧ iConst 4 = ((1 / 6144 : ℝ) : ℂ) :=
   ⟨by rw [facT_f3i, iConst, mul_one_div], by rw [iConst, setEConst_four]; norm_num⟩
 
-/-- **The link of f3i, conditional on the contour part.** The value of the diagrams of f3i is
-`iConst 4 = 1/6144` times the regulated integral of `iTerm .one false 4`. The hypothesis `H` is not
-proved. -/
+/-- **The link of f3i, from the contour part.** The value of the diagrams of f3i is
+`iConst 4 = 1/6144` times the regulated integral of `iTerm .one false 4`. The hypothesis `H` is
+proved in `contourForm`. -/
 theorem familyDiagLink_f3i_of_contour {P₀ : Params} (he : P₀.e ≠ 0) (hm : 0 < P₀.m)
     (H : ContourForm P₀ 8) {a : ℝ → ℝ → ℝ}
     (ha : ∀ mγ Λ, 0 < mγ → mγ < Λ → mγ < 2 * P₀.m → (a mγ Λ : ℂ) = iConst 4 *

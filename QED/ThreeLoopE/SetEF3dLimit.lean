@@ -23,7 +23,7 @@ remainders `dRm`, `dRd` and the finite part `dFin`, the hypotheses `hmodel` and 
 `d = 4`: the Schwinger factors `1 / ∏ Γ(νᵢ)` with `ν = (1, 1, 1, 2, 2, 2, 2, 2)` (`dNu`) are `1`,
 and the signs of the Minkowski denominators are in `dLiftSign`. At `d = 4` the link
 `QED.ChainProof.SetEThree.familyDiagLink_f3d_of_contour` confirms the factor for the term
-`dTerm .one 4`, **conditional on the contour part** `ContourForm P₀ 3`, which is not proved. For
+`dTerm .one 4`; its hypothesis `ContourForm P₀ 3` is proved (`contourForm`). For
 `d ≠ 4` the factor is derived by hand and not verified in Lean. A wrong factor would not be detected
 by the theorems of this file.
 -/
