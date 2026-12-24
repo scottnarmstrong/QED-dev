@@ -14,6 +14,7 @@ public import Lean.Elab.Command
 
 Untrusted functions that compute literals for a family from its label tables:
 
+* `rdT` reads a label table;
 * `expn` and `mean` compute the lifted numerator after the Gaussian integration, `part` and `soft`
   its leading parts and the one-soft operation, and `num` the numerator of a term in the atoms;
 * `addLit` and `addList` add definitions whose values are literals.
@@ -38,21 +39,23 @@ def addLit {α : Type} [ToExpr α] (n : Name) (v : α) : CommandElabM Unit := li
       hints := .abbrev
       safety := .safe }
 
-/-- Add the list `l` as `n`, the join of the definitions `n_0`, `n_1`, .. with at most `k` entries
-each. -/
-def addList {α : Type} [ToExpr α] (n : Name) (k : ℕ) (l : List α) : CommandElabM Unit := do
-  let ns := (List.range ((l.length + k - 1) / k)).map fun i => (i, n.appendAfter s!"_{i}")
-  for (i, m) in ns do addLit m ((l.drop (k * i)).take k)
+/-- Add the join of the lists `ls` as `n`; the lists are the definitions `n_0`, `n_1`, .. -/
+def addJoin {α : Type} [ToExpr α] (n : Name) (ls : List (List α)) : CommandElabM Unit := do
+  let ns := ls.zipIdx.map fun l => (l.1, n.appendAfter s!"_{l.2}")
+  for (l, m) in ns do addLit m l
   let p ← getCurrNamespace
-  let t := toTypeExpr (List α)
   liftCoreM <| addDecl (forceExpose := true) <| .defnDecl
     { name := p ++ n
       levelParams := []
-      type := t
+      type := toTypeExpr (List α)
       value := ns.foldr (fun m e => mkApp3 (mkConst ``List.append [0]) (toTypeExpr α)
         (mkConst (p ++ m.2)) e) (toExpr ([] : List α))
       hints := .abbrev
       safety := .safe }
+
+/-- Add the list `l` as `n`, in parts with at most `k` entries each. -/
+def addList {α : Type} [ToExpr α] (n : Name) (k : ℕ) (l : List α) : CommandElabM Unit :=
+  addJoin n ((List.range ((l.length + k - 1) / k)).map fun i => (l.drop (k * i)).take k)
 
 /-! ### Labels -/
 
@@ -152,6 +155,20 @@ def expn (B : List (List ℤ)) (w ν : List ℤ) (L : List (List ℤ)) (e : List
 def mean (R : Pk) : Pk :=
   clr <| horner #[opU 0, opU 1, opU 2, opQ 0 0, opQ 0 1, opQ 0 2, opQ 1 1, opQ 1 2, opQ 2 2]
     [8, 7, 5, 2, 6, 4, 1, 3, 0] (R.toList.map fun t => (t.1 % V 9, {(t.1 / V 9 * V 9, t.2)}))
+
+/-- The degrees of a monomial in the three momenta, as one number. -/
+def mdeg (m : ℕ) : ℕ := dg m 0 + 2 * dg m 3 + dg m 4 + dg m 5 +
+  32 * (dg m 1 + dg m 4 + 2 * dg m 6 + dg m 7) + 1024 * (dg m 2 + dg m 5 + dg m 7 + 2 * dg m 8)
+
+/-- Split into parts which are sums of components for `mdeg`; a part has at most `k` terms or one
+component. The Gaussian mean of a part is a part of the Gaussian mean. -/
+def split (k : ℕ) (p : Pk) : List (List (ℕ × ℤ)) :=
+  let l := (p.toList.map fun t => (mdeg t.1, t)).mergeSort fun a b =>
+    a.1 < b.1 || a.1 == b.1 && a.2.1 ≤ b.2.1
+  let g := (l.splitBy fun a b => a.1 == b.1).map (·.map (·.2))
+  (g.foldr (init := []) fun a s => match s with
+    | b :: s => if a.length + b.length ≤ k then (a ++ b) :: s else a :: b :: s
+    | [] => [a])
 
 /-! ### Numerators of the terms -/
 
