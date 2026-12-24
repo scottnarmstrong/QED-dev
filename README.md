@@ -90,15 +90,15 @@ worker-sessions spent and a range for what is left, and
 | Set (c) | 87 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (d) | 133 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (e) | 98 | 31–92 | 61% | 52–76% | `████████████░░░░░░░░` |
-| Model link and assembly | 39 | 8–21 | 73% | 65–83% | `███████████████░░░░░` |
-| **Total** | 420 | 39–113 | **85%** | 79–92% | `█████████████████░░░` |
+| Model link and assembly | 40 | 7–19 | 75% | 68–85% | `███████████████░░░░░` |
+| **Total** | 421 | 38–111 | **85%** | 79–92% | `█████████████████░░░` |
 
 Open items (remaining range, part, item):
 
 - 22–64 (Set (e)): masters: all proved except the value of I1 (stages 1, 2 and the first terms of the t integration are proved); also left: the link of I1 and I4 to family values
 - 7–22 (Set (e)): analytic layer: data, bridges and sharp densities of all ten families, and the bounds of f3a, f3c, f3d, f3f, f3j are proved; left: the bounds of f3b (f3e), f3g, f3h, f3i, and the link of the family integrals to the masters (first step proved)
 - 2–6 (Set (e)): diagram expressions, projection and counterterms: proved at d = 4; left: the d-dimensional numerators for the scheme comparison
-- 8–21 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (reviewed on paper, first Lean test running) and the seal audit
+- 7–19 (Model link and assembly): model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (reviewed on paper, first Lean test running) and the seal audit
 <!-- HQ:threeloop:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters.
