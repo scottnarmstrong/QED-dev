@@ -1,5 +1,9 @@
 # I₁ (packet A1): offline route report
 
+**Update 2026-12-23 (A1b, at the end of this file): still no complete route. The gluing is solved at symbol
+level, but the last two-variable integral has two square roots that no tried chart removes together. The
+Laporta-Remiddi 1995 method does not carry over to the numerator of I₁.**
+
 Offline notes (2026-12-23); the scripts named below are not in the repository. The target
 `i1PInt 0 = setELaurentI1 0` is open and no complete route is known yet.
 
@@ -184,3 +188,138 @@ one-variable values (letters 0, +-1, and c^2+1 if it survives) from `QED/Polylog
 integrated one electron variable at fixed shape; this route needs four integrations of functions with up to about 2,100 symbol
 words but few prefactors. A reflective hyperlogarithm checker (the "shared integrator" of HE6-LAUNCH) would
 change this estimate most, and I would not start P3 or P4 without it.
+
+# Follow-up A1b (offline, 2026-12-23)
+
+# A1b: offline route for I1 at zero regulator (2026-12-23)
+
+## 0. Status
+
+**No complete route. STOPPED at the base integral, with the obstruction located and measured.**
+Target: `i1PInt 0 = setELaurentI1 0 = 5 zeta(5) - pi^2 zeta(3)/2 = -0.747274275175038722934...`,
+starting from `i1PInt_zero_eq_groupedElectronPeriod` (4-D integral of the weight-2 density J3 of A1's section 4).
+
+| Candidate | Result |
+| --- | --- |
+| Parametric, A1's split route (gluing O1) | The gluing in the fibre is SOLVED at symbol level: one common fibre, no split there (section 2). The base function then has two square roots, and every base chart tried leaves letters that are not linear (section 3). |
+| Laporta-Remiddi 1995 | Rejected: the numerator removes the mechanism the paper relies on, and its three square roots form a genus-1 fibre in both orders tried (section 5). |
+| IBP: a finite integral other than I1 | Rejected as no cheaper. The order question is undecided for lack of an IBP solver (section 6). |
+
+Nothing here is checked to 20 digits at function level: O2 (a function-level integrator) was NOT built. All statements about
+integrated stages are at the level of symbols, except where a numerical check is named. Every coefficient below was derived, none fitted.
+
+## 1. What was verified from packet A1
+
+- A1's scripts run here and reproduce its stated letters: `orders.py` (plain gauge), `j0prime.py`, `cert_i1.py` (2 I1 = (3d-13)/(d-4) J0 + lower;
+  pole orders up to (d-4)^-4).
+- The 90-piece form of J3 (`pieces.py`) equals A1's `g3.J3` to 30 digits at a test point.
+- The 69 non-finite points are explained and harmless (section 7).
+- A1's account of the obstruction (quadratic F0) is consistent with what I see: group 0 needs u = y0/y3 first and group 6 needs t first (section 3).
+
+## 2. Gluing in the fibre: solved at symbol level (no split, one chart)
+
+Chart (A1): y = (u t, p, 1-t, t, q) in the gauge y2+y3 = 1, measure t du dt dp dq. Fibre = (u, t), base = (p, q).
+
+- **Groups 1-7**, order t then u (A1 `pipe.py`): 747 words, then 2112 (base letters in c, s with p = c^2 s - 1, q = s - 1).
+- **Group 0**, order u then t (`j5sum.py`, `g0r.py`), with the base rationalized by p = (q+1) r (r+1):
+  344 words, then 2006. Every letter is linear at each step (`g0r.py`: also continues in q, 383 words).
+- **Why the sum needs no correction.** Both parts are integrated over the same fibre with the same tangential base points
+  (t at 0 and 1, u at 0 and infinity), so the regularized fibre integrals add up to the fibre integral of J3. The only overlap of
+  the divergences, t -> 0 with u -> infinity, is a product in t and u, so the order of the two steps does not matter there.
+  This is an argument, not yet a numerical check (it needs the O2 integrator).
+- **Common base function J5(p,q)** (`j5sum.py`, data in `data/J5.pkl`): 1904 words (504 of weight 3, 1400 of weight 4). Every
+  weight-4 word has the single prefactor 1/(p-q)^2 (times 1/((c^2-1)^2 s^2)). Letters in (s,c): c, c+-1, s, s-1, sc+-1, sc^2-1,
+  sc^2+s-1, sc^2+s-2, sc^2+-sc+s-1, and o1 = log((e-1)/(e+1)), o2 = log((se+s-2)/(se-s+2)) with e = rho2/(q+1).
+- **Two square roots, both forced.** rho1 = sqrt((p+1)(q+1)) comes from groups 1-7 (A1's L13); rho2 = sqrt((q+1)(q+1+4p)) is the
+  discriminant of the t-step letter t^2+tq-pq-t-p-q of group 0. The 88 words with o-letters always contain two odd entries, so they are
+  even under rho2 -> -rho2, but they do not cancel.
+
+Counterterm searches for a split (sections 4) are superseded by this, but they are recorded because one result is negative and corrected.
+
+## 3. The base integral: where it stops
+
+The order scan over all 24 orders on the F0 chart, per group (`ordersF0.py`, `ordersF0.log`):
+group 0 works only with u first, and then its t-step needs rho2; group 6 works only with t first, and then its u-step needs rho1.
+**So no fibre avoids both roots; J5 has both.** The base charts tried:
+
+| Base chart | First variable | Letters not linear in it (`baseLam.py`, `baseMu.py`) |
+| --- | --- | --- |
+| (c,e): c = rho1/(q+1), e = rho2/(q+1), q+1 = 4/(1+4c^2-e^2) | c or e | 1+4c^2-e^2, 3-4c^2+e^2, 1-2c^2+e^2, 3+-4c+e^2, e^2+3: roots sqrt(e^2-1), sqrt(e^2+3), sqrt((e^2+1)/2) in c; sqrt(1+4c^2), sqrt(4c^2-3), ... in e |
+| p first: e-2c = lambda, e+2c = k/lambda, k = (q-3)/(q+1) | lambda | 5 quadratics, discriminants q+1, (q+1)(5q+1), (q-3)(q+1); 4 quartics (from p+q, p+q+1, p+q+1 +- rho1) |
+| q first: p+1 = pi^2, q+1 = pi^2 z^2, conic in z by mu | mu | 5 quadratics, discriminants 4pi^2-3, 5pi^2-4, pi^2-1; 4 quartics |
+
+In each chart at least three independent square roots appear in the second variable, so no further substitution rationalizes them
+together. **This is the stop-rule letter: J5 has no base chart tried in which all letters are linear.**
+
+**What would still work, and its cost (not done).** Split J5 only in the base: the group-0 part in the chart (q, e), with e = 2r+1, where the order
+q then e is linear (`g0r.py`: final letters e, e+-1, e^2+3, e^2-5), and the groups 1-7 part in (s,c), order s then c (A1: final
+letters c, c+-1, c^2+1). Each part then diverges at the base boundary (rays (0,1,0,0,1) and (1,0,0,1,0) of section 4), and the two
+regularizations (tangential base points in different charts) differ by computable boundary terms. Cost: the final one-variable
+integrals have letters over Q(sqrt5, i sqrt3, i). sqrt5 must cancel in the sum, since the target has no golden-ratio part. For Lean
+this needs polylogarithms at sixth roots of unity and at the golden ratio, none of which `QED/Polylog` has.
+
+## 4. Counterterm searches (split in the 5-D domain)
+
+Ansatz: (group-0 pieces) + K, K a rational combination of logarithms and dilogarithms with letters linear on both charts. Test: the
+leading behaviour on every boundary ray (entries 0..2) and on the two interior poles (a8 = 0, delta = 0) must be matched.
+- **Retracted:** `span2.py`-`t8.py` reported such a K. It came from too few sample points; its coefficients were irrational, and with
+  24 to 260 points per stratum (`t9.py`-`t11.py`) the ansatz is inconsistent.
+- **Measured (`t11.py`, `t12.py`, `t13.py`):** with the letter L2 = y0y2+y0y3+y1y3+y2y3 added, EVERY stratum alone is matched with
+  rational coefficients, but not all together. The pairwise conflicts all involve rays (0,1,0,0,1) and (1,0,0,1,0), with one exception: (1,1,0,0,1) against (0,1,1,1,1).
+- `t14.py`: subtracting those two rays by their exact leading terms (`lead.py`), localized, does not remove the conflict either.
+- Also negative: no Stokes identity removes U (`stokes1.py`) or F (`stokes2.py`) at the orders tried; the chart through the
+  triple point (1,-1,0,-1,1) leaves 26 letters, 6 of them quadratic in its first variable (`tau.py`).
+
+## 5. Laporta-Remiddi 1995 (PLB 356, 390), as a third candidate
+
+- **Routing confirmed.** In eq. (1), the photons p-q, k, p-r join vertices (1,4), (2,5), (3,6) along the electron line (q, q-k,
+  -(p-q-r+k), r-k, r), as Lean's y5, y6, y7 do. The numerator p.k2 of I1 is p.k with k the MIDDLE photon, which lies INSIDE the
+  inserted vertex V, not in the outer q loop.
+- **The numerator changes the set-up (`lr_cut.py`).** On the six-line cut of V, the Baikov polynomial in the free product z = p.k is
+  z^2 (2z-u)(2z-u+4)/4, u = t+q^2+1 (m = 1). At d = 4 the cut integrand is z^(n-1) dz / sqrt((2z-u)(2z-u+4)).
+  The scalar (n = 0) has a pole at z = 0, which gives the prefactor 1/sqrt(u(u-4)) of LR eq. (7); this check confirms the computation.
+  I1 (n = 1) has no pole: the cut is a logarithm containing sqrt(u(u-4)), so Im V1 = H1/R with H1 of weight 4. The paper's
+  mechanism (the square root in the prefactor and in every derivative, eqs. (20)-(22)) and its I5 = 0 (eq. (26)) both use the scalar
+  prefactor, so neither transfers. Weight: 4 in H1 plus 1 from the outer integrals gives 5, as the target requires.
+- **Roots (`lr_letters.py`).** t = (v+1/v)^2 and q^2+1+t = sqrt(t)(w+1/w) rationalize R and sqrt(t(t-4)) together; the paper's
+  K1..K12 become 13 letters, all linear in w. But then u(u-4) = (v^2+1)(w^2+1)(v^2w^2+v^2-4vw+w^2+1)/(v^2w^2), of degree 4 in w with distinct roots,
+  so the fibre at fixed v has genus 1. In the paper's own order (u, then b^2 = u^2-4t) the quartic is (u^2-b^2)(u^2-16-b^2), with u+4 not a square:
+  genus 1 again. The three roots cannot be rationalized together in either order.
+- **Not done:** H1, and the 20-digit check of the 2-D form (question 2): H1 is a new function, the paper gives no data for it, and the
+  root obstruction already bars this route from linear letters. Question 4 (real variables): t is the ratio of the two coefficients of (p-q)^2 in the parametric
+  F of V, and in the Euclidean setting with p^2 = -1 no continuation is needed, so the contour step (15) is avoidable; the H1 problem is not.
+- **Use:** an independent check of J0(4). The quasi-Monte Carlo run (`j0num.py`) gives 2.61 +- 0.14 against 64 x 0.042698065 = 2.733: consistent but weak.
+
+## 6. IBP alternative: another finite integral
+
+- **The derivative is not intrinsic.** On the maximal cut, the top sector has two masters, J0 and I1. A1's recursion
+  M_(n+1)/M_n = -2(n+1+3(d-5)/2)/(n+2+2(d-5)) gives M_0/M_1 -> 0 at d = 4: J0(4) is a combination of lower masters. So any finite top-sector
+  integral X with X = a(d) I1 + b(d) J0 + lower and a(4) != 0 gives I1(4) from X(4), lower masters and J0(4), with no derivative.
+- **But X is no cheaper.** Every top-sector X (dots, numerators, d = 4 or 6) has a parametric integrand with letters in {U, F}; with
+  U^0 (dotted scalars at d = 4, or d = 6) only F remains. Measured (`a1/j0prime.py`, rerun): the F part {C,D} after the photons has a letter quadratic in
+  every electron parameter, no reducible subset in the plain gauge, and only t in the F0 chart. That is no better than I1's {U,F}.
+- **Undecided:** whether some X also keeps the lower-master orders within the proved ones (eps^1). Settling it needs the full reduction
+  of X, and no IBP solver is installed (Kira, FIRE and Reduze are absent); the landed certificates hold only the reductions of I1, I6 and I7.
+  Since X's evaluation is no cheaper, I did not pursue it.
+
+## 7. A1's 69 non-finite points
+
+`j3bad.c` (A1's `j3q.c` with a print on each skipped point) at h = 0.08 finds the same 69 points. All of them lie in one extreme corner:
+y0 and y4 between 1e-19 and 1e-14, y1 and y3 between 1e15 and 1e20 (y2 = 1). Ratios there reach 1e-35 to 1e-40, beyond quad
+precision, so a cancelling difference rounds to 0 and its logarithm is infinite. At 80 digits (`badpts.py`, using `g3.J3`) the 69
+points contribute 1.6e-85 in total. **Skipping them was harmless; A1's 12-digit agreement stands.**
+
+## 8. Recommendation and size
+
+No Lean packet for I1 yet. The cheapest open direction is section 3's split in the BASE only (the fibre is already common), with
+(a) the O2 function-level integrator, (b) the boundary terms between the two base charts, and (c) the final one-variable integrals
+over Q(sqrt5, i sqrt3, i). Before that, one more offline check is worth its cost: whether sqrt5 (the letter e^2-5) already cancels
+within group 0. If it does not, the final values need polylogarithms at the golden ratio, which `QED/Polylog` does not have.
+**Size: none can be given honestly.** There is no complete route. The only basis available is A1's: 15,000 to 30,000 lines for a
+four-stage hyperlogarithm route, and the fields Q(i sqrt3, sqrt5) would add to it.
+
+## Files (all in this directory; Python: `venv/bin/python`)
+`pieces.py` J3 as 90 pieces; `span*.py`, `t5.py`-`t14.py`, `lead.py` counterterm searches; `g0xt.py`, `ghostxt.py`, `g0r.py`, `g0even.py`,
+`g0odd.py` group 0 on the common fibre; `j5sum.py` J5 (writes `data/J5.pkl`); `oddtot.py` its root words; `ordersF0.py` order scan;
+`baseLam.py`, `baseMu.py` base charts; `tau.py`, `stokes1.py`, `stokes2.py` negative tests; `lr_cut.py`, `lr_letters.py`, `j0num.py`
+Laporta-Remiddi; `j3bad.c` non-finite points. `laporta-remiddi-1995.pdf` and `lr95/` must stay out of git.
