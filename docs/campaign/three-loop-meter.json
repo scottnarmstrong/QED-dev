@@ -166,7 +166,7 @@
   {
    "set": "e",
    "item": "masters: all proved except the value of I1 (stages 1, 2 and the first terms of the t integration are proved); the link of I1 and I4 to the family values is proved",
-   "spent": 40,
+   "spent": 42,
    "lo": 21,
    "hi": 63
   },
