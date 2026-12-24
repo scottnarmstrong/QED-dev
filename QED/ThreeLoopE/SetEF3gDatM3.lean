@@ -8,7 +8,11 @@ module
 public import QED.ThreeLoopE.SetEF3gDatTab
 public import QED.ThreeLoopE.SetEF3gDatM1
 
-/-! # The data of f3g for Theorem R: Gaussian means of the parts 21 to 27 (generated) -/
+/-!
+# The data of f3g for Theorem R: Gaussian means of the parts 21 to 27
+
+Generated, and then edited by hand (the namespace `Bare`): do not run the generator over this file.
+-/
 
 public section
 

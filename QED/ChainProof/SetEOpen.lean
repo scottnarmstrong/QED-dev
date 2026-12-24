@@ -8,20 +8,24 @@ module
 public import QED.ChainProof.SetECrossBG
 public import QED.ChainProof.SetECrossDeduce
 public import QED.ChainProof.SetECtDensModel
+public import QED.ChainProof.SetEFamBG
 public import QED.ChainProof.SetELetFamAD
 public import QED.ChainProof.SetELetFamC
+public import QED.ChainProof.SetELetFamH
+public import QED.ChainProof.SetELetFamI
+public import QED.ChainProof.SetELetFamJ
+public import QED.ChainProof.SetELetterOk
 public import QED.ChainProof.SetELowA2
+public import QED.ChainProof.SetELowJ2
 public import QED.ChainProof.SetELowOne
 public import QED.ChainProof.SetELowY2
 public import QED.ThreeLoopE.SetECtDensInt
-public import QED.ThreeLoopE.SetEI1Final
-public import QED.ThreeLoopE.SetEI1TabCorr
-public import QED.ThreeLoopE.SetEI1TabWB2
+public import QED.ThreeLoopE.SetEI1Open
 import QED.ChainProof.SetEFinal
+import QED.ChainProof.SetELetterThree
 import QED.ThreeLoopE.SetECtDensCont
 import QED.ThreeLoopE.SetECtDensOneInt
 import QED.ThreeLoopE.SetECtDensVal
-import QED.ThreeLoopE.SetEI1Pieces
 
 /-!
 # Everything that is still open for (HE₆)
@@ -29,14 +33,11 @@ import QED.ThreeLoopE.SetEI1Pieces
 `isFormFactorPair_vertexSetE_pauli_limit_of_open` is (HE₆) for the counterterm density `ctDens`.
 Besides `e ≠ 0` and `0 < m`, its hypotheses are the statements that are not proved yet:
 
-* `FamB`, `FamG`, `FamH`, `FamI`, `FamJ`: the values of the letters of five families;
-* `LowJ₂`: the lower function `j₂`;
-* `LetterAlg`: the algebraic statement;
-* `I1H7` to `I1H11`: the open pieces of the master `I₁`.
+* two relations between functions of two photon parameters: `RelMassA`, `RelMassB`
+  (`SetELetterOk.lean`);
+* `I1Open`: the open statements about side B of the master `I₁` (`SetEI1Open.lean`).
 
-`openW` is the choice of the values with everything that is proved put in: the families f3a, f3c,
-f3d
-and the lower functions `j₁`, `F`, `F′`, `y₂`, `a₂`. Its arguments are the values that are open.
+The values of the letters and of the six lower functions are `closedVals.W`; all of them are proved.
 -/
 
 public section
@@ -49,55 +50,28 @@ open QED.ChainProof.SetECtProj QED.ThreeLoopE.SetEShp
 
 namespace QED.ChainProof.SetECrossMaj
 
-/-- The values, from those of the open families f3b, f3g, f3h, f3i, f3j and of `j₂`. -/
-@[expose] noncomputable def openW (b g h i j : List LVal) (j₂ : ℂ → ℝ → ℝ → ℂ) : LetterVals where
-  a := aVals
-  b := b
-  c := F3c.cPQL ++ F3c.cPQL
-  d := dVals
-  g := g
-  h := h
-  i := i
-  j := j
-  j₁ := lowJ₁
-  F := lowF
-  F' := lowF'
-  j₂ := j₂
-  y₂ := lowY₂
-  a₂ := lowA₂
-
-/-- The hypotheses of the deduction, from the open ones. -/
-theorem letterIds_of_open {b g h i j : List LVal} {j₂ : ℂ → ℝ → ℝ → ℂ}
-    (hB : FamB termB (openW b g h i j j₂)) (hG : FamG termG (openW b g h i j j₂))
-    (hH : FamH (openW b g h i j j₂)) (hI : FamI (openW b g h i j j₂))
-    (hJ : FamJ (openW b g h i j j₂)) (hj₂ : LowJ₂ (openW b g h i j j₂))
-    (hAlg : LetterAlg ctDens (openW b g h i j j₂)) :
-    LetterIds ctDens termB termG (openW b g h i j j₂) where
+/-- **The hypotheses of the deduction**, from the two open relations. -/
+theorem letterIds_of_rel (mA : RelMassA) (mB : RelMassB) :
+    LetterIds ctDens termB termG closedVals.W where
   famA := famA rfl
-  famB := hB
+  famB := famB rfl
   famC := famC rfl
   famD := famD rfl
-  famG := hG
-  famH := hH
-  famI := hI
-  famJ := hJ
+  famG := famG rfl
+  famH := famH rfl
+  famI := famI rfl
+  famJ := famJ_of_open F3j.letter_P F3j.letter_A rfl
   lowJ₁ := lowJ₁_eq rfl
   lowF := lowF_eq rfl
   lowF' := lowF'_eq rfl
-  lowJ₂ := hj₂
+  lowJ₂ := lowJ₂_eq rfl
   lowY₂ := lowY₂_eq rfl
   lowA₂ := lowA₂_eq rfl
-  alg := hAlg
+  alg := letterAlg_of_mass mA mB
 
 /-- **(HE₆), conditional on the statements that are still open.** -/
-theorem isFormFactorPair_vertexSetE_pauli_limit_of_open {b g h i j : List LVal}
-    {j₂ : ℂ → ℝ → ℝ → ℂ} {WB1 : ℝ → ℝ → ℝ → ℝ} {WB3gt WB3lt : ℝ → ℝ} {bGt bLt : ℝ} (P₀ : Params)
-    (hB : FamB termB (openW b g h i j j₂)) (hG : FamG termG (openW b g h i j j₂))
-    (hH : FamH (openW b g h i j j₂)) (hI : FamI (openW b g h i j j₂))
-    (hJ : FamJ (openW b g h i j j₂)) (hj₂ : LowJ₂ (openW b g h i j j₂))
-    (hAlg : LetterAlg ctDens (openW b g h i j j₂))
-    (i7 : I1H7 WB1) (i8 : I1H8 WB1 i1TabWB2) (i9 : I1H9 i1TabWB2 WB3gt WB3lt)
-    (i10 : I1H10 i1TabWB2 i1TabCorr) (i11 : I1H11 WB3gt WB3lt bGt bLt i1TabCorr)
+theorem isFormFactorPair_vertexSetE_pauli_limit_of_open (P₀ : Params)
+    (mA : RelMassA) (mB : RelMassB) (hI₁ : I1Open)
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
     ∃ RM : ℝ, ∀ M₁ M₂ c₁ c₂ : ℝ, P₀.m < M₁ → P₀.m < M₂ → RM < M₁ → RM < M₂ →
       1 + c₁ + c₂ = 0 → P₀.m ^ 2 + c₁ * M₁ ^ 2 + c₂ * M₂ ^ 2 = 0 →
@@ -145,7 +119,7 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_open {b g h i j : List LVal}
                   (QED.ThreeLoop.a1SixSetE : ℂ)‖ < η := by
   exact isFormFactorPair_vertexSetE_pauli_limit_of_ct P₀ (isCtDensity_ctDens P₀ he)
     tendsto_ctDens_irrNearNeg (crossB_dom_of_sum crossSum_bg_dom
-      (crossEq_of_letters (letterIds_of_open hB hG hH hI hJ hj₂ hAlg)))
-    (i1PInt_zero_of_open_pieces i7 i8 i9 i10 i11) he hm η hη
+      (crossEq_of_letters (letterIds_of_rel mA mB)))
+    (i1PInt_zero_of_open hI₁) he hm η hη
 
 end QED.ChainProof.SetECrossMaj
