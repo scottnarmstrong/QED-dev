@@ -7,7 +7,7 @@ Offline checks for set (e). No Lean, not proofs in Lean. "Exact" = identity of p
 `QED_ROOT` is a checkout of the branch `he6` (it has the Lean tables of target and completion); it is only read. Needed: Python 3 with `python-flint`, `sympy`, `numpy`; a C++ compiler.
 Optional: `PYTHON`, `CXX`, `JOBS` (default 4). Outputs go to `OUTDIR` (default `new/`); compare with `diff -r out OUTDIR`.
 Only the last digits in `ctest_*.out` can differ.
-The run takes a few minutes; the largest process needs about 12 GB of memory, so choose `JOBS` accordingly.
+The run takes a few minutes; the largest process is `soft_all.py d` with 12 GB of memory, then `soft_all.py i` with 6.4, `c` with 2.8 and `a` with 1.3 GB. Every other program needs less than 1 GB. Choose `JOBS` accordingly.
 "False" appears in the outputs only for controls, for a divisibility or sign test that is information only (`f3h_base.out`, `f3h_terms.out`). Intermediate files (`f3h/gen_*.json`, `f3h/sym2`) are made by the run.
 
 | program | what it checks | kind |

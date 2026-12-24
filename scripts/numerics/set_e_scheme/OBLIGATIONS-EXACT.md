@@ -36,7 +36,7 @@ and the right side times αV^{−d/2}e^{−Vx²} is d/dα[α²V^{−d/2}e^{−Vx
 | AD | c·lead[3,1,0], 8 terms | – |
 | ABD | c·lead[3,1,0], 19 terms | c·lead[3,1,0], 9 terms |
 
-Every c is free of the soft variables. The groups fit together exactly: c(AD) − c(ABD, on-shell) = c(D), and c(ABD, sharp) = c(BD, sharp). AD alone does not have c(D) (control). The two-soft term X of `IPRIME-SOFT.md` §3 lies in BD, on-shell part, at weight 3, above the critical one.
+Every c is free of the soft variables. In the rows AD and ABD the table counts the c of the insertion alone, c[Ins_A], c[H·Ins_AB] and c[ABD, sharp]. The soft row H₁ in front has the leading part 4y, and the label [3,1,0] has 2y, so the letter of the term has twice this value: c(AD) = 2c[Ins_A], and the same for ABD. With this factor the groups fit together exactly: 2(c[Ins_A] − c[H·Ins_AB]) = c(D), and 2c[ABD, sharp] = c(BD, sharp). AD alone does not have c(D) (control). The two-soft term X of `IPRIME-SOFT.md` §3 lies in BD, on-shell part, at weight 3, above the critical one.
 
 **Lower bounds for the order of the bare density (O3), d symbolic: order ≥ entry.** No letter is needed where the entry is ≥ 1. The faces with entry ≤ 0 all have a letter in the lists.
 
@@ -58,7 +58,7 @@ These are the letters of the forest lists and no others. The table covers these 
 **The value of the C letters** is c = −4F₂[f2a] (f3i) and −4F₂[f2b] (f3j) after the electron integration.
 - **f3i, f3j, bare: exact [laptop, CA; I have read the proof but not rerun it].** The laptop session takes a Laplace transform in the photon parameters, so the photons get masses μ₁, μ₂, and reduces both sides to integrals over ℚ(d, μ₁, μ₂). The difference is zero on all 27 (f3i) and 13 (f3j) integrals; a control with one coefficient changed fails. Its sign convention gives +4. The same was done for the reduced graph of AC and BC of f3i. Text: section 2 of the review.
 - **The other one-soft letters** (PC, PAC, PBC of f3i; AC, PC, PAC of f3j; E of f3b; the C sum of f3h) rest on Theorem 1 of `PROOF-SOFT-v6.md` [P]. None of these values was recomputed here.
-- **Lemma B** (`PROOF-SOFT-v6.md` §8, new) is needed for both: after the electron integration, the letter c·Λ_C is the photon density of the leading soft term in momentum space. It has a written proof and no second reader yet.
+- **Lemma B** (`PROOF-SOFT-v6.md` §8, new) is needed for both: after the electron integration, the letter c·Λ_C is the photon density of the leading soft term in momentum space. Its proof was read by a second reader on 2026-12-24 (`auditE/AUDIT-LEMMAB.md`): it holds; the repairs are made.
 - *It is not an identity label by label*, neither between the numerators here nor in momentum space. It holds only after the electron integration.
 - My earlier evidence, independent of the laptop's proof. [X] `ccoef3.py`: c + 4F₂ is a total derivative in the electron parameters modulo 2³¹−1 at random (a₁, a₂, d), 3 points for f3j and 2 for f3i. With 3 in place of 4 it is not. [N] `ctest.py`: ratio −4 to 12 digits (f3j, d = 4 and 4.3) and 9 digits (f3i, d = 4), at one pair (a₁, a₂).
 
@@ -84,3 +84,4 @@ These are the letters of the forest lists and no others. The table covers these 
 | 4 | O3: "order ≥" | laptop, finding 4 |
 | 5 | C letters: the laptop session's exact proof; Lemma B in `PROOF-SOFT-v6.md` | laptop |
 | 6 | O2: the pair of factors is fixed by the definition | laptop |
+| 7 | factor 2 of the soft row written in the group identities of f3h | laptop, second review |

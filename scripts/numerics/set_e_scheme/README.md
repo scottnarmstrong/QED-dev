@@ -54,3 +54,5 @@ section 6a of draft 4, with c = (d-2)^2/(4(d-1)) and G the reduced graph in the 
 
 For f3j, G is f2b with the powers (1,1,3,3) on the lines 0, 1, 3, 4. In the nested term {P, A} the other photon of P carries
 exp(-a) for both choices.
+
+**f3h for Theorem R.** Data, certificate and checker are in `m3/f3h/`.
