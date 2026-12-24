@@ -14,8 +14,8 @@ public import QED.ChainProof.SetELetF3hT8
 /-!
 # The family f3h from its terms
 
-The data of f3h have eight terms besides the unsubtracted one. The terms `5`, `6`, `7`, `8` have only
-one-loop blocks and are proved. The terms `1`, `2`, `3`, `4` have a two-loop block.
+The data of f3h have eight terms besides the unsubtracted one. The terms `5`, `6`, `7`, `8` have
+only one-loop blocks and are proved. The terms `1`, `2`, `3`, `4` have a two-loop block.
 
 * `F3h.val5`, `F3h.val6`, `F3h.val7`, `F3h.val8`: the values of the proved terms.
 * `famH_of_open`: the family for any values of the terms `1`, `2`, `3`, `4`, which are hypotheses.
