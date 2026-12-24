@@ -73,15 +73,15 @@ def f2bRows : List (List ℤ) := [
   [1, 1, 1, 1, -2]]
 
 /-- **The facet family of `f2b`.** -/
-def f2bFacet : FacetFamily 4 := .ofCheck (f2bU ++ f2bΦ) f2bRows
+def ctF2bFacet : FacetFamily 4 := .ofCheck (f2bU ++ f2bΦ) f2bRows
   ![1, 1, 1, 2] 2 3 [([1, 1, 1, 1, -2], [[0, 0, 0, 2, 1], [0, 0, 2, 0, 1], [0, 2, 0, 0, 1], [2, 0,
     0, 0, 1]]), ([-2, -2, -1, -1, 4], [[0, 1, 0, 2, 1], [1, 0, 0, 2, 1], [0, 1, 2, 0, 1], [1, 0,
     2, 0, 1]]), ([1, 1, 1, 0, -1], [[1, 0, 0, 1, 1], [0, 1, 0, 1, 1], [0, 0, 1, 1, 1], [0, 0, 1,
     2, 1]]), ([-2, 0, -1, 0, 2], [[1, 1, 0, 0, 1], [0, 0, 2, 1, 1]]), ([0, 1, 0, 1, -1], [[0, 1,
     1, 0, 1]]), ([0, -1, 0, 0, 1], [])] (by decide +kernel)
 
-/-- The split of `f2bFacet`. -/
-def f2bSplit : f2bFacet.Split := .ofCheck 2 f2bU f2bΦ (by decide +kernel)
+/-- The split of `ctF2bFacet`. -/
+def ctF2bSplit : ctF2bFacet.Split := .ofCheck 2 f2bU f2bΦ (by decide +kernel)
 
 /-- The first Symanzik polynomial of `T` (generated). -/
 def ctTU : NPoly := [
@@ -272,7 +272,7 @@ def f2bΦK : ZPoly := [
   ([0, 1, 1, 1, 0], 2), ([0, 1, 2, 0, 0], 1), ([1, 0, 0, 2, 0], 1)]
 
 /-- **`f2b` in its five variables**, the last one a numerator. -/
-def f2bJet : f2bSplit.Jet 5 where
+def f2bJet : ctF2bSplit.Jet 5 where
   g := Fin.castLEEmb (by decide)
   U := f2bUK
   Φ := f2bΦK
