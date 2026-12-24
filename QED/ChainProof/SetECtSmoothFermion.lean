@@ -12,8 +12,8 @@ public import QED.ChainProof.SetECtNumLinkLimit
 /-!
 # The graphs with only `fermionCt`: limits differentiable at the rest pair
 
-`SmoothVertex m X`: near the rest pair `(P, P)`, on and off the mass shell, the vertex `X ε p' p` has
-an entrywise `ε → 0⁺` limit, and the limit is differentiable at `(P, P)` jointly in `p'`, `p`. It
+`SmoothVertex m X`: near the rest pair `(P, P)`, on and off the mass shell, the vertex `X ε p' p`
+has an entrywise `ε → 0⁺` limit, and the limit is differentiable at `(P, P)` jointly in `p'`, `p`. It
 gives the vertex function `A` required by `SetECtNumLink.tendsto_pauliAtCanonical_linkProj`
 (`SmoothVertex.exists_linkDiff`), hence the soft Pauli limit `e⁻¹ * linkProj m A`
 (`SmoothVertex.exists_tendsto_pauli`).
@@ -149,8 +149,8 @@ theorem smoothVertex_pieceTwo {c : Class5} {n : ℕ} (τ : Fin (n + 1) → Fin 8
       (lineMomentum (rowT c τ) (momT c τ (y 1) (y 0)) (e r) ℓ)) fun r => ?_
     have ha : IsLoopAffine fun y : Fin 2 → Fin 4 → ℝ =>
         lineMomentum (rowT c τ) (momT c τ (y 1) (y 0)) (e r) ℓ := by
-      refine (isLoopAffine_ext c (QED.Integration.TwoLoop.pvLines (τ (e r))) fun ν => ∑ s, rowT c τ (e r) s * ℓ s ν).imp fun a h =>
-        h.imp fun b h => fun y => ?_
+      refine (isLoopAffine_ext c (QED.Integration.TwoLoop.pvLines (τ (e r)))
+        fun ν => ∑ s, rowT c τ (e r) s * ℓ s ν).imp fun a h => h.imp fun b h => fun y => ?_
       rw [← h y]
       rfl
     exact isLoopPolyMat_add (isLoopPolyMat_smul _ (ha.isLoopPolyMat_electronNumerator Q.m))

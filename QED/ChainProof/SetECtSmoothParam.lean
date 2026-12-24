@@ -20,8 +20,8 @@ place of continuity. `exists_tendsto_diff` and `smoothLim_of_kinds` are the corr
 `X1D.exists_tendsto_cont` and `X1D.offLim_of_kinds`, with the same hypotheses.
 
 The step beyond `X1D` is `differentiableAt_integral_poly_div`: for families `A(x, ·)`, `V(x, ·)`
-polynomial in the momenta, `∫ A(x, y) / V(x, y)ᴺ` is a finite sum of `w_κ(y) ∫ A(x, y_κ) / V(x, y)ᴺ`,
-and `V(x, y) = ∑ w_λ(y) V(x, y_λ)` is linear in the weights with bounded coefficients, so that one
+polynomial in the momenta, `∫ A(x, y) / V(x, y)ᴺ` is a finite sum of
+`w_κ(y) ∫ A(x, y_κ) / V(x, y)ᴺ`, and `V(x, y) = ∑ w_λ(y) V(x, y_λ)` is linear in the weights with bounded coefficients, so that one
 differentiates under the integral sign in the weights (`differentiableAt_integral_linear_pow`).
 -/
 
@@ -46,7 +46,8 @@ section Predicate
 
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- `F ε y` has an `ε → 0⁺` limit `G y` at every `y` near `y₀`, and `G` is differentiable at `y₀`. -/
+/-- `F ε y` has an `ε → 0⁺` limit `G y` at every `y` near `y₀`, and `G` is differentiable at
+`y₀`. -/
 def SmoothLim (F : ℝ → Y → ℂ) (y₀ : Y) : Prop :=
   ∃ G : Y → ℂ, (∀ᶠ y in 𝓝 y₀, Tendsto (fun ε => F ε y) (𝓝[>] 0) (𝓝 (G y))) ∧
     DifferentiableAt ℝ G y₀
