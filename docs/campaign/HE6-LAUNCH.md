@@ -31,8 +31,8 @@ preserve that work; do not restart it.
 
 ### Not yours
 
-Another session, on Scott's laptop (branch `hd6-local`), owns all of (HD₆) and the set (e) margin study
-`sete-e6p0`. Do not edit `QED/ChainProof/SetDDecay*`, `SetDDom*`, `SetDIdent*` or
+(HD₆) is sealed (D-69). Another session, on Scott's laptop (branch `hd6-local`), did it and the set (e) margin
+study `sete-e6p0`. Do not edit `QED/ChainProof/SetDDecay*`, `SetDDom*`, `SetDIdent*` or
 `SetDRegLimit.lean`, and do not redo the margin study. Its report will be
 `docs/campaign/SETE-E6P0.md`. It also owns the residual check `sete-residual`. If you find finished or partial `d9-dom` or `sete-e6p0` work on this
 machine, tell Scott at once: that session is redoing both.
@@ -94,6 +94,12 @@ integrand and one uniform integrable majorant.
 4. **The limits `hmodel` and `hDR` are yours,** one packet per family for both, after its domination and
    face packets. Owners, exact content, a correction to the assembly theorem and two tested shared
    lemmas are in `docs/campaign/SETE-FAMILY-LIMITS.md`. The shared-lemma packet is ready now.
+5. **The scheme comparison is yours too** (Scott, 2026-12-24): packet `e6-scheme`, the hypotheses `hresM` and
+   `hresD` of that file. Start with a complete written proof, preferably in the form of
+   `SETE-RESIDUAL.md` section 9c, whose large-Lambda expansion and infrared step are only argued. No
+   Lean before the written proof has been checked. It does not depend on the f3j pilot.
+6. **Not yours: the d-dependent scaleless completions** (D-68.5) for the nine families other than f3j. The
+   laptop session is computing them (Scott, 2026-12-24), f3h and f3i first.
 
 Study the set (d) versions first (`SetDFixedLink`, `SetDPhotonLim*`, `SetDModel*`, `SetDLift*`). Set (e)
 adds counterterms and subtractions, which set (d) does not have.
