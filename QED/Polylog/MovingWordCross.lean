@@ -267,14 +267,14 @@ theorem MwordMatch.eq_right (hf : MwordMatch b f) (hg : MwordMatch b g)
   simpa using h5
 
 /-- Words in positive letters depend continuously on the letters, with a power rate. -/
-theorem mwordInf_reg {e : ℕ → ℝ → ℝ} {k : ℕ → ℝ} {w : List ℕ} (h0 : ∀ y, e 0 y = 0)
-    (hk0 : k 0 = 0) (hk : ∀ i ∈ w, i ≠ 0 → 0 < k i)
-    (h : ∀ i ∈ w, i ≠ 0 → ∃ C, ∀ᶠ y in 𝓝[>] 0, |e i y - k i| ≤ C * y) :
+theorem mwordInf_reg {ι : Type*} [DecidableEq ι] {o : ι} {e : ι → ℝ → ℝ} {k : ι → ℝ}
+    {w : List ι} (h0 : ∀ y, e o y = 0) (hk0 : k o = 0) (hk : ∀ i ∈ w, i ≠ o → 0 < k i)
+    (h : ∀ i ∈ w, i ≠ o → ∃ C, ∀ᶠ y in 𝓝[>] 0, |e i y - k i| ≤ C * y) :
     MwordReg (𝓝[>] 0) (fun y => mwordInf (w.map (e · y))) (mwordInf (w.map k)) := by
-  let b : ℕ → Bool := fun i => decide (i ≠ 0)
+  let b : ι → Bool := fun i => decide (i ≠ o)
   have hs : ∃ m M N, MwordSplit e k b m M N w := by
     refine MwordSplit.of_forall fun i hi => ?_
-    by_cases hi0 : i = 0
+    by_cases hi0 : i = o
     · subst hi0
       refine ⟨1, 1, 1, by norm_num, le_rfl, le_rfl, le_rfl, by simp [b], by simp [hk0],
         by simp [hk0], ?_⟩
@@ -284,22 +284,22 @@ theorem mwordInf_reg {e : ℕ → ℝ → ℝ} {k : ℕ → ℝ} {w : List ℕ} 
       exact MwordSplit.of_lead (n := 0) (C := C) (hk i hi hi0) (by simpa using hC)
         (by simp [b, hi0]) (by simp)
   obtain ⟨m, M, N, hs⟩ := hs
-  have hz {v : List ℕ} (hv : ∀ i ∈ v, b i = false) (y : ℝ) :
+  have hz {v : List ι} (hv : ∀ i ∈ v, b i = false) (y : ℝ) :
       mwordInf (v.map (e · y)) = if v = [] then 1 else 0 := by
     split_ifs with hn
     · simp [hn]
     · refine mwordInf_zeros (fun r hr => ?_) (by simpa using hn)
       obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr
-      have : i = 0 := by simpa [b] using hv i hi
+      have : i = o := by simpa [b] using hv i hi
       rw [this, h0]
-  have ht (y : ℝ) (v : List ℕ) : MwordSplit.tail e b y v = if v = [] then 1 else 0 := by
+  have ht (y : ℝ) (v : List ι) : MwordSplit.tail e b y v = if v = [] then 1 else 0 := by
     rw [MwordSplit.tail]
     split_ifs with h1 h2 h2
     · rw [hz h1, ite_eq_left h2]
     · rw [hz h1, ite_eq_right h2]
     · simp [h2] at h1
     · rfl
-  have hc (F : List ℕ → ℝ) (v : List ℕ) :
+  have hc (F : List ι → ℝ) (v : List ι) :
       mwordConv F (fun v => if v = [] then 1 else 0) v = F v := by
     induction v generalizing F with
     | nil => simp [mwordConv]
