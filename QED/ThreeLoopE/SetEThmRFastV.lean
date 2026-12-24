@@ -14,6 +14,7 @@ import QED.ThreeLoopE.SetEThmRVan
 
 `rayVF` replaces `rayV`. It reads the numerators of a class once: the order of every monomial is
 tested, and the monomials of order `0` go into a binary tree, which collects equal monomials.
+Products of polynomials are compared with the same tree.
 The tree is ordered by a hash, a hit is confirmed by equality of the exponents, and the soundness
 `rayV_of_rayVF` uses no property of the hash.
 -/
@@ -52,6 +53,32 @@ noncomputable def hs (m : List ℕ) : ℕ :=
   Nat.mod (Nat.mul (List.rec (motive := fun _ => ℕ) 0 (fun a _ s => Nat.add a (Nat.mul 256 s)) m)
     11400714819323198485) 2305843009213693951
 
+/-- Insert `s a q`, for a number `s` and a monomial `a`. -/
+noncomputable def mulR (s : ℤ) (a : List ℕ × ℤ) (q : Poly) : BT → BT :=
+  List.rec (motive := fun _ => BT → BT) (fun t => t) (fun b _ ih t => let m := ladd a.1 b.1
+    ns (hs m) fun h => (BT.ins h m [s * (a.2 * b.2)] t).strict ih) q
+
+/-- Insert `s p q`. -/
+noncomputable def mulI (s : ℤ) (p q : Poly) : BT → BT :=
+  List.rec (motive := fun _ => BT → BT) (fun t => t) (fun a _ ih t => (mulR s a q t).strict ih) p
+
+/-- `p q = p' q'`. -/
+noncomputable def peqF (p q p' q' : Poly) : Bool := (mulI (-1) p' q' (mulI 1 p q .nil)).zero
+
+/-- The fast check of the representatives, from the atom `a` on. -/
+noncomputable def repF (S : Data) (r : Ray) (l : List ℕ) : ℕ → Bool :=
+  List.rec (motive := fun _ => ℕ → Bool) (fun _ => true) (fun b _ ih a =>
+    Nat.rec (motive := fun _ => Bool) (peq (S.lN r a) (S.lP r (S.at a).2))
+      (fun b _ => b == a ||
+        peqF (S.lN r a) (S.lP r (S.at b).2) (S.lN r b) (S.lP r (S.at a).2)) b && ih (a + 1)) l
+
+/-- The fast check of equal leading parts of `U` and of the exponent. -/
+noncomputable def sameF (S : Data) (r : Ray) (X Y : Term) : Bool :=
+  let l := (X.ex.zip Y.ex).filter fun e => e.1 != e.2
+  let p := exFrac S r (l.map Prod.fst ++ X.ex.drop Y.ex.length)
+  let q := exFrac S r (l.map Prod.snd ++ Y.ex.drop X.ex.length)
+  peq (S.lP r X.u) (S.lP r Y.u) && peqF p.1 q.2 q.1 p.2
+
 /-- Read a list of monomials of the term `X`: `none` if an order is below `-k`; the monomials of
 order `-k` are inserted. -/
 noncomputable def pass (S : Data) (r : Ray) (k : ℕ) (X : Term)
@@ -67,21 +94,21 @@ noncomputable def classF (S : Data) (r : Ray) (k : ℕ) (c : List ℕ) : Bool :=
   match c.foldl (fun t i => t.bind fun t => pass S r k (S.tm i) (S.tm i).num t) (some BT.nil) with
   | none => false
   | some .nil => true
-  | some t => (c.all fun i => S.sameExp r (S.tm i) (S.tm (c.headD 0))) && t.zero
+  | some t => (c.all fun i => sameF S r (S.tm i) (S.tm (c.headD 0))) && t.zero
 
 /-- **The fast check of (V) for one ray.** -/
 noncomputable def rayVF (S : Data) (r : Ray) : Bool :=
   (r.rep.length == S.atoms.length) &&
     ((List.range S.terms.length).all fun i => r.flat (S.tm i) || r.cls.any fun c => c.contains i) &&
-    S.repOK r 0 r.rep && r.cls.all (classF S r 0)
+    repF S r r.rep 0 && r.cls.all (classF S r 0)
 
 /-! ### Collected coefficients -/
 
-/-- The coefficient of `d ^ k` at the monomial `m`, summed over a list. -/
-def cf (k : ℕ) (m : List ℕ) (l : List (List ℕ × List ℤ)) : ℤ :=
-  (l.map fun a => if a.1 = m then a.2.getD k 0 else 0).sum
+/-- The coefficients at the monomial `m`, mapped by `φ` and summed over a list. -/
+def cf {γ : Type} (φ : γ → ℤ) (m : List ℕ) (l : List (List ℕ × γ)) : ℤ :=
+  (l.map fun a => if a.1 = m then φ a.2 else 0).sum
 
-/-- The same for a tree. -/
+/-- The coefficient of `d ^ k` at the monomial `m`, summed over a tree. -/
 def BT.cf (k : ℕ) (m : List ℕ) : BT → ℤ
   | .nil => 0
   | .nd l _ m' c r => l.cf k m + (if m' = m then c.getD k 0 else 0) + r.cf k m
@@ -148,56 +175,58 @@ theorem BT.cf_zero {t : BT} (h : t.zero = true) (k : ℕ) (m : List ℕ) : t.cf 
 
 /-! ### The collected list of the landed check -/
 
-theorem cf_append (k : ℕ) (m : List ℕ) (l l' : List (List ℕ × List ℤ)) :
-    cf k m (l ++ l') = cf k m l + cf k m l' := by simp [cf]
+variable {γ : Type} {add : γ → γ → γ} {φ : γ → ℤ}
 
-theorem cf_cons (k : ℕ) (m : List ℕ) (a : List ℕ × List ℤ) (l : List (List ℕ × List ℤ)) :
-    cf k m (a :: l) = (if a.1 = m then a.2.getD k 0 else 0) + cf k m l := by simp [cf]
+theorem cf_append (φ : γ → ℤ) (m : List ℕ) (l l' : List (List ℕ × γ)) :
+    cf φ m (l ++ l') = cf φ m l + cf φ m l' := by simp [cf]
 
-theorem ins_spec (m : List ℕ) (c : List ℤ) (l : List (List ℕ × List ℤ))
-    (hl : (l.map Prod.fst).Nodup) : ((ins cadd m c l).map Prod.fst).Nodup ∧
-      (∀ x ∈ (ins cadd m c l).map Prod.fst, x = m ∨ x ∈ l.map Prod.fst) ∧
-      ∀ k m₀, cf k m₀ (ins cadd m c l) = (if m = m₀ then c.getD k 0 else 0) + cf k m₀ l := by
+theorem cf_cons (φ : γ → ℤ) (m : List ℕ) (a : List ℕ × γ) (l : List (List ℕ × γ)) :
+    cf φ m (a :: l) = (if a.1 = m then φ a.2 else 0) + cf φ m l := by simp [cf]
+
+theorem ins_spec (hφ : ∀ a b, φ (add a b) = φ a + φ b) (m : List ℕ) (c : γ) (l : List (List ℕ × γ))
+    (hl : (l.map Prod.fst).Nodup) : ((ins add m c l).map Prod.fst).Nodup ∧
+      (∀ x ∈ (ins add m c l).map Prod.fst, x = m ∨ x ∈ l.map Prod.fst) ∧
+      ∀ m₀, cf φ m₀ (ins add m c l) = (if m = m₀ then φ c else 0) + cf φ m₀ l := by
   induction l with
-  | nil => exact ⟨by simp [ins], by simp [ins], fun k m₀ => cf_cons k m₀ (m, c) []⟩
+  | nil => exact ⟨by simp [ins], by simp [ins], fun m₀ => cf_cons φ m₀ (m, c) []⟩
   | cons a l ih =>
-    have e : ins cadd m c (a :: l) = if m = a.1 then (m, cadd c a.2) :: l else
-      fc (ins cadd m c l) fun u => a :: u := rfl
+    have e : ins add m c (a :: l) = if m = a.1 then (m, add c a.2) :: l else
+      fc (ins add m c l) fun u => a :: u := rfl
     rw [List.map_cons, List.nodup_cons] at hl
     obtain ⟨h1, h2, h3⟩ := ih hl.2
     rw [e, fc_eq]
     by_cases hm : m = a.1
     · rw [ite_eq_left hm]
       refine ⟨by rw [List.map_cons, List.nodup_cons, hm]; exact hl, fun x hx =>
-        (List.mem_cons.1 hx).imp id (List.mem_cons_of_mem _), fun k m₀ => ?_⟩
-      rw [cf_cons, cf_cons, getD_cadd, ← hm]; split_ifs <;> ring
+        (List.mem_cons.1 hx).imp id (List.mem_cons_of_mem _), fun m₀ => ?_⟩
+      rw [cf_cons, cf_cons, hφ, ← hm]; split_ifs <;> ring
     · rw [ite_eq_right hm]
-      refine ⟨List.nodup_cons.2 ⟨fun h => ?_, h1⟩, fun x hx => ?_, fun k m₀ => ?_⟩
+      refine ⟨List.nodup_cons.2 ⟨fun h => ?_, h1⟩, fun x hx => ?_, fun m₀ => ?_⟩
       · exact (h2 _ h).elim (fun h => hm h.symm) hl.1
       · rcases List.mem_cons.1 hx with h | h
         · exact .inr (h ▸ List.mem_cons_self)
         · exact (h2 _ h).imp id (List.mem_cons_of_mem _)
       · rw [cf_cons, cf_cons, h3]; ring
 
-theorem colS_spec (l : List (List ℕ × List ℤ)) : ∀ t : List (List ℕ × List ℤ),
-    (t.map Prod.fst).Nodup → ((colS cadd l t).map Prod.fst).Nodup ∧
-      ∀ k m, cf k m (colS cadd l t) = cf k m l + cf k m t := by
+theorem colS_spec (hφ : ∀ a b, φ (add a b) = φ a + φ b) (l : List (List ℕ × γ)) : ∀ t : List (List ℕ × γ),
+    (t.map Prod.fst).Nodup → ((colS add l t).map Prod.fst).Nodup ∧
+      ∀ m, cf φ m (colS add l t) = cf φ m l + cf φ m t := by
   induction l with
-  | nil => exact fun t ht => ⟨ht, fun k m => by simp [colS, cf]⟩
+  | nil => exact fun t ht => ⟨ht, fun m => by simp [colS, cf]⟩
   | cons a l ih =>
     intro t ht
-    have e : colS cadd (a :: l) t = fc (ins cadd a.1 a.2 t) (colS cadd l) := rfl
-    obtain ⟨h1, -, h2⟩ := ins_spec a.1 a.2 t ht
+    have e : colS add (a :: l) t = fc (ins add a.1 a.2 t) (colS add l) := rfl
+    obtain ⟨h1, -, h2⟩ := ins_spec hφ a.1 a.2 t ht
     rw [e, fc_eq]
-    exact ⟨(ih _ h1).1, fun k m => by rw [(ih _ h1).2, h2, cf_cons]; ring⟩
+    exact ⟨(ih _ h1).1, fun m => by rw [(ih _ h1).2, h2, cf_cons]; ring⟩
 
-theorem cf_nodup (k : ℕ) {a : List ℕ × List ℤ} {l : List (List ℕ × List ℤ)}
-    (hl : (l.map Prod.fst).Nodup) (ha : a ∈ l) : cf k a.1 l = a.2.getD k 0 := by
+theorem cf_nodup {a : List ℕ × γ} {l : List (List ℕ × γ)}
+    (hl : (l.map Prod.fst).Nodup) (ha : a ∈ l) : cf φ a.1 l = φ a.2 := by
   induction l with
   | nil => cases ha
   | cons b l ih =>
     rw [List.map_cons, List.nodup_cons] at hl
-    have h0 : ∀ m ∉ l.map Prod.fst, cf k m l = 0 := fun m hm => List.sum_eq_zero fun x hx => by
+    have h0 : ∀ m ∉ l.map Prod.fst, cf φ m l = 0 := fun m hm => List.sum_eq_zero fun x hx => by
       obtain ⟨b, hb, rfl⟩ := List.mem_map.1 hx
       have h : b.1 ≠ m := fun h => hm (h ▸ List.mem_map_of_mem hb)
       exact ite_eq_right h
@@ -207,10 +236,11 @@ theorem cf_nodup (k : ℕ) {a : List ℕ × List ℤ} {l : List (List ℕ × Lis
     · have h : b.1 ≠ a.1 := fun h => hl.1 (h ▸ List.mem_map_of_mem ha)
       rw [ite_eq_right h, zero_add, ih hl.2 ha]
 
-/-- **If all sums of coefficients vanish, then the landed check succeeds.** -/
-theorem vanC_of_cf {l : List (List ℕ × List ℤ)} (h : ∀ k m, cf k m l = 0) : vanC l = true := by
-  have hf : ∀ (p : List ℕ → Bool) k m, cf k m (l.filter fun a => p a.1) = 0 := fun p k m => by
-    have : cf k m (l.filter fun a => p a.1) = if p m then cf k m l else 0 := by
+/-- **If all sums of coefficients vanish, then all collected coefficients vanish.** -/
+theorem colB_zero (hφ : ∀ a b, φ (add a b) = φ a + φ b) {l : List (List ℕ × γ)}
+    (h : ∀ m, cf φ m l = 0) : ∀ a ∈ colB add l, φ a.2 = 0 := by
+  have hf : ∀ (p : List ℕ → Bool) m, cf φ m (l.filter fun a => p a.1) = 0 := fun p m => by
+    have : cf φ m (l.filter fun a => p a.1) = if p m then cf φ m l else 0 := by
       clear h
       induction l with
       | nil => simp [cf]
@@ -220,18 +250,75 @@ theorem vanC_of_cf {l : List (List ℕ × List ℤ)} (h : ∀ k m, cf k m l = 0)
         · subst hm; cases hp : p a.1 <;> simp [hp, cf_cons, ih]
         · cases hp : p a.1 <;> simp [cf_cons, ih, hm]
     rw [this, h, ite_self]
-  rw [vanC, colB, List.all_flatMap, List.all_eq_true]
-  refine fun j _ => List.all_eq_true.2 fun a ha => all_zero.2 fun k => ?_
-  obtain ⟨h1, h2⟩ := colS_spec _ [] List.nodup_nil
-  rw [← cf_nodup k h1 ha, h2, hf fun m => m.foldr (fun a s => a + 7 * s) 0 %
+  intro a ha
+  obtain ⟨j, -, ha⟩ := List.mem_flatMap.1 ha
+  obtain ⟨h1, h2⟩ := colS_spec hφ _ [] List.nodup_nil
+  rw [← cf_nodup (φ := φ) h1 ha, h2, hf fun m => m.foldr (fun a s => a + 7 * s) 0 %
     (l.length / 32 + 1) == j]
   rfl
+
+/-! ### Products of polynomials -/
+
+theorem mulR_spec (s : ℤ) (a : List ℕ × ℤ) (m : List ℕ) (q : Poly) : ∀ t : BT,
+    (mulR s a q t).cf 0 m =
+      t.cf 0 m + s * cf id m (q.map fun b => (ladd a.1 b.1, a.2 * b.2)) := by
+  induction q with
+  | nil => intro t; simp [mulR, cf]
+  | cons b q ih =>
+    intro t
+    change (ns (hs (ladd a.1 b.1)) fun h =>
+      (BT.ins h (ladd a.1 b.1) [s * (a.2 * b.2)] t).strict (mulR s a q)).cf 0 m = _
+    rw [ns_eq, BT.strict_eq, ih, BT.cf_ins, List.map_cons, cf_cons]
+    simp only [List.getD_cons_zero, id]; split_ifs <;> ring
+
+theorem mulI_spec (s : ℤ) (m : List ℕ) (p q : Poly) : ∀ t : BT,
+    (mulI s p q t).cf 0 m = t.cf 0 m + s * cf id m (pmul p q) := by
+  induction p with
+  | nil => intro t; simp [mulI, pmul, cf]
+  | cons a p ih =>
+    intro t
+    change ((mulR s a q t).strict (mulI s p q)).cf 0 m = _
+    have e : pmul (a :: p) q = (q.map fun b => (ladd a.1 b.1, a.2 * b.2)) ++ pmul p q := rfl
+    rw [BT.strict_eq, ih, mulR_spec, e, cf_append]; ring
+
+/-- **The fast comparison of products is sound.** -/
+theorem peq_of_peqF {p q p' q' : Poly} (h : peqF p q p' q' = true) :
+    peq (pmul p q) (pmul p' q') = true := by
+  refine List.all_eq_true.2 fun a ha => beq_iff_eq.2 (colB_zero (φ := id) (fun _ _ => rfl)
+    (fun m => ?_) a ha)
+  have h1 := BT.cf_zero h 0 m
+  rw [mulI_spec, mulI_spec] at h1
+  have h2 : ∀ l : Poly, cf id m (pneg l) = -cf id m l := fun l => by
+    induction l with
+    | nil => rfl
+    | cons a l ih =>
+      rw [show pneg (a :: l) = (a.1, -a.2) :: pneg l from rfl, cf_cons, cf_cons, ih]
+      simp only [id]; split_ifs <;> ring
+  rw [cf_append, h2]
+  simp only [BT.cf] at h1; omega
+
+theorem repOK_of_repF {S : Data} {r : Ray} (l : List ℕ) : ∀ a, repF S r l a = true →
+    S.repOK r a l = true := by
+  induction l with
+  | nil => exact fun _ _ => rfl
+  | cons b l ih =>
+    intro a h
+    replace h := (Bool.and_eq_true _ _).mp h
+    cases b with
+    | zero => exact (Bool.and_eq_true _ _).mpr ⟨h.1, ih _ h.2⟩
+    | succ b =>
+      refine (Bool.and_eq_true _ _).mpr ⟨?_, ih _ h.2⟩
+      exact (Bool.or_eq_true _ _).mpr (((Bool.or_eq_true _ _).mp h.1).imp id peq_of_peqF)
+
+theorem sameExp_of_sameF {S : Data} {r : Ray} {X Y : Term} (h : sameF S r X Y = true) :
+    S.sameExp r X Y = true :=
+  (Bool.and_eq_true _ _).mpr (((Bool.and_eq_true _ _).mp h).imp id peq_of_peqF)
 
 /-! ### Soundness -/
 
 /-- The tree `t` collects the list `l`. -/
 def Col (l : List (List ℕ × List ℤ)) (t : BT) : Prop :=
-  (∀ k m, t.cf k m = cf k m l) ∧ (t = .nil → l = [])
+  (∀ k m, t.cf k m = cf (·.getD k 0) m l) ∧ (t = .nil → l = [])
 
 /-- The monomials of order `-k` of a term, in the leading atoms. -/
 def critS (S : Data) (r : Ray) (k : ℕ) (X : Term) (l : List (List ℤ × List (ℕ × ℕ))) :
@@ -317,9 +404,10 @@ theorem classOK_of_classF {S : Data} {r : Ray} {k : ℕ} {c : List ℕ}
       rw [Data.crit, this]; rfl
     | nd l h m d r' =>
       rw [Bool.and_eq_true] at h
-      refine .inr ⟨h.1, ?_⟩
+      refine .inr ⟨List.all_eq_true.2 fun i hi => sameExp_of_sameF (List.all_eq_true.1 h.1 i hi), ?_⟩
       rw [List.map_flatMap]
-      exact vanC_of_cf fun j m => (h2.1 j m).symm.trans (BT.cf_zero h.2 j m)
+      exact List.all_eq_true.2 fun a ha => all_zero.2 fun j => colB_zero (φ := (·.getD j 0))
+        (fun a b => getD_cadd a b j) (fun m => (h2.1 j m).symm.trans (BT.cf_zero h.2 j m)) a ha
 
 /-- **The fast check of (V) is sound.** -/
 theorem rayV_of_rayVF {S : Data} {r : Ray} (h : rayVF S r = true) : S.rayV r = true := by
@@ -327,7 +415,7 @@ theorem rayV_of_rayVF {S : Data} {r : Ray} (h : rayVF S r = true) : S.rayV r = t
     List.any_eq_true, List.contains_iff_mem] at h
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
   simp only [Data.rayV, Bool.and_eq_true, List.all_eq_true, Bool.or_eq_true, decide_eq_true_eq]
-  refine ⟨⟨⟨fun X hX => ?_, h1⟩, h3⟩, fun c hc => (classOK_of_classF (h4 c hc)).1⟩
+  refine ⟨⟨⟨fun X hX => ?_, h1⟩, repOK_of_repF _ _ h3⟩, fun c hc => (classOK_of_classF (h4 c hc)).1⟩
   obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hX
   have e : S.tm i = S.terms[i] := List.getD_eq_getElem _ _ hi
   rw [← e]
