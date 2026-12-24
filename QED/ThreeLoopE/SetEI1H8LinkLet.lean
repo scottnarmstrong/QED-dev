@@ -12,7 +12,8 @@ public import QED.ThreeLoopE.SetEI1H8LinkWord
 # The numbers of the letters of the `u` step
 
 `letChk L V n`: the letter with the number `n.1` (a difference of two entries of `V` or a quotient
-of two such differences) is the letter `n.2` of the list `L`, both given by quotients of polynomials.
+of two such differences) is the letter `n.2` of the list `L`, both given by quotients of
+polynomials.
 `letChk_ok`: if all pairs of a tree pass, the tree satisfies `NTree.Ok`.
 -/
 
