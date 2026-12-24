@@ -1,0 +1,12 @@
+j2 f2a terms 13 | (V) tests 174 failures 0 undecided 0 | rays with a term of order<=0: 12 | rays with order 1 nonzero: 16 | interior vectors 60 order below sum of coordinates 0 undecided 0
+    drop {'1': 6, 'A': 4, 'B': 4, 'P': 3, 'PA': 3, 'PB': 3, 'D': 3, 'C': 5, 'CA': 2, 'E': 5, 'EB': 2, 'DC': 4, 'DE': 4} undecided 0
+    scale {'1': 6, 'A': 4, 'B': 4, 'P': 3, 'PA': 3, 'PB': 3, 'D': 3, 'C': 5, 'CA': 2, 'E': 5, 'EB': 2, 'DC': 4, 'DE': 4} undecided 0
+j2 f2b terms 12 | (V) tests 84 failures 0 undecided 0 | rays with a term of order<=0: 7 | rays with order 1 nonzero: 12 | interior vectors 60 order below sum of coordinates 0 undecided 0
+    drop {'1': 4, 'AF': 3, 'AS': 4, 'P': 2, 'PAS': 3, 'C': 5, 'CAF': 3, 'CAS': 2, 'D': 3, 'DA': 3, 'DC': 5, 'DAC': 3} undecided 0
+    scale {'1': 4, 'AF': 3, 'AS': 4, 'P': 2, 'PAS': 3, 'C': 5, 'CAF': 3, 'CAS': 2, 'D': 3, 'DA': 3, 'DC': 5, 'DAC': 3} undecided 0
+y2 f2a terms 6 | (V) tests 126 failures 0 undecided 0 | rays with a term of order<=0: 5 | rays with order 1 nonzero: 17 | interior vectors 60 order below sum of coordinates 0 undecided 0
+    drop {'1': 3, 'A': 3, 'B': 3, 'P': 3, 'PA': 3, 'PB': 3} undecided 0
+    scale {'1': 3, 'A': 3, 'B': 3, 'P': 3, 'PA': 3, 'PB': 3} undecided 0
+y2 f2b terms 6 | (V) tests 90 failures 0 undecided 0 | rays with a term of order<=0: 4 | rays with order 1 nonzero: 13 | interior vectors 60 order below sum of coordinates 0 undecided 0
+    drop {'1': 3, 'AF': 4, 'AS': 3, 'P': 2, 'PAF': 3, 'PAS': 3} undecided 0
+    scale {'1': 3, 'AF': 4, 'AS': 3, 'P': 2, 'PAF': 3, 'PAS': 3} undecided 0
