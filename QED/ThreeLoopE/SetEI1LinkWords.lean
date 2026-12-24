@@ -290,13 +290,10 @@ theorem lkY_eq (hs : 0 < s) (hg : 0 < g) (hu : 0 < u) (hb : u ≠ lkB s g) {x : 
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
   rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact ((mwordCont_mword.glue h1).nil u).symm
-  · exact (mwordGlue_one h1 (.inl le_rfl) hu hb).symm
-  · exact (mwordGlue_one h1 (.inr rfl) hu hb).symm
-  · exact (mwordGlue_one h1 (.inl h2.le) hu hb).symm
-  · exact (mwordGlue_one h1 (.inl h3.le) hu hb).symm
+  iterate 4 exact (mwordGlue_one h1 (by
+    first | exact .inl le_rfl | exact .inr rfl | exact .inl h2.le | exact .inl h3.le) hu hb).symm
   · exact (mwordGlue_outer h1 h2 hu hb).symm
-  · exact (mwordGlue_inner h1 h3 hu hb).symm
-  · exact (mwordGlue_inner h1 h2 hu hb).symm
+  iterate 2 exact (mwordGlue_inner h1 (by assumption) hu hb).symm
   · exact (mwordGlue_zero h1 h2 hu hb).symm
 
 /-- **The 37 words of the slice as words at infinity.** -/

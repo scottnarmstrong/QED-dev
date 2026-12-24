@@ -7,10 +7,10 @@ module
 
 public import QED.Polylog.MovingWordIntegral
 public import QED.Polylog.PVGlueFP
-import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic.FieldSimp
+import QED.Polylog.PVPrimCalc
 
 /-!
 # Words against a rational function with one pole of either sign
@@ -31,19 +31,6 @@ variable {a c r : ℝ} {w : List ℝ} {f g : ℝ → ℝ} {v v' : ℝ}
 /-- The value at infinity of a word with the letter `c` in front, a principal value if `c < 0`. -/
 noncomputable def mwordInfPV (c : ℝ) (w : List ℝ) : ℝ :=
   if 0 ≤ c then mwordInf (c :: w) else mwordGlueInf (-c) mwordInf (c :: w)
-
-theorem PVPrim.add {κ κ' : ℝ} (hf : PVPrim a f κ v) (hg : PVPrim a g κ' v') :
-    PVPrim a (fun t => f t + g t) (κ + κ') (v + v') := by
-  obtain ⟨F, ℓ, h1, h2, h3, h4⟩ := hf
-  obtain ⟨G, ℓ', h5, h6, h7, h8⟩ := hg
-  exact ⟨fun t => F t + G t, _, fun u hu h => (h1 u hu h).add (h5 u hu h), by simpa using h2.add h6,
-    h3.add h7, (h4.add h8).congr fun t => by ring⟩
-
-theorem PVPrim.const_mul {κ : ℝ} (hf : PVPrim a f κ v) (q : ℝ) :
-    PVPrim a (fun t => q * f t) (q * κ) (q * v) := by
-  obtain ⟨F, ℓ, h1, h2, h3, h4⟩ := hf
-  exact ⟨fun t => q * F t, _, fun u hu h => (h1 u hu h).const_mul q, by simpa using h2.const_mul q,
-    h3.const_mul q, (h4.const_mul q).congr fun t => by ring⟩
 
 /-- Without a pole. -/
 theorem MwordPrimitive.pvPrim (ha : 0 < a) (hf : MwordPrimitive f v) : PVPrim a f 0 v := by
@@ -157,7 +144,8 @@ theorem hasPVFP_words (hc : c ≠ 0) (hr : 0 < r) (A₁ A₂ B₁ B₂ : ℝ) (L
       ring)⟩) ⟨_, mwordReg_inv_atTop r⟩
   have hb1 : |c| + 1 ≠ |c| := by linarith
   refine hasPVFP_of_primitive (b := |c| + 1) ha hb1 (fun u hu hne _ => (h1 u hu hne).congr_deriv
-    (by rw [mul_assoc, mul_div_cancel_left₀ _ (ne_of_gt hu)])) h2 h3 h4 ((h1 _ (by positivity) hb1).continuousAt.tendsto.mono_left
+    (by rw [mul_assoc, mul_div_cancel_left₀ _ (ne_of_gt hu)])) h2 h3 h4
+    ((h1 _ (by positivity) hb1).continuousAt.tendsto.mono_left
       nhdsWithin_le_nhds) (by positivity) fun ε hε => fpable_pvCut (S := ∅) ha hε finite_empty
         (fun u hu hne _ => hφ u hu hne) (fun u hu hne => .of_continuousAt (hφ u hu hne))
         (r0.mul (mwordReg_sum L fun q hq => (mword_reg_zero (hL q hq)).const_mul q.1))
