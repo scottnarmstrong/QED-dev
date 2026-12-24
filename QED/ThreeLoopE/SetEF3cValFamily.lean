@@ -147,6 +147,9 @@ noncomputable def SetESixLine.family (M : SetESixLine) (hw : ∀ i, 1 ≤ M.w i)
     exact hd u hu) i
   line T := (M.box_check T).2 }
 
+noncomputable instance (M : SetESixLine) (hw : ∀ i, 1 ≤ M.w i)
+    (hd : ∀ t ∈ M.G, ∑ k : Fin 6, t.1.getD k 0 ≤ 4) : (M.family hw hd).Tree := ⟨_, rfl⟩
+
 /-- The line family of `I₆`. -/
 noncomputable def f3cLine6 : LineFamily 6 :=
   i6SixLine.family (by decide +kernel) (by decide +kernel)
@@ -154,6 +157,10 @@ noncomputable def f3cLine6 : LineFamily 6 :=
 /-- The line family of `I₇`. -/
 noncomputable def f3cLine7 : LineFamily 6 :=
   i7SixLine.family (by decide +kernel) (by decide +kernel)
+
+noncomputable instance : f3cLine6.Tree := inferInstanceAs (i6SixLine.family _ _).Tree
+
+noncomputable instance : f3cLine7.Tree := inferInstanceAs (i7SixLine.family _ _).Tree
 
 /-! ### The faces -/
 

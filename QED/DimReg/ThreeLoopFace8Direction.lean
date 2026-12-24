@@ -203,4 +203,15 @@ direction, justified by convergence through all shifted labels. -/
     LineFamily N :=
   (hF.T.withDirection w h hw hh (by rw [hF.eq] at hconv; exact hconv)).toLineFamily
 
+noncomputable instance (F : LineFamily N) [F.Tree] (w : Fin N → ℕ) (h : ℕ) (hw : ∀ i, 1 ≤ w i)
+    (hh : 1 ≤ h) (hconv : ∀ n : Fin N → ℤ, ∀ᶠ l in atRe,
+      LPConvergent (fun x => F.S.G.eval x) (lineNu w n l) (lineD h 0 l)) :
+    (F.withCertifiedDirection w h hw hh hconv).Tree := ⟨_, rfl⟩
+
+theorem LineFamily.withCertifiedDirection_S (F : LineFamily N) [hF : F.Tree] (w : Fin N → ℕ)
+    (h : ℕ) (hw : ∀ i, 1 ≤ w i) (hh : 1 ≤ h) (hconv : ∀ n : Fin N → ℤ, ∀ᶠ l in atRe,
+      LPConvergent (fun x => F.S.G.eval x) (lineNu w n l) (lineD h 0 l)) :
+    (F.withCertifiedDirection w h hw hh hconv).S = F.S :=
+  (congrArg LineFamily.S hF.eq).symm
+
 end QED.DimReg.LineCont
