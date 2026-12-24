@@ -24,8 +24,12 @@ The operations of the forest are maps of such polynomials.
   replaced by the full mean `E[D₃] / 2` of the lifted label; `4 (E[D₃] / 2) = 4 z - 2 z² + d w`.
   The inner factor `jpK` is the leading coefficient of the numerator of f3j itself.
 * `jpA2` (ultraviolet, the lines `2` and `5`, on-shell mass): `u (c₀ + c₁ x)` is kept, and
-  `(6 c₀ + 4 c₁) / (d² + 2)` times half of `ρ = x (2 - x) (2 + (d - 2) x)` is added. This is
-  `M f / 2 + N (3 x - 2)` in the on-shell scheme; everything is multiplied by `2 (d² + 2)`.
+  `M ρ / 2` is added, with `M = ((d + 2) c₀ + 4 c₁) / ((d + 2) (d - 1))` and
+  `ρ = x (2 - x) (2 + (d - 2) x)`; everything is multiplied by `2 (d + 2) (d - 1)`. Here `M` is the
+  mass coefficient in the on-shell scheme, for every `d`: `c₀ + c₁ x = M f / 2 + N s` with the mass
+  row `f = 2 + (d² - 4) x / 2` and the non-mass self-energy shape `s = (d + 2) x - 4`
+  (`jShape_split`). The shape is that of `docs/campaign/SETE-MARGINS-D.md`, section 2, which
+  corrects the shape `3 x - 2` of `SETE-RESIDUAL.md`, 9b.1; the two are proportional at `d = 4`.
 * `jpD` (soft, the lines `0, 1, 3, 4`): `16 h · 4 E[D₃ D₄]`, the lift of the plain label.
 
 This file contains the computable definitions.
@@ -113,8 +117,8 @@ def jpE : LinComb :=
 /-- Four times the soft operation of the lines `0, 3`. -/
 def jpC4 (l : LinComb) : LinComb := jpMul jpE (jpK l)
 
-/-- `d² + 2`. -/
-def jpDen : Poly := [2, 0, 1]
+/-- `(d + 2) (d - 1) = d² + d - 2`. -/
+def jpDen : Poly := [-2, 1, 1]
 
 /-- `ρ = 4 x + (2 d - 6) x² + (2 - d) x³`. -/
 def jpRho : LinComb :=
@@ -126,18 +130,19 @@ def jpU (l : LinComb) : LinComb :=
     | i :: _ => intIsZero (Int.add i (-1))
     | _ => false
 
-/-- The mass coefficient `6 c₀ + 4 c₁` of the part `u (c₀ + c₁ x)`: its terms from `x ^ a`. -/
-def jpM (a w : ℤ) (l : LinComb) : LinComb :=
+/-- The mass numerator `(d + 2) c₀ + 4 c₁` of the part `u (c₀ + c₁ x)`: its terms from `x ^ a`,
+with weight `w`. -/
+def jpM (a : ℤ) (w : Poly) (l : LinComb) : LinComb :=
   l.filterMap fun t => match t.1 with
     | [i, j, k, a', c, b] =>
       bif intIsZero (Int.add i (-1)) && intIsZero (Int.sub a' a) then
-        some ([0, j, k, 0, c, b], Poly.smul w t.2) else none
+        some ([0, j, k, 0, c, b], Poly.mul w t.2) else none
     | _ => none
 
-/-- `2 (d² + 2)` times the ultraviolet operation of the lines `2, 5`. -/
+/-- `2 (d + 2) (d - 1)` times the ultraviolet operation of the lines `2, 5`. -/
 def jpA2 (l : LinComb) : LinComb :=
   LinComb.add (LinComb.smul (Poly.smul 2 jpDen) (jpU l))
-    (jpMul jpRho (LinComb.add (jpM 0 6 l) (jpM 1 4 l)))
+    (jpMul jpRho (LinComb.add (jpM 0 [2, 1] l) (jpM 1 [4] l)))
 
 /-- `h = u (4 (d - 2) - (d² - 4) x) + (2 d - 4) x³ - 8 x`. -/
 def jpH : LinComb :=
@@ -162,21 +167,21 @@ def jpD : LinComb := LinComb.smul [16] (jpMul jpH jpE34)
 
 /-! ### The numerators of the four exponents -/
 
-/-- `2 (d² + 2)`. -/
+/-- `2 (d + 2) (d - 1)`. -/
 def jpS : Poly := Poly.smul 2 jpDen
 
-/-- `8 (d² + 2)` times the numerator at the exponent `(1, 1)`. -/
+/-- `8 (d + 2) (d - 1)` times the numerator at the exponent `(1, 1)`. -/
 def jpN1 : LinComb := LinComb.smul (Poly.smul 4 jpS) jpN
 
-/-- `8 (d² + 2)` times the numerator of `A + D - A D`. -/
+/-- `8 (d + 2) (d - 1)` times the numerator of `A + D - A D`. -/
 def jpN2 : LinComb :=
   jpSum [([4], jpA2 jpN), (Poly.smul 4 jpS, jpD), ([-4], jpA2 jpD)]
 
-/-- `8 (d² + 2)` times the numerator of `P + C - P C`. -/
+/-- `8 (d + 2) (d - 1)` times the numerator of `P + C - P C`. -/
 def jpN3 : LinComb :=
   jpSum [(Poly.smul 4 jpS, jpP jpN), (jpS, jpC4 jpN), (Poly.neg jpS, jpP (jpC4 jpN))]
 
-/-- `8 (d² + 2)` times the numerator of `P A + A C - P A C + C D - A C D`. -/
+/-- `8 (d + 2) (d - 1)` times the numerator of `P A + A C - P A C + C D - A C D`. -/
 def jpN4 : LinComb :=
   jpSum [([4], jpA2 (jpP jpN)), ([1], jpA2 (jpC4 jpN)), ([-1], jpA2 (jpP (jpC4 jpN))),
     (jpS, jpC4 jpD), ([-1], jpA2 (jpC4 jpD))]
@@ -264,9 +269,96 @@ def jpDt (m : JMon) : List JMon :=
   m.mul ⟨0, -1, 0, 0, 0, 1, 1, 2, 0⟩ ::
   bif intIsZero m.c then [] else [m.mul ⟨0, -1, 1, 0, 0, 1, 1, -1, 0⟩]
 
-/-- The split form of `l` has the same expansion as `l`, and `f` holds for its monomials. -/
-def jpChk (f : JMon → Bool) (l : LinComb) : Bool :=
-  (LinComb.add (LinComb.smul [-1] l) (LinComb.sumTree 12 ((jpSplit l).map jpBack))).isEmpty &&
-    (jpSplit l).all fun t => Nat.beq t.2.n 0 && f t.2
+/-- Whether an integer is positive, decided by constructors. -/
+def jpPos : ℤ → Bool
+  | .ofNat n => !Nat.beq n 0
+  | .negSucc _ => false
+
+theorem jpPos_iff {a : ℤ} : jpPos a = true ↔ 0 < a := by
+  cases a with
+  | ofNat n =>
+    cases n with
+    | zero => simp [jpPos]
+    | succ n => exact ⟨fun _ => Int.natCast_pos.2 n.succ_pos, fun _ => rfl⟩
+  | negSucc n => simp [jpPos, Int.not_lt.2 (Int.negSucc_lt_zero n).le]
+
+theorem jp_sub_eq (a b : ℤ) : Int.sub a b = a - b := rfl
+
+/-- The condition `jdCk` in a form that reduces fast in the kernel. The arguments are the triples
+of the exponents. -/
+def jpCk (i j k a a' b b' c n : ℤ) (si ti lx ly : Bool) (θ φ : ℤ) : Bool :=
+  jpPos (Int.sub (Int.sub 3 i) θ) && jpPos (Int.sub (Int.add (Int.sub 6 j) θ) φ) &&
+  jpPos (Int.add (Int.sub 6 k) φ) &&
+  jpPos (Int.sub (Int.add (Int.sub c 3) (Int.add k k)) φ) &&
+  (bif lx then jpPos (Int.add (Int.add a (Int.add i i)) θ) else
+    jpPos (Int.sub (Int.add a' 3) θ) && jpPos (Int.add i 10)) &&
+  (bif ly then jpPos (Int.add (Int.sub (Int.add (Int.sub b 3) (Int.add j j)) θ) φ) else
+    jpPos (Int.sub (Int.add b' 3) φ) && jpPos (Int.add j 10)) &&
+  (!si || jpPos (Int.sub 3 θ)) && (!ti || jpPos (Int.sub (Int.add n 3) φ))
+
+/-- The gate powers that are tried, in thirds. -/
+def jpGate : List ℕ := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+/-- The condition `jdOk` in a form that reduces fast in the kernel. -/
+def jpOk (si ti : Bool) (m : JMon) : Bool :=
+  [true, false].all fun lx => [true, false].all fun ly =>
+    jpGate.any fun θ => jpGate.any fun φ =>
+      jpCk (Int.mul 3 m.i) (Int.mul 3 m.j) (Int.mul 3 m.k) (Int.mul 3 m.a) (Int.mul 3 m.a')
+        (Int.mul 3 m.b) (Int.mul 3 m.b') (Int.mul 3 m.c) (Int.mul 3 (.ofNat m.n)) si ti lx ly
+        (.ofNat θ) (.ofNat φ)
+
+theorem jdOk_of_jpOk {si ti : Bool} {m : JMon} (h : jpOk si ti m = true) :
+    jdOk si ti m = true := by
+  simp only [jpOk, jdOk, List.all_eq_true, List.any_eq_true] at h ⊢
+  intro lx hx ly hy
+  obtain ⟨θ, hθ, φ, hφ, h⟩ := h lx hx ly hy
+  have b1 : θ < 10 := by simp only [jpGate, List.mem_cons, List.not_mem_nil, or_false] at hθ; omega
+  have b2 : φ < 10 := by simp only [jpGate, List.mem_cons, List.not_mem_nil, or_false] at hφ; omega
+  refine ⟨θ, List.mem_range.2 b1, φ, List.mem_range.2 b2, ?_⟩
+  simp only [jpCk, Bool.and_eq_true, jpPos_iff, jp_sub_eq, Poly.int_add_eq, Poly.int_mul_eq,
+    Int.ofNat_eq_natCast] at h
+  simp only [jdCk, Bool.and_eq_true, decide_eq_true_eq]
+  obtain ⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩ := h
+  refine ⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+  · omega
+  · omega
+  · omega
+  · omega
+  · cases lx
+    · simp only [Bool.cond_false, Bool.and_eq_true, jpPos_iff] at h5
+      simp only [Bool.false_eq_true, ite_false, Bool.and_eq_true, decide_eq_true_eq]
+      omega
+    · simp only [Bool.cond_true, jpPos_iff] at h5
+      simp only [ite_true, decide_eq_true_eq]
+      omega
+  · cases ly
+    · simp only [Bool.cond_false, Bool.and_eq_true, jpPos_iff] at h6
+      simp only [Bool.false_eq_true, ite_false, Bool.and_eq_true, decide_eq_true_eq]
+      omega
+    · simp only [Bool.cond_true, jpPos_iff] at h6
+      simp only [ite_true, decide_eq_true_eq]
+      omega
+  · cases si
+    · simp
+    · simp only [Bool.not_true, Bool.false_or, jpPos_iff, decide_eq_true_eq] at h7 ⊢
+      omega
+  · cases ti
+    · simp
+    · simp only [Bool.not_true, Bool.false_or, jpPos_iff, decide_eq_true_eq] at h8 ⊢
+      omega
+
+/-- The split form of `l` has the same expansion as `l`. -/
+def jpId (l : LinComb) : Bool :=
+  (LinComb.add (LinComb.smul [-1] l) (LinComb.sumTree 12 ((jpSplit l).map jpBack))).isEmpty
+
+/-- The test `f` holds for the monomials of the split form of `l`. -/
+def jpAll (f : JMon → Bool) (l : LinComb) : Bool :=
+  (jpSplit l).all fun t => Nat.beq t.2.n 0 && f t.2
+
+/-- The two checks together. -/
+def jpChk (f : JMon → Bool) (l : LinComb) : Bool := jpId l && jpAll f l
+
+theorem jpChk_of {f : JMon → Bool} {l : LinComb} (h₁ : jpId l = true) (h₂ : jpAll f l = true) :
+    jpChk f l = true := by rw [jpChk, h₁, h₂]; rfl
 
 end QED.ThreeLoopE.SetEF3j
