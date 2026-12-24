@@ -264,4 +264,32 @@ theorem wordCode_eq (f : ℕ → Option ℕ) (w : List ℕ) (Y : List ℕ → �
     | none => simp
     | some b => simp [ih, Function.comp_def]
 
+/-- Two evaluations that agree on the words in the letters `S`. -/
+theorem wordCode_congr {f : ℕ → Option ℕ} {S : Set ℕ} (hf : ∀ i k, f i = some k → k ∈ S)
+    {Y Y' : List ℕ → ℝ} (h : ∀ u, (∀ k ∈ u, k ∈ S) → Y u = Y' u) (w : List ℕ) :
+    wordCode f Y w = wordCode f Y' w := by
+  induction w generalizing Y Y' with
+  | nil => exact h [] (by simp)
+  | cons a w ih =>
+    rw [wordCode, wordCode]
+    cases ha : f a with
+    | none => rfl
+    | some b => exact ih fun u hu => h _ (List.forall_mem_cons.2 ⟨hf a b ha, hu⟩)
+
+/-- Words in the letters `S`, translated by `f`. -/
+theorem wordCode_ite {f : ℕ → Option ℕ} {g r : ℕ → ℝ} {S : List ℕ}
+    (h1 : ∀ i ∈ S, ∃ k, f i = some k ∧ g i = r k) (h2 : ∀ i ∉ S, f i = none)
+    (Y : List ℝ → ℝ) (w : List ℕ) :
+    (if ∀ i ∈ w, i ∈ S then Y (w.map g) else 0) = wordCode f (fun u => Y (u.map r)) w := by
+  induction w generalizing Y with
+  | nil => simp [wordCode]
+  | cons a w ih =>
+    rw [wordCode]
+    by_cases ha : a ∈ S
+    · obtain ⟨k, h3, h4⟩ := h1 a ha
+      rw [h3]
+      simpa [ha, h4] using ih fun v => Y (r k :: v)
+    · rw [h2 a ha]
+      simp [ha]
+
 end QED.Polylog
