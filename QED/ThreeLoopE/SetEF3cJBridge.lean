@@ -7,6 +7,7 @@ module
 
 public import QED.ThreeLoopE.SetEBridgeValues
 public import QED.ThreeLoopE.SetEF3cJSym
+import QED.ThreeLoopE.SetEF3cJNum
 
 /-!
 # The reduction and the bridge of `f3c` for its value function
@@ -260,9 +261,8 @@ theorem f3cJ_reductionX {d : ℂ} (hd : Irr d) (hq : Poly.eval d f3cXDen ≠ 0) 
     f3cX_parts f3cJ d (f3cJ_seeds (C := f3cXCtx) f3cXBlocks_ok seeds_offX hd)
     (f3cJ_zeros f3cXZS_eq f3cXBlocks_ok hd) hq
 
-/-- **The bridge of `f3c` for its value function.** `hn` is the relation of the numerator master. -/
-theorem f3cJ_bridge {d : ℂ} (hd : Irr d) (hQ : Poly.eval d f3cBridgeQ ≠ 0)
-    (hn : f3cSymNHolds f3cJ d) :
+/-- **The bridge of `f3c` for its value function.** -/
+theorem f3cJ_bridge {d : ℂ} (hd : Irr d) (hQ : Poly.eval d f3cBridgeQ ≠ 0) :
     setETargetValue f3c f3cTarget f3cJ d = setEBridgeRhs f3cBridgeLR f3cBridgeDen f3cJ d +
       Poly.eval d f3cBridgeI1 / Poly.eval d f3cBridgeDen * f3cLRI1 f3cJ d := by
   rw [setETargetValue, setEBridgeRhs]
@@ -275,7 +275,7 @@ theorem f3cJ_bridge {d : ℂ} (hd : Irr d) (hQ : Poly.eval d f3cBridgeQ ≠ 0)
     rcases hr with rfl | rfl | rfl | ⟨⟨⟨σ, ν⟩, μ⟩, hp, rfl⟩
     · exact eval_combo_of_reduction J d _ _ _ hq1 (reductionI1 hd hq1)
     · exact eval_combo_of_reduction J d _ _ _ hqx (f3cJ_reductionX hd hqx)
-    · exact f3cRelN_eval (f3cJ_zeroSectors hd) hn
+    · exact f3cRelN_eval (f3cJ_zeroSectors hd) (f3cJ_symNHolds hd)
     · exact symRel_eval (f3cJ_symsHold hd _ (List.of_mem_zip hp).1)
   have hc := eval_eq_zero_of_bridgeCheck J d f3cBridge_check hr
   rw [f3cBridgeClaim, LinComb.eval_eq_sum, List.map_append, List.map_append, List.sum_append,
