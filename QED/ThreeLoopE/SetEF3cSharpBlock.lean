@@ -136,8 +136,8 @@ private theorem list_le : ∀ L : List (ℕ × ℕ × ℕ × List ℤ),
     rw [List.map_cons, List.sum_cons]
     refine (norm_add_le _ _).trans ?_
     rw [norm_mul]
-    simp only [norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hx, abs_of_pos hp,
-      abs_of_pos hq]
+    simp only [norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hx,
+      abs_of_pos hp, abs_of_pos hq]
     gcongr
     exact b' d hd
 
