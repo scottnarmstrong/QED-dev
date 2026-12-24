@@ -14,7 +14,7 @@ assignment under D-68, not a new ruling. Nothing below is proved for the actual 
 | `hmodel f` | `a f - rm f -> fin f` as (m_gamma, 1/Lambda) -> 0 | HE6 session | `e6<f>-limits`, part M |
 | `hDR f` | `dr f - rd f -> fin f` as d -> 4, same `fin f` | HE6 session | `e6<f>-limits`, part D |
 | two shared lemmas (below) | the assembly and the dominated limits | HE6 session | `e6-limits-glue`, ready now |
-| `hresM`, `hresD` | the sums of `rm f` and of `rd f` tend to one common finite value | scheme comparison (D-68.5) | not started, not yet assigned to a session |
+| `hresM`, `hresD` | the sums of `rm f` and of `rd f` tend to one common finite value | HE6 session (Scott, 2026-12-24) | `e6-scheme`, the scheme comparison (D-68.5); not started |
 
 - One packet proves both limits of a family, so that `fin f`, `a f` and the subtracted integrand
   are the same objects on both sides, and `a f` is the one in `FamilyFixedLink P₀ f (a f)`.
