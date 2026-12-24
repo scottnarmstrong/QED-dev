@@ -11,7 +11,8 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 | `ASSEMBLY-GAP-v3.md` | **current**: the cross statement, the counterterm share, product DR, and the obligations; section 8 lists the changes |
 | `ASSEMBLY-GAP-v2.md` | reviewed; superseded by version 3 |
 | `ASSEMBLY-GAP.md` | first version, reviewed; superseded by version 2 |
-| `PROOF-SOFT-v4.md` | **current** proof that the soft terms cancel; section 16 lists the changes. The new parts are not yet reviewed |
+| `PROOF-SOFT-v5.md` | **current**: the soft-term proof with the marked-word rule and a new proof of Lemma P1; section 17 lists the changes; not yet reviewed |
+| `PROOF-SOFT-v4.md` | reviewed; superseded by version 5 |
 | `DR1-v2.md` | **current**: no pole at delta = 0 for d different from 4, now with the overall UV ray |
 | `O12.md` | checks K1 and K3 on the two-loop graph f2a: both pass at two values of d |
 | `DR1.md` | reviewed; superseded by version 2 |
