@@ -85,3 +85,90 @@ I did not see the earlier reader's verdict or the first version of the proof. Qu
 - **Lemma P0'** is stated too widely: it does not cover the true on-shell row of a one-loop self-energy, and its rule 1 damps with electron lines, against D-70. Not proved until repaired.
 - **Findings 3, 5, 6:** repaired in version 3 at fixed parameters. The mixed UV and soft region stays open.
 - Ray tests, not proofs. Scripts: branch set-e-study-scripts, sharp/absent.py and sharp/onesoft.py.
+
+# Verdict on version 4 of the proof and version 3 of the family statement, 2026-12-24
+## 1. The lists
+
+| family | forests | letters |
+|---|---|---|
+| f3a | 1, P, Q, A, B, AB, PA, QB | all vertex blocks, sharp; no mass row, no soft letter |
+| f3b | 1, P, B, A, PA, BA; D, AD, BD, ABD; E, AE, BE, ABE; DE, ADE, BDE, ABDE | on-shell row in A; true insertion nonzero **only in A, BA, AE**; BD, ABD, BDE, ABDE are zero |
+| f3g | 1, P, Q, A, PA, QA; D, AD | on-shell row in A; true insertion nonzero **only in A** |
+| f3h | {1, A, B, AB} x {1, C, D, E, DC, EC} | on-shell rows in A and B; T_DC = T_C(T_D N) |
+| f3i | 1, P, A, B, PA, PB; C, PC, AC, BC, PAC, PBC | A, B vertex blocks; P sharp mass; no on-shell row |
+
+**f3h can be defined with 16 terms instead of 24.** T_C leaves the term {D,A} unchanged, so {D,A} and {D,C,A} cancel exactly. The same holds with B added, and for the mirror. So {D,A}, {D,A,B}, {D,C,A}, {D,C,A,B}, {E,B}, {E,A,B}, {E,C,B}, {E,C,A,B} can be dropped.
+
+- The function is the same, so this does not change D-70. The order of A and D then does not matter, and O6' is not needed for f3h.
+- We confirmed the identity with our own scan letters, at d = 4 and one random d. The control, T_C on the full D term, is not the identity.
+- T_C must still act on the full D term, with its [3,1,0] part.
+
+## 2. To correct before the definitions are frozen
+
+- [ ] **T1. Order of nested blocks.** `PROOF-SOFT-v4.md`, rule 1, says "inner block first". D-70.2 says P before A for f3j. D-70 rules. It matters in f3j only.
+- [ ] **T2. Completion, O1 of `H3-v3.md`.** `SetETraceRemainder*` is specialised to d = 4 in **every** family. The table that depends on d is `f3xScalelessCompletion` in `SetETraceCompletion*`, and it exists for all ten families, f3b and f3e included. It is equal to our fitted tables. A definition for d near 4 has to use the completion.
+- [ ] **T3. Sign of the f3h C2 letter**, section 1 of `H3-v3.md`: `-4 [k1 V2 + k2 V1] * sigma`. The sign -4 belongs to the Euclidean label J(1,2). Since sigma = -J(1,2), it is **+4** with sigma.
+- [ ] **T4.** Please write the lists into H3, and say that each photon of a block is damped **once**. Rule 1 taken literally would damp the inner photon of PA twice.
+- [ ] **T5.** "A unit insertion has no letter" is true only after the electron integration. The terms PC, PAC, PBC of f3i are not zero pointwise and must stay in the definition.
+- [ ] **T6.** The paragraph "Consequence" in section 7.1 still puts f3h {D,A}, {D,C,A} under Lemma V alone.
+
+## 3. f3e from f3b, f3f from f3d
+
+We tried to refute this and could not.
+
+- The traces agree under the Lean permutation with d symbolic: 909 labels for f3e and f3b, 2715 for f3f and f3d.
+- Every forest and every letter has its mirror: f3b (A, B, P, D, E) goes to f3e (B, A, P, D, E), and f3d (A, P, Q) to f3f (A, Q, P).
+- **One thing depends on the labelling:** the sum b + e + h = 0 at each point, and "label by label" in Theorem 2. With f3b in the place of f3e it vanishes only after symmetrisation. So rename the photons at the level of the family integrals, or symmetrise first.
+
+## 4. The two lemmas
+
+- [ ] **P1: true, but the written proof covers other cases.** In f3b, f3e and f3g every P and Q is a **vertex** block at one end of the outer photon, with the external vertex outside it. Version 4 treats a block that contains the external vertex, and a self-energy block. Neither occurs there. Proof that works: the block constant is proportional to gamma_nu, so the reduced graph is the one-loop F2 density `alpha V^(-h) [4x - 2(d-2)x^2] exp(-V x^2)`. After the electron integration it is O(a^(-(Re d - 1)/2)). The auditor checked all eight terms against this density to 12 digits, at d = 3.6, 4 and 4.37.
+- [x] **P0', step 2: right.** The bound decreases in every photon parameter, so it is uniform for a_s >= eta, but not as eta goes to 0. It is a statement after the electron integration and gives no pointwise bound.
+- [ ] In PA of f3j the on-shell row carries `exp(-V x^2)` for photon 2, so "all photons of the block are damped" is false there. It is harmless, because photon 2 is never soft in f3j. Please say so.
+
+## 5. The family statement
+
+No objection of substance. **We would call `H3` final once T1 to T3 are corrected and the lists are written in (T4).**
+
+## How far this was checked
+
+- We confirmed T1, T2, the convention for sigma behind T3, and the identity for f3h ourselves. The rest is the auditor's work.
+- One correction on our side: our review of version 3 had accepted the damping of all lines of a block. That was wrong; the photon parameters only, as in D-70.
+- Not checked: K1 and K3 on f2a, (FAM), (I'), the mixed region of Lemma F2 (e).
+
+
+# The rule for k1.k2 and the five Lean definitions, 2026-12-24
+
+All five definitions agree with the scans: f3a dfb9a42, f3b 62371fe, f3g f3f9ad3, f3h 9c14e9c, f3i 11f9bc6. Reruns by the orchestrator: same result. Lean formulas transcribed by hand; Lean was not run.
+
+## Marked-word rule for k1.k2, and the Lean definitions of f3i, f3a, f3g, f3b
+### 1. Is the splitting 2k1.k2 = D12 - D1 - D2 used in a truncation? NO. Theorems 1, 2, S2, F2(c) and c belong to the marked-word rule.
+- E = 0 / Theorem 2 [C, two.py]: numerators carry k1.k2 as r^2 cos (true order 2); D12 in denominators is an independent symbol, deliberately not D1+D2; orders by a contour in the common scale. Exactly the marked-word rule.
+- Theorem 1, Lemma M, insertion/soft row, finding 3 [H]: one soft photon; only p.k = (K-D)/2 occurs.
+- T_C table [H]: k1.k2 occurs only after Taylor expansion in k1, averaged to (p.k1)(p.k2). T_C1([3,0,1]-[3,1,0]) = -(1-p.k2)[2,2,0].
+- h pair = -(D1+2k1.k2)[3,1,1]: an identity used for a bound AFTER truncation. Consistent.
+- X = 2k1.k2[3,1,1]: T_C1 X = -p.k2 [2,2,0], T_C2 X = 0 [H]. int(X - T_C1 X) = 1.0989, 1.2066, 1.2286 at cutoffs e^{+-8}, e^{+-12}, e^{+-16}; Aitken 1.2343; pi^2/8 = 1.2337 [C, pi8.py, numerical support, not a proof].
+- It is not a missing term of S2 or E: the exact marked labels [3,0,1]-[3,1,0] contain -X, so its contribution is already inside 8 - 2pi^2 and c. A packet that uses the literal rule would shift by a finite amount.
+- CORRECTION OF MY v3 REVIEW (d): I endorsed H3-0 ("unique basis, substitution before truncation") without restriction. True for p.k, wrong for k1.k2 (pieces of order 0, true order 1). H3-v3/v4 need this restriction,
+  and "never lowers omega" holds for p.k only.
+### 2. Lean definitions against scan.py [C, mod 2^61-1]
+t2lean/leanside.py: my transcription of iTerm, aTerm, fgTerm, bTerm, with label tables parsed from the four commits; moments by own Stein recursion (t2lean/wick.cpp; = the literal gOp in 3 tests, gop.py).
+wk/t2cmp.py: each term against scan.py's pieces() at ray zero (own label tables from the trace, eng4). Compared per forest and per exponential: exponent, U, coefficient. The absolute normalisation is 1 (Lean omits 1/prod Gamma; so does the scan).
+Two random points at d = 987654321 (generic d mod p), one at d = 4:
+- f3i 11f9bc6: 12 of 12 equal, PC, PAC, PBC present and nonzero. f3a dfb9a42: 8 of 8. f3g f3f9ad3: 8 of 8. f3b 62371fe: 14 of 14; the four omitted (BD, ABD, BDE, ABDE) are zero in the scan. bIns of BE evaluates to 0, as it must.
+Controls that fail as they must: completion table left out (all four families); extra electron damping in P (i); wrong sign of c12 (i); P degree 5 for 6 in PA (a); d=4 rho at generic d (g); factor of BE (b).
+By reading only: the signs of the sums iSharp, aSharp, fgSharp, bSharp (= (-1)^{number of elements}); iConst = setEConst/2, and prod Gamma = 2 (i, g, b), 1 (a).
+Not covered: Lean itself was not run (hand transcription); f3h (he6-f3hdef 9c14e9c) not compared; equality of definitions says nothing on integrability.
+
+## Lean definition of f3h (he6-f3hdef, 9c14e9c): AGREES with hs.py T['all']
+[C, mod 2^61-1; wk/hcmp.py, t2lean/hside.py] two random points at d = 987654321, one at d = 4. Each class (exponent, U) compared separately.
+- Bare, independent of hs.py: objs.numer trace table (scan) with my Stein engine = fhBare (Lean labels + completion) = fhTermUv .one (fhTabN).
+- Full density: 9 of 9 classes equal, ratio 1. Also equal: T_A, T_B, T_AB; UV sum; C2; T_C of each of 1, A, B, AB; D letter; T_C(D letter); -Dt+CD; mirror -Et+CE. The 12 Lean terms left by fhSoft_eq (= 16 forests) give the same sum.
+- Damping: exponents equal in all classes, so photon parameter once per sharp block, on-shell exponent otherwise.
+- [3,1,0]: T_C acts on it and returns it, so AD = CAD and the pair cancels.
+- One term differs, harmless: hs.py takes DA = T_A(T_D N) (A after D, 4 classes), Lean takes T_D(T_A N) (UV first as in the rule, 2 classes). Each is invariant under T_C and cancels against its own C term.
+  So the full density does not test the order. Lean's AD coefficient was checked separately: H = G (soft coefficient of the A row = hard factor of D), and fhOs = d w/2 + 2x - x^2 is the exact lift of the D2 label.
+- Controls that fail: no T_C on [3,1,0]; A after D in the D term only (C term unchanged); f, rho of d = 4 at generic d (passes at d = 4, as it must); completion omitted.
+- Constant: prod Gamma = Gamma(4)Gamma(2)Gamma(2) = 6 [H]; neither density contains 1/6. setEConst(4) = 1/3072 in Lean, so 1/18432. The value of setEConst itself was not checked.
+By hand: all formulas of SetEF3hSharpDefs were transcribed to Python; all tables (f3hTarget, f3hScalelessCompletion, fhTabN, fhTabA, fhTabAB) were parsed from the commit. Lean not run.
+Reference dependence: the subtraction terms are compared with hs.py only; its insertions come from the trace (objs.numer), its T_C rule (orders <= 2) is the same rule as Lean's, so that rule is not independently tested here.
