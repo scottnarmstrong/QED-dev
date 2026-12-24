@@ -84,7 +84,7 @@ end Grows
 section Majorant
 
 variable {n m : ℕ} (a : Fin (n + 1) → Fin 3 → ℤ) (b : Fin m → Fin 3 → ℤ)
-  (cls : Fin (n + 1) → Fin m) (hr : ∀ i, a i = b (cls i)) {p : Fin (n + 1) → Fin 4 → ℝ}
+  (cls : Fin (n + 1) → Fin m) (hr : ∀ i, a i = b (cls i) ∨ a i = -b (cls i)) {p : Fin (n + 1) → Fin 4 → ℝ}
   {P : MvPolynomial (Fin 3 × Fin 4) ℂ} {d : Fin (n + 1) → ℕ}
   (hP : Grows (fun i s => (a i s : ℝ)) p d P) (hd : ∀ i, d i ≤ 2)
   (hCrit : BasisCrit b (fun x => mergeE cls (fun i => 2 - d i) x * 3) 13)
@@ -97,7 +97,7 @@ theorem integrable_majorant_of_grows
       euclNumeratorMajorantLoopParam (fun i s => (a i s : ℝ)) p P c z.1 z.2)
       ((volume.restrict (simplexSet n)).prod volume) := by
   have hI : Integrable (majF (E := Fin 4 → ℝ) a fun i => 2 * 1 - d i) := by
-    rw [funext (majF_merge a _ b cls fun i => .inl (hr i))]
+    rw [funext (majF_merge a _ b cls hr)]
     refine sd_integrable_majF_of_triple_allocation b _ 13 hCrit (fun T hT => ?_) (by norm_num)
     rw [det_matrixAct_pi, abs_pow, show |(T.det : ℝ)| = 1 by exact_mod_cast hT, one_pow]
   obtain ⟨-, K, hK, hB⟩ := hP
@@ -127,7 +127,7 @@ theorem exists_energy_of_grows (v : Fin 3 → Fin 3 → ℝ) :
     ∃ N : (Fin 3 → ℝ) → ℝ, Measurable N ∧ (∀ t, ‖loopParamEval P (loopMomenta t v)‖ ≤ N t) ∧
       Integrable fun t => N t * ∏ i, (1 + (∑ s, (a i s : ℝ) * t s + p i 0) ^ 2)⁻¹ := by
   have hI : Integrable (majF (E := ℝ) a fun i => 2 * 1 - d i) := by
-    rw [funext (majF_merge a _ b cls fun i => .inl (hr i))]
+    rw [funext (majF_merge a _ b cls hr)]
     refine sd_integrable_majF_of_triple_allocation b _ 13 hCrit (fun T hT => ?_) (by norm_num)
     rw [det_matrixAct_real]
     exact_mod_cast hT
