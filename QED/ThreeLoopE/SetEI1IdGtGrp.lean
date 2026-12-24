@@ -33,7 +33,7 @@ private def grpBad (q : List ℤ × List (List ℕ) × List ℕ) : Bool :=
   q.2.1.any fun w => w.any fun i => Nat.beq i 17
 
 /-- The number of a constant letter as a limit letter. -/
-def grpLim : ℕ → ℕ
+@[expose] def grpLim : ℕ → ℕ
   | 26 => 2
   | 27 => 3
   | 28 => 4
@@ -41,7 +41,7 @@ def grpLim : ℕ → ℕ
   | n => n
 
 /-- The constant letters. -/
-def grpConst (i : ℕ) : Bool :=
+@[expose] def grpConst (i : ℕ) : Bool :=
   Nat.beq i 0 || Nat.beq i 1 || Nat.beq i 26 || Nat.beq i 27 || Nat.beq i 28 || Nat.beq i 29
 
 /-- A product of words in constant letters as a term of a formal sum. -/
