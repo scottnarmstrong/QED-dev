@@ -12,6 +12,9 @@ public import QED.Polylog.MovingWordPackedFamily
 
 `Sum.toInput` and `Target.toMw` write the data of the check by derivatives as `MwordTable.Input` and
 `MwordSum`. `MwordFamily.packed_input_eq` is the identity in this form.
+
+This file is for products of several moving words with the result in ordinary lists. For one word
+per term and the lists of `WB2` see `pack_eq` in `QED/ThreeLoopE/SetEI1BPack.lean`.
 -/
 
 @[expose] public section
