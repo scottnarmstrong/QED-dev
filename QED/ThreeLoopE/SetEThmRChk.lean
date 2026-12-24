@@ -65,13 +65,35 @@ def pmul (p q : Poly) : Poly := p.flatMap fun a => q.map fun b => (ladd a.1 b.1,
 /-- Negative of a polynomial. -/
 def pneg (p : Poly) : Poly := p.map fun a => (a.1, -a.2)
 
-/-- Insert a monomial and collect. -/
-def ins (m : List ℕ) (c : ℤ) : Poly → Poly
-  | [] => [(m, c)]
-  | a :: p => if m = a.1 then (m, c + a.2) :: p else a :: ins m c p
+/-- Go on with a list whose first constructor is evaluated. -/
+def fc {β γ : Type} (l : List β) (f : List β → γ) : γ :=
+  match l with
+  | [] => f []
+  | a :: l => f (a :: l)
+
+/-- Insert a monomial and collect; no insertion is left unevaluated. -/
+def ins {γ : Type} (add : γ → γ → γ) (m : List ℕ) (c : γ) (l : List (List ℕ × γ)) :
+    List (List ℕ × γ) :=
+  List.rec (motive := fun _ => List (List ℕ × γ)) [(m, c)] (fun a p ih =>
+    if m = a.1 then (m, add c a.2) :: p else fc ih fun u => a :: u) l
+
+/-- Collect equal monomials. -/
+def colS {γ : Type} (add : γ → γ → γ) (l : List (List ℕ × γ)) :
+    List (List ℕ × γ) → List (List ℕ × γ) :=
+  List.rec (motive := fun _ => List (List ℕ × γ) → List (List ℕ × γ)) (fun t => t)
+    (fun a _ ih t => fc (ins add a.1 a.2 t) ih) l
+
+/-- Collect equal monomials, for long lists in parts by a weight. -/
+def colB {γ : Type} (add : γ → γ → γ) (l : List (List ℕ × γ)) : List (List ℕ × γ) :=
+  let K := l.length / 32 + 1
+  (List.range K).flatMap fun j =>
+    colS add (l.filter fun m => m.1.foldr (fun a s => a + 7 * s) 0 % K == j) []
+
+/-- Collect equal monomials of a polynomial. -/
+def col : Poly → Poly := colB Int.add
 
 /-- All collected coefficients vanish. -/
-def isZero (p : Poly) : Bool := (p.foldr (fun a r => ins a.1 a.2 r) []).all fun a => a.2 == 0
+def isZero (p : Poly) : Bool := (col p).all fun a => a.2 == 0
 
 /-! ### (V) for one ray -/
 
@@ -107,35 +129,34 @@ def addAt : ℕ → ℕ → List ℕ → List ℕ
 def symM (r : Ray) (m : List (ℕ × ℕ)) : List ℕ :=
   m.foldr (fun p l => match r.rep.getD p.1 0 with | 0 => l | b + 1 => addAt b p.2 l) []
 
-/-- Insert a monomial with its coefficient and collect. -/
-def insC (m : List ℕ) (c : List ℤ) : List (List ℕ × List ℤ) → List (List ℕ × List ℤ)
-  | [] => [(m, c)]
-  | a :: p => if m = a.1 then (m, cadd c a.2) :: p else a :: insC m c p
+/-- All collected coefficients vanish. -/
+def vanC (l : List (List ℕ × List ℤ)) : Bool := (colB cadd l).all fun a => a.2.all fun x => x == 0
 
-/-- The monomials of order `0` of a term. -/
-def Data.crit (S : Data) (r : Ray) (X : Term) : List (List ℤ × List (ℕ × ℕ)) :=
-  X.num.filter fun m => S.oM r X m.2 == 0
+/-- The monomials of order `-k` of a term. -/
+def Data.crit (S : Data) (r : Ray) (k : ℕ) (X : Term) : List (List ℤ × List (ℕ × ℕ)) :=
+  X.num.filter fun m => S.oM r X m.2 + k == 0
 
 /-- The leading exponent as one fraction. -/
 def exFrac (S : Data) (r : Ray) (l : List (ℕ × ℕ)) : Poly × Poly :=
   l.foldr (fun e q => if r.pc e = 0 then
-    (pmul q.1 (S.lP r e.2) ++ pmul (S.lP r e.1) q.2, pmul q.2 (S.lP r e.2)) else q) ([], [([], 1)])
+    (col (pmul q.1 (S.lP r e.2) ++ pmul (S.lP r e.1) q.2), col (pmul q.2 (S.lP r e.2))) else q)
+    ([], [([], 1)])
 
-/-- Equal leading parts of `U` and of the exponent. -/
+/-- Equal leading parts of `U` and of the exponent; pieces that agree are left out. -/
 def Data.sameExp (S : Data) (r : Ray) (X Y : Term) : Bool :=
-  let p := exFrac S r X.ex
-  let q := exFrac S r Y.ex
+  let l := (X.ex.zip Y.ex).filter fun e => e.1 != e.2
+  let p := exFrac S r (l.map Prod.fst ++ X.ex.drop Y.ex.length)
+  let q := exFrac S r (l.map Prod.snd ++ Y.ex.drop X.ex.length)
   peq (S.lP r X.u) (S.lP r Y.u) && peq (pmul p.1 q.2) (pmul q.1 p.2)
 
 /-- The term with a given number. -/
 def Data.tm (S : Data) (i : ℕ) : Term := S.terms.getD i ⟨0, [], []⟩
 
-/-- (V) at order `0` for a class of terms. -/
-def Data.classOK (S : Data) (r : Ray) (c : List ℕ) : Bool :=
-  (c.all fun i => (S.crit r (S.tm i)).isEmpty) ||
+/-- (V) at order `-k` for a class of terms. -/
+def Data.classOK (S : Data) (r : Ray) (k : ℕ) (c : List ℕ) : Bool :=
+  (c.all fun i => (S.crit r k (S.tm i)).isEmpty) ||
   ((c.all fun i => S.sameExp r (S.tm i) (S.tm (c.headD 0))) &&
-    (((c.flatMap fun i => S.crit r (S.tm i)).foldr (fun m p => insC (symM r m.2) m.1 p) []).all
-      fun a => a.2.all fun x => x == 0))
+    vanC ((c.flatMap fun i => S.crit r k (S.tm i)).map fun m => (symM r m.2, m.1)))
 
 /-- (F) for one ray. -/
 def Data.rayF (S : Data) (r : Ray) : Bool := masksOK r.v S.P r.oP r.ms && ordsOK r.v S.atoms r.oN
@@ -143,7 +164,7 @@ def Data.rayF (S : Data) (r : Ray) : Bool := masksOK r.v S.P r.oP r.ms && ordsOK
 /-- (V) for one ray. -/
 def Data.rayV (S : Data) (r : Ray) : Bool :=
   (S.terms.all fun X => r.flat X || X.num.all fun m => decide (0 ≤ S.oM r X m.2)) &&
-    (r.rep.length == S.atoms.length) && S.repOK r 0 r.rep && r.cls.all (S.classOK r)
+    (r.rep.length == S.atoms.length) && S.repOK r 0 r.rep && r.cls.all (S.classOK r 0)
 
 /-- The margin: `δ = a / b`, radius `p / q`, on every ray where the term is not flat. -/
 def Data.margOK (S : Data) (p q a b : ℕ) (r : Ray) : Bool :=
