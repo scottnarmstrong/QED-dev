@@ -23,6 +23,7 @@ public import QED.ThreeLoopE.SetECtDensInt
 public import QED.ThreeLoopE.SetEI1Final
 public import QED.ThreeLoopE.SetEI1TabCorr
 public import QED.ThreeLoopE.SetEI1TabWB2
+public import QED.ThreeLoopE.SetEI1TabWB3
 import QED.ChainProof.SetEFinal
 import QED.ChainProof.SetELetterThree
 import QED.ThreeLoopE.SetECtDensCont
@@ -38,7 +39,7 @@ Besides `e ≠ 0` and `0 < m`, its hypotheses are the statements that are not pr
 
 * two relations between functions of two photon parameters: `RelMassA`, `RelMassB`
   (`SetELetterOk.lean`);
-* `I1H7` to `I1H11`: the open pieces of the master `I₁`.
+* `I1H7` to `I1H10`: the open pieces of the master `I₁`.
 
 The values of the letters and of the six lower functions are `closedVals.W`; all of them are proved.
 -/
@@ -74,10 +75,10 @@ theorem letterIds_of_rel (mA : RelMassA) (mB : RelMassB) :
 
 /-- **(HE₆), conditional on the statements that are still open.** -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_open
-    {WB1 : ℝ → ℝ → ℝ → ℝ} {WB3gt WB3lt : ℝ → ℝ} {bGt bLt : ℝ} (P₀ : Params)
+    {WB1 : ℝ → ℝ → ℝ → ℝ} (P₀ : Params)
     (mA : RelMassA) (mB : RelMassB)
-    (i7 : I1H7 WB1) (i8 : I1H8 WB1 i1TabWB2) (i9 : I1H9 i1TabWB2 WB3gt WB3lt)
-    (i10 : I1H10 i1TabWB2 i1TabCorr) (i11 : I1H11 WB3gt WB3lt bGt bLt i1TabCorr)
+    (i7 : I1H7 WB1) (i8 : I1H8 WB1 i1TabWB2)
+    (i9 : I1H9 i1TabWB2 i1BTabWB3gt i1BTabWB3lt) (i10 : I1H10 i1TabWB2 i1TabCorr)
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
     ∃ RM : ℝ, ∀ M₁ M₂ c₁ c₂ : ℝ, P₀.m < M₁ → P₀.m < M₂ → RM < M₁ → RM < M₂ →
       1 + c₁ + c₂ = 0 → P₀.m ^ 2 + c₁ * M₁ ^ 2 + c₂ * M₂ ^ 2 = 0 →
@@ -126,6 +127,6 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_open
   exact isFormFactorPair_vertexSetE_pauli_limit_of_ct P₀ (isCtDensity_ctDens P₀ he)
     tendsto_ctDens_irrNearNeg (crossB_dom_of_sum crossSum_bg_dom
       (crossEq_of_letters (letterIds_of_rel mA mB)))
-    (i1PInt_zero_of_open_pieces i7 i8 i9 i10 i11) he hm η hη
+    (i1PInt_zero_of_open_pieces i7 i8 i9 i10) he hm η hη
 
 end QED.ChainProof.SetECrossMaj
