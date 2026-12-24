@@ -334,7 +334,8 @@ def letOk (a : BPoly × BPoly) (e : ℤ × ℕ) : Bool :=
   let l := D.lims.getD e.2 ([], [])
   a.1.isPos && (a.2.isPos && (l.1.isPos && (l.2.isPos && (a.2.low.isPos &&
     ((e.1 == (a.1.ord : ℤ) - a.2.ord) &&
-      IPoly.isZero (IPoly.add (IPoly.mul a.1.low l.2) (IPoly.smul (-1) (IPoly.mul a.2.low l.1))))))))
+      IPoly.isZero (IPoly.add (IPoly.mul a.1.low l.2)
+        (IPoly.smul (-1) (IPoly.mul a.2.low l.1))))))))
 
 /-- Check of all letters. -/
 def letsOk : List (BPoly × BPoly) → List (ℤ × ℕ) → Bool
@@ -483,6 +484,10 @@ theorem letOk_lead (hx : 0 < x) {i : ℕ} {e : ℤ × ℕ}
     have hy : 0 < y := hy
     rw [c, BPoly.ev_ord a.1, BPoly.ev_ord a.2, h4, zpow_sub₀ hy.ne', zpow_natCast, zpow_natCast,
       mul_div_mul_comm]
+
+/-- Kernels that do not occur have the polynomial `1`. -/
+theorem ker_ev_default {k : ℕ} (h : D.kers.length ≤ k) (y : ℝ) : (D.ker k).ev y x ≠ 0 := by
+  simp [ker, List.getD_eq_getElem?_getD, List.getElem?_eq_none h, BPoly.ev, IPoly.ev]
 
 /-- The kernel of a linear polynomial. -/
 theorem K_linear {k : ℕ} {p q : IPoly} (h : D.ker k = [p, q]) (hq : q.ev x ≠ 0) (t : ℝ) :

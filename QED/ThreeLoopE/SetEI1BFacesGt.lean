@@ -27,24 +27,24 @@ namespace QED.ThreeLoopE
 /-- The prefactors of the density in the kernels `κ = 1 / (1 + w)`, `σ = s / (s + 1)` and
 `β = s / (s + w / (1 + w))`. -/
 theorem i1BGt_normal {s w : ℝ} (hs : 0 < s) (hw : 0 < w) :
-    i1BGt s w = ((1 + w)⁻¹ * i1BGtT i1WB2Gt1 s w +
-      (1 + w)⁻¹ * (s * (s + i1WB2SGt (i1BG w) 2)⁻¹) * i1BGtT i1WB2Gt2 s w +
+    i1BGt s w = ((1 + w)⁻¹ * i1BGtRow i1WB2Gt1 s w +
+      (1 + w)⁻¹ * (s * (s + i1WB2SGt (i1BG w) 2)⁻¹) * i1BGtRow i1WB2Gt2 s w +
       (1 + w)⁻¹ * (1 + w)⁻¹ * (s * (s + i1WB2SGt (i1BG w) 2)⁻¹) * (1 - s * (s + 1)⁻¹) *
-        i1BGtT i1WB2Gt3 s w +
+        i1BGtRow i1WB2Gt3 s w +
       (1 + w)⁻¹ * (s * (s + i1WB2SGt (i1BG w) 2)⁻¹) *
-        (w⁻¹ * (s * (s + 1)⁻¹) * i1BGtT i1BA s w) +
+        (w⁻¹ * (s * (s + 1)⁻¹) * i1BGtRow i1BA s w) +
       ((1 + w)⁻¹ * (1 + w)⁻¹ * (s * (s + i1WB2SGt (i1BG w) 2)⁻¹) *
           (96 - s * (s + 1)⁻¹ * 109) -
         ((1 + w)⁻¹ * 13 - 1) * (1 - (1 + w)⁻¹ * (s * (s + i1WB2SGt (i1BG w) 2)⁻¹))) *
-        i1BGtT i1WB2Gt6 s w) * (1 / 4) := by
+        i1BGtRow i1WB2Gt6 s w) * (1 / 4) := by
   have hg := i1BG_pos hw
   have e := i1BG_eq hw
   rw [i1BGt, i1BGtN]
-  generalize i1BGtT i1WB2Gt1 s w = c1
-  generalize i1BGtT i1WB2Gt2 s w = c2
-  generalize i1BGtT i1WB2Gt3 s w = c3
-  generalize i1BGtT i1BA s w = c4
-  generalize i1BGtT i1WB2Gt6 s w = c6
+  generalize i1BGtRow i1WB2Gt1 s w = c1
+  generalize i1BGtRow i1WB2Gt2 s w = c2
+  generalize i1BGtRow i1WB2Gt3 s w = c3
+  generalize i1BGtRow i1BA s w = c4
+  generalize i1BGtRow i1WB2Gt6 s w = c6
   generalize i1BG w = g at *
   have h1 : i1WB2SGt g 2 = w / (1 + w) := by
     subst e; simp only [i1WB2SGt]; field_simp; ring
@@ -95,7 +95,7 @@ theorem i1BGt_w_zero : WexpMem {0, 1} fun X Y => i1BGt (exp X) (exp (-Y)) := by
   have e : (1 + exp (-Y))⁻¹ = exp Y * (exp Y + 1)⁻¹ := by
     rw [exp_neg]; field_simp
   rw [e, ← exp_neg (-Y), neg_neg]
-  simp only [i1BRho, i1BGtT]
+  simp only [i1BRho, i1BGtRow]
   ring
 
 /-- `CutGt.w_top` for the chart `gt`. -/
@@ -130,7 +130,7 @@ theorem i1BGt_w_top : WexpMem {0} fun X Y => i1BGt (exp X) (exp Y) := by
     field_simp
     ring
   rw [e, ← exp_neg]
-  simp only [i1BGtT]
+  simp only [i1BGtRow]
   ring
 
 end QED.ThreeLoopE
