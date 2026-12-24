@@ -5,11 +5,11 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ThreeLoopE.SetEI1H7
-public import QED.ThreeLoopE.SetEI1H8Inst
-public import QED.ThreeLoopE.SetEI1IdAsm
+public import QED.ThreeLoopE.SetEI1H8Join
 public import QED.ThreeLoopE.SetEI1Pieces
-import QED.ThreeLoopE.SetEI1H8SecondProof
+import QED.ThreeLoopE.SetEI1H7
+import QED.ThreeLoopE.SetEI1IdAsm
+import QED.ThreeLoopE.SetEI1IdGtSum
 import QED.ThreeLoopE.SetEI1IdJoin
 import QED.ThreeLoopE.SetEI1IdLtSum
 
@@ -18,8 +18,7 @@ import QED.ThreeLoopE.SetEI1IdLtSum
 
 `I1Open` collects the statements about side B that are not proved yet, for the fixed tables
 `i1TabWB1`, `i1TabWB2`, `i1BTabWB3gt`, `i1BTabWB3lt`. `i1PInt_zero_of_open` is **conditional** on
-them. The pieces `I1H1` to `I1H6` and `I1H9` to `I1H11` are put in, and of
-`I1H7` the 29 terms with their rows in the common table and the chart `lt`.
+them. All pieces but `I1H8` are put in; of `I1H8` the two links are open.
 -/
 
 public section
@@ -30,17 +29,15 @@ namespace QED.ThreeLoopE
 
 /-- The open statements about side B of the first set (e) master. -/
 structure I1Open : Prop where
-  /-- The `t` step: the sum of all rows is the table `WB1` in the chart `gt`. -/
-  h7_gtSum : I1IdGtSum
-  /-- The `u` step: the value in the chart `gt`. -/
-  h8_valueGt : H8.ValueGt
-  /-- The `u` step: the value in the chart `lt`. -/
-  h8_valueLt : H8.ValueLt
+  /-- The `u` step: the link of the units with the values of the words in the chart `gt`. -/
+  h8_linkGt : H8.LinkGt i1BUSgt.letL
+  /-- The `u` step: the link of the units with the values of the words in the chart `lt`. -/
+  h8_linkLt : H8.LinkLt i1BUSlt.letL
 
 /-- **The first set (e) master, conditionally on the open statements about side B.** -/
 theorem i1PInt_zero_of_open (h : I1Open) : i1PInt 0 = setELaurentI1 0 :=
   i1PInt_zero_of_open_pieces
-    (i1H7_of_table (i1H7Table_of_rows i1IdBridges_all h.h7_gtSum i1IdLtSum))
-    (i1H8_of h8SecondGt h8SecondLt h.h8_valueGt h.h8_valueLt)
+    (i1H7_of_table (i1H7Table_of_rows i1IdBridges_all i1IdGtSum i1IdLtSum))
+    (i1H8_join h.h8_linkGt h.h8_linkLt)
 
 end QED.ThreeLoopE
