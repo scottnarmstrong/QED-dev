@@ -123,7 +123,8 @@ theorem continuous_gy_exp : Continuous fun X => gy (exp X) := by
 theorem wexpE_gy_comp {φ : ℝ → ℝ} (hc : ContinuousOn φ (Ioo 0 1)) {a b C : ℝ} (hC : 0 ≤ C)
     (h0 : ∀ y ∈ Ioo (0 : ℝ) 1, |φ y - a| ≤ C * y)
     (h1 : ∀ y ∈ Ioo (0 : ℝ) 1, |φ y - b| ≤ C * (1 - y)) : WexpE fun X => φ (gy (exp X)) := by
-  refine wexpE_of_logistic (b := b) (hc.comp_continuous continuous_gy_exp fun X => gy_mem (exp_pos X)) hC
+  refine wexpE_of_logistic (b := b)
+    (hc.comp_continuous continuous_gy_exp fun X => gy_mem (exp_pos X)) hC
     (fun X => h0 _ (gy_mem (exp_pos X))) fun X => ?_
   rw [← one_sub_gy (exp_pos X)]
   exact h1 _ (gy_mem (exp_pos X))

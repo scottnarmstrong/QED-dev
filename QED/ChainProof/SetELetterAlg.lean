@@ -507,7 +507,8 @@ theorem letterAlg_of_rel {O : OpenVals} {R : RowVals} (hO : O.Ok R) (hR : RelRow
   have w2 := Q2_wardB (cx fFix) h4 h5 ha wB
   have y := Q2_YP (cx fmFix) h4 h5 ha hY
   rw [mean_fam, mean_low O h4 h5 ha, mean_ct h4 h5 ha]
-  simp only [OpenVals.W, mean_append, mean_iP h4 h5 ha wA, hO.jP d h4 h5 a ha, bVals, gVals, iVals, bLetters, gLetters,
+  simp only [OpenVals.W, mean_append, mean_iP h4 h5 ha wA, hO.jP d h4 h5 a ha, bVals, gVals,
+    iVals, bLetters, gLetters,
     List.flatMap_cons, List.flatMap_nil, List.append_nil] at r ⊢
   simp only [aVals, dVals, valNest, valCross, F3c.cPQL, F3a.aCo, bValP, bValB, bValPA, bValBA,
     bValBAos, bValBAfw, bValD, bValAD, bValE, bValAE, bValAEos, bValAEfw, bValBE, bValABE, bValDE,

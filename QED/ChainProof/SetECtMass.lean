@@ -90,7 +90,8 @@ noncomputable def gAtm (q : List (ℤ × ℤ)) (a b : ℝ) (x : Fin q.length →
 
 private theorem eval_gMono (hν : ν.length = q.length) (m : List (ℕ × ℕ)) (i : ℕ) (s : ℝ)
     (x : Fin q.length → ℝ) : (gMono ν m i).eval (fun j => mtAtom q a b s j x) =
-      Mono.eval ν (fun j => mtAtom q a b s j x) * (gAtm q a b x 2 ^ gExp m 2 * gAtm q a b x 4 ^ gExp m 4 *
+      Mono.eval ν (fun j => mtAtom q a b s j x) *
+        (gAtm q a b x 2 ^ gExp m 2 * gAtm q a b x 4 ^ gExp m 4 *
         gAtm q a b x 1 ^ gExp m 1 * gAtm q a b x 0 ^ gExp m 0 *
           (-gAtm q a b x 3) ^ gExp m 3 * s ^ i) := by
   rw [gMono, eval_app, hν]
@@ -229,8 +230,8 @@ private theorem gPt_loop (hx : loopU (vtxU q) (vtxV q) a b x ≠ 0)
 end Loop
 
 /-- **A counterterm integrand is a numerator of the massive two-loop block.** -/
-theorem ctInt_mass {n : ℕ} {s : ℤ} {L : Fin 9 → Fin 3 → ℤ} {e : Fin 9 → ℤ} {μ μ₀ : List ℤ} {T : LinComb}
-    {N : List (List ℤ × List (ℕ × ℕ))} {q : List (ℤ × ℤ)} {ν : List ℕ}
+theorem ctInt_mass {n : ℕ} {s : ℤ} {L : Fin 9 → Fin 3 → ℤ} {e : Fin 9 → ℤ} {μ μ₀ : List ℤ}
+    {T : LinComb} {N : List (List ℤ × List (ℕ × ℕ))} {q : List (ℤ × ℤ)} {ν : List ℕ}
     (hc : nChk L e sgT μ₀ T F2aBare.blk F2aBare.atm s N = true)
     (hN : (N.all fun t => t.2.all fun p => Nat.blt p.1 5) = true)
     (h0 : ∀ i : Fin 9, μ.getD i 0 = μ₀.getD i 0) (hν : ν.length = q.length) {d a b : ℝ}

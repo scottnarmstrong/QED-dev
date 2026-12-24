@@ -208,7 +208,8 @@ theorem H8Sym.jump (h : H8Sym b f) (hb : 0 < b) :
       · simpa using hε
     set q : ℝ → ℝ := dslope (fun ε => s * exp (s * ε)) 0 with hq
     have hd : HasDerivAt (fun ε => s * exp (s * ε)) 1 0 := by
-      have h6 : HasDerivAt (fun ε => s * ε) s 0 := by simpa using (hasDerivAt_id (0 : ℝ)).const_mul s
+      have h6 : HasDerivAt (fun ε => s * ε) s 0 := by
+        simpa using (hasDerivAt_id (0 : ℝ)).const_mul s
       exact ((h6.exp).const_mul s).congr_deriv (by simp [hs])
     have hqd : DifferentiableAt ℝ q 0 := by
       have : AnalyticAt ℝ (fun ε => s * exp (s * ε)) 0 := by fun_prop

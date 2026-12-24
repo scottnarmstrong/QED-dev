@@ -280,7 +280,8 @@ theorem jsTerm_D (ha₀ : 0 < a₀) (ha : 0 < a) (hb : 0 < b) {y : Fin 3 → ℝ
   have hN' : jsNum .D (d : ℂ) (par a₀ a b y) = 1 *
       ((Real.exp (-jsE true true 0 1 (par a₀ a b y)) : ℂ) *
         jpEv d 0 1 (par a₀ a b y) (LinComb.smul [16] (jpMul jpH jpE34))) := rfl
-  rw [jsTerm, prod_eq, hN', jpEv_smul, jpEv_mul' hp le_rfl zero_le_one (by decide) len_D, jpEv_D ha hy shapeD, jpEv_H, eU, eE, eV,
+  rw [jsTerm, prod_eq, hN', jpEv_smul, jpEv_mul' hp le_rfl zero_le_one (by decide) len_D,
+    jpEv_D ha hy shapeD, jpEv_H, eU, eE, eV,
     show (-(d : ℂ) / 2) = ((-(d / 2) : ℝ) : ℂ) by push_cast; ring,
     ← Complex.ofReal_cpow (mul_pos hV hS).le, mul_rpow hV.le hS.le, neg_add, Real.exp_add,
     eval_dataD ha (out_mem hy)]
@@ -311,7 +312,8 @@ theorem jsTerm_AD (ha₀ : 0 < a₀) (ha : 0 < a) (hb : 0 < b) {y : Fin 3 → �
   have h0 : jsOs .AD = [] := by decide +kernel
   rw [jsTerm, prod_eq, hN', h0, jsPh_AD]
   have h1 : jpEv d 0 1 (par a₀ a b y) [] = 0 := rfl
-  rw [h1, jpEv_smul, jpEv_mul' hp le_rfl zero_le_one (by decide +kernel) len_D, jpEv_D ha hy shapeD, jpEv_HU,
+  rw [h1, jpEv_smul, jpEv_mul' hp le_rfl zero_le_one (by decide +kernel) len_D,
+    jpEv_D ha hy shapeD, jpEv_HU,
     eU, eE, eV, show (-(d : ℂ) / 2) = ((-(d / 2) : ℝ) : ℂ) by push_cast; ring,
     ← Complex.ofReal_cpow (mul_pos hV hS).le, mul_rpow hV.le hS.le, neg_add, Real.exp_add,
     eval_dataD ha (out_mem hy)]
