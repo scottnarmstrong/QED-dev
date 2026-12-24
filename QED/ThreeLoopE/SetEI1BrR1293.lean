@@ -126,7 +126,7 @@ theorem r1293_bridge (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k)
     have hb := i1Id_log hh hH hG hk hu huL (j := 12) (by simp)
     have hj := i1Id_log hh hH hG hk hu huL (j := 22) (by simp)
     have l29 : i1IdLet h D k u 29 = h * (h + D + k) / lkQ h D k := by
-      br_eq [i1IdLet]
+      br_pole [i1IdLet, i1Id_forms h D k]
     have h1 : i1IdLet h D k u 22 = i1IdLet h D k u 29 / i1IdLet h D k u 12 := by
       br_pole [i1IdLet_forms h D k u, l29]
     rw [h1, log_div] at hj
