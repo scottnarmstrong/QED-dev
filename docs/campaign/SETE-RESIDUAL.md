@@ -6,19 +6,20 @@ on paper, **[O]** open.
 
 ## 1. Verdict
 
-**Two loops: holds. Three loops: no obstruction left in the parts tested, provided the soft terms are
-redefined (section 7a). Still undecided as a whole, because the f3h region C₂ is not done.**
+**Two loops: holds. Three loops: every face tested cancels, with undamped soft terms (sections 7a, 8), and
+no known obstruction is left. This is not yet a proof: the items marked [A] and [O] below remain.**
 
 - **Two loops [C].** Face values plus counterterms tend to **−67/3** in both schemes (units (α/4π)²)
   with the original soft terms, and the subtracted integrals supply the rest of the known coefficient.
 - **Three loops, UV and mass part.** [C] factorization checks on the families, plus an [A] forest
   argument. All UV constants cancel, and no pole times O(d−4) term is left.
-- **Three loops, one soft photon.** Holds where tested [C] (section 6); f3i C is argued.
-- **Three loops, two soft photons.** With the *original damped* soft terms a scheme-dependent
-  combination `r₂` survives, whose agreement was never computed (section 7). With *undamped* soft
-  terms the two-soft coefficients in F₂ and F₁ are equal label by label **[C]**, so `r₂` is
-  identically absent.
-- **Open [O]:** the f3h mass/soft region C₂, and with it the soft label (3,1). See section 8.
+- **Three loops, one soft photon.** f3i C and f3j C are −4·J·F2_2 of their interiors at random d; f3h C₂
+  and f3b E match F1 at d = 4 **[C]**.
+- **Three loops, two soft photons.** All coefficients are 16·J(label)·F2_1, at d = 4 and at random d,
+  and equal those of F1 **[C]**. The combination `r₂` of section 7 is identically absent.
+- **f3h [C].** Closed-form undamped terms, margin 1 at d = 4. No damped term is kept anywhere.
+- **Remaining [A]/[O]:** the f3h C₂ and f3b E coefficients in DR (computed at d = 4 only); the coefficient-by-coefficient
+  three-loop sum; all majorants.
 - **The bare projected sum does not give `a1SixSetE` in DR.** Mass counterterms and the Ward
   (charge) terms are needed there too, and they are the same polynomial as in the model.
 - D-67's phrase "a commutative-ring identity valid in both schemes" is justified only with the
@@ -94,11 +95,11 @@ integrands lifted to the same parent. All at d = 4 **[C]**.
 | face | rank | what the remaining factor is |
 |---|---|---|
 | one-loop vertex blocks: f3a A,B; f3b B; f3d A; f3i A,B | 1 | exactly the full F₂ integrand of f2a or f2b |
-| two-loop vertex blocks: f3a P,Q; f3b P; f3c P,Q; f3d P,Q; f3g P | 1 | exactly the one-loop F₂ integrand |
+| two-loop vertex blocks: f3a P,Q; f3b P; f3c P,Q; f3d P,Q; f3g P,Q | 1 | exactly the one-loop F₂ integrand |
 | one-loop self-energy blocks: f3b, f3g, f3j A; f3h A,B | 2 | `m(1+3x) + w(3x−2)`, see below |
 | two-loop self-energy blocks: f3i, f3j P | 3 | F2_1, F2_1′ and one contact function |
 
-f3e and f3f follow by mirror symmetry [A]. f3g Q was not run separately.
+f3e and f3f follow by mirror symmetry [A].
 
 **Self-energy blocks.** In all five cases
 
@@ -200,67 +201,132 @@ parent, so the same numbers appear in F₁ and F₂.
 | (2,2) nested | f3j D: 16 | f2b: 16 |
 | (3,1) nested | f3h D: 16, f3h E: 16 | f2b: 32 |
 | (1,2,1) crossed | f3g D: 16 | f2a: 16 |
-| (1,1,2) and (2,1,1) crossed | f3b D: 16; f3e by mirror [A] | f2a: 16 each |
+| (1,1,2) and (2,1,1) crossed | f3b D: 16; f3e D: 16 (random d) | f2a: 16 each |
 
 - One soft photon: −4·J on both sides, in F1_1 against f2b D, and in f3j C against F2_2[f2b] (random d,
   both masters). So 16 = (−4)².
 - The sign of the F₁ column was checked separately: the embedded two-loop families carry a factor −1
   from the auxiliary tadpole line, confirmed against the direct densities of f2a and f2b.
-- f3j D gives exactly 16 at two random d. The other rows are d = 4 only, because the completions of
-  f3b, f3g, f3h are known only there; for DR they are [A].
+- **In DR [C]:** all six D-type faces (f3j, f3g, f3b, f3e, f3h twice) give exactly 16 at two random d,
+  from the target labels alone. Labels whose hard part is scaleless vanish there, so no completion is
+  needed. For crossed labels the comparison uses the eikonal relation D₄ = D₃ + D₆ (f3g) or its
+  analogue. The F₁ column was read off the target labels at symbolic d: it is independent of d.
+- **f3i C [C]:** −4·J(1,2)·F2_2[f2a] on all five masters at two random d.
 
 **Consequence.** `s′ = s` and `S₂′ = S₂` in each scheme, before any limit, so
-`a₃ = J₃ − j₁J₂ + (j₁² − j₂)F2_1`. No limit of soft constants is needed. [C] for the ring identity;
-[A] for DR beyond f3j.
+`a₃ = J₃ − j₁J₂ + (j₁² − j₂)F2_1`. No limit of soft constants is needed. [C], for the ring identity
+and for both columns of coefficients in both schemes.
 
 **Two loops with the new term [C].** The f2b subtracted integral becomes 29 (28.99998 by quadrature,
 29.0000000 as bare − faces in DR). The residual moves by −20 in both schemes, so the total is unchanged.
 
-**Ray margins with undamped terms, d = 4, on-shell mass [C]:**
+**Ray margins with undamped terms [C]** (on-shell mass in the one-loop self-energy blocks, d = 4 unless stated):
 
 | object | terms | coverage | min margin |
 |---|---|---|---|
 | f3j | 12 | all 518 vectors, ray entries ≤ 4 | 1 |
-| f3b | 18 | 390 of 1394, ray entries ≤ 3 | 1 |
-| f3g | 8 | 410 of 1071, ray entries ≤ 3 | 1 |
+| f3j, random d, K mass in A | 12 | all 518 vectors, ray entries ≤ 4 | 1 |
+| f3b | 18 | all 1394 vectors, ray entries ≤ 3 | 1 |
+| f3g | 8 | all 1071 vectors, ray entries ≤ 3 | 1 |
+| f3i | 12 | all 382, ray entries ≤ 3 | 1 |
 | F1 of f2a | 13 | all 753, ray entries ≤ 3 | 1 |
+| f3h, F1 of f2b | — | section 8 | 1 |
 
-No nonpositive margin was found. The f3b and f3g rows are samples, not complete checks.
+No nonpositive margin was found. The entry bound is below the largest ray entry found in SETE-E6P0
+(7), so "all" means all rays of the enlarged fan within the stated bound.
 
-## 8. f3h
+## 8. f3h and the label (3,1): settled at d = 4
 
-- **Mass.** With on-shell mass subtraction in A and B, the double pole on line 3 cancels against
-  `m₁F2_2′` and `m₁²F2_1″` before any limit [A]. This is necessary: the bare margin is −1.
-- **The same structure occurs in F1 of f2b.** The two-order recipe gives margin 1 there with the
-  *damped* soft term (section 5), with a much smaller integrand.
-- **D and E faces.** Coefficients match F1 of f2b (section 7a) [C].
-- **C₂ face [O].** The s⁰ coefficient of the two-order soft term was not factored. The expected value
-  is (soft factor) × (one-loop on-shell constants) × F2_1, cancelling with f3b and f3e by δ₁ = δ₂ [A].
-- **Label (3,1) [O].** Alone among the labels it has a logarithmic UV subdivergence and a
-  power-divergent region when the outer photon is softest. Undamped, it needs its own mass and C₂
-  subtractions. No margin was computed for it, in f3h or in F1 of f2b.
+Block variables: for a self-energy block (photon a, electron e), `w = 1/(a+e)`, `x = e/(a+e)`,
+`δ = a·x`. `D₀ = k²`, `D₃ = (k−p)²+1` for the outer loop. After the inner loops are integrated at fixed
+k, each density is a polynomial in `w, x, D₀, D₃` with weight
+`exp(−Σ e²w − a₀D₀ − bD₃)`, `b = a₃ + Σδ`. A monomial `D₃ⁿ` *is* a plain label of the outer loop.
 
-**Smallest open statement.** For F1 of f2b, find undamped E and C₂ terms with on-shell mass in A such
-that the margin is ≥ 1; then check that the f3h C₂ face has the same coefficients times F2_1. This is
-a two-loop calculation first, and a one-face three-loop check second.
+Write `ρ = x(1+x)(2−x)` and `m̂ = 2w + 2x − x²` (the on-shell label (1,1) of the inner loop).
+
+**On-shell mass is pointwise [C].** In F1[f2b] the most singular coefficient is exactly
+`−256[w(1+3x) + ρ]`, the integrand of m₁. With on-shell mass in A it cancels identically.
+
+**F1 of f2b, closed form [C]** (raw normalization, factor −1/8 to F1):
+
+    E  : −256·[(1−x)²D₃ + m̂] − 128·D₃,   b = a₃+δ      labels 2×(3,1) and (2,2)
+    AE : −256·m̂,                          b = a₃        its on-shell mass part
+    C₂ : D₃·κ,  b = a₃,
+         κ = −384 + 256·δ·ρ + (1280/3)x + (3712/3)x² − (3520/3)x³
+    C₂E: D₃·[−256(1−x)² − 128 + 256·δ·m̂], b = a₃
+
+Subtracted density: `(1,A,P,PA) − (E−AE) − C₂ + C₂E`; C₂ is taken after the A subtraction.
+**Margin 1 on all 735 admissible integer directions with entries −6…3.** Omitting E or C₂ gives 0.
+
+**f3h, closed form [C].** After on-shell mass subtraction in A and B, C-orders 0 and 1 and D-orders 0
+and 1 vanish identically, so the feared power divergence is absent.
+
+    D  : 1536·x₂(2−x₂²)·D₃·[(1−x₁)²D₃ + m̂₁],  b = a₃+δ₁;   AD: same with D₃·m̂₁ only,  b = a₃
+    C₂ : D₃²·K(x₁,x₂,δ₁,δ₂),  b = a₃              label (1,2) only, no D₀ term
+    C₂D: 1536·x₂(2−x₂²)·D₃²·[(1−x₁)² − δ₁m̂₁], b = a₃       and 1↔2 for E
+
+K is a symmetric polynomial with 25 terms, variable `CC` of `hC2.py`.
+
+**Coefficients of the C₂ faces [C]**, integrated over the hard blocks with a photon mass and a
+Pauli–Villars photon, bare density minus on-shell mass, exact to 10⁻³¹ at further regulators:
+
+| | coefficient |
+|---|---|
+| F1[f2b], normalized | 4·(F1_1 − m₁/3) |
+| f3h | 8·F2_1·(F1_1 − m₁/3) |
+| f3b E, F2_1 part | F2_1 × (C₁ face of F1[f2a]), equal pointwise mod p |
+
+- The m₁/3 term comes from the `−(2/3)·graph` part of the K mass row (section 4). It has the same
+  relative size in both.
+- f3h has 8, not 4: it contains both outer positions of the external vertex, `−4·2σ` with `σ = −F1_1`.
+  The middle position of F1[f2b] (−4·F1_1) belongs to f3j C. So the f3h coefficient alone is *not*
+  F1[f2b]·F2_1; the sum over families is.
+- Sum over F1: `4 − 4 − 4 = −4` times F1_1 (f2b, and two faces of f2a). Sum over f3h, f3b, f3e:
+  `8 − 4 − 4 = 0`. Together with f3j C and f3i C this is `−4·J·F2_2`, as the ring identity needs.
+  The value −4·F1_1 for one f2a face is [A] (δ₁ = δ₂), not integrated.
+
+**f3h margins with these terms [C]:** 1 on all 45 vectors (all fan rays with entries ≤ 6), and 1 on 1773 random
+admissible directions. Controls: bare −1; without C₂ 0; without the C₂D terms 0.
+
+f3h keeps no damped term.
 
 ## 9. What changes in route K
 
-1. **Replace the damped soft terms** by lifts of plain labels, with the coefficients of section 7a. The
-   factor (lead U_S/U_S)⁴ goes away, together with the need for a "two-soft constant" lemma.
-2. **Use the on-shell mass** in all five self-energy blocks.
+1. **Replace the damped soft terms** by the closed forms of sections 7a and 8. The factor
+   (lead U_S/U_S)⁴ goes away, together with the need for a "two-soft constant" lemma.
+2. **Use the on-shell mass** in all five one-loop self-energy blocks.
 3. **Add packets for the two-loop constants** of section 5; they were not in the E6P0 plan.
-4. **Order of work:** settle section 8 offline before e6j-dom is started for f3h, f3b or f3e. f3j is
-   the best supported family, but its majorant must be built for the new soft terms: the E6P0
-   certificates for damped terms do not carry over.
-5. **Close by sums, not by families:** only the ten-family sum with the counterterms has a finite
+4. **Close by sums, not by families:** only the ten-family sum with the counterterms has a finite
    residual.
+
+### Can f3j start now as the pilot?
+
+**Yes, for the domination part of f3j at d = 4 with the undamped terms. Not for a closing lemma, which
+needs all families.** It does not depend on f3h: the f3j terms use label (2,2) and label (1,2), and the
+shared label (2,2) is fixed on the F₁ side by the `−128·D₃` part of f2b E.
+
+Evidence it rests on:
+
+- subtracted f3j, 12 undamped terms: margin 1 on all 518 vectors, at d = 4 with on-shell mass in A, and
+  at a random d with K mass in A (ray entries ≤ 4) [C];
+- its D face is 16·J(2,2)·F2_1 and its C face −4·J(1,2)·F2_2[f2b] at random d [C], and F1 of f2b carries
+  the matching coefficient of label (2,2) at symbolic d [C];
+- f3j's completion is known for all d, unlike those of f3b, f3g, f3h, f3i;
+- the two-loop analogue f2b with an undamped soft term was carried through to the right number (section 7a) [C];
+- the soft terms of f3h, now fixed, have margin 1 and do not alter any f3j term (section 8) [C].
+
+What it does not rest on, and could still go wrong: no majorant has been built; margins are ray checks,
+not a proof of integrability; the E6P0 certificates for the damped terms do not carry over; the f3j
+block P uses the K mass at two loops, and the finite constant this leaves (μ₂ of section 5) is needed only
+at closing time.
 
 ## 10. Limits
 
-- Not tested: f3i C (interior f2a), f3g Q, f3h C₂, margins of f3h with the new terms, margins of f3a,
-  f3c, f3d, f3f, f3i after this change (their soft terms, if any, were not redone).
-- Factorization checks are at d = 4, except f2b A, f3j C and f3j D (generic d). Ranks and spans are mod
+- Not tested: f3h C₂ and f3b E in DR at d ≠ 4; f3e margins (mirror of f3b [A]); f3b, f3g, f3h, f3i
+  margins with undamped terms at d ≠ 4.
+- f3a, f3c, f3d, f3f have no soft term and no one-loop self-energy block, so nothing changes for them
+  and the margins 1 of SETE-E6P0 stand.
+- Factorization checks are at d = 4, except f2b A and the C and D faces of section 7a (generic d). Ranks and spans are mod
   2⁶¹ − 1 with random points; the error probability is negligible, but this is not a proof.
 - Margins are ray margins at d = 4, as in SETE-E6P0; no majorant was constructed.
 - The f2a quadrature has heavy tails, so its quoted error may be too small.
@@ -271,6 +337,10 @@ Orchestrator check, 2026-12-24: the counterterm formula for a₃ (section 2) and
 section 7 were rederived separately by series expansion, the known two-loop value was recomputed from
 its closed form, and `dr3.py` was rerun. The face coefficients and margins of section 7a were not
 independently checked.
+
+Second orchestrator check, same day, by rerunning the study's own scripts (not independent code):
+F1[f2b] margins (`f1b_new.py`), f3h margins with the controls bare and without C₂ (`hmar.py`), and the
+f3h C₂ coefficient `8·F1_1 − (8/3)·m₁` (`hint.py`) all reproduce.
 
 ## 11. Reproduction
 
@@ -289,4 +359,7 @@ Scripts in `/private/tmp/claude-501/s/967245993285/scratchpad/residual/` (tempor
 | `c1.py` | c₁ and s of section 7 |
 | `eik.py`, `eik2.py`, `sgn.py`, `gend.py` | coefficients and signs of section 7a |
 | `newsoft2.py`, `ns3.py` | two-loop test with the undamped term |
-| `nsm.py`, `f1a_new.py` | margins of section 7a |
+| `nsm.py`, `nsmd.py`, `f1a_new.py` | margins of section 7a (d = 4; random d; F1 of f2a) |
+| `gend2.py`, `f1d.py`, `softCi2.py`, `gq.py` | D faces, F₁ two-soft function and f3i C at random or symbolic d; f3g Q |
+| `rb2.py`, `ser.py`, `f1b_new.py` | section 8: outer-loop representation, F1 of f2b |
+| `h3.py`, `hC2.py`, `hint.py`, `bE.py`, `hmar.py`, `hbf.py` | section 8: f3h and f3b E |
