@@ -3437,6 +3437,9 @@ in force except as made precise here.
    f3g, f3h, f3i stay on hold until the numerical test of the finite parts, the audit of the rewritten soft-term
    proof, the scan of the two-loop F1 function and the final family statement are done. f3f, the mirror image of
    f3d, waits for the cost report.
+   *Update* (author approval, 2026-12-24, on `he6`): the four conditions are met (numerical test passed, audit and scan done,
+   final family statement accepted by the second session), and the bound of **f3a is released**, cap 3,000 lines. f3f and
+   f3e follow from f3d and f3b by the mirror theorem. f3b, f3g, f3h, f3i stay on hold until the author releases them.
 
 Unchanged: the frozen statement (HE₆), and the release of families (D-68.6). Open when this was recorded: the
 audit of the soft-sum cancellation, which has one argued step and must cover the two-soft terms damped through a
