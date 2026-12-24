@@ -99,4 +99,21 @@ theorem hasVal_rho (e : Fin N ≃ P ⊕ E) {n : Fin N → ℤ} (hn : ∀ i, 1 �
   exact ((S.hasVal_schw hn hd h0 hs).comp_equiv e).proj fun a ha =>
     S.integrableOn_fixed e hn h0 ha (hU a ha) ⟨c, hc, hΦ a ha⟩
 
+/-- If all slacks are positive, the density in the photon parameters is integrable. -/
+theorem integrableOn_rho (e : Fin N ≃ P ⊕ E) {n : Fin N → ℤ} {d : ℝ} (h0 : 0 < d)
+    (h : ∀ u ∈ F.U, 0 < slackR u n d) : IntegrableOn (S.rho e n d) (orth P) := by
+  have h1 := S.integrableOn_schw h0
+    (F.lpConvergent_of_slack fun u hu => by simpa [slack_eq_ofReal] using h u hu)
+  rw [← schw_eq] at h1
+  have hm := (volume_measurePreserving_piCongrLeft (fun _ : P ⊕ E => ℝ) e).symm
+  have hs : (MeasurableEquiv.piCongrLeft (fun _ : P ⊕ E => ℝ) e).symm ⁻¹' orth (Fin N) =
+      orth (P ⊕ E) := by
+    ext y
+    rw [mem_preimage, mem_orth, mem_orth]
+    exact e.forall_congr_right (q := fun j => 0 < y j)
+  have hm' := hm.restrict_preimage_emb (MeasurableEquiv.measurableEmbedding _) (orth (Fin N))
+  rw [hs] at hm'
+  exact (integrableOn_sum.1 ((hm'.integrable_comp_emb
+    (MeasurableEquiv.measurableEmbedding _)).2 h1)).integral_prod_left
+
 end QED.DimReg.LineCont.FacetFamily.Split
