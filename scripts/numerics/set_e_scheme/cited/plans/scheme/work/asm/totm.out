@@ -20,3 +20,4 @@ W/(i), trial level 1               mine -2.859255460e-04   p10d -2.859253700e-04
 level 1: delta'/x^2 -1.517010035695044  mu'/x^2 16.305767423699162  h2 11.229139705822108
 ctCoeff = 0.5423370683958172   (1/64)(a3 - F23) = 0.5423370683958173
 a2 at this point -1.086797831375002
+NOTE 2026-12-24: f2a p0, p1 and ctCoeff above are not converged. Correct: 1.6179976187, 0.3720134738, ctCoeff 0.542335844 (laptop session; not recomputed here on a converged grid; see totm_ct.py).

@@ -159,3 +159,32 @@ The work was interrupted at about 08:30 by an account error. All runs were compl
 - **New runs.** f3c −121.490 (M −121.468, T −121.983), f3e 21.264 (M 21.185, A 19.934), f3i 17.732 (M 17.632, A 16.918), units a₃. They lie near run M; the earlier outliers were T for f3c and A for f3e and f3i. Their shift errors are 0.066, 0.077, 0.073.
 - **Mirror pairs.** f3b − f3e = −0.18 ± 0.40, f3d − f3f = −0.06 ± 0.23.
 - **Cutoffs.** Change of the total in fin f against run A: 35 instead of 45: +0.0006; 60 instead of 45: +0.0022; quadruple precision from 8 instead of 11: below 0.00001. The first two are not separable from noise. I take 0.002 as the estimate of the cutoff effect; it is not added to σ.
+
+## 3. Result (sharp damping, formed 2026-12-24 09:06 CST by the rule above; `analyse.py sum`, `result.out`)
+
+| family | fin f | error (rule) | shift error only | 64·fin f | run |
+|---|---|---|---|---|---|
+| f3a | +0.677522 | 0.004925 | 0.001797 | 43.3614 | M, 2^21 × 8 |
+| f3b | +0.329472 | 0.005173 | 0.001940 | 21.0862 | M |
+| f3c | −1.898288 | 0.001796 | 0.001034 | −121.4904 | new, 2^22 × 16 |
+| f3d | +1.189131 | 0.002530 | 0.001073 | 76.1044 | M |
+| f3e | +0.332242 | 0.003572 | 0.001198 | 21.2635 | new, 2^22 × 16 |
+| f3f | +1.190061 | 0.002557 | 0.000731 | 76.1639 | M |
+| f3g | +0.067783 | 0.003350 | 0.000860 | 4.3381 | M |
+| f3h | +0.527000 | 0.005729 | 0.002196 | 33.7280 | M |
+| f3i | +0.277055 | 0.004140 | 0.001133 | 17.7315 | new, 2^22 × 16 |
+| f3j | +0.119221 | 0.008760 | 0.003706 | 7.6302 | M |
+| **sum** | **+2.811200** | **0.014760** | 0.005636 | | |
+
+    prediction 2.802738498;  difference +0.008462 = 0.57σ (1.50 with the plain shift errors);  σ = 0.0148 ≤ 0.03.   **PASS**
+
+- For comparison, each earlier pass alone (error 1.46 × MC): A 2.7627 ± 0.0226, M 2.8088 ± 0.0160, T 2.8124 ± 0.0163. Run M alone, the choice before the χ² study, would also pass.
+- *Pilot column, not an independent second test* (it shares eight families with the sharp sum): with the literal cSub and jSub the sum is 5.054 ± 0.019, prediction 5.051860522.
+- *What this tests.* The value of c = −1.897759 at the level 0.015 (1σ), through a1SixSetE − Σ fin f, with densities that do not use the label tables of the campaign. An error of c below about 0.03 would not be seen.
+- *What this does not test.* No majorant, no limit λ → 0 or Λ → ∞, nothing at d ≠ 4, not (TOT-D). The leading coefficients of the soft letters were entered by hand. Convergence of the ten integrals is only supported by the sampling.
+- *Run times.* Run M 78 to 317 s per family on 16 threads; the new runs 690 to 1237 s; the literal cSub run 1122 s.
+
+## 4. Changes
+
+- **No definition was changed** after the prediction was written (`definitions.sha256`).
+- Changed on the way, each recorded in section 0 before the sum: the f3c pilot check (Tp_c, a miss, replaced by the literal cSub); the errors (1.46 × MC, 2 × MC for f3c, f3e, f3i); the runs that count for f3c, f3e, f3i. The sampler was replaced before the final two-loop runs.

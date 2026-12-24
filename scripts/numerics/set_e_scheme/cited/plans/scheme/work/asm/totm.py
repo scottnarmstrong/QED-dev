@@ -1,3 +1,4 @@
+# WARNING (2026-12-24): the f2a entries are not converged (p1 uses at most 41 nodes). Values of the laptop session: p0 1.6179976187, p1 0.3720134738, ctCoeff 0.542335844. See totm_ct.py.
 """(TOT-M) at p10d's point m=1.3, mg=1.1, La=4, e=0.9: every factor against plans/p10d; then the actual ctCoeff (on-shell level 1 computed here)."""
 from model_point import *
 l2,L2=121/169,1600/169; e=.9; x=e*e/(16*math.pi**2); n=int(sys.argv[1]) if len(sys.argv)>1 else 49

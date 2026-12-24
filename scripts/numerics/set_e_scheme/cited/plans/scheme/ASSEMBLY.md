@@ -13,7 +13,7 @@ ROUTE = `plans/scheme/ROUTE.md`; ROUTE-B, PROOF-SOFT, PROOF-TWOSOFT, CORRECTIONS
     with the pilot subtractions of f3c and f3j:                               **c_pilot = −4.146881252**
 
 - The new number is **j₂* = (−35 + 29π² + 48ζ(3) − 32π² ln 2)/2 = 45.0012140699** (section 3).
-- **c has no independent check yet.** The known total enters only through c = a1SixSetE − Σ fin f, which predicts Σ fin f = 2.802738498 (sharp) or 5.051860522 (pilots). It becomes a check when the ten interior integrals have been computed.
+- **c has now one independent numerical check [N], passed** (FIN.md, 2026-12-24). The known total enters only through c = a1SixSetE − Σ fin f, which predicts Σ fin f = 2.802738498 (sharp). The ten interior integrals, computed from own Feynman-graph densities, give **2.8112 ± 0.0148**, difference 0.57σ. An error of c below about 0.03 would not be seen. With the pilots' damping the prediction is 5.051860522; that column shares eight families with the first and is not a second test.
 - `hmodel` and `hDR` contain no face identity once rm f and rd f are defined as below. All of the comparison sits in `hresM`.
 - **Rule for the family packets (section 4, F0): the nested soft term must be T_C applied to the full D letter, exponentials included.** Any other choice leaves a logarithm in f3h and in j₂.
 
@@ -50,7 +50,7 @@ The advantage of the first column is that no E_f has to be evaluated or identifi
 **Notation.** m = 1. F₂ₙ(h), F₁ₙ(h) are the n-loop bare functions of ROUTE section 1 with internal mass 1 + h, at (4, λ, Λ); no argument means h = 0; F′ = ∂_h F_{2,1}(0).
 On shell, h = h₁x + h₂x² + …. δ = δ₂ and μ = δm − δ are the level-0 counterterms, δ′ and μ′ the level-1 ones.
 
-**Theorem TOT-M [P, given (i)–(iii)].** For 0 < λ < Λ, λ < 2, exactly,
+**Theorem TOT-M [P, given (i)–(iii)].** For e ≠ 0, m > 0, 0 < λ < Λ, λ < 2, exactly,
 
     ctCoeff P₀ mγ Λ = (1/64)·( a₃(λ,Λ) − F_{2,3}(λ,Λ; h = 0) ).
 
@@ -80,15 +80,15 @@ The products δμ cancel. What is left is, term by term, the argument of `ctTota
 | m⁴ onePv(0,0,1)/e | −9.249604890e−3 | −9.249604890e−3 | 7e−15 |
 | m⁸ twoPv₁(1,0) | 6.270710961e−5 | 6.270710237e−5 | 1.2e−7 |
 | m⁸ twoPv₁(0,1) | −3.389332559e−4 | −3.389332272e−4 | 8.5e−8 |
-| m⁸ twoPv₀(1,0) | 3.831342181e−5 | 3.831069116e−5; 3.831211895e−5 (its second method) | 7e−5; 3e−5 |
-| m⁸ twoPv₀(0,1) | 8.808746758e−6 | 8.802529103e−6; 8.807774141e−6 | 7e−4; 1e−4 |
+| m⁸ twoPv₀(1,0) | 3.831342430e−5 | 3.831069116e−5; 3.831211895e−5 (its second method) | 7e−5; 3e−5 |
+| m⁸ twoPv₀(0,1) | 8.809104e−6 | 8.802529103e−6; 8.807774141e−6 | 7e−4; 1.5e−4 |
 | δ = −xF_{1,1} | −5.033442183e−3 | −5.03344e−3 | 4e−7 |
 | δm = −x(F_{1,1} + m₁) | −3.156976941e−2 | −3.156977e−2 | 2e−8 |
-| whole bracket, p10d's trial level-1 values | −2.859255460e−4 | −2.859253700e−4; −2.8592554e−4 | 6e−7; 2e−8 |
+| whole bracket, p10d's trial level-1 values | −2.8592556e−4 | −2.859253700e−4; −2.8592554e−4 | 6e−7; 5e−8 |
 | (64π⁶/e⁶)·x³·64 | 1 | – | 2e−16 |
 
 - The crossed graph (s = 0) agrees only to 4 digits. The difference between p10d's two methods has the same size, so I read it as quadrature error, but it is the weakest entry.
-- With the true level-1 values (δ′/x² = −1.51701004, μ′/x² = 16.30576742) **ctCoeff = 0.54233707** at this point, and (a₃ − F_{2,3})/64 gives the same to 16 digits. That last agreement tests only the algebra, since both sides use the same F-functions.
+- With the true level-1 values (δ′/x² = −1.51701004, μ′/x² = 16.30576742) **ctCoeff = 0.54233584** at this point, and (a₃ − F_{2,3})/64 gives the same to 16 digits. That last agreement tests only the algebra, since both sides use the same F-functions. *Corrected 2026-12-24:* the first version had 0.54233707. The error was in the f2a mass derivative of F₂, 0.37199837 instead of 0.3720134738, and to a smaller part in F₂ itself, 1.6179975135 instead of 1.6179976187 (found by the laptop session [S]). `totm.py` uses at most 41 nodes for the derivative, and at that step F₂ itself is still wrong by 3e−6. The corrected digits are the laptop session's; I checked that they give ctCoeff = 0.5423358456 in my formula, but did not recompute the derivative on a converged grid. Neither c nor the prediction 2.802738498 uses these numbers: `j2_const.py` reads only `dr_vals.pkl` (DR integrals at d ≠ 4) and closed forms.
 
 **Corollary [P].** If also Σ a f = F_{2,3}(h=0)/64 (this is what `hdiag` with the bare integrals means), then Σ_f a f + ctCoeff = a₃/64, and by ROUTE-B Lemma 4 with J₃ = Σ I_f + E
 
@@ -164,7 +164,7 @@ L = 16(J₂₂ + J₁₂₁ + J₁₁₂ + J₂₁₁) + 32(J₃₁ − J₁₃�
   The scaled distance grows by 33 to 35 per halving, as for an error λ(A ln(1/λ) + B). Three extrapolations with such forms give 44.96, 45.09 and 45.13. So the model limit agrees with j₂* to about 0.3 percent; it is a consistency check, not a precise value.
 
 - S₂ here is not ½S₁² as in PROOF-TWOSOFT: with the exact denominators it differs by the constant 8 − 2π². A different lift changes j₂ and the family integrals by compensating amounts, so **c depends on the lift**. The value above belongs to the exact-denominator letters.
-- *Suggested proof.* A domination run as for the pilots, on two-loop densities. By Lemma U below it is a finite certificate per forest group. The only margin scans of j₂ and y₂ used the faulty engine; they do not count.
+- *Suggested proof.* A domination run as for the pilots, on two-loop densities. By Lemma U below it is a finite certificate per forest group. Margin scans with the repaired engine (laptop session, not mine; SETE-MARGINS-SHARP.md section 7) give minimum margin 1 for j₂ (f2a 13 forests, 64 vectors; f2b 10 forests, 32 vectors; d = 4 and three random d) and for y₂ (f2a 79 vectors, f2b 37; largest ray entry 2; d = 4 and two random d); all controls fail. For y₂ the density f_d w + ρ_d needs electron power 2 in block A. These are ray checks [S], not majorants. The mass row in D of f2b cancels between DA and DAC, so the scans do not test it. The older scans used the faulty engine and do not count.
 
 ### 3.3 y₂
 
@@ -239,19 +239,19 @@ Known scan results for the *sharp* letters are in `SETE-MARGINS-SHARP.md`; in f3
 | Lemma 4 of ROUTE-B | proved on paper, also checked symbolically |
 | Proposition I (UV faces) | proved on paper, audited, given (N) = exact check of the ten numerators; the cut-off limit (I′) is assumed |
 | E = 0, sharp scheme, under (H1), (H2), (H4) | **proved on paper, audit running.** P-d1, P-d3, fact (ii), (H3) by hand in PROOF-TWOSOFT; formal chain confirmed by Astra with repairs (interim, 05:58); Lemma F2 needs its repaired exponents. For exact denominators rule F0 is required |
-| (TOT-M) | proved on paper given (i)–(iii); **not audited**. (iii) in Lean; (i) numerical, 4 to 15 digits; (ii) argued from `IsRenormalizedThrough`, the explicit level-1 formulas are not in Lean |
+| (TOT-M) | proved on paper given (i)–(iii), e ≠ 0, m > 0; **audited by the laptop session: holds** [S]. (iii) in Lean; (i) numerical, 4 to 15 digits; (ii) argued from `IsRenormalizedThrough`, the explicit level-1 formulas are not in Lean |
 | (TOT-D): Σ dr f = a₃(d,0,∞)/64 with the on-shell ratio at d ≠ 4 | open; ratio identity [P], identification with `setECombination` only as in `hasm` |
 | F, F′, j₁ (and y₁), model side | **proved on paper here**, not audited |
 | a₂, model side | limits of the units in Lean; gluing to a₂ open |
 | j₂, y₂: values | j₂ exact computation + fit, one program; y₂ numerical, two methods |
-| j₂, y₂: majorants, model side and d → 4 | **open** |
+| j₂, y₂: majorants, model side and d → 4 | **open**; ray scans with the repaired engine give margin 1 for both [S] (section 3.2) |
 | (F2) in all parameters, sharp letters | **open** for all ten; reduced by Lemma U to a certificate |
 | (F4) | exact computation at d = 4 for the blocks listed in ROUTE 3a; not in Lean |
 | E_f3c, E_f3j (only for the second column) | numerical; admissibility open; n♯ and b of f3j computed once |
 | (HE₆) | open |
 
 **Value of c.** −(9/2)a₂* = 24.7799798956, −2j₂* = −90.0024281398, 4y₂* = −56.2341424018, e* = 0. Sum −121.4565906460; divided by 64: **−1.897759228844**. What is tested: at two loops the same formula reproduces the known a₂*; the poles of j₂ and y₂ cancel;
-j₂ is consistent with the model values. What is not tested: c itself against a1SixSetE = 0.904979269167…, because no set of ten interior integrals exists.
+j₂ is consistent with the model values. c itself is tested against a1SixSetE = 0.904979269167… only numerically, at the level 0.015 (FIN.md): Σ fin f = 2.8112 ± 0.0148 against 2.802738.
 
 **What closes `hresM`.** On the model side: TOT-M, F3–F5, E = 0, and the limits of section 3 give Σ rm f + ctCoeff → c with c = (−j₁*a₂* − j₂*F* + y₂*F′*)/64. For the Lean theorem the same c must come from the D side. Two ways:
 (A) majorants for j₂, y₂ for complex d near 4, plus (TOT-D); then no value is needed. (B) limits at d = 4 only, plus closed forms of j₂(d), y₂(d) at d → 4 from two-loop masters, plus (TOT-D). I recommend (A): the certificates are those of the families, with fewer parameters.
