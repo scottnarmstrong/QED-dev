@@ -194,9 +194,9 @@
   {
    "set": "asm",
    "item": "model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (reviewed on paper, first Lean test running) and the seal audit",
-   "spent": 44,
-   "lo": 5,
-   "hi": 17
+   "spent": 47,
+   "lo": 4,
+   "hi": 14
   },
   {
    "set": "asm",
