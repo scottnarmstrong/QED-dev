@@ -323,4 +323,120 @@ theorem hasFPR_repar (hd : ∀ s, HasDerivAt σ (σ' s) s) (h0 : ∀ s, 0 ≤ σ
   rw [e1, e2, e3, e4]
   ring
 
+/-- The converse on integrability: the tails of `H (σ s) σ' s` determine those of `H`. -/
+theorem repar_right_symm (hd : ∀ s, HasDerivAt σ (σ' s) s) (h0 : ∀ s, 0 ≤ σ' s)
+    (hi : Function.Injective σ) (he : ReparEnd σ σ' k α)
+    (hH : IntegrableOn (fun s => H (σ s) * σ' s - (C k * Q.comp (C k * X + C α)).eval s) (Ioi 0)) :
+    IntegrableOn (fun s => H s - Q.eval s) (σ '' Ioi 0) := by
+  have hcont : Continuous σ := continuous_iff_continuousAt.2 fun s => (hd s).continuousAt
+  have hm' : Measurable σ' := by
+    have : σ' = deriv σ := funext fun s => (hd s).deriv.symm
+    rw [this]; exact measurable_deriv σ
+  have hQ1 : ReparNear (fun s => Q.eval (σ s) * σ' s) (Q.comp (C k * X + C α) * C k) :=
+    (he.near.comp Q).mul he.near'
+  have i3 := hQ1.integrableOn (((Q.continuous.comp hcont).measurable.mul hm').aestronglyMeasurable)
+  refine (integrableOn_image_iff_integrableOn_abs_deriv_smul measurableSet_Ioi
+    (fun s _ => (hd s).hasDerivWithinAt) hi.injOn (fun s => H s - Q.eval s)).2 ?_
+  refine (hH.sub i3).congr_fun (fun s _ => ?_) measurableSet_Ioi
+  simp only [Pi.sub_apply, abs_of_nonneg (h0 s), smul_eq_mul, eval_mul, eval_C]
+  ring
+
+/-- One half of the line, with a possible finite endpoint of the range. -/
+theorem repar_half_symm (hd : ∀ s, HasDerivAt σ (σ' s) s) (h0 : ∀ s, 0 ≤ σ' s)
+    (hi : Function.Injective σ) (he : ReparEnd σ σ' k α)
+    (hH : IntegrableOn (fun s => H (σ s) * σ' s - (C k * Q.comp (C k * X + C α)).eval s) (Ioi 0))
+    (hz : ∀ x, σ 0 < x → x ∉ σ '' Ioi 0 → H x = 0 ∧ Q = 0) :
+    IntegrableOn (fun s => H s - Q.eval s) (Ioi (σ 0)) := by
+  have h1 := repar_right_symm hd h0 hi he hH
+  have hcont : Continuous σ := continuous_iff_continuousAt.2 fun s => (hd s).continuousAt
+  have hm : MeasurableSet (σ '' Ioi 0) :=
+    measurableSet_Ioi.image_of_continuousOn_injOn hcont.continuousOn hi.injOn
+  have h2 : IntegrableOn (fun s => H s - Q.eval s) (Ioi (σ 0) \ σ '' Ioi 0) :=
+    integrableOn_zero.congr_fun (fun x hx => by
+      obtain ⟨h3, h4⟩ := hz x hx.1 hx.2
+      simp [h3, h4]) (measurableSet_Ioi.diff hm)
+  exact (h1.union h2).mono_set fun x hx => by
+    by_cases h : x ∈ σ '' Ioi 0
+    exacts [.inl h, .inr ⟨hx, h⟩]
+
+/-- Tails cut at `c` or at `0`. -/
+theorem integrable_logTailR_of_halves {c : ℝ}
+    (h1 : IntegrableOn (fun s => H s - Q.eval s) (Ioi c))
+    (h2 : IntegrableOn (fun s => H s - P.eval s) (Iic c)) :
+    Integrable fun s => H s - logTailR P Q s := by
+  have hb (R : ℝ[X]) (u v : ℝ) : Integrable ((Ioc u v).indicator fun s => R.eval s) :=
+    (integrable_indicator_iff measurableSet_Ioc).2
+      (R.continuous.integrableOn_Icc.mono_set Ioc_subset_Icc_self)
+  have h3 : Integrable fun s => H s - if s ≤ c then P.eval s else Q.eval s := by
+    rw [← integrableOn_univ, ← Iic_union_Ioi (a := c)]
+    exact (h2.congr_fun (fun s hs => by simp [mem_Iic.1 hs]) measurableSet_Iic).union
+      (h1.congr_fun (fun s hs => by simp [not_le.2 (mem_Ioi.1 hs)]) measurableSet_Ioi)
+  refine ((h3.add (hb (P - Q) 0 c)).add (hb (Q - P) c 0)).congr ?_
+  filter_upwards [Measure.ae_ne volume (0 : ℝ)] with s hs
+  simp only [Pi.add_apply, indicator, mem_Ioc, logTailR]
+  rcases lt_or_gt_of_ne hs with h | h
+  · by_cases hc : s ≤ c
+    · simp [h, h.not_gt, hc, hc.not_gt]
+    · simp [h, h.not_gt, h.le, hc, not_le.1 hc]
+  · by_cases hc : s ≤ c
+    · simp [h, h.not_gt, hc, hc.not_gt]
+    · simp [h.not_gt, h.not_ge, hc]
+
+/-- **Change of the variable, converse**: integrability with tails of `H (σ s) σ' s` gives that of
+`H`. Points off the range are allowed only where `H` and its tail vanish. -/
+theorem integrable_repar_symm (hd : ∀ s, HasDerivAt σ (σ' s) s) (h0 : ∀ s, 0 ≤ σ' s)
+    (hi : Function.Injective σ) (he : ReparEnd σ σ' k α)
+    (he' : ReparEnd (fun s => -σ (-s)) (fun s => σ' (-s)) k' (-β))
+    (hH : Integrable fun s => H (σ s) * σ' s -
+      logTailR (C k' * P.comp (C k' * X + C β)) (C k * Q.comp (C k * X + C α)) s)
+    (hz : ∀ x, σ 0 < x → x ∉ range σ → H x = 0 ∧ Q = 0)
+    (hz' : ∀ x, x < σ 0 → x ∉ range σ → H x = 0 ∧ P = 0) :
+    Integrable fun s => H s - logTailR P Q s := by
+  have hcont : Continuous σ := continuous_iff_continuousAt.2 fun s => (hd s).continuousAt
+  have hmono : StrictMono σ := (monotone_of_deriv_nonneg (fun s => (hd s).differentiableAt)
+    fun s => by rw [(hd s).deriv]; exact h0 s).strictMono_of_injective hi
+  have hd' (s : ℝ) : HasDerivAt (fun s => -σ (-s)) (σ' (-s)) s :=
+    ((hd (-s)).comp s (hasDerivAt_neg s)).neg.congr_deriv (by ring)
+  have h1 := repar_half_symm (H := H) (Q := Q) hd h0 hi he
+    (hH.integrableOn.congr_fun (fun s hs => by
+      simp [logTailR, not_lt.2 (le_of_lt (mem_Ioi.1 hs))]) measurableSet_Ioi)
+    fun x hx hn => hz x hx fun ⟨s, hs⟩ => hn ⟨s, hmono.lt_iff_lt.1 (hs ▸ hx), hs⟩
+  have hn : Integrable fun s => H (σ (-s)) * σ' (-s) -
+      logTailR (C k' * P.comp (C k' * X + C β)) (C k * Q.comp (C k * X + C α)) (-s) :=
+    hH.comp_neg
+  have h2 := repar_half_symm (H := fun s => H (-s)) (Q := P.comp (-X)) hd' (fun s => h0 _)
+    (fun s t h => by simpa using hi (neg_injective h)) he'
+    (hn.integrableOn.congr_fun (fun s hs => by
+      have e : -(k' * s + -β) = -(k' * s) + β := by ring
+      simp [logTailR, mem_Ioi.1 hs, e]) measurableSet_Ioi) fun x hx hn => by
+        obtain ⟨h3, h4⟩ := hz' (-x) (by simpa using neg_lt_neg hx) fun ⟨s, hs⟩ =>
+          hn ⟨-s, by
+            have : σ s < σ 0 := by rw [hs]; simpa using neg_lt_neg hx
+            simpa using hmono.lt_iff_lt.1 this, by simp [hs]⟩
+        exact ⟨h3, by rw [h4, zero_comp]⟩
+  refine integrable_logTailR_of_halves h1 ((integrableOn_Iic_iff_integrableOn_Iio
+    (by finiteness)).2 ?_)
+  have h3 := (Measure.measurePreserving_neg (volume : Measure ℝ)).integrableOn_comp_preimage
+    (MeasurableEquiv.neg ℝ).measurableEmbedding (f := fun s => H s - P.eval s) (s := Iio (σ 0))
+  refine h3.1 (h2.congr_fun_ae ?_ |>.mono_set ?_)
+  · exact .of_forall fun s => by simp
+  · intro s hs
+    have : -s < σ 0 := hs
+    simp only [neg_zero, mem_Ioi]
+    linarith
+
+/-- The finite part of `H` from that of `H (σ s) σ' s`. -/
+theorem hasFPR_repar_symm (hd : ∀ s, HasDerivAt σ (σ' s) s) (h0 : ∀ s, 0 ≤ σ' s)
+    (hi : Function.Injective σ) (he : ReparEnd σ σ' k α)
+    (he' : ReparEnd (fun s => -σ (-s)) (fun s => σ' (-s)) k' (-β))
+    (hH : Integrable fun s => H (σ s) * σ' s -
+      logTailR (C k' * P.comp (C k' * X + C β)) (C k * Q.comp (C k * X + C α)) s)
+    (hz : ∀ x, σ 0 < x → x ∉ range σ → H x = 0 ∧ Q = 0)
+    (hz' : ∀ x, x < σ 0 → x ∉ range σ → H x = 0 ∧ P = 0)
+    (hk : k = 0 → Q = 0 ∧ ∀ x, α < x → H x = 0) (hk' : k' = 0 → P = 0 ∧ ∀ x, x < β → H x = 0)
+    {c : ℝ} (hc : HasFPR (fun s => H (σ s) * σ' s) c) :
+    HasFPR H (c - ((∫ u in (0)..α, Q.eval u) - ∫ u in (0)..β, P.eval u)) := by
+  have h1 := integrable_repar_symm hd h0 hi he he' hH hz hz'
+  exact ⟨P, Q, h1, eq_sub_of_add_eq ((hasFPR_repar hd h0 hi he he' h1 hk hk').unique hc)⟩
+
 end QED.Polylog
