@@ -135,13 +135,11 @@ theorem sl_familyS {g : ℝ} (hg : 0 < g) (B : ℝ) : MwordFamily slTabS B 0
       fun i => (slRatG i).val g := by
   refine mwordFamily_ratio rfl (fun i hi h0 y hy => ?_)
     (i7Fib_kernel_good rfl (slRootsS_pos hg) B) (fun p hp y hy => sl_gapsS hg hy p hp)
-    (by sl_unfold [slRatG]) (fun i hi h0 => ?_) (fun i hi h0 => ?_) (by simp [slTabS])
-  · simp only [slTabS, List.length_cons, List.length_nil] at hi
-    interval_cases i <;> sl_unfold [slRatS] <;> constructor <;> positivity
-  · simp only [slTabS, List.length_cons, List.length_nil] at hi
-    interval_cases i <;> sl_unfold [slTabS, slRatG] <;> positivity
-  · simp only [slTabS, List.length_cons, List.length_nil] at hi
-    interval_cases i <;> sl_unfold [slTabS, slRatS, slRatG] <;>
+    (by sl_unfold [slRatG]) (fun i hi h0 => ?_) (fun i hi h0 => ?_) (by simp [slTabS]) <;>
+    simp only [slTabS, List.length_cons, List.length_nil] at hi
+  · interval_cases i <;> sl_unfold [slRatS] <;> constructor <;> positivity
+  · interval_cases i <;> sl_unfold [slTabS, slRatG] <;> positivity
+  · interval_cases i <;> sl_unfold [slTabS, slRatS, slRatG] <;>
       refine ⟨by positivity, by norm_num, ?_⟩ <;>
       first | trivial | ring1 | exact div_self (by positivity)
 
@@ -151,13 +149,11 @@ theorem sl_familyG (B : ℝ) : MwordFamily slTabG B 0
       fun i => if i = 0 then 0 else 1 := by
   refine mwordFamily_ratio rfl (fun i hi h0 y hy => ?_)
     (i7Fib_kernel_good rfl slRootsG_pos B) (fun p hp y hy => sl_gapsG hy p hp)
-    (by simp) (fun i hi h0 => ?_) (fun i hi h0 => ?_) ?_
-  · simp only [slTabG, List.length_cons, List.length_nil] at hi
-    interval_cases i <;> sl_unfold [slRatG] <;> constructor <;> positivity
-  · simp only [slTabG, List.length_cons, List.length_nil] at hi
-    interval_cases i <;> simp [MwordTable.leadOf, slTabG]
-  · simp only [slTabG, List.length_cons, List.length_nil] at hi
-    interval_cases i <;> simp [MwordTable.leadOf, slTabG, slRatG]
+    (by simp) (fun i hi h0 => ?_) (fun i hi h0 => ?_) ?_ <;>
+    try simp only [slTabG, List.length_cons, List.length_nil] at hi
+  · interval_cases i <;> sl_unfold [slRatG] <;> constructor <;> positivity
+  · interval_cases i <;> simp [MwordTable.leadOf, slTabG]
+  · interval_cases i <;> simp [MwordTable.leadOf, slTabG, slRatG]
   · simp [slTabG, mwordInf_c1, mwordInf_c11, mwordInf_c10, mwordInf_c01, MwordSum.keyValue]
 
 /-! ### Numbered letters -/
@@ -210,20 +206,21 @@ theorem slLet_pos (hs : 0 < s) (hg : 0 < g) : 0 < slLet s g 9 ∧ 0 < slLet s g 
 theorem slLet_add (hs : 0 < s) (hg : 0 < g) : slLet s g 9 = slLet s g 11 + slLet s g 12 := by
   sl_rel
 
+/-- The letters that depend on others. -/
+theorem slLet_vals (hs : 0 < s) (hg : 0 < g) : slLet s g 0 = 0 ∧ slLet s g 1 = 1 ∧
+    slLet s g 16 = -slLet s g 9 ∧ slLet s g 17 = -slLet s g 11 ∧ slLet s g 20 = -slLet s g 12 ∧
+    slLet s g 21 = slLet s g 18 + slLet s g 11 ∧ slLet s g 22 = slLet s g 19 + slLet s g 11 ∧
+    slLet s g 23 = 1 / 2 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> first | (sl_letters; done) | sl_rel
+
 theorem slRootB_ok (hs : 0 < s) (hg : 0 < g) : slRootB.Ok (slLet s g) [16, 17, 18, 19, 0] := by
   obtain ⟨h9, h11, h12, h18, h19⟩ := slLet_pos hs hg
   have ha := slLet_add hs hg
-  have e0 : slLet s g 0 = 0 := by sl_letters
-  have e16 : slLet s g 16 = -slLet s g 9 := by sl_rel
-  have e17 : slLet s g 17 = -slLet s g 11 := by sl_rel
+  obtain ⟨e0, e1, e16, e17, e20, e21, e22, e23⟩ := slLet_vals hs hg
   refine ⟨h11, by sl_letters, ?_, ?_, ?_⟩ <;>
     simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] <;>
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  iterate 5
-    simp only [slRootB, e0, e16, e17, Nat.beq_eq]
-    norm_num
-    try linarith
-  iterate 5
+  iterate 10
     simp only [slRootB, e0, e16, e17, Nat.beq_eq]
     norm_num
     try linarith
@@ -240,18 +237,11 @@ theorem slRootB_ok (hs : 0 < s) (hg : 0 < g) : slRootB.Ok (slLet s g) [16, 17, 1
 
 theorem slRootA_ok (hs : 0 < s) (hg : 0 < g) : slRootA.Ok (slLet s g) [20, 0, 21, 22, 11] := by
   obtain ⟨h9, h11, h12, h18, h19⟩ := slLet_pos hs hg
-  have e0 : slLet s g 0 = 0 := by sl_letters
-  have e20 : slLet s g 20 = -slLet s g 12 := by sl_rel
-  have e21 : slLet s g 21 = slLet s g 18 + slLet s g 11 := by sl_rel
-  have e22 : slLet s g 22 = slLet s g 19 + slLet s g 11 := by sl_rel
+  obtain ⟨e0, e1, e16, e17, e20, e21, e22, e23⟩ := slLet_vals hs hg
   refine ⟨h12, by sl_letters, ?_, ?_, ?_⟩ <;>
     simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] <;>
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  iterate 5
-    simp only [slRootA, e0, e20, e21, e22, Nat.beq_eq]
-    norm_num
-    try linarith
-  iterate 5
+  iterate 10
     simp only [slRootA, e0, e20, e21, e22, Nat.beq_eq]
     norm_num
     try linarith
@@ -262,21 +252,16 @@ theorem slRootA_ok (hs : 0 < s) (hg : 0 < g) : slRootA.Ok (slLet s g) [20, 0, 21
   · intro _; sl_rel
   · intro _; sl_rel
 
-theorem slRootG_ok (hg : 0 < g) : slRootG.Ok (slLet s g) [0, 1, 23] := by
-  have e0 : slLet s g 0 = 0 := by sl_letters
-  have e1 : slLet s g 1 = 1 := by sl_letters
+theorem slRootG_ok (hs : 0 < s) (hg : 0 < g) : slRootG.Ok (slLet s g) [0, 1, 23] := by
+  obtain ⟨e0, e1, -, -, -, -, -, e23⟩ := slLet_vals hs hg
   have e2 : slLet s g 2 = g := by sl_letters
-  have e23 : slLet s g 23 = 1 / 2 := by sl_letters
   refine ⟨by rw [show slRootG.root = 2 from rfl, e2]; exact hg, e1, ?_, ?_, ?_⟩ <;>
     simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] <;>
     refine ⟨?_, ?_, ?_⟩
-  iterate 3
-    simp only [slRootG, e0, e1, e2, e23]
+  iterate 6
+    simp only [slRootG, e0, e1, e2, e23, Nat.beq_eq]
     norm_num
     try linarith
-  iterate 3
-    simp only [slRootG, e0, e1, e23, Nat.beq_eq]
-    norm_num
   · intro _
     rw [show slRootG.quot 0 = 0 from rfl, e0, zero_div]
   · intro _; sl_letters
@@ -286,33 +271,19 @@ theorem slRootG_ok (hg : 0 < g) : slRootG.Ok (slLet s g) [0, 1, 23] := by
 theorem slRootB_shift (hs : 0 < s) (hg : 0 < g) : ∀ i ∈ [16, 17, 18, 19, 0],
     slRootB.shift i ∈ [20, 0, 21, 22, 11] ∧
       slLet s g (slRootB.shift i) = slLet s g i + slLet s g slRootB.root := by
+  obtain ⟨e0, -, e16, e17, e20, e21, e22, -⟩ := slLet_vals hs hg
   have ha := slLet_add hs hg
-  have e0 : slLet s g 0 = 0 := by sl_letters
   simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
-  refine ⟨⟨by decide, ?_⟩, ⟨by decide, ?_⟩, ⟨by decide, ?_⟩, ⟨by decide, ?_⟩, by decide, ?_⟩
-  · have e16 : slLet s g 16 = -slLet s g 9 := by sl_rel
-    have e20 : slLet s g 20 = -slLet s g 12 := by sl_rel
-    simp only [slRootB, e16, e20]
-    linarith
-  · have e17 : slLet s g 17 = -slLet s g 11 := by sl_rel
-    simp only [slRootB, e17, e0]
-    ring
-  · sl_rel
-  · sl_rel
-  · simp only [slRootB, e0]
-    ring
+  refine ⟨⟨by decide, ?_⟩, ⟨by decide, ?_⟩, ⟨by decide, ?_⟩, ⟨by decide, ?_⟩, by decide, ?_⟩ <;>
+    simp only [slRootB, e0, e16, e17, e20, e21, e22] <;> linarith
 
 theorem slRootA_shift (hs : 0 < s) (hg : 0 < g) : ∀ i ∈ [20, 0, 21, 22, 11],
     slLet s g (slRootA.shift i) = slLet s g i + slLet s g slRootA.root := by
-  have ha := slLet_add hs hg
-  have e0 : slLet s g 0 = 0 := by sl_letters
+  obtain ⟨e0, -, -, -, e20, -, -, -⟩ := slLet_vals hs hg
   simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
-  refine ⟨?_, ?_, ?_, ?_, ha⟩
-  · have e20 : slLet s g 20 = -slLet s g 12 := by sl_rel
-    simp only [slRootA, e20, e0]
-    ring
-  · simp only [slRootA, e0]
-    ring
+  refine ⟨?_, ?_, ?_, ?_, slLet_add hs hg⟩
+  · simp only [slRootA, e20, e0, neg_add_cancel]
+  · simp only [slRootA, e0, zero_add]
   · sl_rel
   · sl_rel
 

@@ -92,19 +92,10 @@ theorem slPath_eq {f : ℕ → ℝ} {h : ℕ} (h0 : f 0 = 0) (h1 : f 1 = 1) (hh 
   rw [slPath, mwordConv_splits, funext slPolesS_eq, funext (slPolesG_eq h0 h1 hh)]
   simp only [pathSum_eq, List.sum_map_mul_left, List.sum_map_mul_right]
 
-theorem slKerS_eq (hg : 0 < g) (y : List ℕ) :
-    mwordK (i7FibKernel (slRootsS g)) 0 y s = mword (y.map (slRootsS g)) s := by
-  refine mwordK_eq_mword (fun k _ => ⟨fun h => by rw [h]; rfl, fun h => ?_⟩) (fun _ _ _ => rfl) s
-  by_contra h0
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero h0
-  exact (slRootsS_pos hg k).ne' h
-
-theorem slKerG_eq (z : List ℕ) :
-    mwordK (i7FibKernel slRootsG) 0 z g = mword (z.map slRootsG) g := by
-  refine mwordK_eq_mword (fun k _ => ⟨fun h => by rw [h]; rfl, fun h => ?_⟩) (fun _ _ _ => rfl) g
-  by_contra h0
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero h0
-  exact (slRootsG_pos k).ne' h
+theorem slKer_eq {R : ℕ → ℝ} (h0 : R 0 = 0) (hR : ∀ k, 0 < R (k + 1)) (y : List ℕ) (x : ℝ) :
+    mwordK (i7FibKernel R) 0 y x = mword (y.map R) x :=
+  mwordK_eq_mword (fun k _ => ⟨fun h => h ▸ h0, fun h => by
+    rcases k with - | k <;> [rfl; exact absurd h (hR k).ne']⟩) (fun _ _ _ => rfl) x
 
 theorem sum_map_flatMap {α β : Type*} (l : List α) (f : α → List β) (h : β → ℝ) :
     ((l.flatMap f).map h).sum = (l.map fun i => ((f i).map h).sum).sum := by
@@ -137,13 +128,12 @@ theorem slTerm_value {Λ : ℕ → ℝ} {Y : List ℕ → ℝ} (m : ℤ) (y : Li
 /-- The kernel check, as an identity of real numbers. -/
 theorem slRaw_value (hs : 0 < s) (hg : 0 < g) :
     value 0 (slLet s g) (fun y => mword (y.map (slRootsS g)) s) slRaw = slF s g := by
-  have h := sl_check
-  rw [forceSum_eq] at h
   have h := mwordChain₂_sound (s := 0) (sl_familyS hg (s + 1)) (sl_familyG (g + 1))
     (by decide +kernel) (by decide +kernel) ⟨hs, by linarith⟩ ⟨hg, by linarith⟩
-    (by decide +kernel) h
+    (by decide +kernel) ((forceSum_eq _ _).symm.trans sl_check)
   rw [slInput_value, collect_value] at h
-  simp only [slKerS_eq hg, slKerG_eq] at h
+  simp only [slKer_eq (R := slRootsS g) rfl (slRootsS_pos hg), slKer_eq (R := slRootsG) rfl
+    slRootsG_pos] at h
   refine h.trans ?_
   simp only [slF, slTarget, sum_map_flatMap, slPath_eq (f := slRootsG) (h := 2) rfl rfl rfl,
     ← List.sum_map_mul_left]
@@ -159,10 +149,7 @@ theorem sl_word (hs : 0 < s) (hg : 0 < g) {x : List ℕ} (hx : x ∈ slX) :
       (symVal (slLet s g) (slJ x)) := by
   obtain ⟨h9, h11, h12, h18, h19⟩ := slLet_pos hs hg
   have ha := slLet_add hs hg
-  have e0 : slLet s g 0 = 0 := by sl_letters
-  have e1 : slLet s g 1 = 1 := by sl_letters
-  have e16 : slLet s g 16 = -slLet s g 9 := by sl_rel
-  have e17 : slLet s g 17 = -slLet s g 11 := by sl_rel
+  obtain ⟨e0, e1, e16, e17, -, -, -, -⟩ := slLet_vals hs hg
   have hS : ∀ i ∈ 16 :: x, i ∈ [16, 17, 18, 19, 0] := by revert x; decide
   have hv : symVal (slLet s g) (slJ x) = mwordGlueInf (slLet s g 11)
       (mwordGlueInf (slLet s g 9 - slLet s g 11) mwordInf) (-slLet s g 9 :: x.map (slLet s g)) := by
@@ -208,9 +195,7 @@ theorem sl_principalValue (hs : 0 < s) (hg : 0 < g) :
     HasPVFP (slDensity s g) (g ^ 4 * s / ((g + 1) ^ 2 * (2 * g + 1))) (slF s g) := by
   have e9 : slLet s g 9 = g ^ 4 * s / ((g + 1) ^ 2 * (2 * g + 1)) := by sl_rel
   have h9 := (slLet_pos hs hg).1
-  have f0 : slLet s g 0 = 0 := by sl_letters
-  have f1 : slLet s g 1 = 1 := by sl_letters
-  have f23 : slLet s g 23 = 1 / 2 := by sl_letters
+  obtain ⟨f0, f1, -, -, -, -, -, f23⟩ := slLet_vals hs hg
   have h0 : HasPVFP (fun _ => 0) (slLet s g 9) 0 := by
     simpa using (sl_word hs hg (x := []) (by decide)).const_mul 0
   have H := HasPVFP.list_sum h0 slWords fun a ha => HasPVFP.list_sum h0 (splits a.1.reverse)
@@ -228,17 +213,15 @@ theorem sl_principalValue (hs : 0 < s) (hg : 0 < g) :
     simp only [← List.sum_map_mul_left, ← List.sum_map_mul_right]
     refine congrArg List.sum (List.map_congr_left fun q hq => congrArg List.sum
       (List.map_congr_left fun y _ => congrArg List.sum (List.map_congr_left fun z hz => ?_)))
-    have hG := List.all_eq_true.1 (List.all_eq_true.1 (List.all_eq_true.1 (List.all_eq_true.1
-      slG_mem a ha) p hp) q hq) z hz
-    have hG : ∀ i ∈ z, i ∈ [0, 1, 23] := by simpa using hG
+    have hG : ∀ i ∈ z, i ∈ [0, 1, 23] := by simpa using List.all_eq_true.1 (List.all_eq_true.1
+      (List.all_eq_true.1 (List.all_eq_true.1 slG_mem a ha) p hp) q hq) z hz
     have hp : ∀ r ∈ z.map (slLet s g), 0 ≤ r := by
-      intro r hr
-      obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr
+      refine List.forall_mem_map.2 fun i hi => ?_
       have := hG i hi
       simp only [List.mem_cons, List.not_mem_nil, or_false] at this
       rcases this with rfl | rfl | rfl <;> simp [f0, f1, f23]
     have h2 : slLet s g slRootG.root = g := by sl_letters
-    have hA := (symAt_value (slRootG_ok hg) hG).trans (mwordAt_of_nonneg (h2.symm ▸ hg) hp)
+    have hA := (symAt_value (slRootG_ok hs hg) hG).trans (mwordAt_of_nonneg (h2.symm ▸ hg) hp)
     refine (slTerm_value _ _ _).trans ?_
     rw [symVal_mul, symPrune_value f1, hA, h2]
     push_cast; ring
