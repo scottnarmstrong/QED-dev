@@ -36,6 +36,17 @@ namespace QED.ThreeLoopE.GaussLetter
 open MvPolynomial (aeval monomial X C weightedHomogeneousComponent)
 open SetEGauss Engine OneBlock QED.ChainProof.SetDModel QED.Algebra.IBPCert
 
+theorem eval_norm' (P : CPoly) (v : ℕ → ℝ) :
+    (CPoly.norm P).eval v = P.eval v := by
+  rw [CPoly.norm, CPoly.eval_sum, List.map_map]
+  induction P with
+  | nil => rfl
+  | cons t P ih =>
+    simp only [List.map_cons, List.sum_cons, Function.comp_apply, ih, CPoly.eval_cons]
+    cases h : intIsZero t.2
+    · simp
+    · simp [eq_zero_of_intIsZero h]
+
 /-! ### The leading part along a chain of blocks -/
 
 /-- The leading part along a chain of blocks, given by weights and degrees. -/
@@ -347,6 +358,22 @@ theorem integrableOn_orth_mul {f : (ι → ℝ) → ℝ} {g : (κ → ℝ) → �
 
 end Product
 
+/-! ### The two-loop factor with crossed photons -/
+
+/-- The power of a product of three determinants. -/
+theorem cpow_three {a c V : ℝ} (ha : 0 < a) (hc : 0 < c) (hV : 0 < V) (d : ℝ) :
+    ((a * c * V : ℝ) : ℂ) ^ (-(d : ℂ) / 2) =
+      ((a ^ (-(d / 2)) * c ^ (-(d / 2)) * V ^ (-(d / 2)) : ℝ) : ℂ) := by
+  have e : -(d : ℂ) / 2 = ((-(d / 2) : ℝ) : ℂ) := by push_cast; ring
+  rw [e, ← Complex.ofReal_cpow (by positivity), Real.mul_rpow (by positivity) hV.le,
+    Real.mul_rpow ha.le hc.le]
+
+/-- The power of a product of two determinants. -/
+theorem cpow_two {a c : ℝ} (ha : 0 < a) (hc : 0 < c) (d : ℝ) :
+    ((a * c : ℝ) : ℂ) ^ (-(d : ℂ) / 2) = ((a ^ (-(d / 2)) * c ^ (-(d / 2)) : ℝ) : ℂ) := by
+  have e : -(d : ℂ) / 2 = ((-(d / 2) : ℝ) : ℂ) := by push_cast; ring
+  rw [e, ← Complex.ofReal_cpow (by positivity), Real.mul_rpow ha.le hc.le]
+
 /-! ### The ultraviolet vertex block and letters built from it -/
 
 variable {d b b₁ b₂ b₃ K : ℝ}
@@ -358,6 +385,13 @@ noncomputable def uvW (d b : ℝ) (x : Fin 2 → ℝ) : ℝ :=
 /-- Its value: `b ^ (1 - d / 2) / ((h - 1) h (h + 1) (h + 2))` with `h = d / 2`. -/
 noncomputable def uvFix (d b : ℝ) : ℝ :=
   shFix d b / ((d / 2 - 1) * (d / 2) * (d / 2 + 1) * (d / 2 + 2))
+
+theorem uvFix_eq (d b : ℝ) :
+    uvFix d b = 16 / ((d - 2) * d * (d + 2) * (d + 4)) * shFix d b := by
+  have e : (d / 2 - 1) * (d / 2) * (d / 2 + 1) * (d / 2 + 2) =
+      (d - 2) * d * (d + 2) * (d + 4) / 16 := by ring
+  rw [uvFix, e, div_div_eq_mul_div]
+  ring
 
 theorem uvCert_check : combOk (sharpTab 2) [shP₂] [[([], 1)]] uvP
     [([1], -2), ([2], -1), ([3], 2), ([4], 1)]
