@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.Polylog.MovingWordPackedFamily
+public import QED.ThreeLoopE.SetEI1BrConst
 public import QED.ThreeLoopE.SetEI1H8Roots
 public import QED.ThreeLoopE.SetEI1H8Table
 public import QED.ThreeLoopE.SetEI1IdPfRow
@@ -21,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 * `I1IdDom h D k m`: the conditions on the parameters; the root `m` of `k (D + k)` is an argument.
 * `i1IdKer_ne`: the kernels `1, …, 20` are not zero.
-* `i1IdZ`: the positive roots `-i1IdKer i`. `i1IdZ_root`: a kernel is positive or gives a root.
+* `i1IdZ_root`: a kernel is positive or gives a root in `i1IdZ`.
 * `i1IdKer'`: the kernels with the value `1` for the indices from `21` on, `i1IdY'` the words in
   them. `i1IdY'_mult`: these words respect shuffle products; `i1IdY_eq`: they are the words `i1IdY`
   if all letters are below `21`.
@@ -118,17 +119,10 @@ theorem i1IdKer_ne (P : I1IdDom h D k m) {i : ℕ} (h0 : 0 < i) (hi : i < 21) :
 
 /-! ### The roots -/
 
-/-- **The roots**: the positive values `-i1IdKer h D k m i`. -/
-noncomputable def i1IdZ (h D k m : ℝ) : Finset ℝ :=
-  ((Finset.range 21).image fun i => -i1IdKer h D k m i).filter (0 < ·)
-
 theorem mem_i1IdZ {r : ℝ} : r ∈ i1IdZ h D k m ↔ (∃ i < 21, -i1IdKer h D k m i = r) ∧ 0 < r := by
   simp [i1IdZ]
 
-/-- Off the roots no denominator vanishes. -/
-theorem i1IdKer_add_ne (hu : 0 < u) (hZ : u ∉ i1IdZ h D k m) {i : ℕ} (hi : i < 21) :
-    u + i1IdKer h D k m i ≠ 0 := fun e =>
-  hZ (mem_i1IdZ.2 ⟨⟨i, hi, by linarith⟩, hu⟩)
+theorem i1IdL_mem_iff {r : ℝ} : r ∈ i1IdL h D k m ↔ r ∈ i1IdZ h D k m := Finset.mem_sort _
 
 /-- The kernels, with the value `1` for the indices from `21` on. -/
 noncomputable def i1IdKer' (h D k m : ℝ) (i : ℕ) : ℝ := if i < 21 then i1IdKer h D k m i else 1
@@ -145,22 +139,23 @@ theorem i1IdZ_root (P : I1IdDom h D k m) (i : ℕ) (h0 : 0 < i) :
 
 /-- The words in `u` in the kernels `i1IdKer'`, continued through the roots. -/
 noncomputable def i1IdY' (h D k m u : ℝ) (v : List ℕ) : ℝ :=
-  mwordGlues 0 ((i1IdZ h D k m).sort (· ≤ ·)) (v.map (i1IdKer' h D k m)) u
+  mwordGlues 0 (i1IdL h D k m) (v.map (i1IdKer' h D k m)) u
 
 /-- With letters below `21` these are the words `i1IdY`. -/
 theorem i1IdY_eq {v : List ℕ} (hv : ∀ i ∈ v, i < 21) :
-    i1IdY ((i1IdZ h D k m).sort (· ≤ ·)) h D k m u v = i1IdY' h D k m u v := by
+    i1IdY (i1IdL h D k m) h D k m u v = i1IdY' h D k m u v := by
   unfold i1IdY i1IdY'
   congr 1
   exact List.map_congr_left fun i hi => (ite_eq_left (hv i hi)).symm
 
 /-- **The words respect shuffle products**, off the roots. -/
-theorem i1IdY'_mult (P : I1IdDom h D k m) (hu : 0 < u) (hZ : u ∉ i1IdZ h D k m) :
+theorem i1IdY'_mult (P : I1IdDom h D k m) (hu : 0 < u) (hZ : u ∉ i1IdL h D k m) :
     MwordSum.Mult (i1IdY' h D k m u) := by
   have hne : (i1IdZ h D k m).Nonempty :=
     ⟨1, mem_i1IdZ.2 ⟨⟨13, by decide, by simp [i1IdKer]⟩, one_pos⟩⟩
   exact mwordGlues_mult (fun r hr => Finset.min'_le _ r hr) (Finset.min'_mem _ hne)
-    (mem_i1IdZ.1 (Finset.min'_mem _ hne)).2 (by simp [i1IdKer', i1IdKer]) (i1IdZ_root P) hu hZ
+    (mem_i1IdZ.1 (Finset.min'_mem _ hne)).2 (by simp [i1IdKer', i1IdKer]) (i1IdZ_root P) hu
+    fun h => hZ (i1IdL_mem_iff.2 h)
 
 /-! ### The words of `WB1` -/
 
@@ -168,15 +163,15 @@ theorem i1IdY'_mult (P : I1IdDom h D k m) (hu : 0 < u) (hZ : u ∉ i1IdZ h D k m
 theorem i1IdY_of_table {Z : Finset ℝ} {U : ℕ → ℝ} {N : List ℕ} {h' : ℝ} {ru : ℕ → ℕ}
     (h : H8Letters Z U N) (hN : ∀ z ∈ Z, ∃ i < 15, z = -U i)
     (hU : ∀ j < 15, U j = i1IdKer h' D k m (ru j)) (hru : ∀ j < 15, ru j < 21)
-    (hu : 0 < u) (hZ : u ∉ i1IdZ h' D k m) {w : List ℕ} (hw : ∀ j ∈ w, j < 15) :
+    (hu : 0 < u) (hZ : u ∉ i1IdL h' D k m) {w : List ℕ} (hw : ∀ j ∈ w, j < 15) :
     mwordGlues 0 (Z.sort (· ≤ ·)) (w.map U) u =
-      i1IdY ((i1IdZ h' D k m).sort (· ≤ ·)) h' D k m u (w.map ru) := by
+      i1IdY (i1IdL h' D k m) h' D k m u (w.map ru) := by
   have e : (w.map ru).map (i1IdKer h' D k m) = w.map U := by
     rw [List.map_map]
     exact List.map_congr_left fun j hj => (hU j (hw j hj)).symm
   rw [i1IdY, e]
   refine (h8_glues_more (h8_sort h.roots) (h8_sort fun r hr => (mem_i1IdZ.1 hr).2) (fun r hr => ?_)
-    (fun c hc => ?_) hu fun h1 => hZ ((Finset.mem_sort _).1 h1)).symm
+    (fun c hc => ?_) hu hZ).symm
   · have h1 := (Finset.mem_sort _).1 hr
     obtain ⟨i, hi, rfl⟩ := hN r h1
     exact (Finset.mem_sort _).2 (mem_i1IdZ.2 ⟨⟨ru i, hru i hi, by rw [hU i hi]⟩, h.roots _ h1⟩)
@@ -187,11 +182,11 @@ variable {s g : ℝ}
 
 /-- **The words of `WB1` in the chart `gt`** are words in the kernels of side B. -/
 theorem i1IdY_gt (hs : 0 < s) (hg : 0 < g) (hu : 0 < u)
-    (hZ : u ∉ i1IdZ (s * (1 + g) ^ 2 + 2 * g + 1) (-(2 * g + 1)) ((1 + g) ^ 2) ((1 + g) * g))
+    (hZ : u ∉ i1IdL (s * (1 + g) ^ 2 + 2 * g + 1) (-(2 * g + 1)) ((1 + g) ^ 2) ((1 + g) * g))
     {w : List ℕ} (hw : ∀ j ∈ w, j < 15) :
     mwordGlues 0 ((i1BZGt s g).sort (· ≤ ·)) (w.map (i1BUGt s g)) u =
-      i1IdY ((i1IdZ (s * (1 + g) ^ 2 + 2 * g + 1) (-(2 * g + 1)) ((1 + g) ^ 2)
-        ((1 + g) * g)).sort (· ≤ ·)) (s * (1 + g) ^ 2 + 2 * g + 1) (-(2 * g + 1)) ((1 + g) ^ 2)
+      i1IdY (i1IdL (s * (1 + g) ^ 2 + 2 * g + 1) (-(2 * g + 1)) ((1 + g) ^ 2)
+        ((1 + g) * g)) (s * (1 + g) ^ 2 + 2 * g + 1) (-(2 * g + 1)) ((1 + g) ^ 2)
         ((1 + g) * g) u (w.map i1IdRuGt) := by
   refine i1IdY_of_table (i1BUGt_ok hs hg) (fun z hz => ?_) (fun j hj => i1IdKer_gt hs hg hj)
     (by decide) hu hZ hw
@@ -200,10 +195,10 @@ theorem i1IdY_gt (hs : 0 < s) (hg : 0 < g) (hu : 0 < u)
 
 /-- **The words of `WB1` in the chart `lt`** are words in the kernels of side B. -/
 theorem i1IdY_lt (hs : 0 < s) (hg : 0 < g) (hu : 0 < u)
-    (hZ : u ∉ i1IdZ (s * g ^ 2) (2 * g + 1) (g ^ 2) ((1 + g) * g))
+    (hZ : u ∉ i1IdL (s * g ^ 2) (2 * g + 1) (g ^ 2) ((1 + g) * g))
     {w : List ℕ} (hw : ∀ j ∈ w, j < 15) :
     mwordGlues 0 ((i1BZLt s g).sort (· ≤ ·)) (w.map (i1BULt s g)) u =
-      i1IdY ((i1IdZ (s * g ^ 2) (2 * g + 1) (g ^ 2) ((1 + g) * g)).sort (· ≤ ·)) (s * g ^ 2)
+      i1IdY (i1IdL (s * g ^ 2) (2 * g + 1) (g ^ 2) ((1 + g) * g)) (s * g ^ 2)
         (2 * g + 1) (g ^ 2) ((1 + g) * g) u (w.map i1IdRuLt) := by
   refine i1IdY_of_table (i1BULt_ok hs hg) (fun z hz => ?_) (fun j hj => i1IdKer_lt hs hg hj)
     (by decide) hu hZ hw
