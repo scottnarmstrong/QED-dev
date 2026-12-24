@@ -64,6 +64,12 @@ theorem cut_fp_congr {φ ψ : ℝ → ℝ} (e : ∀ x, 0 < x → φ x = ψ x) : 
   · have h' : ¬FPable ψ := fun ⟨b, hb⟩ => h ⟨b, hb.congr fun x hx => (e x hx).symm⟩
     simp only [FP, h, h', dite_false]
 
+theorem cut_fp_neg (φ : ℝ → ℝ) : (FP fun x => -φ x) = -FP φ := by
+  by_cases h : FPable φ
+  · simpa using (h.hasFP.const_mul (-1)).fp_eq
+  · have h' : ¬FPable fun x => -φ x := fun ⟨b, hb⟩ => h ⟨-1 * b, by simpa using hb.const_mul (-1)⟩
+    simp only [FP, h, h', dite_false, neg_zero]
+
 /-! ### Tails -/
 
 /-- Exponential rates at both ends and limits that name the polynomials give the tails. -/
@@ -336,5 +342,106 @@ theorem hasIterFP (hD : CutLt D K h c κ H Φ) (hB0 : ∀ q, 0 < q → ∀ p, q 
   linarith
 
 end CutLt
+
+/-! ### The region `p > q` -/
+
+/-- The data of the change of the cut for the chart `q = s`, `p = s + (1 + s) w`: `H` at the
+origin and `φ` at `w = ∞`. -/
+structure CutGt (D : ℝ → ℝ → ℝ) (K : ℕ) (H φ : ℕ → ℝ → ℝ) : Prop where
+  w_zero : WexpMem {0, 1} fun X Y => D (exp X) (exp (-Y))
+  w_top : WexpMem {0} fun X Y => D (exp X) (exp Y)
+  vanish : ∀ s, 0 < s → Tendsto (fun w => D s w) (𝓝[>] 0) (𝓝 0)
+  lim_H : ∀ v, 0 < v → Tendsto (fun w => D (v * w) w -
+    (cutPoly K fun k => H k v).eval (log w)) (𝓝[>] 0) (𝓝 0)
+  lim_φ : ∀ s, 0 < s → Tendsto (fun w => D s w -
+    (cutPoly K fun k => φ k s).eval (log w)) atTop (𝓝 0)
+
+theorem tendsto_exp_neg_nhdsGT : Tendsto (fun Y => exp (-Y)) atTop (𝓝[>] 0) :=
+  tendsto_nhdsWithin_iff.2 ⟨tendsto_exp_neg_atTop_nhds_zero, .of_forall fun _ => exp_pos _⟩
+
+/-- The limit at the origin in the form of the class. -/
+theorem cut_ray_origin {D : ℝ → ℝ → ℝ} {K : ℕ} {H : ℕ → ℝ → ℝ}
+    (hl : ∀ v, 0 < v → Tendsto (fun w => D (v * w) w -
+      (cutPoly K fun k => H k v).eval (log w)) (𝓝[>] 0) (𝓝 0)) (T : ℝ) :
+    Tendsto (fun Y => D (exp (T - Y)) (exp (-Y)) -
+      ∑ k ∈ Finset.range K, Y ^ k * ((-1) ^ k * H k (exp T))) atTop (𝓝 0) := by
+  refine ((hl (exp T) (exp_pos T)).comp tendsto_exp_neg_nhdsGT).congr fun Y => ?_
+  simp only [Function.comp_apply, cutPoly_eval, log_exp, sub_eq_add_neg, exp_add]
+  congr 2
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [neg_pow]
+  ring
+
+namespace CutGt
+
+variable {D B : ℝ → ℝ → ℝ} {K : ℕ} {H φ : ℕ → ℝ → ℝ}
+
+theorem swap (hD : CutGt D K H φ) :
+    HasSwapDefect D (∑ k ∈ Finset.range K, FP fun v => H k v * (-log v) ^ (k + 1) / (k + 1)) := by
+  have h1 := wexp_swap_pos hD.w_zero (K := K) (A := fun k T => (-1) ^ k * H k (exp T))
+    (cut_ray_origin hD.lim_H) true
+  have h3 := h1.add (wexp_swap_flat hD.w_top false)
+  rw [add_zero, ← Finset.sum_neg_distrib] at h3
+  have e : (∑ k ∈ Finset.range K, -FP fun v =>
+      (-1) ^ k * H k (exp (log v)) * log v ^ (k + 1) / (k + 1)) =
+      ∑ k ∈ Finset.range K, FP fun v => H k v * (-log v) ^ (k + 1) / (k + 1) := by
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← cut_fp_neg]
+    refine cut_fp_congr fun v hv => ?_
+    rw [exp_log hv, neg_pow (log v), pow_succ (-1 : ℝ)]
+    ring
+  rw [← e]
+  refine h3.congr fun s hs w hw => ?_
+  unfold wexpSide
+  by_cases h4 : w < 1
+  · simp only [h4, decide_true, ↓reduceIte, abs_of_nonpos (log_nonpos hw.le h4.le), neg_neg,
+      exp_log hs, exp_log hw, Bool.true_eq_false, add_zero]
+  · simp only [h4, decide_false, ↓reduceIte, abs_of_nonneg (log_nonneg (not_lt.1 h4)),
+      exp_log hs, exp_log hw, Bool.false_eq_true, zero_add]
+
+/-- From `w` to `p` at fixed `s`. -/
+theorem inner (hD : CutGt D K H φ) {s : ℝ} (hs : 0 < s) (hB0 : ∀ p, 0 < p → p ≤ s → B p s = 0)
+    (hB : ∀ w, 0 < w → B (s + (1 + s) * w) s * ((1 + s) * w / (s + (1 + s) * w)) = D s w) {g : ℝ}
+    (hg : HasFP (fun w => D s w) g) :
+    HasFP (fun p => B p s) (g + cutInt K (fun k => φ k s) (-log (1 + s))) := by
+  obtain ⟨p, hp⟩ := hD.w_zero.near (log s) 0
+  obtain ⟨q, hq⟩ := hD.w_top.near (log s) 0
+  have hi := integrable_cut_tails hg.fpable (P := 0) (Q := cutPoly K fun k => φ k s)
+    ⟨p, hp.congr' fun Y _ => by simp [exp_log hs]⟩ ⟨q, hq.congr' fun Y _ => by simp [exp_log hs]⟩
+    (by simpa using hD.vanish s hs) (hD.lim_φ s hs)
+  have hi' : Integrable (fun w => B (s + (1 + s) * w) s * ((1 + s) * w / (s + (1 + s) * w)) -
+      logTail 0 (cutPoly K fun k => φ k s) w) dlogMeasure := by
+    refine (integrable_congr ?_).2 hi
+    filter_upwards [ae_dlog_pos] with w hw
+    rw [hB w hw]
+  have key := hasFP_of_affine (f := fun p => B p s) hs (show 0 < 1 + s by linarith) hB0 hi'
+    (hg.congr fun w hw => (hB w hw).symm)
+  rwa [cutPoly_integral, cutInt_zero, zero_sub, sub_neg_eq_add] at key
+
+/-- **The change of the cut on `p > q`.** `B` is the density for `dp dq / (p q)`, and vanishes for
+`p ≤ q`. The corrections: the sum at the origin, and `e` at the face `w = ∞`. -/
+theorem hasIterFP (hD : CutGt D K H φ) (hB0 : ∀ s, 0 < s → ∀ p, 0 < p → p ≤ s → B p s = 0)
+    (hB : ∀ s, 0 < s → ∀ w, 0 < w →
+      B (s + (1 + s) * w) s * ((1 + s) * w / (s + (1 + s) * w)) = D s w)
+    {A e : ℝ} (hA : HasIterFP D A)
+    (h₁ : HasFP (fun s => cutInt K (fun k => φ k s) (-log (1 + s))) e) :
+    HasIterFP B (A - (∑ k ∈ Finset.range K,
+      FP fun v => H k v * (-log v) ^ (k + 1) / (k + 1)) + e) := by
+  obtain ⟨A', B', a, b, d⟩ := hD.swap
+  have h2 := b.change_inner (F' := B) (by
+    filter_upwards [ae_dlog_pos] with s hs g hg
+    exact hD.inner hs (hB0 s hs) (hB s hs) hg) h₁
+  rw [hA.unique a]
+  convert h2 using 1
+  linarith
+
+end CutGt
+
+/-- The corrections term by term. -/
+theorem hasFP_cutInt {K : ℕ} {a : ℕ → ℝ → ℝ} {l : ℝ → ℝ}
+    (h : ∀ k < K, FPable fun x => a k x * l x ^ (k + 1) / (k + 1)) :
+    HasFP (fun x => cutInt K (fun k => a k x) (l x))
+      (∑ k ∈ Finset.range K, FP fun x => a k x * l x ^ (k + 1) / (k + 1)) :=
+  hasFP_finset_sum _ fun k hk => (h k (Finset.mem_range.1 hk)).hasFP
 
 end QED.Polylog
