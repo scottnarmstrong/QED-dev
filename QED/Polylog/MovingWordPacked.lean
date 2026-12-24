@@ -201,8 +201,8 @@ noncomputable def checkTop (W : Table) (E m : Sum) (F : Target) : Bool :=
 
 /-! ### Control
 
-A moving word with derivative `0` and limit `-1` times an atom. An earlier version of `addLimit` lost
-the sign and accepted the limit `0`. -/
+A moving word with derivative `0` and limit `-1` times an atom. An earlier version of `addLimit`
+lost the sign and accepted the limit `0`. -/
 
 example : check (.node 1 .nil (.cons 1 0 1 .nil) .leaf .leaf) 1 (.cons 16777216 1 0 .nil)
     (.cons 1 0 1 .nil) .nil = true := by decide +kernel
