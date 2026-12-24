@@ -44,9 +44,11 @@ factorizes into its blocks, and every block carries its exact power.
 algebra whose relation to a trace is not proved in Lean. The definition is explained in
 `plans/f3gdef/DEF.md`.
 
-**Normalization, not verified in Lean.** The certificate combination of f3g is the integral of
-`fgTerm .one` divided by `∏ Γ(νᵢ) = Γ(2) Γ(3) Γ(2) Γ(2) = 2`. So the family
-constant is `setEConst d / 2`, which is `1 / 6144` at `d = 4`.
+**Normalization.** The certificate combination of f3g is the integral of `fgTerm .one` divided by
+`∏ Γ(νᵢ) = Γ(2) Γ(3) Γ(2) Γ(2) = 2`. So the family constant is `setEConst d / 2`, which is
+`1 / 6144` at `d = 4`. This value is in Lean: `QED.ChainProof.SetEThree.familyDiagLink_f3g` gives
+the value of the diagrams of f3g with this factor and the density `fgTerm .one 4`. For other `d` the
+factor is an offline derivation (`docs/campaign/SETE-NORMALIZATION.md`), which no theorem assumes.
 -/
 
 @[expose] public section

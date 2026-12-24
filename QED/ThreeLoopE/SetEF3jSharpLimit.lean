@@ -18,7 +18,7 @@ remainders `jRm`, `jRd` and the finite part `jFin`, the hypotheses `hmodel` and 
 `QED.ChainProof.SetECtProj.isFormFactorPair_vertexSetE_pauli_limit_of_diagrams` hold for `f = j`
 (`jSharp_hmodel`, `jSharp_hDR`), for every value of the diagrams on the two sides.
 
-**Normalization, not verified in Lean.** The factor of f3j is `jConst d = setEConst d / 4`, which is
+**Normalization.** The factor of f3j is `jConst d = setEConst d / 4`, which is
 `1 / 12288 = 1 / 64 · 1 / 48 · 1 / 4` at `d = 4`. The certificate combination of f3j, in the
 convention `d^d k / (i π ^ (d / 2))` per loop, is a quarter of the integral of `jBare d`:
 
@@ -30,9 +30,11 @@ convention `d^d k / (i π ^ (d / 2))` per loop, is a quarter of the integral of 
   integral.
 
 The factor `setEConst` does not depend on the family: `1 / (8 (d - 1) (d - 2))` is the projector,
-`1 / 48` at `d = 4`, and `1 / 64` comes from the three loops, in units of `(α/π)³`. The `1 / 48` is
-proved in Lean, at `d = 4` and without a scaleless remainder; the factor `1 / 4` and the product are
-derived by hand. A wrong factor would not be detected by the theorems here.
+`1 / 48` at `d = 4`, and `1 / 64` comes from the three loops, in units of `(α/π)³`. At `d = 4` the
+whole factor is in Lean: `QED.ChainProof.SetEThree.familyDiagLink_f3j` gives the value of the
+diagrams of f3j with the factor `1 / 12288` and the density `jBare 4`. For other `d` it is derived
+by hand, and no theorem assumes that derivation. A wrong factor would not be detected by the
+theorems here.
 -/
 
 @[expose] public section
@@ -124,8 +126,8 @@ theorem jSharp_tendsto_dim :
     Tendsto (fun d => ∫ α in jdOrth, jSharp d α) (𝓝 4) (𝓝 (∫ α in jdOrth, jSharp 4 α)) :=
   jSharp_interior.tendsto_dim
 
-/-- The factor of f3j: `setEConst d` times the Schwinger factor `1 / (Γ(3) Γ(3) Γ(2)) = 1 / 4`.
-**It is derived by hand and not verified in Lean**; see the module docstring. -/
+/-- The factor of f3j: `setEConst d` times the Schwinger factor `1 / (Γ(3) Γ(3) Γ(2)) = 1 / 4`. At
+`d = 4` it is in Lean, for other `d` it is derived by hand; see the module docstring. -/
 noncomputable def jConst (d : ℂ) : ℂ := setEConst d / 4
 
 theorem jConst_four : jConst 4 = ((1 / 12288 : ℝ) : ℂ) := by

@@ -37,13 +37,17 @@ theorem hasValC_f3cJ : HasValC (setETargetValue f3c f3cTarget f3cJ) :=
 
 /-- **(HE₆), conditional on the counterterm density `ct` and on the value of `I₁`.**
 
-**Hypotheses that are not proved here:**
+**Hypotheses of this theorem.** They are proved in other files for the density `ctDens` and used in
+`QED.ChainProof.SetEHeadline.isFormFactorPair_vertexSetE_pauli_limit`:
 * `hct`: `ct` is a counterterm density (measurable; at `d = 4` integrable against the regulator,
   with integral the counterterm total of the model; for irrational `d > 4` of value `setECtDR d`);
+  proved in `isCtDensity_ctDens`;
 * `hcont`: `ct d` tends to `ct 4` at each point, for `d = 4 - 2 ε` along `irrNearNeg`;
+  proved in `QED.ThreeLoopE.tendsto_ctDens_irrNearNeg`;
 * `hdom`: at almost every point one integrable majorant bounds `crossB ct d`, the mean over the
   photon names of the ten bare densities plus `ct d`, for all irrational `d ∈ (4, 4 + r)`;
-* `h1`: the value of `I₁` at `ε = 0`. -/
+  proved by `crossB_dom_of_sum` with `crossSum_bg_dom` and `letterIds_closed`;
+* `h1`: the value of `I₁` at `ε = 0`; proved in `QED.ThreeLoopE.i1PInt_zero`. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_ct {ct : ℂ → (Fin 3 → ℝ) → ℂ}
     (P₀ : Params) (hct : IsCtDensity P₀ ct)
     (hcont : ∀ a ∈ orth (Fin 3),

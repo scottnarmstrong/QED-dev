@@ -52,9 +52,11 @@ remaining Gaussian mean of `D₀ ^ i D₃ ^ j` is `fhMom`, with `r = 1 / (α₀ 
 and the equality of `fhTabN` with the numerator of `fhBare`, are not proved in Lean. The definition
 is explained in `plans/f3hdef/DEF.md`.
 
-**Normalization, not verified in Lean.** The certificate combination of f3h is the integral of
-`fhBare` divided by `∏ Γ(νᵢ) = Γ(4) Γ(2) Γ(2) = 6`. So the family constant is `setEConst d / 6`,
-which is `1 / 18432` at `d = 4`.
+**Normalization.** The certificate combination of f3h is the integral of `fhBare` divided by
+`∏ Γ(νᵢ) = Γ(4) Γ(2) Γ(2) = 6`. So the family constant is `setEConst d / 6`, which is `1 / 18432` at
+`d = 4`. This value is in Lean: `QED.ChainProof.SetEThree.familyDiagLink_f3h` gives the value of the
+diagrams of f3h with this factor and the density `fhBare 4`. For other `d` the factor is an offline
+derivation (`docs/campaign/SETE-NORMALIZATION.md`), which no theorem assumes.
 -/
 
 @[expose] public section

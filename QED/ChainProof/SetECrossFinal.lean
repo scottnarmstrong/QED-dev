@@ -65,13 +65,15 @@ theorem tendsto_remainders_of_cross {ι : Type*} [Fintype ι] {l : Filter ℂ} [
 
 /-- **(HE₆), conditional, with one comparison of the two schemes.** This is
 `SetEMirror.isFormFactorPair_vertexSetE_pauli_limit_of_eight` with `hcross` in place of `hresM` and
-`hresD`, and without the constant `c`. All other hypotheses are unchanged and open; in particular
-the remainders of f3e (`4`) and f3f (`5`) are those of f3b (`1`) and f3d (`3`).
+`hresD`, and without the constant `c`. All other hypotheses are unchanged; in particular the
+remainders of f3e (`4`) and f3f (`5`) are those of f3b (`1`) and f3d (`3`).
 
-**`hcross` is not proved.** Given the other hypotheses it is as strong as the conclusion: by
-`hmodel`, `hDR` and the assembly hypotheses it holds if and only if
-`∑ f, a f mγ Λ + ctCoeff P₀ mγ Λ` tends to `a1SixSetE`. It says that the model remainders with the
-counterterms and the dimensional remainders have the same limit. -/
+**`hcross` is a hypothesis here.** For the data of
+`QED.ChainProof.SetEHeadline.isFormFactorPair_vertexSetE_pauli_limit` it is proved in
+`QED.ChainProof.SetECrossDom.tendsto_cross`, from one dominated density. Given the other hypotheses
+it is as strong as the conclusion: by `hmodel`, `hDR` and the assembly hypotheses it holds if and
+only if `∑ f, a f mγ Λ + ctCoeff P₀ mγ Λ` tends to `a1SixSetE`. It says that the model remainders
+with the counterterms and the dimensional remainders have the same limit. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_cross {l : Filter ℂ}
     {a : Fin 10 → ℝ → ℝ → ℝ} {fin : Fin 10 → ℝ} {rm : Fin 10 → ℝ → ℝ → ℂ}
     {rd dr : Fin 10 → ℂ → ℂ} {N : ℂ → ℂ} [l.NeBot]

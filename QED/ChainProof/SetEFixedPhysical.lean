@@ -13,12 +13,16 @@ public import QED.ThreeLoopE.SetEMastersPhysicalRemaining
 
 `isFormFactorPair_vertexSetE_pauli_limit_of_physicalMasters` is
 `isFormFactorPair_vertexSetE_pauli_limit_of_familyLinks` at `QED.ThreeLoopE.setEPhysicalMasters`.
-The seventeen expansions are replaced by the one input about these masters that is still open
+The seventeen expansions are replaced by one input about these masters, the value of `I₁`
 (`QED.ThreeLoopE.setEPhysicalMasters_expansions_of_I1`).
 
-The theorem stays **conditional**: the ten family statements, the limits `hmodel` and `hDR` of each
+The theorem is **conditional**: the ten family statements, the limits `hmodel` and `hDR` of each
 family, the limits `hresM` and `hresD` of the summed remainders, the assembly identity `hasm` and
-the value `h1` are all open. The common value of `hresM` and `hresD` is not zero in general.
+the value `h1` are hypotheses. The common value of `hresM` and `hresD` is not zero in general.
+
+`QED.ChainProof.SetEHeadline.isFormFactorPair_vertexSetE_pauli_limit` has none of these hypotheses.
+Its proof does not use the theorem of this file: it takes the counterterms of the ten families
+together (`QED.ChainProof.SetEFixed.isFormFactorPair_vertexSetE_pauli_limit_of_diagLinks`).
 -/
 
 public section
@@ -35,15 +39,14 @@ variable {l : Filter ℂ} {a : Fin 10 → ℝ → ℝ → ℝ} {fin : Fin 10 →
   {rm : Fin 10 → ℝ → ℝ → ℂ} {rd dr : Fin 10 → ℂ → ℂ} {c : ℂ}
   {N : ℂ → ℂ}
 
-/-- **(HE₆) from the ten family statements, at the physical masters (conditional).** Open
-obligations:
+/-- **(HE₆) from the ten family statements, at the physical masters (conditional).** Hypotheses:
 * `hfam`: the fixed link of each family, whose coefficient is `a f`;
 * `hmodel`, `hDR`: the model-side and dimensional limits of the families, described at
   `SetEFam.tendsto_sum_a1SixSetE_of_families`;
 * `hresM`, `hresD`: the sums of the remainders `rm f` and `rd f` tend to one common finite value
-  `c`, not zero in general (scheme comparison; not yet assigned to anybody);
+  `c`, not zero in general (scheme comparison);
 * `hasm`: the assembly identity, with the physical masters;
-* `h1`: the value at `0` of the finite master `I₁`. -/
+* `h1`: the value at `0` of the finite master `I₁`, proved in `QED.ThreeLoopE.i1PInt_zero`. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_physicalMasters [l.NeBot]
     (hl : l ≤ 𝓝[≠] (0 : ℂ)) (P₀ : Params) (hfam : ∀ f, FamilyFixedLink P₀ f (a f))
     (hmodel : ∀ f, Tendsto (fun r : ℝ × ℝ => (a f r.1 r.2 : ℂ) - rm f r.1 r.2)

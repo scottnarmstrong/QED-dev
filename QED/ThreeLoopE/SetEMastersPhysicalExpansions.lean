@@ -21,12 +21,14 @@ import QED.ThreeLoopE.SetEMastersI17
 
 The masters shared with set (d), and `I₁₀`, `I₁₇` have their
 truncated expansions unconditionally. The remaining expansions are conditional on six named
-statements, the open inputs of the packets A1, A4, A6 and A7:
+statements. They are hypotheses in this file, and each is proved in another one:
 
-* `h1`: the value `i1PInt 0` of the finite master `I₁`;
-* `h4`, `h4'`: two Taylor coefficients of the finite factor of `I₄`;
-* `h6`, `h7'`: the integration-by-parts relations of `I₆` and `I₇` for these masters;
-* `h7`: the derivative at `0` of the finite dotted companion of `I₇`.
+* `h1`: the value `i1PInt 0` of the finite master `I₁` (`i1PInt_zero`);
+* `h4`, `h4'`: two Taylor coefficients of the finite factor of `I₄`
+  (`iteratedDeriv_one_i4PInt_zero`, `iteratedDeriv_two_i4PInt_zero`);
+* `h6`, `h7'`: the integration-by-parts relations of `I₆` and `I₇` for these masters
+  (`setEPhysicalMasters_I6Rel`, `setEPhysicalMasters_I7Rel`);
+* `h7`: the derivative at `0` of the finite dotted companion of `I₇` (`deriv_setEI7F_zero`).
 -/
 
 public section
@@ -50,8 +52,8 @@ theorem hasTruncLaurent_setEMasterI7_of_rel (h7 : deriv setEI7F 0 = setEI7F1)
     hasTruncLaurent_setEMasterI10 hasTruncLaurent_setDMasterI16 hasTruncLaurent_setDMasterI14
     hasTruncLaurent_setDMasterI12 hasTruncLaurent_setDMasterI18
 
-/-- **The expansions of the physical masters of set (e), conditional** on the six open inputs
-of the module docstring. -/
+/-- **The expansions of the physical masters of set (e), conditional** on the six statements of the
+module docstring. -/
 theorem setEPhysicalMasters_expansions_of_open_inputs
     (h1 : i1PInt 0 = setELaurentI1 0)
     (h4 : iteratedDeriv 1 i4PInt 0 = i4P1)
@@ -68,7 +70,7 @@ theorem setEPhysicalMasters_expansions_of_open_inputs
     (hasTruncLaurent_setEMasterI7_of_rel h7 h7')
     hasTruncLaurent_setEMasterI10 hasTruncLaurent_setEMasterI17
 
-/-- **Set (e) in dimensional regularization, conditional** on the six open inputs of the module
+/-- **Set (e) in dimensional regularization, conditional** on the six statements of the module
 docstring: the combination of the physical masters tends to `a1SixSetE`. -/
 theorem tendsto_setECombination_physical_of_open_inputs
     (h1 : i1PInt 0 = setELaurentI1 0)

@@ -15,7 +15,7 @@ public import QED.Polylog.PVFinitePart
 # The first set (e) master from eleven named pieces
 
 `i1PInt 0 = setELaurentI1 0` is proved here CONDITIONALLY on the hypotheses `I1H1` to `I1H11`.
-Each one is one step of the route in `plans/i1c/SKELETON.md`:
+Each one is one step of the calculation:
 
 * `I1H1`: chart `i1UChart`, Fubini; `I1H2`: the fibre `(t,u)` integral splits into group `0`
   (`u` first, `i1uF`) and the rest (`t` first, then the principal value in `u`);
@@ -87,9 +87,9 @@ def I1H1 : Prop :=
     ∀ᵐ x ∂i1fDlog2,
       Integrable (fun y : ℝ × ℝ => i1UDensity x.1 x.2 y.1 y.2 + i1BDensity x.1 x.2 y.1 y.2) i1fDlog2
 
-/-- **H2** (fibre split, with the exchange of `u` and `t` on side A, `SIDE-A.md` lemma UT).
-`FP` and `i1fPVFP` are `0` where no finite part exists; a proof of `H2` therefore has to show that
-the finite parts exist for almost every `(p, q)`, which is true (a1gaps/PROOF2.md §3). -/
+/-- **H2** (fibre split, with the exchange of `u` and `t` on side A). `FP` and `i1fPVFP` are `0`
+where no finite part exists; a proof of `H2` therefore has to show that the finite parts exist for
+almost every `(p, q)`. The proof is `i1H2_of_i1H1` (`SetEI1H2.lean`). -/
 def I1H2 : Prop :=
   ∀ᵐ x ∂i1fDlog2, i1fFibre x.1 x.2 = i1fA2 x.1 x.2 + i1fB2 x.1 x.2
 

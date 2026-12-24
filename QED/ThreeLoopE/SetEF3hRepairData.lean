@@ -25,9 +25,9 @@ weights, with the sign `(-1) ^ (sum of the label)` of the Euclidean denominators
 `f3hNum` is a polynomial with 496 terms, given here by its coefficients `f3hCij` of 
 `D₀ ^ i * D₃ ^ j`.
 
-**What this file does not prove.** The coefficients come from an offline computation
-(`plans/f3hrep/gen.py`). Their equality with the lift of `f3hTarget` is not proved in Lean, and no
-statement here is about integrals.
+**What this file does not prove.** The coefficients come from an offline computation. Their equality
+with the lift of `f3hTarget` is not proved in Lean, and (HE₆) does not assume it. No statement here
+is about integrals.
 
 `f3hShell p w x` is the leading ultraviolet term of `p` at `w → ∞` completed by the on-shell mass
 term (`docs/campaign/SETE-E6P0.md`, section 4, repair 1). For `p` affine in `w`, whose leading

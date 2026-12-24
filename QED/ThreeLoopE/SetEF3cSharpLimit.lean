@@ -19,13 +19,15 @@ remainders `cRm`, `cRd` and the finite part `cFin`, the hypotheses `hmodel` and 
 `QED.ChainProof.SetECtProj.isFormFactorPair_vertexSetE_pauli_limit_of_diagrams` hold for `f = c`
 (`cSharp_hmodel`, `cSharp_hDR`), for every value of the diagrams on the two sides.
 
-**Normalization, not verified in Lean.** The integral of `cBare d` is the certificate combination of
-f3c in the convention `d^d k / (i π ^ (d / 2))` per loop: the Wick rotation cancels `i`, the signs
+**Normalization.** The integral of `cBare d` is the certificate combination of f3c in the
+convention `d^d k / (i π ^ (d / 2))` per loop: the Wick rotation cancels `i`, the signs
 of the Minkowski denominators are in `cLiftSign`, the Gaussian integral cancels `π ^ (3 d / 2)`, and
 the Schwinger factors are `1 / (Γ(1)³ Γ(2)⁵) = 1`. The factor `setEConst` turns it into the
-coefficient of `(α/π)³`; it is `1 / 3072 = 1 / 64 · 1 / 48` at `d = 4`. There the `1 / 48` of the
-trace is proved, up to scaleless terms, in `QED.ThreeLoopE.SetETrace.f3c_trace_identity`; the rest
-is offline. A wrong factor would not be detected by the theorems here.
+coefficient of `(α/π)³`; it is `1 / 3072 = 1 / 64 · 1 / 48` at `d = 4`. This value is in Lean:
+`QED.ChainProof.SetEThree.familyDiagLink_f3c` gives the value of the diagrams of f3c with this
+factor and the density `cBare 4`. For other `d` the factor is an offline derivation
+(`docs/campaign/SETE-NORMALIZATION.md`), which no theorem assumes. A wrong factor would not be
+detected by the theorems here.
 -/
 
 @[expose] public section

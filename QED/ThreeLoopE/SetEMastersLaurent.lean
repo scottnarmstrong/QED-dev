@@ -33,7 +33,9 @@ the hypotheses are implied by the set (d) ones (`QED.ThreeLoopE.SetEMasters.Expa
 targets are the closed forms of the LR96 table with the constants `C₁, C₂` corrected by Laporta
 (2001, arXiv:hep-ph/0111123, eqs. (18)–(23)), `QED.ThreeLoopD.laportaC1`,
 `QED.ThreeLoopD.laportaC2`. In the combination `C₁` cancels and `C₂` survives, with coefficient
-`-23/6`. These expansions are open inputs: nothing in this file proves them.
+`-23/6`. These expansions are inputs here: nothing in this file proves them. For the physical
+masters they are proved, in `QED.ThreeLoopE.setEPhysicalMasters_expansions_of_I1` with
+`QED.ThreeLoopE.i1PInt_zero`.
 
 **Combination.** `QED.ThreeLoopE.setECombination M ε = ∑ⱼ sⱼ cⱼ(4 - 2ε) Mⱼ(ε)`, with the sign
 `sⱼ = (-1) ^ (lines j)` between the survey's master basis and LR96's, and an extra `-1` for the

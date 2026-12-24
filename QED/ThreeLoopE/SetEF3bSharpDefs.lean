@@ -43,10 +43,14 @@ numerators are polynomials in the eight variables of `bPt`, obtained from the ge
 (`gOpPow`) by the substitution `bPsi`. No numerator is expanded here.
 
 **Constants.** `∏ Γ(νᵢ) = 2` is left out of the density. The family constant is
-`setEConst d / ∏ Γ(νᵢ)`, which is `1 / 6144` at `d = 4`. Lean does not verify it here.
+`setEConst d / ∏ Γ(νᵢ)`, which is `1 / 6144` at `d = 4`. This value is in Lean:
+`QED.ChainProof.SetEThree.familyDiagLink_f3b` gives the value of the diagrams of f3b with this
+factor and the density `bTerm .one false 4`. For other `d` the factor is an offline derivation
+(`docs/campaign/SETE-NORMALIZATION.md`), which no theorem assumes.
 
 `bTerm_one` ties the first term to the certificate labels. At `d ≠ 4` the numerator uses
-`QED.ThreeLoopE.SetETrace.f3bScalelessCompletion`; its relation to a trace is not proved in Lean.
+`QED.ThreeLoopE.SetETrace.f3bScalelessCompletion`; its relation to a trace is not proved in Lean,
+and (HE₆) does not assume it.
 -/
 
 @[expose] public section

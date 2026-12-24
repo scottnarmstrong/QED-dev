@@ -36,15 +36,17 @@ soft term.
 
 `aSharp d = T₁ - T_A - T_B - T_P - T_Q + T_AB + T_PA + T_QB`.
 
-**Normalization, not verified in Lean.** The numerator is the certificate numerator with the raw
-projector (`48` times the trace at `d = 4`). The product `∏ Γ(νᵢ)` is `1`, and it is not part of the
-density. The constant of the family is therefore `QED.ThreeLoopE.setEConst d / ∏ Γ(νᵢ) =
-setEConst d`, which is `1 / 3072` at `d = 4`. Its value is an offline derivation.
+**Normalization.** The numerator is the certificate numerator with the raw projector (`48` times the
+trace at `d = 4`). The product `∏ Γ(νᵢ)` is `1`, and it is not part of the density. The constant of
+the family is therefore `QED.ThreeLoopE.setEConst d / ∏ Γ(νᵢ) = setEConst d`, which is `1 / 3072` at
+`d = 4`. This value is in Lean: `QED.ChainProof.SetEThree.familyDiagLink_f3a` gives the value of the
+diagrams of f3a with this factor and the density `aTerm .one 4`. For other `d` the factor is an
+offline derivation (`docs/campaign/SETE-NORMALIZATION.md`), which no theorem assumes.
 
 This file contains only definitions. That `aTop X` is the leading coefficient, and that the list of
 blocks is complete, was checked by computer algebra and is not proved here. At `d ≠ 4` the numerator
 uses `QED.ThreeLoopE.SetETrace.f3aScalelessCompletion`, a table from computer algebra; its relation
-to a trace is not proved in Lean.
+to a trace is not proved in Lean, and (HE₆) does not assume it.
 -/
 
 @[expose] public section

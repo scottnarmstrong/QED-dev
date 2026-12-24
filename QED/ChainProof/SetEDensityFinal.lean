@@ -29,9 +29,12 @@ namespace QED.ChainProof.SetECrossDom
 
 /-- **(HE₆), conditional, with the assembly proved.**
 
-**Hypotheses that are not proved here:** `hB` (the majorant of `B_d` and `B_d → B_4`), `hreg` (joint
+**Hypotheses of this theorem:** `hB` (the majorant of `B_d` and `B_d → B_4`), `hreg` (joint
 integrability of the regulated bare densities), `hct` (`ct` is a counterterm density), `hc` (the
-value of the unsubtracted density of f3c for irrational `d > 4`) and `h1` (the value of `I₁`). -/
+value of the unsubtracted density of f3c for irrational `d > 4`) and `h1` (the value of `I₁`). They
+are proved in other files: `hreg` in `bareRegInt`, `hc` in `hasValC_f3cJ`, `h1` in
+`QED.ThreeLoopE.i1PInt_zero`, and, for the density `ctDens`, `hct` in `isCtDensity_ctDens` and `hB`
+in the proof of `QED.ChainProof.SetEHeadline.isFormFactorPair_vertexSetE_pauli_limit`. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_density {ct : ℂ → (Fin 3 → ℝ) → ℂ}
     (P₀ : Params) (hB : CrossDominated ct) (hreg : BareRegInt P₀) (hct : IsCtDensity P₀ ct)
     (hc : HasValC (setETargetValue f3c f3cTarget f3cJ))

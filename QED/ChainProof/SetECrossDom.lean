@@ -89,7 +89,13 @@ noncomputable def crossDr (vc : ℂ → ℂ) (f : Fin 10) (d : ℂ) : ℂ :=
 
 /-! ### The hypotheses
 
-Nothing in this section is proved in this file. -/
+Nothing in this section is proved in this file. The proofs are in later files: `bareRegInt`
+(`SetERegIntBare.lean`) for `BareRegInt`, `isCtDensity_ctDens` (`SetECtDensModel.lean`) for
+`IsCtDensity` with the density `ctDens`, `hasValC_f3cJ` (`SetEFinal.lean`) for `HasValC`. For
+`CrossDominated` with `ctDens`, the bound is `crossB_dom_of_sum` (`SetECrossSum.lean`) applied to
+`crossSum_bg_dom` and `letterIds_closed`, and the convergence is `tendsto_crossB`
+(`SetERegContBare.lean`) with `tendsto_ctDens_irrNearNeg`; they are put together in
+`SetEHeadline.lean`. -/
 
 /-- **Hypothesis.** The regulator times the density `B` is integrable in all `n` parameters. -/
 def RegInt (P₀ : Params) {n : ℕ} (B : (Fin n → ℝ) → ℂ) : Prop :=
@@ -439,9 +445,12 @@ theorem tendsto_cross {P₀ : Params} (hm : 0 < P₀.m) {ct : ℂ → (Fin 3 →
 This is `SetEThree.isFormFactorPair_vertexSetE_pauli_limit_of_remainders` along `irrNearNeg` with
 `fin = 0`, `rm = aSetE P₀` and `rd = dr = crossDr vc`.
 
-**Hypotheses that are not proved here:** `hB` (the majorant of `B_d` and `B_d → B_4`), `hreg`
-(joint integrability of the regulated bare densities), `hct` (`ct` is a counterterm density), `hc`
-(the value of f3c), and `hasm`, `h1`, `hN`, `hN0` as in that theorem. -/
+**Hypotheses of this theorem:** `hB` (the majorant of `B_d` and `B_d → B_4`), `hreg` (joint
+integrability of the regulated bare densities), `hct` (`ct` is a counterterm density), `hc` (the
+value of f3c), and `hasm`, `h1`, `hN`, `hN0` as in that theorem. All of them are proved in other
+files for the data of `QED.ChainProof.SetEHeadline.isFormFactorPair_vertexSetE_pauli_limit`: `hB`,
+`hreg`, `hct`, `hc` as described above at the hypotheses, `hasm` in `crossDr_assembly`, `h1` in
+`QED.ThreeLoopE.i1PInt_zero`, `hN` and `hN0` in `continuousAt_setENorm` and `setENorm_zero`. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_dominated {ct : ℂ → (Fin 3 → ℝ) → ℂ}
     {vc N : ℂ → ℂ} (P₀ : Params) (hB : CrossDominated ct) (hreg : BareRegInt P₀)
     (hct : IsCtDensity P₀ ct) (hc : HasValC vc)

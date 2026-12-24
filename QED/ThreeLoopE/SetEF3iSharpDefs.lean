@@ -209,9 +209,11 @@ noncomputable def iUV (c : Bool) (d : ℂ) (α : Fin 7 → ℝ) : ℂ :=
 `{1, A, B, P, PA, PB} × {1, C}`. -/
 noncomputable def iSharp (d : ℂ) (α : Fin 7 → ℝ) : ℂ := iUV false d α - iUV true d α
 
-/-- The factor of f3i: `setEConst d` times the Schwinger factor
-`1 / (Γ(3) Γ(2) Γ(2) Γ(2)) = 1 / 2`, which is not contained in `iTerm`. **It is derived by hand and
-not verified in Lean.** -/
+/-- The factor of f3i: `setEConst d` times the Schwinger factor `1 / (Γ(3) Γ(2) Γ(2) Γ(2)) = 1 / 2`,
+which is not contained in `iTerm`. At `d = 4` it is `1 / 6144`, and this value is in Lean:
+`QED.ChainProof.SetEThree.familyDiagLink_f3i` gives the value of the diagrams of f3i with this
+factor and the density `iTerm .one false 4`. For other `d` it is derived by hand, and no theorem
+assumes that derivation. -/
 noncomputable def iConst (d : ℂ) : ℂ := SetEShp.setEConst d / 2
 
 end QED.ThreeLoopE.SetEF3i

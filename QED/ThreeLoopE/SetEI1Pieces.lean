@@ -18,20 +18,20 @@ import QED.ThreeLoopE.SetEI1H9
 import QED.ThreeLoopE.SetEI1OuterSplit
 
 /-!
-# What is left of the first set (e) master
+# The first set (e) master from its last two pieces
 
-`i1PInt_zero_of_open_pieces` is `i1PInt_zero_of_hyps` with every proved piece put in. Its
-hypotheses are the pieces that are still open. Proved so far: `I1H1` to `I1H6` and
-`I1H9` to `I1H11`. The table `WB2` of side B is `i1TabWB2`; that it is the table of `I1H8` is not
-proved yet.
+`i1PInt_zero_of_open_pieces` is `i1PInt_zero_of_hyps` with the pieces `I1H1` to `I1H6` and `I1H9` to
+`I1H11` put in. The two other pieces, `I1H7` and `I1H8`, are hypotheses here; the table `WB2` of
+side B is `i1TabWB2`. They are proved in `i1H7` (`SetEI1Open.lean`) and `i1H8`
+(`SetEI1H8Join.lean`), and `i1PInt_zero` (`SetEI1Open.lean`) has no hypotheses.
 -/
 
 public section
 
 namespace QED.ThreeLoopE
 
-/-- **The first set (e) master, conditionally on the pieces still open**: `I1H7`
-and `I1H8`. -/
+/-- **The first set (e) master, conditionally on the pieces `I1H7` and `I1H8`.** They are proved in
+`i1H7` and `i1H8`; see `i1PInt_zero`. -/
 theorem i1PInt_zero_of_open_pieces {WB1 : ℝ → ℝ → ℝ → ℝ}
     (h7 : I1H7 WB1) (h8 : I1H8 WB1 i1TabWB2) :
     i1PInt 0 = setELaurentI1 0 :=
