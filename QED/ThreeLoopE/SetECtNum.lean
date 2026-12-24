@@ -90,48 +90,72 @@ private theorem ctUse1 (hD : ∀ i, seCtDen1 k i ≠ 0) :
   · exact fun h0 => hD 0 ((ctDen1_eq k 0 0).trans h0)
   · exact fun h0 => hD 1 ((ctDen1_eq k 0 1).trans h0)
 
+private theorem ctF2aV0_value (hD : ∀ i, seCtDen2 0 k₁ k₂ i ≠ 0) :
+    (ctF2aV0Items.map (ctVal (letterV 0 k₁ k₂ 0) (ctD (seTraceDen 0 k₁ k₂ 0)))).sum =
+      -((-2 : ℤ) : ℂ) * (LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 f2aV0pTarget +
+        LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 ctF2aV0Rem) :=
+  (ctItems_sound ctKinA_ok k₁ k₂ [0, 1, 3, 4, 5] (ctUse2 (s := 0) hD) _ _ ctF2aV0_pre ctF2aV0_checks).trans
+    (ctFinal_sound _ _ _ (ctEmbF2a_eq k₁ k₂) _ _ _ _ ctF2aV0_final)
+
+private theorem ctF2bV0_value (hD : ∀ i, seCtDen2 1 k₁ k₂ i ≠ 0) :
+    (ctF2bV0Items.map (ctVal (letterV 7 k₁ k₂ 0) (ctD (seTraceDen 7 k₁ k₂ 0)))).sum =
+      -((-2 : ℤ) : ℂ) * (LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 f2bV0pTarget +
+        LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 ctF2bV0Rem) :=
+  (ctItems_sound ctKinH_ok k₁ k₂ [0, 1, 3, 4, 6] (ctUse2 (s := 1) hD) _ _ ctF2bV0_pre ctF2bV0_checks).trans
+    (ctFinal_sound _ _ _ (ctEmbF2b_eq k₁ k₂) _ _ _ _ ctF2bV0_final)
+
+private theorem ctF2aV1_value (hD : ∀ i, seCtDen2 0 k₁ k₂ i ≠ 0) :
+    (ctF2aV1Items.map (ctVal (letterV 0 k₁ k₂ 0) (ctD (seTraceDen 0 k₁ k₂ 0)))).sum =
+      -((2 : ℤ) : ℂ) * (LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 f2aV1pTarget +
+        LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 ctF2aV1Rem) :=
+  (ctItems_sound ctKinA_ok k₁ k₂ [0, 1, 3, 4, 5] (ctUse2 (s := 0) hD) _ _ ctF2aV1_pre ctF2aV1_checks).trans
+    (ctFinal_sound _ _ _ (ctEmbF2a_eq k₁ k₂) _ _ _ _ ctF2aV1_final)
+
+private theorem ctF2bV1_value (hD : ∀ i, seCtDen2 1 k₁ k₂ i ≠ 0) :
+    (ctF2bV1Items.map (ctVal (letterV 7 k₁ k₂ 0) (ctD (seTraceDen 7 k₁ k₂ 0)))).sum =
+      -((2 : ℤ) : ℂ) * (LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 f2bV1pTarget +
+        LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 ctF2bV1Rem) :=
+  (ctItems_sound ctKinH_ok k₁ k₂ [0, 1, 3, 4, 6] (ctUse2 (s := 1) hD) _ _ ctF2bV1_pre ctF2bV1_checks).trans
+    (ctFinal_sound _ _ _ (ctEmbF2b_eq k₁ k₂) _ _ _ _ ctF2bV1_final)
+
 /-- **The two-loop skeletons without insertion.** -/
 theorem seCtTwoU_zero (s : Fin 2) (hD : ∀ i, seCtDen2 s k₁ k₂ i ≠ 0) :
     48 * ∑ j, seCtTwoU s j 0 k₁ k₂ = seCtTarget2 s 0 k₁ k₂ := by
-  have h := ctTwoU_sum k₁ k₂ s 0
-  simp only [ctIns2, ite_true, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
-    add_zero] at h
-  fin_cases s
-  · have h1 := ctItems_sound ctKinA_ok k₁ k₂ _ (ctUse2 hD) _ _ ctF2aV0_pre ctF2aV0_checks
-    have h2 := ctFinal_sound _ _ _ (ctEmbF2a_eq k₁ k₂) _ _ _ _ ctF2aV0_final
-    have h3 := h.trans (h1.trans h2)
-    simp only [seCtTarget2]
-    push_cast at h3
-    linear_combination h3 / 2
-  · have h1 := ctItems_sound ctKinH_ok k₁ k₂ _ (ctUse2 hD) _ _ ctF2bV0_pre ctF2bV0_checks
-    have h2 := ctFinal_sound _ _ _ (ctEmbF2b_eq k₁ k₂) _ _ _ _ ctF2bV0_final
-    have h3 := h.trans (h1.trans h2)
-    simp only [seCtTarget2]
-    push_cast at h3
-    linear_combination h3 / 2
+  have h0 : ∀ s, ∑ j, ((ctIns2 0).map fun m => seCtTwoU s j m k₁ k₂).sum =
+      ∑ j, seCtTwoU s j 0 k₁ k₂ := fun s => by simp [ctIns2]
+  revert s
+  refine Fin.forall_fin_two.2 ⟨fun hD => ?_, fun hD => ?_⟩
+  · have h1 := (ctTwoU_sum k₁ k₂ 0 0).trans (ctF2aV0_value hD)
+    rw [h0] at h1
+    change _ = (LinComb.eval _ 4 f2aV0pTarget + LinComb.eval _ 4 ctF2aV0Rem)
+    push_cast at h1
+    linear_combination h1 / 2
+  · have h1 := (ctTwoU_sum k₁ k₂ 1 0).trans (ctF2bV0_value hD)
+    rw [h0] at h1
+    change _ = (LinComb.eval _ 4 f2bV0pTarget + LinComb.eval _ 4 ctF2bV0Rem)
+    push_cast at h1
+    linear_combination h1 / 2
 
 /-- **The two-loop skeletons with one unit insertion.** -/
 theorem seCtTwoU_one (s : Fin 2) (hD : ∀ i, seCtDen2 s k₁ k₂ i ≠ 0) :
     48 * ∑ j, ∑ l, seCtTwoU s j (Pi.single l 1) k₁ k₂ = -seCtTarget2 s 1 k₁ k₂ := by
-  have h := ctTwoU_sum k₁ k₂ s 1
-  have h0 : ∀ j, ((ctIns2 1).map fun m => seCtTwoU s j m k₁ k₂).sum =
-      ∑ l, seCtTwoU s j (Pi.single l 1) k₁ k₂ := fun j => by
+  have h0 : ∀ s, ∑ j, ((ctIns2 1).map fun m => seCtTwoU s j m k₁ k₂).sum =
+      ∑ j, ∑ l, seCtTwoU s j (Pi.single l 1) k₁ k₂ := fun s => by
+    refine Finset.sum_congr rfl fun j _ => ?_
     simp only [ctIns2, one_ne_zero, ite_false, List.map_map, Function.comp_def]
     exact (Fin.sum_univ_def _).symm
-  simp only [h0] at h
-  fin_cases s
-  · have h1 := ctItems_sound ctKinA_ok k₁ k₂ _ (ctUse2 hD) _ _ ctF2aV1_pre ctF2aV1_checks
-    have h2 := ctFinal_sound _ _ _ (ctEmbF2a_eq k₁ k₂) _ _ _ _ ctF2aV1_final
-    have h3 := h.trans (h1.trans h2)
-    simp only [seCtTarget2]
-    push_cast at h3
-    linear_combination h3 / 2
-  · have h1 := ctItems_sound ctKinH_ok k₁ k₂ _ (ctUse2 hD) _ _ ctF2bV1_pre ctF2bV1_checks
-    have h2 := ctFinal_sound _ _ _ (ctEmbF2b_eq k₁ k₂) _ _ _ _ ctF2bV1_final
-    have h3 := h.trans (h1.trans h2)
-    simp only [seCtTarget2]
-    push_cast at h3
-    linear_combination h3 / 2
+  revert s
+  refine Fin.forall_fin_two.2 ⟨fun hD => ?_, fun hD => ?_⟩
+  · have h1 := (ctTwoU_sum k₁ k₂ 0 1).trans (ctF2aV1_value hD)
+    rw [h0] at h1
+    change _ = -(LinComb.eval _ 4 f2aV1pTarget + LinComb.eval _ 4 ctF2aV1Rem)
+    push_cast at h1
+    linear_combination h1 / 2
+  · have h1 := (ctTwoU_sum k₁ k₂ 1 1).trans (ctF2bV1_value hD)
+    rw [h0] at h1
+    change _ = -(LinComb.eval _ 4 f2bV1pTarget + LinComb.eval _ 4 ctF2bV1Rem)
+    push_cast at h1
+    linear_combination h1 / 2
 
 /-- **The one-loop vertex without insertion.** -/
 theorem seCtOneU_zero (hD : ∀ i, seCtDen1 k i ≠ 0) :
