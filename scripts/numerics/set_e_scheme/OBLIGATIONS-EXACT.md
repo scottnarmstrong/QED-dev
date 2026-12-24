@@ -1,6 +1,6 @@
 # O2 to O6 and O12 of `H3-v4.md`: from "modulo a prime" to exact
 
-Packet `scheme`, 2026-12-24, second version: repairs after the laptop session's review (`docs/campaign/SETE-OBLIGATIONS-REVIEW.md` on `hd6-local`); the last section lists them. Paper and scripts, no Lean. Programs and outputs: folder `pub-obl/` (`obl/`, `f3h/`, `out/`), run with `run.sh`.
+Packet `scheme`, 2026-12-24, second version: repairs after the laptop session's review (`docs/campaign/SETE-OBLIGATIONS-REVIEW.md` on `hd6-local`); the last section lists them. Paper and scripts, no Lean. Programs and outputs: folder `obl-programs/` (`obl/`, `f3h/`, `out/`), run with `run.sh`.
 **Exact** means: identity of polynomials in ℤ[means, covariances, d], all coefficients compared, d a variable, no prime and no evaluation point. Input: the Lean tables (target + completion) and my own two-loop traces.
 N is the numerator lifted to the powers of the Lean density. On a soft face X the photons of X have weight −2 and the electron lines whose open photons all lie in X have weight −1. Soft means count 1, soft covariances 2. Hard variables: u = 1/(2V), x, ….
 
@@ -80,7 +80,7 @@ These are the letters of the forest lists and no others. The table covers these 
 |---|---|---|
 | 1 | D letter of f3h exact with symbolic d, by formula (1) | laptop, finding 1 |
 | 2 | K1 of f3h for BD and ABD, on-shell and sharp parts | laptop, finding 2 |
-| 3 | programs and outputs published in `pub-obl/` | laptop, finding 3 |
+| 3 | programs and outputs published in `obl-programs/` | laptop, finding 3 |
 | 4 | O3: "order ≥" | laptop, finding 4 |
 | 5 | C letters: the laptop session's exact proof; Lemma B in `PROOF-SOFT-v6.md` | laptop |
 | 6 | O2: the pair of factors is fixed by the definition | laptop |
