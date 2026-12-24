@@ -29,6 +29,7 @@ the lines `2, 5` frozen at one (`jsFr`), and integrates it against any integrabl
 public section
 
 open MeasureTheory Set Function Filter Topology
+open QED.Algebra.IBPCert (Poly)
 open scoped ENNReal
 
 namespace QED.ThreeLoopE.SetEF3j
@@ -114,10 +115,52 @@ theorem jdMaj_zero_le_sep (m : JMon) {φ : ℝ} (hφ : 0 ≤ φ) (lx ly : Bool) 
 
 /-! ### Integration against a function of the contracted block -/
 
-/-- The exponent condition for the reduced graph: that of `jdCk` without a gate in `s`. The
-exponents of the block `{2, 5}` should be `i = 0`, `a = 1`, `a' = 0`. -/
+/-- The exponent condition for the reduced graph with gate power `φ / 3`, in the form that reduces
+fast in the kernel. The arguments are the triples of the exponents; `ti` says whether the parameter
+`t` is integrated. The exponents of the block `{2, 5}` do not enter. -/
+@[expose] def jsCk (j k b b' c n : ℤ) (ti ly : Bool) (φ : ℤ) : Bool :=
+  jpPos (Int.sub (Int.sub 6 j) φ) && jpPos (Int.add (Int.sub 6 k) φ) &&
+  jpPos (Int.sub (Int.add (Int.sub c 3) (Int.add k k)) φ) &&
+  (bif ly then jpPos (Int.add (Int.add (Int.sub b 3) (Int.add j j)) φ) else
+    jpPos (Int.sub (Int.add b' 3) φ) && jpPos (Int.add j 10)) &&
+  (!ti || jpPos (Int.sub (Int.add n 3) φ))
+
+/-- The exponent condition for the reduced graph. -/
 @[expose] def jsOk (ti : Bool) (m : JMon) : Bool :=
-  [true, false].all fun ly => (List.range 10).any fun φ => jdCk m false ti true ly 0 φ
+  [true, false].all fun ly => jpGate.any fun φ =>
+    jsCk (Int.mul 3 m.j) (Int.mul 3 m.k) (Int.mul 3 m.b) (Int.mul 3 m.b') (Int.mul 3 m.c)
+      (Int.mul 3 (.ofNat m.n)) ti ly (.ofNat φ)
+
+/-- The condition as inequalities between real numbers. -/
+private def CkR (m : JMon) (ti ly : Bool) (φ : ℕ) : Prop :=
+  (3 * m.j + φ + 1 : ℝ) ≤ 6 ∧ (3 * m.k - φ + 1 : ℝ) ≤ 6 ∧
+    (1 : ℝ) ≤ 3 * m.c - 3 + 6 * m.k - φ ∧
+    (if ly then (1 : ℝ) ≤ 3 * m.b - 3 + 6 * m.j + φ else
+      (1 : ℝ) ≤ 3 * m.b' + 3 - φ ∧ (-3 : ℝ) ≤ m.j) ∧
+    (ti = true → (φ : ℝ) + 1 ≤ 3 + 3 * m.n)
+
+private theorem jsCk_real {m : JMon} {ti ly : Bool} {φ : ℕ}
+    (h : jsCk (Int.mul 3 m.j) (Int.mul 3 m.k) (Int.mul 3 m.b) (Int.mul 3 m.b') (Int.mul 3 m.c)
+      (Int.mul 3 (.ofNat m.n)) ti ly (.ofNat φ) = true) : CkR m ti ly φ := by
+  simp only [jsCk, Bool.and_eq_true, jpPos_iff, jp_sub_eq, Poly.int_add_eq, Poly.int_mul_eq,
+    Int.ofNat_eq_natCast] at h
+  obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := h
+  have r1 : 3 * m.j + φ + 1 ≤ 6 := by omega
+  have r2 : 3 * m.k - φ + 1 ≤ 6 := by omega
+  have r3 : 1 ≤ 3 * m.c - 3 + 6 * m.k - φ := by omega
+  refine ⟨by exact_mod_cast r1, by exact_mod_cast r2, by exact_mod_cast r3, ?_, fun e => ?_⟩
+  · cases ly
+    · simp only [Bool.cond_false, Bool.and_eq_true, jpPos_iff] at h4
+      have r4 : 1 ≤ 3 * m.b' + 3 - φ := by omega
+      have r5 : -3 ≤ m.j := by omega
+      simp only [Bool.false_eq_true, ite_false]
+      exact ⟨by exact_mod_cast r4, by exact_mod_cast r5⟩
+    · simp only [Bool.cond_true, jpPos_iff] at h4
+      have r4 : 1 ≤ 3 * m.b - 3 + 6 * m.j + φ := by omega
+      simp only [ite_true]; exact_mod_cast r4
+  · simp only [e, Bool.not_true, Bool.false_or, jpPos_iff] at h5
+    have r4 : (φ : ℤ) + 1 ≤ 3 + 3 * m.n := by omega
+    exact_mod_cast r4
 
 private theorem sel_lintegral {i : Bool} {e : ℝ} (h : i = true → -1 < e) :
     ∫⁻ x in Ioo (0 : ℝ) 1, ENNReal.ofReal (jdSel i x ^ e) < ∞ := by
@@ -132,10 +175,10 @@ theorem jsLow_integrable {f : ℝ → ℝ → ℝ} (hf : Measurable (uncurry f))
     {m : JMon} {ti : Bool} (h : jsOk ti m = true) :
     IntegrableOn (fun α => ∫ p in sepSquare,
       f (α 2) (α 5) * jdMaj m 0 (jdSel ti p.2) (jsFr α)) jdOrth := by
-  have ck (ly : Bool) : ∃ φ : ℕ, jdCk m false ti true ly 0 φ = true := by
+  have ck (ly : Bool) : ∃ φ : ℕ, CkR m ti ly φ := by
     simp only [jsOk, List.all_eq_true, List.any_eq_true] at h
     obtain ⟨φ, -, e⟩ := h ly (by cases ly <;> simp)
-    exact ⟨φ, e⟩
+    exact ⟨φ, jsCk_real e⟩
   choose φ hck using ck
   have bd (ly : Bool) := jdMaj_zero_le_sep m (φ := φ ly / 3) (by positivity) true ly
   choose C hC hb using bd
@@ -192,25 +235,16 @@ theorem jsLow_integrable {f : ℝ → ℝ → ℝ} (hf : Measurable (uncurry f))
     · intro x c i hi
       fin_cases hi <;> simp [jdW, jdB, jdDel, jV]
   have hI (ly : Bool) : I ly < ∞ := by
-    have h' := hck ly
-    simp only [jdCk, Bool.and_eq_true, decide_eq_true_eq] at h'
-    obtain ⟨⟨⟨⟨⟨⟨⟨-, h2⟩, h3⟩, h4⟩, -⟩, h6⟩, -⟩, -⟩ := h'
-    have r2 : (3 * m.j - (0 : ℕ) + φ ly + 1 : ℝ) ≤ 6 := by exact_mod_cast h2
-    have r3 : (3 * m.k - φ ly + 1 : ℝ) ≤ 6 := by exact_mod_cast h3
-    have r4 : (1 : ℝ) ≤ 3 * m.c - 3 + 6 * m.k - φ ly := by exact_mod_cast h4
+    obtain ⟨r2, r3, r4, r5, -⟩ := hck ly
     have r8 : (0 : ℝ) ≤ φ ly := Nat.cast_nonneg _
-    push_cast at r2
     refine ENNReal.mul_lt_top (ENNReal.mul_lt_top hi ?_)
       (jdI_jdBl_lt_top (by linarith) (by norm_num) (by linarith))
     cases ly
-    · simp only [Bool.false_eq_true, ite_false, Bool.and_eq_true, decide_eq_true_eq] at h6
-      have r5 : (1 : ℝ) ≤ 3 * m.b' + 3 - φ false := by exact_mod_cast h6.1.1
-      have r6 : (-3 : ℝ) ≤ m.j := by exact_mod_cast h6.1.2
+    · simp only [Bool.false_eq_true, ite_false] at r5
+      obtain ⟨r5, r6⟩ := r5
       simp only [g, jdEnd, Bool.false_eq_true, ite_false]
       exact jdI_jdBl_lt_top (by linarith) (by linarith) (by linarith)
-    · simp only [ite_true, decide_eq_true_eq] at h6
-      have r5 : (1 : ℝ) ≤ 3 * m.b - 3 + 6 * m.j - (0 : ℕ) + φ true := by exact_mod_cast h6
-      push_cast at r5
+    · simp only [ite_true] at r5
       simp only [g, jdEnd, ite_true]
       exact jdI_jdBl_lt_top (by linarith) (by linarith) (by linarith)
   have hsel : Measurable fun x : (Fin 6 → ℝ) × ℝ × ℝ => (jsFr x.1, (0 : ℝ), jdSel ti x.2.2) :=
@@ -263,11 +297,7 @@ theorem jsLow_integrable {f : ℝ → ℝ → ℝ} (hf : Measurable (uncurry f))
   have me : Measurable fun x : ℝ => ENNReal.ofReal (jdSel ti x ^ (m.n - φ ly / 3 : ℝ)) :=
     ((measurable_jdSel ti).pow_const _).ennreal_ofReal
   have h2 : ti = true → -1 < (m.n - φ ly / 3 : ℝ) := fun e => by
-    have h' := hck ly
-    simp only [jdCk, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true',
-      decide_eq_true_eq] at h'
-    have : (φ ly : ℤ) < 3 + 3 * m.n := h'.2.resolve_left (by simp [e])
-    have : (φ ly : ℝ) < 3 + 3 * m.n := by exact_mod_cast this
+    have := (hck ly).2.2.2.2 e
     linarith
   have e : ∫⁻ p in sepSquare, H ly p.2 = (∫⁻ x in Ioo (0 : ℝ) 1,
       ENNReal.ofReal (jdSel ti x ^ (m.n - φ ly / 3 : ℝ))) * (ENNReal.ofReal (c ly) * I ly) := by
@@ -285,7 +315,7 @@ theorem jsLow_integrable {f : ℝ → ℝ → ℝ} (hf : Measurable (uncurry f))
 
 /-- The integrated norm of the kernel of the reduced graph times a monomial. With `ti` false the
 parameter `t` is one. -/
-@[expose] noncomputable def jsP (d : ℂ) (m : JMon) (ti : Bool) (α : Fin 6 → ℝ) : ℝ :=
+@[expose] noncomputable def jsLowP (d : ℂ) (m : JMon) (ti : Bool) (α : Fin 6 → ℝ) : ℝ :=
   jdPre α * ∫ p in sepSquare, ‖jdK d m 0 (jdSel ti p.2) α‖
 
 private theorem low_cont {f : ℝ × ℝ → ℝ} (ti : Bool)
@@ -307,32 +337,32 @@ theorem jsLow_dom {f : ℝ → ℝ → ℝ} (hf : Measurable (uncurry f))
     (h0 : ∀ a b, 0 < a → 0 < b → 0 ≤ f a b) (hi : jdI (fun a b => ENNReal.ofReal (f a b)) < ∞)
     {m : JMon} {ti : Bool} (hm : jsOk ti m = true) :
     ∃ g : (Fin 6 → ℝ) → ℝ, IntegrableOn g jdOrth ∧ ∀ d : ℂ, ‖d - 4‖ ≤ 1 / 50 → ∀ α ∈ jdOrth,
-      f (α 2) (α 5) * jsP d m ti (jsFr α) ≤ g α := by
+      f (α 2) (α 5) * jsLowP d m ti (jsFr α) ≤ g α := by
   refine ⟨_, jsLow_integrable hf h0 hi hm, fun d hd α hα => ?_⟩
   have h := jsFr_pos (mem_jdOrth.1 hα)
   have f0 := h0 _ _ (mem_jdOrth.1 hα 2) (mem_jdOrth.1 hα 5)
   rw [integral_const_mul]
   refine mul_le_mul_of_nonneg_left ?_ f0
-  rw [jsP, ← integral_const_mul]
+  rw [jsLowP, ← integral_const_mul]
   refine setIntegral_mono_on ((low_cont (f := fun p => ‖jdK d m p.1 p.2 (jsFr α)‖) ti
       fun _ h1 h2 => (continuousAt_jdK d m h h1 h2).norm).const_mul _)
     (low_cont (f := fun p => jdMaj m p.1 p.2 (jsFr α)) ti fun _ h1 h2 =>
       continuousAt_jdMaj m h h1 h2) (measurableSet_Ioo.prod measurableSet_Ioo) fun p hp => ?_
   exact norm_jdK_le hd m h le_rfl (jdSel_pos hp.2.1).le
 
-theorem jsP_nonneg (d : ℂ) (m : JMon) (ti : Bool) (h : ∀ i, 0 < α i) : 0 ≤ jsP d m ti α :=
+theorem jsLowP_nonneg (d : ℂ) (m : JMon) (ti : Bool) (h : ∀ i, 0 < α i) : 0 ≤ jsLowP d m ti α :=
   mul_nonneg (jdPre_pos h).le (integral_nonneg fun _ => norm_nonneg _)
 
 /-! ### The difference in `t` at `s = 0` -/
 
 /-- The value at `(0, 1)`. -/
-theorem jdK_le_zero (d : ℂ) (m : JMon) : jdPre α * ‖jdK d m 0 1 α‖ = jsP d m false α := by
-  simp [jsP, jdSel, sepSquare, Measure.volume_eq_prod]
+theorem jdK_le_zero (d : ℂ) (m : JMon) : jdPre α * ‖jdK d m 0 1 α‖ = jsLowP d m false α := by
+  simp [jsLowP, jdSel, sepSquare, Measure.volume_eq_prod]
 
 /-- **The difference in `t` at `s = 0`.** -/
 theorem jdK_diff_t_zero (d : ℂ) (m : JMon) (hn : m.n = 0) (h : ∀ i, 0 < α i) :
     jdPre α * ‖jdK d m 0 1 α - jdK d m 0 0 α‖ ≤
-      ((jdDt d m).map fun q => ‖q.1‖ * jsP d q.2 true α).sum := by
+      ((jdDt d m).map fun q => ‖q.1‖ * jsLowP d q.2 true α).sum := by
   have hK (q : JMon) : ContinuousOn (fun t => jdK d q 0 t α) (Icc 0 1) := fun t ht =>
     ((continuousAt_jdK d q h (p := (0, t)) le_rfl ht.1).comp (f := fun t : ℝ => ((0 : ℝ), t))
       (by fun_prop)).continuousWithinAt
@@ -344,17 +374,17 @@ theorem jdK_diff_t_zero (d : ℂ) (m : JMon) (hn : m.n = 0) (h : ∀ i, 0 < α i
     | cons q L ih =>
       simp only [jdSum, List.map_cons, List.sum_cons] at ih ⊢
       exact (continuousOn_const.mul (hK q.2)).add ih
-  have hP (q : JMon) : jsP d q true α = jdPre α * ∫ t in Ioo (0 : ℝ) 1, ‖jdK d q 0 t α‖ := by
+  have hP (q : JMon) : jsLowP d q true α = jdPre α * ∫ t in Ioo (0 : ℝ) 1, ‖jdK d q 0 t α‖ := by
     have e := integral_prod_mul (μ := volume.restrict (Ioo (0 : ℝ) 1))
       (ν := volume.restrict (Ioo (0 : ℝ) 1)) (fun _ => (1 : ℝ)) fun t => ‖jdK d q 0 t α‖
     rw [Measure.prod_restrict, ← Measure.volume_eq_prod] at e
     simp only [one_mul] at e
-    rw [jsP, sepSquare]
+    rw [jsLowP, sepSquare]
     simp only [jdSel, ite_true]
     rw [e]; simp
   have hL : ∀ L : List (ℂ × JMon), IntegrableOn (fun t => ‖jdSum d L 0 t α‖) (Ioo 0 1) ∧
       jdPre α * ∫ t in Ioo (0 : ℝ) 1, ‖jdSum d L 0 t α‖ ≤
-        (L.map fun q => ‖q.1‖ * jsP d q.2 true α).sum := by
+        (L.map fun q => ‖q.1‖ * jsLowP d q.2 true α).sum := by
     intro L
     have hi (L : List (ℂ × JMon)) : IntegrableOn (fun t => ‖jdSum d L 0 t α‖) (Ioo 0 1) :=
       ((hS L).norm.integrableOn_compact isCompact_Icc).mono_set Ioo_subset_Icc_self
@@ -364,7 +394,7 @@ theorem jdK_diff_t_zero (d : ℂ) (m : JMon) (hn : m.n = 0) (h : ∀ i, 0 < α i
     | cons q L ih =>
       rw [List.map_cons, List.sum_cons]
       refine le_trans ?_ (add_le_add le_rfl ih)
-      have e : ‖q.1‖ * jsP d q.2 true α + jdPre α * ∫ t in Ioo (0 : ℝ) 1, ‖jdSum d L 0 t α‖ =
+      have e : ‖q.1‖ * jsLowP d q.2 true α + jdPre α * ∫ t in Ioo (0 : ℝ) 1, ‖jdSum d L 0 t α‖ =
           jdPre α * ∫ t in Ioo (0 : ℝ) 1, (‖q.1‖ * ‖jdK d q.2 0 t α‖ + ‖jdSum d L 0 t α‖) := by
         rw [integral_add ((hKi q.2).const_mul _) (hi L), integral_const_mul, hP]; ring
       rw [e]
