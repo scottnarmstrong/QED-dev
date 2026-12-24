@@ -11,8 +11,8 @@ public import QED.ThreeLoopE.SetEI1Pair3
 # The regrouped pair `i = 1`
 
 The terms `T(9,10;1) / β²` and `T(11,9;1) / α²` of `J₃` have the sum `T(11,10;1) / β²` plus a term
-without the pole `δ`. The `t` integral of the first part is a sum of words in `u` glued at up to four
-roots: the zero `u_d` of the leading coefficient of `δ`, `1`, `r_b` and, in the chart `p > q`, `r_a`.
+without the pole `δ`. The `t` integral of the first part is a sum of words in `u` glued at up to
+four roots: the zero `u_d` of the leading coefficient of `δ`, `1`, `r_b`, and `r_a` if `D < 0`.
 Notation as in `SetEI1Pair3`.
 -/
 
@@ -98,7 +98,8 @@ theorem p1_fib (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hD :
     (fun y hy hyZ => ?_) rfl (fun i hi h0 => ?_) (fun i hi h0 => ?_) rfl hu hZ hw
   · exact (Finset.mem_filter.1 hz).2
   · match i, hi with
-    | 1, _ | 3, _ | 4, _ => exact .inr (mZ (by simp only [p1Root, neg_neg]; positivity) (by simp [p1Root]))
+    | 1, _ | 3, _ | 4, _ =>
+      exact .inr (mZ (by simp only [p1Root, neg_neg]; positivity) (by simp [p1Root]))
     | 2, _ | 6, _ | _ + 7, _ => exact .inl (by simp only [p1Root]; positivity)
     | 5, _ =>
       rcases hD.lt_or_gt with h | h
@@ -137,5 +138,85 @@ theorem p1_fib (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hD :
     interval_cases i <;> sl_unfold [p1Tab, p1Rat, p3Lim] <;>
       refine ⟨by positivity, by norm_num, ?_⟩ <;>
       first | trivial | field_simp
+
+/-- The dilogarithm of `1 - c (t / a + 1) / (t / b + 1)` with `a = b c` as a sum of words. -/
+theorem dilog_shift {a b c t : ℝ} (hb : 0 < b) (hc : 0 < c) (hab : a = b * c) (ht : 0 < t) :
+    dilogI (1 - c * (t / a + 1) / (t / b + 1)) =
+      -mwordInf [1, c] + log c * mword [b] t + mword [b, a] t - mword [b, b] t := by
+  subst hab
+  rcases eq_or_ne c 1 with rfl | h
+  · simp [mwordInf_c11, div_self (by positivity : t / b + 1 ≠ 0), dilogI_zero]
+  have hX {t : ℝ} (ht : 0 ≤ t) :
+      1 - c * (t / (b * c) + 1) / (t / b + 1) = (1 - c) * (t / b + 1)⁻¹ := by
+    field_simp; ring
+  have hd {t : ℝ} (ht : 0 ≤ t) : HasDerivAt (fun t => (1 - c) * (t / b + 1)⁻¹)
+      ((1 - c) * (t / b + 1)⁻¹ * (-1 * (t + b)⁻¹)) t :=
+    (((lk_lin hb ht).inv (by positivity)).const_mul _).congr_deriv (by field_simp)
+  have key := dilog_words (X := fun t => (1 - c) * (t / b + 1)⁻¹) (l := log c)
+    (v := dilogI (1 - c)) [(-1, b)] [(1, b * c), (-1, b)] (by simp [hb.le])
+    (by simp [hb.le, (mul_pos hb hc).le]) (fun t ht => (hd ht.le).congr_deriv (by simp))
+    (fun t ht => ⟨mul_ne_zero (sub_ne_zero.2 h.symm) (by positivity), fun h1 => by
+      have := hX ht.le; have : 0 < c * (t / (b * c) + 1) / (t / b + 1) := by positivity
+      linarith⟩)
+    (fun t ht => by
+      rw [← hX ht.le, sub_sub_cancel, log_div (by positivity) (by positivity), log_mul hc.ne'
+        (by positivity), lk_log (by positivity) ht, lk_log hb ht]; simp; ring)
+    (by simpa [Function.comp_def] using mwordReg_of_hasDerivAt ((i1J3_hasDerivAt_dilogI
+      (x := (1 - c) * (0 / b + 1)⁻¹) (by simpa using hc.ne')).comp 0 (hd le_rfl))) ht
+  rw [hX ht.le, key, dilog_inf hc]; simp; ring
+
+/-- The term as a sum of words in `t`. -/
+theorem p1_words (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k) (hu : 0 < u) {t : ℝ}
+    (ht : 0 < t) : i1J3T (i1UChart (h / (D + k)) ((h + D) / k) t u) 11 10 1 = (p1Words.map fun w =>
+      p1Coef h D k w * mword (w.map fun i => (p1Rat h D k i).val u) t).sum := by
+  have hQ := lkQ_pos hh hH hG
+  let y := i1UChart (h / (D + k)) ((h + D) / k) (u := u)
+  set c := fun i => (p1Rat h D k i).val u with hc
+  have c0 : c 0 = 0 := by sl_unfold [hc, p1Rat]
+  have c1 : c 1 = 1 := by sl_unfold [hc, p1Rat]
+  have c2 : c 2 = (h + (D + k)) / h := by sl_unfold [hc, p1Rat]
+  have c3 : c 3 = lkQ h D k / (h * (h + (D + k))) := by sl_unfold [hc, p1Rat]
+  have c6 : c 6 = h / (h + u * (D + k)) := by sl_unfold [hc, p1Rat]
+  have c7 : c 7 = (h + (D + k)) / (h + u * (D + k)) := by sl_unfold [hc, p1Rat]
+  have p2 : 0 < c 2 := by rw [c2]; positivity
+  have p3 : 0 < c 3 := by rw [c3]; positivity
+  have p6 : 0 < c 6 := by rw [c6]; positivity
+  have p7 : 0 < c 7 := by rw [c7]; positivity
+  have a1 : (i1LastAffine (y t) 1).1 = (t + 1) * ((h + (D + k)) / k) := by
+    simp [y, i1LastAffine, i1UChart]; field_simp; ring
+  have r1 : i1J3Ratio (y t) 1 = (t + 1) * ((h + (D + k)) / k) := by
+    rw [i1J3Ratio, a1]; simp [y, i1LastAffine, i1UChart]
+  have r10 : i1J3Ratio (y t) 10 = (t + 1) *
+      (t * h * (h + (D + k)) + lkQ h D k) / (k * (h + (D + k) + t * h)) := by
+    simp [y, i1J3Ratio, i1LastAffine, i1UChart, lkQ]; field_simp; ring
+  have r11 : i1J3Ratio (y t) 11 = (t + 1) * (h + (D + k)) * (t * (h + u * (D + k)) + h) /
+      (k * (t * (h + u * (D + k)) + (h + (D + k)))) := by
+    simp [y, i1J3Ratio, i1LastAffine, i1UChart]; field_simp; ring
+  have q1 : i1J3Ratio (y t) 11 / i1J3Ratio (y t) 1 =
+      h / (h + (D + k)) * (t / c 6 + 1) / (t / c 7 + 1) := by
+    rw [r11, r1, c6, c7]; field_simp
+  have q2 : i1J3Ratio (y t) 10 / i1J3Ratio (y t) 1 =
+      lkQ h D k / (h + (D + k)) ^ 2 * (t / c 3 + 1) / (t / c 2 + 1) := by
+    rw [r10, r1, c2, c3]; field_simp; ring
+  have q3 : i1J3Ratio (y t) 10 / i1J3Ratio (y t) 11 = (i1J3Ratio (y t) 10 / i1J3Ratio (y t) 1) /
+      (i1J3Ratio (y t) 11 / i1J3Ratio (y t) 1) := by
+    rw [div_div_div_cancel_right₀]; rw [r1]; positivity
+  have m (x : ℝ) (hx : 0 < x) := mword_mul [1] [x] (by simp) (by simp [hx.le]) ht
+  have m2 := m _ p2
+  have m3 := m _ p3
+  have m6 := m _ p6
+  have m7 := m _ p7
+  simp [HPL.shuffle, HPL.shuffleAux] at m2 m3 m6 m7
+  change log (i1LastAffine (y t) 1).1 * log (i1J3Ratio (y t) 10 / i1J3Ratio (y t) 11) +
+    dilogI (1 - i1J3Ratio (y t) 11 / i1J3Ratio (y t) 1) -
+      dilogI (1 - i1J3Ratio (y t) 10 / i1J3Ratio (y t) 1) = _
+  rw [q3, q1, q2, dilog_shift p7 (by positivity) (by rw [c6, c7]; field_simp) ht,
+    dilog_shift p2 (by positivity) (by rw [c2, c3]; field_simp) ht, a1]
+  simp (disch := positivity) only [log_div, log_mul, log_pow]
+  rw [show t + 1 = t / 1 + 1 by simp, lk_log one_pos ht, lk_log p2 ht, lk_log p3 ht, lk_log p6 ht,
+    lk_log p7 ht]
+  simp [p1Words, p1Coef, c1]
+  simp (disch := positivity) only [log_div, log_mul, log_pow]
+  linear_combination m3 - m2 - m6 + m7
 
 end QED.ThreeLoopE
