@@ -205,4 +205,31 @@ theorem dilog_inf {c : ℝ} (hc : 0 < c) : dilogI (1 - c) = -mwordInf [1, c] := 
   · rw [mwordInf_c1, mwordInf_c11] at h3; linarith
   · rw [key ht]; simp; ring
 
+/-- The dilogarithm of `1 - (t / a + 1) / (t / b + 1)` as a sum of words. -/
+theorem dilog_ratio {a b t : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b) (ht : 0 < t) :
+    dilogI (1 - (t / a + 1) / (t / b + 1)) =
+      mword [0, b] t - mword [0, a] t + mword [b, a] t - mword [b, b] t := by
+  have hX {t : ℝ} (ht : 0 ≤ t) : 1 - (t / a + 1) / (t / b + 1) = (1 - b / a) * (t / (t + b)) := by
+    field_simp; ring
+  have hd {t : ℝ} (ht : 0 ≤ t) : HasDerivAt (fun t => 1 - (t / a + 1) / (t / b + 1))
+      (-((t / a + 1) * (t + a)⁻¹ * (t / b + 1) - (t / a + 1) * ((t / b + 1) * (t + b)⁻¹)) /
+        (t / b + 1) ^ 2) t :=
+    (((lk_lin ha ht).div (lk_lin hb ht) (by positivity)).const_sub 1).congr_deriv (by ring)
+  have := dilog_words (X := fun t => 1 - (t / a + 1) / (t / b + 1)) (l := 0) (v := 0)
+    [(1, 0), (-1, b)] [(1, a), (-1, b)] (by simp [hb.le]) (by simp [ha.le, hb.le])
+    (fun t ht => (hd ht.le).congr_deriv (by simp; field_simp; ring))
+    (fun t ht => ⟨?_, fun h => by
+      have : 0 < (t / a + 1) / (t / b + 1) := by positivity
+      linarith⟩)
+    (fun t ht => by
+      rw [sub_sub_cancel, log_div (by positivity) (by positivity), lk_log ha ht, lk_log hb ht]
+      simp; ring)
+    (by simpa [Function.comp_def, dilogI_zero] using mwordReg_of_hasDerivAt (
+          (i1J3_hasDerivAt_dilogI (x := 1 - (0 / a + 1) / (0 / b + 1)) (by simp)).comp 0
+            (hd le_rfl))) ht
+  · rw [this]; simp; ring
+  · rw [hX ht.le]
+    exact mul_ne_zero (sub_ne_zero.2 fun h => hab ((eq_div_iff ha.ne').1 h |>.symm ▸ by simp))
+      (by positivity)
+
 end QED.ThreeLoopE
