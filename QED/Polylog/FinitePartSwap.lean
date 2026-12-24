@@ -237,11 +237,11 @@ theorem SwapDecomp.list_sum {β : Type*} (L : List β) {F : β → ℝ → ℝ �
     simpa only [List.map_cons, List.sum_cons] using
       (H q (by simp)).add (ih fun r hr => H r (by simp [hr]))
 
-/-- A pointwise bound that gives an integrable remainder. -/
-theorem SwapDecomp.remainder_of_le {R : ℝ → ℝ → ℝ} {η C : ℝ}
+/-- A pointwise bound that gives integrability on the quadrant. -/
+theorem integrable_prod_of_le {R : ℝ → ℝ → ℝ} {η C : ℝ}
     (hm : AEStronglyMeasurable (Function.uncurry R) (dlogMeasure.prod dlogMeasure)) (hη : 0 < η)
     (hR : ∀ x, 0 < x → ∀ y, 0 < y → |R x y| ≤ C * min x x⁻¹ ^ η * min y y⁻¹ ^ η) :
-    SwapDecomp m R 0 := by
+    Integrable (Function.uncurry R) (dlogMeasure.prod dlogMeasure) := by
   have h1 : Integrable (fun x : ℝ => min x x⁻¹ ^ η) dlogMeasure := by
     refine integrable_dlog_iff.2 ((integrable_exp_neg_mul_abs hη).congr (.of_forall fun s => ?_))
     beta_reduce
@@ -250,11 +250,18 @@ theorem SwapDecomp.remainder_of_le {R : ℝ → ℝ → ℝ} {η C : ℝ}
     rcases le_total 0 s with hs | hs
     · rw [abs_of_nonneg hs, min_eq_right (by linarith)]
     · rw [abs_of_nonpos hs, min_eq_left (by linarith), neg_neg]
-  refine .remainder (((h1.const_mul C).mul_prod h1).mono' hm ?_)
+  refine ((h1.const_mul C).mul_prod h1).mono' hm ?_
   have hp : ∀ᵐ z ∂dlogMeasure.prod dlogMeasure, 0 < z.1 ∧ 0 < z.2 :=
     (Measure.quasiMeasurePreserving_fst.ae ae_dlog_pos).and
       (Measure.quasiMeasurePreserving_snd.ae ae_dlog_pos)
   filter_upwards [hp] with z hz
   exact hR z.1 hz.1 z.2 hz.2
+
+/-- A pointwise bound that gives an integrable remainder. -/
+theorem SwapDecomp.remainder_of_le {R : ℝ → ℝ → ℝ} {η C : ℝ}
+    (hm : AEStronglyMeasurable (Function.uncurry R) (dlogMeasure.prod dlogMeasure)) (hη : 0 < η)
+    (hR : ∀ x, 0 < x → ∀ y, 0 < y → |R x y| ≤ C * min x x⁻¹ ^ η * min y y⁻¹ ^ η) :
+    SwapDecomp m R 0 :=
+  .remainder (integrable_prod_of_le hm hη hR)
 
 end QED.Polylog

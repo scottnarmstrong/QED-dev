@@ -132,7 +132,8 @@ theorem corner_snd_inner (hG : ∀ n : ℕ, Integrable fun u => u ^ n * (H u - l
   have hc : Continuous fun t : ℝ => t ^ k * (P - Q).eval (s - t) :=
     (continuous_pow k).mul ((P - Q).continuous.comp (continuous_sub_left s))
   have h2 : Integrable ((Ioo s 0).indicator fun t : ℝ => t ^ k * (P - Q).eval (s - t)) :=
-    (integrable_indicator_iff measurableSet_Ioo).2 (hc.integrableOn_Icc.mono_set Ioo_subset_Icc_self)
+    (integrable_indicator_iff measurableSet_Ioo).2
+      (hc.integrableOn_Icc.mono_set Ioo_subset_Icc_self)
   have e : (fun t => (if t < 0 then t ^ k * H (s - t) else 0) -
       logTailR (X ^ k * Q.comp (C s - X)) 0 t) = fun t =>
       (Iio 0).indicator (fun t => t ^ k * (H (s - t) - logTailR P Q (s - t))) t +
