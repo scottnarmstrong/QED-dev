@@ -55,7 +55,8 @@ noncomputable def oneSelfE (Q : Params) (n : ℕ) (t : ℂ) (w : Fin 1 → Fin 4
 
 /-- The entries of the numerator. -/
 noncomputable def oneSelfP (Q : Params) (n : ℕ)
-    (X : Matrix (Fin 4) (Fin 4) ℂ → Matrix (Fin 4) (Fin 4) ℂ) (α β : Fin 4) (t : ℂ) (w : Fin 1 → Fin 4 → ℂ) : ℂ :=
+    (X : Matrix (Fin 4) (Fin 4) ℂ → Matrix (Fin 4) (Fin 4) ℂ) (α β : Fin 4) (t : ℂ)
+    (w : Fin 1 → Fin 4 → ℂ) : ℂ :=
   kappaSE Q.e * seChain (X (oneSelfE Q n t w)) (pvPhotonNum Q.mγ Q.Λ) α β
 
 /-- The degrees of the numerator. -/
@@ -473,7 +474,8 @@ theorem contourValue_selfOne_ct {Q : Params} {σ : ℝ} (hσ : Shift Q σ) :
           module
         rw [e1, h3]
         module
-      rw [e, pow_two U, inv_pow, smul_add, smul_add, smul_smul, smul_smul, smul_smul, smul_smul, add_comm]
+      rw [e, pow_two U, inv_pow, smul_add, smul_add, smul_smul, smul_smul, smul_smul,
+        smul_smul, add_comm]
       congr 2 <;> field_simp <;> ring)
     (fun ε hε α β => by
       refine contractionValue₂_of_one_chord _ f_isChord_iff (fMom (restMomentum Q.m))
