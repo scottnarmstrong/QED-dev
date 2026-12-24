@@ -1,0 +1,60 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.ThreeLoopE.SetEI1BDensGt
+public import QED.ThreeLoopE.SetEI1BH10Join
+public import QED.ThreeLoopE.SetEI1BInfLtCVal
+public import QED.ThreeLoopE.SetEI1BLt
+public import QED.ThreeLoopE.SetEI1FinB
+public import QED.ThreeLoopE.SetEI1H8Inst
+public import QED.ThreeLoopE.SetEI1Pieces
+import QED.ThreeLoopE.SetEI1H11
+
+/-!
+# The first set (e) master from its open statements
+
+`I1Open` collects the statements about side B that are not proved yet, for the fixed tables
+`i1TabWB1`, `i1TabWB2`, `i1BTabWB3gt`, `i1BTabWB3lt`. `i1PInt_zero_of_open` is **conditional** on
+them. The pieces `I1H1` to `I1H6`, `I1H11`, the half `lt` of `I1H9` and, up to two corner limits,
+the half `lt` of `I1H10` are put in.
+-/
+
+public section
+
+open QED.Polylog
+
+namespace QED.ThreeLoopE
+
+/-- The open statements about side B of the first set (e) master. -/
+structure I1Open : Prop where
+  /-- The `t` step. -/
+  h7 : I1H7 i1TabWB1
+  /-- The `u` step: the second integral of the table in the chart `gt`. -/
+  h8_secondGt : H8.SecondGt
+  /-- The `u` step: the second integral of the table in the chart `lt`. -/
+  h8_secondLt : H8.SecondLt
+  /-- The `u` step: the value in the chart `gt`. -/
+  h8_valueGt : H8.ValueGt
+  /-- The `u` step: the value in the chart `lt`. -/
+  h8_valueLt : H8.ValueLt
+  /-- The `s` step in the chart `gt`. -/
+  h9_gt : ∀ᵐ g ∂dlogMeasure, HasFP (fun s => i1fKGt i1TabWB2 s g) (i1BTabWB3gt g)
+  /-- The change of the cut on `q < p`. -/
+  h10_gt : I1BH10Gt
+  /-- The change of the cut on `p < q`: the corner at the origin. -/
+  h10_limH : I1BLtLimH
+  /-- The change of the cut on `p < q`: the corner at infinity. -/
+  h10_limPhi : I1BLtLimPhi
+
+/-- **The first set (e) master, conditionally on the open statements about side B.** -/
+theorem i1PInt_zero_of_open (h : I1Open) : i1PInt 0 = setELaurentI1 0 :=
+  i1PInt_zero_of_open_pieces h.h7
+    (i1H8_of h.h8_secondGt h.h8_secondLt h.h8_valueGt h.h8_valueLt)
+    ⟨h.h9_gt, ae_dlog_pos.mono fun _ hg => i1B_lt hg⟩
+    (i1BH10_of_halves h.h10_gt (i1BH10Lt_of_corners h.h10_limH h.h10_limPhi)) i1H11
+
+end QED.ThreeLoopE

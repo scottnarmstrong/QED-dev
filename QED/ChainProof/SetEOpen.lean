@@ -20,14 +20,11 @@ public import QED.ChainProof.SetELowJ2
 public import QED.ChainProof.SetELowOne
 public import QED.ChainProof.SetELowY2
 public import QED.ThreeLoopE.SetECtDensInt
-public import QED.ThreeLoopE.SetEI1Final
-public import QED.ThreeLoopE.SetEI1TabCorr
-public import QED.ThreeLoopE.SetEI1TabWB2
+public import QED.ThreeLoopE.SetEI1Open
 import QED.ChainProof.SetEFinal
 import QED.ThreeLoopE.SetECtDensCont
 import QED.ThreeLoopE.SetECtDensOneInt
 import QED.ThreeLoopE.SetECtDensVal
-import QED.ThreeLoopE.SetEI1Pieces
 
 /-!
 # Everything that is still open for (HE₆)
@@ -75,11 +72,10 @@ theorem letterIds_of_rel (hB : RelSharpB) (hG : RelSharpG) (mA : RelMassA) (mB :
 
 /-- **(HE₆), conditional on the statements that are still open.** -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_open
-    {WB1 : ℝ → ℝ → ℝ → ℝ} {WB3gt WB3lt : ℝ → ℝ} {bGt bLt : ℝ} (P₀ : Params)
+    (P₀ : Params)
     (hB : RelSharpB) (hG : RelSharpG) (mA : RelMassA) (mB : RelMassB)
     (sA : RelSoftA) (sB : RelSoftB) (kB : RelHardB) (kIA : RelHardIA) (kIB : RelHardIB)
-    (i7 : I1H7 WB1) (i8 : I1H8 WB1 i1TabWB2) (i9 : I1H9 i1TabWB2 WB3gt WB3lt)
-    (i10 : I1H10 i1TabWB2 i1TabCorr) (i11 : I1H11 WB3gt WB3lt bGt bLt i1TabCorr)
+    (hI₁ : I1Open)
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
     ∃ RM : ℝ, ∀ M₁ M₂ c₁ c₂ : ℝ, P₀.m < M₁ → P₀.m < M₂ → RM < M₁ → RM < M₂ →
       1 + c₁ + c₂ = 0 → P₀.m ^ 2 + c₁ * M₁ ^ 2 + c₂ * M₂ ^ 2 = 0 →
@@ -128,6 +124,6 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_open
   exact isFormFactorPair_vertexSetE_pauli_limit_of_ct P₀ (isCtDensity_ctDens P₀ he)
     tendsto_ctDens_irrNearNeg (crossB_dom_of_sum crossSum_bg_dom
       (crossEq_of_letters (letterIds_of_rel hB hG mA mB sA sB kB kIA kIB)))
-    (i1PInt_zero_of_open_pieces i7 i8 i9 i10 i11) he hm η hη
+    (i1PInt_zero_of_open hI₁) he hm η hη
 
 end QED.ChainProof.SetECrossMaj
