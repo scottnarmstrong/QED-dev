@@ -35,6 +35,6 @@ theorem f3i_oneLetters :
       LetterEq (q := 4) (dataLetter (fun _ => 1 / 2) SetEF3i.R.data 5) valPA ∧
       LetterEq (q := 4) (dataLetter (fun _ => 1 / 2) SetEF3i.R.data 10) [] ∧
       LetterEq (q := 4) (dataLetter (fun _ => 1 / 2) SetEF3i.R.data 11) [] :=
-  ⟨letter_4, letter_5, letter_10, letter_11⟩
+  ⟨letter_PA, letter_PB, letter_PAC, letter_PBC⟩
 
 end QED.ChainProof.SetECrossMaj.F3i
