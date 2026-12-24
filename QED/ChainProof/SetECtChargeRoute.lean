@@ -284,7 +284,8 @@ theorem contourValue_chTwo {C : Contraction 1 1 κ} {O : OpenData C 2} {row : Li
         exact right_ne_zero_of_mul h2
     rwa [phTwo_loopN, phTwo_loopN] at h1
 
-/-- **One loop**, with the photon momentum `k` and the loop momentum `-k` along the electron line. -/
+/-- **One loop**, with the photon momentum `k` and the loop momentum `-k` along the electron
+line. -/
 theorem contourValue_chOne {C : Contraction 1 1 κ} {O : OpenData C 1} {row : Line C → Fin 1 → ℤ}
     {ext : Line C → Fin 2 → ℤ} {side : Fin n → Bool} (T : OneRoute O row ext side) (i₀ : Fin n)
     (hκ : κ (O.ord i₀.succ) ≠ .fermionCt) {Q : Params} {σ : ℝ} (hσ : Shift Q σ)
