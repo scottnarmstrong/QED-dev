@@ -6,16 +6,15 @@ Authors: Scott Armstrong
 module
 
 public import QED.ChainProof.SetELetterForm
-public import QED.ThreeLoopE.SetEF3jCLetter
-public import QED.ThreeLoopE.SetEF3jSharpDefs
+public import QED.ThreeLoopE.SetEF3jPCLetter
 import Mathlib.Tactic.FinCases
 
 /-!
-# The letter `C` of f3j
+# The letters `C` and `PC` of f3j
 
 The term of the forest `C` in `SetEF3j.jSharp`, with its sign. The value is `32 (d - 1) (d - 2)`
 times the eikonal factor `eikFix` of the photon `0` times the integral `a2bBare` of the bare term of
-`a₂` in the family f2b.
+`a₂` in the family f2b. The value of `PC` is zero.
 -/
 
 @[expose] public section
@@ -48,5 +47,12 @@ theorem letter_C : LetterEq (q := 3) (fun d α => -jsTerm .C d α)
   simp only [lsum, LVal.val, cx, a2bBare, List.map_cons, List.map_nil, List.sum_singleton,
     Complex.ofReal_re]
   ring
+
+/-- **The letter `PC` of f3j** vanishes. -/
+theorem letter_PC : LetterEq (q := 3) (fun d α => jsTerm .PC d α) [] := by
+  refine letterEq_of fun d h4 _ a ha => ?_
+  obtain ⟨i, e⟩ := LetPC.integral_letPC h4 (ha 0) (ha 1) (ha 2)
+  simp only [eInt, append_eq]
+  exact ⟨i, by rw [e]; simp [lsum]⟩
 
 end QED.ChainProof.SetECrossMaj.F3j

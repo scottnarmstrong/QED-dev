@@ -94,13 +94,18 @@ theorem eval_lift (P : CPoly) (x : Fin 2 → ℝ) : (lift P).eval (fun j => at' 
     x 0 ^ 2 * x 1 * P.eval fun j => at' d a b j x := by
   rw [lift, CPoly.eval_mulT]; simp [Mono.eval, at']
 
-theorem eval_dataP (hb : 0 < b) {x : Fin 2 → ℝ} (hx : x ∈ orth (Fin 2)) :
-    dataP.eval (fun j => at' d a b j x) = x 0 ^ 2 * x 1 *
+/-- A combination of labels in the variables of the rainbow block, with the powers `p ^ 2 q`. -/
+@[expose] def labsP (l : LinComb) : CPoly := lift <| CPoly.sum <| l.map fun t => match t.1 with
+  | [i, j, _, a, _, b] => lab t.2 i.toNat j.toNat a.toNat b.toNat
+  | _ => []
+
+theorem eval_labsP (hb : 0 < b) {x : Fin 2 → ℝ} (hx : x ∈ orth (Fin 2)) (l : LinComb) :
+    (labsP l).eval (fun j => at' d a b j x) = x 0 ^ 2 * x 1 *
       LinComb.eval (lv (uF b (x 1)) (vF a b (x 0) (x 1)) (xF b (x 1)) (yF a b (x 0) (x 1))) d
-        (jpK jpN) := by
-  rw [dataP, eval_lift, CPoly.eval_sum, List.map_map]
+        l := by
+  rw [labsP, eval_lift, CPoly.eval_sum, List.map_map]
   congr 1
-  induction jpK jpN with
+  induction l with
   | nil => rfl
   | cons t l ih =>
     rw [List.map_cons, List.sum_cons, ih, LinComb.eval_cons]
@@ -113,41 +118,51 @@ theorem eval_dataP (hb : 0 < b) {x : Fin 2 → ℝ} (hx : x ∈ orth (Fin 2)) :
       rw [CPoly.eval_nil, lv, mul_zero]
       exact h
 
+theorem eval_dataP (hb : 0 < b) {x : Fin 2 → ℝ} (hx : x ∈ orth (Fin 2)) :
+    dataP.eval (fun j => at' d a b j x) = x 0 ^ 2 * x 1 *
+      LinComb.eval (lv (uF b (x 1)) (vF a b (x 0) (x 1)) (xF b (x 1)) (yF a b (x 0) (x 1))) d
+        (jpK jpN) := eval_labsP hb hx _
+
 /-! ### The numerator of the soft term as a product -/
 
-/-- The labels of the inner factor have no `w` and no `z`, and no negative exponents. -/
-theorem shape : ((jpK jpN).all fun t => match t.1 with
+/-- The labels have no `w` and no `z`, and no negative exponents. -/
+@[expose] def Shape (l : LinComb) : Prop := (l.all fun t => match t.1 with
     | [i, j, k, a, c, b] => Int.ble' 0 i && Int.ble' 0 j && intIsZero k && Int.ble' 0 a &&
         intIsZero c && Int.ble' 0 b
-    | _ => false) = true := by decide +kernel
+    | _ => false) = true
 
-theorem jpJ_lab {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) {s t : List ℤ} (hs : s.length = 6)
-    (ht : t.length = 6) : jpJ 1 0 α (jpLab s t) = jpJ 1 0 α s * jpJ 1 0 α t := by
+/-- The labels of the inner factor have no `w` and no `z`, and no negative exponents. -/
+theorem shape : Shape (jpK jpN) := by unfold Shape; decide +kernel
+
+theorem jpJ_lab {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) {σ τ : ℝ} (hσ : 0 ≤ σ) (hτ : 0 ≤ τ)
+    {s t : List ℤ} (hs : s.length = 6) (ht : t.length = 6) :
+    jpJ σ τ α (jpLab s t) = jpJ σ τ α s * jpJ σ τ α t := by
   match s, hs, t, ht with
   | [i, j, k, a, c, b], _, [i', j', k', a', c', b'], _ =>
     have hV := (jdV_pos h).ne'
-    have hW := (jdW_pos (s := 1) h zero_le_one).ne'
-    have hB := (jdB_pos (s := 1) h zero_le_one).ne'
-    have hT := (jdT_pos (s := 1) (t := 0) h zero_le_one le_rfl).ne'
-    have hC := (jdC_pos (s := 1) (t := 0) h zero_le_one le_rfl).ne'
+    have hW := (jdW_pos h hσ).ne'
+    have hB := (jdB_pos h hσ).ne'
+    have hT := (jdT_pos h hσ hτ).ne'
+    have hC := (jdC_pos h hσ hτ).ne'
     have h5 := (h 5).ne'
     simp only [jpLab, jpJ, jdMon, Int.add_def, zpow_zero, mul_one]
     rw [zpow_add₀ (inv_ne_zero hV), zpow_add₀ (inv_ne_zero hW), zpow_add₀ (inv_ne_zero hT),
       zpow_add₀ (div_ne_zero h5 hV), zpow_add₀ (div_ne_zero hB hW), zpow_add₀ (div_ne_zero hC hT)]
     push_cast; ring
 
-theorem jpEv_mul {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) {m l : LinComb}
-    (hm : ∀ t ∈ m, t.1.length = 6) (hl : ∀ t ∈ l, t.1.length = 6) (d : ℂ) :
-    jpEv d 1 0 α (jpMul m l) = jpEv d 1 0 α m * jpEv d 1 0 α l := by
-  have h1 : ∀ t : List ℤ × Poly, t.1.length = 6 → LinComb.eval (jpJ 1 0 α) d (jpShift t l) =
-      Poly.eval d t.2 * jpJ 1 0 α t.1 * LinComb.eval (jpJ 1 0 α) d l := fun t ht => by
+/-- The value of a product of numerators, for all shifts `σ, τ ≥ 0`. -/
+theorem jpEv_mul' {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) {σ τ : ℝ} (hσ : 0 ≤ σ) (hτ : 0 ≤ τ)
+    {m l : LinComb} (hm : ∀ t ∈ m, t.1.length = 6) (hl : ∀ t ∈ l, t.1.length = 6) (d : ℂ) :
+    jpEv d σ τ α (jpMul m l) = jpEv d σ τ α m * jpEv d σ τ α l := by
+  have h1 : ∀ t : List ℤ × Poly, t.1.length = 6 → LinComb.eval (jpJ σ τ α) d (jpShift t l) =
+      Poly.eval d t.2 * jpJ σ τ α t.1 * LinComb.eval (jpJ σ τ α) d l := fun t ht => by
     unfold jpShift
     induction l with
     | nil => simp
     | cons s l ih =>
       rw [List.map_cons, LinComb.eval_cons, LinComb.eval_cons,
         ih fun t ht => hl t (List.mem_cons_of_mem _ ht),
-        jpJ_lab h ht (hl s List.mem_cons_self), Poly.eval_mul]
+        jpJ_lab h hσ hτ ht (hl s List.mem_cons_self), Poly.eval_mul]
       ring
   unfold jpEv jpMul
   rw [LinComb.eval_sumTree, List.map_map]
@@ -156,6 +171,11 @@ theorem jpEv_mul {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) {m l : LinComb}
   | cons t m ih =>
     rw [List.map_cons, List.sum_cons, ih fun t ht => hm t (List.mem_cons_of_mem _ ht),
       LinComb.eval_cons, Function.comp_apply, h1 t (hm t List.mem_cons_self), add_mul]
+
+theorem jpEv_mul {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) {m l : LinComb}
+    (hm : ∀ t ∈ m, t.1.length = 6) (hl : ∀ t ∈ l, t.1.length = 6) (d : ℂ) :
+    jpEv d 1 0 α (jpMul m l) = jpEv d 1 0 α m * jpEv d 1 0 α l :=
+  jpEv_mul' h zero_le_one le_rfl hm hl d
 
 /-- All parameters of f3j, from the photon and the electron parameters. -/
 @[expose] def par (a₀ a b : ℝ) (y : Fin 3 → ℝ) : Fin 6 → ℝ := ![a₀, a, b, y 0, y 1, y 2]
@@ -189,14 +209,12 @@ theorem blk_eq (hb : 0 < b) {y : Fin 3 → ℝ} (hy : y ∈ orth (Fin 3)) :
   change (b + y 2) * _ = _
   field_simp
 
-theorem jpEv_K (hb : 0 < b) {y : Fin 3 → ℝ} (hy : y ∈ orth (Fin 3)) :
-    jpEv d 1 0 (par a₀ a b y) (jpK jpN) = (LinComb.eval (lv (uF b (y 2)) (vF a b (y 1) (y 2))
-      (xF b (y 2)) (yF a b (y 1) (y 2))) d (jpK jpN) : ℝ) := by
+theorem jpEv_L (hb : 0 < b) {y : Fin 3 → ℝ} (hy : y ∈ orth (Fin 3)) {l : LinComb}
+    (hs : Shape l) : jpEv d 1 0 (par a₀ a b y) l = (LinComb.eval (lv (uF b (y 2))
+      (vF a b (y 1) (y 2)) (xF b (y 2)) (yF a b (y 1) (y 2))) d l : ℝ) := by
   obtain ⟨e1, e2, e3, e4, -⟩ := blk_eq (a := a) (a₀ := a₀) hb hy
-  have hs := shape
-  rw [List.all_eq_true] at hs
+  rw [Shape, List.all_eq_true] at hs
   unfold jpEv
-  generalize jpK jpN = l at hs ⊢
   induction l with
   | nil => simp
   | cons t l ih =>
@@ -218,6 +236,10 @@ theorem jpEv_K (hb : 0 < b) {y : Fin 3 → ℝ} (hy : y ∈ orth (Fin 3)) :
       simp only [jpJ, jdMon, zpow_zero, mul_one, lv, e1, e2, e3, e4, z i hi, z j hj, z m hm,
         z l' hl]
     · cases h
+
+theorem jpEv_K (hb : 0 < b) {y : Fin 3 → ℝ} (hy : y ∈ orth (Fin 3)) :
+    jpEv d 1 0 (par a₀ a b y) (jpK jpN) = (LinComb.eval (lv (uF b (y 2)) (vF a b (y 1) (y 2))
+      (xF b (y 2)) (yF a b (y 1) (y 2))) d (jpK jpN) : ℝ) := jpEv_L hb hy shape
 
 /-- The soft factor of the numerator, for a line with share `z` and `w = 1 / T`. -/
 theorem jpEv_E {α : Fin 6 → ℝ} : jpEv d 1 0 α jpE = (4 * (α 3 / (α 0 + α 3)) -
@@ -286,7 +308,7 @@ theorem jTerm_C (ha₀ : 0 < a₀) (ha : 0 < a) (hb : 0 < b) {y : Fin 3 → ℝ}
     field_simp
     ring
   have hl : ∀ t ∈ jpK jpN, t.1.length = 6 := fun t ht => by
-    have h := List.all_eq_true.1 shape t ht
+    have h := List.all_eq_true.1 (show Shape _ from shape) t ht
     split at h
     · rename_i e; rw [e]; rfl
     · cases h

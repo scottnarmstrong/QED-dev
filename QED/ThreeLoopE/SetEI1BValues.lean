@@ -15,15 +15,19 @@ public import QED.ThreeLoopE.SetEI1R1191
 public import QED.ThreeLoopE.SetEI1R1293
 public import QED.ThreeLoopE.SetEI1R1195
 public import QED.ThreeLoopE.SetEI1R1297
+public import QED.ThreeLoopE.SetEI1R8126
 public import QED.ThreeLoopE.SetEI1N82
 public import QED.ThreeLoopE.SetEI1N84
+public import QED.ThreeLoopE.SetEI1N86
 public import QED.ThreeLoopE.SetEI1N95
 public import QED.ThreeLoopE.SetEI1N122
+public import QED.ThreeLoopE.SetEI1N126
 public import QED.ThreeLoopE.SetEI1N127
 public import QED.ThreeLoopE.SetEI1N123
 public import QED.ThreeLoopE.SetEI1N134
 public import QED.ThreeLoopE.SetEI1N137
 public import QED.ThreeLoopE.SetEI1N135
+public import QED.ThreeLoopE.SetEI1N136
 public import QED.ThreeLoopE.SetEI1Row1
 
 /-!
@@ -133,6 +137,37 @@ noncomputable def i1BValN122 (h D k u : ℝ) : ℝ :=
   (([[], [0], [1], [6]].map fun w => n122Log1 u h D k w * ((n122Pole1 u h D k).map fun p => p.1 *
     n122V h D k u (p.2 :: w)).sum).sum + ([[], [4], [6]].map fun w => n122Log2 u h D k w *
     ((n122Pole2 u h D k).map fun p => p.1 * n122V h D k u (p.2 :: w)).sum).sum)
+
+/-- The value of the term `N(12;6)`, with the sign of `i1J3_terms`. The parameter `m` is the root of
+`k (D + k)`. -/
+noncomputable def i1BValN126 (h D k m u : ℝ) : ℝ :=
+  -(([[], [0], [1], [6]].map fun w => n126Log1 u h D k w * ((n126Pole1 u h D k).map fun p => p.1 *
+    n126V h D k m u (p.2 :: w)).sum).sum + ([[], [4], [6]].map fun w => n126Log2 u h D k w *
+    ((n126Pole2 u h D k).map fun p => p.1 * n126V h D k m u (p.2 :: w)).sum).sum)
+
+/-- The value of the term `N(8;6)`. The parameter `m` is the root of `k (D + k)`. -/
+noncomputable def i1BValN86 (h D k m u : ℝ) : ℝ :=
+  ([[], [0], [1], [5]].map fun w => n86Log1 u h D k w *
+    ((n86Pole1 u h D k).map fun p => p.1 * n86V h D k m u (p.2 :: w)).sum).sum +
+  ([[], [5]].map fun w => n86Log2 u h D k w *
+    ((n86Pole2 u h D k).map fun p => p.1 * n86V h D k m u (p.2 :: w)).sum).sum
+
+/-- The value of the term `N(13;6)`, with the sign of `i1J3_terms`. The parameter `m` is the root of
+`k (D + k)`. -/
+noncomputable def i1BValN136 (h D k m u : ℝ) : ℝ :=
+  -(([[], [0], [1], [5]].map fun w => n136Log1 u h D k w *
+      ((n136Pole1 u h D k).map fun p => p.1 * n136V h D k m u (p.2 :: w)).sum).sum +
+    ([[4], [5]].map fun w => n136Log2 w *
+      ((n136Pole2 u h D k).map fun p => p.1 * n136V h D k m u (p.2 :: w)).sum).sum)
+
+/-- The value of the term `T(8,12;6)` without the pole `δ`, with the sign of `i1J3_terms`. The
+parameter `m` is the root of `k (D + k)`. -/
+noncomputable def i1BValR8126 (h D k m u : ℝ) : ℝ :=
+  -(r8126Words.map fun w => r8126K u h D k w * (rPf u h D k 0 * r8126V h D k m u (0 :: w) +
+    rPf u h D k 1 * r8126V h D k m u (1 :: w) + rPf u h D k 2 * r8126V h D k m u (2 :: w) +
+    rPf u h D k 3 * if w = [] then (lkTb h D)⁻¹ else
+      (r8126V h D k m u w - r8126V h D k m u (2 :: w.tail)) /
+        (lkTb h D - (r8126Rat h D k (w.headD 0)).val u))).sum
 
 /-- The value of the term `N(12;7)`. -/
 noncomputable def i1BValN127 (h D k u : ℝ) : ℝ :=
