@@ -3,7 +3,7 @@
 schemeB, 2026-12-24. Paper only: no Lean, no commit. **hcross is open.** This file reduces it to the inputs of §6.
 It is self-contained as a deduction. The laptop session has read the deduction of version 5 and found that it holds; the changes since then are in §8.
 Marks: [P] proved on paper; [CA] exact computer algebra; [X] exact modulo a prime or at points; [N] numerical; [L] in Lean; [O] open.
-Notes cited by name: PS = `PROOF-SOFT-v6.md`; SOFT = `IPRIME-SOFT.md`; ROUTE and LOWER = `ROUTE.md`, `LOWER.md` of the scheme packet; MIRROR = `MIRROR.md`; INPUTS = `LAPTOP-TOTM-INPUTS.md`; A1, A5, AV = the audits `AUDIT.md`, `AUDIT-5A.md`, `AUDIT-V5.md` of the iprime packet; LLR = `LAPTOP-LOWER-REVIEW.md`; VU = `SETE-VALUE-UNIQUE.md` (laptop session: facet value = regional value).
+Notes cited by name: PS = `PROOF-SOFT-v6.md`; SOFT = `IPRIME-SOFT.md`; ROUTE and LOWER = `ROUTE.md`, `LOWER.md` of the scheme packet; MIRROR = `MIRROR.md`; INPUTS = `LAPTOP-TOTM-INPUTS.md`; A1, A5, AV = the audits `AUDIT.md`, `AUDIT-5A.md`, `AUDIT-V5.md` of the iprime packet; LLR = `LAPTOP-LOWER-REVIEW.md`; VU = `SETE-VALUE-UNIQUE.md` (laptop session: facet value = regional value); AU = `AUDIT-UNIQUE.md` (its independent reader, with the continuation in s and K).
 
 ## 0. Result
 
@@ -147,16 +147,29 @@ In words: the order of the U-power is never 0 on a ray of order ≤ 0. ∎
 *Proof.* On R_Q the weight ∏a_i^{tσ_{Q,i}} is at most 1 for t ≥ 0. So H(t) := ∫_{R_Q}ρ∏a_i^{tσ_{Q,i}} converges for Re t ≥ 0, is holomorphic for Re t > 0, and is continuous at 0. For large t it is the given sum. By the identity theorem it is the continuation of that sum. Let t → 0. For the last claim sum over Q. ∎
 (For complex d, where single terms may have poles at δ = 0, see A5 §3.)
 
-**Lemma 4 (line value = regional value) [P].** For each label of a bare one-, two- or three-loop family, the value defined by the facet relations with free exponents (the line-continued value) is DR of its density. Hence V_f = DR[b_f], given input 5.
-*Proof:* VU, Theorems 4 and 5 (laptop session; an independent reader is at work). What has to be added:
-1. *Labels with powers ≤ 0 on parent lines.* VU lifts every label to powers ≥ 1; the certificate targets use the label itself. Put J(s) = Z(s)/∏Γ(s_l). Integration by parts gives, as an identity of meromorphic functions,
+**Lemma 4 (line value = regional value) [P: VU, and AU §1].** Let n be a label of a bare one-, two- or three-loop family, with no positive power off the parent lines, and d real and irrational. Then the line value `jetVal n d` is DR of the Schwinger density of n, 1/∏Γ(ν_e) included, in Euclidean normalization. The family integral is (−1)^{Σn}·jetVal. Hence V_f = DR[b_f], given input 5.
 
-       Γ(s_b)⁻¹∫x_b^{s_b−1}f dx_b = −Γ(s_b+1)⁻¹∫x_b^{s_b}∂_bf dx_b.
+*Why VU alone is not enough.* VU continues in the exponents s at fixed K = d/2. The Lean line is ν = n + λw, d = d₀ + 2hλ with h ≥ 1, so K moves too.
 
-   Apply it 1 − ν_b times to each line with ν_b ≤ 0. The right side is a sum of lifted terms with integer exponents ≥ 1, to which VU applies. So J is holomorphic at the physical point and equals the lifted value there. Z alone has a pole.
-2. *The irreducible numerator.* A power −k of the ninth line is the polynomial factor obtained by applying (−∂)^k at x₉ = 0 to the Gaussian, before any parameter integral. It gives the same finite sum of terms in both descriptions. VU uses this ("the numerator is a polynomial in the denominators") without recomputing the lift.
-3. *Letters* need no comparison. No letter occurs in V_f, and DR of the letters is computed in step 1 by (D2). CT contains line values of one- and two-loop bare integrals only, so the lemma applies to them.
-4. The completion labels of input 5 are scaleless. Their line value is 0. ∎
+*Proof.* Let P = U + F have degree L_p = L + 1, let M(s, K) = ∫x^{s−1}P^{−K}, and for each facet r let l_r = r·s − g(r)K. Put
+
+    Ω = {Re l_r > 0 for all r},   J(s, K) = Γ(K)/(Γ(L_pK − |s|)∏Γ(s_i))·M(s, K).
+
+1. *Joint continuation.* Ω is convex, and M is holomorphic on it. For every K > 0 the slice of Ω at K is convex, and not empty by VU, Lemma 2. The facet relations continue M to all (s, K), with poles only on l_r = −k, k = 0, 1, 2, …. So the continuation at fixed K in VU is the restriction of the joint one.
+2. *J is holomorphic near (n, d/2) for every n ∈ ℤᴺ.* If all n_i ≥ 1: l_r is irrational when g(r) ≠ 0, and ≥ 1 when g(r) = 0, by VU, Lemma 1. Γ(K) is regular at K = d/2 + j, and 1/Γ is entire. If some n_i ≤ 0, integration by parts in x_i gives, with P = Σc_γx^γ and poch(z, m) = z(z+1)…(z+m−1),
+
+       J(s, K) = Σ_{γ_i≥1} c_γγ_i · poch(L_pK − |s|, L_p − |γ|) · (∏_l poch(s_l, γ_l)/s_i) · J(s+γ, K+1).
+
+   The factors are polynomials, because γ_i ≥ 1 and |γ| ≤ L_p. Each step raises n_i and lowers no entry. So finitely many steps lead to entries ≥ 1.
+3. *The line.* All l_r have slope ≥ 1 along the Lean line, so it lies in Ω for large Re λ, and the normalized integral is J there. By 2 its limit at λ = 0 is J(n, d/2), for every allowed direction.
+4. *Powers ≤ 0 on parent lines.* The l_r are homogeneous in (s, K). So for each T the set {Re l_r > T for all r} is not empty, and finitely many shifted terms converge there together. There J(s − ke_i, K) is the integral of x^{s−1}(−∂_i)^kP^{−K}, normalized with Γ(s_i) and with |s| − k in place of |s|. At s_i = ν_i this is the lifted density; for s_i → 0 only the terms without x_i remain. Both are the value of the same J.
+5. *The numerator, off the parent lines.* D_b^k in the momentum integral is (−∂_b)^k at x_b = 0 of U^{−K}e^{−F/U}, with U, F in all nine variables. Integrate over the common scale first: the factor between the two forms of the integral is Γ(K)/Γ(L_pK − Σn), which does not depend on x_b. In the derivatives F/U is bounded on the rays that matter, so 4 applies. Negative coefficients in x_b do no harm.
+6. *Constants.* In front of J(n⁺+α, K+j) one finds (−1)^j·poch(L_pd/2 − Σn, L_pj − |α| − |n⁻|)·∏poch(n_i⁺, α_i), where n⁻ are the orders of the derivatives. With (−1)^{|n⁻|} this is the definition of `jetVal`, term by term. The difference L_pj − |α| − |n⁻| is ≥ 0, since a derivative of P^{−K−j} has degree at most L_p − 1. So the truncated subtraction in Lean does no harm.
+7. *Regions.* By 4 and 5 the value is the sum of the lifted terms Z(s₀, d/2 + k) with all entries of s₀ ≥ 1. For each of these VU, Theorem 5, part 1 gives Z(s₀) = DR. The functional there is the one of this section: δ = tσ_Q, electrons first. ∎
+
+Letters need no comparison: none occurs in V_f, and step 1 below computes their DR with (D2). CT contains line values of bare one- and two-loop integrals only. The completion labels of input 5 are scaleless; their line value is 0.
+
+*Checks [N].* The formula of 6 against exact values: one loop, 432 labels (AU); two loops with a numerator that has negative coefficients, 375 labels at each of two irrational d, 135 of them not 0, to 57 digits (own program). The identity of 2 at 200 random points, to 58 digits.
 
 **Step 1: the split.** b_f = J_f + Σ(letters of f) pointwise. Fix t large.
 - By the renaming (D3), and then Prop. I(c), Lemma W1 and Theorem S at fixed photon parameters (as in §3, steps 2 and 3), the sum of all letters over f and Q becomes Σ_QΣ_k I_Q[p_k](tσ_Q). Here the p_k are the products of lower densities in the expansion of P(d)·(F_{2,3} − J₃), with (N) at d. The renaming moves Q together with σ_Q, so it is harmless in the sum over Q.
@@ -211,7 +224,7 @@ Used in: M = §3, D = §4, L = §5. "Read by" names a reader who is not the auth
 | 9 | Theorem S (Theorems 1, 2, nested terms, S₂); given 8 | M, D, L | [P] PS; read by the laptop session | labels exact | – |
 | 10 | Lemma W1 | M, D, L | [P] by the reader of A5; read by the scheme worker | two loops numerical | – |
 | 11 | Lemma W2 | D | [P] by the reader of A5; read by the scheme worker | two loops numerical, h = 0 only | h ≠ 0 not tested |
-| 12 | Lemma 2 for the bare families | D | [P] VU (laptop session), key lemma read by me in an earlier form; **independent reader at work** | fans exact, complete; cut fans by one program | the reader's report |
+| 12 | Lemma 2 for the bare families | D | [P] VU (laptop session); read by AU | fans and cut fans exact, complete, by two programs | – |
 | 13 | Lemma 2 for the factors: lower functions, insertions, soft labels, sharp constants | D, L | LOWER §5; read by the laptop session. Written argument of §4 for irrational d: new, **unread** | fans exact, complete | a reader for the written argument |
 | 14 | Lemma 3 and steps 1, 2 of §4 | D, L | version for complex d: [P] A5, read by the scheme worker. **Form printed here: new, unread** | – | a reader |
 | 15 | (FAM): J_f(d) dominated for real d near 4 | D | **a, c, d, j: [L]** (f by 23) | complete fans of all ten families, margin ≥ 1: mod p | **b (e), g, h, i** |
@@ -222,15 +235,15 @@ Used in: M = §3, D = §4, L = §5. "Read by" names a reader who is not the auth
 | 20 | (L3) | L | a₂: as 19, with repairs R1–R3 of that audit. The others: LOWER §5, read by the laptop session, four repairs made | values at d = 3.9, 4.1 numerical | – |
 | 21 | ring identity (R) | M, D | ROUTE; read in A5 | exact | – |
 | 22 | Lemma 1: electron integrals at fixed a > 0, 3 < d < 5, and the bounds that start the continuation of I_Q | D, L | [P] PS §8 Step 0, Prop. I(b), LOWER §5; named as missing in AV | two loops: exact margins | a proof in one place |
-| 23 | mirror identities f3e = f3b, f3f = f3d for bare densities, UV letters and soft letters | M, D | [P] MIRROR, new | traces mod p at random d; full letters at d = 4 exact at points; Lean numerator tables exact | a reader |
-| 24 | Lemma 4 (line value = regional value) | D | [P] VU (laptop session); **independent reader at work**. Additions 1–3 of §4: mine, **unread** | two loops: facet relations against a reduction, 10 digits [N] | the reader's report; no three-loop test |
+| 23 | mirror identities f3e = f3b, f3f = f3d for bare densities, UV letters and soft letters: MIRROR §1 | M, D | [P] MIRROR §§2–4 (scheme worker) | traces mod p at random d; full letters at d = 4 exact at points; Lean numerator tables exact | a second reader |
+| 24 | Lemma 4 (line value = regional value) | D | [P] VU (laptop session), read by AU; the continuation in (s, K) jointly and the constants of `jetVal`: AU §1, read by me | one and two loops against exact values [N] | no three-loop value tested; for the facet families `jetVal` is still to be set up in Lean |
 | 25 | the Lean densities are the J_f of `H3-v4.md`, with the constants of §2 | D (through 15) | by reading, in the audits of the definitions | evaluation at points for b, g, h, i, j (AV §1) | no Lean theorem says it |
 
 **Not inputs of hcross:** hdiag, the diagram meaning of F_{2,3}, hmodel, hasm, h1, CT = `setEBridgeCt`, (I′), Lemma R_η, any numerical value.
 
 **No circularity.** §§3–5 use neither (HE₆) nor hresM, hresD, hasm or a1SixSetE. The numerical test of Σ fin_f is not used.
 
-**The weakest points now:** 15 (five families, four proofs), 8 (evidence mod p), and the pieces without a finished second reading: 12, 13, 14, 23, 24.
+**The weakest points now:** 15 (five families, four proofs), 8 (evidence mod p), and the pieces without a finished second reading: 13, 14, 23.
 
 ## 7. For the Lean plan
 
@@ -261,7 +274,7 @@ It would replace Lemmas 2, 3 and 4 by one lemma about the facet relations that a
 | # | change | asked by |
 |---|---|---|
 | 1 | Filter: real ε with 4 − 2ε irrational, the same l in hDR, hcross, hasm; (D) stated for real irrational d and |d − 4| < ρ ≤ 1/7 | laptop session, coordinator |
-| 2 | dr with the line value; comparison of values is Lemma 4, cited from VU, with the labels of power ≤ 0, the numerator and the letters added | coordinator; laptop session |
+| 2 | dr with the line value; comparison of values is Lemma 4, from VU and AU | coordinator; laptop session |
 | 3 | (D1) is Lemma 2: VU for bare families, a written argument for the factors of letters. No common domain and no Farkas step is needed, because each region is regular by itself for irrational d | laptop session; LLR repair 1 |
 | 4 | (D4) is Lemma 3. The split is done at large t for the sum over the ten families; regularity of single letters is not used | LLR repair 2 |
 | 5 | (L3): symmetrize first | LLR repair 3 |
@@ -272,3 +285,5 @@ It would replace Lemmas 2, 3 and 4 by one lemma about the facet relations that a
 | 10 | Input table by proof, reader, kind of evidence, open part; mod-p evidence marked in row 8; f3a proved | coordinator; laptop session |
 | 11 | Input 5: the integer dimensions 11, 12, 13 were exact traces modulo a prime, not explicit matrices | LOWER §6 |
 | 12 | Lemma E as an appendix | coordinator |
+
+**Corrections after publication (same day).** Lemma 4: VU fixes K = d/2, but the Lean line moves d. The proof now continues in (s, K) jointly (AU §1); it also covers the labels with powers ≤ 0, the numerator and the constants of `jetVal`. Rows 12, 23, 24 updated. No other statement has changed.
