@@ -6,6 +6,15 @@ Authors: Scott Armstrong
 module
 
 public import QED.ChainProof.SetEThreeConst
+public import QED.ChainProof.SetEThreeLimAlloc
+import QED.ChainProof.SetEThreeContourValue
+import QED.ChainProof.SetEThreeCov
+import QED.ChainProof.SetEThreeDiffDiag
+import QED.ChainProof.SetEThreeLimAllocA
+import QED.ChainProof.SetEThreeLimAllocB
+import QED.ChainProof.SetEThreeLimAllocC
+import QED.ChainProof.SetEThreeLimAllocD
+import QED.ChainProof.SetEThreeLimMinor
 
 /-!
 # The contour part of the ten families
@@ -13,6 +22,8 @@ public import QED.ChainProof.SetEThreeConst
 `contourForm_of_parts`: `ContourForm P₀ f` from three statements about each of the five diagrams of
 the family: a differentiable `ε → 0` limit near the rest pair, its covariance, and its projection as
 a contour value. The same energies `β` serve for the five diagrams.
+
+`contourForm`: `ContourForm P₀ f` for all ten families, without hypotheses.
 -/
 
 @[expose] public section
@@ -20,6 +31,7 @@ a contour value. The same energies `β` serve for the five diagrams.
 open Complex Filter Topology Matrix
 open QED.WickModel (Params)
 open QED.TwoLoop.PauliZero (restMomentum)
+open QED.Integration.Feynman (simplexPoint_mem_stdSimplex)
 open QED.ChainProof.SetECtNumLink QED.ChainProof.SetEEnum QED.ChainProof.SetECtProj
 open QED.ChainProof.SetECtSmooth QED.ChainProof.SetEFixed
 open QED.ChainProof.SetCPauli (clsVal)
@@ -58,6 +70,28 @@ theorem contourForm_of_parts (P₀ : Params) (f : Fin 10)
   obtain ⟨β, hβ⟩ := exists_shiftThree (div_pos hmγ hm)
   exact ⟨β, hβ, PauliValue.exists_sum hm fun j => PauliValue.of_smooth
     (hS P Φ D hm hmγ hmΛ.le j) (hC P Φ D hm hmγ hmΛ.le j) (hV P Φ D hm hmγ hmΛ.le β hβ j)⟩
+
+/-- The allocation of the exponents, for all fifty diagrams. -/
+theorem limAlloc (f : Fin 10) : ∀ j, LimAlloc f j := by
+  fin_cases f
+  exacts [limAlloc_f3a, limAlloc_f3b, limAlloc_f3c, limAlloc_f3d, limAlloc_f3e, limAlloc_f3f,
+    limAlloc_f3g, limAlloc_f3h, limAlloc_f3i, limAlloc_f3j]
+
+/-- **The contour part of set (e)**, for all ten families: the `ε → 0` limits of the diagrams, their
+covariance, and their Pauli projection as a contour value. -/
+theorem contourForm (P₀ : Params) (f : Fin 10) : ContourForm P₀ f := by
+  refine contourForm_of_parts P₀ f (fun P Φ D hm hγ hΛ j => ?_) (fun P Φ D hm hγ hΛ j => ?_)
+    fun P Φ D hm hγ hΛ β hβ j A hA => ?_ <;> obtain ⟨k, b, cls, hr, hc⟩ := limAlloc f j
+  · have hp : Minkowski.dot (restMomentum (Φ.mass Φ.openLine)) (restMomentum (Φ.mass Φ.openLine)) =
+        -Φ.mass Φ.openLine ^ 2 := by simp [restMomentum, Minkowski.dot_eq, pow_two]
+    exact smoothVertex_seDiag f j b cls hr hc
+      (c := (min (Φ.mass Φ.openLine) P.mγ / 2) ^ 2) (by positivity) P Φ D 0 fun x hx hU =>
+        limV_ge f j (limMinor_sq_le f j) (by positivity)
+          (by linarith [min_le_left (Φ.mass Φ.openLine) P.mγ])
+          (by linarith [min_le_right (Φ.mass Φ.openLine) P.mγ]) hΛ hp hp (dot_rest_sub_rest _)
+          (simplexPoint_mem_stdSimplex hx).1 (simplexPoint_mem_stdSimplex hx).2 hU
+  · exact covFamily_seDiag P Φ D 0 hm hγ hΛ f j b cls hr hc (limMinor_sq_le f j)
+  · exact contourValue_seDiag P Φ D hm hΛ f j b cls hr hc hβ hA
 
 end QED.ChainProof.SetEThree
 
