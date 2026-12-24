@@ -8,6 +8,7 @@ module
 public import QED.ThreeLoopE.SetEI1BValues
 public import QED.ThreeLoopE.SetEI1Pair2
 public import QED.ThreeLoopE.SetEI1Pair5
+public import QED.ThreeLoopE.SetEI1Pair6
 public import QED.ThreeLoopE.SetEI1ChartFubini
 public import QED.ThreeLoopE.SetEI1TabWB1
 public import QED.ThreeLoopE.SetEI1H2
@@ -21,9 +22,9 @@ public import QED.ThreeLoopE.SetEI1Terms
 parameters `i1BTri p q`.
 
 * `i1J3GroupRest_eq_sum`: the density of side B is the sum of the 29 terms of `i1J3_terms`.
-* `i1H7_sum`: `I1H7` for `u p q` times the sum of the 29 values. The 28 proved terms are put in;
-  the open term `T(12,13;6)` is a hypothesis.
-* `i1H7_of_open`: `I1H7 i1TabWB1`. One more hypothesis is open, the identity of this sum with the
+* `i1H7_sum`: `I1H7` for `u p q` times the sum of the 29 values. The term `T(12,13;6)` is a
+  hypothesis, the others are put in.
+* `i1H7_of_open`: `I1H7 i1TabWB1`. One more hypothesis is the identity of this sum with the
   table.
 
 The whole density has a finite part in `t` by the fibre split (`h2_fibre_split`), so the principal
@@ -247,7 +248,7 @@ theorem I1H7Term.neg (h : I1H7Term F v) :
   · ring
   · ring
 
-/-! ### The 28 proved terms -/
+/-! ### The 29 terms -/
 
 theorem i1H7_d2 : I1H7Term (fun y => -i1BTD 10 12 2 y) i1BValG2 :=
   .of_point g2Z fun G hZ => by
@@ -350,10 +351,20 @@ theorem i1H7_r6 :
     exact r8126_value G.hh G.hH G.hG G.hk (Real.sqrt_pos.2 hp) (Real.sq_sqrt hp.le) G.hD G.hu hZ
       G.td_pos
 
+/-- The value of the term `T(12,13;6)`, with the sign of `i1J3_terms`. -/
+noncomputable def i1BValT6 (h D k u : ℝ) : ℝ := i1BValG6 h D k √(k * (D + k)) u
+
+theorem i1H7_d6 : I1H7Term (fun y => -i1BTD 12 13 6 y) i1BValT6 :=
+  .of_point (fun h D k => g6Z h D k √(k * (D + k))) fun G hZ => by
+    have hp := mul_pos G.hk G.hG
+    convert g6_value G.hh G.hH G.hG G.hk (Real.sqrt_pos.2 hp) (Real.sq_sqrt hp.le) G.hD G.hu hZ
+      using 2 with t
+    · simp only [i1BTD]; ring
+    · rfl
+
 /-! ### The assembly -/
 
-/-- The sum of the 29 values. The argument is the value of the term that is still open, with its
-sign. -/
+/-- The sum of the 29 values. The argument is the value of `T(12,13;6)`, with its sign. -/
 noncomputable def i1BVal29 (d6 : ℝ → ℝ → ℝ → ℝ → ℝ) (h D k u : ℝ) : ℝ :=
   i1BValG2 h D k u + i1BValG4 h D k u + d6 h D k u + i1BValP1 h D k u + i1BValP3 h D k u +
     i1BValG7 h D k u + i1BValG5 h D k u +
@@ -415,13 +426,18 @@ def I1H7Table (v : ℝ → ℝ → ℝ → ℝ → ℝ) : Prop :=
   ∀ᵐ x ∂i1fDlog2, ∀ᵐ u ∂dlogMeasure, u * x.1 * x.2 *
     v (i1BTri x.1 x.2).1 (i1BTri x.1 x.2).2.1 (i1BTri x.1 x.2).2.2 u = i1TabWB1 x.1 x.2 u
 
-/-- **`I1H7` for the table `i1TabWB1`**, from the open term and the identity of the sum of
-the values with the table. -/
+/-- **`I1H7` for the table `i1TabWB1`**, from the value of `T(12,13;6)` and the identity of the sum
+of the values with the table. -/
 theorem i1H7_of_open (hd6 : I1H7Term (fun y => -i1BTD 12 13 6 y) d6)
     (hT : I1H7Table (i1BVal29 d6)) : I1H7 i1TabWB1 := by
   filter_upwards [i1H7_sum hd6, hT] with x hx hTx
   filter_upwards [hx, hTx] with u hu hTu
   exact hTu ▸ hu
+
+/-- **`I1H7` for the table `i1TabWB1`**, conditional on the identity of the sum of the 29 values
+with the table. All 29 terms are put in. -/
+theorem i1H7_of_table (hT : I1H7Table (i1BVal29 i1BValT6)) : I1H7 i1TabWB1 :=
+  i1H7_of_open i1H7_d6 hT
 
 end QED.ThreeLoopE
 

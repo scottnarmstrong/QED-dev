@@ -15,8 +15,8 @@ import QED.ThreeLoopE.SetEI1H9
 
 `I1Open` collects the statements about side B that are not proved yet, for the fixed tables
 `i1TabWB1`, `i1TabWB2`, `i1BTabWB3gt`, `i1BTabWB3lt`. `i1PInt_zero_of_open` is **conditional** on
-them. The pieces `I1H1` to `I1H6` and `I1H9` to `I1H11` are put in. Of the 29
-terms of `I1H7` one is open.
+them. The pieces `I1H1` to `I1H6` and `I1H9` to `I1H11` are put in, and the 29
+terms of `I1H7`.
 -/
 
 public section
@@ -27,9 +27,8 @@ namespace QED.ThreeLoopE
 
 /-- The open statements about side B of the first set (e) master. -/
 structure I1Open : Prop where
-  /-- The `t` step: the value of the last term, `T(12,13;6)`, and the identity of the sum of the 29
-  values with the table. -/
-  h7 : ∃ d6, I1H7Term (fun y => -i1BTD 12 13 6 y) d6 ∧ I1H7Table (i1BVal29 d6)
+  /-- The `t` step: the identity of the sum of the 29 values with the table. -/
+  h7 : I1H7Table (i1BVal29 i1BValT6)
   /-- The `u` step: the second integral of the table in the chart `gt`. -/
   h8_secondGt : H8.SecondGt
   /-- The `u` step: the second integral of the table in the chart `lt`. -/
@@ -41,7 +40,7 @@ structure I1Open : Prop where
 
 /-- **The first set (e) master, conditionally on the open statements about side B.** -/
 theorem i1PInt_zero_of_open (h : I1Open) : i1PInt 0 = setELaurentI1 0 :=
-  i1PInt_zero_of_open_pieces (h.h7.elim fun _ h7 => i1H7_of_open h7.1 h7.2)
+  i1PInt_zero_of_open_pieces (i1H7_of_table h.h7)
     (i1H8_of h.h8_secondGt h.h8_secondLt h.h8_valueGt h.h8_valueLt)
     i1H9
 
