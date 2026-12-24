@@ -91,8 +91,10 @@ theorem i7Fib_rev_value {t : ℝ} (ht : t ≠ 0) (Λ : ℕ → ℝ) (Y : List �
 /-- The three integrated sums of the second step are the input of the third. -/
 theorem i7Fib_inA_value (K : ℕ → ℝ → ℝ) (s a : ℝ) :
     MwordTable.inputValue s (i7FibCA s) K i7FibInA a =
-      i7FibOutV₁.value s (i7FibLimV s a) (fun w => mwordInf (i7FibRV s a 1 :: w.map (i7FibRV s a))) +
-      i7FibOutV₂.value s (i7FibLimV s a) (fun w => mwordInf (i7FibRV s a 2 :: w.map (i7FibRV s a))) +
+      i7FibOutV₁.value s (i7FibLimV s a)
+        (fun w => mwordInf (i7FibRV s a 1 :: w.map (i7FibRV s a))) +
+      i7FibOutV₂.value s (i7FibLimV s a)
+        (fun w => mwordInf (i7FibRV s a 2 :: w.map (i7FibRV s a))) +
       i7FibOutV₃.value s (i7FibLimV s a)
         (fun w => mwordInf (i7FibRV s a 3 :: w.map (i7FibRV s a))) := by
   have hτ : ∀ k, i7FibCA s (i7FibTauA.getD k 1) a = i7FibRV s a k

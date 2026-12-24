@@ -40,6 +40,11 @@ macro "i7fib_quot" "[" d:ident "]" : tactic =>
                | ring1
                | exact congrArg₂ (· / ·) (by ring) (by ring)))
 
+/-- Compare two quotients through their numerators and denominators. -/
+macro "i7fib_quot₂" "[" c:ident "," d:ident "]" : tactic =>
+  `(tactic| (simp only [$c:ident, $d:ident]
+             try exact congrArg₂ (· / ·) (by ring) (by ring)))
+
 /-- Prove a relation between logarithms of positive limit letters. -/
 macro "i7fib_atom" "[" d:ident "]" : tactic =>
   `(tactic| (simp only [List.map_cons, List.map_nil, MwordSum.value_cons, MwordSum.value_nil,
