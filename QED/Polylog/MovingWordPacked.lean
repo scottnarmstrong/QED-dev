@@ -96,7 +96,8 @@ noncomputable def Sum.sub (E : Sum) : Tree → (Tree → Bool) → Bool :=
 
 /-- Row of the table; an index that does not occur belongs to the empty word. -/
 noncomputable def Table.get {R : Type} (W : Table) : ℕ → (ℕ → Diff → Sum → R) → R :=
-  Table.rec (motive := fun _ => ℕ → (ℕ → Diff → Sum → R) → R) (fun _ K => K 0 .nil (.cons 0 1 0 .nil))
+  Table.rec (motive := fun _ => ℕ → (ℕ → Diff → Sum → R) → R)
+    (fun _ K => K 0 .nil (.cons 0 1 0 .nil))
     (fun w d m _ _ il ir n K => cond (Nat.beq n 1) (K w d m)
       (mwpForce (Nat.div n 2) fun n' => cond (Nat.beq (Nat.mod n 2) 0) (il n' K) (ir n' K))) W
 
@@ -197,6 +198,17 @@ noncomputable def along (W : Table) (l : List ℕ) : Sum → (Sum → Bool) → 
 /-- One step of the check, without the derivatives themselves. -/
 noncomputable def checkTop (W : Table) (E m : Sum) (F : Target) : Bool :=
   E.build W 0 .nil .nil fun f t => cond (t.isSum m) (f.covered F) false
+
+/-! ### Control
+
+A moving word with derivative `0` and limit `-1` times an atom. An earlier version of `addLimit` lost
+the sign and accepted the limit `0`. -/
+
+example : check (.node 1 .nil (.cons 1 0 1 .nil) .leaf .leaf) 1 (.cons 16777216 1 0 .nil)
+    (.cons 1 0 1 .nil) .nil = true := by decide +kernel
+
+example : check (.node 1 .nil (.cons 1 0 1 .nil) .leaf .leaf) 1 (.cons 16777216 1 0 .nil)
+    .nil .nil = false := by decide +kernel
 
 end QED.Polylog.MwordPacked
 
