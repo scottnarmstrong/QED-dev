@@ -81,7 +81,8 @@ theorem LocPoly.of_ray {m : ℝ} {h : ℝ → ℝ} (hh : WexpE h) (k : ℕ) :
     · refine Nat.lt_succ_of_le (natDegree_mul_le.trans ?_)
       refine add_le_add (natDegree_X_pow_le k) (natDegree_comp_le.trans ?_)
       rw [natDegree_taylor]
-      exact (Nat.mul_le_mul_left _ ((natDegree_C_mul_le m X).trans natDegree_X_le)).trans_eq (mul_one _)
+      exact (Nat.mul_le_mul_left _ ((natDegree_C_mul_le m X).trans natDegree_X_le)).trans_eq
+        (mul_one _)
     · simp only [coeff_X_pow_mul', comp_C_mul_X_coeff, taylor_coeff]
       split_ifs
       · exact (Polynomial.continuous _).mul continuous_const

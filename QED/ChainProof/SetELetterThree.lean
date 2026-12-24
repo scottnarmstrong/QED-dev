@@ -7,6 +7,7 @@ module
 
 public import QED.ChainProof.SetELetRelHard
 public import QED.ChainProof.SetELetRowShOk
+public import QED.ChainProof.SetELetterMassB
 public import QED.ChainProof.SetELetterSoftA
 public import QED.ChainProof.SetELetterSoftB
 
@@ -16,7 +17,7 @@ public import QED.ChainProof.SetELetterSoftB
 `letterAlg_of_three`: `LetterAlg` for the proved values of all letters. Six of the nine hypotheses
 of `letterAlg_closed` are proved: `RelSharpB`, `RelSharpG`, `RelSoftA`, `RelHardB`, `RelHardIA`,
 `RelHardIB`. `letterAlg_of_mass` also fills in `RelSoftB`, so that only the two mass relations
-`RelMassA` and `RelMassB` are hypotheses.
+`RelMassA` and `RelMassB` are hypotheses, and `letterAlg_of_massA` fills in `RelMassB`.
 -/
 
 public section
@@ -33,5 +34,9 @@ theorem letterAlg_of_three (mA : RelMassA) (mB : RelMassB) (sB : RelSoftB) :
 /-- **The algebraic statement**, conditional on the two mass relations. -/
 theorem letterAlg_of_mass (mA : RelMassA) (mB : RelMassB) : LetterAlg ctDens closedVals.W :=
   letterAlg_of_three mA mB relSoftB
+
+/-- **The algebraic statement**, conditional on the mass relation of the family `f2a`. -/
+theorem letterAlg_of_massA (mA : RelMassA) : LetterAlg ctDens closedVals.W :=
+  letterAlg_of_mass mA relMassB
 
 end QED.ChainProof.SetECrossMaj

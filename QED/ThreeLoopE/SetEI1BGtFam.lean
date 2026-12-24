@@ -24,7 +24,7 @@ The letters `i1WB2SGt g` are quotients of polynomials of degree at most `2` in `
 
 open Set Real QED.Polylog QED.Polylog.MwordPacked
 
-namespace QED.ThreeLoopE
+namespace QED.ThreeLoopE.H9Gt
 
 /-- Products of the words `[0, 1]`, `[0, 1, 1]` (rows `1`, `2` of `i1BGtW`) with the values
 `1, ζ(2), ζ(3), ζ(2)²`. -/
@@ -33,6 +33,12 @@ def i1BGtZ : ℕ → ℕ
   | 1 => 1
   | 2 => 2
   | _ => 4097
+
+/-- The kernels of the letters `i1WB2GGt` in `g`. -/
+def i1BGtR : ℕ → ℕ
+  | 0 => 0
+  | 1 => 1
+  | _ => 2
 
 /-- The letters in `s`, as quotients. -/
 noncomputable def i1BGtRat : ℕ → I1URat
@@ -80,6 +86,6 @@ theorem i1BGt_family (B : ℝ) : MwordFamily i1BGtT B 0 (fun i => i1uRat (i1BGtR
   · simp only [i1BGtT, List.length_cons, List.length_nil] at hi
     interval_cases i <;> i1u_lead [i1BGtT, i1BGtRat, i1BLim, ite_true, one_ne_zero, ite_false]
 
-end QED.ThreeLoopE
+end QED.ThreeLoopE.H9Gt
 
 end

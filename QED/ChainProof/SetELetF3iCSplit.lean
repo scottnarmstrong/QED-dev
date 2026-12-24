@@ -31,13 +31,15 @@ def cE : CPoly := [([0, 0, 1, 3], -2), ([0, 0, 2, 4], 1), ([1, 0, 1, 2], -1)]
 /-- The atoms of the data in the symbols: `1 / V`, `x₃ / V`, and `R₀₀, R₁₁, S₁, S₀, R₀₁`. -/
 def cR : List (ℕ × CPoly) :=
   [(21, CPoly.var 8), (22, [([0, 0, 0, 0, 1, 0, 0, 0, 1], 1)]), (25, CPoly.var 9),
-    (27, CPoly.var 10), (37, CPoly.var 11), (36, CPoly.var 12), (26, CPoly.smul (-1) (CPoly.var 13))]
+    (27, CPoly.var 10), (37, CPoly.var 11), (36, CPoly.var 12),
+    (26, CPoly.smul (-1) (CPoly.var 13))]
 
 /-- The split with the numerator `P` of the soft block. -/
 noncomputable def cS (P : CPoly) : Split :=
   ⟨3, 4, massFs 7 0 1 2 true [3] mom [4, 5, 6], [[0], [1]], cR, [[P, dataP]]⟩
 
-theorem c_check : (cS cE).check SetEF3i.R.data (SetEF3i.R.data.terms.getD 6 ⟨0, [], []⟩) = true := by
+theorem c_check :
+    (cS cE).check SetEF3i.R.data (SetEF3i.R.data.terms.getD 6 ⟨0, [], []⟩) = true := by
   decide +kernel
 
 /-- **Control**: with one changed coefficient the check fails. -/

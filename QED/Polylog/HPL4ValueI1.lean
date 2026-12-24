@@ -104,7 +104,8 @@ theorem i1WZ2_eval : combEval (fun w => hpl4 w 1) i1WZ2 =
     { scale := 1
       rows := []
       rest := [
-  (-2, []), (-7, [.zero, .one]), (7, [.zero, .negOne]), (8, [.negOne]), (-2, [.negOne, .negOne])] } (by decide +kernel)
+  (-2, []), (-7, [.zero, .one]), (7, [.zero, .negOne]), (8, [.negOne]), (-2, [.negOne, .negOne])] }
+    (by decide +kernel)
 
 /-- Twice the words with the factor `ζ(3)`. -/
 def i1WZ3 : List (ℤ × List Letter4) := [
@@ -117,7 +118,8 @@ theorem i1WZ3_eval : combEval (fun w => hpl4 w 1) i1WZ3 =
     { scale := 1
       rows := []
       rest := [
-  (2, []), (3, [.zero, .one]), (-3, [.zero, .negOne]), (-1, [.negOne]), (1, [.negOne, .negOne])] } (by decide +kernel)
+  (2, []), (3, [.zero, .one]), (-3, [.zero, .negOne]), (-1, [.negOne]), (1, [.negOne, .negOne])] }
+    (by decide +kernel)
 
 /-- Forty times the words with the factor `ζ(2)²`. -/
 def i1WZ22 : List (ℤ × List Letter4) := [

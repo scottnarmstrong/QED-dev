@@ -33,8 +33,7 @@ import QED.ThreeLoopE.SetECtDensVal
 `isFormFactorPair_vertexSetE_pauli_limit_of_open` is (HE₆) for the counterterm density `ctDens`.
 Besides `e ≠ 0` and `0 < m`, its hypotheses are the statements that are not proved yet:
 
-* two relations between functions of two photon parameters: `RelMassA`, `RelMassB`
-  (`SetELetterOk.lean`);
+* one relation between functions of two photon parameters: `RelMassA` (`SetELetterOk.lean`);
 * `I1Open`: the open statements about side B of the master `I₁` (`SetEI1Open.lean`).
 
 The values of the letters and of the six lower functions are `closedVals.W`; all of them are proved.
@@ -50,8 +49,8 @@ open QED.ChainProof.SetECtProj QED.ThreeLoopE.SetEShp
 
 namespace QED.ChainProof.SetECrossMaj
 
-/-- **The hypotheses of the deduction**, from the two open relations. -/
-theorem letterIds_of_rel (mA : RelMassA) (mB : RelMassB) :
+/-- **The hypotheses of the deduction**, from the open relation. -/
+theorem letterIds_of_rel (mA : RelMassA) :
     LetterIds ctDens termB termG closedVals.W where
   famA := famA rfl
   famB := famB rfl
@@ -67,11 +66,11 @@ theorem letterIds_of_rel (mA : RelMassA) (mB : RelMassB) :
   lowJ₂ := lowJ₂_eq rfl
   lowY₂ := lowY₂_eq rfl
   lowA₂ := lowA₂_eq rfl
-  alg := letterAlg_of_mass mA mB
+  alg := letterAlg_of_massA mA
 
 /-- **(HE₆), conditional on the statements that are still open.** -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_open (P₀ : Params)
-    (mA : RelMassA) (mB : RelMassB) (hI₁ : I1Open)
+    (mA : RelMassA) (hI₁ : I1Open)
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
     ∃ RM : ℝ, ∀ M₁ M₂ c₁ c₂ : ℝ, P₀.m < M₁ → P₀.m < M₂ → RM < M₁ → RM < M₂ →
       1 + c₁ + c₂ = 0 → P₀.m ^ 2 + c₁ * M₁ ^ 2 + c₂ * M₂ ^ 2 = 0 →
@@ -119,7 +118,7 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_open (P₀ : Params)
                   (QED.ThreeLoop.a1SixSetE : ℂ)‖ < η := by
   exact isFormFactorPair_vertexSetE_pauli_limit_of_ct P₀ (isCtDensity_ctDens P₀ he)
     tendsto_ctDens_irrNearNeg (crossB_dom_of_sum crossSum_bg_dom
-      (crossEq_of_letters (letterIds_of_rel mA mB)))
+      (crossEq_of_letters (letterIds_of_rel mA)))
     (i1PInt_zero_of_open hI₁) he hm η hη
 
 end QED.ChainProof.SetECrossMaj

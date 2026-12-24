@@ -19,7 +19,7 @@ equal to words in `g`, by the check of derivatives.
 
 open QED.Polylog QED.Polylog.MwordPacked
 
-namespace QED.ThreeLoopE
+namespace QED.ThreeLoopE.H9Gt
 
 /-- Input, a part. -/
 def i1BGt2E_1 : Sum := (.cons 5016387584 0 480 (.cons 23739760641 0 960 (.cons 23739760642 960 0
@@ -805,7 +805,7 @@ def i1BGt2P : List (ℤ × ℕ × List I1TabTerm) := [(5, 1, i1WB2Gt4), (5, 0, i
   i1WB2Gt5), (240, 0, i1WB2Gt6), (305, 1, i1WB2Gt6), (-240, 2, i1WB2Gt6)]
 
 /-- A part of the target. -/
-def i1BGt2F_22 : Target := .node 3 (.cons 11 0 10 (.cons 9 10 0 (.cons 8 0 10 (.cons 10 10 0
+def i1BGt2F_22 : Target := .node 3 (.cons 9 10 0 (.cons 11 0 10 (.cons 10 10 0 (.cons 8 0 10
   .nil)))) (.node 1 .nil (.node 1 .nil (.node 2 (.cons 0 0 120 .nil) .nil (.node 3 (.cons 0 60 0
   .nil) .nil .nil)) (.node 2 (.cons 1 40 0 .nil) (.node 2 (.cons 0 40 0 .nil) .nil (.node 3 (.cons
   0 0 20 .nil) .nil .nil)) (.node 3 (.cons 1 0 20 .nil) (.node 2 (.cons 0 40 0 .nil) .nil .nil)
@@ -815,43 +815,43 @@ def i1BGt2F_22 : Target := .node 3 (.cons 11 0 10 (.cons 9 10 0 (.cons 8 0 10 (.
   .nil))) .nil)) .nil
 
 /-- A part of the target. -/
-def i1BGt2F_21 : Target := .node 2 (.cons 11 40 0 (.cons 8 40 0 (.cons 9 0 40 (.cons 10 0 40
+def i1BGt2F_21 : Target := .node 2 (.cons 9 0 40 (.cons 8 40 0 (.cons 11 40 0 (.cons 10 0 40
   .nil)))) (.node 1 .nil (.node 1 .nil (.node 2 (.cons 0 680 0 .nil) .nil (.node 3 (.cons 0 0 340
-  .nil) .nil .nil)) (.node 2 (.cons 1 0 40 (.cons 0 0 120 .nil)) (.node 1 (.cons 0 240 0 .nil) .nil
+  .nil) .nil .nil)) (.node 2 (.cons 0 0 120 (.cons 1 0 40 .nil)) (.node 1 (.cons 0 240 0 .nil) .nil
   (.node 2 (.cons 0 0 40 .nil) .nil (.node 3 (.cons 0 0 100 .nil) .nil .nil))) (.node 3 (.cons 1 20
   0 (.cons 0 60 0 .nil)) (.node 1 (.cons 0 0 120 .nil) .nil (.node 2 (.cons 0 0 320 .nil) .nil
-  (.node 3 (.cons 0 160 0 .nil) .nil .nil))) .nil))) (.node 2 (.cons 1 40 0 (.cons 3 0 120 (.cons 4
-  80 0 (.cons 2 0 240 .nil)))) (.node 1 (.cons 1 0 80 .nil) (.node 2 (.cons 0 0 840 .nil) .nil
-  (.node 3 (.cons 0 420 0 .nil) .nil .nil)) (.node 2 (.cons 0 40 0 (.cons 1 40 0 .nil)) (.node 1
+  (.node 3 (.cons 0 160 0 .nil) .nil .nil))) .nil))) (.node 2 (.cons 1 40 0 (.cons 4 80 0 (.cons 3
+  0 120 (.cons 2 0 240 .nil)))) (.node 1 (.cons 1 0 80 .nil) (.node 2 (.cons 0 0 840 .nil) .nil
+  (.node 3 (.cons 0 420 0 .nil) .nil .nil)) (.node 2 (.cons 1 40 0 (.cons 0 40 0 .nil)) (.node 1
   (.cons 0 0 80 .nil) .nil (.node 2 (.cons 0 40 0 .nil) .nil (.node 3 (.cons 0 20 0 .nil) .nil
-  .nil))) (.node 3 (.cons 1 20 0 (.cons 0 0 20 .nil)) (.node 1 (.cons 0 40 0 .nil) .nil (.node 2
+  .nil))) (.node 3 (.cons 0 0 20 (.cons 1 20 0 .nil)) (.node 1 (.cons 0 40 0 .nil) .nil (.node 2
   (.cons 0 400 0 .nil) .nil (.node 3 (.cons 0 0 160 .nil) .nil .nil))) .nil))) (.node 3 (.cons 1 0
-  20 (.cons 3 60 0 (.cons 2 120 0 (.cons 4 0 40 .nil)))) (.node 1 (.cons 1 40 0 .nil) (.node 2
+  20 (.cons 3 60 0 (.cons 4 0 40 (.cons 2 120 0 .nil)))) (.node 1 (.cons 1 40 0 .nil) (.node 2
   (.cons 0 80 0 .nil) .nil (.node 3 (.cons 0 0 60 .nil) .nil .nil)) (.node 2 (.cons 0 40 0 .nil)
   (.node 1 (.cons 0 0 80 .nil) .nil (.node 3 (.cons 0 60 0 .nil) .nil .nil)) .nil)) .nil)))
   i1BGt2F_22
 
 /-- A part of the target. -/
-def i1BGt2F_20 : Target := .node 1 (.cons 8 0 20 (.cons 9 20 0 (.cons 10 20 0 (.cons 11 0 20
+def i1BGt2F_20 : Target := .node 1 (.cons 11 0 20 (.cons 10 20 0 (.cons 9 20 0 (.cons 8 0 20
   .nil)))) (.node 1 .nil (.node 1 .nil (.node 2 (.cons 0 0 440 .nil) .nil (.node 3 (.cons 0 220 0
   .nil) .nil .nil)) (.node 2 (.cons 0 120 0 (.cons 1 0 40 .nil)) (.node 1 (.cons 0 0 240 .nil) .nil
   (.node 2 (.cons 0 0 40 .nil) .nil (.node 3 (.cons 0 140 0 .nil) .nil .nil))) (.node 3 (.cons 0 0
   60 (.cons 1 20 0 .nil)) (.node 1 (.cons 0 120 0 .nil) .nil (.node 2 (.cons 0 240 0 .nil) .nil
-  (.node 3 (.cons 0 0 160 .nil) .nil .nil))) .nil))) (.node 2 (.cons 4 0 80 (.cons 3 120 0 (.cons 2
-  240 0 (.cons 1 0 40 .nil)))) (.node 1 (.cons 1 80 0 .nil) (.node 2 (.cons 0 600 0 .nil) .nil
+  (.node 3 (.cons 0 0 160 .nil) .nil .nil))) .nil))) (.node 2 (.cons 3 120 0 (.cons 1 0 40 (.cons 2
+  240 0 (.cons 4 0 80 .nil)))) (.node 1 (.cons 1 80 0 .nil) (.node 2 (.cons 0 600 0 .nil) .nil
   (.node 3 (.cons 0 0 300 .nil) .nil .nil)) (.node 2 (.cons 1 40 0 (.cons 0 0 40 .nil)) (.node 1
   (.cons 0 80 0 .nil) .nil (.node 2 (.cons 0 40 0 .nil) .nil (.node 3 (.cons 0 0 60 .nil) .nil
-  .nil))) (.node 3 (.cons 1 0 60 (.cons 0 20 0 .nil)) (.node 1 (.cons 0 0 40 .nil) .nil (.node 2
-  (.cons 0 0 320 .nil) .nil (.node 3 (.cons 0 160 0 .nil) .nil .nil))) .nil))) (.node 3 (.cons 4 40
-  0 (.cons 2 0 120 (.cons 1 20 0 (.cons 3 0 60 .nil)))) (.node 1 (.cons 1 0 40 .nil) (.node 2
+  .nil))) (.node 3 (.cons 0 20 0 (.cons 1 0 60 .nil)) (.node 1 (.cons 0 0 40 .nil) .nil (.node 2
+  (.cons 0 0 320 .nil) .nil (.node 3 (.cons 0 160 0 .nil) .nil .nil))) .nil))) (.node 3 (.cons 2 0
+  120 (.cons 3 0 60 (.cons 1 20 0 (.cons 4 40 0 .nil)))) (.node 1 (.cons 1 0 40 .nil) (.node 2
   (.cons 0 0 80 .nil) .nil (.node 3 (.cons 0 60 0 .nil) .nil .nil)) (.node 2 (.cons 0 0 40 .nil)
   (.node 1 (.cons 0 80 0 .nil) .nil (.node 3 (.cons 0 0 60 .nil) .nil .nil)) .nil)) .nil)))
   i1BGt2F_21
 
 /-- Constants of one word. -/
-def i1BGt2m_1 : Sum := (.cons 10 0 10 (.cons 11 10 0 (.cons 8196 0 40 (.cons 9 0 10 (.cons 19 0 20
-  (.cons 23 30 0 (.cons 25 0 40 (.cons 26 30 0 (.cons 8195 40 0 (.cons 4103 20 0 (.cons 24 0 20
-  (.cons 8 10 0 (.cons 20 10 0 (.cons 22 0 20 (.cons 21 30 0 .nil)))))))))))))))
+def i1BGt2m_1 : Sum := (.cons 8 10 0 (.cons 9 0 10 (.cons 10 0 10 (.cons 11 10 0 (.cons 23 30 0
+  (.cons 8195 40 0 (.cons 24 0 20 (.cons 21 30 0 (.cons 25 0 40 (.cons 4103 20 0 (.cons 20 10 0
+  (.cons 8196 0 40 (.cons 19 0 20 (.cons 22 0 20 (.cons 26 30 0 .nil)))))))))))))))
 
 /-- A part of the target. -/
 def i1BGt2F_2 : Target := .node 3 i1BGt2m_1 i1BGt2F_20 .nil
@@ -876,23 +876,23 @@ def i1BGt2F_13 : Target := .node 4 .nil (.node 1 .nil (.node 1 .nil (.node 2 (.c
   .nil))))) (.node 4 .nil (.node 1 .nil .nil (.node 2 .nil .nil .nil)) .nil)))) .nil
 
 /-- Constants of one word. -/
-def i1BGt2m_2 : Sum := (.cons 3 0 60 (.cons 2 0 120 (.cons 5 0 20 (.cons 4 40 0 (.cons 8 60 0
-  (.cons 7 0 20 (.cons 4098 0 120 (.cons 11 0 20 (.cons 10 0 20 .nil)))))))))
+def i1BGt2m_2 : Sum := (.cons 8 60 0 (.cons 2 0 120 (.cons 4 40 0 (.cons 11 0 20 (.cons 5 0 20
+  (.cons 3 0 60 (.cons 10 0 20 (.cons 7 0 20 (.cons 4098 0 120 .nil)))))))))
 
 /-- A part of the target. -/
-def i1BGt2F_12 : Target := .node 3 i1BGt2m_2 (.node 1 (.cons 1 0 40 (.cons 4 40 0 .nil)) (.node 1
+def i1BGt2F_12 : Target := .node 3 i1BGt2m_2 (.node 1 (.cons 4 40 0 (.cons 1 0 40 .nil)) (.node 1
   (.cons 1 0 80 .nil) (.node 2 (.cons 0 200 0 .nil) .nil (.node 3 (.cons 0 0 160 .nil) .nil (.node
   4 (.cons 0 40 0 .nil) .nil .nil))) (.node 2 (.cons 0 0 80 (.cons 1 440 0 .nil)) (.node 1 (.cons 0
   640 0 .nil) .nil (.node 2 (.cons 0 120 0 .nil) .nil (.node 3 (.cons 0 0 340 .nil) .nil (.node 4
-  (.cons 0 0 40 .nil) .nil .nil)))) (.node 3 (.cons 1 60 0 (.cons 0 60 0 .nil)) (.node 1 (.cons 0 0
+  (.cons 0 0 40 .nil) .nil .nil)))) (.node 3 (.cons 0 60 0 (.cons 1 60 0 .nil)) (.node 1 (.cons 0 0
   160 .nil) .nil (.node 2 (.cons 0 0 380 .nil) .nil (.node 3 (.cons 0 180 0 .nil) .nil (.node 4
   (.cons 0 80 0 .nil) .nil .nil)))) (.node 4 (.cons 1 0 80 .nil) (.node 1 (.cons 0 0 160 .nil) .nil
   (.node 2 (.cons 0 160 0 .nil) .nil .nil)) (.node 5 (.cons 1 0 20 .nil) .nil (.node 6 (.cons 1 0
-  100 .nil) .nil .nil)))))) (.node 2 (.cons 4 0 40 (.cons 3 0 40 .nil)) (.node 1 (.cons 0 80 0
+  100 .nil) .nil .nil)))))) (.node 2 (.cons 3 0 40 (.cons 4 0 40 .nil)) (.node 1 (.cons 0 80 0
   (.cons 1 80 0 .nil)) (.node 1 (.cons 0 160 0 .nil) .nil (.node 2 (.cons 0 0 880 .nil) .nil (.node
   3 (.cons 0 400 0 .nil) .nil (.node 4 (.cons 0 0 40 .nil) .nil .nil)))) (.node 2 (.cons 1 40 0
   .nil) (.node 1 (.cons 0 80 0 .nil) .nil (.node 2 (.cons 0 0 240 .nil) .nil (.node 3 (.cons 0 60 0
-  .nil) .nil (.node 4 (.cons 0 40 0 .nil) .nil .nil)))) (.node 3 (.cons 0 0 60 (.cons 1 20 0 .nil))
+  .nil) .nil (.node 4 (.cons 0 40 0 .nil) .nil .nil)))) (.node 3 (.cons 1 20 0 (.cons 0 0 60 .nil))
   (.node 2 (.cons 0 380 0 .nil) .nil (.node 3 (.cons 0 0 260 .nil) .nil (.node 4 (.cons 0 80 0
   .nil) .nil .nil))) (.node 4 (.cons 1 80 0 .nil) (.node 1 (.cons 0 0 160 .nil) .nil (.node 2
   (.cons 0 160 0 .nil) .nil .nil)) (.node 5 (.cons 1 0 20 .nil) .nil (.node 6 (.cons 1 0 100 .nil)
@@ -905,29 +905,29 @@ def i1BGt2F_12 : Target := .node 3 i1BGt2m_2 (.node 1 (.cons 1 0 40 (.cons 4 40 
   1 40 0 .nil) .nil (.node 6 (.cons 1 40 0 .nil) .nil .nil)))) .nil)))) i1BGt2F_13
 
 /-- Constants of one word. -/
-def i1BGt2m_3 : Sum := (.cons 4 0 80 (.cons 10 40 0 (.cons 8 0 120 (.cons 7 40 0 (.cons 2 240 0
-  (.cons 3 120 0 (.cons 11 40 0 (.cons 5 40 0 (.cons 4098 240 0 .nil)))))))))
+def i1BGt2m_3 : Sum := (.cons 8 0 120 (.cons 3 120 0 (.cons 7 40 0 (.cons 2 240 0 (.cons 4 0 80
+  (.cons 11 40 0 (.cons 5 40 0 (.cons 10 40 0 (.cons 4098 240 0 .nil)))))))))
 
 /-- A part of the target. -/
-def i1BGt2F_11 : Target := .node 2 i1BGt2m_3 (.node 1 (.cons 4 0 80 (.cons 1 80 0 .nil)) (.node 1
+def i1BGt2F_11 : Target := .node 2 i1BGt2m_3 (.node 1 (.cons 1 80 0 (.cons 4 0 80 .nil)) (.node 1
   (.cons 1 160 0 .nil) (.node 2 (.cons 0 0 280 .nil) .nil (.node 3 (.cons 0 300 0 .nil) .nil (.node
   4 (.cons 0 0 160 .nil) .nil .nil))) (.node 2 (.cons 0 840 0 (.cons 1 0 640 .nil)) (.node 1 (.cons
   0 160 0 .nil) .nil (.node 2 (.cons 0 0 880 .nil) .nil (.node 3 (.cons 0 440 0 .nil) .nil (.node 4
-  (.cons 0 0 80 .nil) .nil .nil)))) (.node 3 (.cons 1 0 160 (.cons 0 0 420 .nil)) (.node 1 (.cons 0
+  (.cons 0 0 80 .nil) .nil .nil)))) (.node 3 (.cons 0 0 420 (.cons 1 0 160 .nil)) (.node 1 (.cons 0
   240 0 .nil) .nil (.node 2 (.cons 0 500 0 .nil) .nil (.node 3 (.cons 0 0 440 .nil) .nil (.node 4
   (.cons 0 120 0 .nil) .nil .nil)))) (.node 4 (.cons 1 80 0 .nil) (.node 1 (.cons 0 0 320 .nil)
   .nil (.node 2 (.cons 0 80 0 .nil) .nil (.node 3 (.cons 0 120 0 .nil) .nil .nil))) (.node 5 (.cons
-  1 160 0 .nil) .nil (.node 6 (.cons 1 160 0 .nil) .nil .nil)))))) (.node 2 (.cons 1 0 40 (.cons 2
-  560 0 (.cons 4 0 160 (.cons 3 160 0 .nil)))) (.node 1 (.cons 0 80 0 (.cons 1 160 0 .nil)) (.node
-  1 (.cons 0 160 0 .nil) .nil (.node 2 (.cons 0 0 240 .nil) .nil (.node 3 (.cons 0 40 0 .nil) .nil
+  1 160 0 .nil) .nil (.node 6 (.cons 1 160 0 .nil) .nil .nil)))))) (.node 2 (.cons 4 0 160 (.cons 3
+  160 0 (.cons 2 560 0 (.cons 1 0 40 .nil)))) (.node 1 (.cons 1 160 0 (.cons 0 80 0 .nil)) (.node 1
+  (.cons 0 160 0 .nil) .nil (.node 2 (.cons 0 0 240 .nil) .nil (.node 3 (.cons 0 40 0 .nil) .nil
   .nil))) (.node 2 (.cons 1 0 80 (.cons 0 0 40 .nil)) (.node 1 (.cons 0 0 240 .nil) .nil (.node 2
   (.cons 0 120 0 .nil) .nil (.node 3 (.cons 0 0 180 .nil) .nil (.node 4 (.cons 0 240 0 .nil) .nil
-  .nil)))) (.node 3 (.cons 1 0 40 (.cons 0 0 20 .nil)) (.node 1 (.cons 0 0 280 .nil) .nil (.node 2
+  .nil)))) (.node 3 (.cons 0 0 20 (.cons 1 0 40 .nil)) (.node 1 (.cons 0 0 280 .nil) .nil (.node 2
   (.cons 0 140 0 .nil) .nil (.node 3 (.cons 0 140 0 .nil) .nil (.node 4 (.cons 0 0 120 .nil) .nil
   .nil)))) (.node 4 (.cons 1 0 80 .nil) (.node 1 (.cons 0 320 0 .nil) .nil (.node 2 (.cons 0 0 80
   .nil) .nil (.node 3 (.cons 0 0 120 .nil) .nil .nil))) (.node 5 (.cons 1 40 0 .nil) .nil (.node 6
-  (.cons 1 40 0 .nil) .nil .nil)))))) (.node 3 (.cons 4 120 0 (.cons 2 0 280 (.cons 1 0 20 (.cons 3
-  0 80 .nil)))) (.node 1 (.cons 0 0 40 (.cons 1 0 160 .nil)) (.node 1 (.cons 0 0 80 .nil) .nil
+  (.cons 1 40 0 .nil) .nil .nil)))))) (.node 3 (.cons 3 0 80 (.cons 1 0 20 (.cons 4 120 0 (.cons 2
+  0 280 .nil)))) (.node 1 (.cons 0 0 40 (.cons 1 0 160 .nil)) (.node 1 (.cons 0 0 80 .nil) .nil
   (.node 2 (.cons 0 260 0 .nil) .nil (.node 3 (.cons 0 0 120 .nil) .nil (.node 4 (.cons 0 80 0
   .nil) .nil .nil)))) (.node 2 (.cons 0 0 400 (.cons 1 200 0 .nil)) (.node 1 (.cons 0 40 0 .nil)
   .nil (.node 2 (.cons 0 380 0 .nil) .nil (.node 3 (.cons 0 0 120 .nil) .nil (.node 4 (.cons 0 0 80
@@ -940,13 +940,13 @@ def i1BGt2F_11 : Target := .node 2 i1BGt2m_3 (.node 1 (.cons 4 0 80 (.cons 1 80 
 /-- A part of the target. -/
 def i1BGt2F_10 : Target := .node 1 .nil (.node 1 .nil (.node 1 .nil (.node 2 (.cons 0 520 0 .nil)
   .nil (.node 3 (.cons 0 0 500 .nil) .nil (.node 4 (.cons 0 240 0 .nil) .nil .nil))) (.node 2
-  (.cons 1 0 880 (.cons 0 0 680 .nil)) (.node 1 (.cons 0 0 1760 .nil) .nil (.node 2 (.cons 0 1280 0
-  .nil) .nil (.node 3 (.cons 0 240 0 .nil) .nil .nil))) (.node 3 (.cons 1 120 0 (.cons 0 340 0
+  (.cons 0 0 680 (.cons 1 0 880 .nil)) (.node 1 (.cons 0 0 1760 .nil) .nil (.node 2 (.cons 0 1280 0
+  .nil) .nil (.node 3 (.cons 0 240 0 .nil) .nil .nil))) (.node 3 (.cons 0 340 0 (.cons 1 120 0
   .nil)) (.node 1 (.cons 0 560 0 .nil) .nil (.node 2 (.cons 0 0 820 .nil) .nil (.node 3 (.cons 0
   240 0 .nil) .nil (.node 4 (.cons 0 0 120 .nil) .nil .nil)))) (.node 4 (.cons 1 240 0 .nil) (.node
   1 (.cons 0 320 0 .nil) .nil (.node 2 (.cons 0 0 80 .nil) .nil (.node 3 (.cons 0 0 120 .nil) .nil
   .nil))) (.node 5 (.cons 1 40 0 .nil) .nil (.node 6 (.cons 1 40 0 .nil) .nil .nil)))))) (.node 2
-  (.cons 2 0 560 (.cons 4 240 0 (.cons 3 0 80 (.cons 1 40 0 .nil)))) (.node 1 (.cons 0 0 240 (.cons
+  (.cons 3 0 80 (.cons 4 240 0 (.cons 1 40 0 (.cons 2 0 560 .nil)))) (.node 1 (.cons 0 0 240 (.cons
   1 0 320 .nil)) (.node 1 (.cons 0 0 480 .nil) .nil (.node 2 (.cons 0 1360 0 .nil) .nil (.node 3
   (.cons 0 0 360 .nil) .nil (.node 4 (.cons 0 0 80 .nil) .nil .nil)))) (.node 2 (.cons 0 40 0 .nil)
   (.node 1 (.cons 0 400 0 .nil) .nil (.node 2 (.cons 0 0 280 .nil) .nil (.node 3 (.cons 0 100 0
@@ -955,7 +955,7 @@ def i1BGt2F_10 : Target := .node 1 .nil (.node 1 .nil (.node 1 .nil (.node 2 (.c
   0 .nil) .nil (.node 4 (.cons 0 120 0 .nil) .nil .nil)))) (.node 4 (.cons 1 0 240 .nil) (.node 1
   (.cons 0 0 320 .nil) .nil (.node 2 (.cons 0 80 0 .nil) .nil (.node 3 (.cons 0 120 0 .nil) .nil
   .nil))) (.node 5 (.cons 1 160 0 .nil) .nil (.node 6 (.cons 1 160 0 .nil) .nil .nil)))))) (.node 3
-  (.cons 2 280 0 (.cons 1 0 20 (.cons 4 0 120 (.cons 3 40 0 .nil)))) (.node 1 (.cons 1 160 0 (.cons
+  (.cons 3 40 0 (.cons 4 0 120 (.cons 1 0 20 (.cons 2 280 0 .nil)))) (.node 1 (.cons 1 160 0 (.cons
   0 120 0 .nil)) (.node 1 (.cons 0 240 0 .nil) .nil (.node 2 (.cons 0 0 940 .nil) .nil (.node 3
   (.cons 0 400 0 .nil) .nil (.node 4 (.cons 0 0 80 .nil) .nil .nil)))) (.node 2 (.cons 1 280 0
   (.cons 0 320 0 .nil)) (.node 1 (.cons 0 680 0 .nil) .nil (.node 2 (.cons 0 0 500 .nil) .nil
@@ -966,9 +966,9 @@ def i1BGt2F_10 : Target := .node 1 .nil (.node 1 .nil (.node 1 .nil (.node 2 (.c
   (.node 5 (.cons 1 0 40 .nil) .nil (.node 6 (.cons 1 0 40 .nil) .nil .nil)))) .nil)))) i1BGt2F_11
 
 /-- Constants of one word. -/
-def i1BGt2m_4 : Sum := (.cons 22 0 20 (.cons 8195 0 80 (.cons 23 0 40 (.cons 8 0 40 (.cons 11 0 40
-  (.cons 9 40 0 (.cons 4103 40 0 (.cons 8196 80 0 (.cons 19 20 0 (.cons 25 20 0 (.cons 24 20 0
-  (.cons 10 40 0 .nil))))))))))))
+def i1BGt2m_4 : Sum := (.cons 11 0 40 (.cons 23 0 40 (.cons 8 0 40 (.cons 19 20 0 (.cons 25 20 0
+  (.cons 10 40 0 (.cons 8196 80 0 (.cons 9 40 0 (.cons 22 0 20 (.cons 8195 0 80 (.cons 4103 40 0
+  (.cons 24 20 0 .nil))))))))))))
 
 /-- A part of the target. -/
 def i1BGt2F_1 : Target := .node 2 i1BGt2m_4 i1BGt2F_10 i1BGt2F_2
@@ -993,19 +993,19 @@ def i1BGt2F_03 : Target := .node 4 .nil (.node 1 .nil (.node 1 .nil (.node 2 (.c
   .nil))))) (.node 4 .nil (.node 1 .nil .nil (.node 2 .nil .nil .nil)) .nil)))) .nil
 
 /-- Constants of one word. -/
-def i1BGt2m_5 : Sum := (.cons 3 60 0 (.cons 5 20 0 (.cons 7 20 0 (.cons 4 0 40 (.cons 8 0 40 (.cons
-  2 120 0 (.cons 4098 120 0 (.cons 9 0 20 (.cons 11 40 0 .nil)))))))))
+def i1BGt2m_5 : Sum := (.cons 4 0 40 (.cons 2 120 0 (.cons 5 20 0 (.cons 8 0 40 (.cons 3 60 0
+  (.cons 11 40 0 (.cons 9 0 20 (.cons 7 20 0 (.cons 4098 120 0 .nil)))))))))
 
 /-- A part of the target. -/
-def i1BGt2F_02 : Target := .node 3 i1BGt2m_5 (.node 1 (.cons 1 40 0 (.cons 4 0 40 .nil)) (.node 1
+def i1BGt2F_02 : Target := .node 3 i1BGt2m_5 (.node 1 (.cons 4 0 40 (.cons 1 40 0 .nil)) (.node 1
   (.cons 1 80 0 .nil) (.node 2 (.cons 0 40 0 .nil) .nil (.node 3 (.cons 0 40 0 .nil) .nil (.node 4
-  (.cons 0 0 40 .nil) .nil .nil))) (.node 2 (.cons 1 0 520 (.cons 0 80 0 .nil)) (.node 1 (.cons 0 0
+  (.cons 0 0 40 .nil) .nil .nil))) (.node 2 (.cons 0 80 0 (.cons 1 0 520 .nil)) (.node 1 (.cons 0 0
   640 .nil) .nil (.node 2 (.cons 0 0 200 .nil) .nil (.node 3 (.cons 0 380 0 .nil) .nil (.node 4
-  (.cons 0 40 0 .nil) .nil .nil)))) (.node 3 (.cons 1 0 20 (.cons 0 0 60 .nil)) (.node 1 (.cons 0
+  (.cons 0 40 0 .nil) .nil .nil)))) (.node 3 (.cons 0 0 60 (.cons 1 0 20 .nil)) (.node 1 (.cons 0
   160 0 .nil) .nil (.node 2 (.cons 0 300 0 .nil) .nil (.node 3 (.cons 0 0 180 .nil) .nil (.node 4
   (.cons 0 0 80 .nil) .nil .nil)))) (.node 4 (.cons 1 80 0 .nil) (.node 1 (.cons 0 160 0 .nil) .nil
   (.node 2 (.cons 0 0 160 .nil) .nil .nil)) (.node 5 (.cons 1 20 0 .nil) .nil (.node 6 (.cons 1 100
-  0 .nil) .nil .nil)))))) (.node 2 (.cons 4 40 0 (.cons 3 40 0 .nil)) (.node 1 (.cons 1 0 80 (.cons
+  0 .nil) .nil .nil)))))) (.node 2 (.cons 3 40 0 (.cons 4 40 0 .nil)) (.node 1 (.cons 1 0 80 (.cons
   0 0 80 .nil)) (.node 1 (.cons 0 0 160 .nil) .nil (.node 2 (.cons 0 640 0 .nil) .nil (.node 3
   (.cons 0 0 280 .nil) .nil (.node 4 (.cons 0 40 0 .nil) .nil .nil)))) (.node 2 (.cons 1 40 0 .nil)
   (.node 1 (.cons 0 0 80 .nil) .nil (.node 2 (.cons 0 320 0 .nil) .nil (.node 3 (.cons 0 0 100
@@ -1022,8 +1022,8 @@ def i1BGt2F_02 : Target := .node 3 i1BGt2m_5 (.node 1 (.cons 1 40 0 (.cons 4 0 4
   1 0 40 .nil) .nil (.node 6 (.cons 1 0 40 .nil) .nil .nil)))) .nil)))) i1BGt2F_03
 
 /-- Constants of one word. -/
-def i1BGt2m_6 : Sum := (.cons 4 80 0 (.cons 7 0 40 (.cons 8 40 0 (.cons 11 0 120 (.cons 5 0 40
-  (.cons 3 0 120 (.cons 10 40 0 (.cons 2 0 240 (.cons 9 80 0 (.cons 4098 0 240 .nil))))))))))
+def i1BGt2m_6 : Sum := (.cons 4098 0 240 (.cons 4 80 0 (.cons 5 0 40 (.cons 7 0 40 (.cons 11 0 120
+  (.cons 10 40 0 (.cons 8 40 0 (.cons 2 0 240 (.cons 3 0 120 (.cons 9 80 0 .nil))))))))))
 
 /-- A part of the target. -/
 def i1BGt2F_01 : Target := .node 2 i1BGt2m_6 (.node 1 (.cons 1 0 80 (.cons 4 80 0 .nil)) (.node 1
@@ -1034,7 +1034,7 @@ def i1BGt2F_01 : Target := .node 2 i1BGt2m_6 (.node 1 (.cons 1 0 80 (.cons 4 80 
   (.cons 0 140 0 .nil) .nil (.node 3 (.cons 0 120 0 .nil) .nil (.node 4 (.cons 0 0 120 .nil) .nil
   .nil))) (.node 4 (.cons 1 0 80 .nil) (.node 1 (.cons 0 320 0 .nil) .nil (.node 2 (.cons 0 0 80
   .nil) .nil (.node 3 (.cons 0 0 120 .nil) .nil .nil))) (.node 5 (.cons 1 0 160 .nil) .nil (.node 6
-  (.cons 1 0 160 .nil) .nil .nil)))))) (.node 2 (.cons 2 0 80 (.cons 1 0 40 (.cons 3 80 0 .nil)))
+  (.cons 1 0 160 .nil) .nil .nil)))))) (.node 2 (.cons 2 0 80 (.cons 3 80 0 (.cons 1 0 40 .nil)))
   (.node 1 (.cons 0 0 80 .nil) (.node 1 (.cons 0 0 160 .nil) .nil (.node 2 (.cons 0 1920 0 .nil)
   .nil (.node 3 (.cons 0 0 880 .nil) .nil .nil))) (.node 2 (.cons 0 0 40 .nil) (.node 1 (.cons 0
   400 0 .nil) .nil (.node 2 (.cons 0 0 200 .nil) .nil (.node 3 (.cons 0 140 0 .nil) .nil (.node 4
@@ -1042,37 +1042,37 @@ def i1BGt2F_01 : Target := .node 2 i1BGt2m_6 (.node 1 (.cons 1 0 80 (.cons 4 80 
   .nil (.node 2 (.cons 0 0 940 .nil) .nil (.node 3 (.cons 0 180 0 .nil) .nil (.node 4 (.cons 0 120
   0 .nil) .nil .nil)))) (.node 4 (.cons 1 80 0 .nil) (.node 1 (.cons 0 0 320 .nil) .nil (.node 2
   (.cons 0 80 0 .nil) .nil (.node 3 (.cons 0 120 0 .nil) .nil .nil))) (.node 5 (.cons 1 0 40 .nil)
-  .nil (.node 6 (.cons 1 0 40 .nil) .nil .nil)))))) (.node 3 (.cons 3 0 40 (.cons 4 0 40 (.cons 2
-  40 0 (.cons 1 60 0 .nil)))) (.node 1 (.cons 1 80 0 (.cons 0 40 0 .nil)) (.node 1 (.cons 0 80 0
+  .nil (.node 6 (.cons 1 0 40 .nil) .nil .nil)))))) (.node 3 (.cons 4 0 40 (.cons 2 40 0 (.cons 3 0
+  40 (.cons 1 60 0 .nil)))) (.node 1 (.cons 0 40 0 (.cons 1 80 0 .nil)) (.node 1 (.cons 0 80 0
   .nil) .nil (.node 2 (.cons 0 0 420 .nil) .nil (.node 3 (.cons 0 240 0 .nil) .nil (.node 4 (.cons
-  0 0 80 .nil) .nil .nil)))) (.node 2 (.cons 0 320 0 (.cons 1 0 200 .nil)) (.node 1 (.cons 0 120 0
+  0 0 80 .nil) .nil .nil)))) (.node 2 (.cons 1 0 200 (.cons 0 320 0 .nil)) (.node 1 (.cons 0 120 0
   .nil) .nil (.node 2 (.cons 0 0 380 .nil) .nil (.node 4 (.cons 0 80 0 .nil) .nil .nil))) (.node 3
-  (.cons 0 0 160 (.cons 1 0 80 .nil)) (.node 1 (.cons 0 0 120 .nil) .nil (.node 2 (.cons 0 460 0
+  (.cons 1 0 80 (.cons 0 0 160 .nil)) (.node 1 (.cons 0 0 120 .nil) .nil (.node 2 (.cons 0 460 0
   .nil) .nil (.node 3 (.cons 0 0 100 .nil) .nil (.node 4 (.cons 0 0 40 .nil) .nil .nil)))) (.node 6
   (.cons 1 120 0 .nil) .nil .nil)))) (.node 4 .nil (.node 1 .nil .nil (.node 2 (.cons 1 0 160 .nil)
   .nil (.node 5 (.cons 1 40 0 .nil) .nil (.node 6 (.cons 1 40 0 .nil) .nil .nil)))) .nil))))
   i1BGt2F_02
 
 /-- A part of the target. -/
-def i1BGt2F_00 : Target := .node 1 (.cons 8 40 0 (.cons 11 40 0 (.cons 10 0 40 (.cons 9 0 40
+def i1BGt2F_00 : Target := .node 1 (.cons 9 0 40 (.cons 11 40 0 (.cons 10 0 40 (.cons 8 40 0
   .nil)))) (.node 1 .nil (.node 1 .nil (.node 2 (.cons 0 360 0 .nil) .nil (.node 3 (.cons 0 60 0
-  .nil) .nil (.node 4 (.cons 0 0 240 .nil) .nil .nil))) (.node 2 (.cons 1 960 0 (.cons 0 440 0
+  .nil) .nil (.node 4 (.cons 0 0 240 .nil) .nil .nil))) (.node 2 (.cons 0 440 0 (.cons 1 960 0
   .nil)) (.node 1 (.cons 0 2240 0 .nil) .nil (.node 2 (.cons 0 0 1200 .nil) .nil (.node 3 (.cons 0
   0 520 .nil) .nil .nil))) (.node 3 (.cons 0 0 220 (.cons 1 0 160 .nil)) (.node 1 (.cons 0 0 800
   .nil) .nil (.node 2 (.cons 0 340 0 .nil) .nil (.node 3 (.cons 0 80 0 .nil) .nil (.node 4 (.cons 0
   120 0 .nil) .nil .nil)))) (.node 4 (.cons 1 0 240 .nil) (.node 1 (.cons 0 0 320 .nil) .nil (.node
   2 (.cons 0 80 0 .nil) .nil (.node 3 (.cons 0 120 0 .nil) .nil .nil))) (.node 5 (.cons 1 0 40
-  .nil) .nil (.node 6 (.cons 1 0 40 .nil) .nil .nil)))))) (.node 2 (.cons 1 40 0 (.cons 4 0 80
-  (.cons 2 80 0 (.cons 3 0 160 .nil)))) (.node 1 (.cons 0 240 0 (.cons 1 160 0 .nil)) (.node 1
+  .nil) .nil (.node 6 (.cons 1 0 40 .nil) .nil .nil)))))) (.node 2 (.cons 3 0 160 (.cons 2 80 0
+  (.cons 4 0 80 (.cons 1 40 0 .nil)))) (.node 1 (.cons 1 160 0 (.cons 0 240 0 .nil)) (.node 1
   (.cons 0 480 0 .nil) .nil (.node 2 (.cons 0 0 2560 .nil) .nil (.node 3 (.cons 0 960 0 .nil) .nil
   (.node 4 (.cons 0 80 0 .nil) .nil .nil)))) (.node 2 (.cons 1 0 80 (.cons 0 40 0 .nil)) (.node 1
   (.cons 0 0 560 .nil) .nil (.node 2 (.cons 0 200 0 .nil) .nil (.node 3 (.cons 0 20 0 .nil) .nil
-  (.node 4 (.cons 0 160 0 .nil) .nil .nil)))) (.node 3 (.cons 0 0 140 (.cons 1 40 0 .nil)) (.node 1
+  (.node 4 (.cons 0 160 0 .nil) .nil .nil)))) (.node 3 (.cons 1 40 0 (.cons 0 0 140 .nil)) (.node 1
   (.cons 0 0 280 .nil) .nil (.node 2 (.cons 0 1260 0 .nil) .nil (.node 3 (.cons 0 0 340 .nil) .nil
   (.node 4 (.cons 0 0 120 .nil) .nil .nil)))) (.node 4 (.cons 1 240 0 .nil) (.node 1 (.cons 0 320 0
   .nil) .nil (.node 2 (.cons 0 0 80 .nil) .nil (.node 3 (.cons 0 0 120 .nil) .nil .nil))) (.node 5
   (.cons 1 0 160 .nil) .nil (.node 6 (.cons 1 0 160 .nil) .nil .nil)))))) (.node 3 (.cons 2 0 40
-  (.cons 3 80 0 (.cons 4 40 0 (.cons 1 0 20 .nil)))) (.node 1 (.cons 1 0 80 (.cons 0 0 120 .nil))
+  (.cons 3 80 0 (.cons 4 40 0 (.cons 1 0 20 .nil)))) (.node 1 (.cons 0 0 120 (.cons 1 0 80 .nil))
   (.node 1 (.cons 0 0 240 .nil) .nil (.node 2 (.cons 0 1100 0 .nil) .nil (.node 3 (.cons 0 0 520
   .nil) .nil (.node 4 (.cons 0 80 0 .nil) .nil .nil)))) (.node 2 (.cons 1 0 280 (.cons 0 0 240
   .nil)) (.node 1 (.cons 0 0 840 .nil) .nil (.node 2 (.cons 0 500 0 .nil) .nil (.node 3 (.cons 0
@@ -1083,20 +1083,20 @@ def i1BGt2F_00 : Target := .node 1 (.cons 8 40 0 (.cons 11 40 0 (.cons 10 0 40 (
   0 .nil) .nil (.node 6 (.cons 1 40 0 .nil) .nil .nil)))) .nil)))) i1BGt2F_01
 
 /-- Constants of one word. -/
-def i1BGt2m_7 : Sum := (.cons 9 0 20 (.cons 10 0 20 (.cons 22 60 0 (.cons 8 20 0 (.cons 23 0 20
-  (.cons 20 0 20 (.cons 4103 0 80 (.cons 19 20 0 (.cons 21 0 60 (.cons 11 20 0 (.cons 24 20 0
-  (.cons 26 0 60 (.cons 25 60 0 .nil)))))))))))))
+def i1BGt2m_7 : Sum := (.cons 22 60 0 (.cons 19 20 0 (.cons 23 0 20 (.cons 21 0 60 (.cons 8 20 0
+  (.cons 9 0 20 (.cons 26 0 60 (.cons 4103 0 80 (.cons 11 20 0 (.cons 10 0 20 (.cons 20 0 20 (.cons
+  24 20 0 (.cons 25 60 0 .nil)))))))))))))
 
 /-- A part of the target. -/
 def i1BGt2F_0 : Target := .node 1 i1BGt2m_7 i1BGt2F_00 i1BGt2F_1
 
 /-- Constants of one word. -/
-def i1BGt2m_8 : Sum := (.cons 33 0 60 (.cons 26 0 30 (.cons 8196 40 0 (.cons 23 0 30 (.cons 21 0 30
-  (.cons 8195 0 40 (.cons 34 10 0 (.cons 40 0 60 (.cons 39 0 40 (.cons 27 0 30 (.cons 8200 20 0
-  (.cons 25 40 0 (.cons 32 70 0 (.cons 20 0 10 (.cons 35 30 0 (.cons 37 0 20 (.cons 38 0 10 (.cons
-  4103 0 20 (.cons 41 60 0 (.cons 29 10 0 (.cons 22 20 0 (.cons 8203 40 0 (.cons 36 30 0 (.cons
-  8202 0 60 (.cons 28 0 30 (.cons 19 20 0 (.cons 16391 20 0 (.cons 31 50 0 (.cons 30 0 10 (.cons
-  16785410 0 54 (.cons 24 20 0 .nil)))))))))))))))))))))))))))))))
+def i1BGt2m_8 : Sum := (.cons 8196 40 0 (.cons 34 10 0 (.cons 23 0 30 (.cons 4103 0 20 (.cons 27 0
+  30 (.cons 8200 20 0 (.cons 29 10 0 (.cons 24 20 0 (.cons 35 30 0 (.cons 16785410 0 54 (.cons 40 0
+  60 (.cons 16391 20 0 (.cons 32 70 0 (.cons 22 20 0 (.cons 28 0 30 (.cons 36 30 0 (.cons 8195 0 40
+  (.cons 39 0 40 (.cons 41 60 0 (.cons 26 0 30 (.cons 20 0 10 (.cons 19 20 0 (.cons 31 50 0 (.cons
+  38 0 10 (.cons 33 0 60 (.cons 25 40 0 (.cons 30 0 10 (.cons 21 0 30 (.cons 37 0 20 (.cons 8203 40
+  0 (.cons 8202 0 60 .nil)))))))))))))))))))))))))))))))
 
 /-- The constant term of the target. -/
 def i1BGt2M : Sum := i1BGt2m_8
@@ -1104,39 +1104,24 @@ def i1BGt2M : Sum := i1BGt2m_8
 /-- The words of the target. -/
 def i1BGt2F : Target := i1BGt2F_0
 
-theorem i1BGt2_pack : packOk i1BGtW i1BGtZ (fun a => a) i1BGt2P i1BGt2E = true := by
+theorem i1BGt2_pack : packOk i1BGtW i1BGtZ i1BGtR i1BGt2P i1BGt2E = true := by
   decide +kernel
 
 theorem i1BGt2_top : checkTop i1BGtW i1BGt2E i1BGt2M i1BGt2F = true := by
   decide +kernel
 
-/-- Constants of one word. -/
-def i1BGt2m_9 : Sum := (.cons 22 60 0 (.cons 26 0 60 (.cons 11 20 0 (.cons 24 20 0 (.cons 21 0 60
-  (.cons 23 0 20 (.cons 9 0 20 (.cons 10 0 20 (.cons 20 0 20 (.cons 4103 0 80 (.cons 25 60 0 (.cons
-  19 20 0 (.cons 8 20 0 .nil)))))))))))))
-
-theorem i1BGt2_branch1 : along i1BGtW [1] i1BGt2E (fun E => check i1BGtW 5 E i1BGt2m_9 i1BGt2F_00)
+theorem i1BGt2_branch1 : along i1BGtW [1] i1BGt2E (fun E => check i1BGtW 5 E i1BGt2m_7 i1BGt2F_00)
   = true := by
   decide +kernel
 
-/-- Constants of one word. -/
-def i1BGt2m_10 : Sum := (.cons 11 0 40 (.cons 8 0 40 (.cons 19 20 0 (.cons 8195 0 80 (.cons 22 0 20
-  (.cons 9 40 0 (.cons 23 0 40 (.cons 4103 40 0 (.cons 24 20 0 (.cons 8196 80 0 (.cons 10 40 0
-  (.cons 25 20 0 .nil))))))))))))
-
-theorem i1BGt2_branch2 : along i1BGtW [2] i1BGt2E (fun E => check i1BGtW 5 E i1BGt2m_10 i1BGt2F_10)
+theorem i1BGt2_branch2 : along i1BGtW [2] i1BGt2E (fun E => check i1BGtW 5 E i1BGt2m_4 i1BGt2F_10)
   = true := by
   decide +kernel
 
-/-- Constants of one word. -/
-def i1BGt2m_11 : Sum := (.cons 4103 20 0 (.cons 8 10 0 (.cons 10 0 10 (.cons 8196 0 40 (.cons 20 10
-  0 (.cons 9 0 10 (.cons 23 30 0 (.cons 22 0 20 (.cons 19 0 20 (.cons 11 10 0 (.cons 24 0 20 (.cons
-  25 0 40 (.cons 8195 40 0 (.cons 21 30 0 (.cons 26 30 0 .nil)))))))))))))))
-
-theorem i1BGt2_branch3 : along i1BGtW [3] i1BGt2E (fun E => check i1BGtW 5 E i1BGt2m_11 i1BGt2F_20)
+theorem i1BGt2_branch3 : along i1BGtW [3] i1BGt2E (fun E => check i1BGtW 5 E i1BGt2m_1 i1BGt2F_20)
   = true := by
   decide +kernel
 
-end QED.ThreeLoopE
+end QED.ThreeLoopE.H9Gt
 
 end

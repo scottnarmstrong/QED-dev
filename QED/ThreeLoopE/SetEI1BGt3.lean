@@ -19,7 +19,7 @@ equal to words in `g`, by the check of derivatives.
 
 open QED.Polylog QED.Polylog.MwordPacked
 
-namespace QED.ThreeLoopE
+namespace QED.ThreeLoopE.H9Gt
 
 /-- Input, a part. -/
 def i1BGt3E_1 : Sum := (.cons 23521656832 2 0 (.cons 20451426304 2 0 (.cons 40735080450 4 0 (.cons
@@ -139,7 +139,7 @@ def i1BGt3F_23 : Target := .node 4 (.cons 2 2 0 .nil) (.node 1 .nil (.node 2 (.c
   (.node 3 (.cons 0 8 0 .nil) .nil .nil)) .nil)) .nil
 
 /-- A part of the target. -/
-def i1BGt3F_22 : Target := .node 3 (.cons 2 6 0 (.cons 3 4 0 (.cons 4 0 6 .nil))) (.node 1 .nil
+def i1BGt3F_22 : Target := .node 3 (.cons 4 0 6 (.cons 2 6 0 (.cons 3 4 0 .nil))) (.node 1 .nil
   (.node 2 (.cons 0 0 18 .nil) .nil (.node 3 (.cons 0 8 0 .nil) .nil .nil)) (.node 2 (.cons 1 0 4
   .nil) (.node 1 (.cons 0 4 0 .nil) .nil (.node 2 (.cons 0 2 0 .nil) .nil (.node 3 (.cons 0 0 4
   .nil) .nil .nil))) (.node 3 (.cons 1 2 0 .nil) (.node 2 (.cons 0 6 0 .nil) .nil (.node 3 (.cons 0
@@ -147,7 +147,7 @@ def i1BGt3F_22 : Target := .node 3 (.cons 2 6 0 (.cons 3 4 0 (.cons 4 0 6 .nil))
   .nil .nil)) .nil)))) i1BGt3F_23
 
 /-- A part of the target. -/
-def i1BGt3F_21 : Target := .node 2 (.cons 2 0 16 (.cons 3 0 8 (.cons 4 12 0 .nil))) (.node 1 .nil
+def i1BGt3F_21 : Target := .node 2 (.cons 4 12 0 (.cons 3 0 8 (.cons 2 0 16 .nil))) (.node 1 .nil
   (.node 2 (.cons 0 0 32 .nil) .nil (.node 3 (.cons 0 16 0 .nil) .nil .nil)) (.node 2 (.cons 1 4 0
   .nil) (.node 1 (.cons 0 0 8 .nil) .nil (.node 3 (.cons 0 4 0 .nil) .nil .nil)) (.node 3 (.cons 1
   0 2 .nil) (.node 2 (.cons 0 20 0 .nil) .nil (.node 3 (.cons 0 0 8 .nil) .nil .nil)) (.node 4 .nil
@@ -162,7 +162,7 @@ def i1BGt3F_20 : Target := .node 1 .nil (.node 1 .nil (.node 2 (.cons 0 52 0 .ni
   .nil .nil)) .nil)))) i1BGt3F_21
 
 /-- A part of the target. -/
-def i1BGt3F_2 : Target := .node 3 (.cons 8 4 0 (.cons 6 2 0 (.cons 10 0 4 (.cons 9 0 2 (.cons 11 2
+def i1BGt3F_2 : Target := .node 3 (.cons 6 2 0 (.cons 9 0 2 (.cons 10 0 4 (.cons 8 4 0 (.cons 11 2
   0 .nil))))) i1BGt3F_20 i1BGt3F_3
 
 /-- A part of the target. -/
@@ -171,7 +171,7 @@ def i1BGt3F_13 : Target := .node 4 (.cons 2 0 4 .nil) (.node 1 .nil (.node 2 (.c
   (.node 3 (.cons 0 0 16 .nil) .nil .nil)) .nil)) .nil
 
 /-- A part of the target. -/
-def i1BGt3F_12 : Target := .node 3 (.cons 4 12 0 (.cons 2 0 16 (.cons 3 0 8 .nil))) (.node 1 .nil
+def i1BGt3F_12 : Target := .node 3 (.cons 2 0 16 (.cons 4 12 0 (.cons 3 0 8 .nil))) (.node 1 .nil
   (.node 2 (.cons 0 20 0 .nil) .nil (.node 3 (.cons 0 0 12 .nil) .nil .nil)) (.node 2 (.cons 1 8 0
   .nil) (.node 1 (.cons 0 0 16 .nil) .nil (.node 2 (.cons 0 20 0 .nil) .nil (.node 3 (.cons 0 0 4
   .nil) .nil .nil))) (.node 3 (.cons 1 0 4 .nil) (.node 1 (.cons 0 4 0 .nil) .nil (.node 2 (.cons 0
@@ -194,41 +194,41 @@ def i1BGt3F_10 : Target := .node 1 .nil (.node 1 .nil (.node 2 (.cons 0 0 144 .n
   8 0 .nil) .nil .nil)) .nil)))) i1BGt3F_11
 
 /-- A part of the target. -/
-def i1BGt3F_1 : Target := .node 2 (.cons 9 4 0 (.cons 7 0 4 (.cons 8 0 8 (.cons 5 4 0 (.cons 10 8 0
-  (.cons 11 0 4 .nil)))))) i1BGt3F_10 i1BGt3F_2
+def i1BGt3F_1 : Target := .node 2 (.cons 11 0 4 (.cons 8 0 8 (.cons 9 4 0 (.cons 10 8 0 (.cons 7 0
+  4 (.cons 5 4 0 .nil)))))) i1BGt3F_10 i1BGt3F_2
 
 /-- A part of the target. -/
-def i1BGt3F_0 : Target := .node 1 (.cons 5 0 4 (.cons 6 0 4 (.cons 7 4 0 .nil))) .nil i1BGt3F_1
+def i1BGt3F_0 : Target := .node 1 (.cons 6 0 4 (.cons 7 4 0 (.cons 5 0 4 .nil))) .nil i1BGt3F_1
 
 /-- The constant term of the target. -/
-def i1BGt3M : Sum := (.cons 14 4 0 (.cons 8194 12 0 (.cons 15 0 8 (.cons 13 0 8 (.cons 16 4 0
-  (.cons 18 0 6 (.cons 17 10 0 (.cons 12 0 2 .nil))))))))
+def i1BGt3M : Sum := (.cons 18 0 6 (.cons 17 10 0 (.cons 13 0 8 (.cons 12 0 2 (.cons 14 4 0 (.cons
+  8194 12 0 (.cons 15 0 8 (.cons 16 4 0 .nil))))))))
 
 /-- The words of the target. -/
 def i1BGt3F : Target := i1BGt3F_0
 
-theorem i1BGt3_pack : packOk i1BGtW i1BGtZ (fun a => a) i1BGt3P i1BGt3E = true := by
+theorem i1BGt3_pack : packOk i1BGtW i1BGtZ i1BGtR i1BGt3P i1BGt3E = true := by
   decide +kernel
 
 theorem i1BGt3_top : checkTop i1BGtW i1BGt3E i1BGt3M i1BGt3F = true := by
   decide +kernel
 
-theorem i1BGt3_branch1 : along i1BGtW [1] i1BGt3E (fun E => check i1BGtW 4 E (.cons 7 4 0 (.cons 5
-  0 4 (.cons 6 0 4 .nil))) .nil) = true := by
+theorem i1BGt3_branch1 : along i1BGtW [1] i1BGt3E (fun E => check i1BGtW 4 E (.cons 6 0 4 (.cons 7
+  4 0 (.cons 5 0 4 .nil))) .nil) = true := by
   decide +kernel
 
-theorem i1BGt3_branch2 : along i1BGtW [2] i1BGt3E (fun E => check i1BGtW 4 E (.cons 8 0 8 (.cons 5
-  4 0 (.cons 9 4 0 (.cons 10 8 0 (.cons 7 0 4 (.cons 11 0 4 .nil)))))) i1BGt3F_10) = true := by
+theorem i1BGt3_branch2 : along i1BGtW [2] i1BGt3E (fun E => check i1BGtW 4 E (.cons 11 0 4 (.cons 8
+  0 8 (.cons 9 4 0 (.cons 10 8 0 (.cons 7 0 4 (.cons 5 4 0 .nil)))))) i1BGt3F_10) = true := by
   decide +kernel
 
-theorem i1BGt3_branch3 : along i1BGtW [3] i1BGt3E (fun E => check i1BGtW 4 E (.cons 10 0 4 (.cons 8
-  4 0 (.cons 9 0 2 (.cons 11 2 0 (.cons 6 2 0 .nil))))) i1BGt3F_20) = true := by
+theorem i1BGt3_branch3 : along i1BGtW [3] i1BGt3E (fun E => check i1BGtW 4 E (.cons 6 2 0 (.cons 9
+  0 2 (.cons 10 0 4 (.cons 8 4 0 (.cons 11 2 0 .nil))))) i1BGt3F_20) = true := by
   decide +kernel
 
 theorem i1BGt3_branch4 : along i1BGtW [4] i1BGt3E (fun E => check i1BGtW 4 E .nil i1BGt3F_30) =
   true := by
   decide +kernel
 
-end QED.ThreeLoopE
+end QED.ThreeLoopE.H9Gt
 
 end

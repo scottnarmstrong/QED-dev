@@ -15,9 +15,11 @@ public import QED.ThreeLoopE.SetEF3gRBound
 `termB` and `termG` are the terms of f3b (which stands for f3b and f3e) and f3g in `crossSum`, with
 the densities of their data for Theorem R. `crossSum_bg_dom`: every density of the sum is dominated.
 
-**Coefficients.** The data are meant to be four times the subtracted densities `SetEF3b.bSharp` and
-`SetEF3g.fgSharp`, whose weights in the sum are `1` and `1 / 2`; this gives `1 / 4` and `1 / 8`. The
-factor four is not proved in this file, and the domination does not depend on it.
+**Coefficients.** The first term of the data is four times the unsubtracted density
+`bTerm .one false` or `fgTerm .one` (`SetEF3b.R.bare_eq`, `SetEF3g.R.bare_eq`). These densities have
+the weights `1` (`1 / 2` each for f3b and f3e) and `1 / 2` in `crossB`; this gives `1 / 4` and
+`1 / 8`. The other terms of the data are the letters in `famB` and `famG` (`SetEFamBG`). The
+domination does not depend on the coefficients.
 -/
 
 @[expose] public section
