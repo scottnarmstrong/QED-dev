@@ -312,6 +312,130 @@ noncomputable def psi' (u : List ℤ) (d : ℝ) (x : Fin N → ℝ) : ℝ :=
   -(d / 2) * (rowSum N u S.U x * S.psi (d + 2) x) - rowSum N u S.Φ x * S.psi (d + 2) x +
     S.Φ.eval x * (rowSum N u S.U x * S.psi (d + 2 + 2) x)
 
+theorem hasDerivAt_psi (u : List ℤ) (d : ℝ) {x : Fin N → ℝ} (hx : x ∈ orth (Fin N)) {t : ℝ}
+    (ht : 0 < t) : HasDerivAt
+      (fun t : ℝ => t ^ (-((u.getD N 0 : ℝ) * (d / 2))) * S.psi d (rowPt N u t x))
+      (t⁻¹ * (t ^ (-((u.getD N 0 : ℝ) * (d / 2))) * S.psi' u d (rowPt N u t x))) t := by
+  have hy := rowPt_mem (u := u) ht hx
+  have hU := S.U_pos hy
+  have hA := zpow_pos ht (u.getD N 0)
+  have hE := (mul_pos hA hU).ne'
+  have h1 := hasDerivAt_rowPt u S.U x ht
+  have h2 := (h1.rpow_const (p := -(d / 2)) (Or.inl hE)).mul
+    ((hasDerivAt_rowPt u S.Φ x ht).div h1 hE).neg.exp
+  refine (h2.congr_of_eventuallyEq ?_).congr_deriv ?_
+  · filter_upwards [lt_mem_nhds ht] with s hs
+    exact S.psi_rowPt u d hs hx
+  · have h3 : t ^ (-((u.getD N 0 : ℝ) * (d / 2))) * S.psi' u d (rowPt N u t x) =
+        t ^ (-((u.getD N 0 : ℝ) * (d / 2))) * S.psi d (rowPt N u t x) *
+          (-(d / 2) * (rowSum N u S.U (rowPt N u t x) / S.U.eval (rowPt N u t x)) -
+            rowSum N u S.Φ (rowPt N u t x) / S.U.eval (rowPt N u t x) +
+            S.Φ.eval (rowPt N u t x) * rowSum N u S.U (rowPt N u t x) /
+              S.U.eval (rowPt N u t x) ^ 2) := by
+      rw [psi', S.psi_add_two (d + 2) hy, S.psi_add_two d hy]
+      field_simp
+    rw [h3, S.psi_rowPt u d ht hx, Real.rpow_sub_one hE]
+    simp only [Pi.neg_apply, Pi.div_apply]
+    field_simp
+    ring
+
+/-- One step for a polynomial factor `rowSum`. -/
+theorem exists_rowSum {u : List ℤ} {L : List (List ℤ)}
+    (ih : ∀ {n : Fin N → ℤ} {d : ℝ}, Good F L n d → ∃ v, HasVal (monFn n (S.psi d)) v)
+    {P : NPoly} (hP : ∀ t ∈ P, t ∈ F.G) {n : Fin N → ℤ} {d : ℝ} (h : Good F (u :: L) n d) :
+    ∃ v, HasVal (monFn n fun x => rowSum N u P x * S.psi (d + 2) x) v := by
+  have h1 : ∀ t : List ℕ × ℕ, ∃ v, t ∈ P → HasVal (fun x =>
+      ((rowNat N u t.1 * t.2 : ℤ) : ℂ) * monFn (shiftZ n t.1) (S.psi (d + 2)) x) v := fun t => by
+    by_cases ht : t ∈ P
+    · by_cases h0 : rowNat N u t.1 = 0
+      · exact ⟨0, fun _ => by simpa [h0] using HasVal.zero⟩
+      · obtain ⟨v, hv⟩ := ih ((h.shift (hP t ht)).2 h0)
+        exact ⟨_, fun _ => hv.const_mul _⟩
+    · exact ⟨0, fun h => absurd h ht⟩
+  choose w hw using h1
+  exact ⟨_, (HasVal.list_sum P hw).congr fun x hx =>
+    monFn_sum n P (fun t => rowNat N u t.1 * t.2) _ hx⟩
+
+omit S in
+theorem word_long (n : Fin N → ℤ) (d : ℝ) {u : List ℤ} (hu : u ∈ F.U) :
+    0 < slackR u n d + (F.word (F.lineK F.w F.h n d)).count u := by
+  have h1 := F.le_lineK F.w F.h n d hu
+  have h2 : (F.lineK F.w F.h n d : ℝ) ≤ (F.word (F.lineK F.w F.h n d)).count u :=
+    Nat.cast_le.2 (F.le_count_word _ hu)
+  rw [slack_eq_ofReal, Complex.ofReal_re] at h1
+  linarith [neg_abs_le (slackR u n d), abs_nonneg (rowSlope u F.w F.h : ℝ)]
+
+theorem exists_hasVal_word {L : List (List ℤ)} (hL : ∀ u ∈ L, u ∈ F.U) {n : Fin N → ℤ} {d : ℝ}
+    (h : Good F L n d) : ∃ v, HasVal (monFn n (S.psi d)) v := by
+  induction L generalizing n d with
+  | nil =>
+    have hdeg : slackR (rowOf N fun j => bif Nat.beq j N then (F.Lp : ℤ) else -1) n d =
+        S.s n d := by
+      have h1 := getD_rowOf (N := N) fun j => bif Nat.beq j N then (F.Lp : ℤ) else -1
+      have h2 : ∀ i : Fin N, _ := fun i => h1 i.castSucc
+      have h3 := h1 (Fin.last N)
+      simp only [Fin.val_castSucc, Fin.val_last] at h2 h3
+      simp only [slackR, h2, h3, s]
+      simp [Nat.beq_eq, fun i : Fin N => i.2.ne]
+      ring
+    have h1 := h.slack _ S.degRow
+    have h2 : (0 : ℝ) ≤ ∑ i, (n i : ℝ) :=
+      Finset.sum_nonneg fun i _ => by exact_mod_cast (zero_le_one.trans (h.pos i))
+    have h3 : (0 : ℝ) < F.Lp := by rw [S.Lp_eq]; exact_mod_cast Nat.succ_pos _
+    have hd : 0 < d := by
+      rw [hdeg, s, List.count_nil] at h1
+      by_contra h4
+      have := mul_nonpos_of_nonneg_of_nonpos h3.le (by linarith : d / 2 ≤ 0)
+      push_cast at h1
+      linarith
+    exact ⟨_, .of_integrableOn (S.integrableOn_schw hd (F.lpConvergent_of_slack fun u hu => by
+      simpa [slack_eq_ofReal] using h.slack u hu))⟩
+  | cons u L ih =>
+    have ih' := fun {n : Fin N → ℤ} {d : ℝ} (h : Good F L n d) =>
+      ih (fun w hw => hL w (List.mem_cons_of_mem u hw)) h
+    obtain ⟨v₁, h₁⟩ := S.exists_rowSum ih' (fun _ => S.mem_G_of_U) h
+    obtain ⟨v₂, h₂⟩ := S.exists_rowSum ih' (fun _ => S.mem_G_of_Φ) h
+    have h3 : ∀ t : List ℕ × ℕ, ∃ v, t ∈ S.Φ → HasVal (fun x => ((t.2 : ℤ) : ℂ) *
+        monFn (shiftZ n t.1) (fun x => rowSum N u S.U x * S.psi (d + 2 + 2) x) x) v := fun t => by
+      by_cases ht : t ∈ S.Φ
+      · obtain ⟨v, hv⟩ := S.exists_rowSum ih' (fun _ => S.mem_G_of_U) (h.shift (S.mem_G_of_Φ ht)).1
+        exact ⟨_, fun _ => hv.const_mul _⟩
+      · exact ⟨0, fun h => absurd h ht⟩
+    choose w hw using h3
+    have h₃ := (HasVal.list_sum S.Φ hw).congr fun x hx => monFn_sum n S.Φ (fun t => t.2) _ hx
+    have hσ : slackR u n d ≠ 0 := fun h0 => h.nonRes u (hL u List.mem_cons_self) 0
+      (by simp [slack_eq_ofReal, h0])
+    refine ⟨_, hasVal_step u n d hσ (ψ' := S.psi' u d) ?_
+      (fun x hx t ht => S.hasDerivAt_psi u d hx ht)
+      ((((h₁.const_mul (-((d : ℂ) / 2))).add (h₂.const_mul (-1))).add h₃).congr fun x _ => ?_)⟩
+    · have hr := fun P => (continuous_rowSum (N := N) u P).continuousOn (s := orth (Fin N))
+      exact ((continuousOn_const.mul ((hr _).mul (S.continuousOn_psi _))).sub
+        ((hr _).mul (S.continuousOn_psi _))).add
+          ((ThreeLoop.continuous_npolyEval S.Φ).continuousOn.mul
+            ((hr _).mul (S.continuousOn_psi _)))
+    · simp only [monFn, psi', NPoly.eval, Int.cast_natCast]
+      push_cast
+      ring
+
+/-- **Membership**: for positive labels and irrational dimensions the density has a value. -/
+theorem exists_hasVal {n : Fin N → ℤ} (hn : ∀ i, 1 ≤ n i) {d : ℝ} (hd : Irr d) :
+    ∃ v, HasVal (S.schw n d) v := by
+  rw [schw_eq]
+  refine S.exists_hasVal_word (L := F.word (F.lineK F.w F.h n d))
+    (fun u hu => F.mem_of_mem_word hu) ⟨hn, F.nonRes_of_pos hn hd, fun u hu => word_long n d hu⟩
+
+/-- **The value of the Schwinger density.** -/
+theorem hasVal_schw {n : Fin N → ℤ} (hn : ∀ i, 1 ≤ n i) {d : ℝ} (hd : Irr d) (h0 : 0 < d)
+    (hs : 0 < S.s n d) : HasVal (S.schw n d)
+      (Real.Gamma (d / 2) / Real.Gamma (S.s n d) * F.Jline n d 0) := by
+  obtain ⟨v, hv⟩ := S.exists_hasVal hn hd
+  have h1 := (S.hasVal_lp h0 hs hv).unique (F.hasVal_Jline hn hd)
+  have h2 := Complex.ofReal_ne_zero.2 (Real.Gamma_pos_of_pos (half_pos h0)).ne'
+  have h3 := Complex.ofReal_ne_zero.2 (Real.Gamma_pos_of_pos hs).ne'
+  convert hv using 1
+  rw [← h1]
+  field_simp
+
 end FacetFamily.Split
 
 end QED.DimReg.LineCont
