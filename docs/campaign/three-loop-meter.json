@@ -172,10 +172,10 @@
   },
   {
    "set": "e",
-   "item": "analytic layer: data, bridges and sharp densities of all ten families, and the bounds of f3a, f3c, f3d, f3f, f3j are proved; left: the bounds of f3b (f3e), f3g, f3h, f3i, and the link of the family integrals to the masters for f3c and f3i (proved for the other families)",
-   "spent": 36,
-   "lo": 4,
-   "hi": 15
+   "item": "analytic layer: data, bridges and sharp densities of all ten families, and the bounds of f3a, f3c, f3d, f3f, f3j are proved; left: the bounds of f3b (f3e), f3g, f3h, f3i; the link of the family integrals to the masters is proved for all ten families",
+   "spent": 39,
+   "lo": 3,
+   "hi": 12
   },
   {
    "set": "e",
@@ -193,10 +193,10 @@
   },
   {
    "set": "asm",
-   "item": "model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (two tests on two-loop families proved; the size for the three-loop families is not yet measured) and the seal audit",
-   "spent": 52,
-   "lo": 8,
-   "hi": 25
+   "item": "model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (the final theorem is reduced to one uniform bound and explicit inputs; the letters of the three-loop families are not yet proved) and the seal audit",
+   "spent": 53,
+   "lo": 7,
+   "hi": 23
   },
   {
    "set": "asm",
