@@ -32,29 +32,34 @@ noncomputable def is {β : Type} (c : ℤ) (f : ℤ → β) : β :=
   Int.rec (motive := fun _ => β) (fun n => ns n fun n => f (.ofNat n))
     (fun n => ns n fun n => f (.negSucc n)) c
 
+/-- All entries have a property; a fast version of `List.all`. -/
+noncomputable def allR {α : Type} (f : α → Bool) (l : List α) : Bool :=
+  List.rec (motive := fun _ => Bool) true
+    (fun a _ b => Bool.rec (motive := fun _ => Bool) false b (f a)) l
+
 /-- A lookup table; the bits of the index are read from the lowest. -/
-inductive LT (α : Type) where
+inductive Tab (α : Type) where
   | nil
-  | nd (a : α) (l r : LT α)
+  | nd (a : α) (l r : Tab α)
 deriving DecidableEq
 
-/-- The entries at even places. -/
-def evens {α : Type} : List α → List α
-  | [] => []
-  | [a] => [a]
-  | a :: _ :: l => a :: evens l
+/-- The entries at even places (`true`) or at odd places. -/
+noncomputable def alt {α : Type} (l : List α) : Bool → List α :=
+  List.rec (motive := fun _ => Bool → List α) (fun _ => [])
+    (fun a _ ih b => Bool.rec (ih true) (a :: ih false) b) l
 
-/-- The table of a list, with fuel. -/
-def LT.ofN {α : Type} : ℕ → List α → LT α
-  | f + 1, a :: l => .nd a (LT.ofN f (evens l)) (LT.ofN f (evens l.tail))
-  | _, _ => .nil
+/-- The table of a list; the first list is the fuel. -/
+noncomputable def Tab.ofL {α : Type} (f : List α) : List α → Tab α :=
+  List.rec (motive := fun _ => List α → Tab α) (fun _ => .nil) (fun _ _ ih l =>
+    List.rec (motive := fun _ => Tab α) .nil
+      (fun a l _ => .nd a (ih (alt l true)) (ih (alt l false))) l) f
 
 /-- The table of a list. -/
-def LT.of {α : Type} (l : List α) : LT α := LT.ofN l.length l
+noncomputable def Tab.of {α : Type} (l : List α) : Tab α := Tab.ofL l l
 
 /-- The entry at a place, or `d`. -/
-noncomputable def LT.get {α : Type} (d : α) (t : LT α) : ℕ → α :=
-  LT.rec (motive := fun _ => ℕ → α) (fun _ => d) (fun a _ _ il ir n =>
+noncomputable def Tab.get {α : Type} (d : α) (t : Tab α) : ℕ → α :=
+  Tab.rec (motive := fun _ => ℕ → α) (fun _ => d) (fun a _ _ il ir n =>
     Nat.rec (motive := fun _ => α) a (fun m _ => Bool.rec (ir (Nat.div m 2)) (il (Nat.div m 2))
       (Nat.beq (Nat.mod m 2) 0)) n) t
 
@@ -62,21 +67,25 @@ noncomputable def LT.get {α : Type} (d : α) (t : LT α) : ℕ → α :=
 def pk (B : ℤ) (l : List ℤ) : ℤ := l.foldr (fun a s => a + B * s) 0
 
 /-- A set of numbers as a bit mask. -/
-def mask (l : List ℕ) : ℕ := l.foldr (fun i s => s ||| 2 ^ i) 0
+noncomputable def orS (l : List ℕ) : ℕ :=
+  List.rec (motive := fun _ => ℕ) 0 (fun i _ s => Nat.lor (Nat.shiftLeft 1 i) s) l
 
 /-- All numbers of a list are in a mask. -/
 noncomputable def inM (M : ℕ) (sx : List ℕ) : Bool :=
-  List.rec (motive := fun _ => Bool) true
-    (fun i _ b => Bool.rec false b (Nat.beq (Nat.land (Nat.shiftRight M i) 1) 1)) sx
+  allR (fun i => Nat.beq (Nat.land (Nat.shiftRight M i) 1) 1) sx
 
 /-- A form in base `2 ^ 32`. -/
 noncomputable def pf (h : List ℤ) : ℤ :=
   List.rec (motive := fun _ => ℤ) 0 (fun a _ s => Int.add a (Int.mul 4294967296 s)) h
 
+theorem getD_prop {α : Type} {p : α → Prop} {l : List α} {d : α} (h : ∀ x ∈ l, p x) (hd : p d)
+    (i : ℕ) : p (l.getD i d) := by
+  by_cases hi : i < l.length
+  · rw [List.getD_eq_getElem _ _ hi]; exact h _ (List.getElem_mem hi)
+  · rwa [List.getD_eq_default _ _ (not_lt.1 hi)]
+
 /-- Entries at most `256`. -/
-noncomputable def small (h : List ℤ) : Bool :=
-  List.rec (motive := fun _ => Bool) true
-    (fun a _ b => Bool.rec false b (Nat.ble (Int.natAbs a) 256)) h
+noncomputable def small (h : List ℤ) : Bool := allR (fun a => Nat.ble (Int.natAbs a) 256) h
 
 /-- The packed form is at most `2 ^ 240`. -/
 noncomputable def lowF (h : ℤ) : Bool := Nat.ble (Int.natAbs h) (2 ^ 240)
@@ -91,11 +100,11 @@ noncomputable def cmb (path : List ℤ) (l : List (ℕ × ℕ)) : ℤ :=
     (fun p _ s => Int.add (Int.mul (Int.ofNat p.2) (path.getD p.1 0)) s) l
 
 /-- The packed matrix `∑ v ⊗ D`, added to `s`. -/
-noncomputable def sumV (R : LT ℤ) (path : List ℤ) (sx : List ℕ) :
+noncomputable def sumV (R : Tab ℤ) (path : List ℤ) (sx : List ℕ) :
     List (List (ℕ × ℕ)) → ℤ → ℤ :=
   List.rec (motive := fun _ => List (List (ℕ × ℕ)) → ℤ → ℤ) (fun _ s => s) (fun i _ ih co s =>
     List.rec (motive := fun _ => ℤ) 0 (fun c co' _ => is (cmb path c) fun d =>
-      is (Int.add (Int.mul (LT.get 0 R i) d) s) fun s => ih co' s) co) sx
+      is (Int.add (Int.mul (Tab.get 0 R i) d) s) fun s => ih co' s) co) sx
 
 /-- The packed identity matrix with `n` rows; the first one has its entry at the place `i`. -/
 def idP : ℕ → ℕ → ℤ
@@ -103,10 +112,10 @@ def idP : ℕ → ℕ → ℤ
   | n + 1, i => 4294967296 ^ i + 2 ^ 256 * idP n (i + 1)
 
 /-- **The fast check of the tree.** -/
-noncomputable def treeF (n : ℕ) (R : LT ℤ) (C : LT ℕ) (I : ℤ) (t : Tree) : List ℤ → Bool :=
+noncomputable def treeF (n : ℕ) (R : Tab ℤ) (C : Tab ℕ) (I : ℤ) (t : Tree) : List ℤ → Bool :=
   Tree.rec (motive := fun _ => List ℤ → Bool) (fun c sx De co path =>
       Nat.ble 1 De && Nat.ble De 2147483648 && Nat.beq sx.length n && Nat.beq co.length n &&
-        co.all cs8 && inM (LT.get 0 C c) sx &&
+        allR cs8 co && inM (Tab.get 0 C c) sx &&
         is (sumV R path sx co 0) fun s => decide (s = Int.mul (Int.ofNat De) I))
     (fun h _ _ a b path => small h && is (pf h) fun h =>
       lowF h && a (h :: path) && is (Int.neg h) fun g => b (g :: path)) t
@@ -125,69 +134,59 @@ theorem is_eq {β : Type} (c : ℤ) (f : ℤ → β) : is c f = f c := by
   | ofNat n => exact ns_eq n fun n => f (.ofNat n)
   | negSucc n => exact ns_eq n fun n => f (.negSucc n)
 
-theorem rec_and (a b : Bool) : Bool.rec (motive := fun _ => Bool) false b a = (a && b) := by
-  cases a <;> rfl
+theorem allR_eq {α : Type} (f : α → Bool) (l : List α) : allR f l = l.all f := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    rw [List.all_cons, ← ih]
+    change Bool.rec (motive := fun _ => Bool) false (allR f l) (f a) = _
+    cases f a <;> rfl
 
-theorem getD_evens {α : Type} (d : α) : ∀ (l : List α) (i : ℕ),
-    (evens l).getD i d = l.getD (2 * i) d
-  | [], i => by simp [evens]
-  | [a], 0 => rfl
-  | [a], i + 1 => by simp [evens, Nat.mul_succ]
-  | a :: b :: l, 0 => rfl
-  | a :: b :: l, i + 1 => by
-    simpa [evens, Nat.mul_succ] using getD_evens d l i
+theorem alt_spec {α : Type} (d : α) (l : List α) :
+    (∀ b, (alt l b).length ≤ l.length) ∧ ∀ i, (alt l true).getD i d = l.getD (2 * i) d ∧
+      (alt l false).getD i d = l.getD (2 * i + 1) d := by
+  induction l with
+  | nil => exact ⟨fun _ => le_rfl, fun _ => ⟨rfl, rfl⟩⟩
+  | cons a l ih =>
+    refine ⟨fun b => ?_, fun i => ⟨?_, (ih.2 i).1⟩⟩
+    · cases b
+      · exact (ih.1 true).trans (Nat.le_succ _)
+      · exact Nat.succ_le_succ (ih.1 false)
+    · cases i with
+      | zero => rfl
+      | succ i => exact (ih.2 i).2
 
-theorem length_evens {α : Type} : ∀ l : List α, (evens l).length ≤ l.length
-  | [] => le_rfl
-  | [a] => le_rfl
-  | a :: b :: l => by have := length_evens l; simp only [evens, List.length_cons]; omega
-
-theorem LT.get_ofN {α : Type} (d : α) : ∀ (f : ℕ) (l : List α) (i : ℕ), l.length ≤ f →
-    LT.get d (LT.ofN f l) i = l.getD i d
-  | 0, l, i, h => by
-    rw [List.length_eq_zero_iff.1 (Nat.le_zero.1 h)]; rfl
-  | f + 1, [], i, _ => rfl
-  | f + 1, a :: l, 0, _ => rfl
-  | f + 1, a :: l, i + 1, h => by
-    have h1 : l.length ≤ f := by simpa using h
-    have e : LT.get d (LT.ofN (f + 1) (a :: l)) (i + 1) = bif Nat.beq (i % 2) 0 then
-        LT.get d (LT.ofN f (evens l)) (i / 2) else LT.get d (LT.ofN f (evens l.tail)) (i / 2) := by
-      change Bool.rec (motive := fun _ => α) _ _ (Nat.beq (i % 2) 0) = _
-      cases Nat.beq (i % 2) 0 <;> rfl
-    rw [e, LT.get_ofN d f _ _ ((length_evens l).trans h1),
-      LT.get_ofN d f _ _ ((length_evens _).trans (by simp; omega)), getD_evens, getD_evens]
-    rcases Nat.mod_two_eq_zero_or_one i with h2 | h2
-    · have : 2 * (i / 2) = i := by omega
-      simp [h2, this]
-    · have : 2 * (i / 2) + 1 = i := by omega
-      cases l with
-      | nil => simp
-      | cons b l => rw [← this]; simp [show (2 * (i / 2) + 1) % 2 = 1 by omega,
-        show (2 * (i / 2) + 1) / 2 = i / 2 by omega]
+theorem Tab.get_ofL {α : Type} (d : α) : ∀ (f l : List α) (i : ℕ), l.length ≤ f.length →
+    Tab.get d (Tab.ofL f l) i = l.getD i d
+  | f, [], i, _ => by cases f <;> rfl
+  | _ :: f, a :: l, 0, _ => rfl
+  | c :: f, a :: l, i + 1, h => by
+    have h1 : l.length ≤ f.length := Nat.le_of_succ_le_succ h
+    obtain ⟨h2, h3⟩ := alt_spec d l
+    change Bool.rec (motive := fun _ => α) (Tab.get d (Tab.ofL f (alt l false)) (i / 2))
+      (Tab.get d (Tab.ofL f (alt l true)) (i / 2)) (Nat.beq (i % 2) 0) = l.getD i d
+    rw [get_ofL d f _ _ ((h2 _).trans h1), get_ofL d f _ _ ((h2 _).trans h1), (h3 _).1, (h3 _).2]
+    rcases Nat.mod_two_eq_zero_or_one i with h | h <;> rw [h]
+    · exact congrArg (l.getD · d) (by omega)
+    · exact congrArg (l.getD · d) (by omega)
 
 /-- **Lookup in the table of a list.** -/
-theorem LT.get_of {α : Type} (d : α) (l : List α) (i : ℕ) :
-    LT.get d (LT.of l) i = l.getD i d := LT.get_ofN d _ _ _ le_rfl
+theorem Tab.get_of {α : Type} (d : α) (l : List α) (i : ℕ) :
+    Tab.get d (Tab.of l) i = l.getD i d := Tab.get_ofL d _ _ _ le_rfl
 
-theorem testBit_mask (i : ℕ) : ∀ l : List ℕ, (mask l).testBit i = l.contains i
-  | [] => by simp [mask]
+theorem testBit_orS (i : ℕ) : ∀ l : List ℕ, (orS l).testBit i = true ↔ i ∈ l
+  | [] => by simp [orS]
   | a :: l => by
-    have := testBit_mask i l
-    simp only [mask, List.foldr_cons, Nat.testBit_or, Nat.testBit_two_pow] at this ⊢
-    rw [this, List.contains_cons, Bool.or_comm]
-    congr 1
-    simp [eq_comm, Bool.beq_eq_decide_eq]
+    change (1 <<< a ||| orS l).testBit i = true ↔ _
+    rw [Nat.testBit_or, Bool.or_eq_true, Nat.one_shiftLeft, Nat.testBit_two_pow, testBit_orS i l,
+      decide_eq_true_eq, List.mem_cons, eq_comm]
 
-theorem inM_iff (M : ℕ) : ∀ sx : List ℕ, inM M sx = true ↔ ∀ i ∈ sx, M.testBit i = true
-  | [] => by simp [inM]
-  | i :: sx => by
-    have e : inM M (i :: sx) = (Nat.beq (Nat.land (Nat.shiftRight M i) 1) 1 && inM M sx) :=
-      rec_and _ _
-    have e2 : Nat.beq (Nat.land (Nat.shiftRight M i) 1) 1 = M.testBit i := by
-      change ((M >>> i) &&& 1 == 1) = _
-      rw [Nat.testBit, Nat.and_comm 1, Nat.and_one_is_mod]
-      rcases Nat.mod_two_eq_zero_or_one (M >>> i) with h | h <;> simp [h]
-    rw [e, e2, Bool.and_eq_true, inM_iff M sx, List.forall_mem_cons]
+theorem inM_iff (M : ℕ) (sx : List ℕ) : inM M sx = true ↔ ∀ i ∈ sx, M.testBit i = true := by
+  have e : ∀ i, Nat.beq (Nat.land (Nat.shiftRight M i) 1) 1 = M.testBit i := fun i => by
+    change ((M >>> i) &&& 1 == 1) = _
+    rw [Nat.testBit, Nat.and_comm 1, Nat.and_one_is_mod]
+    rcases Nat.mod_two_eq_zero_or_one (M >>> i) with h | h <;> simp [h]
+  rw [inM, allR_eq, List.all_eq_true]; simp only [e]
 
 /-! ### Packed sums -/
 
@@ -208,15 +207,15 @@ theorem pk_mul (B c : ℤ) (a : List ℤ) : pk B (a.map fun x => c * x) = c * pk
   ring
 
 /-- Entries at most `K`, packed form at most `K 2 ^ 232`. -/
-def Bd (K : ℤ) (l : List ℤ) : Prop := (∀ x ∈ l, |x| ≤ K) ∧ |pk B₀ l| ≤ K * 2 ^ 232
+def LBd (K : ℤ) (l : List ℤ) : Prop := (∀ x ∈ l, |x| ≤ K) ∧ |pk B₀ l| ≤ K * 2 ^ 232
 
-theorem Bd.nonneg {K : ℤ} {l : List ℤ} (h : Bd K l) : 0 ≤ K := by
+theorem LBd.nonneg {K : ℤ} {l : List ℤ} (h : LBd K l) : 0 ≤ K := by
   have := (abs_nonneg _).trans h.2; omega
 
-theorem Bd.mono {K J : ℤ} {l : List ℤ} (h : Bd K l) (hJ : K ≤ J) : Bd J l :=
+theorem LBd.mono {K J : ℤ} {l : List ℤ} (h : LBd K l) (hJ : K ≤ J) : LBd J l :=
   ⟨fun x hx => (h.1 x hx).trans hJ, h.2.trans (by omega)⟩
 
-theorem Bd.nil : Bd 0 [] := ⟨by simp, by simp [pk]⟩
+theorem LBd.nil : LBd 0 [] := ⟨by simp, by simp [pk]⟩
 
 theorem abs_cadd {K J : ℤ} (hK : 0 ≤ K) (hJ : 0 ≤ J) (a b : List ℤ) (ha : ∀ x ∈ a, |x| ≤ K)
     (hb : ∀ x ∈ b, |x| ≤ J) : ∀ x ∈ cadd a b, |x| ≤ K + J := by
@@ -229,12 +228,12 @@ theorem abs_cadd {K J : ℤ} (hK : 0 ≤ K) (hJ : 0 ≤ J) (a b : List ℤ) (ha 
     have e : cadd m [] = m := by cases m <;> rfl
     exact fun x hx => (ha x (e ▸ hx)).trans (by omega)
 
-theorem Bd.cadd {K J : ℤ} {a b : List ℤ} (ha : Bd K a) (hb : Bd J b) : Bd (K + J) (cadd a b) :=
+theorem LBd.cadd {K J : ℤ} {a b : List ℤ} (ha : LBd K a) (hb : LBd J b) : LBd (K + J) (cadd a b) :=
   ⟨abs_cadd ha.nonneg hb.nonneg a b ha.1 hb.1, by
     rw [pk_cadd, add_mul]; exact (abs_add_le _ _).trans (add_le_add ha.2 hb.2)⟩
 
-theorem Bd.mul {K c L : ℤ} {a : List ℤ} (ha : Bd K a) (hc : |c| ≤ L) :
-    Bd (L * K) (a.map fun x => c * x) := by
+theorem LBd.mul {K c L : ℤ} {a : List ℤ} (ha : LBd K a) (hc : |c| ≤ L) :
+    LBd (L * K) (a.map fun x => c * x) := by
   have hL := (abs_nonneg c).trans hc
   refine ⟨fun x hx => ?_, ?_⟩
   · obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
@@ -242,14 +241,10 @@ theorem Bd.mul {K c L : ℤ} {a : List ℤ} (ha : Bd K a) (hc : |c| ≤ L) :
   · rw [pk_mul, abs_mul, mul_assoc]; exact mul_le_mul hc ha.2 (abs_nonneg _) hL
 
 theorem small_iff (h : List ℤ) : small h = true ↔ ∀ x ∈ h, |x| ≤ 256 := by
-  induction h with
-  | nil => simp [small]
-  | cons a h ih =>
-    have e : small (a :: h) = (Nat.ble a.natAbs 256 && small h) := rec_and _ _
-    rw [e, Bool.and_eq_true, ih, Nat.ble_eq, List.forall_mem_cons]
-    exact and_congr_left' (by rw [Int.abs_eq_natAbs]; omega)
+  rw [small, allR_eq, List.all_eq_true]
+  exact forall₂_congr fun x _ => by rw [Nat.ble_eq, Int.abs_eq_natAbs]; omega
 
-theorem bd_form {h : List ℤ} (h1 : small h = true) (h2 : lowF (pf h) = true) : Bd 256 h := by
+theorem bd_form {h : List ℤ} (h1 : small h = true) (h2 : lowF (pf h) = true) : LBd 256 h := by
   refine ⟨(small_iff h).1 h1, ?_⟩
   have := Nat.le_of_ble_eq_true h2
   rw [← pf_eq, Int.abs_eq_natAbs]; omega
@@ -266,19 +261,15 @@ theorem cmb_eq (path : List (List ℤ)) (c : List (ℕ × ℕ)) :
     change (p.2 : ℤ) * (path.map pf).getD p.1 0 + cmb (path.map pf) c = _
     rw [ih, e, ← pk_mul, ← pk_cadd]; rfl
 
-theorem bd_comb {path : List (List ℤ)} (hp : ∀ h ∈ path, Bd 256 h) {c : List (ℕ × ℕ)}
-    (hc : cs8 c = true) : Bd 65536 (comb path c) := by
-  have key : ∀ c : List (ℕ × ℕ), Bd (((List.rec (motive := fun _ => ℕ) 0
+theorem bd_comb {path : List (List ℤ)} (hp : ∀ h ∈ path, LBd 256 h) {c : List (ℕ × ℕ)}
+    (hc : cs8 c = true) : LBd 65536 (comb path c) := by
+  have key : ∀ c : List (ℕ × ℕ), LBd (((List.rec (motive := fun _ => ℕ) 0
       (fun p _ s => Nat.add p.2 s) c : ℕ) : ℤ) * 256) (comb path c) := by
     intro c
     induction c with
-    | nil => simpa [comb] using Bd.nil
+    | nil => simpa [comb] using LBd.nil
     | cons p c ih =>
-      have h1 : Bd 256 (path.getD p.1 []) := by
-        by_cases h : p.1 < path.length
-        · rw [List.getD_eq_getElem _ _ h]; exact hp _ (List.getElem_mem h)
-        · rw [List.getD_eq_default _ _ (by omega)]; exact Bd.nil.mono (by norm_num)
-      refine ((h1.mul (c := p.2) (L := p.2) (by simp)).cadd ih).mono (le_of_eq ?_)
+      refine (((getD_prop hp (LBd.nil.mono (by norm_num)) p.1).mul (c := p.2) (L := p.2) (by simp)).cadd ih).mono (le_of_eq ?_)
       rw [← add_mul, ← Nat.cast_add]; rfl
   have := Nat.le_of_ble_eq_true hc
   exact (key c).mono (by omega)
@@ -289,10 +280,10 @@ def pM (M : List (List ℤ)) : ℤ := pk (2 ^ 256) (M.map (pk B₀))
 theorem pM_nil (n : ℕ) : pM (List.replicate n []) = 0 := by
   induction n <;> simp_all [pM, pk, List.replicate_succ]
 
-theorem addOuter_spec {K J : ℤ} {D : List ℤ} (hD : Bd K D) (v : List ℤ) (M : List (List ℤ))
-    (hv : ∀ a ∈ v, |a| ≤ 8) (hl : v.length ≤ M.length) (hM : ∀ r ∈ M, Bd J r) :
+theorem addOuter_spec {K J : ℤ} {D : List ℤ} (hD : LBd K D) (v : List ℤ) (M : List (List ℤ))
+    (hv : ∀ a ∈ v, |a| ≤ 8) (hl : v.length ≤ M.length) (hM : ∀ r ∈ M, LBd J r) :
     (addOuter v D M).length = M.length ∧ pM (addOuter v D M) = pk (2 ^ 256) v * pk B₀ D + pM M ∧
-      ∀ r ∈ addOuter v D M, Bd (8 * K + J) r := by
+      ∀ r ∈ addOuter v D M, LBd (8 * K + J) r := by
   have hK := hD.nonneg
   induction v generalizing M with
   | nil => simpa [addOuter, pk] using fun r hr => (hM r hr).mono (by omega)
@@ -312,15 +303,15 @@ theorem addOuter_spec {K J : ℤ} {D : List ℤ} (hD : Bd K D) (v : List ℤ) (M
       · simp only [addOuter, List.mem_cons, forall_eq_or_imp]
         exact ⟨(hD.mul hv.1).cadd hM.1, i3⟩
 
-theorem sumV_spec {R' : LT ℤ} {vs : List (List ℤ)} {path : List (List ℤ)} {n : ℕ}
-    (hR : ∀ i, LT.get 0 R' i = pk (2 ^ 256) (vs.getD i []))
-    (hv : ∀ v ∈ vs, v.length ≤ n ∧ ∀ a ∈ v, |a| ≤ 8) (hp : ∀ h ∈ path, Bd 256 h) (sx : List ℕ)
+theorem sumV_spec {R' : Tab ℤ} {vs : List (List ℤ)} {path : List (List ℤ)} {n : ℕ}
+    (hR : ∀ i, Tab.get 0 R' i = pk (2 ^ 256) (vs.getD i []))
+    (hv : ∀ v ∈ vs, v.length ≤ n ∧ ∀ a ∈ v, |a| ≤ 8) (hp : ∀ h ∈ path, LBd 256 h) (sx : List ℕ)
     (co : List (List (ℕ × ℕ))) (hl : sx.length = co.length) (hc : ∀ c ∈ co, cs8 c = true) (s : ℤ) :
     let M := outer (sx.map fun i => vs.getD i []) (co.map (comb path)) (List.replicate n [])
     M.length = n ∧ sumV R' (path.map pf) sx co s = s + pM M ∧
-      ∀ r ∈ M, Bd (524288 * sx.length) r := by
+      ∀ r ∈ M, LBd (524288 * sx.length) r := by
   induction sx generalizing co s with
-  | nil => simpa [outer, sumV, pM_nil] using fun _ => Bd.nil
+  | nil => simpa [outer, sumV, pM_nil] using fun _ => LBd.nil
   | cons i sx ih =>
     cases co with
     | nil => simp at hl
@@ -328,16 +319,13 @@ theorem sumV_spec {R' : LT ℤ} {vs : List (List ℤ)} {path : List (List ℤ)} 
       simp only [List.mem_cons, forall_eq_or_imp, List.length_cons, Nat.add_right_cancel_iff]
         at hc hl
       obtain ⟨i1, i2, i3⟩ := ih co hl hc.2 (pk (2 ^ 256) (vs.getD i []) * pk B₀ (comb path c) + s)
-      have h1 : (vs.getD i []).length ≤ n ∧ ∀ a ∈ vs.getD i [], |a| ≤ 8 := by
-        by_cases h : i < vs.length
-        · rw [List.getD_eq_getElem _ _ h]; exact hv _ (List.getElem_mem h)
-        · rw [List.getD_eq_default _ _ (not_lt.1 h)]; simp
+      have h1 := getD_prop (d := []) hv (by simp) i
       obtain ⟨j1, j2, j3⟩ := addOuter_spec (bd_comb hp hc.1) _ _ h1.2 (h1.1.trans i1.ge) i3
       refine ⟨j1.trans i1, ?_, fun r hr => (j3 r hr).mono (by rw [List.length_cons]; push_cast; omega)⟩
       have e : sumV R' (path.map pf) (i :: sx) (c :: co) s = sumV R' (path.map pf) sx co
           (pk (2 ^ 256) (vs.getD i []) * pk B₀ (comb path c) + s) := by
         rw [← hR, ← cmb_eq]
-        change is (cmb (path.map pf) c) (fun d => is (LT.get 0 R' i * d + s)
+        change is (cmb (path.map pf) c) (fun d => is (Tab.get 0 R' i * d + s)
           fun s => sumV R' (path.map pf) sx co s) = _
         rw [is_eq, is_eq]
       rw [e, i2]
@@ -356,7 +344,7 @@ theorem pk_eq_zero (l : List ℤ) (h : ∀ x ∈ l, |x| < B₀) (h0 : pk B₀ l 
 
 /-- **A small matrix is determined by its packed sum.** -/
 theorem isDiag_of_pM {De : ℕ} (hDe : De ≤ 2147483648) : ∀ (M : List (List ℤ)) (i : ℕ),
-    i + M.length ≤ 8 → (∀ r ∈ M, Bd 4194304 r) → pM M = De * idP M.length i →
+    i + M.length ≤ 8 → (∀ r ∈ M, LBd 4194304 r) → pM M = De * idP M.length i →
     isDiag De i M = true
   | [], _, _, _, _ => rfl
   | r :: M, i, hi, hM, h => by
@@ -392,18 +380,18 @@ theorem isDiag_of_pM {De : ℕ} (hDe : De ≤ 2147483648) : ∀ (M : List (List 
 /-! ### The tree -/
 
 theorem leafOK_of_treeF {n : ℕ} {vs : List (List ℤ)} {cs : List (List ℕ)} {I : ℤ}
-    (hs : sideF n vs I = true) {path : List (List ℤ)} (hp : ∀ h ∈ path, Bd 256 h) {c : ℕ}
+    (hs : sideF n vs I = true) {path : List (List ℤ)} (hp : ∀ h ∈ path, LBd 256 h) {c : ℕ}
     {sx : List ℕ} {De : ℕ} {co : List (List (ℕ × ℕ))}
-    (h : treeF n (LT.of (vs.map (pk (2 ^ 256)))) (LT.of (cs.map mask)) I (.leaf c sx De co)
+    (h : treeF n (Tab.of (vs.map (pk (2 ^ 256)))) (Tab.of (cs.map orS)) I (.leaf c sx De co)
       (path.map pf) = true) : leafOK n vs cs path c sx De co = true := by
-  simp only [treeF, is_eq, Bool.and_eq_true, decide_eq_true_eq, Nat.ble_eq, Nat.beq_eq,
-    List.all_eq_true, inM_iff, LT.get_of] at h
+  simp only [treeF, is_eq, allR_eq, Bool.and_eq_true, decide_eq_true_eq, Nat.ble_eq, Nat.beq_eq,
+    List.all_eq_true, inM_iff, Tab.get_of] at h
   simp only [sideF, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hs
   obtain ⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩ := h
   obtain ⟨⟨⟨s1, s2⟩, rfl⟩, s4⟩ := hs
-  have e1 : (cs.map mask).getD c 0 = mask (cs.getD c []) := List.getD_map _ [] mask
-  have hR : ∀ i, LT.get 0 (LT.of (vs.map (pk (2 ^ 256)))) i = pk (2 ^ 256) (vs.getD i []) :=
-    fun i => by rw [LT.get_of]; exact List.getD_map _ [] (pk (2 ^ 256))
+  have e1 : (cs.map orS).getD c 0 = orS (cs.getD c []) := List.getD_map _ [] orS
+  have hR : ∀ i, Tab.get 0 (Tab.of (vs.map (pk (2 ^ 256)))) i = pk (2 ^ 256) (vs.getD i []) :=
+    fun i => by rw [Tab.get_of]; exact List.getD_map _ [] (pk (2 ^ 256))
   obtain ⟨m1, m2, m3⟩ := sumV_spec (path := path) hR s4 hp sx co (h3.trans h4.symm) h5 0
   rw [zero_add] at m2
   have hc : c < cs.length := by
@@ -411,21 +399,22 @@ theorem leafOK_of_treeF {n : ℕ} {vs : List (List ℤ)} {cs : List (List ℕ)} 
     obtain ⟨i, hi⟩ := List.exists_mem_of_length_pos (l := sx) (by omega)
     have := h6 i hi
     rw [e1, List.getD_eq_default _ _ (not_lt.1 hc)] at this
-    simp [mask] at this
+    simp [orS] at this
   have hd := isDiag_of_pM h2 _ 0 (by rw [m1]; omega)
     (fun r hr => (m3 r hr).mono (by omega)) (by rw [m1, ← m2]; exact h7)
   simp only [leafOK, Bool.and_eq_true, bne_iff_ne, beq_iff_eq, decide_eq_true_eq,
     List.all_eq_true]
-  exact ⟨⟨⟨⟨⟨by omega, h3⟩, h4⟩, fun i hi => by rw [← testBit_mask, ← e1]; exact h6 i hi⟩, hc⟩, hd⟩
+  refine ⟨⟨⟨⟨⟨by omega, h3⟩, h4⟩, fun i hi => ?_⟩, hc⟩, hd⟩
+  rw [List.contains_iff_mem, ← testBit_orS, ← e1]; exact h6 i hi
 
 /-- **The fast check of the tree is sound.** -/
-theorem treeOK_of_treeF {n : ℕ} {vs : List (List ℤ)} {cs : List (List ℕ)} {I : ℤ} {R' : LT ℤ}
-    {C' : LT ℕ} (hs : sideF n vs I = true) (hR : R' = LT.of (vs.map (pk (2 ^ 256))))
-    (hC : C' = LT.of (cs.map mask)) {T : Tree} {path : List (List ℤ)}
+theorem treeOK_of_treeF {n : ℕ} {vs : List (List ℤ)} {cs : List (List ℕ)} {I : ℤ} {R' : Tab ℤ}
+    {C' : Tab ℕ} (hs : sideF n vs I = true) (hR : R' = Tab.of (vs.map (pk (2 ^ 256))))
+    (hC : C' = Tab.of (cs.map orS)) {T : Tree} {path : List (List ℤ)}
     (hp : (path.all fun h => small h && lowF (pf h)) = true)
     (h : treeF n R' C' I T (path.map pf) = true) : treeOK n vs cs path T = true := by
   subst hR hC
-  replace hp : ∀ h ∈ path, Bd 256 h := fun h hh => by
+  replace hp : ∀ h ∈ path, LBd 256 h := fun h hh => by
     have := List.all_eq_true.1 hp h hh
     rw [Bool.and_eq_true] at this
     exact bd_form this.1 this.2
@@ -441,7 +430,7 @@ theorem treeOK_of_treeF {n : ℕ} {vs : List (List ℤ)} {cs : List (List ℕ)} 
       have := pk_mul B₀ (-1) g
       simp only [neg_mul, one_mul] at this
       rw [pf_eq, pf_eq, this]; rfl
-    have hg' : Bd 256 (g.map fun x => -x) := by
+    have hg' : LBd 256 (g.map fun x => -x) := by
       simpa using hg.mul (c := -1) (L := 1) (by norm_num)
     rw [treeOK, Bool.and_eq_true]
     refine ⟨ihp (path := g :: path) h3 ?_, ihq (path := (g.map fun x => -x) :: path) ?_ ?_⟩

@@ -37,21 +37,17 @@ noncomputable def nz (M k : ℕ) : Bool :=
   Nat.rec (motive := fun _ => Bool) true (fun i b => Bool.rec b false
     (Nat.beq (Nat.land (Nat.shiftRight M (Nat.mul 64 i)) 18446744073709551615) 0)) k
 
-/-- The set of the rays of a cone. -/
-noncomputable def orS (l : List ℕ) : ℕ :=
-  List.rec (motive := fun _ => ℕ) 0 (fun i _ s => Nat.lor (Nat.shiftLeft 1 i) s) l
-
 /-- The common minimal monomials, starting from `s`. -/
-noncomputable def landS (RM : LT ℕ) (l : List ℕ) : ℕ → ℕ :=
+noncomputable def landS (RM : Tab ℕ) (l : List ℕ) : ℕ → ℕ :=
   List.rec (motive := fun _ => ℕ → ℕ) (fun s => s)
-    (fun i _ ih s => ns (Nat.land (LT.get 0 RM i) s) ih) l
+    (fun i _ ih s => ns (Nat.land (Tab.get 0 RM i) s) ih) l
 
 /-- **The fast check of a cone**, given by its rays and the number of its partition; `N` is the
 number of rays, `NP` the number of polynomials. -/
-noncomputable def coneP (N NP : ℕ) (RM GM : LT ℕ) (E : List (ℕ × ℕ)) (c : List ℕ × ℕ) : Bool :=
+noncomputable def coneP (N NP : ℕ) (RM GM : Tab ℕ) (E : List (ℕ × ℕ)) (c : List ℕ × ℕ) : Bool :=
   ns (orS c.1) fun m => ns (landS RM c.1 (Nat.sub (Nat.pow 2 (Nat.mul 64 NP)) 1)) fun M =>
-    Nat.blt 0 m && Nat.blt m (Nat.pow 2 N) && nz M NP && sub m (LT.get 0 GM c.2) &&
-      E.all fun e => sub m e.1 || sub m e.2
+    Nat.blt 0 m && Nat.blt m (Nat.pow 2 N) && nz M NP && sub m (Tab.get 0 GM c.2) &&
+      allR (fun e => sub m e.1 || sub m e.2) E
 
 /-- A partition of the terms is allowed on a ray. -/
 def grAll (S : Data) (G : List (List ℕ)) (r : Ray) : Bool := G.all (S.grpOK [r])
@@ -87,20 +83,12 @@ theorem sub_imp {a b : ℕ} (h : sub a b = true) {i : ℕ} (hi : a.testBit i = t
   rw [← h1, Nat.testBit_and, Bool.and_eq_true] at hi
   exact hi.2
 
-theorem testBit_orS {i : ℕ} : ∀ {l : List ℕ}, i ∈ l → (orS l).testBit i = true
-  | a :: l, h => by
-    change (1 <<< a ||| orS l).testBit i = true
-    rw [Nat.testBit_or, Bool.or_eq_true, Nat.one_shiftLeft, Nat.testBit_two_pow]
-    rcases List.mem_cons.1 h with h | h
-    · exact .inl (by simp [h])
-    · exact .inr (testBit_orS h)
-
-theorem testBit_landS {RM : LT ℕ} {t : ℕ} : ∀ {l : List ℕ} {s : ℕ},
+theorem testBit_landS {RM : Tab ℕ} {t : ℕ} : ∀ {l : List ℕ} {s : ℕ},
     (landS RM l s).testBit t = true →
-    s.testBit t = true ∧ ∀ i ∈ l, (LT.get 0 RM i).testBit t = true
+    s.testBit t = true ∧ ∀ i ∈ l, (Tab.get 0 RM i).testBit t = true
   | [], s, h => ⟨h, by simp⟩
   | a :: l, s, h => by
-    change (ns (LT.get 0 RM a &&& s) (landS RM l)).testBit t = true at h
+    change (ns (Tab.get 0 RM a &&& s) (landS RM l)).testBit t = true at h
     rw [ns_eq] at h
     obtain ⟨h1, h2⟩ := testBit_landS h
     rw [Nat.testBit_and, Bool.and_eq_true] at h1
@@ -159,26 +147,26 @@ theorem masks_spec {n : ℕ} : ∀ {rs : List Ray}, rs ≠ [] → (∀ r ∈ rs,
 
 /-- **The fast check of a cone is sound.** -/
 theorem coneOK_of_coneP {S : Data} {R : List Ray} {Gs : List (List (List ℕ))}
-    {exs E : List (ℕ × ℕ)} {RM GM : LT ℕ} {N NP : ℕ} (hs : sideC S R Gs exs = true)
-    (hN : N = R.length) (hP : NP = S.P.length) (hR : RM = LT.of (R.map fun r => pkN r.ms))
-    (hG : GM = LT.of (Gs.map fun G => msk R (grAll S G))) (hE : E = exT R exs)
+    {exs E : List (ℕ × ℕ)} {RM GM : Tab ℕ} {N NP : ℕ} (hs : sideC S R Gs exs = true)
+    (hN : N = R.length) (hP : NP = S.P.length) (hR : RM = Tab.of (R.map fun r => pkN r.ms))
+    (hG : GM = Tab.of (Gs.map fun G => msk R (grAll S G))) (hE : E = exT R exs)
     {c : List ℕ × ℕ} (h : coneP N NP RM GM E c = true) : S.coneOK R (mkCone Gs c) = true := by
   subst hN hP hR hG hE
   simp only [sideC, Bool.and_eq_true, List.all_eq_true, beq_iff_eq, decide_eq_true_eq,
     List.contains_iff_mem] at hs
   obtain ⟨⟨s1, s2⟩, s3⟩ := hs
-  simp only [coneP, ns_eq, Bool.and_eq_true, Nat.blt_eq, LT.get_of, List.all_eq_true,
+  simp only [coneP, ns_eq, allR_eq, Bool.and_eq_true, Nat.blt_eq, Tab.get_of, List.all_eq_true,
     Bool.or_eq_true] at h
   obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := h
   have b1 : ∀ i ∈ c.1, i < R.length := fun i hi => by
     by_contra hc
     have := Nat.testBit_lt_two_pow (lt_of_lt_of_le h2 (Nat.pow_le_pow_right two_pos (not_lt.1 hc)))
-    rw [testBit_orS hi] at this; cases this
+    rw [(testBit_orS _ _).2 hi] at this; cases this
   have b2 : c.1 ≠ [] := fun h => by rw [h] at h1; exact absurd h1 (lt_irrefl 0)
   have b3 : ∀ {f : Ray → Bool}, sub (orS c.1) (msk R f) = true →
       ∀ r ∈ c.1.map fun i => R.getD i ray0, f r = true := fun {f} hf r hr => by
     obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr
-    exact (testBit_msk f R i (sub_imp hf (testBit_orS hi))).2
+    exact (testBit_msk f R i (sub_imp hf ((testBit_orS _ _).2 hi))).2
   have b4 : ∀ i ∈ c.1, R.getD i ray0 ∈ R := fun i hi => by
     rw [List.getD_eq_getElem _ _ (b1 i hi)]; exact List.getElem_mem _
   obtain ⟨m1, m2⟩ := masks_spec (n := S.P.length) (rs := c.1.map fun i => R.getD i ray0)
@@ -186,7 +174,7 @@ theorem coneOK_of_coneP {S : Data} {R : List Ray} {Gs : List (List (List ℕ))}
   have b5 : c.2 < Gs.length := by
     by_contra hc
     obtain ⟨i, hi⟩ := List.exists_mem_of_ne_nil _ b2
-    have := sub_imp h4 (testBit_orS hi)
+    have := sub_imp h4 ((testBit_orS _ _).2 hi)
     rw [List.getD_eq_default _ _ (by simpa using hc)] at this
     simp at this
   rw [List.getD_eq_getElem _ _ (by simpa using b5), List.getElem_map] at h4
@@ -201,7 +189,7 @@ theorem coneOK_of_coneP {S : Data} {R : List Ray} {Gs : List (List (List ℕ))}
       intro r hr
       obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr
       have h8 := (testBit_landS h6).2 i hi
-      rw [LT.get_of, List.getD_eq_getElem _ _ (by simpa using b1 i hi), List.getElem_map,
+      rw [Tab.get_of, List.getD_eq_getElem _ _ (by simpa using b1 i hi), List.getElem_map,
         ← List.getD_eq_getElem _ ray0 (b1 i hi), testBit_pkN hj _ _ (s1 _ (b4 i hi)).2] at h8
       exact h8)
     rw [List.getD_eq_getElem _ _ hk] at h7
