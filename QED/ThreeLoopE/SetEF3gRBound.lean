@@ -12,7 +12,8 @@ public import QED.ThreeLoopE.SetEF3gRV3
 public import QED.ThreeLoopE.SetEF3gRV4
 public import QED.ThreeLoopE.SetEF3gRTreeChk
 public import QED.ThreeLoopE.SetEF3gRConeChk
-public import QED.ThreeLoopE.SetEThmRElabTree
+import QED.ThreeLoopE.SetEThmRElabTree
+public import QED.ThreeLoopE.SetEThmRSound
 
 /-!
 # The bound for the data of f3g by Theorem R
