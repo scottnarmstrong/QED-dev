@@ -22,6 +22,7 @@ public section
 
 open Complex Filter Metric Set Topology QED.Algebra.IBPCert
 open QED.DimReg QED.DimReg.Sector QED.DimReg.ThreeLoop QED.DimReg.LineCont
+open QED.DimReg.TwoLoopSESector (Irr)
 
 namespace QED.ThreeLoopD
 
@@ -55,7 +56,7 @@ private theorem i9_reGt_abs {ε : ℂ} (hε : ε.re ∈ Ioo (9 / 25) (11 / 25)) 
   · nlinarith [mul_le_mul_of_nonneg_left hε.2.le hb]
   · nlinarith [mul_le_mul_of_nonpos_left hε.1.le (le_of_not_ge hb)]
 
-private theorem i9_eq_val8 {ε : ℂ} (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0) :
+private theorem i9_eq_val8_of_irr {ε : ℂ} (hε : |ε.re| < 1 / 2) (hd : Irr (4 - 2 * ε)) :
     d8UnitVal d8I9Sector ε = val8 (toVec 9 sdM9.1) (4 - 2 * ε) := by
   let n := toVec 9 sdM9.1
   have hn : ∀ i, 0 ≤ n i := by decide +kernel
@@ -65,11 +66,14 @@ private theorem i9_eq_val8 {ε : ℂ} (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0
     exact_mod_cast (show ∑ i : Fin 9, n i = 5 by decide +kernel)
   have hmax : ∀ i : Fin 9, max 1 (n i) = 1 := by decide +kernel
   obtain ⟨K, σ, hg⟩ := exists_equiv_mellinActiveEmb8 d8I9Emb d8I9Emb_ne_last
-  exact d8UnitVal_eq_val8 d8I9Sector d8I9Weight 3 (by decide)
+  exact d8UnitVal_eq_val8_of_irr d8I9Sector d8I9Weight 3 (by decide)
     d8I9Emb σ hg n hn h8 d8I9Emb_label d8I9Label_active hsum hmax
     (fun x => (d8I9Poly_eval x).symm) d8I9Poly_pos (face8_linear_witness _ hlin _ d8I9Emb_label)
-    (fun _ _ hp k => (i9Bounds hp k).1) him (i9_reGt hε)
-    (d8Unit_regular d8I9Sector (fun _ _ hp k => (i9Bounds hp k).2.2.2.1) him)
+    (fun _ _ hp k => (i9Bounds hp k).1) hd (i9_reGt hε)
+    (d8Unit_regular_of_irr d8I9Sector (fun _ _ hp k => (i9Bounds hp k).2.2.2.1) hd)
+
+private theorem i9_eq_val8 {ε : ℂ} (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0) :
+    d8UnitVal d8I9Sector ε = val8 (toVec 9 sdM9.1) (4 - 2 * ε) := i9_eq_val8_of_irr hε (irr_dim him)
 
 private noncomputable def i9Norm (f : ℂ → ℂ) (ε : ℂ) : ℂ :=
   i9Beta (1 - ε) (1 - ε) * (Gamma (3 * ε - 1) * f ε) / Gamma (1 + ε) ^ 3
@@ -153,10 +157,9 @@ private theorem i9Physical_eq_feyn {ε : ℂ} (hε : ε.re ∈ Ioo (9 / 25) (11 
     (d8BubbleFamily_F_pos false) rfl ha hb (i9_reGt_abs hε)
   rw [hI, d8_i9Schwinger_eq_i9Feyn he hg hi, i9Norm]
 
-/-- Near zero, at nonreal dimensions, I₉ agrees with its normalized val8 value. -/
-theorem setDMasterI9_eq_val8Normalized_of_nonreal :
-    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
-      setDMasterI9 ε = setDVal8Normalized SetDCertFull.sdM9.1 ε := by
+/-- Near zero, at irrational dimensions, I₉ agrees with its normalized val8 value. -/
+theorem setDMasterI9_eq_val8Normalized_of_irr :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) → setDMasterI9 ε = setDVal8Normalized sdM9.1 ε := by
   let B := ball (0 : ℂ) (1 / 40)
   let P : Set ℂ := {z | 0 < z.re ∧ z.re < 1 / 2}
   let U := B ∪ P
@@ -200,16 +203,18 @@ theorem setDMasterI9_eq_val8Normalized_of_nonreal :
     have hp : 0 < z.re := (by norm_num : (0 : ℝ) < 9 / 25).trans hz.1
     change i9Glued z = d8UnitVal d8I9Sector z / Gamma (1 + z) ^ 3
     rw [i9Glued, ite_eq_left hp, i9Physical_eq_feyn hz]) (Or.inl (mem_ball_self (by norm_num)))
-  have hs : {z : ℂ | z.im ≠ 0} ⊆ {(0 : ℂ)}ᶜ := by
-    intro z hz hz0
-    exact hz (by simpa only [mem_singleton_iff.mp hz0] using zero_im)
-  filter_upwards [he.filter_mono (nhdsWithin_mono _ hs),
-    nhdsWithin_le_nhds (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1 / 40)),
-    self_mem_nhdsWithin] with z hz hB hIm
+  filter_upwards [he,
+    nhdsWithin_le_nhds (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1 / 40))] with z hz hB hd
   change i9Glued z = d8UnitVal d8I9Sector z / Gamma (1 + z) ^ 3 at hz
   have hre : |z.re| < 1 / 2 := (abs_re_le_norm z).trans_lt
     ((by simpa only [mem_ball, dist_zero_right] using hB : ‖z‖ < 1 / 40).trans (by norm_num))
-  rw [i9Glued_disk hB, i9_eq_val8 hre hIm] at hz
+  rw [i9Glued_disk hB, i9_eq_val8_of_irr hre hd] at hz
   exact hz
+
+/-- Near zero, at nonreal dimensions, I₉ agrees with its normalized val8 value. -/
+theorem setDMasterI9_eq_val8Normalized_of_nonreal :
+    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
+      setDMasterI9 ε = setDVal8Normalized SetDCertFull.sdM9.1 ε :=
+  eventually_nonreal_of_irr setDMasterI9_eq_val8Normalized_of_irr
 
 end QED.ThreeLoopD

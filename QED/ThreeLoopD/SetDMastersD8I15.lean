@@ -76,9 +76,9 @@ private theorem i15Glued_disk {ε : ℂ} (hε : ε ∈ ball (0 : ℂ) (1 / 40)) 
     rw [i15Positive, i15_normalize, i15T_eq_i15Feyn h (by linarith)]
   · rfl
 
-/-- Near zero, at nonreal dimensions, I₁₅ agrees with its normalized val8 value. -/
-theorem setDMasterI15_eq_val8Normalized_of_nonreal :
-    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
+/-- Near zero, at irrational dimensions, I₁₅ agrees with its normalized val8 value. -/
+theorem setDMasterI15_eq_val8Normalized_of_irr :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), TwoLoopSESector.Irr (4 - 2 * ε) →
       setDMasterI15 ε = setDVal8Normalized SetDCertFull.sdM15.1 ε := by
   let B := ball (0 : ℂ) (1 / 40)
   let P : Set ℂ := {z | 0 < z.re ∧ z.re < 13 / 20}
@@ -128,17 +128,19 @@ theorem setDMasterI15_eq_val8Normalized_of_nonreal :
     change i15Glued z = d8I15PhysicalVal z / Gamma (1 + z) ^ 3
     rw [i15Glued, ite_eq_left hpos, d8I15PhysicalVal_eq_sunrise hz.1 hz.2]
     rfl) (Or.inl (mem_ball_self (by norm_num)))
-  have hs : {z : ℂ | z.im ≠ 0} ⊆ {(0 : ℂ)}ᶜ := by
-    intro z hz hz0
-    exact hz (by simpa only [mem_singleton_iff.mp hz0] using zero_im)
-  filter_upwards [he.filter_mono (nhdsWithin_mono _ hs),
-    nhdsWithin_le_nhds (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1 / 40)),
-    self_mem_nhdsWithin] with z hz hB hIm
+  filter_upwards [he,
+    nhdsWithin_le_nhds (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1 / 40))] with z hz hB hd
   change i15Glued z = d8I15PhysicalVal z / Gamma (1 + z) ^ 3 at hz
   rw [i15Glued_disk hB] at hz
   have hre : |z.re| < 13 / 20 := (abs_re_le_norm z).trans_lt
     ((by simpa only [mem_ball, dist_zero_right] using hB : ‖z‖ < 1 / 40).trans (by norm_num))
-  rw [d8I15PhysicalVal_eq_val8 hre hIm] at hz
+  rw [d8I15PhysicalVal_eq_val8_of_irr hre hd] at hz
   exact hz
+
+/-- Near zero, at nonreal dimensions, I₁₅ agrees with its normalized val8 value. -/
+theorem setDMasterI15_eq_val8Normalized_of_nonreal :
+    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
+      setDMasterI15 ε = setDVal8Normalized SetDCertFull.sdM15.1 ε :=
+  eventually_nonreal_of_irr setDMasterI15_eq_val8Normalized_of_irr
 
 end QED.ThreeLoopD

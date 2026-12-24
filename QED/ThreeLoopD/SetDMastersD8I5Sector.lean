@@ -58,7 +58,7 @@ private theorem i5_reGt_abs {ε : ℂ} (ha : 0 < ε.re) (hb : ε.re < 1 / 40) :
     have hB' : (f.2.2 : ℝ) ≤ 6 := by exact_mod_cast (abs_le.mp hB).2
     nlinarith [mul_le_mul_of_nonneg_right hB' ha.le]
 
-theorem d8_i5_eq_val8 {ε : ℂ} (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0) :
+theorem d8_i5_eq_val8_of_irr {ε : ℂ} (hε : |ε.re| < 1 / 2) (hd : TwoLoopSESector.Irr (4 - 2 * ε)) :
     d8UnitVal d8I5Sector ε = val8 (toVec 9 sdM5.1) (4 - 2 * ε) := by
   let n := toVec 9 sdM5.1
   have hn : ∀ i, 0 ≤ n i := by decide +kernel
@@ -68,11 +68,15 @@ theorem d8_i5_eq_val8 {ε : ℂ} (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0) :
     exact_mod_cast (show ∑ i : Fin 9, n i = 6 by decide +kernel)
   have hmax : ∀ i : Fin 9, max 1 (n i) = 1 := by decide +kernel
   obtain ⟨K, σ, hg⟩ := exists_equiv_mellinActiveEmb8 d8I5Emb d8I5Emb_ne_last
-  exact d8UnitVal_eq_val8 d8I5Sector d8I5Weight 2 (by decide)
+  exact d8UnitVal_eq_val8_of_irr d8I5Sector d8I5Weight 2 (by decide)
     d8I5Emb σ hg n hn h8 d8I5Emb_label d8I5Label_active hsum hmax
     (fun x => (d8I5Poly_eval x).symm) d8I5Poly_pos (face8_linear_witness _ hlin _ d8I5Emb_label)
-    (fun _ _ hp k => (i5Bounds hp k).1) him (d8_i5_reGt hε)
-    (d8Unit_regular d8I5Sector (fun _ _ hp k => (i5Bounds hp k).2.2.2.1) him)
+    (fun _ _ hp k => (i5Bounds hp k).1) hd (d8_i5_reGt hε)
+    (d8Unit_regular_of_irr d8I5Sector (fun _ _ hp k => (i5Bounds hp k).2.2.2.1) hd)
+
+theorem d8_i5_eq_val8 {ε : ℂ} (hε : |ε.re| < 1 / 2) (him : ε.im ≠ 0) :
+    d8UnitVal d8I5Sector ε = val8 (toVec 9 sdM5.1) (4 - 2 * ε) :=
+  d8_i5_eq_val8_of_irr hε (irr_dim him)
 
 /-- The absolutely convergent I₅ sector on the positive part of the small disk. -/
 theorem d8_i5_eq_schwinger {ε : ℂ} (ha : 0 < ε.re) (hb : ε.re < 1 / 40) :

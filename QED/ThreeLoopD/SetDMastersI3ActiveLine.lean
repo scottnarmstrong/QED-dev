@@ -7,6 +7,7 @@ module
 
 public import QED.ThreeLoopD.SetDMastersI3Def
 public import QED.ThreeLoopD.SetDMastersI3ActivePoly
+public import QED.DimReg.IrrDim
 import QED.DimReg.ThreeLoopVal8ContPoint
 
 /-!
@@ -198,20 +199,13 @@ private theorem i3CertLabel_active (dot : Bool) (i : Fin 6) :
 
 /-- On the physical line, both certificate values are the LP integral
 times its Gamma prefactor. -/
-theorem val8_i3CertLabel_eq_lp (dot : Bool) {ε : ℂ} (hε : |ε.re| < 1 / 40)
-    (him : ε.im ≠ 0) :
+theorem val8_i3CertLabel_eq_lp_of_irr (dot : Bool) {ε : ℂ} (hε : |ε.re| < 1 / 40)
+    (hd : Irr (4 - 2 * ε)) :
     val8 (i3CertLabel dot) (i3PhysDim ε) =
       mellinActiveFactor8 (i3CertLabel dot) (i3PhysDim ε) * i3PhysLP dot ε := by
   let n := i3CertLabel dot
   let d := i3PhysDim ε
-  have hε₀ : ε ≠ 0 := by
-    intro h
-    exact him (by simp [h])
-  have hd : Irr d := by
-    intro q hq
-    have H := congrArg Complex.im hq
-    norm_num [d, i3PhysDim, sub_im, mul_im] at H
-    exact him (by linarith)
+  have hε₀ : ε ≠ 0 := by rintro rfl; exact hd 4 (by simp)
   have ha (j : Fin 9) : j ∈ Set.range i3ActiveEmb ↔ 0 < n j := by
     cases dot
     · exact i3ActiveEmb_label j
@@ -228,7 +222,7 @@ theorem val8_i3CertLabel_eq_lp (dot : Bool) {ε : ℂ} (hε : |ε.re| < 1 / 40)
   obtain ⟨K, σ, hg⟩ := exists_equiv_mellinActiveEmb8 i3ActiveEmb i3ActiveEmb_ne_last
   obtain ⟨J, hMer, hCont, hVal, hFar⟩ :=
     exists_mellinActiveLine_val8 σ n none (by intro i; have := h0 i; omega)
-      (by intro i; simp [hn i]) h8.le hd i3Slope9 3 (by decide)
+      (by intro i; simp [hn i]) (d := d) h8.le hd i3Slope9 3 (by decide)
       i3ActiveEmb hg ha hp (SetDCertFull.face8_linear_witness l hlin _ ha)
       i3Slope_off_active i3Active_converges
   have hFar' : ∀ᶠ z in atRe, J z =
@@ -246,5 +240,12 @@ theorem val8_i3CertLabel_eq_lp (dot : Bool) {ε : ℂ} (hε : |ε.re| < 1 / 40)
   change val8 n d = mellinActiveFactor8 n d * i3PhysLP dot ε
   rw [hVal, i3Active_endpoint dot hε hε₀ J hMer hCont hFar']
   simp
+
+/-- On the physical line, both certificate values are the LP integral
+times its Gamma prefactor. -/
+theorem val8_i3CertLabel_eq_lp (dot : Bool) {ε : ℂ} (hε : |ε.re| < 1 / 40) (him : ε.im ≠ 0) :
+    val8 (i3CertLabel dot) (i3PhysDim ε) =
+      mellinActiveFactor8 (i3CertLabel dot) (i3PhysDim ε) * i3PhysLP dot ε :=
+  val8_i3CertLabel_eq_lp_of_irr dot hε (irr_dim him)
 
 end QED.ThreeLoopD

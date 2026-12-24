@@ -7,6 +7,7 @@ module
 
 public import QED.ThreeLoopD.SetDMastersD8I2Poly
 public import QED.ThreeLoopD.SetDMastersD8I2Projective
+public import QED.DimReg.IrrDim
 import QED.ThreeLoopD.SetDMastersI2Analytic
 import QED.DimReg.ThreeLoopVal8SectorComparison
 
@@ -80,7 +81,7 @@ private theorem d8I2_reGt {ε : ℂ} (hε : ‖ε‖ < 1 / 40) :
   change (f.2.2 : ℝ) * ε.re < 1 + (d8I2Base f : ℝ)
   linarith
 
-private theorem d8I2_regular {ε : ℂ} (him : ε.im ≠ 0)
+private theorem d8I2_regular_of_irr {ε : ℂ} (hd : Irr (4 - 2 * ε))
     (T : Finset (Fin 6)) (ps : List (Fin 6 × Fin 6)) (hp : ps ∈ (d8I2Sector.tree T).paths)
     (k : Fin 6) (j : ℕ) :
     d8I2Sector.leafS T ps (fun _ _ => 1) d8I2Dim ε k + j ≠ 0 := by
@@ -99,11 +100,12 @@ private theorem d8I2_regular {ε : ℂ} (him : ε.im ≠ 0)
     have hr := congrArg Complex.re he
     simp only [h, Int.cast_zero, zero_mul, sub_zero, add_re, intCast_re, natCast_re, zero_re] at hr
     linarith [Nat.cast_nonneg (α := ℝ) j]
-  · have hB : (f.2.2 : ℝ) ≠ 0 := by exact_mod_cast h
-    have hi := congrArg Complex.im he
-    simp only [add_im, sub_im, mul_im, intCast_im, intCast_re, natCast_im, zero_mul, add_zero,
-      zero_sub, zero_im, neg_eq_zero] at hi
-    exact (mul_ne_zero hB him) hi
+  · exact hd.exponent_ne_zero h j he
+
+private theorem d8I2_regular {ε : ℂ} (him : ε.im ≠ 0)
+    (T : Finset (Fin 6)) (ps : List (Fin 6 × Fin 6)) (hp : ps ∈ (d8I2Sector.tree T).paths)
+    (k : Fin 6) (j : ℕ) : d8I2Sector.leafS T ps (fun _ _ => 1) d8I2Dim ε k + j ≠ 0 :=
+  d8I2_regular_of_irr (irr_dim him) T ps hp k j
 
 private theorem d8I2_reGt_pos {ε : ℂ} (hε : ‖ε‖ < 1 / 40) (hr : 0 < ε.re) :
     d8I2Sector.ReGt (fun _ _ => 1) d8I2Dim 0 ε := by
@@ -139,7 +141,7 @@ private theorem d8I2Normalized_meromorphic {ε : ℂ} (hε : ‖ε‖ < 1 / 40) 
     (g (f := fun z => 2 - 4 * z) (by fun_prop)) |>.div
       ((g (f := fun z => 1 + z) (by fun_prop)).pow 3)).mul h
 
-private theorem d8I2Normalized_eq_val8 {ε : ℂ} (hε : ‖ε‖ < 1 / 40) (him : ε.im ≠ 0) :
+private theorem d8I2Normalized_eq_val8_of_irr {ε : ℂ} (hε : ‖ε‖ < 1 / 40) (hd : Irr (4 - 2 * ε)) :
     d8I2Normalized ε = setDVal8Normalized sdM2.1 ε := by
   let n := toVec 9 sdM2.1
   have hn : ∀ i, 0 ≤ n i := by decide +kernel
@@ -148,16 +150,11 @@ private theorem d8I2Normalized_eq_val8 {ε : ℂ} (hε : ‖ε‖ < 1 / 40) (him
     funext i
     simp [n, d8I2Label_active]
   have hlin : face8HasLinearTerms sdM2.1 = true := by decide +kernel
-  have hd : Irr (d8I2Dim ε) := by
-    intro q hq
-    have H := congrArg Complex.im hq
-    norm_num [d8I2Dim, sub_im, mul_im] at H
-    exact him (by linarith)
   obtain ⟨K, σ, hg⟩ := exists_equiv_mellinActiveEmb8 d8I2ActiveEmb d8I2ActiveEmb_ne_last
   have hval := val8_eq_lpCont_active d8I2Sector d8I2Weight 2 (by decide)
     d8I2ActiveEmb σ hg n hn h8 d8I2ActiveEmb_label d8I2Poly_eval d8I2Poly_pos
     (face8_linear_witness _ hlin _ d8I2ActiveEmb_label) (fun _ _ hp k => (d8I2Bounds hp k).1)
-    (ν := fun _ _ => 1) (d := d8I2Dim) (z := ε) 1 hν hd (d8I2_reGt hε) (d8I2_regular him)
+    (ν := fun _ _ => 1) (d := d8I2Dim) (z := ε) 1 hν hd (d8I2_reGt hε) (d8I2_regular_of_irr hd)
   have hsum : ∑ i : Fin 9, (n i : ℂ) = 6 := by
     exact_mod_cast (show ∑ i : Fin 9, n i = 6 by decide +kernel)
   have hmax : ∀ i : Fin 9, max 1 (n i) = 1 := by decide +kernel
@@ -168,6 +165,9 @@ private theorem d8I2Normalized_eq_val8 {ε : ℂ} (hε : ‖ε‖ < 1 / 40) (him
   rw [show d8I2Dim ε / 2 = 2 - ε by unfold d8I2Dim; ring,
     show 2 * d8I2Dim ε - 6 = 2 - 4 * ε by unfold d8I2Dim; ring]
   ring
+
+private theorem d8I2Normalized_eq_val8 {ε : ℂ} (hε : ‖ε‖ < 1 / 40) (him : ε.im ≠ 0) :
+    d8I2Normalized ε = setDVal8Normalized sdM2.1 ε := d8I2Normalized_eq_val8_of_irr hε (irr_dim him)
 
 private theorem setDMasterI2_normalized (ε : ℂ) :
     setDMasterI2 ε = Gamma (3 * ε) * i2PInt ε / Gamma (1 + ε) ^ 3 := by
@@ -225,10 +225,9 @@ private theorem d8I2Normalized_eq_master {ε : ℂ} (hε : ‖ε‖ < 1 / 40) (h
   ring_nf at hγ₂ hγ₁ ⊢
   field_simp [hγ₂, hγ₁]
 
-/-- Near zero, at nonreal dimensions, I₂ agrees with its normalized val8 value. -/
-theorem setDMasterI2_eq_val8Normalized_of_nonreal :
-    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
-      setDMasterI2 ε = setDVal8Normalized SetDCertFull.sdM2.1 ε := by
+/-- Near zero, at irrational dimensions, I₂ agrees with its normalized val8 value. -/
+theorem setDMasterI2_eq_val8Normalized_of_irr :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Irr (4 - 2 * ε) → setDMasterI2 ε = setDVal8Normalized sdM2.1 ε := by
   let U := ball (0 : ℂ) (1 / 40)
   let V := U ∩ {z : ℂ | 0 < z.re}
   have hMo : MeromorphicOn setDMasterI2 U := fun z hz =>
@@ -245,12 +244,14 @@ theorem setDMasterI2_eq_val8Normalized_of_nonreal :
     (fun z hz => (d8I2Normalized_eq_master
       (by simpa only [U, mem_ball, dist_zero_right] using hz.1) hz.2).symm)
     (mem_ball_self (by norm_num))
-  have hs : {z : ℂ | z.im ≠ 0} ⊆ {(0 : ℂ)}ᶜ := by
-    intro z hz h
-    exact hz (by simpa only [mem_singleton_iff.mp h] using zero_im)
-  filter_upwards [he.filter_mono (nhdsWithin_mono _ hs),
-    nhdsWithin_le_nhds (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1 / 40)),
-    self_mem_nhdsWithin] with z hz hB hIm
-  exact hz.trans (d8I2Normalized_eq_val8 (by simpa only [mem_ball, dist_zero_right] using hB) hIm)
+  filter_upwards [he,
+    nhdsWithin_le_nhds (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1 / 40))] with z hz hB hd
+  exact hz.trans (d8I2Normalized_eq_val8_of_irr (mem_ball_zero_iff.1 hB) hd)
+
+/-- Near zero, at nonreal dimensions, I₂ agrees with its normalized val8 value. -/
+theorem setDMasterI2_eq_val8Normalized_of_nonreal :
+    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
+      setDMasterI2 ε = setDVal8Normalized SetDCertFull.sdM2.1 ε :=
+  eventually_nonreal_of_irr setDMasterI2_eq_val8Normalized_of_irr
 
 end QED.ThreeLoopD

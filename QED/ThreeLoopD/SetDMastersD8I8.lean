@@ -41,9 +41,9 @@ private theorem i8_master_meromorphic {ε : ℂ} (h : MeromorphicAt i8T ε) :
     (i8_gamma_meromorphic (f := fun z => 2 - z) (by fun_prop))).mul h).div
     ((i8_gamma_meromorphic (f := fun z => 1 + z) (by fun_prop)).pow 3)
 
-/-- Near zero, at nonreal dimensions, I₈ agrees with its normalized val8 value. -/
-theorem setDMasterI8_eq_val8Normalized_of_nonreal :
-    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
+/-- Near zero, at irrational dimensions, I₈ agrees with its normalized val8 value. -/
+theorem setDMasterI8_eq_val8Normalized_of_irr :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), TwoLoopSESector.Irr (4 - 2 * ε) →
       setDMasterI8 ε = setDVal8Normalized SetDCertFull.sdM8.1 ε := by
   let B := ball (0 : ℂ) (1 / 20)
   let P : Set ℂ := {z | 0 < z.re} ∩ ball 0 (1 / 2)
@@ -83,16 +83,18 @@ theorem setDMasterI8_eq_val8Normalized_of_nonreal :
     change setDMasterI8 z = d8UnitVal d8I8Sector z / Gamma (1 + z) ^ 3
     rw [i8_normalize, (d8_i8_eq_schwinger hz.1).2, d8_i8Schwinger_eq_radial hp hn,
       d8_i8T_eq_radial hp hn]) (Or.inl (mem_ball_self (by norm_num)))
-  have hs : {z : ℂ | z.im ≠ 0} ⊆ {(0 : ℂ)}ᶜ := by
-    intro z hz hz0
-    exact hz (by simpa only [mem_singleton_iff.mp hz0] using zero_im)
-  filter_upwards [he.filter_mono (nhdsWithin_mono _ hs),
-    nhdsWithin_le_nhds (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1 / 20)),
-    self_mem_nhdsWithin] with z hz hB hIm
+  filter_upwards [he,
+    nhdsWithin_le_nhds (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1 / 20))] with z hz hB hd
   change setDMasterI8 z = d8UnitVal d8I8Sector z / Gamma (1 + z) ^ 3 at hz
   have hre : |z.re| < 1 / 2 := (abs_re_le_norm z).trans_lt
     ((by simpa only [mem_ball, dist_zero_right] using hB : ‖z‖ < 1 / 20).trans (by norm_num))
-  rw [d8_i8_eq_val8 hre hIm] at hz
+  rw [d8_i8_eq_val8_of_irr hre hd] at hz
   exact hz
+
+/-- Near zero, at nonreal dimensions, I₈ agrees with its normalized val8 value. -/
+theorem setDMasterI8_eq_val8Normalized_of_nonreal :
+    ∀ᶠ ε in 𝓝[{z : ℂ | z.im ≠ 0}] (0 : ℂ),
+      setDMasterI8 ε = setDVal8Normalized SetDCertFull.sdM8.1 ε :=
+  eventually_nonreal_of_irr setDMasterI8_eq_val8Normalized_of_irr
 
 end QED.ThreeLoopD
