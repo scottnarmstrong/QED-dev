@@ -14,8 +14,9 @@ import Mathlib.Tactic.FinCases
 
 `cLiftNum_eq_cMean`: for positive parameters and every complex `d`, the sum over the labels
 `cLabels` of the Gaussian means of their lifts to the powers `cNu` equals `cMean`. The insertions
-of the denominators are minus the parametric derivatives of the Gaussian integral with nine parameters
-(`QED.ThreeLoopE.SetEGauss`), taken where the parameter of the ninth denominator vanishes.
+of the denominators are minus the parametric derivatives of the Gaussian integral with nine
+parameters (`QED.ThreeLoopE.SetEGauss`), taken where the parameter of the ninth denominator
+vanishes.
 -/
 
 @[expose] public section
