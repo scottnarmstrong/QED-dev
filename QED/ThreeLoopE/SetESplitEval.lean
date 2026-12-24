@@ -58,19 +58,19 @@ theorem eval_prod (ps : List CPoly) (v : ℕ → ℝ) :
   | nil => simp [prod, eval_one]
   | cons P ps ih => simp only [prod, List.foldr_cons, eval_mul] at ih ⊢; simp [ih]
 
-theorem eval_monoSubst (v : ℕ → ℝ) : ∀ (s : List CPoly) (m : Mono),
-    eval (monoSubst s m) v = Mono.eval m fun i => eval (s.getD i []) v
-  | s, [] => by cases s <;> simp [monoSubst, eval_one, Mono.eval_nil]
+theorem eval_monoSubstL (v : ℕ → ℝ) : ∀ (s : List CPoly) (m : Mono),
+    eval (monoSubstL s m) v = Mono.eval m fun i => eval (s.getD i []) v
+  | s, [] => by cases s <;> simp [monoSubstL, eval_one, Mono.eval_nil]
   | [], e :: m => by
-    have ih := eval_monoSubst v [] m
-    rw [monoSubst, Mono.eval_cons]
+    have ih := eval_monoSubstL v [] m
+    rw [monoSubstL, Mono.eval_cons]
     by_cases he : e = 0
     · subst he
       simpa using ih
     · simp [he]
   | q :: s, e :: m => by
-    have ih := eval_monoSubst v s m
-    rw [monoSubst, Mono.eval_cons]
+    have ih := eval_monoSubstL v s m
+    rw [monoSubstL, Mono.eval_cons]
     by_cases he : e = 0
     · subst he
       simpa using ih
@@ -85,15 +85,15 @@ theorem eval_flatMap {α : Type*} (l : List α) (f : α → CPoly) (v : ℕ → 
 theorem eval_eq_sum (P : CPoly) (v : ℕ → ℝ) :
     eval P v = (P.map fun t => (t.2 : ℝ) * t.1.eval v).sum := rfl
 
-theorem eval_subst (s : List CPoly) (P : CPoly) (v : ℕ → ℝ) :
-    eval (subst s P) v = eval P fun i => eval (s.getD i []) v := by
-  rw [subst, eval_sum, List.map_map, eval_eq_sum]
-  simp [Function.comp_def, eval_smul, eval_monoSubst]
+theorem eval_substL (s : List CPoly) (P : CPoly) (v : ℕ → ℝ) :
+    eval (substL s P) v = eval P fun i => eval (s.getD i []) v := by
+  rw [substL, eval_sum, List.map_map, eval_eq_sum]
+  simp [Function.comp_def, eval_smul, eval_monoSubstL]
 
 theorem eval_rawSubst (s : List CPoly) (P : CPoly) (v : ℕ → ℝ) :
     eval (rawSubst s P) v = eval P fun i => eval (s.getD i []) v := by
   rw [rawSubst, eval_flatMap, eval_eq_sum]
-  simp [eval_smul, eval_monoSubst]
+  simp [eval_smul, eval_monoSubstL]
 
 theorem eval_rawMul (P Q : CPoly) (v : ℕ → ℝ) : eval (rawMul P Q) v = eval P v * eval Q v := by
   rw [rawMul, eval_flatMap, eval_eq_sum, ← List.sum_map_mul_right]
