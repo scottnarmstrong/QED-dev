@@ -59,7 +59,7 @@ theorem eventually_integrableOn (F : FacetFamily N) (c : Fin N → ℝ) (s : ℝ
   ring
 
 /-- **The value at unit powers**, with its Gamma factors. -/
-noncomputable def one (F : FacetFamily N) (d : ℂ) : ℂ := F.toLineFamily.val (fun _ => 1) d
+@[expose] noncomputable def one (F : FacetFamily N) (d : ℂ) : ℂ := F.toLineFamily.val (fun _ => 1) d
 
 theorem one_eq (F : FacetFamily N) {d : ℂ} (hd : Irr d) :
     F.one d = Gamma (d / 2) / Gamma (F.Lp * d / 2 - N) * F.Jline (fun _ => 1) d 0 := by
@@ -121,7 +121,7 @@ end FacetFamily
 
 /-- The check that the label `n` has the entries `q` on the lines `gA` of the family and `0` off
 them, that `q` is `1` on the face `g` and `0` off it, and that `E` is the polynomial of the face. -/
-def faceOneOk {K : ℕ} (gA : Fin N → Fin K) (g : Fin M → Fin N) (G E : NPoly) (n q : List ℤ) :
+@[expose] def faceOneOk {K : ℕ} (gA : Fin N → Fin K) (g : Fin M → Fin N) (G E : NPoly) (n q : List ℤ) :
     Bool :=
   decide ((∀ b, 0 ≤ toVec K n b) ∧ ∑ b, toVec K n b = M ∧
     (∀ i, toVec K n (gA i) = toVec N q i) ∧ (∀ i, toVec N q (g i) = 1) ∧
