@@ -14,7 +14,7 @@ The logarithmic derivative of the difference of the letters `d` and `l` may have
 not linear in `u`. For words `[d, x, l]` it is not needed: only adjacent letters enter the
 derivative rule, and there `[d, l]` has the coefficient `gap d x - gap x l`. If these coefficients
 cancel in the sum over `x`, the sum of the words is a sum of words in `u` with the kernels of the
-other pairs (`RatSys.group`).
+other pairs (`RatSys.group`). `RatSys.term_value` is `term_value` with such words.
 -/
 
 @[expose] public section
@@ -550,6 +550,95 @@ theorem group (S : RatSys T r R Λ d b κ Z) (hl0 : l ≠ 0) {X : List (ℤ × �
     rw [keyValue, keyValue]
     simp only [hG]
     rw [e t ⟨ht.1, ht.2.trans_le (hm B' hB')⟩]
+
+end RatSys
+
+
+/-- A word at infinity with the letters of `T`, as a sum of words glued at the roots `Z`; for a word
+`[d, x, l]` with a pair outside the table the deletion that gives `[d, l]` is left out. -/
+noncomputable def groupV (T : MwordTable) (R Λ : ℕ → ℝ) (Z : Finset ℝ) (d l : ℕ) (w : List ℕ)
+    (y : ℝ) : ℝ :=
+  (if okWord T w then T.fib w.length w else fibSkip T d l w).value 0 Λ fun v =>
+    mwordGlues 0 (Z.sort (· ≤ ·)) (v.map R) y
+
+namespace RatSys
+
+variable {T : MwordTable} {r : ℕ → RatLetter} {R Λ : ℕ → ℝ} {d l : ℕ} {b κ : ℝ} {Z : Finset ℝ}
+
+theorem groupV_eq (S : RatSys T r R Λ d b κ Z) {y : ℝ} (hy : 0 < y) (hyZ : y ∉ Z) {w : List ℕ}
+    (hw : PvOk T d w) : pvWords (fun i => (r i).val) d w y = groupV T R Λ Z d l w y := by
+  rw [S.fib hy hyZ hw, groupV, ite_eq_left (okWord_iff.2 ((okWord_iff.1 hw.2.1).sublist
+    (List.sublist_append_left w [0])))]
+
+/-- **The integral over `t` of a term** with a pair `(d, l)` outside the table, as `term_value`.
+The words are `W` and `[x, l]` with the coefficients `k` for `(k, x)` in `X`; here `T'` is any table
+that has all pairs, its entries are not used. -/
+theorem term_value (S : RatSys T r R Λ d b κ Z) (hl0 : l ≠ 0) {T' : MwordTable}
+    (hT' : T'.lead.length = T.lead.length) {X : List (ℤ × ℕ)}
+    (hX : MwordSum.equal (skipKer T d l X) [] = true) {W L : List (List ℕ)}
+    (hL : L = W ++ X.map fun p => [p.2, l]) {e m : ℕ}
+    (hLT : ∀ w ∈ L, PvOk T' d (e :: w) ∧ PvOk T' d (d :: w) ∧ PvOk T' d (m :: w))
+    (hWT : ∀ w ∈ W, PvOk T d (e :: w) ∧ PvOk T d (d :: w) ∧ PvOk T d (m :: w))
+    (hXT : ∀ p ∈ X, PvOk T d [e, p.2, l] ∧ PvOk T d [m, p.2, l] ∧ PvOk T d [d, p.2] ∧ p.2 ≠ l ∧
+      okWord T [d, p.2, l] = false) {y : ℝ} (hy : 0 < y) (hyZ : y ∉ Z) (A₁ A₂ B₁ B₂ : ℝ)
+    (k : List ℕ → ℝ) (hk : ∀ p ∈ X, k [p.2, l] = p.1) (he : (r e).val y = 1) (hed : e ≠ d)
+    (hm : 0 < (r m).val y) (hmd : m ≠ d)
+    (hmW : ∀ w ∈ L, ∀ x ∈ w.head?, (r x).val y ≠ (r m).val y)
+    (hA : (r d).val y < 0 → (L.map fun w => k w * pvCorr (-(r d).val y)
+      (w.map fun i => (r i).val y)).sum = 0) :
+    HasPVFP (fun t => t * (A₁ * (t + 1)⁻¹ + A₂ * (t + (r d).val y)⁻¹ + B₁ * (t + (r m).val y)⁻¹ +
+      B₂ * ((t + (r m).val y) ^ 2)⁻¹) * (L.map fun w => k w *
+        mword (w.map fun i => (r i).val y) t).sum) |(r d).val y|
+      (L.map fun w => k w * (A₁ * groupV T R Λ Z d l (e :: w) y +
+        A₂ * groupV T R Λ Z d l (d :: w) y + B₁ * groupV T R Λ Z d l (m :: w) y +
+          B₂ * if w = [] then ((r m).val y)⁻¹ else
+            (groupV T R Λ Z d l w y - groupV T R Λ Z d l (m :: w.tail) y) /
+              ((r m).val y - (r (w.headD 0)).val y))).sum := by
+  have hdy : (r d).val y ≠ 0 := by
+    rcases lt_or_gt_of_ne fun e : y = b => hyZ (e ▸ S.hbZ) with h | h
+    exacts [(S.d_pos ⟨hy, h⟩).ne', (S.d_neg h).ne]
+  have H := QED.ThreeLoopE.term_value (T := T') (c := fun i => (r i).val) (d := d) (e := e)
+    (m := m) (y := y) (V := fun w => pvWords (fun i => (r i).val) d w y) (fun _ _ => rfl)
+    A₁ A₂ B₁ B₂ k L hLT (fun i hi h => ?_) hdy he hed hm hmd hmW hA
+  · refine Eq.mp (congrArg _ ?_) H
+    have ok {w : List ℕ} (h : PvOk T d w) := S.groupV_eq (l := l) hy hyZ h
+    have rest {w : List ℕ} (h1 : PvOk T d (m :: w)) :
+        (if w = [] then ((r m).val y)⁻¹ else (pvWords (fun i => (r i).val) d w y -
+          pvWords (fun i => (r i).val) d (m :: w.tail) y) / ((r m).val y - (r (w.headD 0)).val y)) =
+        if w = [] then ((r m).val y)⁻¹ else (groupV T R Λ Z d l w y -
+          groupV T R Λ Z d l (m :: w.tail) y) / ((r m).val y - (r (w.headD 0)).val y) := by
+      rw [ok (h1.sublist (List.sublist_cons_self m w)),
+        ok (h1.sublist ((List.tail_sublist w).cons_cons m))]
+    subst hL
+    rw [List.map_append, List.map_append, List.sum_append, List.sum_append]
+    refine congrArg₂ (· + ·) (congrArg List.sum (List.map_congr_left fun w hw => ?_)) ?_
+    · obtain ⟨h1, h2, h3⟩ := hWT w hw
+      simp only [rest h3, ok h1, ok h2, ok h3]
+    · have hG := congrArg (A₂ * ·) (S.group hl0 hX (fun p hp => ⟨(hXT p hp).2.2.1,
+        (hXT p hp).1.sublist (List.sublist_cons_self _ _), (hXT p hp).2.2.2.1⟩) hy hyZ)
+      simp only [← List.sum_map_mul_left] at hG
+      rw [List.map_map, List.map_map]
+      have split (f g h : ℤ × ℕ → ℝ) (hf : ∀ p ∈ X, f p = g p + h p) :
+          (X.map f).sum = (X.map g).sum + (X.map h).sum := by
+        rw [← List.sum_map_add, List.map_congr_left hf]
+      rw [split _ (fun p => (p.1 : ℝ) * (A₁ * groupV T R Λ Z d l [e, p.2, l] y +
+          B₁ * groupV T R Λ Z d l [m, p.2, l] y + B₂ * ((groupV T R Λ Z d l [p.2, l] y -
+            groupV T R Λ Z d l [m, l] y) / ((r m).val y - (r p.2).val y)))) _ (fun p hp => ?_), hG,
+        ← split _ _ _ fun p hp => ?_]
+      · simp only [Function.comp_apply, hk p hp, List.cons_ne_nil, ite_false,
+          List.tail_cons, List.headD_cons]
+        rw [show groupV T R Λ Z d l [d, p.2, l] y = _ from by
+          rw [groupV, ite_eq_right (by simp [(hXT p hp).2.2.2.2])]]
+        ring
+      · obtain ⟨h1, h2, -⟩ := hXT p hp
+        have h3 := rest h2
+        simp only [List.cons_ne_nil, ite_false, List.tail_cons, List.headD_cons] at h3
+        simp only [Function.comp_apply, hk p hp, ok h1, ok h2, List.cons_ne_nil, ite_false,
+          List.tail_cons, List.headD_cons, h3]
+        ring
+  · rcases i.eq_zero_or_pos with rfl | h0
+    · exact (S.val_zero y).ge
+    · exact (S.val_pos h0 (hT' ▸ hi) h hy).le
 
 end RatSys
 
