@@ -49,7 +49,8 @@ theorem measurePreserving_appendEquiv (l q : ℕ) : MeasurePreserving (appendEqu
   (volume_measurePreserving_sumPiEquivProdPi_symm fun _ : Fin l ⊕ Fin q => ℝ).trans
     (volume_measurePreserving_piCongrLeft (fun _ => ℝ) finSumFinEquiv)
 
-theorem preimage_posT (l q : ℕ) : appendEquiv l q ⁻¹' posT (l + q) = orth (Fin l) ×ˢ orth (Fin q) := by
+theorem preimage_posT (l q : ℕ) :
+    appendEquiv l q ⁻¹' posT (l + q) = orth (Fin l) ×ˢ orth (Fin q) := by
   ext p
   simp only [Set.mem_preimage, appendEquiv_apply, Set.mem_prod, mem_orth, posT, Set.mem_ofPred_eq]
   refine ⟨fun h => ⟨fun i => by simpa using h (Fin.castAdd q i),
@@ -59,7 +60,8 @@ theorem preimage_posT (l q : ℕ) : appendEquiv l q ⁻¹' posT (l + q) = orth (
   · simpa using h.2 j
 
 /-- Iterated integration over the two groups. -/
-theorem integrableOn_append {l q : ℕ} {g : (Fin (l + q) → ℝ) → ℂ} (h : IntegrableOn g (posT (l + q))) :
+theorem integrableOn_append {l q : ℕ} {g : (Fin (l + q) → ℝ) → ℂ}
+    (h : IntegrableOn g (posT (l + q))) :
     IntegrableOn (fun a => ∫ s in orth (Fin q), g (Fin.append a s)) (orth (Fin l)) ∧
       ∫ α in posT (l + q), g α = ∫ a in orth (Fin l), ∫ s in orth (Fin q), g (Fin.append a s) := by
   have hm := measurePreserving_appendEquiv l q
