@@ -68,7 +68,8 @@ theorem contractionValue_zero_congr_openLine (h : SameOpenLine P P' Φ Φ' D D')
   rw [contractionValue_zero_eq P Q Φ D C hct rfl rfl rfl rfl (fun _ _ => rfl)
       (fun _ _ => ⟨rfl, rfl, rfl⟩) (fun t ht => absurd ht (hκ t)),
     contractionValue_zero_eq P' Q Φ' D' C hct h.e.symm h.mγ.symm h.Λ.symm h.ε.symm
-      (fun _ _ => by rw [h.e, h.d₁]) (fun _ _ => by rw [h.e, h.d₂, h.dm, h.m]; exact ⟨rfl, rfl, rfl⟩)
+      (fun _ _ => by rw [h.e, h.d₁])
+      (fun _ _ => by rw [h.e, h.d₂, h.dm, h.m]; exact ⟨rfl, rfl, rfl⟩)
       (fun t ht => absurd ht (hκ t))]
   unfold Lepton.contractionValue₂
   simp only [regulatedAmplitude₂_of_not_hasLoop _ _ (X0.isSimple_of_cycle hcyc)

@@ -21,6 +21,8 @@ import QED.GradedProof.RPi4Setup
   with the on-shell values `δ`, `δ_m` of order `e²` and the level-`1` values `δ'`, `δ_m'`.
 * `ctCoeff P₀ m_γ Λ`: the coefficient of `(α/π)³`, a real number.
 * **`ctTotalLink`**: `CtTotalLink P₀ (ctCoeff P₀)`, without open hypotheses.
+* `isFormFactorPair_vertexSetE_pauli_limit_of_diagrams`: the conclusion of (HE₆), **conditional** on
+  the diagrams of the ten families and the limit, assembly and master inputs.
 
 Nothing is said about the limits `m_γ → 0`, `Λ → ∞`.
 -/
@@ -60,7 +62,8 @@ theorem IsCtSplit.unique {P₀ : Params} (he : P₀.e ≠ 0) {mγ Λ : ℝ} (hm�
   have hr := QED.GradedProof.RPi4.leptonRep_idem (n := 0)
   refine innerSplit_unique (P := regParams P₀ M₁ M₂ c₁ c₂ mγ Λ)
     (P' := regParams P₀ M₁' M₂' c₁' c₂' mγ Λ) (Φ := regFlavors P₀ M₁ M₂ c₁ c₂ mγ Λ)
-    (Φ' := regFlavors P₀ M₁' M₂' c₁' c₂' mγ Λ) (D := D) (D' := D') ⟨rfl, rfl, rfl, rfl, rfl, mul_left_cancel₀ h2 (b1.trans a1.symm),
+    (Φ' := regFlavors P₀ M₁' M₂' c₁' c₂' mγ Λ) (D := D) (D' := D')
+    ⟨rfl, rfl, rfl, rfl, rfl, mul_left_cancel₀ h2 (b1.trans a1.symm),
     mul_left_cancel₀ h2 (b2.trans a2.symm), mul_left_cancel₀ h2 (b3.trans a3.symm)⟩ hm
     (QED.GradedProof.RPi4.le_leptonFlavors_mass (regParams P₀ M₁' M₂' c₁' c₂' mγ Λ)
       (Fin.elim0 : Fin 0 → Lepton.HeavyLepton) hM₁' hM₂' (fun ℓ => ℓ.elim0) (fun ℓ => ℓ.elim0)
@@ -140,6 +143,87 @@ theorem ctTotalLink (P₀ : Params) (he : P₀.e ≠ 0) : CtTotalLink P₀ (ctCo
     push_cast
     field_simp
   exact hv ▸ hl
+
+/-- The fixed link of set (e), **conditional** on the diagrams of the ten families alone. -/
+theorem fixedLinkE_of_diagrams (P₀ : Params) (he : P₀.e ≠ 0) (hm : 0 < P₀.m)
+    {a : Fin 10 → ℝ → ℝ → ℝ} (h : ∀ f, FamilyDiagLink P₀ f (a f)) :
+    SetERegLink.FixedLinkE P₀ fun mγ Λ => ∑ f, a f mγ Λ + ctCoeff P₀ mγ Λ :=
+  fixedLinkE_of_diagLinks P₀ he hm h (ctTotalLink P₀ he)
+
+section Final
+
+open QED.Polylog QED.ThreeLoop
+open QED.WickModel (IsOnePI)
+open QED.ThreeLoopE (setEPhysicalMasters)
+
+variable {l : Filter ℂ} {a : Fin 10 → ℝ → ℝ → ℝ} {fin : Fin 10 → ℝ}
+  {rm : Fin 10 → ℝ → ℝ → ℂ} {rd dr : Fin 10 → ℂ → ℂ} {c : ℂ} {N : ℂ → ℂ}
+
+/-- **(HE₆) from the diagrams of the ten families, at the physical masters (conditional).** This is
+`isFormFactorPair_vertexSetE_pauli_limit_of_diagLinks` with the counterterm total proved
+(`ctTotalLink`) and its coefficient explicit. Open obligations: `hdiag`, `hmodel`, `hDR`, `hresM`
+(which contains `ctCoeff`), `hresD`, `hasm` and `h1`, as described there. -/
+theorem isFormFactorPair_vertexSetE_pauli_limit_of_diagrams [l.NeBot]
+    (hl : l ≤ 𝓝[≠] (0 : ℂ)) (P₀ : Params) (hdiag : ∀ f, FamilyDiagLink P₀ f (a f))
+    (hmodel : ∀ f, Tendsto (fun r : ℝ × ℝ => (a f r.1 r.2 : ℂ) - rm f r.1 r.2)
+      (𝓝[>] 0 ×ˢ atTop) (𝓝 (fin f : ℂ)))
+    (hDR : ∀ f, Tendsto (fun ε : ℂ => dr f (4 - 2 * ε) - rd f (4 - 2 * ε)) l (𝓝 (fin f : ℂ)))
+    (hresM : Tendsto (fun r : ℝ × ℝ => ∑ f, rm f r.1 r.2 + ctCoeff P₀ r.1 r.2)
+      (𝓝[>] 0 ×ˢ atTop) (𝓝 c))
+    (hresD : Tendsto (fun ε : ℂ => ∑ f, rd f (4 - 2 * ε)) l (𝓝 c))
+    (hasm : ∀ᶠ ε in l, ∑ f, dr f (4 - 2 * ε) =
+      N ε * QED.ThreeLoopE.setECombination setEPhysicalMasters ε)
+    (h1 : QED.ThreeLoopE.i1PInt 0 = QED.ThreeLoopE.setELaurentI1 0)
+    (hN : ContinuousAt N 0) (hN0 : N 0 = 1)
+    (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
+    ∃ RM : ℝ, ∀ M₁ M₂ c₁ c₂ : ℝ, P₀.m < M₁ → P₀.m < M₂ → RM < M₁ → RM < M₂ →
+      1 + c₁ + c₂ = 0 → P₀.m ^ 2 + c₁ * M₁ ^ 2 + c₂ * M₂ ^ 2 = 0 →
+      ∃ δ > 0, ∃ R : ℝ, ∀ mγ Λ : ℝ, 0 < mγ → 0 < Λ → mγ < δ → R < Λ →
+        (∃ D : Graded.Counterterms (Fin 3 ⊕ Fin 0 × Fin 3),
+          Graded.IsRenormalizedThrough
+            { P₀ with M₁ := M₁, M₂ := M₂, c₁ := c₁, c₂ := c₂, mγ := mγ, Λ := Λ }
+            (Lepton.leptonFlavors
+              { P₀ with M₁ := M₁, M₂ := M₂, c₁ := c₁, c₂ := c₂, mγ := mγ, Λ := Λ }
+              (Fin.elim0 : Fin 0 → Lepton.HeavyLepton)) D Graded.leptonRep 2) ∧
+        ∀ D : Graded.Counterterms (Fin 3 ⊕ Fin 0 × Fin 3),
+          Graded.IsRenormalizedThrough
+            { P₀ with M₁ := M₁, M₂ := M₂, c₁ := c₁, c₂ := c₂, mγ := mγ, Λ := Λ }
+            (Lepton.leptonFlavors
+              { P₀ with M₁ := M₁, M₂ := M₂, c₁ := c₁, c₂ := c₂, mγ := mγ, Λ := Λ }
+              (Fin.elim0 : Fin 0 → Lepton.HeavyLepton)) D Graded.leptonRep 2 →
+          (∃ s : ℝ × ℝ × ℝ, IsVPShareOnShell
+            { P₀ with M₁ := M₁, M₂ := M₂, c₁ := c₁, c₂ := c₂, mγ := mγ, Λ := Λ }
+            (Lepton.leptonFlavors
+              { P₀ with M₁ := M₁, M₂ := M₂, c₁ := c₁, c₂ := c₂, mγ := mγ, Λ := Λ }
+              (Fin.elim0 : Fin 0 → Lepton.HeavyLepton)) D s) ∧
+          ∀ s : ℝ × ℝ × ℝ, IsVPShareOnShell
+            { P₀ with M₁ := M₁, M₂ := M₂, c₁ := c₁, c₂ := c₂, mγ := mγ, Λ := Λ }
+            (Lepton.leptonFlavors
+              { P₀ with M₁ := M₁, M₂ := M₂, c₁ := c₁, c₂ := c₂, mγ := mγ, Λ := Λ }
+              (Fin.elim0 : Fin 0 → Lepton.HeavyLepton)) D s →
+          ∃ q₀ > 0, ∀ p' p : Fin 4 → ℝ, Minkowski.dot p' p' = -P₀.m ^ 2 →
+            Minkowski.dot p p = -P₀.m ^ 2 → 0 < p' 0 → 0 < p 0 →
+            0 < Minkowski.dot (p' - p) (p' - p) → Minkowski.dot (p' - p) (p' - p) < q₀ →
+            (∃ V, Graded.IsFamilyVertexLimit
+              { P₀ with M₁ := M₁, M₂ := M₂, c₁ := c₁, c₂ := c₂, mγ := mγ, Λ := Λ }
+              (Lepton.leptonFlavors
+                { P₀ with M₁ := M₁, M₂ := M₂, c₁ := c₁, c₂ := c₂, mγ := mγ, Λ := Λ }
+                (Fin.elim0 : Fin 0 → Lepton.HeavyLepton)) (noLoopRemainder D s)
+              (fun C _ => IsOnePI C ∧ IsOpenLineOnly C) 7 p' p V) ∧
+            ∀ V, Graded.IsFamilyVertexLimit
+              { P₀ with M₁ := M₁, M₂ := M₂, c₁ := c₁, c₂ := c₂, mγ := mγ, Λ := Λ }
+              (Lepton.leptonFlavors
+                { P₀ with M₁ := M₁, M₂ := M₂, c₁ := c₁, c₂ := c₂, mγ := mγ, Λ := Λ }
+                (Fin.elim0 : Fin 0 → Lepton.HeavyLepton)) (noLoopRemainder D s)
+              (fun C _ => IsOnePI C ∧ IsOpenLineOnly C) 7 p' p V →
+              (∃ F : ℂ × ℂ, QED.OneLoop.IsFormFactorPair P₀.e P₀.m p' p V F) ∧
+              ∀ F : ℂ × ℂ, QED.OneLoop.IsFormFactorPair P₀.e P₀.m p' p V F →
+                ‖64 * (Real.pi : ℂ) ^ 6 * F.2 / (P₀.e : ℂ) ^ 6 -
+                  (QED.ThreeLoop.a1SixSetE : ℂ)‖ < η :=
+  isFormFactorPair_vertexSetE_pauli_limit_of_diagLinks hl P₀ hdiag (ctTotalLink P₀ he) hmodel hDR
+    hresM hresD hasm h1 hN hN0 he hm η hη
+
+end Final
 
 end QED.ChainProof.SetECtProj
 
