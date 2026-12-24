@@ -4,6 +4,11 @@ Date: 2026-12-24. Packet sete-residual. Offline computation; no Lean was compile
 a formal proof. Status marks: **[C]** computed (exact, mod p, or numerical as stated), **[A]** argued
 on paper, **[O]** open.
 
+> **Engine fault found on 2026-12-24.** The margins below that come from `forest.py`, `nsm.py` and `nsmd.py` in
+> families with soft terms (f3b, f3g, f3i, f3j; also F1 of f2a) could miss dropped series terms and are not
+> established by those runs. f3h (`hmar.py`) uses other code. Repaired reruns:
+> [SETE-MARGINS-SHARP.md](SETE-MARGINS-SHARP.md). Face identities and integrals do not use the margin scans.
+
 ## 1. Verdict
 
 **Two loops: holds. Three loops: every face tested cancels, with undamped soft terms (sections 7a, 8), and
