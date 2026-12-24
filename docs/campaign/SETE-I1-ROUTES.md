@@ -12,8 +12,8 @@ two logs three of four steps go through for D > 0 and two for D < 0. Exact conve
 I1 = P + Q (A1h, variants A, B, C; convergence tested independently on 132 rays each) separate them. For A and B, P
 integrates exactly through three of four steps, and the last step is known numerically (about 40 digits, no closed form yet).
 With separate splits for
-D < 0 and D > 0, two of four steps of Q go through for D < 0. For D > 0 all six convergent splits tried fail by the
-third step, and the search there is paused for the author's decision. The estimate of 15,000 lines is withdrawn until a version integrates completely.
+D < 0 and D > 0, Q is integrated exactly up to two one-variable integrals for D < 0 (A1i). For D > 0 all six
+convergent splits tried fail by the third step; a time-limited search is running (2026-12-24). The estimate of 15,000 lines is withdrawn until a version integrates completely.
 
 **Update 2026-12-23 (A1b, below).** The gluing in the inner integral holds, now also numerically at two base
 points. The parametric route with its last integral split in two charts is viable in principle and is the
@@ -1197,3 +1197,93 @@ Notation: D = y0y4 - y1y3 (a8 = y2 D up to sign), T = (y0+y3)(y1+y4), E = (y0+y1
 
 ## 3. Earlier task (superseded): other vector fields for the first integration by parts
 Started (`tab.py`, `sym.py`), stopped by the coordinator's later message before results.
+
+# The integration of Q for D < 0 (A1i, offline, 2026-12-24)
+
+# A1i: Q in region D < 0 of the conic chart (offline, 2026-12-23; working file)
+
+Status words: DERIVED (exact computation), NUMERICAL (digits given), ASSUMED. Nothing fitted.
+Chart C*: y = (pA-1, qA+1, p+q, pB+1, qB-1)/(p+q), A = (1+x)/p, B = (1+w)/q; p, q, x, w > 0. Jacobian (p w + p + q x + q)/(p^2 q^2 (p+q)^3).
+Engine: local unedited copy of a1e's `hy.py`. Base scripts: `base.py` (input, any extra terms), `extra.py` (a1h's terms -> `extraQ.pkl`).
+
+## 000. CLEAN STOPPING POINT (2026-12-24) -- read this first.  RESULT: int_{D<0} Q_minus = -8.006949496865750171067605113655866064577 (see 5)
+Object: Q_minus = Q0 + R_q1[log(y0+y3) + log(y1+y2)] + mirror (a1h variant N1 = `../a1h/data/Q_Dneg_N1.pkl`; my term list `Qminus.pkl` from `mkM.py`), region D<0 only.
+1. TWO STEPS PASS (DERIVED, `runM.py`, `runM_Aq.log`) in chart Aq: y = (pA-1, qA+1, p+q, pB+1, qB-1)/(p+q), p = (1+x)/A, B = (1+w)/q; A, q, x, w > 0.
+   Order x, w: 43 -> 1365 -> 1821 terms (450 words, 9 prefactors); w, x: 50 -> 927 -> 1821. Chart C* fails for Q_minus (a1h, `../a1h/qneg.log`), as for variants A, B.
+   DATA (exact, hy conventions; README in `data/`): `data/Qminus_Dneg_Aq_after_xw_baseAq.pkl` (vars x,w,A,q), `..._baseqA.pkl`, `..._Ar_...` (r = q(A+1)), `..._Ag_...` (see 3).
+2. CHECK (NUMERICAL, `chkM.py`, `chkM.log`): engine F(A,q) vs direct double-exponential quadrature over (x,w) (mpmath, no engine):
+     F(0.7,1.3) = -0.1496703349223300471537 (engine)   quad h=1/8: -0.149670334898977749   (h=1/16: see chkM.log)
+     F(2.1,0.4) = -0.2202712055385224961824 (engine)   quad h=1/8: -0.220271205545493658
+3. LETTERS of F(A,q) (DERIVED, `anM.py`, `discM.py`): 16 letters. Linear in both: A, q, q+1, A+1, A-1, Aq+1, Aq+q+1, Aq+A+1, Aq+q+2, Aq+A+q, Aq+A+q+2.
+   Nonlinear (slot = position in the weight-3 words; disc = discriminant):
+     A^2q-q-1            deg (2,1)  disc_A 4q(q+1)                 slots 0,2
+     A^2q+Aq+1           deg (2,1)  disc_A q(q-4)                  slot 1
+     L1 = A^2q+A^2+Aq+A+1 deg (2,1) disc_A (q-3)(q+1)              slot 1
+     L3 = Aq^2+Aq+q^2+q+1 deg (1,2) disc_q (A+1)(A-3)              slots 1,2 (last slot: NOT of Li2 type)
+     L2 = A^2q^2+A^2q+2Aq^2+3Aq+q^2+A+2q+2  deg (2,2)  disc_q (A-2)(A+2)(A+1)^2, disc_A -(q+1)(3q-1)   slot 1
+   So in q, L2 is NOT the only obstacle: L3 also, in the last slot, and in the same words as L2 (e.g. [A+1|L2|L3]). In A: four obstacles.
+   No orthant bijection of depth <= 3 (X->XY, X/Y, X(1+Y), X/(1+Y), 1/X; `subsearch.py`) leaves fewer than 2 nonlinear letters in some variable.
+4. A WAY ON (DERIVED, not yet integrated): r = q(A+1), then r = g^2/(1+g) (a1g's tau substitution; rationalises disc_A r(r+4) of K = (A+1)^2 + A r,
+   K = (A+1+g)((1+g)A+1)/(1+g)). In chart (A,g) (`tor.py`, `tog.py`; data `data/Qminus_Dneg_Ag_after_xw_baseAg.pkl`, 3207 terms, 725 words, 9 prefactors)
+   EVERY letter and prefactor pole is linear in A except ONE: L1 = (g+1)A^2 + (g^2+g+1)A + (g+1) (disc_A (g^2-g-1)(g^2+3g+3), golden ratio), 20 words, slot 1 only,
+   ONE z for all its words: it enters only through Li2(1-z), z = (g+1)(A+g+1)(Ag+A+1)/((Ag+A+g^2+g+1)(Ag^2+Ag+A+g+1)), 1-z = g^2 L1/(..) (z in (0,1)).
+   Letters in g alone: g, g+1, g^2+g+1, g^2+2g+2 and quartics (fine for the last, one-variable step).
+   Engine diagnostic (`testAg.py`, not a meaningful function): with the 20 L1 words dropped, the A-step runs: 3207 -> 556 terms, 3 prefactors,
+   last letters g, g+1, g+2, g^2+g+1, g^2-g-1, 2g^2+g+1, g^2+2g+2, g^4+g^3+2g^2+2g+1. So L1 is the ONLY obstacle in chart (A,g) (DERIVED).
+5. STEP 3 DONE (DERIVED unless marked; scripts `st3u.py`, `st3d.py`, `fin.py`; 2026-12-24)
+   Value (exact pieces, numerical evaluation at 45 digits by `ev1.FPint`; all end-log coefficients of both last integrals are ZERO, no regulator used):
+     int_{D<0} Q_minus = G1 + G2 = -8.22747807480413267974211058084637753258 + 0.22052857793838250867450546719051146801
+                       = **-8.00694949686575017106760511365586606458**
+   (a) T = Li2(1-z) Lam, S = Li2(1-z') Lam, z' = z(A=0) = (1+g)/(g^2+g+1) = 1/(r+1). Lam = sum_{i,h} c_ih rho_i d_A log h (rho_i = partial-fraction log of prefactor i in A,
+       c_ih read off the L1 words, 5 prefactors carry L1 in chart Au). In (A,r):  z = (A^2+Ar+2A+1)/((A+r+1)(Ar+A+1)), 1-z = r L1/(..), L1 = A^2+Ar+A+1 (linear in r),
+       Lam dA dg = [ -(2A^2r+A^2+Ar^2+2Ar+3A+r+2) log(A+1)/(2Ar(A+r+1)(Ar+A+1)) + (2A+r+1) log A/(2A(r+1)(A+r+1)) + (Ar+A+2) log(A+r+1)/(2Ar(r+1)(Ar+A+1)) ] dA dr
+       (`data/Lam_r.pkl`). Poles of Lam in the quadrant: none (all factors positive). T alone diverges (log) on the rays g->0; T-S: no ray with slope < 0.5
+       (exponents -3..3, NUMERICAL power counting, `st3b.py`).
+   (b) T-S over r first, chart (A,r) (`st3d.py`): 152 -> 130 terms, 75 words, 2 prefactors; last letters A, A-1, A+1, A^2+1, A^2+A+1 (fourth roots, sixth roots of unity).
+       G2 = int dA (..) = 0.220528577938382508674505467190511468005 (`data/Qminus_Dneg_G2_A.pkl`).
+   (c) rest + S over A: must be an INTEGRABLE function. By parts on the whole weight-3 function W_i of each L1-prefactor (int R_i W_i = BT_i - int rho_i dW_i;
+       dW_i = sum_h U_ih dlog h; U_ih = c_ih [z|1-z] + U'_ih). Base g->0 fails (engine: roots -1,-2,+1 at one scale); base u = 1/g -> 0 works:
+       chart Au (`mkAu.py`: q = 1/(u(u+1)(A+1)), 53 -> 1652 -> 4351 terms after x, w; F_Au = g^2 F_Ag checked at 2 points, 15 digits).
+       Input 10967 terms (959 words, 17 prefactors) -> after A: 751 terms, 329 words, 3 prefactors; BT = 0 (cancels exactly).
+       Last letters u, u+1, 2u+1, u^2+u-1 (golden ratio), u^2+u+1, u^2+u+2, 2u^2+2u+1, u^4+2u^3+2u^2+u+1; G1 = -8.2274780748041326797421 (`data/Qminus_Dneg_G1_u.pkl`).
+   (d) WRONG FIRST ATTEMPT (kept as a warning, `st3.py`, `st3c.py`): splitting the WORDS of W_i (rest = F - L1 words of the form [z|1-z|h]) gives a non-integrable
+       symbol; evalT (path g first, then A) and the engine's integrate disagree on such pieces (single-word tests `dbg7b.py`). The old `data/Qminus_Dneg_G1_g.pkl` is WRONG.
+   CHECKS (NUMERICAL): G1(u) + int dA (T-S) = int dA F at g = 0.6 (u = 5/3): engine -0.64584781092284, quadrature of the engine's 2-dim F over A
+       (split at the positive roots A=1, (g^2+g+1)/g^2; `chkG1b.py`) -0.645847810856 (h=1/8), -0.645847810884 (h=1/16): 4e-11.
+       G2 by direct 2-dim DE quadrature of the explicit T-S in (A,r) (`chkG2.py`): 0.2205285779296 (h=1/8), 0.2205285779333 (h=1/16) vs 0.2205285779384: 5e-12.
+       Same identity at g = 0.15, 3, 20 (`chkpts.py`, `chkpts.log`): differences -3.2e-11, -3.7e-11, -6.0e-12 (quadrature h=1/8; at g=0.6 h=1/16 shrank it to 4e-11).
+       Last step: DE quadrature of the engine's G1(u) over u (`chkG1q.py`, h=1/8): -8.2274780748041326795 vs FPint -8.2274780748041326797 (19 digits).
+       NOT DONE: one full 2-dim quadrature int dg int dA F (`chk2D.py`): evalT costs 10-60 s per point at extreme g, too slow (killed); the check above is pointwise in g.
+   Constants: the D<0 part alone has last letters u^2+u-1 (golden ratio), u^2+u+1, A^2+A+1 (sixth roots), A^2+1, 2u^2+2u+1 (i), u^2+u+2 (sqrt(-7)) and the quartic
+       u^4+2u^3+2u^2+u+1. B3 (a1e) has c^2-c-1, c^2+3c+1, 3g^2+3g+1. Whether they cancel in int I1 + 2 int B3 needs the D>0 part too: NOT examined.
+
+## 00. EXCHANGE WITH a1h / main (newest first, 2026-12-23)
+- Q_minus = Q0 + R_q1[log(y0+y3)+log(y1+y2)] + mirror (`mkQminus`: `mkM.py` -> `Qminus.pkl`). Pre-test (`screen2.py`, exact, pessimistic; log `screenM.log`):
+  chart C*, order x,w: the 6 bad resultants of Q_minus are EXACTLY those of Q0 (4 pole-pole, 2 pole-letter; Q0 passes the engine, so they cancel there):
+  Q_minus adds no new bad pair in C* x,w. Chart Aq (A free, p=(1+x)/A; q free, B=(1+w)/q), orders x,w and w,x: ZERO bad pairs for Q0, Q_minus and variant A.
+  Charts sa (x = s w(1+p)/(1+w)), sb (x = s p(1+w)/q), sam (mirror of sa): no gain over C* (sa s,w and sb s,w show the same 6 as C* x,w; w first is worse: 7 nonlinear).
+  Engine run of Q_minus in chart Aq (orders xwqA, xwAq, wxqA, wxAq): running (`runM.py`, `runM_Aq.log`). a1h runs Q_minus in C*.
+- Variants A, B FAIL step 2 in all 24 orders of C* (`var.py`, `var_AB.log`): C1 factors in D<0 as (wp+xq+p+q)(xw+wp+x+w); x-resultant -(w^2p-wpq+2wp+p+q).
+
+## 0. FOR a1h (current P/Q split, D < 0, first two steps x, w) -- DERIVED
+- Q0 (no q1, q2 terms) passes x, w: 45 -> 1111 -> 2070 terms (reproduced; `base.py`).
+- The present Q = Q0 + R_q1[(y4/Sig) log(C1/y4) + (S/Sig) log(L3/S)] + mirror FAILS the second step in every order of chart C* (24 orders, `scan.py`, `scan_Cstar.log`):
+  after x, 10 letters and 4 prefactor poles are quadratic in w, and 9 prefactors do not decay in w (`diag3.py`). Same for each half and for each single extra term (`diag1.py`).
+  Other charts (`scan_other.log`): only chart Aq (A free, p = (1+x)/A; q free, B = (1+w)/q), orders x,w,(q|A), passes two steps (70 -> 2880 -> 8532 terms), then fails.
+- ORIGIN of every bad factor (exact match with x-resultants of pairs of forms, `origin.py`): the trouble is the POLES OF R_q1, i.e. C1 = y4 q1 + y0y1y3 and
+  K1 = q1 - y0y1 = y0y2+y0y3+y1y3+y2y3 (and mirrors), meeting the new letters/poles:
+    Sigma x {C1, C1', K1, K1'};  S x {C1, K1};  S' x {C1', K1'};  (y1+y2+y3) x {K1, K1'};  {y0+y3, y1+y4, y0+y1+y3+y4, D, C1, C1'} x C1 (and mirror x C1').
+  In Q0 these poles never meet these letters (or cancel), in I1 they sit only on log q1.
+- Pairwise rule (exact, `compat.py`, `compat.log`; same table for x then w and for w then x): a pair (f, g) is bad when the x-resultant a_f b_g - a_g b_f is
+  nonlinear in w. Forms compatible with ALL of C1, C1', K1, K1' (safe to multiply R_q1 or to put on R_q1 as extra poles):
+      y0, y1, y2, y3, y4, y0+y1, y0+y2, y1+y2, y2+y3, y2+y4, y3+y4, y0+y1+y2, y2+y3+y4.
+  Compatible with C1 and C1' only (bad with some K): y0+y4, y1+y2+y3.  Compatible with K1, K1' only: y0+y3, y1+y4, y0+y1+y3+y4, D.
+  Incompatible with C1, C1' and K: S, S', Sigma and all other subset sums. C1 x C1' and K1 x C1' are bad too.
+  Between linear forms (no C, K involved) every pair is compatible; q1, q2 are bad by themselves.
+- Single forms with a neutral probe R_T = y2^2/((y0+y1+y2)^2 (y2+y3+y4)^2 (y1+y2+y3)) (`tol2.py`, `tol2.log`): EVERY linear subset sum, C1, C1', D passes x, w as a
+  letter and as a pole; K1, K1', q1, q2 fail. So S, S', Sigma are harmless on their own here; they fail only next to R_q1's poles.
+  (Many linear forms create (p,q)-letters quadratic in p or q after w; listed in `tol2.log`; S, S', y0+y3, y1+y4, C1, C1' create none, Sigma as a pole creates p^2+pq+2p+q.)
+- Pairwise test is exact for what it says but pessimistic (cancellations, as inside Q0, can remove a bad factor).
+
+## 1. Q0 stand-in, steps 1-3 (in progress)
+- Engine F(p,q) after x, w (2070 terms): F(0.7,1.3) = -3.138513030765567457355, F(2.1,0.4) = -2.594832395097553791732 (25 digits). Quadrature check: running (`chk1.py`).
