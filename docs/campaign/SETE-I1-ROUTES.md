@@ -1,8 +1,9 @@
 # I₁ (packet A1): offline route report
 
 **Update 2026-12-23 (A1b, at the end of this file): still no complete route. The gluing is solved at symbol
-level, but the last two-variable integral has two square roots that no tried chart removes together. The
-Laporta-Remiddi 1995 method does not carry over to the numerator of I₁.**
+level, but the last two-variable integral has two square roots that no tried chart removes together.
+The Laporta-Remiddi 1995 method is OPEN: the rejection in the A1b section below was withdrawn, because the
+square root it relied on was not shown to occur. The weight-3 function H1 it needs is not computed yet.**
 
 **A1c (last part of this file): an independent search over other integrands, masters, deformations,
 momentum and position space and integration orders found no other route.**
@@ -205,7 +206,7 @@ starting from `i1PInt_zero_eq_groupedElectronPeriod` (4-D integral of the weight
 | Candidate | Result |
 | --- | --- |
 | Parametric, A1's split route (gluing O1) | The gluing in the fibre is SOLVED at symbol level: one common fibre, no split there (section 2). The base function then has two square roots, and every base chart tried leaves letters that are not linear (section 3). |
-| Laporta-Remiddi 1995 | Rejected: the numerator removes the mechanism the paper relies on, and its three square roots form a genus-1 fibre in both orders tried (section 5). |
+| Laporta-Remiddi 1995 | OPEN (an earlier rejection is withdrawn, see the correction in section 5): the function H1 it needs has not been computed. |
 | IBP: a finite integral other than I1 | Rejected as no cheaper. The order question is undecided for lack of an IBP solver (section 6). |
 
 Nothing here is checked to 20 digits at function level: O2 (a function-level integrator) was NOT built. All statements about
@@ -274,6 +275,11 @@ leading behaviour on every boundary ray (entries 0..2) and on the two interior p
   triple point (1,-1,0,-1,1) leaves 26 letters, 6 of them quadratic in its first variable (`tau.py`).
 
 ## 5. Laporta-Remiddi 1995 (PLB 356, 390), as a third candidate
+
+> **CORRECTION.** Two claims below were wrong or unsupported. (a) The discontinuity of the two-loop vertex
+> has weight at most 3, so H1 has weight 3 (not 4), and the two outer integrals give 3 + 2 = 5. (b) The
+> rejection by genus 1 assumed that sqrt(u(u-4)) occurs in H1's letters, which was not shown. Without that
+> root the paper's letters K1..K12 are rational in (v,w) and linear in w. The route is open.
 
 - **Routing confirmed.** In eq. (1), the photons p-q, k, p-r join vertices (1,4), (2,5), (3,6) along the electron line (q, q-k,
   -(p-q-r+k), r-k, r), as Lean's y5, y6, y7 do. The numerator p.k2 of I1 is p.k with k the MIDDLE photon, which lies INSIDE the
