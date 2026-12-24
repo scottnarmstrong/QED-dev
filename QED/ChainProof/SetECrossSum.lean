@@ -11,6 +11,13 @@ public import QED.ThreeLoopE.SetEF3cSharp
 public import QED.ThreeLoopE.SetEF3jSharpDom
 public import QED.ThreeLoopE.SetEThmRF3hTree
 public import QED.ThreeLoopE.SetEThmRJ1
+public import QED.ThreeLoopE.SetEThmRF1
+public import QED.ThreeLoopE.SetEThmRF1p
+public import QED.ThreeLoopE.SetEThmRA2a
+public import QED.ThreeLoopE.SetEThmRA2b
+public import QED.ThreeLoopE.SetEThmRJ2a
+public import QED.ThreeLoopE.SetEThmRJ2b
+public import QED.ThreeLoopE.SetEThmRY2a
 public import QED.ThreeLoopE.SetEThmRY2b
 import QED.ThreeLoopE.SetEF3aDom
 import QED.ThreeLoopE.SetEF3dDom
@@ -172,14 +179,86 @@ theorem dom_f3j : (⟨3, c, SetEF3j.jSharp⟩ : ETerm 3).Dom := by
 theorem dom_f3h : (⟨3, c, SetEF3h.R.data.dens⟩ : ETerm 3).Dom :=
   ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) SetEF3h.R.data_le
 
-/-- The data of `j₁` for Theorem R. -/
+/-- The data of `-8 j₁` for Theorem R. -/
 theorem dom_j1 : (⟨1, c, ThmR.J1.data.dens⟩ : ETerm 1).Dom :=
   ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) ThmR.J1.dominated
 
-/-- The data of `y₂` on f2b for Theorem R. -/
+/-- The data of the one-loop form factor `F`. -/
+theorem dom_f1 : (⟨1, c, ThmR.F1.data.dens⟩ : ETerm 1).Dom :=
+  ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) ThmR.F1.dominated
+
+/-- The data of the mass derivative `F′` of `F`. -/
+theorem dom_f1p : (⟨1, c, ThmR.F1p.data.dens⟩ : ETerm 1).Dom :=
+  ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) ThmR.F1p.dominated
+
+/-- The data of `4 a₂` on f2a. -/
+theorem dom_a2a : (⟨3, c, ThmR.A2a.data.dens⟩ : ETerm 2).Dom :=
+  ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) ThmR.A2a.dominated
+
+/-- The data of `4 a₂` on f2b, with the product `j₁ F` subtracted. -/
+theorem dom_a2b : (⟨2, c, ThmR.A2b.data.dens⟩ : ETerm 2).Dom :=
+  ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) ThmR.A2b.dominated
+
+/-- The data of `16 j₂` on f2a. -/
+theorem dom_j2a : (⟨3, c, ThmR.J2a.data.dens⟩ : ETerm 2).Dom :=
+  ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) ThmR.J2a.dominated
+
+/-- The data of `16 j₂` on f2b. -/
+theorem dom_j2b : (⟨2, c, ThmR.J2b.data.dens⟩ : ETerm 2).Dom :=
+  ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) ThmR.J2b.dominated
+
+/-- The data of `4 y₂` on f2a. -/
+theorem dom_y2a : (⟨3, c, ThmR.Y2a.data.dens⟩ : ETerm 2).Dom :=
+  ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) ThmR.Y2a.dominated
+
+/-- The data of `4 y₂` on f2b. -/
 theorem dom_y2b : (⟨2, c, ThmR.Y2b.data.dens⟩ : ETerm 2).Dom :=
   ETerm.dom_of_pMaj hc (by norm_num) (by norm_num) ThmR.Y2b.dominated
 
 end Terms
+
+/-! ### The sum for the three-loop families -/
+
+/-- The factor `8 (d - 1) (d - 2)` of the projector. -/
+noncomputable def projP (d : ℂ) : ℂ := 8 * (d - 1) * (d - 2)
+
+/-- **The products**: `-projP d * (j₁ a₂ + j₂ F - y₂ F′)`, where the data are `-8 j₁`, `4 a₂`,
+`16 j₂`, `4 y₂`, `F` and `F′`, each two-photon function in its two parts f2a and f2b. -/
+noncomputable def crossProd : List (ETerm 1 × ETerm 2) :=
+  let j (c : ℂ → ℂ) : ETerm 1 := ⟨1, c, ThmR.J1.data.dens⟩
+  let f (c : ℂ → ℂ) : ETerm 1 := ⟨1, c, ThmR.F1.data.dens⟩
+  let f' (c : ℂ → ℂ) : ETerm 1 := ⟨1, c, ThmR.F1p.data.dens⟩
+  [(j fun d => projP d / 32, ⟨3, 1, ThmR.A2a.data.dens⟩),
+    (j fun d => projP d / 32, ⟨2, 1, ThmR.A2b.data.dens⟩),
+    (f fun d => -projP d / 16, ⟨3, 1, ThmR.J2a.data.dens⟩),
+    (f fun d => -projP d / 16, ⟨2, 1, ThmR.J2b.data.dens⟩),
+    (f' fun d => projP d / 4, ⟨3, 1, ThmR.Y2a.data.dens⟩),
+    (f' fun d => projP d / 4, ⟨2, 1, ThmR.Y2b.data.dens⟩)]
+
+/-- **The sum for the ten families.** The arguments are the terms of f3b (which stands for f3b and
+f3e, total weight `1`), f3g and f3i (weight `1 / 2` each), with their weights. The density of f3d
+stands for f3d and f3f. The data of f3h are `2 / (d - 2)` times its density, with weight `1 / 6`. -/
+noncomputable def crossSum (b g i : ETerm 3) : CrossSum where
+  three := [⟨5, 1, SetEF3a.aSharp⟩, b, ⟨5, 1, SetEF3c.cSharp⟩, ⟨5, fun _ => 2, SetEF3d.dSharp⟩, g,
+    ⟨3, fun d => (d - 2) / 12, SetEF3h.R.data.dens⟩, i, ⟨3, fun _ => 1 / 4, SetEF3j.jSharp⟩]
+  prod := crossProd
+
+theorem crossProd_dom : ∀ T ∈ crossProd, T.1.Dom ∧ T.2.Dom := by
+  have h1 : ContinuousAt (1 : ℂ → ℂ) 4 := continuousAt_const
+  have hP : ContinuousAt projP 4 := by unfold projP; fun_prop
+  simp only [crossProd, List.forall_mem_cons, List.not_mem_nil, false_imp_iff, implies_true,
+    and_true]
+  exact ⟨⟨dom_j1 (hP.div_const _), dom_a2a h1⟩, ⟨dom_j1 (hP.div_const _), dom_a2b h1⟩,
+    ⟨dom_f1 (hP.neg.div_const _), dom_j2a h1⟩, ⟨dom_f1 (hP.neg.div_const _), dom_j2b h1⟩,
+    ⟨dom_f1p (hP.div_const _), dom_y2a h1⟩, ⟨dom_f1p (hP.div_const _), dom_y2b h1⟩⟩
+
+/-- **Every term of the sum is dominated**, if this holds for f3b, f3g and f3i. -/
+theorem crossSum_dom {b g i : ETerm 3} (hb : b.Dom) (hg : g.Dom) (hi : i.Dom) :
+    (crossSum b g i).Dom := by
+  refine ⟨?_, crossProd_dom, by simp [crossSum]⟩
+  simp only [crossSum, List.forall_mem_cons, List.not_mem_nil, false_imp_iff, implies_true,
+    and_true]
+  exact ⟨dom_f3a continuousAt_const, hb, dom_f3c continuousAt_const, dom_f3d continuousAt_const, hg,
+    dom_f3h (by fun_prop), hi, dom_f3j continuousAt_const⟩
 
 end QED.ChainProof.SetECrossMaj
