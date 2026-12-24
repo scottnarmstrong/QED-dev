@@ -125,8 +125,9 @@ theorem OvPt.exp_eq (p : OvPt) : p.exp = p.exp₂ * Real.exp (-(p.W * p.y ^ 2)) 
 
 /-- The core density of an exponent vector, with a change `s` of the exponent of `V`. -/
 @[expose] noncomputable def ovCoreE (e : List ℤ) (s : ℝ) (x : (ℝ × ℝ) × (ℝ × ℝ)) : ℝ :=
-  ovCore ((e.getD 0 0 - e.getD 1 0 - e.getD 2 0 - e.getD 3 0 - e.getD 4 0 - e.getD 5 0 : ℤ) / 12 + s)
-    ((e.getD 5 0 : ℤ) / 12) ((e.getD 1 0 : ℤ) / 12) ((e.getD 2 0 : ℤ) / 12) ((e.getD 3 0 : ℤ) / 12)
+  ovCore ((e.getD 0 0 - e.getD 1 0 - e.getD 2 0 - e.getD 3 0 - e.getD 4 0 - e.getD 5 0 : ℤ) / 12 +
+      s) ((e.getD 5 0 : ℤ) / 12) ((e.getD 1 0 : ℤ) / 12) ((e.getD 2 0 : ℤ) / 12)
+    ((e.getD 3 0 : ℤ) / 12)
     ((e.getD 4 0 : ℤ) / 12) x.1 x.2
 
 /-- The block density of three exponents, with a change `s` of the first one. -/
@@ -332,7 +333,8 @@ structure OvShape (pt : (Fin 8 → ℝ) → OvPt) : Prop where
   z : Measurable fun α => (pt α).z
 
 /-- The three small changes of exponents. -/
-@[expose] noncomputable def ovTilt (s : ℝ × ℝ × ℝ) (v w t : ℝ) : ℝ := v ^ s.1 * w ^ s.2.1 * t ^ s.2.2
+@[expose] noncomputable def ovTilt (s : ℝ × ℝ × ℝ) (v w t : ℝ) : ℝ :=
+  v ^ s.1 * w ^ s.2.1 * t ^ s.2.2
 
 /-- The changes of exponents which are allowed. -/
 @[expose] def OvSmall (s : ℝ × ℝ × ℝ) : Prop := |s.1| ≤ 1 / 96 ∧ |s.2.1| ≤ 1 / 96 ∧ |s.2.2| ≤ 1 / 96

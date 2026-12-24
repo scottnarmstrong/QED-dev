@@ -173,7 +173,6 @@ open SetEOv
       ([44, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 20], 0, 8),
       ([32, 0, 12, 0, 0, 0, 4, 28, 0, 0, 0, 4], 0, 0)]
 
-set_option maxRecDepth 4000 in
 theorem cTAD0_ok : ∀ yl zl : Bool, ∀ s ∈ [0, 1, 2, 3], ovChkD s (Nat.blt s 2 || !yl)
     (ovGates ⟨0, yl, zl⟩ ovGateT) (cTAD0 yl zl s)
       (ovProbs 0 ovBase (cCls 0 yl zl) [[]]) = true := by decide +kernel
@@ -266,7 +265,6 @@ theorem cTAD0_ok : ∀ yl zl : Bool, ∀ s ∈ [0, 1, 2, 3], ovChkD s (Nat.blt s
       [44, 0, 0, 0, 0, 0, 0, 0, 16, 0, 8, 12, 0, 12, 16],
       [44, 0, 0, 0, 0, 0, 0, 16, 16, 0, 0, 20, 4, 0, 24]]
 
-set_option maxRecDepth 4000 in
 theorem cTAS0_ok : ∀ yl zl : Bool, ovChkS (ovGates ⟨0, yl, zl⟩ (ovGateT ++ [ovGateTW]))
     (cTAS0 yl zl) (ovProbs 0 (ovAdd ovBase ovWy) (cCls 0 yl zl) [[]]) = true := by
   decide +kernel

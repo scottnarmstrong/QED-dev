@@ -19,19 +19,16 @@ namespace QED.ThreeLoopE.SetEF3c
 
 open SetEOv
 
-set_option maxRecDepth 4000 in
 theorem cCls000_ok : ovClsOk 4 4 4 false false cCls000 = true := by
   decide +kernel
 
 theorem cCls000_nn : ovClsNN cCls000 = true := by decide +kernel
 
-set_option maxRecDepth 4000 in
 theorem cCls010_ok : ovClsOk 4 4 4 true false cCls010 = true := by
   decide +kernel
 
 theorem cCls010_nn : ovClsNN cCls010 = true := by decide +kernel
 
-set_option maxRecDepth 4000 in
 theorem cCls011_ok : ovClsOk 4 4 4 true true cCls011 = true := by
   decide +kernel
 

@@ -71,7 +71,6 @@ open SetEOv
     [([28, 0, 0, 0, 0, 0, 18, 21], 0, 2), ([28, 0, 0, 0, 0, 0, 0, 39], 0, 2),
       ([16, 0, 0, 0, 0, 0, 0, 27], 0, 2)]
 
-set_option maxRecDepth 4000 in
 theorem cTED0_ok : ∀ yl zl : Bool, ∀ s ∈ [0, 1, 2, 3], ovChkD s (Nat.blt s 2 || !yl)
     (ovGates ⟨0, yl, zl⟩ []) (cTED0 yl zl s)
       (ovProbs 0 ovBase (cLead 0) ovTail) = true := by decide +kernel
@@ -107,7 +106,6 @@ theorem cTED0_ok : ∀ yl zl : Bool, ∀ s ∈ [0, 1, 2, 3], ovChkD s (Nat.blt s
       [36, 0, 0, 0, 21, 0, 45, 0, 3], [36, 0, 0, 0, 21, 0, 21, 24, 3],
       [12, 0, 0, 0, 21, 0, 21, 12, 3]]
 
-set_option maxRecDepth 4000 in
 theorem cTES0_ok : ∀ yl zl : Bool, ovChkS (ovGates ⟨0, yl, zl⟩ ([ovGateTW]))
     (cTES0 yl zl) (ovProbs 0 (ovAdd ovBase ovWy) (cLead 0) ovTail) = true := by
   decide +kernel
@@ -155,7 +153,6 @@ theorem cTES0_ok : ∀ yl zl : Bool, ovChkS (ovGates ⟨0, yl, zl⟩ ([ovGateTW]
     [([28, 0, 0, 0, 10, 0, 0, 11], 0, 1), ([28, 0, 0, 0, 28, 0, 0, 11], 0, 1),
       ([16, 0, 0, 0, 16, 0, 0, 11], 0, 1)]
 
-set_option maxRecDepth 4000 in
 theorem cTED1_ok : ∀ yl zl : Bool, ∀ s ∈ [0, 1, 2, 3], ovChkD s (Nat.blt s 2 || !yl)
     (ovGates ⟨1, yl, zl⟩ []) (cTED1 yl zl s)
       (ovProbs 1 ovBase (cLead 1) ovTail) = true := by decide +kernel
@@ -191,7 +188,6 @@ theorem cTED1_ok : ∀ yl zl : Bool, ∀ s ∈ [0, 1, 2, 3], ovChkD s (Nat.blt s
       [36, 0, 0, 0, 21, 36, 9, 0, 3], [36, 0, 0, 0, 45, 12, 9, 0, 3],
       [12, 0, 0, 0, 33, 0, 21, 0, 3]]
 
-set_option maxRecDepth 4000 in
 theorem cTES1_ok : ∀ yl zl : Bool, ovChkS (ovGates ⟨1, yl, zl⟩ ([ovGateTW]))
     (cTES1 yl zl) (ovProbs 1 (ovAdd ovBase ovWy) (cLead 1) ovTail) = true := by
   decide +kernel

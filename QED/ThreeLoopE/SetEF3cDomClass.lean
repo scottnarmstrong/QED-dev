@@ -310,8 +310,8 @@ theorem ovSch_exists (zl soft : Bool) {n₀ n₁ n₂ a n : ℕ} (h1 : zl = true
       have ha : a = 0 := Nat.eq_of_beq_eq_true hb
       cases soft with
       | false =>
-        exact ⟨(1, 0, 0), List.mem_filter.2 ⟨tri_mem rfl, rfl⟩, by simp only; omega, Nat.zero_le _, Nat.zero_le _, by simp,
-          by simp⟩
+        exact ⟨(1, 0, 0), List.mem_filter.2 ⟨tri_mem rfl, rfl⟩, by simp only; omega, Nat.zero_le _,
+          Nat.zero_le _, by simp, by simp⟩
       | true =>
         have h2 := h2 rfl
         have hN : ∃ N, N = max (5 - 2 * n) 1 := ⟨_, rfl⟩

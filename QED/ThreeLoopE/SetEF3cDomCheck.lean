@@ -211,7 +211,8 @@ theorem ovChoices_le {co : ℕ} {S : Set OvPt} (hS : ∀ p ∈ S, p.Ok) {e : Lis
   simp only [ovDot_add, ← r0, ← r1, ← r2, ← r3, ← r4, ← r5, ← r6, ← r7, ← r8, m12, ng]
   have d2 : ovDot (ovChA co (12 * e3)) p.log =
       e3 * Real.log (p.let₃ co).1 := by
-    rcases co with _ | _ | _ | co <;> simp only [ovChA, ovDot, OvPt.log, OvPt.let₃] <;> push_cast <;> ring
+    rcases co with _ | _ | _ | co <;> simp only [ovChA, ovDot, OvPt.log, OvPt.let₃] <;>
+      push_cast <;> ring
   have d3 : (e4 : ℝ) * Real.log (p.let₃ co).2.1 ≤ e4 * Real.log 2 +
       ovDot (ovChB co b (12 * e4)) p.log := by
     refine kb.trans (le_of_eq ?_)
@@ -401,7 +402,8 @@ end
 @[expose] def ovWy : List ℤ := [0, 0, 0, 0, 0, 0, 12, 12]
 
 /-- The four terms which bound the shift of the last block. -/
-@[expose] def ovShiftV : List (List ℤ) := [[1, 0, 0, 1, 1], [1, 1, 1], [1, 1, 0, 1], [1, 0, 1, 0, 1]]
+@[expose] def ovShiftV : List (List ℤ) :=
+  [[1, 0, 0, 1, 1], [1, 1, 1], [1, 1, 0, 1], [1, 0, 1, 0, 1]]
 
 /-- The factors of the change of the last block, see `ov_change`. -/
 @[expose] def ovTail : List (List ℤ) :=
