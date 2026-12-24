@@ -110,27 +110,18 @@ noncomputable def hRow (n : ℤ) (t : List ℤ × Poly) : Option DomPoly :=
 noncomputable def hRhs (n : ℤ) : Option DomPoly :=
   oMul (some (eOne 0 (n - 2))) (fhTabN.foldr (fun t o => oAdd (hRow n t) o) (some []))
 
-/-- The order of the letters in the expansion. -/
-def hOrd : List (ℕ × ℕ) :=
-  [(5, 0), (8, 0), (4, 0), (3, 0), (6, 0), (1, 0), (2, 0), (0, 0), (7, 0)]
-
 /-- The expanded labels at `d = n`. -/
 noncomputable def hExp (n : ℤ) : Option DomPoly :=
-  eExpand (eDens fhLine fhExt fun _ => 0) true 0 hOrd (eMat fhLiftSign fhNuL (hLab n fhLabels))
+  eExpand (eDens fhLine fhExt fun _ => 0) true 0 [(5, 0), (8, 0), (4, 0), (3, 0), (6, 0), (1, 0),
+    (2, 0), (0, 0), (7, 0)] (eMat fhLiftSign fhNuL (hLab n fhLabels))
 
 /-- **The check at `d = n`.** -/
 noncomputable def hChk (n : ℤ) : Bool :=
-  eMatOk fhNuL (hLab n fhLabels) && match hExp n with
-  | none => false
-  | some R => eSmall R &&
-    match hMean n [(6, 0), (2, 0), (8, 0), (5, 0), (7, 0), (3, 0), (0, 0), (1, 0), (4, 0)] R with
-    | none => false
-    | some Q => eSmall Q &&
-      match hSub [(6, 0), (1, 0), (4, 0), (8, 0), (2, 0), (0, 0), (5, 0), (3, 0), (7, 0)] Q with
-      | none => false
-      | some Z => match hRhs n with
-        | none => false
-        | some T => eSmall T && (addE Z (eShift (fun _ => true) 0 (-1) T)).isEmpty
+  eMatOk fhNuL (hLab n fhLabels) && (hExp n).any fun R => eSmall R &&
+    (hMean n [(6, 0), (2, 0), (8, 0), (5, 0), (7, 0), (3, 0), (0, 0), (1, 0), (4, 0)] R).any
+      fun Q => eSmall Q &&
+    (hSub [(6, 0), (1, 0), (4, 0), (8, 0), (2, 0), (0, 0), (5, 0), (3, 0), (7, 0)] Q).any fun Z =>
+      (hRhs n).any fun T => eSmall T && (addE Z (eShift (fun _ => true) 0 (-1) T)).isEmpty
 
 end Run
 
@@ -404,24 +395,10 @@ theorem hChk_sound {n : ℤ} (h : hChk n = true) {x z : Fin 10 → ℂ} (h9 : x 
     aeval x fhNum = (n - 2) * fhEv (n : ℂ) (hPt z) (fhMom n (2 * z 4) (z 5)) fhTabN := by
   have hJ0 : ∀ P ∈ hJ n, aeval x P = 0 := fun P hP => by
     obtain ⟨R, rfl⟩ := Ideal.mem_span_singleton.1 hP; simp [h9]
-  unfold hChk at h
-  rw [Bool.and_eq_true] at h
-  obtain ⟨hT, h⟩ := h
-  split at h; · cases h
-  rename_i R hR
-  rw [Bool.and_eq_true] at h
-  obtain ⟨sR, h⟩ := h
-  split at h; · cases h
-  rename_i Q hQ
-  rw [Bool.and_eq_true] at h
-  obtain ⟨sQ, h⟩ := h
-  split at h; · cases h
-  rename_i Z hZ
-  split at h; · cases h
-  rename_i T hT'
-  rw [Bool.and_eq_true, List.isEmpty_iff] at h
+  simp only [hChk, Bool.and_eq_true, Option.any_eq_true, List.isEmpty_iff] at h
+  obtain ⟨hT, R, hR, sR, Q, hQ, sQ, Z, hZ, T, hT', sT, h⟩ := h
   have e := congrArg (hVal z) (eVal_addE Z (eShift (fun _ => true) 0 (-1) T))
-  rw [h.2, eShift_exact rfl (eSmall_spec h.1), eMono_zero, eVal_nil, map_zero, map_add, map_mul,
+  rw [h, eShift_exact rfl (eSmall_spec sT), eMono_zero, eVal_nil, map_zero, map_add, map_mul,
     hRhs_rep n T hT', ← hSub_sound (by decide) (h9.trans hz.symm) hx sQ hZ] at e
   have e' := hJ0 _ (hMean_sound (by decide) sR hQ)
   rw [map_sub] at e'
