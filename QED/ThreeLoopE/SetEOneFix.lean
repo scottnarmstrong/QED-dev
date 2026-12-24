@@ -8,7 +8,10 @@ module
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.MeasureTheory.Integral.ExpDecay
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # One-loop densities at a fixed photon parameter
@@ -20,7 +23,7 @@ The photon has the parameter `a > 0`, the electron line `f`; `V = a + f`. The we
   against the weight (`Tame.integrableOn`).
 * `integral_nNum`: the lifted mass numerator `f N` has the integral `-m1Fix d a`. The difference to
   the density of the self-energy is a total derivative with a boundary term at `f = 0`.
-* `integral_sharp1`, `integral_sharp2`: the integrals of the ultraviolet factors.
+* `integral_sharp`: the integral of an ultraviolet factor, whose exponential does not contain `f`.
 -/
 
 public section
@@ -194,6 +197,53 @@ theorem integral_nNum (hd : 0 < d) (ha : 0 < a) :
     simp only [id, nNum, s0Num, Pi.add_apply, Pi.mul_apply, Pi.div_apply]
     field_simp
     ring
+
+/-! ### The ultraviolet factors -/
+
+theorem integral_shift {s : ℝ} (hs : 1 < s) (ha : 0 < a) :
+    IntegrableOn (fun f => (a + f) ^ (-s)) (Ioi 0) ∧
+      ∫ f in Ioi 0, (a + f) ^ (-s) = a ^ (1 - s) / (s - 1) := by
+  have h1 : (Ioi 0 : Set ℝ) = (fun f => a + f) ⁻¹' Ioi a := by ext; simp
+  have h2 := measurePreserving_add_left volume a
+  have h3 := (Homeomorph.addLeft a).measurableEmbedding
+  constructor
+  · rw [h1]
+    exact (h2.integrableOn_comp_preimage h3).2 (integrableOn_Ioi_rpow_of_lt (by linarith) ha)
+  · rw [h1, h2.setIntegral_preimage_emb h3 (fun v => v ^ (-s)),
+      integral_Ioi_rpow_of_lt (by linarith) ha, ← neg_div_neg_eq, neg_neg]
+    congr 1 <;> ring_nf
+
+/-- **An ultraviolet factor**, for `d > 2`. -/
+theorem integral_sharp (hd : 2 < d) (ha : 0 < a) (p q : ℝ) :
+    IntegrableOn (fun f => f * ((a + f)⁻¹ * (p + q * (f / (a + f)))) * (a + f) ^ (-(d / 2)))
+      (Ioi 0) ∧
+    ∫ f in Ioi 0, f * ((a + f)⁻¹ * (p + q * (f / (a + f)))) * (a + f) ^ (-(d / 2)) =
+      (4 * p / (d * (d - 2)) + 16 * q / ((d + 2) * d * (d - 2))) * a ^ (1 - d / 2) := by
+  obtain ⟨i0, e0⟩ := integral_shift (s := d / 2) (by linarith) ha
+  obtain ⟨i1, e1⟩ := integral_shift (s := d / 2 + 1) (by linarith) ha
+  obtain ⟨i2, e2⟩ := integral_shift (s := d / 2 + 2) (by linarith) ha
+  have h : EqOn (fun f => f * ((a + f)⁻¹ * (p + q * (f / (a + f)))) * (a + f) ^ (-(d / 2)))
+      (fun f => (p + q) * (a + f) ^ (-(d / 2)) - a * (p + 2 * q) * (a + f) ^ (-(d / 2 + 1)) +
+        a ^ 2 * q * (a + f) ^ (-(d / 2 + 2))) (Ioi 0) := fun f hf => by
+    have h0 : 0 < a + f := add_pos ha hf
+    simp only [neg_add, rpow_add h0, rpow_neg_one, rpow_neg h0.le 2, rpow_two]
+    field_simp
+    ring
+  have j : IntegrableOn (fun f => (p + q) * (a + f) ^ (-(d / 2)) -
+      a * (p + 2 * q) * (a + f) ^ (-(d / 2 + 1))) (Ioi 0) := (i0.const_mul _).sub (i1.const_mul _)
+  refine ⟨IntegrableOn.congr_fun (Integrable.add j (i2.const_mul (a ^ 2 * q))) h.symm
+    measurableSet_Ioi, ?_⟩
+  rw [setIntegral_congr_fun measurableSet_Ioi h, integral_add j (i2.const_mul _),
+    integral_sub (i0.const_mul _) (i1.const_mul _), integral_const_mul, integral_const_mul,
+    integral_const_mul, e0, e1, e2, show 1 - (d / 2 + 1) = 1 - d / 2 + -1 by ring,
+    show 1 - (d / 2 + 2) = 1 - d / 2 + -2 by ring, rpow_add ha, rpow_add ha, rpow_neg_one,
+    rpow_neg ha.le 2, rpow_two, show d / 2 - 1 = (d - 2) / 2 by ring,
+    show d / 2 + 1 - 1 = d / 2 by ring, show d / 2 + 2 - 1 = (d + 2) / 2 by ring]
+  have : d - 2 ≠ 0 := by linarith
+  have : d + 2 ≠ 0 := by linarith
+  have : d ≠ 0 := by linarith
+  field_simp
+  ring
 
 end
 
