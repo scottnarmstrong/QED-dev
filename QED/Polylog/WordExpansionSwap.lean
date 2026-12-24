@@ -14,8 +14,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 # From expansions along rays to the swap rule
 
 A function on `(0, ∞)²` that is of class `WexpMem {0, 1}` for `y < 1` and of class `WexpMem {0}` for
-`y ≥ 1` (in the coordinates `log x`, `|log y|`) satisfies the hypothesis of the swap rule. Its corner
-profiles are read off from its behaviour on the ray `x = v y`, `y → 0`, at each fixed `v`
+`y ≥ 1` (in the coordinates `log x`, `|log y|`) satisfies the hypothesis of the swap rule. Its
+corner profiles are read off from its behaviour on the ray `x = v y`, `y → 0`, at each fixed `v`
 (`wexp_swapDecomp`); no decomposition has to be exhibited.
 -/
 
@@ -244,7 +244,8 @@ theorem WexpMem.corner (hf : WexpMem {0, 1} f) : ∃ m₀, ∀ m ≥ m₀, ∃ (
     rcases hm with rfl | rfl
     · obtain ⟨P, _, h1, _⟩ := hh.expansion
       obtain ⟨m₀, h2⟩ := wexpBi_ray P k
-      refine ⟨m₀, fun m hm => ⟨0, _, h2 m hm, WexpMem.flat (.ray k (mem_singleton 0) hh) true m, fun T => ?_⟩⟩
+      refine ⟨m₀, fun m hm => ⟨0, _, h2 m hm,
+        WexpMem.flat (.ray k (mem_singleton 0) hh) true m, fun T => ?_⟩⟩
       obtain ⟨e, he, h1⟩ := h1
       obtain ⟨C, hC, h1⟩ := h1 _ (half_pos he) (half_lt_self he)
       have h3 := (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero k _ (half_pos he)).const_mul
@@ -256,7 +257,8 @@ theorem WexpMem.corner (hf : WexpMem {0, 1} f) : ∃ m₀, ∀ m ≥ m₀, ∃ (
       simp only [Pi.zero_apply, mul_zero, Finset.sum_const_zero, sub_zero, zero_mul, add_zero]
       rw [← mul_sub, norm_mul, norm_pow, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hY]
       refine (mul_le_mul_of_nonneg_left h4 (by positivity)).trans (le_of_eq ?_)
-      rw [mul_zero, add_zero, show 1 * (e / 2) * (T - Y) = e / 2 * T + -(e / 2) * Y by ring, exp_add]
+      rw [mul_zero, add_zero, show 1 * (e / 2) * (T - Y) = e / 2 * T + -(e / 2) * Y by ring,
+        exp_add]
       ring
     · set g : ℝ → ℝ := fun v => (-1) ^ k * h (log v) with hg
       refine ⟨k, fun m hm => ⟨Pi.single k g, _, zero m,
@@ -360,7 +362,8 @@ theorem wexp_swapDecomp {F : ℝ → ℝ → ℝ} (hf : WexpMem {0, 1} f) (hg : 
     have e1 := SwapDecomp.corner (m := m) (k := j) (by simpa [Nat.lt_succ_iff] using hj)
       ((WexpE.poly (p j)).classE.const_mul ((-1) ^ j))
     have e2 : WexpFlat (wexpSide true fun X Y => Y ^ j * (p j).eval (X + Y)) := by
-      refine WexpMem.flat ((WexpMem.ray_poly (p j) (mem_singleton 0) (.const 1) j 1).congr fun X Y _ => ?_) true
+      refine WexpMem.flat ((WexpMem.ray_poly (p j) (mem_singleton 0) (.const 1) j 1).congr
+        fun X Y _ => ?_) true
       simp
     have e3 := e1.add ((e2 m).const_mul (-1))
     simp only [Pi.zero_apply, mul_zero, add_zero] at e3

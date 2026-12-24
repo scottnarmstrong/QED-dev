@@ -106,7 +106,8 @@ theorem prim (hf : WexpFam a f) : ∃ G, WexpFam a G ∧ WexpPrim G f := by
     have h : StronglyMeasurable (Function.uncurry fun (p : ℝ × ℝ) (t : ℝ) =>
         (Iic p.1).indicator (fun t => e t p.2) t) := by
       refine Measurable.stronglyMeasurable ?_
-      have : (Function.uncurry fun (p : ℝ × ℝ) (t : ℝ) => (Iic p.1).indicator (fun t => e t p.2) t) =
+      have : (Function.uncurry fun (p : ℝ × ℝ) (t : ℝ) =>
+            (Iic p.1).indicator (fun t => e t p.2) t) =
           {q : (ℝ × ℝ) × ℝ | q.2 ≤ q.1.1}.indicator fun q => e q.2 q.1.2 := by
         ext q; simp [Function.uncurry, indicator]
       rw [this]

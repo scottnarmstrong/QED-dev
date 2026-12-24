@@ -69,7 +69,8 @@ noncomputable def s2RayZ (Y : ℝ) (u : List ℕ) : ℝ :=
 noncomputable def s2RayK (i : ℕ) (T : ℝ) : ℝ :=
   if i = 0 then 1 else if i = 4 then exp T * (exp T + 1)⁻¹ else 0
 
-theorem s2_nonneg (u : List ℕ) (k : ℕ) : ∀ r ∈ u.map (fun i => if i = k then (1 : ℝ) else 0), 0 ≤ r :=
+theorem s2_nonneg (u : List ℕ) (k : ℕ) :
+    ∀ r ∈ u.map (fun i => if i = k then (1 : ℝ) else 0), 0 ≤ r :=
   fun r hr => by
     obtain ⟨i, -, rfl⟩ := List.mem_map.1 hr
     split_ifs <;> simp
@@ -100,8 +101,8 @@ noncomputable def s2Ray (T Y : ℝ) (w : List ℕ) : ℝ := mwordConv (s2RayT T)
 
 theorem s2Ray_cons {i : ℕ} (hi : i = 0 ∨ i = 2 ∨ i = 4) (w : List ℕ) (T Y : ℝ) :
     HasDerivAt (fun T => s2Ray T Y (i :: w)) (s2RayK i T * s2Ray T Y w) T := by
-  have h := mwordConv_hasDerivAt (F := fun T u => s2RayT T (i :: u)) (g := s2RayZ Y) (w := w) (x := T)
-    fun u _ _ => s2RayT_cons hi u T
+  have h := mwordConv_hasDerivAt (F := fun T u => s2RayT T (i :: u)) (g := s2RayZ Y) (w := w)
+    (x := T) fun u _ _ => s2RayT_cons hi u T
   rw [mwordConv_mul] at h
   refine (h.const_add (s2RayZ Y (i :: w))).congr_of_eventuallyEq (Eventually.of_forall fun T => ?_)
   simp [s2Ray, mwordConv, s2RayT]
@@ -122,13 +123,16 @@ theorem s2Ray_zeros {w : List ℕ} (hw : ∀ i ∈ w, i = 0) (Y T : ℝ) :
       simp only [s2RayK, ite_true]
       field_simp
       simp
-    have h0 := is_const_of_deriv_eq_zero (fun T => (hd T).differentiableAt) (fun T => (hd T).deriv) T 0
+    have h0 := is_const_of_deriv_eq_zero (fun T => (hd T).differentiableAt)
+      (fun T => (hd T).deriv) T 0
     have h1 : s2Ray 0 Y (0 :: w) = s2RayZ Y (0 :: w) := by
-      rw [s2Ray, mwordConv, mwordConv_congr (f' := fun u => 0 * u.length) (g' := s2RayZ Y), mwordConv_mul]
+      rw [s2Ray, mwordConv, mwordConv_congr (f' := fun u => 0 * u.length) (g' := s2RayZ Y),
+        mwordConv_mul]
       · simp [s2RayT]
       · intro u v huv
         have hu : ∀ i ∈ u, i = 0 := fun i hi => hw' i (huv ▸ List.mem_append_left _ hi)
-        have h2 : MwordZeros (0 : ℝ) ((0 :: u).map fun i => if i = 4 then (1 : ℝ) else 0) := fun r hr => by
+        have h2 : MwordZeros (0 : ℝ)
+            ((0 :: u).map fun i => if i = 4 then (1 : ℝ) else 0) := fun r hr => by
           obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr
           simp [show i = 0 from (List.mem_cons.1 hi).elim id (hu i)]
         rw [s2RayT, exp_zero, mword, mwordK_of_zeros h2]
@@ -145,7 +149,8 @@ theorem s2Ray_grow (w : List ℕ) {a : ℝ} (ha : 0 < a) :
     (G := fun p v => s2RayZ p.2 v) fun u v _ => ?_
   by_cases hu : ∀ i ∈ u, i = 0 ∨ i = 4
   · by_cases hv : ∀ i ∈ v, i = 0
-    · have h := wexp_word (M := {0}) rfl (w := u.map fun i _ => if i = 4 then 1 else 0) fun c hc => by
+    · have h := wexp_word (M := {0}) rfl
+          (w := u.map fun i _ => if i = 4 then 1 else 0) fun c hc => by
         obtain ⟨i, -, rfl⟩ := List.mem_map.1 hc
         by_cases h4 : i = 4
         · simpa [h4] using Or.inr wexpLetter_one
@@ -166,7 +171,8 @@ theorem s2_kernel_sub {i : ℕ} (hi : i = 0 ∨ i = 2 ∨ i = 4) {b : ℝ} (hb :
   have hX := exp_pos X
   have hq := exp_pos (-Y)
   have hq1 : exp (-Y) ≤ 1 := exp_le_one_iff.2 (by linarith)
-  suffices h : |exp X * (exp X + s2Let (exp (-Y)) i)⁻¹ - s2RayK i (X + 1 * Y)| ≤ 2 * min (exp X) 1 by
+  suffices h : |exp X * (exp X + s2Let (exp (-Y)) i)⁻¹ - s2RayK i (X + 1 * Y)| ≤
+      2 * min (exp X) 1 by
     refine h.trans (mul_le_mul_of_nonneg_left ?_ zero_le_two)
     have hb' := mul_nonneg hb hY
     rcases le_total X 0 with h | h
@@ -192,7 +198,8 @@ theorem s2_kernel_sub {i : ℕ} (hi : i = 0 ∨ i = 2 ∨ i = 4) {b : ℝ} (hb :
 
 /-- **Words in `t` on the ray**: the difference is `O(t ^ ε q ^ (-b))` for all `ε < 1`, `b > 0`. -/
 theorem s2_ray_word {w : List ℕ} (hw : ∀ i ∈ w, i = 0 ∨ i = 2 ∨ i = 4) {b : ℝ} (hb : 0 < b) :
-    WexpRateAt 1 1 b fun X Y => mword (w.map (s2Let (exp (-Y)))) (exp X) - s2Ray (X + 1 * Y) Y w := by
+    WexpRateAt 1 1 b fun X Y =>
+      mword (w.map (s2Let (exp (-Y)))) (exp X) - s2Ray (X + 1 * Y) Y w := by
   have hc (Y : ℝ) (w : List ℕ) : ∀ r ∈ w.map (s2Let (exp (-Y))), 0 ≤ r := fun r hr => by
     obtain ⟨i, -, rfl⟩ := List.mem_map.1 hr
     unfold s2Let
@@ -208,7 +215,8 @@ theorem s2_ray_word {w : List ℕ} (hw : ∀ i ∈ w, i = 0 ∨ i = 2 ∨ i = 4)
         rw [abs_of_nonneg (by positivity), one_mul, ← div_eq_mul_inv]
         exact (div_le_one_of_le₀ (by linarith) (by positivity)).trans (one_le_exp (by positivity))⟩
     have k1 := (ih hw' (half_pos hb)).mul_grow (.inl rfl) hone
-    have k2 := (s2_kernel_sub hi (half_pos hb).le).mul_grow (.inl rfl) (s2Ray_grow w (half_pos hb)).grow
+    have k2 := (s2_kernel_sub hi (half_pos hb).le).mul_grow (.inl rfl)
+      (s2Ray_grow w (half_pos hb)).grow
     intro ε h0 h1
     obtain ⟨C, hC, k1⟩ := k1 ε h0 h1
     obtain ⟨D, hD, k2⟩ := k2 ε h0 h1

@@ -234,11 +234,13 @@ theorem s2RayQ_eq (u : List ℕ) : S2Eq (fun Y => s2InQ (exp (-1 * Y)) u) fun Y 
 
 /-- A word of the table on the ray. -/
 noncomputable def s2RayWord (T Y : ℝ) (w : List ℕ) : ℝ :=
-  mwordConv (fun u => if ∀ i ∈ u, i = 0 ∨ i = 2 ∨ i = 4 then s2Ray T Y u else 0) (s2RayQ Y) w.reverse
+  mwordConv (fun u => if ∀ i ∈ u, i = 0 ∨ i = 2 ∨ i = 4 then s2Ray T Y u else 0) (s2RayQ Y)
+    w.reverse
 
 theorem s2RayWord_eq (T : ℝ) (w : List ℕ) :
     S2Eq (fun Y => s2Word w (exp (T - Y)) (exp (-1 * Y))) fun Y => s2RayWord T Y w := by
-  refine mwordConv_rec (β := Bool × ℝ) (P := fun G => S2Eq (fun Y => G (true, Y)) fun Y => G (false, Y))
+  refine mwordConv_rec (β := Bool × ℝ)
+    (P := fun G => S2Eq (fun Y => G (true, Y)) fun Y => G (false, Y))
     (fun _ _ => S2Eq.add) (F := fun z u => if z.1 then s2InT (exp (-1 * z.2)) (exp (T - z.2)) u else
       if ∀ i ∈ u, i = 0 ∨ i = 2 ∨ i = 4 then s2Ray T z.2 u else 0)
     (G := fun z v => if z.1 then s2InQ (exp (-1 * z.2)) v else s2RayQ z.2 v) fun u v _ => ?_
