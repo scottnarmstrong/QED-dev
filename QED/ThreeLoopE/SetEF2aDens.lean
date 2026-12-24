@@ -104,7 +104,8 @@ local macro "evs" : tactic => `(tactic| simp [ThmR.ev, ThmR.evM, ThmR.Data.at, T
   ThmR.Y2a.data, ThmR.Y2a.polys, ThmR.Y2a.atms, ThmR.ext])
 
 /-- **An unsubtracted term is a combination of densities of labels**, if its numerator passes the
-check and its atoms and polynomials are those of `Y2a.data`; the atom `j` is the atom `q j` there. -/
+check and its atoms and polynomials are those of `Y2a.data`; the atom `j` is there the atom
+`q j`. -/
 theorem bare_eq (h : ∀ i, 0 < α i) (d : ℝ) {S : ThmR.Data} {X : ThmR.Term} {ν : Fin 5 → ℤ}
     {T : LinComb} {s : ℤ} {q : List ℕ} {γ : ℂ} (g : List ℤ → List ℤ)
     (hg : ∀ a, ThmR.evC (g a) d = γ * ThmR.evC a d)
