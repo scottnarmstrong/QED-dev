@@ -35,7 +35,7 @@ Besides `e ≠ 0` and `0 < m`, its hypotheses are the statements that are not pr
 * nine relations between functions of two photon parameters: `RelSharpB`, `RelSharpG`,
   `RelMassA`, `RelMassB`, `RelSoftA`, `RelSoftB` (`SetELetterOk.lean`), and `RelHardB`,
   `RelHardIA`, `RelHardIB` (`SetELetterRel.lean`);
-* `I1H7` to `I1H11`: the open pieces of the master `I₁`.
+* `I1Open`: the open statements about side B of the master `I₁` (`SetEI1Open.lean`).
 
 The values of the letters and of the six lower functions are `closedVals.W`; all of them are proved.
 -/
@@ -71,12 +71,10 @@ theorem letterIds_of_rel (hB : RelSharpB) (hG : RelSharpG) (mA : RelMassA) (mB :
   alg := letterAlg_closed hB hG mA mB sA sB kB kIA kIB
 
 /-- **(HE₆), conditional on the statements that are still open.** -/
-theorem isFormFactorPair_vertexSetE_pauli_limit_of_open
-    (P₀ : Params)
+theorem isFormFactorPair_vertexSetE_pauli_limit_of_open (P₀ : Params)
     (hB : RelSharpB) (hG : RelSharpG) (mA : RelMassA) (mB : RelMassB)
     (sA : RelSoftA) (sB : RelSoftB) (kB : RelHardB) (kIA : RelHardIA) (kIB : RelHardIB)
-    (hI₁ : I1Open)
-    (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
+    (hI₁ : I1Open) (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
     ∃ RM : ℝ, ∀ M₁ M₂ c₁ c₂ : ℝ, P₀.m < M₁ → P₀.m < M₂ → RM < M₁ → RM < M₂ →
       1 + c₁ + c₂ = 0 → P₀.m ^ 2 + c₁ * M₁ ^ 2 + c₂ * M₂ ^ 2 = 0 →
       ∃ δ > 0, ∃ R : ℝ, ∀ mγ Λ : ℝ, 0 < mγ → 0 < Λ → mγ < δ → R < Λ →

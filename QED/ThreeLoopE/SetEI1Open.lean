@@ -5,22 +5,18 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ThreeLoopE.SetEI1BDensGt
-public import QED.ThreeLoopE.SetEI1BH10Join
-public import QED.ThreeLoopE.SetEI1BInfLtCVal
 public import QED.ThreeLoopE.SetEI1BLt
-public import QED.ThreeLoopE.SetEI1FinB
+public import QED.ThreeLoopE.SetEI1H10
 public import QED.ThreeLoopE.SetEI1H8Inst
 public import QED.ThreeLoopE.SetEI1Pieces
-import QED.ThreeLoopE.SetEI1H11
 
 /-!
 # The first set (e) master from its open statements
 
 `I1Open` collects the statements about side B that are not proved yet, for the fixed tables
 `i1TabWB1`, `i1TabWB2`, `i1BTabWB3gt`, `i1BTabWB3lt`. `i1PInt_zero_of_open` is **conditional** on
-them. The pieces `I1H1` to `I1H6`, `I1H11`, the half `lt` of `I1H9` and, up to two corner limits,
-the half `lt` of `I1H10` are put in.
+them. The pieces `I1H1` to `I1H6`, `I1H11`, the half `lt` of `I1H9` and, up to four corner limits,
+`I1H10` are put in. Four terms of `I1H7` and the identity of its table are open (`i1H7_of_open`).
 -/
 
 public section
@@ -43,18 +39,20 @@ structure I1Open : Prop where
   h8_valueLt : H8.ValueLt
   /-- The `s` step in the chart `gt`. -/
   h9_gt : ∀ᵐ g ∂dlogMeasure, HasFP (fun s => i1fKGt i1TabWB2 s g) (i1BTabWB3gt g)
-  /-- The change of the cut on `q < p`. -/
-  h10_gt : I1BH10Gt
+  /-- The change of the cut on `q < p`: the corner at the origin. -/
+  h10_gtLimH : I1BGtLimH
+  /-- The change of the cut on `q < p`: the corner at infinity. -/
+  h10_gtLimPhi : I1BGtLimPhi
   /-- The change of the cut on `p < q`: the corner at the origin. -/
-  h10_limH : I1BLtLimH
+  h10_ltLimH : I1BLtLimH
   /-- The change of the cut on `p < q`: the corner at infinity. -/
-  h10_limPhi : I1BLtLimPhi
+  h10_ltLimPhi : I1BLtLimPhi
 
 /-- **The first set (e) master, conditionally on the open statements about side B.** -/
 theorem i1PInt_zero_of_open (h : I1Open) : i1PInt 0 = setELaurentI1 0 :=
   i1PInt_zero_of_open_pieces h.h7
     (i1H8_of h.h8_secondGt h.h8_secondLt h.h8_valueGt h.h8_valueLt)
     ⟨h.h9_gt, ae_dlog_pos.mono fun _ hg => i1B_lt hg⟩
-    (i1BH10_of_halves h.h10_gt (i1BH10Lt_of_corners h.h10_limH h.h10_limPhi)) i1H11
+    (i1H10_of_corners h.h10_gtLimH h.h10_gtLimPhi h.h10_ltLimH h.h10_ltLimPhi)
 
 end QED.ThreeLoopE
