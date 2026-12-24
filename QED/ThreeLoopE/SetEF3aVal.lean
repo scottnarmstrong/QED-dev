@@ -5,7 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.DimReg.JetCertRows
+public import QED.DimReg.JetNumRel
 public import QED.ThreeLoopE.SetECertF3a
 public import QED.ThreeLoopE.SetEF3aJet9
 
@@ -17,7 +17,7 @@ continued Lee–Pomeransky integral `jetVal` of `f3aSplit9.jet` in the Minkowski
 
 * `f3aVal_eq_zero`: the scaleless sectors of `f3a`, at every label.
 * `f3aVal_reduction`: at every irrational `d` with `q(d) ≠ 0`, the target combination of `f3a` is
-  the certified combination of its masters (under the numerator relations `f3aNumRels`).
+  the certified combination of its masters.
 -/
 
 public section
@@ -314,15 +314,125 @@ noncomputable def f3aNumRels : List (LinComb × Poly) := [
     ([1, 0, 0, 0, 1, -1, 1, 1, 0], [1])],
     (f3aRels.getD 5 ([], [])).2)]
 
+private theorem num0 : numRelOk 8 9 4 [0, 1, 2, 3, 4, 5, 6, 7] (f3aU9 ++ f3aΦ9) f3aFacetG
+    [0, 0, 1, 1, 1, 0, 1, 0, 0]
+    [([0, 0, 1, 1, 2, 0, 2, 0], [0, 1, 2, 4, 6, 5, 3, 7]),
+     ([0, 0, 1, 1, 2, 0, 3, 0], [0, 1, 2, 6, 4, 5, 3, 7]),
+     ([0, 0, 1, 1, 3, 0, 2, 0], [0, 1, 2, 4, 6, 5, 3, 7]),
+     ([0, 0, 1, 2, 1, 0, 2, 0], [0, 1, 2, 3, 6, 5, 4, 7]),
+     ([0, 0, 1, 2, 1, 0, 3, 0], [0, 1, 2, 6, 3, 5, 4, 7]),
+     ([0, 0, 1, 3, 1, 0, 2, 0], [0, 1, 2, 3, 6, 5, 4, 7]),
+     ([0, 0, 2, 1, 1, 0, 2, 0], [0, 1, 2, 6, 3, 5, 4, 7]),
+     ([0, 0, 2, 1, 1, 0, 3, 0], [0, 1, 2, 6, 3, 5, 4, 7]),
+     ([0, 0, 2, 1, 2, 0, 1, 0], [0, 1, 2, 4, 3, 5, 6, 7]),
+     ([0, 0, 2, 1, 2, 0, 2, 0], [0, 1, 2, 4, 6, 5, 3, 7]),
+     ([0, 0, 2, 1, 3, 0, 1, 0], [0, 1, 2, 4, 3, 5, 6, 7]),
+     ([0, 0, 2, 2, 1, 0, 2, 0], [0, 1, 2, 3, 6, 5, 4, 7])]
+    [(25, [0, 0, -1, -1, -1, 0, -1, 0]), (27, [0, 0, 0, 0, 0, 0, 1, 0]),
+     (31, [0, 0, 0, 0, 1, 0, 0, 0]), (36, [0, 0, 0, 1, 0, 0, 0, 0]),
+     (50, [0, 0, 1, 0, 0, 0, 0, 0])]
+    [(2, some 0), (1, some 1), (-1, some 5), (-4, none), (-2, some 3)] = true := by
+  decide +kernel
+
+private theorem zer0 : ∀ t ∈ ([([0, 0, 1, 0, 1, 0, 1, 0, 0], [-2])] : LinComb),
+    f3a.zeroPred t.1 = true := by
+  decide +kernel
+
+private theorem num1 : numRelOk 8 9 4 [0, 1, 2, 3, 4, 5, 6, 7] (f3aU9 ++ f3aΦ9) f3aFacetG
+    [1, 0, 0, 0, 1, 0, 1, 1, 0]
+    [([1, 0, 0, 0, 1, 0, 2, 2], [0, 1, 2, 3, 6, 5, 7, 4]),
+     ([1, 0, 0, 0, 1, 0, 2, 3], [0, 1, 2, 3, 7, 5, 6, 4]),
+     ([1, 0, 0, 0, 1, 0, 3, 2], [0, 1, 2, 3, 6, 5, 7, 4]),
+     ([1, 0, 0, 0, 2, 0, 1, 2], [0, 1, 2, 3, 4, 5, 7, 6]),
+     ([1, 0, 0, 0, 2, 0, 1, 3], [0, 1, 2, 3, 7, 5, 4, 6]),
+     ([1, 0, 0, 0, 2, 0, 3, 1], [0, 1, 2, 3, 6, 5, 4, 7]),
+     ([1, 0, 0, 0, 3, 0, 1, 2], [0, 1, 2, 3, 4, 5, 7, 6]),
+     ([2, 0, 0, 0, 1, 0, 1, 2], [0, 1, 2, 3, 7, 5, 4, 6]),
+     ([2, 0, 0, 0, 1, 0, 1, 3], [0, 1, 2, 3, 7, 5, 4, 6]),
+     ([2, 0, 0, 0, 1, 0, 2, 1], [0, 1, 2, 3, 6, 5, 4, 7]),
+     ([2, 0, 0, 0, 1, 0, 2, 2], [0, 1, 2, 3, 6, 5, 7, 4]),
+     ([2, 0, 0, 0, 1, 0, 3, 1], [0, 1, 2, 3, 6, 5, 4, 7]),
+     ([2, 0, 0, 0, 2, 0, 1, 2], [0, 1, 2, 3, 4, 5, 7, 6])]
+    [(0, [-1, 0, 0, 0, -1, 0, -1, -1]), (1, [0, 0, 0, 0, 0, 0, 0, 1]),
+     (2, [0, 0, 0, 0, 0, 0, 1, 0]), (10, [0, 0, 0, 0, 1, 0, 0, 0]), (90, [1, 0, 0, 0, 0, 0, 0, 0])]
+    [(1, some 1), (2, some 2), (-1, some 5), (-4, none), (-2, some 4)] = true := by
+  decide +kernel
+
+private theorem zer1 : ∀ t ∈ ([([1, 0, 0, 0, 0, 0, 1, 1, 0], [-2])] : LinComb),
+    f3a.zeroPred t.1 = true := by
+  decide +kernel
+
+private theorem num2 : numRelOk 8 9 4 [0, 1, 2, 3, 4, 5, 6, 7] (f3aU9 ++ f3aΦ9) f3aFacetG
+    [0, 0, 1, 1, 1, 0, 1, 0, 0]
+    [([0, 0, 1, 1, 2, 0, 2, 0], [0, 1, 2, 4, 6, 5, 3, 7]),
+     ([0, 0, 1, 1, 2, 0, 3, 0], [0, 1, 2, 6, 4, 5, 3, 7]),
+     ([0, 0, 1, 1, 3, 0, 2, 0], [0, 1, 2, 4, 6, 5, 3, 7]),
+     ([0, 0, 1, 2, 1, 0, 2, 0], [0, 1, 2, 3, 6, 5, 4, 7]),
+     ([0, 0, 1, 2, 1, 0, 3, 0], [0, 1, 2, 6, 3, 5, 4, 7]),
+     ([0, 0, 1, 2, 3, 0, 1, 0], [0, 1, 2, 4, 3, 5, 6, 7]),
+     ([0, 0, 1, 3, 1, 0, 2, 0], [0, 1, 2, 3, 6, 5, 4, 7]),
+     ([0, 0, 2, 1, 1, 0, 2, 0], [0, 1, 2, 6, 3, 5, 4, 7]),
+     ([0, 0, 2, 1, 1, 0, 3, 0], [0, 1, 2, 6, 3, 5, 4, 7]),
+     ([0, 0, 2, 1, 2, 0, 1, 0], [0, 1, 2, 4, 3, 5, 6, 7]),
+     ([0, 0, 2, 1, 2, 0, 2, 0], [0, 1, 2, 4, 6, 5, 3, 7]),
+     ([0, 0, 2, 1, 3, 0, 1, 0], [0, 1, 2, 4, 3, 5, 6, 7]),
+     ([0, 0, 2, 2, 1, 0, 2, 0], [0, 1, 2, 3, 6, 5, 4, 7])]
+    [(25, [0, 0, -1, -1, -1, 0, -1, 0]), (27, [0, 0, 0, 0, 0, 0, 1, 0]),
+     (31, [0, 0, 0, 0, 1, 0, 0, 0]), (36, [0, 0, 0, 1, 0, 0, 0, 0]),
+     (50, [0, 0, 1, 0, 0, 0, 0, 0])]
+    [(1, some 0), (-1, some 1), (-1, some 2), (1, some 5), (1, some 7), (-1, some 3)] = true := by
+  decide +kernel
+
+private theorem zer2 : ∀ t ∈ ([([0, 0, 1, 0, 1, 0, 1, 0, 0], [-1])] : LinComb),
+    f3a.zeroPred t.1 = true := by
+  decide +kernel
+
+private theorem num3 : numRelOk 8 9 4 [0, 1, 2, 3, 4, 5, 6, 7] (f3aU9 ++ f3aΦ9) f3aFacetG
+    [1, 0, 0, 0, 1, 0, 1, 1, 0]
+    [([1, 0, 0, 0, 1, 0, 2, 2], [0, 1, 2, 3, 6, 5, 7, 4]),
+     ([1, 0, 0, 0, 1, 0, 2, 3], [0, 1, 2, 3, 7, 5, 6, 4]),
+     ([1, 0, 0, 0, 1, 0, 3, 2], [0, 1, 2, 3, 6, 5, 7, 4]),
+     ([1, 0, 0, 0, 2, 0, 1, 2], [0, 1, 2, 3, 4, 5, 7, 6]),
+     ([1, 0, 0, 0, 2, 0, 1, 3], [0, 1, 2, 3, 7, 5, 4, 6]),
+     ([1, 0, 0, 0, 2, 0, 3, 1], [0, 1, 2, 3, 6, 5, 4, 7]),
+     ([1, 0, 0, 0, 3, 0, 1, 2], [0, 1, 2, 3, 4, 5, 7, 6]),
+     ([2, 0, 0, 0, 1, 0, 1, 2], [0, 1, 2, 3, 7, 5, 4, 6]),
+     ([2, 0, 0, 0, 1, 0, 1, 3], [0, 1, 2, 3, 7, 5, 4, 6]),
+     ([2, 0, 0, 0, 1, 0, 2, 1], [0, 1, 2, 3, 6, 5, 4, 7]),
+     ([2, 0, 0, 0, 1, 0, 2, 2], [0, 1, 2, 3, 6, 5, 7, 4]),
+     ([2, 0, 0, 0, 1, 0, 3, 1], [0, 1, 2, 3, 6, 5, 4, 7]),
+     ([2, 0, 0, 0, 2, 0, 1, 2], [0, 1, 2, 3, 4, 5, 7, 6])]
+    [(0, [-1, 0, 0, 0, -1, 0, -1, -1]), (1, [0, 0, 0, 0, 0, 0, 0, 1]),
+     (2, [0, 0, 0, 0, 0, 0, 1, 0]), (10, [0, 0, 0, 0, 1, 0, 0, 0]), (90, [1, 0, 0, 0, 0, 0, 0, 0])]
+    [(-1, some 0), (-1, some 1), (1, some 2), (1, some 3), (1, some 5), (-1, some 4)] = true := by
+  decide +kernel
+
+private theorem zer3 : ∀ t ∈ ([([1, 0, 0, 0, 0, 0, 1, 1, 0], [-1])] : LinComb),
+    f3a.zeroPred t.1 = true := by
+  decide +kernel
+
+/-- **The numerator relations** hold for the values, at every irrational `d`. -/
+theorem f3aVal_numRels {d : ℂ} (hd : Irr d) : ∀ e ∈ f3aNumRels,
+    LinComb.eval (fun l => f3aVal (toVec f3a.nProp l) d) d e.1 = 0 := by
+  have hz : f3a.ZeroSectors f3aVal d := fun _ hS _ hν => f3aVal_eq_zero hS hν hd
+  have hg : (List.ofFn fun i => (f3aSplit9.g i : ℕ)) = [0, 1, 2, 3, 4, 5, 6, 7] := by decide +kernel
+  simp only [f3aNumRels, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true,
+    and_true]
+  exact ⟨f3aSplit9.jet.certVal_numRel rfl rfl rfl hg num0 (by decide +kernel) hd
+      fun t ht => zeroPred_sound f3a f3aVal d hz t.1 (zer0 t ht),
+    f3aSplit9.jet.certVal_numRel rfl rfl rfl hg num1 (by decide +kernel) hd
+      fun t ht => zeroPred_sound f3a f3aVal d hz t.1 (zer1 t ht),
+    f3aSplit9.jet.certVal_numRel rfl rfl rfl hg num2 (by decide +kernel) hd
+      fun t ht => zeroPred_sound f3a f3aVal d hz t.1 (zer2 t ht),
+    f3aSplit9.jet.certVal_numRel rfl rfl rfl hg num3 (by decide +kernel) hd
+      fun t ht => zeroPred_sound f3a f3aVal d hz t.1 (zer3 t ht)⟩
+
 private theorem f3aMs_comb' : LinComb.ofTerms (f3aMs ++ LinComb.smul [-1] (f3aMasters ++
     symTerms f3aSyms ++ relTerms f3aNumRels)) = [] := by
   decide +kernel
 
-/-- **The reduction of `f3a` for its value function**, at irrational `d` with `q(d) ≠ 0`.
-**Conditional** on `hn`: the numerator relations `f3aNumRels` hold for `f3aVal`. They are not
-proved here. -/
-theorem f3aVal_reduction {d : ℂ} (hd : Irr d) (hq : Poly.eval d f3aDen ≠ 0)
-    (hn : ∀ e ∈ f3aNumRels, LinComb.eval (fun l => f3aVal (toVec f3a.nProp l) d) d e.1 = 0) :
+/-- **The reduction of `f3a` for its value function**, at irrational `d` with `q(d) ≠ 0`. -/
+theorem f3aVal_reduction {d : ℂ} (hd : Irr d) (hq : Poly.eval d f3aDen ≠ 0) :
     (f3aTarget.map fun t => Poly.eval d t.2 * f3aVal (toVec f3a.nProp t.1) d).sum =
       (f3aMasters.map fun m =>
         Poly.eval d m.2 / Poly.eval d f3aDen * f3aVal (toVec f3a.nProp m.1) d).sum := by
@@ -333,6 +443,6 @@ theorem f3aVal_reduction {d : ℂ} (hd : Irr d) (hq : Poly.eval d f3aDen ≠ 0)
     (tl := f3aTargetL) (ml := f3aMsL) (zs := f3aZS) (Yb := f3aYb) f3aMT_ok f3aFac_ok
     f3aBlocks_ok f3aClaim_range f3aTargetL_lt f3aMsL_lt f3aBound f3a_parts f3aVal d hI hz hq]
   exact masters_of_comb_rel f3a f3aVal d f3aDen f3aMs f3aMasters f3aSyms f3aNumRels f3aMs_comb'
-    (f3aVal_symHoldsAt hd) hn
+    (f3aVal_symHoldsAt hd) (f3aVal_numRels hd)
 
 end QED.ThreeLoopE

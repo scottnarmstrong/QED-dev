@@ -5,7 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.DimReg.JetCertRows
+public import QED.DimReg.JetNumRel
 public import QED.ThreeLoopE.SetECertF3g
 public import QED.ThreeLoopE.SetEF3gJet9
 
@@ -17,7 +17,7 @@ continued Lee–Pomeransky integral `jetVal` of `f3gSplit9.jet` in the Minkowski
 
 * `f3gVal_eq_zero`: the scaleless sectors of `f3g`, at every label.
 * `f3gVal_reduction`: at every irrational `d` with `q(d) ≠ 0`, the target combination of `f3g` is
-  the certified combination of its masters (under the numerator relations `f3gNumRels`).
+  the certified combination of its masters.
 -/
 
 public section
@@ -158,15 +158,69 @@ noncomputable def f3gNumRels : List (LinComb × Poly) := [
     ([0, 0, 1, 1, 0, 1, 1, 0, -1], [1]), ([0, 0, 1, 1, 0, 1, 1, 0, 0], [-4])],
     (f3gRels.getD 2 ([], [])).2)]
 
+private theorem num0 : numRelOk 7 9 4 [0, 1, 2, 3, 4, 5, 6] (f3gU9 ++ f3gΦ9) f3gFacetG
+    [0, 0, 1, 1, 0, 1, 1, 0, 0]
+    [([0, 0, 1, 1, 0, 2, 2], [0, 1, 2, 5, 4, 6, 3]),
+     ([0, 0, 1, 1, 0, 2, 3], [0, 1, 2, 6, 4, 5, 3]),
+     ([0, 0, 1, 1, 0, 3, 2], [0, 1, 2, 5, 4, 6, 3]),
+     ([0, 0, 1, 2, 0, 3, 1], [0, 1, 2, 5, 4, 3, 6]),
+     ([0, 0, 2, 1, 0, 1, 2], [0, 1, 2, 6, 4, 3, 5]),
+     ([0, 0, 2, 1, 0, 1, 3], [0, 1, 2, 6, 4, 3, 5]),
+     ([0, 0, 2, 1, 0, 2, 1], [0, 1, 2, 5, 4, 3, 6]),
+     ([0, 0, 2, 1, 0, 2, 2], [0, 1, 2, 5, 4, 6, 3]),
+     ([0, 0, 2, 1, 0, 3, 1], [0, 1, 2, 5, 4, 3, 6])]
+    [(4, [0, 0, -1, -1, 0, -1, -1]), (5, [0, 0, 0, 0, 0, 0, 1]), (6, [0, 0, 0, 0, 0, 1, 0]),
+     (11, [0, 0, 0, 1, 0, 0, 0]), (23, [0, 0, 1, 0, 0, 0, 0])]
+    [(1, some 0), (-1, some 1)] = true := by
+  decide +kernel
+
+private theorem zer0 : ∀ t ∈ ([] : LinComb),
+    f3g.zeroPred t.1 = true := by
+  decide +kernel
+
+private theorem num1 : numRelOk 7 9 4 [0, 1, 2, 3, 4, 5, 6] (f3gU9 ++ f3gΦ9) f3gFacetG
+    [0, 0, 1, 1, 0, 1, 1, 0, 0]
+    [([0, 0, 1, 1, 0, 2, 2], [0, 1, 2, 5, 4, 6, 3]),
+     ([0, 0, 1, 1, 0, 2, 3], [0, 1, 2, 6, 4, 5, 3]),
+     ([0, 0, 1, 1, 0, 3, 2], [0, 1, 2, 5, 4, 6, 3]),
+     ([0, 0, 1, 2, 0, 1, 2], [0, 1, 2, 3, 4, 6, 5]),
+     ([0, 0, 1, 2, 0, 1, 3], [0, 1, 2, 6, 4, 3, 5]),
+     ([0, 0, 1, 2, 0, 3, 1], [0, 1, 2, 5, 4, 3, 6]),
+     ([0, 0, 1, 3, 0, 1, 2], [0, 1, 2, 3, 4, 6, 5]),
+     ([0, 0, 2, 1, 0, 1, 2], [0, 1, 2, 6, 4, 3, 5]),
+     ([0, 0, 2, 1, 0, 1, 3], [0, 1, 2, 6, 4, 3, 5]),
+     ([0, 0, 2, 1, 0, 2, 1], [0, 1, 2, 5, 4, 3, 6]),
+     ([0, 0, 2, 1, 0, 2, 2], [0, 1, 2, 5, 4, 6, 3]),
+     ([0, 0, 2, 1, 0, 3, 1], [0, 1, 2, 5, 4, 3, 6]),
+     ([0, 0, 2, 2, 0, 1, 2], [0, 1, 2, 3, 4, 6, 5])]
+    [(4, [0, 0, -1, -1, 0, -1, -1]), (5, [0, 0, 0, 0, 0, 0, 1]), (6, [0, 0, 0, 0, 0, 1, 0]),
+     (11, [0, 0, 0, 1, 0, 0, 0]), (23, [0, 0, 1, 0, 0, 0, 0])]
+    [(1, some 0), (-1, some 2), (1, some 4), (1, some 7), (1, some 8), (-4, none),
+     (-4, some 3)] = true := by
+  decide +kernel
+
+private theorem zer1 : ∀ t ∈ ([([0, 0, 1, 0, 0, 1, 1, 0, 0], [-4])] : LinComb),
+    f3g.zeroPred t.1 = true := by
+  decide +kernel
+
+/-- **The numerator relations** hold for the values, at every irrational `d`. -/
+theorem f3gVal_numRels {d : ℂ} (hd : Irr d) : ∀ e ∈ f3gNumRels,
+    LinComb.eval (fun l => f3gVal (toVec f3g.nProp l) d) d e.1 = 0 := by
+  have hz : f3g.ZeroSectors f3gVal d := fun _ hS _ hν => f3gVal_eq_zero hS hν hd
+  have hg : (List.ofFn fun i => (f3gSplit9.g i : ℕ)) = [0, 1, 2, 3, 4, 5, 6] := by decide +kernel
+  simp only [f3gNumRels, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true,
+    and_true]
+  exact ⟨f3gSplit9.jet.certVal_numRel rfl rfl rfl hg num0 (by decide +kernel) hd
+      fun t ht => zeroPred_sound f3g f3gVal d hz t.1 (zer0 t ht),
+    f3gSplit9.jet.certVal_numRel rfl rfl rfl hg num1 (by decide +kernel) hd
+      fun t ht => zeroPred_sound f3g f3gVal d hz t.1 (zer1 t ht)⟩
+
 private theorem f3gMs_comb' : LinComb.ofTerms (f3gMs ++ LinComb.smul [-1] (f3gMasters ++
     symTerms f3gSyms ++ relTerms f3gNumRels)) = [] := by
   decide +kernel
 
-/-- **The reduction of `f3g` for its value function**, at irrational `d` with `q(d) ≠ 0`.
-**Conditional** on `hn`: the numerator relations `f3gNumRels` hold for `f3gVal`. They are not
-proved here. -/
-theorem f3gVal_reduction {d : ℂ} (hd : Irr d) (hq : Poly.eval d f3gDen ≠ 0)
-    (hn : ∀ e ∈ f3gNumRels, LinComb.eval (fun l => f3gVal (toVec f3g.nProp l) d) d e.1 = 0) :
+/-- **The reduction of `f3g` for its value function**, at irrational `d` with `q(d) ≠ 0`. -/
+theorem f3gVal_reduction {d : ℂ} (hd : Irr d) (hq : Poly.eval d f3gDen ≠ 0) :
     (f3gTarget.map fun t => Poly.eval d t.2 * f3gVal (toVec f3g.nProp t.1) d).sum =
       (f3gMasters.map fun m =>
         Poly.eval d m.2 / Poly.eval d f3gDen * f3gVal (toVec f3g.nProp m.1) d).sum := by
@@ -177,6 +231,6 @@ theorem f3gVal_reduction {d : ℂ} (hd : Irr d) (hq : Poly.eval d f3gDen ≠ 0)
     (tl := f3gTargetL) (ml := f3gMsL) (zs := f3gZS) (Yb := f3gYb) f3gMT_ok f3gFac_ok
     f3gBlocks_ok f3gClaim_range f3gTargetL_lt f3gMsL_lt f3gBound f3g_parts f3gVal d hI hz hq]
   exact masters_of_comb_rel f3g f3gVal d f3gDen f3gMs f3gMasters f3gSyms f3gNumRels f3gMs_comb'
-    (f3gVal_symHoldsAt hd) hn
+    (f3gVal_symHoldsAt hd) (f3gVal_numRels hd)
 
 end QED.ThreeLoopE
