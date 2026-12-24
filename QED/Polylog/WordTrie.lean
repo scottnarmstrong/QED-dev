@@ -68,6 +68,22 @@ def single (c : ℚ) : List Dig → WTrie
   | .d5 :: w => node 0 nil nil nil nil nil (single c w) nil
   | .d6 :: w => node 0 nil nil nil nil nil nil (single c w)
 
+/-- The combination with the digit `d` put before each word. -/
+def push (t : WTrie) : Dig → WTrie
+  | .d0 => node 0 t nil nil nil nil nil nil
+  | .d1 => node 0 nil t nil nil nil nil nil
+  | .d2 => node 0 nil nil t nil nil nil nil
+  | .d3 => node 0 nil nil nil t nil nil nil
+  | .d4 => node 0 nil nil nil nil t nil nil
+  | .d5 => node 0 nil nil nil nil nil t nil
+  | .d6 => node 0 nil nil nil nil nil nil t
+
+/-- A multiple of a combination. -/
+def smul (a : ℚ) : WTrie → WTrie
+  | nil => nil
+  | node c t0 t1 t2 t3 t4 t5 t6 => node (a * c) (smul a t0) (smul a t1) (smul a t2) (smul a t3)
+      (smul a t4) (smul a t5) (smul a t6)
+
 /-- The sum of a list of combinations. -/
 def sum {β : Type*} (f : β → WTrie) : List β → WTrie
   | [] => nil
@@ -92,6 +108,17 @@ theorem eval_single (c : ℚ) : ∀ (w : List Dig) (φ : List Dig → ℝ),
     (single c w).eval φ = c * φ w
   | [], φ => by simp [single, eval]
   | d :: w, φ => by cases d <;> simp [single, eval, eval_single c w]
+
+theorem eval_push (t : WTrie) (d : Dig) (φ : List Dig → ℝ) :
+    (push t d).eval φ = t.eval fun w => φ (d :: w) := by cases d <;> simp [push, eval]
+
+theorem eval_smul (a : ℚ) : ∀ (t : WTrie) (φ : List Dig → ℝ), (smul a t).eval φ = a * t.eval φ
+  | nil, φ => by simp [smul, eval]
+  | node c t0 t1 t2 t3 t4 t5 t6, φ => by
+    simp only [smul, eval, eval_smul a t0, eval_smul a t1, eval_smul a t2, eval_smul a t3,
+      eval_smul a t4, eval_smul a t5, eval_smul a t6]
+    push_cast
+    ring
 
 theorem eval_sum {β : Type*} (f : β → WTrie) (φ : List Dig → ℝ) : ∀ L : List β,
     (sum f L).eval φ = (L.map fun x => (f x).eval φ).sum
