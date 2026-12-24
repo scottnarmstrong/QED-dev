@@ -99,14 +99,27 @@ d = 4 and a second random d (≤ 2). Controls at one random d: all fail as they 
 
 - **Two-loop mass shift** (f2a, f2b): margin 1 at d = 4 and two random d. The density f_d w + ρ_d needs electron
   power 2 in block A. With the sharp mass in place of the on-shell insertion, f2b has margin 0 on a soft ray.
-- **Two-loop F1 (f2a, f2b) with UV letters only: margin 0**, at d = 4 and one random d, only on rays where one or
-  both photons are soft; every other ray is positive. These are the infrared logarithms of F1 at λ = 0. The
-  definitions give no soft letters for this object, so its bound is not covered here [O].
+- **Two-loop F1 (f2a, f2b), j₂:** with the soft letters of `ASSEMBLY.md` section 3.2 (branch `he6-scheme-notes`,
+  09e884c) the **minimum margin is 1** for both graphs, at d = 4 and three random d.
+
+  | graph | forests | vectors | d − 4 at the scanned rays |
+  |---|---|---|---|
+  | f2a | 13: 1, A, B, P, PA, PB; C, CA, E, EB; D, DC, DE | 64 | (−1/2, 1) |
+  | f2b | 10: 1, A, P, PA; C, CA; D, DA, DC, DAC | 32 | (−1/2, 1) |
+
+  - Letters and coefficients were derived from the bare numerators, not fitted; they agree with S₁, L and T_C L.
+    D of f2a needs **three** labels, (2,1,1), (1,2,1), (1,1,2); without the middle one a logarithm remains.
+  - Ray entries up to 8 give the same rays as entries up to 3.
+  - Controls: bare, UV letters only (margin 0 on the soft rays), each letter removed, each coefficient altered,
+    and nested terms removed all fail. S₂ = L alone, which is the same as using the product of the two
+    coefficients, leaves a logarithm in f2b; in f2a it changes nothing [A].
+  - The mass row in D of f2b cancels identically between DA and DAC, so no scan tests it.
+  - With C fixed by S₁, a wrong insertion coefficient (1/2 or 0) gives margin 0 in f2b: a second test of it.
 
 ## 8. Open [O]
 
 - Rays above the entry bounds; f3e only up to 2.
-- Soft letters for F1 at two loops, or a bound at fixed photon mass.
+- The value of j₂ was not computed here.
 - Every majorant.
 
 Scripts: folder `sharp/` of branch `set-e-study-scripts`.
