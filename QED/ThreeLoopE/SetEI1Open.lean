@@ -10,7 +10,7 @@ public import QED.ThreeLoopE.SetEI1H8Inst
 public import QED.ThreeLoopE.SetEI1IdAsm
 public import QED.ThreeLoopE.SetEI1Pieces
 import QED.ThreeLoopE.SetEI1H8SecondProof
-import QED.ThreeLoopE.SetEI1H9
+import QED.ThreeLoopE.SetEI1IdJoin
 import QED.ThreeLoopE.SetEI1IdLtSum
 
 /-!
@@ -18,8 +18,8 @@ import QED.ThreeLoopE.SetEI1IdLtSum
 
 `I1Open` collects the statements about side B that are not proved yet, for the fixed tables
 `i1TabWB1`, `i1TabWB2`, `i1BTabWB3gt`, `i1BTabWB3lt`. `i1PInt_zero_of_open` is **conditional** on
-them. The pieces `I1H1` to `I1H6` and `I1H9` to `I1H11` are put in, and the 29
-values of the terms of `I1H7`.
+them. The pieces `I1H1` to `I1H6` and `I1H9` to `I1H11` are put in, and of
+`I1H7` the 29 terms with their rows in the common table and the chart `lt`.
 -/
 
 public section
@@ -30,8 +30,6 @@ namespace QED.ThreeLoopE
 
 /-- The open statements about side B of the first set (e) master. -/
 structure I1Open : Prop where
-  /-- The `t` step: the value of each of the 29 terms is the sum of its rows in the common table. -/
-  h7_bridges : I1IdBridges i1BValT6
   /-- The `t` step: the sum of all rows is the table `WB1` in the chart `gt`. -/
   h7_gtSum : I1IdGtSum
   /-- The `u` step: the value in the chart `gt`. -/
@@ -41,8 +39,7 @@ structure I1Open : Prop where
 
 /-- **The first set (e) master, conditionally on the open statements about side B.** -/
 theorem i1PInt_zero_of_open (h : I1Open) : i1PInt 0 = setELaurentI1 0 :=
-  i1PInt_zero_of_open_pieces (i1H7_of_table (i1H7Table_of_rows h.h7_bridges h.h7_gtSum i1IdLtSum))
+  i1PInt_zero_of_open_pieces (i1H7_of_table (i1H7Table_of_rows i1IdBridges_all h.h7_gtSum i1IdLtSum))
     (i1H8_of h8SecondGt h8SecondLt h.h8_valueGt h.h8_valueLt)
-    i1H9
 
 end QED.ThreeLoopE
