@@ -9,6 +9,7 @@ public import QED.ChainProof.SetECrossDeduce
 public import QED.ChainProof.SetELetF3jC
 public import QED.ChainProof.SetELetF3jD
 public import QED.ChainProof.SetELetF3jOne
+public import QED.ChainProof.SetELetF3jP
 public import QED.ThreeLoopE.SetEF3jSharpDom
 
 /-!
@@ -16,6 +17,7 @@ public import QED.ThreeLoopE.SetEF3jSharpDom
 
 * `famJ_of_letters`: **conditional** `FamJ` from the eleven letters of `jSharp`, with any values.
 * `famJ_of_open`: **conditional** `FamJ` with the proved letters. Open are `P`, `A`.
+* `famJ_of_A`: **conditional** `FamJ`; only the letter `A` is open.
 
 The proof shows that the eleven letters are all terms of `jSharp` besides the unsubtracted density.
 A letter carries its sign in `jSharp` and not the weight `1 / 4` of the family.
@@ -85,5 +87,12 @@ theorem famJ_of_open {W : LetterVals} {P A : List LVal}
   famJ_of_letters hP hA F3j.term_PA F3j.letter_C F3j.letter_PC F3j.term_AC F3j.term_PAC
     F3j.letter_D F3j.letter_AD F3j.term_CD F3j.term_ACD
     (by simp only [hW, F3j.jValC, F3j.jValD, List.append_nil])
+
+/-- **The family f3j** from the letter `A`. -/
+theorem famJ_of_A {W : LetterVals} {A : List LVal}
+    (hA : LetterEq (q := 3) (fun d α => -jsTerm .A d α) A)
+    (hW : W.j = F3j.jValP ++ A ++ F3j.jValPA ++ F3j.jValC ++ F3j.jValAC ++ F3j.jValD ++
+      F3j.jValCD) : FamJ W :=
+  famJ_of_open F3j.letter_P hA hW
 
 end QED.ChainProof.SetECrossMaj
