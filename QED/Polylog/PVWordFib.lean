@@ -54,7 +54,7 @@ theorem PvLetters.pvWords_hasDerivAt {U : Set ℝ}
       using hi)) j (hs j (by simpa [or_comm] using hj)) y hy).isChain
   rcases hw with hw | ⟨v, rfl, hl, hv⟩
   · refine ((hJ w hw).congr_of_eventuallyEq (.of_forall (pvWords_of_mem hd hw))).congr_deriv
-      (mwordVar_congr _ 0 fun u hu _ => (pvWords_of_mem hd (fun i hi => hw i (hu.subset hi)) y).symm)
+      (mwordVar_congr _ 0 fun u hu _ => (pvWords_of_mem hd (hw · <| hu.subset ·) y).symm)
   have hn : ∀ᶠ z in 𝓝 y, c d z < 0 := by
     filter_upwards [h.isOpen.mem_nhds hy] with z hz using neg_pos.1 (h.pole z hz)
   have hy0 := hn.self_of_nhds

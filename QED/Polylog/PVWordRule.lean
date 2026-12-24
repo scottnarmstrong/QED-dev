@@ -208,11 +208,11 @@ theorem below_hasDerivAt {w : List (Option ℕ)} (h0 : 0 ∈ S) (hw : ∀ i, som
   have hs (i : ℕ) (hi : some i ∈ some 0 :: w) : i ∈ S := by
     rcases List.mem_cons.1 hi with e | hi
     exacts [by simpa using (Option.some.inj e) ▸ h0, hw i hi]
-  refine mwordInf_hasDerivAt (c' := pvBelow' c c' a a') h.isOpen (fun u _ => by simp [pvBelow, h.zero]) ?_ ?_ ?_
-    ?_ ?_ (fun _ => by simp [pvBelowGap]) (fun u hu => ?_) hu
+  refine mwordInf_hasDerivAt (c' := pvBelow' c c' a a') h.isOpen
+    (fun u _ => by simp [pvBelow, h.zero]) ?_ ?_ ?_ ?_ ?_ (fun _ => by simp [pvBelowGap])
+    (fun u hu => ?_) hu
   · rintro (_ | i) hi h0 u hu
-    · exact one_pos
-    · exact div_pos (h.pos i (hw i hi) (fun e => h0 (by rw [e])) u hu) (hp i (hw i hi) u hu)
+    exacts [one_pos, div_pos (h.pos i (hw i hi) (h0 <| · ▸ rfl) u hu) (hp i (hw i hi) u hu)]
   · rintro (_ | i) hi u hu
     · exact hasDerivAt_const u 1
     · exact (h.deriv i (hs i hi) u hu).div ((h.pole' u hu).add (h.deriv i (hs i hi) u hu))
