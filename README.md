@@ -69,7 +69,7 @@ become precise; changes to their scope must be recorded.
 | Higher loops toward five-loop QED | 0/4 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 5523. **Total lines of Lean code:** 1,541,777.
+**Tracked Lean source files:** 5541. **Total lines of Lean code:** 1,543,804.
 <!-- HQ:progress:end -->
 
 ### Three-loop effort meter
