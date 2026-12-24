@@ -1,0 +1,19 @@
+2026-12-24 09:06 CST
+RULE TABLE (fin f = value/64)
+ f3a  0.677522 +- 0.004925   (shift error 0.001797)   64 fin = 43.3614
+ f3b  0.329472 +- 0.005173   (shift error 0.001940)   64 fin = 21.0862
+ f3c  -1.898288 +- 0.001796   (shift error 0.001034)   64 fin = -121.4904
+ f3d  1.189131 +- 0.002530   (shift error 0.001073)   64 fin = 76.1044
+ f3e  0.332242 +- 0.003572   (shift error 0.001198)   64 fin = 21.2635
+ f3f  1.190061 +- 0.002557   (shift error 0.000731)   64 fin = 76.1639
+ f3g  0.067783 +- 0.003350   (shift error 0.000860)   64 fin = 4.3381
+ f3h  0.527000 +- 0.005729   (shift error 0.002196)   64 fin = 33.7280
+ f3i  0.277055 +- 0.004140   (shift error 0.001133)   64 fin = 17.7315
+ f3j  0.119221 +- 0.008760   (shift error 0.003706)   64 fin = 7.6302
+SUM 2.811200 +- 0.014760 (shift errors 0.005636)  prediction 2.802738  difference 0.008462 = 0.57 sigma (1.50 with shift errors)
+for comparison, run A alone: 2.762693 +- 0.022628
+for comparison, run M alone: 2.808763 +- 0.016016
+for comparison, run T alone: 2.812412 +- 0.016257
+cutoff RM,RQ ('35', '11') n 10 change of sum 0.000580 [-0.00021, 0.00154, -0.00156, -9e-05, 0.00074, 0.00035, 0.00122, -0.00241, -0.00168, 0.00266]
+cutoff RM,RQ ('45', '8') n 10 change of sum 0.000000 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+cutoff RM,RQ ('60', '11') n 10 change of sum 0.002171 [-0.00028, 0.00104, 0.00024, 0.00047, 0.00045, -0.00072, 0.00096, -0.00171, 0.0004, 0.00132]

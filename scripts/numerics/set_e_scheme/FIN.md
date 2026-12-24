@@ -73,3 +73,89 @@ Question (coordinator, after Astra's second audit, V2CHECKS.md section 4): are t
 - *Second estimates.* (i) Plain Monte Carlo error rms/√(N·K), which ignores any gain from the lattice; meaningful only if the rms is stable in N, which is checked from 2^18 to 2^21. (ii) χ² over all ten families between independent passes: A (2^20 × 8, seed 4242), M (2^21 × 8, seed 9001) and an additional pass T (2^20 × 16, seed 5151, same tables). (iii) In pass T the mean without the 1, 4, 16, 32 largest samples. This is a diagnostic, not a corrected value: removal biases.
 - *Rule.* σ₁ = shift error of M, multiplied by √(χ²/dof) if that exceeds 1. σ₂ = (i). The larger of the two is used, family by family, added in quadrature. Since a larger σ also makes PASS easier, the verdict with the plain shift error is reported beside it.
 - The value for the rule stays run M alone. T is only for the error and for comparison.
+
+### Miss of the f3c pilot check, and its cause (before any three-loop sum)
+
+- **Miss.** The check written down in section 0 (Tp_c: my natural density with the exponents of the UV blocks replaced by F_P/U_P) gave fin(sharp) − fin(Tp_c) = 0.306527 ± 0.002264 instead of 0.515591. It stays recorded as a miss. Reported to the coordinator before anything was changed.
+- **Cause, shown.** The Lean pilot puts e^{−F_P/U_P} on the block with electron powers 2, my run put it on the natural block with electron powers 1. F_P/U_P contains electron parameters, so the two letters have different integrals. kappa_nat.py (two-loop block, 48 nodes per direction, digits below stable from 36 to 48 nodes):
+
+| block density | 4κ/64 | compare |
+|---|---|---|
+| natural (mine) | 0.3070669 | measured 0.306527 ± 0.002264 (0.2σ) |
+| literal Lean table cGTable | 0.5155912 | E_f3c/64 = 0.515591079 |
+
+  The digits of the first row were computed after the measured value was known. Nothing in them is fitted.
+- **Sharp letter not affected.** e^{−a₁−a₂} contains photon parameters only. The electron integral of the block at fixed photons is the same for both densities: ratio 1.00000 at a₁ : a₂ = 1:1, 1:2.7, 1:0.1, 1:0.01.
+- **Replacement.** The f3c pilot check is repeated with the literal Lean density cSub at d = 4 (gen_c.py, fin4.cpp: Wick recursion over the Lean labels, no numerator of mine).
+
+### On-shell mass rows: natural against lifted form, 2026-12-24 07:41 CST, before any three-loop sum
+
+Question (coordinator): does the mechanism of the f3c miss also affect the sharp tables, where e^{−Vx²} contains the electron parameter? **Answer: no.** My rows use electron power 1, but with the complete on-shell density n = 2 + (d−2)x, not a leading coefficient under a foreign exponential. Then the step to power 2 is exact:
+−d/db [ n V^{−d/2} e^{−Vx²} ] = (u f_d + ρ_d) V^{−d/2} e^{−Vx²} for all d [sympy], x = b/V, V = a + b.
+
+Numerical check (fixedph.py): three photon points, all electron parameters integrated. Lifted side: labels of the Lean targets with remainder, own Wick recursion; row c₀ + c₁x along A by a contour; (D1), (D2) with Ins = M/2 + G/3. Own side: tables.py. Normalisation 1/(48∏Γ(ν)), not fitted in the rows for b, e, g. Entries are the largest absolute difference over the three photon points.
+
+| family, block | bare | Ins: Δ against M/2 + G/3 | whole letter T_A against (D2) | remark |
+|---|---|---|---|---|
+| f3j, A | 8e−8 | 3e−7 | 3e−7 | 36 nodes per direction |
+| f3h, A and B | 2e−6 | 5e−7 | 2.5e−5 | 36 nodes |
+| f3b, A | see text | 6e−5 | 7e−5 | 4-dimensional electron grid, 28 to 36 nodes |
+| f3e, B | see text | 7e−5 | 1.4e−4 | the same |
+| f3g, A | see text | 1.2e−5 | 4e−5 | the same |
+| f3i | see text | – | – | no one-loop self-energy block, so no on-shell row; all UV letters have photon exponents only |
+
+- With M/2 alone (c = 0) the insertion misses by 0.0014 to 0.55, so the check sees the coefficient.
+- Bare for b, e, g, i on the coarser grids (14 and 20 nodes) agrees to about 1e−2 to 1e−4 and improves with the grid; this is quadrature, not a separate proof.
+- Nested letters with an on-shell factor (f3h AB, f3j with C and D, f3b, f3e, f3g with P) were not compared one by one. The argument is the same: every other factor has either photon exponents only or its complete density. For f3j the packet f3jsharp compared all terms.
+- Two bugs of this checker, found and fixed on the way: G counted the position of μ on the line of A twice; a closure used the matrices of the wrong block. Neither touches the tables or fin.cpp.
+
+### Literal cSub: which run counts, 2026-12-24 07:56 CST
+
+First run (2^17 × 8, seed 6006): pilot value −158.39 ± 2.67, difference to the sharp run M 0.577 ± 0.042 (1.5σ from 0.515591). Too weak; the lifted density has rarer and larger weights than mine. The run that counts is the second one (2^19 × 8, seed 7007), fixed here before its value is known. It is cut at ln(max α/min α) = 15. The part beyond 15 is not in the run: it is −0.66 in the first cSub run and −0.83 with my density Tp_c (units a₃). It is added as −0.75 ± 0.15, that is about 0.012 ± 0.002 in fin f. (A first version of this line gave 0.003, a misreading of the bin width; corrected before the value of the second run was known.)
+
+### Result of the σ study, 2026-12-24 08:11 CST, before any three-loop sum
+
+- χ² of the passes A, M, T over the ten families: 41.9 with the shift errors and 42.8 with the plain Monte Carlo errors, for 20 degrees of freedom. **Both are too small by a factor of about 1.45.** The largest single contributions are f3i (12.7) and f3c (8.6) with the shift errors.
+- The rms is stable in N (2^20 to 2^21) within a few percent. Removing the 1 to 32 largest of 1.7·10⁷ samples moves the values by at most 0.37 (f3j), about one error. So no single point carries the result, but the tails are heavy enough to make 8 shifts optimistic.
+- Consequence: the rule above gives σ = max(1.45 · shift error, MC error). Since the MC error fails the same test, I also give the stricter **σ_c = 1.46 · MC error** for every family and use σ_c, the larger one, for PASS/FAIL. Verdicts with the smaller errors are listed beside it.
+- Mirror pairs in run M: f3b − f3e = −0.10 ± 0.23, f3d − f3f = −0.06 ± 0.08 (shift errors, units a₃): they agree.
+
+### Where the excess of χ² comes from, and what follows, 2026-12-24 08:12 CST, before any three-loop sum
+
+Contributions of the three passes (A, M, T), 2 degrees of freedom per family (excess.py):
+
+| family | a | b | c | d | e | f | g | h | i | j | sum |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| with shift errors | 1.6 | 4.2 | **8.6** | 1.4 | 4.0 | 2.8 | 2.2 | 1.3 | **12.7** | 2.9 | 41.9 |
+| with MC errors | 1.3 | 3.8 | **10.0** | 0.8 | **12.4** | 4.4 | 3.1 | 1.0 | 5.0 | 1.0 | 42.8 |
+
+- **Not even.** f3c, f3e and f3i carry it. Without them χ² is 15.4 (MC) and 16.5 (shift) for 14 degrees of freedom.
+- **No drift with N.** The largest run M lies between A and T for f3a, f3b, f3e, f3g and f3i. For f3c the outlier is T (low), for f3e it is A (low). A is below the mean in 7 of 10 families, which I read as chance or as rare large weights missing in the smallest pass.
+- All families of a pass used the same random shifts, so their errors are correlated. In the total this cancels: the error from the shift totals is 0.0092 (M) and 0.0118 (T), against 0.0068 and 0.0116 in quadrature (corr.py; deviations from the means only).
+- **Decision.** For f3c, f3e, f3i the value for the rule is replaced by a new run M2 with 2^22 × 16 points and new separate seeds (9103, 9105, 9109), four times the points of M or T, whatever it gives. Error for these three: 2 × MC error of M2, or its shift error if larger. The other seven keep run M with 1.46 × MC error, which overstates them. Runs A, M, T stay in the table for comparison.
+
+### Which rule the soft letters follow, read from the code, 2026-12-24 08:23 CST, before any three-loop sum
+
+**All families use the marked-word rule.** The letters are typed in work/fin/tables.py, function soft (line 84), as constant × P₁ × plain label with exact denominators. The two-soft label is built by soft2 (line 81) with numerator 1 (ONEP, line 78) on the electron lines of the marked word. Nothing is expanded or truncated by the program. The file has the hash recorded before all runs.
+
+| family | lines | two-soft term |
+|---|---|---|
+| f3a, f3c, f3d, f3f | none | no soft letter (so f3c has none) |
+| f3i | 88–90 | none; C is one-soft with numerator 1 |
+| f3j | 88–90 (C), 91–92 (D, nested) | −16 P₁ · label (2,2) |
+| f3h | 93–101 | −16 P₁ · label (3,1) with its on-shell row, twice |
+| f3b, f3e | 102–110 | −16 P₁ · label (1,1,2) or (2,1,1) |
+| f3g | 111 | −16 P₁ · label (1,2,1) |
+
+- **No k₁·k₂ term can enter.** No two-soft product has a numerator, so there is no k₁·k₂ and no rewriting as D₁₂ − D₁ − D₂. k₁·k₂ occurs only inside the exact denominator D₁₂. The numerators that do occur (D·g in line 80, the row kh in line 96, F₁ and V in line 109) belong to one loop.
+- **Limit.** The leading coefficients ±16 P₁, ±4 are entered by hand from ROUTE and ASSEMBLY, not extracted by this code. Support: the presentation check above, and for f3j the comparison of D and CD with the Lean definition at fixed photons (packet f3jsharp).
+
+### Side checks, evaluated 2026-12-24 09:05 CST, before any three-loop sum
+
+The work was interrupted at about 08:30 by an account error. All runs were complete afterwards: cutoffs 30 of 30 (8 shifts each), new runs for f3c, f3e, f3i 16 of 16 shifts, second cSub run 8 of 8. Hashes of the definitions unchanged.
+
+- **f3c against the literal cSub: passes.** Pilot −154.106 ± 0.663 (2 × MC; shift error 0.536), with the part beyond 15 (−0.75 ± 0.15) −154.856. fin(sharp) − fin(pilot) = **0.5213 ± 0.0108**, expected 0.515591, 0.5σ (0.7σ with shift errors). The miss of Tp_c stays recorded above.
+- **f3j against the literal jSub: passes.** −2.7643 ± 0.0077 (shift errors), expected −2.764713.
+- **New runs.** f3c −121.490 (M −121.468, T −121.983), f3e 21.264 (M 21.185, A 19.934), f3i 17.732 (M 17.632, A 16.918), units a₃. They lie near run M; the earlier outliers were T for f3c and A for f3e and f3i. Their shift errors are 0.066, 0.077, 0.073.
+- **Mirror pairs.** f3b − f3e = −0.18 ± 0.40, f3d − f3f = −0.06 ± 0.23.
+- **Cutoffs.** Change of the total in fin f against run A: 35 instead of 45: +0.0006; 60 instead of 45: +0.0022; quadruple precision from 8 instead of 11: below 0.00001. The first two are not separable from noise. I take 0.002 as the estimate of the cutoff effect; it is not added to σ.
