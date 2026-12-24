@@ -23,8 +23,9 @@ import Mathlib.Tactic.Ring
   `exp (-α₂)` for `A`.
 * `P` is taken first, then `A`. The self-energy block `A` keeps the on-shell mass: its mass part is
   `Δ (u f + ρ)` with the on-shell exponential of the lines `2, 5`, where `f = 2 + (d² - 4) x / 2`,
-  `ρ = x (2 - x) (2 + (d - 2) x)` and `Δ` is the reduced graph with the mass insertion (`jsDel`). The
-  rest of the leading part, `u (n₁ - Δ f)` with `n₁` the coefficient of `u`, has `exp (-α₂)`.
+  `ρ = x (2 - x) (2 + (d - 2) x)` and `Δ` is the reduced graph with the mass insertion (`jsDel`).
+  The rest of the leading part, `u (n₁ - Δ f)` with `n₁` the coefficient of `u`, has `exp (-α₂)`.
+  `SetEF3jSharpIns` ties `Δ` to the numerator of f3j.
 * The soft terms `C`, `D` are undamped. `C` acts on the term of `D` as it stands.
 
 Every other factor is that of `jTerm`. The definition is explained in `plans/f3jsharp/DEF.md`.
@@ -93,7 +94,8 @@ the outer block always contributes `C² / T`. -/
     else (Real.exp (-jsE (!S.hasP) (!S.hasP) s t α) : ℂ) * jpEv d s t α (jsBase S)
 
 /-- **The term of the forest `S` with sharp damping**, without its sign. The power is that of
-`jTerm`. -/
+`jTerm`. The common factor `-(d - 1) (d - 2)` of the numerators `jpN`, `jpD` and `jsDel` stands
+here and nowhere else. -/
 @[expose] noncomputable def jsTerm (S : JForest) (d : ℂ) (α : Fin 6 → ℝ) : ℂ :=
   (∏ i, (α i : ℂ) ^ (jNu i - 1)) * (jForU S α : ℂ) ^ (-d / 2) *
     (-(d - 1) * (d - 2) * jsNum S d α)
