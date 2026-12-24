@@ -165,10 +165,10 @@
   },
   {
    "set": "e",
-   "item": "masters: all proved except the value of I1, which is derived from eleven statements (six proved, five open); the link of I1 and I4 to the family values is proved",
-   "spent": 48,
-   "lo": 17,
-   "hi": 45
+   "item": "masters: all proved except the value of I1, which is derived from eleven statements (seven proved, four open); the link of I1 and I4 to the family values is proved",
+   "spent": 54,
+   "lo": 11,
+   "hi": 30
   },
   {
    "set": "e",
@@ -193,10 +193,10 @@
   },
   {
    "set": "asm",
-   "item": "model link for set (e) and the total: the diagram limits of all ten families and the counterterm density are proved, and (H6) follows from (HD6) and (HE6); left: one identity at fixed photon parameters (three of eight families and five of six lower functions proved, the final algebra open), the value of I1, and the seal audit",
-   "spent": 68,
-   "lo": 2,
-   "hi": 10
+   "item": "model link for set (e) and the total: the diagram limits of all ten families and the counterterm density are proved, and (H6) follows from (HD6) and (HE6); the identity at fixed photon parameters is proved from nine relations, seven of them proved; left: two relations, the value of I1, and the seal audit",
+   "spent": 71,
+   "lo": 1,
+   "hi": 5
   },
   {
    "set": "asm",
