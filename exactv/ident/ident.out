@@ -1,0 +1,12 @@
+s3 = 1 + m0 - m1 - m2
+forest 1 sign 1 {'R phi': (True, []), 'R psi': (True, []), '1': {'U': True, 'E': True, 'N': True, 'mon_data': 6626, 'mon_core': 53161, 'mon_lean': 53161}} 0.2 s
+components: P 124 Q 124 | heavier parts: [5, 5]
+forest P sign -1 {'R phi': (True, []), 'R psi': (True, []), 'P': {'U': True, 'E': True, 'N': True, 'mon_data': 4, 'mon_core': 40, 'mon_lean': 40}} 0.6 s
+forest Q sign -1 {'R phi': (True, []), 'R psi': (True, []), 'Q': {'U': True, 'E': True, 'N': True, 'mon_data': 8, 'mon_core': 40, 'mon_lean': 40}} 0.6 s
+forest A sign -1 {'R phi': (True, []), 'R psi': (True, []), 'A': {'U': True, 'E': True, 'N': True, 'mon_data': 1311, 'mon_core': 8464, 'mon_lean': 8464}, 'A:os': {'U': True, 'E': True, 'N': True, 'mon_data': 2094, 'mon_core': 15030, 'mon_lean': 15030}, 'A:fw': {'U': True, 'E': True, 'N': True, 'mon_data': 698, 'mon_core': 5240, 'mon_lean': 5240}} 0.8 s
+forest D sign -1 {'R phi': (True, []), 'R psi': (True, []), 'D': {'U': True, 'E': True, 'N': True, 'mon_data': 444, 'mon_core': 2254, 'mon_lean': 2254}} 0.8 s
+forest AD sign 1 {'R phi': (True, []), 'R psi': (True, []), 'AD': {'U': True, 'E': True, 'N': True, 'mon_data': 148, 'mon_core': 842, 'mon_lean': 842}} 0.8 s
+forest PA sign 1 {'R phi': (True, []), 'R psi': (True, []), 'PA': {'U': True, 'E': True, 'N': True, 'mon_data': 2, 'mon_core': 21, 'mon_lean': 21}} 0.8 s
+forest QA sign 1 {'R phi': (True, []), 'R psi': (True, []), 'QA': {'U': True, 'E': True, 'N': True, 'mon_data': 2, 'mon_core': 21, 'mon_lean': 21}} 0.8 s
+ALL True | data terms covered True 10 | atoms covered: all used atoms have a relation
+MB 98 0.8 s

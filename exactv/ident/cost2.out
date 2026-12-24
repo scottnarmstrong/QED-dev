@@ -1,0 +1,19 @@
+fgNum symmetric under k1<->k2: True | fgDel: True
+label table symmetric: True distinct labels 1009 of 1009 ; self-mirror 63
+expand in the affine basis (d symbolic)        cells    141777 merges    446569 traversals    16145 largest list   9715
+components 147 terms of R 9715 swap symmetric R: True
+best order for the mean (502586, [8, 7, 5, 2, 6, 4, 1, 3, 0])
+all components: steps 4329956 largest [(150304, (5, 5, 2), 70, 1260), (146041, (4, 6, 2), 76, 1210)]
+half (n1>=n2): components 81 steps 2440219 terms 29696 largest [(150304, (5, 5, 2), 70, 1260), (143054, (5, 4, 2), 177, 1032)]
+packing into checks of at most 150304 steps: 17 checks for the half
+mean of the shifted integrand = shifted mean (gPhi, shift lemma) on fgNum: True
+data term 1: monomials with u0,u1: 14 of 6626 max power 5
+terms with c33 after the derivative 11189 by degree in k3 {0: 4000, 1: 7189}
+  letter A, degree 0 in k3: result 4000 terms  cells         0 merges         0 traversals        5 largest list   4000
+  letter A, degree 1 in k3: result 4464 terms  cells     17359 merges     41631 traversals       18 largest list   4474
+letter A terms 8464
+Delta: expand + mean                           cells     99053 merges    134140 traversals     3863 largest list   2269
+   R 659 Q 2269 True
+letter P in the variables of Lean: 124 terms; variables {0, 8, 6, 7}
+letter P: mean of the top part (R 239 terms)   cells     90440 merges    118655 traversals      872 largest list  14427
+   max weight in R 10

@@ -1,0 +1,15 @@
+f3h labels 285
+f3h expand d=5                                 cells      6421 merges     19185 traversals     4251 largest list    793
+f3h mean d=5                                   cells     81944 merges    106646 traversals    11917 largest list   2094
+f3h substitution d=5                           cells     13938 merges     29501 traversals    33309 largest list    945
+=> f3h check, one d: 257635 steps; R 793 Q 2094 Z 945
+original basis expand, d symbolic              cells    147843 merges    430594 traversals    16145 largest list  14427
+   order [5, 4, 2, 7, 8, 3, 6, 1, 0] R: terms 14427 monomials 3188
+  mean d symbolic, all at once                 cells   4047256 merges   5747841 traversals    51211 largest list  65973
+  mean d=5, all at once                        cells    663648 merges    911516 traversals    50953 largest list   8141
+linear basis (k0,k1,k0+k1+k2) expand, d symbolic cells     98096 merges    288189 traversals    16145 largest list   9091
+   order [5, 4, 2, 7, 8, 3, 6, 1, 0] R: terms 9091 monomials 2082
+  mean by multidegree, d symbolic: components 142 terms of result 50876 total steps 5512537 largest [(214777, (4, 4, 2), 267, 796), (208092, (5, 4, 2), 155, 1021), (199614, (4, 5, 2), 155, 1021)] ratio total/f3h-check 21.40
+affine basis (k0,k1,k0+k1+k2-p) expand, d symbolic cells    141777 merges    446569 traversals    16145 largest list   9715
+   order [5, 4, 2, 7, 8, 3, 6, 1, 0] R: terms 9715 monomials 2060
+  mean by multidegree, d symbolic: components 147 terms of result 53161 total steps 5733222 largest [(218162, (4, 4, 2), 274, 804), (214768, (5, 4, 2), 177, 1032), (206131, (4, 5, 2), 177, 1032)] ratio total/f3h-check 22.25

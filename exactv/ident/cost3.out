@@ -1,0 +1,7 @@
+expand, coefficient of d^0: 641 labels, R_j 1562 terms cells     19721 merges     62410 traversals     9955 largest list   1562
+expand, coefficient of d^1: 931 labels, R_j 2028 terms cells     31488 merges     98720 traversals    14969 largest list   2028
+expand, coefficient of d^2: 892 labels, R_j 2035 terms cells     30376 merges     95407 traversals    14388 largest list   2035
+expand, coefficient of d^3: 769 labels, R_j 1972 terms cells     28427 merges     89453 traversals    12528 largest list   1972
+expand, coefficient of d^4: 493 labels, R_j 1497 terms cells     21208 merges     66511 traversals     8198 largest list   1497
+expand, coefficient of d^5: 193 labels, R_j 621 terms cells     10557 merges     33448 traversals     3281 largest list    621
+sum terms 9715
