@@ -66,3 +66,10 @@ Question (coordinator, after Astra's second audit, V2CHECKS.md section 4): are t
 | a₂* − sum | −9.00017 | 0.00062 | −9 |
 
 2^22 points × 16 shifts, seed 90210, 11 s and 16 s on 16 threads. An earlier pass (2^20 × 16) gave 1.4989 ± 0.0072 and 1.9960 ± 0.0064. The first version of the sampler had given 1.914 ± 0.042 for f2b; its adaptive weights had no broad component.
+
+### Error estimate, rule fixed 2026-12-24 07:04 CST, before any three-loop sum was formed (question of the coordinator)
+
+- *What the number means.* "Largest single weight" is the largest |contribution of one sample| to the value of **one shift** (|density·weight|/N, maximum over all shifts). Its share of the quoted mean is this divided by the number of shifts, that is by 8 in runs A and M. It is comparable to the quoted error there, so the worry is justified and σ needs support.
+- *Second estimates.* (i) Plain Monte Carlo error rms/√(N·K), which ignores any gain from the lattice; meaningful only if the rms is stable in N, which is checked from 2^18 to 2^21. (ii) χ² over all ten families between independent passes: A (2^20 × 8, seed 4242), M (2^21 × 8, seed 9001) and an additional pass T (2^20 × 16, seed 5151, same tables). (iii) In pass T the mean without the 1, 4, 16, 32 largest samples. This is a diagnostic, not a corrected value: removal biases.
+- *Rule.* σ₁ = shift error of M, multiplied by √(χ²/dof) if that exceeds 1. σ₂ = (i). The larger of the two is used, family by family, added in quadrature. Since a larger σ also makes PASS easier, the verdict with the plain shift error is reported beside it.
+- The value for the rule stays run M alone. T is only for the error and for comparison.

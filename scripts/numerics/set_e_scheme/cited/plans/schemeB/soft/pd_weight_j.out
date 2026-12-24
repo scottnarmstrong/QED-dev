@@ -1,0 +1,6 @@
+N: terms 17797  min D-weight of N 2  (critical 2)
+[N]_3 (P part): terms 737  min D-weight 5  -> T_D of the P term is 0 (and of its C, which only lowers nothing: C acts after D)
+D letter N_D: max degree in (u,v) 2  (P needs 3) -> P applied after D gives 0
+control: lead_D(N) = lead_D(N_D) nonzero: True
+Delta: monomials 126  min D-weight 3 ; P(Delta) (v-degree 2): monomials 4  min D-weight 6
+A acts on (u,x) only with coefficients free of (v,w,y,z): it does not change D-weights, so PA terms have D-weight >= min(5, that of P(Delta)) > 2

@@ -1,0 +1,16 @@
+f3g d 4 two-loop blocks {'P': [1, 2, 4, 5, 6], 'Q': [0, 2, 3, 4, 5]} UV terms with them: ['P', 'Q', 'PA', 'QA']
+  u_D                                          bare 0   terms with P: {'P': None, 'Q': None, 'PA': None, 'QA': None}
+  photon 0 soft, electrons (3,)                bare 1   terms with P: {'P': 1, 'Q': None, 'PA': 1, 'QA': None}
+  photon 0 soft, electrons (3, 4)              bare 0   terms with P: {'P': None, 'Q': None, 'PA': None, 'QA': None}
+  photon 1 soft, electrons (6,)                bare 1   terms with P: {'P': None, 'Q': 1, 'PA': None, 'QA': 1}
+  photon 1 soft, electrons (4, 6)              bare 0   terms with P: {'P': None, 'Q': None, 'PA': None, 'QA': None}
+  photon 2 soft, electrons ()                  bare 2   terms with P: {'P': 2, 'Q': 2, 'PA': None, 'QA': None}
+  photon 2 soft, electrons (5,)                bare 2   terms with P: {'P': None, 'Q': None, 'PA': 2, 'QA': 2}
+  photon 2 soft, electrons (4, 5)              bare -1   terms with P: {'P': None, 'Q': None, 'PA': None, 'QA': None}
+  photons (0, 1) soft, electrons (3, 4, 6)     bare 0   terms with P: {'P': None, 'Q': None, 'PA': None, 'QA': None}
+  photons (0, 2) soft, electrons (3, 4, 5)     bare 0   terms with P: {'P': None, 'Q': None, 'PA': None, 'QA': None}
+  photons (0, 2) soft, electrons (3, 4, 6)     bare 0   terms with P: {'P': None, 'Q': None, 'PA': None, 'QA': None}
+  photons (1, 2) soft, electrons (3, 4, 6)     bare 0   terms with P: {'P': None, 'Q': None, 'PA': None, 'QA': None}
+  photons (1, 2) soft, electrons (4, 5, 6)     bare 0   terms with P: {'P': None, 'Q': None, 'PA': None, 'QA': None}
+  smallest order of a term with P on these rays: 1 -> no soft letter needed (all > 0)
+  rays tested 79 (printed: rays where a P-term has order <= 2 or the bare density order <= 0; None = no term up to the cut, order > 2)

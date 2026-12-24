@@ -4,8 +4,11 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 
 | file | content |
 |---|---|
-| `H3.md` | what each family with soft terms must supply: one rule for the soft terms, the normalisation as a function of d, and the list of obligations O1 to O9 with the status per family. First version, **not yet reviewed** |
-| `PROOF-SOFT-v2.md` | written proof that the soft terms cancel (E = 0), at fixed photon parameters, under (H1) to (H3) stated there. Two independent audits (2026-12-24): right for its densities, with repairs and gaps in the text; version 3 is being written. The files it cites are in `cited/` |
+| `H3-v2.md` | **current**: what each of the ten families must supply (O1 to O11), with status. Not yet reviewed |
+| `ASSEMBLY-GAP.md` | the argument at (d, 0, infinity): what the Lean theorem needs, what `hresM` has to prove, and a proposal with two open inputs. Not yet reviewed |
+| `PROOF-SOFT-v3.md` | **current** proof that the soft terms cancel, with the repairs from both audits; section 15 lists the changes. The new parts are not yet reviewed |
+| `H3.md` | first version of the family statement, superseded by `H3-v2.md` |
+| `PROOF-SOFT-v2.md` | written proof that the soft terms cancel (E = 0), at fixed photon parameters, under (H1) to (H3) stated there. Two independent audits (2026-12-24): right for its densities, with repairs and gaps in the text; superseded by version 3. The files it cites are in `cited/` |
 | `FIN.md` | numerical test of the predicted constant; so far only the prediction, written before any run |
 | `ASSEMBLY.md` | the assembly of `hresM` and `hresD` in the shape of the Lean theorem: value of the constant, lower-loop functions with their own soft letters (section 3.2: j2), rule for nested soft terms and the common family statement (section 4). Not audited. Its script names refer to files that are not in the repository |
 | `ROUTE-draft5.md` | written proof, draft 5, **current**: draft 4 with the repairs from a second audit (sections 6b, 10). Its script names refer to files that are not in the repository |

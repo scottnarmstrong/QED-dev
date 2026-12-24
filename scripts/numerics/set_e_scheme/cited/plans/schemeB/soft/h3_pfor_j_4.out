@@ -1,4 +1,4 @@
-f3j d 4 P = [1, 2, 4, 5] UV terms with P: ['P', 'PA']
+f3j d 4 two-loop blocks {'P': [1, 2, 4, 5]} UV terms with them: ['P', 'PA']
   u_D                                          bare 0   terms with P: {'P': None, 'PA': None}
   photon 2 soft, electrons ()                  bare 2   terms with P: {'P': 2, 'PA': None}
   photon 2 soft, electrons (5,)                bare 2   terms with P: {'P': None, 'PA': 2}
