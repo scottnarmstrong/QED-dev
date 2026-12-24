@@ -15,7 +15,7 @@ import Mathlib.Tactic.FinCases
 /-!
 # The letters of the density `Y2b.data` at fixed photon parameters
 
-`Y2b.data` is the part of the family `f2b` in four times the two-loop mass function `y₂`. It is not a
+`Y2b.data` is the part of the family `f2b` in 4 times the two-loop mass function `y₂`. It is not a
 form factor, and its relation to the theory is not a statement of this file. Its terms are the bare
 term `0`, the subtractions `1` (mass, photon `0`), `2` (ultraviolet, photon `0`), `3` (the sharp
 two-loop letter), and the products `4`, `5`.
@@ -116,8 +116,8 @@ theorem trm1 (hd : 0 < d) (ha : 0 < a) (hb : 0 < b) :
       ring
     · simp [Y2b.data, Data.p, ev, evM, ThmR.ext, add_comm]
 
-/-- **The ultraviolet subtraction of photon `0`**: the mass factor of photon `0` and a sharp factor of
-photon `1`. -/
+/-- **The ultraviolet subtraction of photon `0`**: the mass factor of photon `0` and a sharp factor
+of photon `1`. -/
 theorem trm2 (hd : 2 < d) (ha : 0 < a) (hb : 0 < b) :
     IntegrableOn (fun y => trm 2 d ![a, b, y 0, y 1]) (orth (Fin 2)) ∧
       ∫ y in orth (Fin 2), trm 2 d ![a, b, y 0, y 1] =
@@ -172,7 +172,7 @@ theorem trm4 (hd : 2 < d) (ha : 0 < a) (hb : 0 < b) :
 theorem trm5 (hd : 2 < d) (ha : 0 < a) (hb : 0 < b) :
     IntegrableOn (fun y => trm 5 d ![a, b, y 0, y 1]) (orth (Fin 2)) ∧
       ∫ y in orth (Fin 2), trm 5 d ![a, b, y 0, y 1] =
-        (64 * (d - 1) / d ^ 2 * (a ^ (1 - d / 2) * exp (-a)) * (b ^ (1 - d / 2) * exp (-b)) : ℝ) := by
+      (64 * (d - 1) / d ^ 2 * (a ^ (1 - d / 2) * exp (-a)) * (b ^ (1 - d / 2) * exp (-b)) : ℝ) := by
   have h0 : 0 < d := by linarith
   obtain ⟨i1, e1⟩ := integral_sharp hd ha 4 (d ^ 2 - 4)
   obtain ⟨i2, e2⟩ := integral_sharp hd hb (-1) 1
@@ -196,7 +196,7 @@ theorem trm5 (hd : 2 < d) (ha : 0 < a) (hb : 0 < b) :
 
 /-! ### The sharp two-loop letter -/
 
-/-- The numerator of the sharp letter after the division by `(b + g) U / (b + g)`: here `x = g/(b+g)`,
+/-- The numerator of the sharp letter without its factor `r / (b + g)`. Here `x = g / (b + g)`,
 `r = (b + g)/U` and `y = 1 - a r`. The coefficient of `r²` vanishes at `x = 1`. -/
 @[expose] def sharpNum (d b x y r : ℝ) : ℝ :=
   x * (d - 2) * (d + 2) * (d ^ 2 * y + d ^ 2 - 4 * y + 4) - y * (d - 2) ^ 2 * (d + 2) ^ 2 + 16 -

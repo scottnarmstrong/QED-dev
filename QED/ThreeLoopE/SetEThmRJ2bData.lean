@@ -10,8 +10,8 @@ public import QED.ThreeLoopE.SetEThmRDefs
 /-!
 # The two-loop density of the family f2b in the form factor (generated data, definition only)
 
-The data are generated from the exact certificate of `plans/m3/cert/j2_f2b.max.json`. The integral of
-the density is the part of the family `f2b` in `16 j₂`. The five terms are merged letters: the bare
+The data are generated from the exact certificate of `plans/m3/cert/j2_f2b.max.json`. The integral
+of the density is the part of the family `f2b` in `16 j₂`. The five terms are merged letters: the bare
 term together with the two-soft letter, the terms with two soft exponents, the ultraviolet
 subtraction of photon `0`, the sharp two-loop letter, and its product with the ultraviolet
 subtraction. The checks for a bound are not part of this file.

@@ -112,8 +112,8 @@ theorem Tame.tendsto {d a : ℝ} (hd : 0 < d) (ha : 0 < a) {g : ℝ → ℝ} (hg
 
 /-! ### The mass numerator -/
 
-/-- The numerator of twice the self-energy, in `w = 1/V` and `x = f/V`: the labels of `f1a` lifted to
-the powers `(1, 1)`. -/
+/-- The numerator of twice the self-energy, in `w = 1/V` and `x = f/V`: the labels of `f1a` lifted
+to the powers `(1, 1)`. -/
 @[expose] noncomputable def s0Num (d w x : ℝ) : ℝ :=
   (-d ^ 2 * w + 2 * d * w + 2 * d * x ^ 2 - 4 * x ^ 2 + 8) / 2
 
@@ -122,7 +122,7 @@ the powers `(1, 1)`. -/
 
 /-- The numerator of the mass factor of the two-loop density. -/
 @[expose] noncomputable def nNum (d w x : ℝ) : ℝ :=
-  -d ^ 2 * w * x + 2 * d * x ^ 3 - 4 * d * x ^ 2 + 4 * w * x - 4 * w - 4 * x ^ 3 + 12 * x ^ 2 - 8 * x
+  4 * w * x - d ^ 2 * w * x + 2 * d * x ^ 3 - 4 * d * x ^ 2 - 4 * w - 4 * x ^ 3 + 12 * x ^ 2 - 8 * x
 
 /-- Twice the one-loop self-energy on the mass shell, at the fixed photon parameter `a`. The second
 summand is the label `(1, 0)`, whose sector is scaleless. -/
