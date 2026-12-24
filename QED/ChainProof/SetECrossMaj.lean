@@ -21,6 +21,7 @@ majorant, at almost every point and there for all `d` at once.
 * `PhDom.of_sepDom`: a density with one integrable majorant in all parameters gives such a function
   when it is integrated over the electron parameters.
 * `PhDom.prod`: products of functions of separate photon parameters.
+* `sepDom_perm`: renaming of all parameters of a dominated density.
 * `PhDom.perm`, `PhDom.add`, `PhDom.sum`, `PhDom.coeff`: renaming of the photons, sums, and
   coefficients that are continuous at `d = 4`.
 -/
@@ -74,6 +75,32 @@ theorem integrableOn_append {Q : (Fin (m + n) → ℝ) → ℝ} : IntegrableOn Q
       ((volume.restrict (orth (Fin m))).prod (volume.restrict (orth (Fin n)))) := by
   rw [IntegrableOn, ← (mp_appendE m n).integrable_comp_emb (appendE m n).measurableEmbedding]
   simp only [Function.comp_def, appendE_apply]
+
+/-- Renaming of the parameters preserves the measure on the orthant. -/
+theorem mp_perm (s : Equiv.Perm (Fin p)) : MeasurePreserving (fun a : Fin p → ℝ => a ∘ s)
+    (volume.restrict (orth (Fin p))) (volume.restrict (orth (Fin p))) := by
+  have hm := (volume_measurePreserving_piCongrLeft (fun _ : Fin p => ℝ) s).symm
+  have hf : ⇑(MeasurableEquiv.piCongrLeft (fun _ : Fin p => ℝ) s).symm = fun a => a ∘ s := by
+    funext a i
+    exact Equiv.piCongrLeft_symm_apply (P := fun _ : Fin p => ℝ) s a i
+  have h1 := hm.restrict_preimage_emb (MeasurableEquiv.measurableEmbedding _) (orth (Fin p))
+  have hs : (fun a : Fin p → ℝ => a ∘ s) ⁻¹' orth (Fin p) = orth (Fin p) := by
+    ext a
+    rw [mem_preimage, mem_orth, mem_orth]
+    exact s.forall_congr_right (q := fun j => 0 < a j)
+  rwa [hf, hs] at h1
+
+theorem integrableOn_perm (s : Equiv.Perm (Fin p)) {Q : (Fin p → ℝ) → ℝ}
+    (hQ : IntegrableOn Q (orth (Fin p))) : IntegrableOn (fun a => Q (a ∘ s)) (orth (Fin p)) :=
+  (mp_perm s).integrable_comp_of_integrable hQ
+
+/-- Renaming of the parameters of a dominated density. -/
+theorem sepDom_perm (s : Equiv.Perm (Fin p)) {f : ℂ → (Fin p → ℝ) → ℂ} {N : Set ℂ}
+    (h : SepDom volume (orth (Fin p)) N f) :
+    SepDom volume (orth (Fin p)) N fun d α => f d (α ∘ s) := by
+  obtain ⟨g, hg, b⟩ := h
+  exact ⟨fun α => g (α ∘ s), integrableOn_perm s hg, fun d hd α hα =>
+    b d hd _ (mem_orth.2 fun i => mem_orth.1 hα (s i))⟩
 
 /-! ### Majorants -/
 
@@ -175,22 +202,8 @@ theorem prod {g₁ : ℂ → (Fin m → ℝ) → ℂ} {g₂ : ℂ → (Fin n →
 /-- **Renaming of the photons.** -/
 theorem perm (h : PhDom g) (s : Equiv.Perm (Fin p)) : PhDom fun d a => g d (a ∘ s) := by
   obtain ⟨r, hr, Q, hQ, b⟩ := h
-  have hm := (volume_measurePreserving_piCongrLeft (fun _ : Fin p => ℝ) s).symm
-  have hf : ⇑(MeasurableEquiv.piCongrLeft (fun _ : Fin p => ℝ) s).symm = fun a => a ∘ s := by
-    funext a i
-    exact Equiv.piCongrLeft_symm_apply (P := fun _ : Fin p => ℝ) s a i
-  have hs : (MeasurableEquiv.piCongrLeft (fun _ : Fin p => ℝ) s).symm ⁻¹' orth (Fin p) =
-      orth (Fin p) := by
-    ext a
-    rw [mem_preimage, hf, mem_orth, mem_orth]
-    exact s.forall_congr_right (q := fun j => 0 < a j)
-  have h1 := hm.restrict_preimage_emb (MeasurableEquiv.measurableEmbedding _) (orth (Fin p))
-  rw [hs] at h1
-  refine ⟨r, hr, fun a => Q (a ∘ s), ?_, ?_⟩
-  · have h2 := (h1.integrable_comp_emb (MeasurableEquiv.measurableEmbedding _)).2 hQ
-    rwa [hf] at h2
-  · have h2 := h1.quasiMeasurePreserving.ae b
-    rwa [hf] at h2
+  refine ⟨r, hr, fun a => Q (a ∘ s), integrableOn_perm s hQ, ?_⟩
+  exact (mp_perm s).quasiMeasurePreserving.ae b
 
 end PhDom
 
