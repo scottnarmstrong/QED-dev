@@ -12,7 +12,7 @@ public import QED.ThreeLoopE.SetEI1PoleTerm
 
 `n84_value`: the finite part of the `t` integral in the chart is a sum of words in `u` glued at the
 roots `n84Z`. The letters are rational in `u`; the letter `lkTd` is not used in a word.
-This file is generated from the affine forms `i1LastAffine` and checked by the kernel like any other.
+This file is generated from the affine forms `i1LastAffine`.
 -/
 
 @[expose] public section
@@ -147,7 +147,8 @@ theorem n84_fib (hh : 0 < h) (hH : 0 < h + D) (hG : 0 < D + k) (hk : 0 < k)
       rw [eq_div_iff (by positivity)]; linarith)
     have e7 : (y + -(h * k / ((h + D) * (D + k))))⁻¹ = ((h + D) * (D + k)) / Δ7 := by
       rw [inv_eq_iff_eq_inv, inv_div, hΔ7]; field_simp; ring
-    simp only [n84Tab, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
+    simp only [n84Tab, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true,
+      and_true]
     and_intros <;> simp only [SlGap, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
       Int.cast_one, Int.cast_neg] <;> sl_unfold [n84Rat, n84Root] <;>
       (try simp only [e5, e7]) <;> field_simp
