@@ -111,7 +111,8 @@ theorem ctWeight_inj {m m' : Fin 9 →₀ ℕ} (hm : m.degree ≤ 5) (hm' : m'.d
 
 /-- **One evaluation suffices.** -/
 theorem ctEq_zero_of_eval {p : Pol} {b w : ℕ} (hw : 1 < w) (h1 : nrm 1 p < 2 ^ b)
-    (h2 : nrm w p < w ^ 6) (h0 : eval (fun i : Fin 9 => ((2 : ℤ) ^ b) ^ ctExpo i) p = 0) : p = 0 := by
+    (h2 : nrm w p < w ^ 6) (h0 : eval (fun i : Fin 9 => ((2 : ℤ) ^ b) ^ ctExpo i) p = 0) :
+    p = 0 := by
   have hdeg : ∀ m ∈ p.support, m.degree ≤ 5 := by
     intro m hm
     have h3 : (p.coeff m).natAbs * w ^ m.degree ≤ nrm w p :=

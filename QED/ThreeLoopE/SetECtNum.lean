@@ -20,9 +20,9 @@ import Mathlib.Tactic.LinearCombination
 For the 71 counterterm graphs of `QED.ChainProof.SetEEnum`, the soft Pauli traces of
 `QED/ThreeLoopE/SetECtNumDefs.lean`, summed over each class, are combinations of the targets of the
 pieces `f1aV0p`, `f1aV1p`, `f1aV2p`, `f2aV0p`, `f2aV1p`, `f2bV0p`, `f2bV1p` at
-`d = 4`. The target of a piece is completed by the scaleless terms that the certificate drops (`ctF1aV0Rem`, …); each of
-their labels lies in a declared zero sector (`ctF1aV0Rem_scaleless`, …). The factor `48` is the
-one of the ten three-loop families.
+`d = 4`. The target of a piece is completed by the scaleless terms that the certificate drops
+(`ctF1aV0Rem`, …); each of their labels lies in a declared zero sector (`ctF1aV0Rem_scaleless`, …).
+The factor `48` is the one of the ten three-loop families.
 
 With `μ = δm - δ₂`, the multipliers of the pieces are:
 
@@ -92,29 +92,33 @@ private theorem ctUse1 (hD : ∀ i, seCtDen1 k i ≠ 0) :
 
 private theorem ctF2aV0_value (hD : ∀ i, seCtDen2 0 k₁ k₂ i ≠ 0) :
     (ctF2aV0Items.map (ctVal (letterV 0 k₁ k₂ 0) (ctD (seTraceDen 0 k₁ k₂ 0)))).sum =
-      -((-2 : ℤ) : ℂ) * (LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 f2aV0pTarget +
-        LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 ctF2aV0Rem) :=
+      -((-2 : ℤ) : ℂ) *
+        (LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 f2aV0pTarget +
+          LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 ctF2aV0Rem) :=
   (ctItems_sound ctKinA_ok k₁ k₂ [0, 1, 3, 4, 5] (ctUse2 (s := 0) hD) _ _ ctF2aV0_pre ctF2aV0_checks).trans
     (ctFinal_sound _ _ _ (ctEmbF2a_eq k₁ k₂) _ _ _ _ ctF2aV0_final)
 
 private theorem ctF2bV0_value (hD : ∀ i, seCtDen2 1 k₁ k₂ i ≠ 0) :
     (ctF2bV0Items.map (ctVal (letterV 7 k₁ k₂ 0) (ctD (seTraceDen 7 k₁ k₂ 0)))).sum =
-      -((-2 : ℤ) : ℂ) * (LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 f2bV0pTarget +
-        LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 ctF2bV0Rem) :=
+      -((-2 : ℤ) : ℂ) *
+        (LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 f2bV0pTarget +
+          LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 ctF2bV0Rem) :=
   (ctItems_sound ctKinH_ok k₁ k₂ [0, 1, 3, 4, 6] (ctUse2 (s := 1) hD) _ _ ctF2bV0_pre ctF2bV0_checks).trans
     (ctFinal_sound _ _ _ (ctEmbF2b_eq k₁ k₂) _ _ _ _ ctF2bV0_final)
 
 private theorem ctF2aV1_value (hD : ∀ i, seCtDen2 0 k₁ k₂ i ≠ 0) :
     (ctF2aV1Items.map (ctVal (letterV 0 k₁ k₂ 0) (ctD (seTraceDen 0 k₁ k₂ 0)))).sum =
-      -((2 : ℤ) : ℂ) * (LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 f2aV1pTarget +
-        LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 ctF2aV1Rem) :=
+      -((2 : ℤ) : ℂ) *
+        (LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 f2aV1pTarget +
+          LinComb.eval (seCtEvalKira (seCtDen2 0 k₁ k₂)) 4 ctF2aV1Rem) :=
   (ctItems_sound ctKinA_ok k₁ k₂ [0, 1, 3, 4, 5] (ctUse2 (s := 0) hD) _ _ ctF2aV1_pre ctF2aV1_checks).trans
     (ctFinal_sound _ _ _ (ctEmbF2a_eq k₁ k₂) _ _ _ _ ctF2aV1_final)
 
 private theorem ctF2bV1_value (hD : ∀ i, seCtDen2 1 k₁ k₂ i ≠ 0) :
     (ctF2bV1Items.map (ctVal (letterV 7 k₁ k₂ 0) (ctD (seTraceDen 7 k₁ k₂ 0)))).sum =
-      -((2 : ℤ) : ℂ) * (LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 f2bV1pTarget +
-        LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 ctF2bV1Rem) :=
+      -((2 : ℤ) : ℂ) *
+        (LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 f2bV1pTarget +
+          LinComb.eval (seCtEvalKira (seCtDen2 1 k₁ k₂)) 4 ctF2bV1Rem) :=
   (ctItems_sound ctKinH_ok k₁ k₂ [0, 1, 3, 4, 6] (ctUse2 (s := 1) hD) _ _ ctF2bV1_pre ctF2bV1_checks).trans
     (ctFinal_sound _ _ _ (ctEmbF2b_eq k₁ k₂) _ _ _ _ ctF2bV1_final)
 
