@@ -23,7 +23,7 @@ namespace QED.ThreeLoopE.SetEF3b.R
 open SetEGauss
 
 /-- The order of the denominators in the expansion. -/
-def vs : List (ℕ × ℕ) := (List.range 9).map fun v => (v, 0)
+def evs : List (ℕ × ℕ) := (List.range 9).map fun v => (v, 0)
 
 /-- The parts of the integrand with the parts of the numerator. -/
 noncomputable def prt : List (QED.ChainProof.SetDModel.DomPoly × NumL) := [
@@ -40,17 +40,17 @@ theorem deg_ok : lDeg 6 bLabels intg = true := by decide +kernel
 
 theorem n0_eq : n0 = sortK key 5 (prt.map Prod.snd) := by decide +kernel
 
-theorem ex_ok_0 : eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels vs intg 0 = true := by
+theorem ex_ok_0 : eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels evs intg 0 = true := by
   decide +kernel
-theorem ex_ok_1 : eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels vs intg 1 = true := by
+theorem ex_ok_1 : eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels evs intg 1 = true := by
   decide +kernel
-theorem ex_ok_2 : eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels vs intg 2 = true := by
+theorem ex_ok_2 : eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels evs intg 2 = true := by
   decide +kernel
-theorem ex_ok_3 : eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels vs intg 3 = true := by
+theorem ex_ok_3 : eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels evs intg 3 = true := by
   decide +kernel
-theorem ex_ok_4 : eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels vs intg 4 = true := by
+theorem ex_ok_4 : eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels evs intg 4 = true := by
   decide +kernel
-theorem ex_ok_5 : eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels vs intg 5 = true := by
+theorem ex_ok_5 : eOK (eDensS bLine bExt bA bw) bLiftSign bNuL bLabels evs intg 5 = true := by
   decide +kernel
 
 end QED.ThreeLoopE.SetEF3b.R
