@@ -45,3 +45,9 @@ Notes
 - The pre-existing chain (before 9a2ed7b) was covered by the axiom traversal, not recompiled or reread.
 - No full `lake build`, Comparator or external checker run. A1SixSetDBounds.olean is not built locally, so I used the library bound a1SixSetD_bounds_link instead.
 - My attempt to re-add SetDDom* declarations to the kernel from an importing file did not finish: it stalled on euler_sound._f and lower_sound._f in SetDDomRun, at 7-8 GB, and I stopped it. The cause is not established. The same file compiles from source in about 4 s, which includes its kernel check.
+
+## Addendum, 2026-12-24 (orchestrator, after the audit)
+These checks were run by the session that assembled the candidate, not by the independent auditor.
+- Full default `lake build` at commit c083143: exit 0, 8297 jobs, no errors. Incremental: modules already built on this machine were reused. All modules under `QED/` have an olean. The only `sorry` warnings are the three draft anchors (HD6, HE6, H6). Commits after c083143 change only `docs/`.
+- Frozen statement hashes: 279 of 279 anchors match `abi_sha256` in `QED/Frozen/manifest.json`. This used a read-only script with the hash recipe of `scripts/frozen_abi.py`; `frozen_abi.py --check` itself was not run.
+- Still not run: Comparator, external checkers.
