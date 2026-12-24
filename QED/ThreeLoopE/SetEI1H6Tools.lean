@@ -250,8 +250,8 @@ theorem h6_slice {f : ℝ → ℝ → ℝ} (hf : WexpMem {0, 1} f) (a : ℝ) {M 
   | @small b hb s hs =>
     obtain ⟨C, hC, h1⟩ := hs.grow 1 one_pos
     refine .small hb (.of_poly ?_)
-    simpa using WexpPoly.mono (a := b) 0 (s a) (hs.meas.comp (measurable_const.prodMk measurable_id))
-      (C * exp |a|) fun Y hY => by
+    simpa using WexpPoly.mono (a := b) 0 (s a)
+      (hs.meas.comp (measurable_const.prodMk measurable_id)) (C * exp |a|) fun Y hY => by
         have := h1 a Y hY
         rwa [exp_add, one_mul, ← mul_assoc] at this
   | add _ _ h1 h2 => exact h1.add h2
@@ -287,7 +287,8 @@ theorem h6_eq_of_diff {G g : ℝ → ℝ} {c : ℝ} (h : DifferentiableAt ℝ G 
 
 /-- A criterion for letters `y ^ m * d y`. -/
 theorem h6_letter_of_diff {c d : ℝ → ℝ} {m : ℝ} (hc : Measurable c)
-    (h1 : ContinuousOn d (Icc 0 1)) (h2 : DifferentiableAt ℝ d 0) (h3 : ∀ y ∈ Icc (0 : ℝ) 1, 0 < d y)
+    (h1 : ContinuousOn d (Icc 0 1)) (h2 : DifferentiableAt ℝ d 0)
+    (h3 : ∀ y ∈ Icc (0 : ℝ) 1, 0 < d y)
     (e : ∀ Y, c Y = exp (-(m * Y)) * d (exp (-Y))) : WexpLetter m c := by
   obtain ⟨y₀, hy₀, hμ⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.2 zero_le_one) h1
   obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn h1

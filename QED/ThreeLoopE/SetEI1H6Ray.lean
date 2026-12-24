@@ -139,7 +139,8 @@ theorem h6Q_ray (hq : 0 < q) (w : List ℕ) : S2Eq (fun Y => i1uInQ q (exp (1 * 
       unfold h6CodeQ; split <;> simp_all) (fun u => mword u q) w
   simp only [← e, i1uInQ]
   split_ifs with hw
-  · refine (h6_letters (d := fun i y => if i = 3 then 1 else if i = 5 ∨ i = 8 then 1 / (1 + y) else 0)
+  · refine (h6_letters
+      (d := fun i y => if i = 3 then 1 else if i = 5 ∨ i = 8 then 1 / (1 + y) else 0)
       (k := fun i => if i = 3 ∨ i = 5 ∨ i = 8 then (1 : ℝ) else 0) (w := w) (fun i _ => ?_)
       hq).congr (fun Y _ => ?_) fun _ => rfl
     · by_cases h3 : i = 3
@@ -206,7 +207,8 @@ theorem h6Cuts_sum (hq : 0 < q) (w : List ℕ) :
   refine List.map_congr_left fun s _ => ?_
   have e : (∀ r ∈ s.2.map (h6Let q), r = 0) ↔ s.2.all (Nat.beq 0) = true := by
     simp only [List.forall_mem_map, h6Let_eq_zero hq, List.all_eq_true]
-    exact forall₂_congr fun k _ => ⟨fun h => by rw [h]; rfl, fun h => (Nat.eq_of_beq_eq_true h).symm⟩
+    exact forall₂_congr fun k _ =>
+      ⟨fun h => by rw [h]; rfl, fun h => (Nat.eq_of_beq_eq_true h).symm⟩
   by_cases hs : s.2.all (Nat.beq 0) = true
   · rw [ite_eq_left hs, h6_sum_flatMap, h6Pow, ite_eq_left (e.2 hs), List.length_map,
       mwordConv_code, ← List.sum_map_mul_left]
