@@ -11,12 +11,12 @@ import Mathlib.Analysis.Polynomial.Basic
 /-!
 # Regularized words at infinity with the letters `0, 1, 1/2, 2`
 
-A word in the letters `0, 1, 2` is a word in `0, 1/2, 1` with all letters doubled. The regularization
-at infinity, and at `0` for zeros at the end of the word, gives powers of `log 2`.
+A word in the letters `0, 1, 2` is a word in `0, 1/2, 1` with all letters doubled. The
+regularization at infinity, and at `0` for zeros at the end of the word, gives powers of `log 2`.
 
 * `mwordInf_scale`: the value at infinity of a word with all letters multiplied by `l`.
-* `i1InfKL`, `i1InfKL_eq`: the value of a word in the letters `i1Lam`, that is `0, 1, 1/2, 2` for the
-  numbers `0, 1, 2, 3`, if it does not contain both `1/2` and `2`, by kernel computation.
+* `i1InfKL`, `i1InfKL_eq`: the value of a word in the letters `i1Lam`, that is `0, 1, 1/2, 2` for
+  the numbers `0, 1, 2, 3`, if it does not contain both `1/2` and `2`, by kernel computation.
 -/
 
 @[expose] public section
@@ -105,7 +105,8 @@ theorem i1InfTwo_eq {w : List ℕ} (hw : ∀ k ∈ w, k ≠ 2) : mwordInf (w.map
   rw [Rat.cast_one, one_mul] at h1
   rw [h1]
   split_ifs
-  · rw [mwordAsym_eval_conv, mwordConv_map, mwordConv_splits, ← List.sum_map_mul_right, List.map_map]
+  · rw [mwordAsym_eval_conv, mwordConv_map, mwordConv_splits, ← List.sum_map_mul_right,
+      List.map_map]
     refine congrArg List.sum (List.map_congr_left fun q _ => ?_)
     simp only [Function.comp_def, List.length_map, List.map_map]
     rw [neg_pow]
