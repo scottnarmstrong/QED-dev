@@ -288,19 +288,16 @@ theorem pvWords_match_of {c : ℕ → ℝ → ℝ} {d : ℕ} {S w : List ℕ} {b
     rw [h1, show [i].map (c · y) = [c i y] from rfl, mwordInfPV_neg_one h2 h3.1]
     simp [pvCorr, pvShift, pvBelow]
   | [i, j], _, hv =>
-    have hi : i ∈ S := hv i (by simp)
-    have hj : j ∈ S := hv j (by simp)
-    have B1 := Be [some j] (by simpa)
-    have B2 := Be [none, some i] (by simpa)
+    obtain ⟨hi, hj⟩ : i ∈ S ∧ j ∈ S := ⟨hv i (by simp), hv j (by simp)⟩
     refine (((((Sh [none, some i, some j] (by simp [hi, hj])).add ((Sh [none, some i]
-      (by simpa)).mul (B1.add (Ta j hj)))).add (((Be [none, none, some j] (by simpa)).add
-      (Be [none, some i, none] (by simpa))).sub (Be [none, some i, some j] (by simp [hi, hj])))).sub
-      (B2.mul (Ta j hj))).sub (L.mul (((((Be [some i, some j] (by simp [hi, hj])).sub
-      (Be [none, some j] (by simpa))).sub (Be [some i, none] (by simpa))).add ((Be [some i]
-      (by simpa)).mul (Ta j hj))).add (((Ta i hi).mul (Ta j hj)).mul (mwordMatch_const b (1 / 2)))))
-      |>.sub ((mwordMatch_const b (π ^ 2 / 2)).mul ((mwordMatch_diff ((hd.neg.add (hSd i hi)).log
-        (hp i hi).ne')).add (mwordInf_match_of (w := [j]) h0 (by simpa using fun h => ⟨hS j hj h,
-          hSd j hj⟩))))).congr ?_
+      (by simpa)).mul ((Be [some j] (by simpa)).add (Ta j hj)))).add (((Be [none, none, some j]
+      (by simpa)).add (Be [none, some i, none] (by simpa))).sub (Be [none, some i, some j]
+      (by simp [hi, hj])))).sub ((Be [none, some i] (by simpa)).mul (Ta j hj))).sub (L.mul (((((Be
+      [some i, some j] (by simp [hi, hj])).sub (Be [none, some j] (by simpa))).sub (Be [some i,
+      none] (by simpa))).add ((Be [some i] (by simpa)).mul (Ta j hj))).add (((Ta i hi).mul (Ta j
+      hj)).mul (mwordMatch_const b (1 / 2))))) |>.sub ((mwordMatch_const b (π ^ 2 / 2)).mul
+      ((mwordMatch_diff ((hd.neg.add (hSd i hi)).log (hp i hi).ne')).add (mwordInf_match_of
+      (w := [j]) h0 (by simpa using fun h => ⟨hS j hj h, hSd j hj⟩))))).congr ?_
     filter_upwards [e [i, j], ha', hn i hi, hn j hj] with y h1 h2 h3 h4
     rw [h1, show [i, j].map (c · y) = [c i y, c j y] from rfl, mwordInfPV_neg_two h2 h3.1 h4.1]
     simp only [pvCorr, List.map_cons, List.map_nil, pvShift, pvBelow, Pi.add_apply, Pi.neg_apply]
