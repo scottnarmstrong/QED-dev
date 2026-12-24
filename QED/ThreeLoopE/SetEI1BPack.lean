@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.Polylog.MovingWordPackedFamily
+public import QED.ThreeLoopE.SetEI1TStep
 public import QED.ThreeLoopE.SetEI1TabWB2Def
 
 /-!
@@ -197,6 +198,29 @@ theorem pack_eq {T : MwordTable} {At : Table} {G : Gaps} {B s y : ℝ} {c c' K :
     packOk_eval (V := fun w => mwordInf (w.map (c · y))) (by simp) hZ hP]
   simp only [List.map_map]
   rfl
+
+/-- **The finite part over `s`.** The lists `P` with the prefactors `m * s / (s + S c)`. -/
+theorem pack_hasFP {S L : ℕ → ℝ} (hS : ∀ k, 0 ≤ S k) (g : ℝ)
+    (P : List (ℤ × ℕ × List I1TabTerm)) :
+    HasFP (fun s => (P.map fun p =>
+        (p.1 : ℝ) * (s * (s + S p.2.1)⁻¹) * i1TabSum S L p.2.2 s g).sum)
+      (packVal (fun w => mwordInf (w.map S)) (fun w => mword (w.map L) g) P) := by
+  have H := hasFP_list_sum P fun p _ => (hasFP_list_sum p.2.2 fun t _ =>
+    (i1A_hasFP_word_pole (hS p.2.1) (List.forall_mem_map.2 fun k _ => hS k) :
+      HasFP _ (mwordInf (S p.2.1 :: t.2.2.2.1.map S))).const_mul
+        ((t.1 : ℝ) / t.2.1 * i1WB2Const t.2.2.1 * mword (t.2.2.2.2.map L) g)).const_mul (p.1 : ℝ)
+  refine (H.congr fun s _ => ?_).congr_val ?_
+  · congr 1
+    refine List.map_congr_left fun p _ => ?_
+    rw [i1TabSum, mul_assoc, ← List.sum_map_mul_left (r := s * (s + S p.2.1)⁻¹)]
+    congr 2
+    exact List.map_congr_left fun t _ => by ring
+  · rw [packVal]
+    congr 1
+    refine List.map_congr_left fun p _ => ?_
+    rw [packSum]
+    congr 2
+    exact List.map_congr_left fun t _ => by rw [List.map_cons]; ring
 
 end QED.ThreeLoopE
 
