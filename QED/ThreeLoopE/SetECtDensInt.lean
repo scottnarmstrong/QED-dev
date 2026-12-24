@@ -44,7 +44,8 @@ private theorem orth_split (i : Fin 3) : orth (Fin 3) =
   simp only [mem_orth, mem_preimage, mem_prod, mem_Ioi]
   exact Fin.forall_iff_succAbove i
 
-private theorem orth_two : orth (Fin 2) = MeasurableEquiv.finTwoArrow ⁻¹' (Ioi (0 : ℝ) ×ˢ Ioi 0) := by
+private theorem orth_two :
+    orth (Fin 2) = MeasurableEquiv.finTwoArrow ⁻¹' (Ioi (0 : ℝ) ×ˢ Ioi 0) := by
   ext x; simp [mem_orth, Fin.forall_fin_two]
 
 /-- A product of functions of one and of the two other variables. -/
