@@ -20,8 +20,8 @@ subtractions of the finite part.
 * `schwingerForm_f3a`, `densThree_f3a`: the Schwinger form at unit mass, with the density
   `1 * aTerm .one 4`.
 * `linkConst_f3a`: the factor of `aTerm .one 4` in the link is `1 / 3072`.
-* `familyDiagLink_f3a_of_contour`: the link, conditional on `ContourForm P₀ 0`, which is not
-  proved.
+* `familyDiagLink_f3a_of_contour`: the link, from `ContourForm P₀ 0`, which
+  `contourForm` proves in `SetEThreeContour.lean`.
 -/
 
 @[expose] public section
@@ -76,9 +76,9 @@ theorem linkConst_f3a : setEConst 4 * facT aNu = ((1 / 3072 : ℝ) : ℂ) := by
   rw [facT_f3a, setEConst_four]
   norm_num
 
-/-- **The link of f3a, conditional on the contour part.** The value of the diagrams of f3a is
-`1 / 3072` times the regulated integral of `aTerm .one 4`. The hypothesis `H` is not
-proved. -/
+/-- **The link of f3a, from the contour part.** The value of the diagrams of f3a is
+`1 / 3072` times the regulated integral of `aTerm .one 4`. The hypothesis `H` is
+proved in `contourForm`. -/
 theorem familyDiagLink_f3a_of_contour {P₀ : Params} (he : P₀.e ≠ 0) (hm : 0 < P₀.m)
     (H : ContourForm P₀ 0) {a : ℝ → ℝ → ℝ}
     (ha : ∀ mγ Λ, 0 < mγ → mγ < Λ → mγ < 2 * P₀.m → (a mγ Λ : ℂ) = ((1 / 3072 : ℝ) : ℂ) *

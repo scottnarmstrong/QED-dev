@@ -17,9 +17,9 @@ import QED.ChainProof.SetEThreeFubSwap
 
 `f3c_schwinger`: the field `schwinger` of `SetEThreeOpen` holds for f3c, with the data for which the
 density is `cBare 4` (`densThree_f3c`). `familyDiagLink_f3c_of_contour`: the value of the diagrams
-of f3c is `setEConst 4` times the regulated integral of `cBare 4`, conditional on the field
-`contour` only: the limits `ε → 0`, their covariance and the contour integral of the
-projected integrand.
+of f3c is `setEConst 4` times the regulated integral of `cBare 4`, from the field `contour` only:
+the limits `ε → 0`, their covariance and the contour integral of the projected integrand, which
+`contourForm` proves in `SetEThreeContour.lean`.
 -/
 
 @[expose] public section
@@ -124,8 +124,9 @@ theorem f3c_schwinger {P₀ : Params} (hm : 0 < P₀.m) :
   simp only [hs, integral_shift_gauss 2 hg, hP, integral_numThree 2 _ _ hg]
   rfl
 
-/-- **The link of f3c, conditional on the contour part.** The value of the diagrams of f3c is
-`setEConst 4 = 1/3072` times the regulated integral of `cBare 4`. The hypothesis is not proved. -/
+/-- **The link of f3c, from the contour part.** The value of the diagrams of f3c is
+`setEConst 4 = 1/3072` times the regulated integral of `cBare 4`. The hypothesis `H` is
+proved in `contourForm`. -/
 theorem familyDiagLink_f3c_of_contour {P₀ : Params} (he : P₀.e ≠ 0) (hm : 0 < P₀.m)
     (H : ContourForm P₀ 2) {a : ℝ → ℝ → ℝ}
     (ha : ∀ mγ Λ, 0 < mγ → mγ < Λ → mγ < 2 * P₀.m → (a mγ Λ : ℂ) = setEConst 4 *

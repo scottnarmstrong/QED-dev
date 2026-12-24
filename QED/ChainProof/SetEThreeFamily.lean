@@ -23,7 +23,8 @@ occur only in the numerator. For its powers `ν` on the first `n` lines:
   The factorials come from the Schwinger integrals. The hypotheses are two finite checks: the table
   (`FamTable`), and that no label has a power above `ν` (`labelOkT`).
 * `densThree_eq_bare`: the density is `∏ 1 / (νᵢ - 1)!` times the bare density of the lifted labels.
-* `familyDiagLink_of_bare`: the link of the family, conditional on `ContourForm` only.
+* `familyDiagLink_of_bare`: the link of the family, from `ContourForm` only, which `contourForm`
+  proves in `SetEThreeContour.lean`.
 -/
 
 @[expose] public section

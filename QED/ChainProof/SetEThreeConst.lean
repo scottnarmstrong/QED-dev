@@ -33,7 +33,9 @@ all factors `i`, `-e⁷ / ((2 π)¹² m¹²) · 1/48` times photon factors and l
 product of these factors with `i³` (contour), `1/i` (`diagVertex`) and `e⁻¹` (projection), which is
 `setEConst 4 · e⁶ / (64 π⁶)` (`three_arith`).
 
-**Assumed** (`SetEThreeOpen`; `f3c_schwinger` proves the second field for f3c): `contour`, the
+**Assumed in this file** (`SetEThreeOpen`), and proved in later files: `contour` for all ten families
+(`contourForm`), `schwinger` for all but f3e and f3f, whose links come from the mirror symmetry
+(`familyDiagLink_aSetE`). The field `contour` is the
 limits `ε → 0` of the diagrams, their covariance, and their Pauli projection as a contour integral;
 `schwinger`, the contour integral at unit mass as `i³` times the parametric integral of the Gaussian
 momentum integral `gaussMom` with insertions. These assumptions display no power of `π`, `e` or `2`,
@@ -190,7 +192,7 @@ def ContourForm (P₀ : Params) (f : Fin 10) : Prop :=
       ∃ β, ShiftThree (mγ / P₀.m) β ∧ ∃ v, PauliValue P₀.m
         (fun ε => famDiag { P with ε := ε } Φ D f) β (projThree (ctParamsLevel P Φ D 0) f) v
 
-/-- **What is still assumed about the family `f`**, for a parametrization `ext` of the nine
+/-- **What this file assumes about the family `f`**, for a parametrization `ext` of the nine
 parameters on the set `S`, with photon parameters `ph`, weight `w`, signs `sg` and powers `kk`. -/
 structure SetEThreeOpen (P₀ : Params) (f : Fin 10) {n : ℕ} (ph : Finset (Fin n))
     (S : Set (Fin n → ℝ)) (ext : (Fin n → ℝ) → Fin 9 → ℝ) (w : (Fin n → ℝ) → ℂ)

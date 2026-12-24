@@ -17,7 +17,8 @@ factor. The density of the link is the first term `dTerm .one 4` of `dSharp 4`; 
 `dSharp` are the subtractions of the finite part.
 
 * `densThree_f3d`: the density is `dTerm .one 4`, with no other factor.
-* `familyDiagLink_f3d_of_contour`: the link, conditional on `ContourForm P₀ 3`, which is not proved.
+* `familyDiagLink_f3d_of_contour`: the link, from `ContourForm P₀ 3`, which
+  `contourForm` proves in `SetEThreeContour.lean`.
 -/
 
 @[expose] public section
@@ -60,9 +61,9 @@ theorem densThree_f3d {α : Fin 8 → ℝ} (hα : α ∈ posT 8) :
     facT_f3d, one_mul, e, ek, dTerm_one 4 hα]
   rfl
 
-/-- **The link of f3d, conditional on the contour part.** The value of the diagrams of f3d is
-`setEConst 4 = 1/3072` times the regulated integral of `dTerm .one 4`. The hypothesis `H` is not
-proved. -/
+/-- **The link of f3d, from the contour part.** The value of the diagrams of f3d is
+`setEConst 4 = 1/3072` times the regulated integral of `dTerm .one 4`. The hypothesis `H` is
+proved in `contourForm`. -/
 theorem familyDiagLink_f3d_of_contour {P₀ : Params} (he : P₀.e ≠ 0) (hm : 0 < P₀.m)
     (H : ContourForm P₀ 3) {a : ℝ → ℝ → ℝ}
     (ha : ∀ mγ Λ, 0 < mγ → mγ < Λ → mγ < 2 * P₀.m → (a mγ Λ : ℂ) = setEConst 4 *
