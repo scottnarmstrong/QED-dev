@@ -6,7 +6,8 @@ Authors: Scott Armstrong
 module
 
 public import QED.ThreeLoopE.SetEI1BPack
-public import QED.ThreeLoopE.SetEI1TabWB3
+public import QED.ThreeLoopE.SetEI1BKer
+import Mathlib.Tactic.IntervalCases
 
 /-!
 # The `s` step of side B: from the target of the check to the table `WB3`
@@ -46,6 +47,11 @@ theorem pack_eq_of_eval {T : MwordTable} {W At : Table} {Z ρ : ℕ → ℕ} {B 
   simp only [List.map_map]
   rfl
 
+theorem holds_node {A : ℕ → ℝ} {x : ℕ → WordSeries} {lo k : ℕ} {m : Sum} {s n : Target}
+    (h : lo ≤ k) (e : x k = WordSeries.const (m.eval (digitProd A)) + s.eval A)
+    (hn : n.Holds A x (k + 1)) : (Target.node k m s n).Holds A x lo :=
+  ⟨h, e, hn⟩
+
 /-- Words depend only on the kernels of their letters. -/
 theorem mwordK_congr_kernel {K K' : ℕ → ℝ → ℝ} {w : List ℕ} (h : ∀ a ∈ w, K a = K' a) :
     mwordK K 0 w = mwordK K' 0 w := by
@@ -54,6 +60,10 @@ theorem mwordK_congr_kernel {K K' : ℕ → ℝ → ℝ} {w : List ℕ} (h : ∀
   | cons a w ih =>
     funext x
     rw [mwordK, mwordK, h a List.mem_cons_self, ih fun b hb => h b (List.mem_cons_of_mem _ hb)]
+
+/-- The kernels `0` to `3` of the check are those of `WB3`. -/
+theorem i1BKerX_eq {a : ℕ} (h : a < 4) : i1BKerX a = i1BKer a := by
+  interval_cases a <;> rfl
 
 /-! ### Conversion of the constants -/
 
@@ -98,11 +108,25 @@ def convTabOk (N : ℤ) (L : List I1BTerm) : Bool :=
   L.all fun t => !Nat.beq t.2.1 0 && decide (10 * N * t.1 / t.2.1 * t.2.1 = 10 * N * t.1) &&
     t.2.2.2.all fun a => Nat.blt a 4
 
+/-- Entries at the even and at the odd places. -/
+def halves {α : Type} : List α → List α × List α
+  | [] => ([], [])
+  | a :: l => match halves l with
+    | (u, v) => (a :: v, u)
+
+/-- A sorted list in an order that gives a balanced search tree. -/
+def deal {α : Type} : ℕ → List α → List α
+  | _, [] => []
+  | _, [a] => [a]
+  | 0, l => l
+  | f + 1, a :: b :: l => match halves (a :: b :: l) with
+    | (u, v) => deal f u ++ deal f v
+
 /-- The target agrees with `N` times the list of `WB3`. -/
 def convOk (C : List (ℕ × List (ℤ × ℕ))) (N : ℤ) (m : Sum) (F : Target) (L : List I1BTerm) :
     Bool :=
   convHas C m && convHasT C F && convTabOk N L &&
-    MwordSum.equal (convSum C [] m ++ convTarget C [] F) (convTab N L)
+    MwordSum.equal (deal 12 (convSum C [] m ++ convTarget C [] F)) (deal 12 (convTab N L))
 
 /-- Evaluation of a word with the number of a constant in front. -/
 noncomputable def convY (Y : List ℕ → ℝ) : List ℕ → ℝ
@@ -201,6 +225,26 @@ theorem convTab_eval (Λ : ℕ → ℝ) {N : ℤ} {L : List I1BTerm} (h : convTa
       List.sum_cons, List.map_cons]
     ring
 
+omit hC in
+theorem value_halves (Λ : ℕ → ℝ) (S : MwordSum) : MwordSum.value 0 Λ Y (halves S).1 +
+    MwordSum.value 0 Λ Y (halves S).2 = MwordSum.value 0 Λ Y S := by
+  induction S with
+  | nil => simp [halves]
+  | cons a S ih =>
+    rw [MwordSum.value_cons, ← ih, halves, MwordSum.value_cons]
+    ring
+
+omit hC in
+theorem value_deal (Λ : ℕ → ℝ) (f : ℕ) (S : MwordSum) :
+    MwordSum.value 0 Λ Y (deal f S) = MwordSum.value 0 Λ Y S := by
+  induction f generalizing S with
+  | zero => rcases S with _ | ⟨a, _ | ⟨b, S⟩⟩ <;> rfl
+  | succ f ih =>
+    rcases S with _ | ⟨a, _ | ⟨b, S⟩⟩
+    · rfl
+    · rfl
+    · rw [deal, MwordSum.value_append, ih, ih, value_halves]
+
 /-- **The target of the check in the constants of `WB3`.** -/
 theorem conv_eq {A : ℕ → ℝ} (hA : D = digitProd A) {N : ℤ} {m : Sum} {F : Target}
     {L : List I1BTerm} (h : convOk C N m F L = true) {K : ℕ → ℝ → ℝ}
@@ -211,7 +255,7 @@ theorem conv_eq {A : ℕ → ℝ} (hA : D = digitProd A) {N : ℤ} {m : Sum} {F 
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
   have H := MwordSum.value_eq_of_equal (s := 0) (Λ := fun _ => 0)
     (Y := convY fun v => mwordK K 0 (v.map Nat.pred) g) h4
-  rw [MwordSum.value_append, convSum_eval hC _ _ h1, convTarget_eval hC hA _ _ h2,
+  rw [value_deal, value_deal, MwordSum.value_append, convSum_eval hC _ _ h1, convTarget_eval hC hA _ _ h2,
     convTab_eval _ h3 hK] at H
   simp only [List.map_nil, mwordK_nil, mul_one, List.nil_append, hA] at H
   linarith
