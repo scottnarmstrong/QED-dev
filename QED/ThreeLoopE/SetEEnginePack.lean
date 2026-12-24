@@ -705,7 +705,8 @@ theorem norm1_eq (P : CPoly) : norm1 P = nrm P := by
     | nil => rfl
     | cons t q ih => rw [List.foldr_cons, ih]; simp [nrm]
   have h2 : ∀ ps : List CPoly, ps.foldr (fun q s =>
-      Nat.add (q.foldr (fun t r => Nat.add (Int.natAbs t.2) r) 0) s) 0 = nrm ps.flatten := fun ps => by
+      Nat.add (q.foldr (fun t r => Nat.add (Int.natAbs t.2) r) 0) s) 0 = nrm ps.flatten := by
+    intro ps
     induction ps with
     | nil => rfl
     | cons q ps ih => rw [List.foldr_cons, ih, h1, List.flatten_cons, nrm_append, Nat.add_eq]
