@@ -1,5 +1,13 @@
 # Set (e): completions and margins away from d = 4
 
+> **Correction, 2026-12-24 (later the same day): part of the table in section 4 is withdrawn.** The scan engine
+> (`eng3.cpp` with `forest.py`) could silently drop series terms when a soft term or the self-energy prefactor
+> has negative order. Every scan of a family with soft terms that used it did not establish "minimum margin 1":
+> **f3b, f3e, f3g, f3i, f3j**, with their controls and their d-range. f3a, f3c, f3d and f3f have no such terms, and
+> f3h uses other code; they stand. The engine is repaired. Reruns with this document's damping are listed in
+> [SETE-MARGINS-SHARP.md](SETE-MARGINS-SHARP.md), section 6. No Lean theorem uses a scan. Sections 1 to 3 stand:
+> the one-soft faces were rerun with the repaired engine (d = 7, 9, 11) and are unchanged.
+
 Date: 2026-12-24, laptop session. Offline computation, **not Lean proofs**. Marks: [C] computed, [A] argued,
 [O] open.
 
@@ -50,25 +58,30 @@ These were open in `SETE-RESIDUAL.md`. With the on-shell mass part subtracted an
 | f3h C₂ | −1/4 · F2₁(d) · (C₂ face of F1[f2b]) |
 | f3b E, f3e E | −1/8 · F2₁(d) · (soft face of F1[f2a]), each |
 
+**Normalization.** F1 here is the raw trace value of these scripts, equal to **−8 times** the normalized form
+factor: the tree value of the trace is +8, and embedding a two-loop graph in the three-loop code adds a
+tadpole line with label 3, hence a factor (−1)³. With normalized F1 the constants are **2** and **1**.
+
 This is the d = 4 pattern. No face fails.
 
 ## 4. Margins [C]
 
 D-68 forests, undamped soft terms, real completions, new shape. Every term carries its own U and V powers at
-the exact d; terms cancel only when their leading U agrees. **Every completed scan has minimum margin 1.**
+the exact d; terms cancel only when their leading U agrees. Every completed scan reported minimum margin 1.
+**Rows marked † used the faulty engine and are withdrawn** (see the correction at the top).
 
 | family | vectors at random d | ray entries scanned | also scanned |
 |---|---|---|---|
 | f3h | 45 | up to 8 (largest found 4) | d = 4, second random d |
-| f3i | 382 | up to 3 | d = 4 (entries ≤ 2), second random d |
-| f3b | 1394 | up to 3 | d = 4 (≤ 2), second random d (≤ 2) |
-| f3g | 1071 | up to 3 | d = 4 (≤ 2), second random d (≤ 2) |
+| f3i † | 382 | up to 3 | d = 4 (entries ≤ 2), second random d |
+| f3b † | 1394 | up to 3 | d = 4 (≤ 2), second random d (≤ 2) |
+| f3g † | 1071 | up to 3 | d = 4 (≤ 2), second random d (≤ 2) |
 | f3c | 48 | up to 5, plus cone sampling (largest 4) | d = 4, second random d |
 | f3a | 117 | up to 5, plus cone sampling (largest 7) | d = 4 (≤ 2) |
 | f3d | 148 | up to 5, plus cone sampling (largest 7) | d = 4 (≤ 2) |
 | f3f | 125 | up to 5 | |
-| f3e | 571 | up to 2 | |
-| f3j | 326 | up to 3 | |
+| f3e † | 571 | up to 2 | |
+| f3j † | 326 | up to 3 | |
 
 - **Range of d.** At the scanned rays the margins stay positive for −1/3 < d − 4 < 2/3. For other rays, and
   uniformly in d, this is [A].
