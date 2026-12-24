@@ -271,6 +271,73 @@ theorem cDeg_gPhi {P : MvPolynomial (Fin 10) ℤ} {N : ℕ}
     (gTen_rel (R := fun k y => LeWt pCW k y) hS hC leWt_d') hm
   exact h1.trans (hP n hn)
 
+/-- The weight that counts the covariances inside the group `J` of loop momenta. -/
+@[expose] def pBW (J : Fin 3 → Bool) : Fin 10 → ℕ :=
+  gTen (fun _ => 0) (fun a b => if J a && J b then 1 else 0) 0
+
+private theorem hom_B (I : Fin 3 → Bool) (r s : Fin 3) :
+    LeWt (pBW I) (if I r && I s then 1 else 0) (gVarC r s) ∧
+      GeWt (pBW I) (if I r && I s then 1 else 0) (gVarC r s) := by
+  have := weight_X (pBW I)
+    ((![![3, 4, 5], ![4, 6, 7], ![5, 7, 8]] : Fin 3 → Fin 3 → Fin 10) r s)
+  revert this
+  fin_cases r <;> fin_cases s <;> first | exact id | (rw [Bool.and_comm]; exact id)
+
+/-- **Leading parts after a substitution** which respects the group of loop momenta. -/
+theorem component_gPhi {J I : Fin 3 → Bool} (h : ∀ a r, C' a r = 0 ∨ J a = I r)
+    (n : ℕ) (P : MvPolynomial (Fin 10) ℤ) :
+    weightedHomogeneousComponent (pBW I) n (gPhi C' P) =
+      gPhi C' (weightedHomogeneousComponent (pBW J) n P) := by
+  classical
+  have hS : ∀ a, LeWt (pBW I) 0 (gSv (C' a)) := fun a => leWt_sum fun r _ =>
+    leWt_scal (k := 0) (by have := leWt_X (w := pBW I) (![0, 1, 2] r)
+                           revert this; fin_cases r <;> exact id) (Or.inr le_rfl)
+  have hab : ∀ a b r s, C' a r * C' b s = 0 ∨
+      (if I r && I s then 1 else 0) = if J a && J b then 1 else 0 := fun a b r s => by
+    rcases h a r with h1 | h1
+    · left; rw [h1, zero_mul]
+    rcases h b s with h2 | h2
+    · left; rw [h2, mul_zero]
+    · right; rw [h1, h2]
+  have hC : ∀ a b, LeWt (pBW I) (if J a && J b then 1 else 0) (gCv (C' a) (C' b)) := fun a b =>
+    leWt_sum fun r _ => leWt_sum fun s _ => by
+      rw [← C_mul]; exact leWt_scal (hom_B I r s).1 ((hab a b r s).imp_right le_of_eq)
+  have hC' : ∀ a b, GeWt (pBW I) (if J a && J b then 1 else 0) (gCv (C' a) (C' b)) := fun a b =>
+    geWt_sum fun r _ => geWt_sum fun s _ => by
+      rw [← C_mul]; exact geWt_scal (hom_B I r s).2 ((hab a b r s).imp_right ge_of_eq)
+  have key : ∀ (Q : MvPolynomial (Fin 10) ℤ), ∀ m ∈ (gPhi C' Q).support,
+      (∃ q ∈ Q.support, Finsupp.weight (pBW I) m ≤ Finsupp.weight (pBW J) q) ∧
+        ∃ q ∈ Q.support, Finsupp.weight (pBW J) q ≤ Finsupp.weight (pBW I) m := fun Q m hm =>
+    ⟨aeval_support (w := pBW J) (w' := pBW I)
+      (gTen_rel (R := fun k y => LeWt (pBW I) k y) hS hC (leWt_X 9)) hm,
+      aeval_support_ge (w := pBW J) (w' := pBW I)
+      (gTen_rel (R := fun k y => GeWt (pBW I) k y) (fun _ => geWt_zero _ _) hC'
+        (geWt_zero _ _)) hm⟩
+  induction P using MvPolynomial.induction_on' with
+  | add p q hp hq => simp only [map_add, hp, hq]
+  | monomial u a =>
+    have hu : ∀ m ∈ (gPhi C' (monomial u a)).support,
+        Finsupp.weight (pBW I) m = Finsupp.weight (pBW J) u := fun m hm => by
+      obtain ⟨⟨q, hq, h1⟩, q', hq', h2⟩ := key _ m hm
+      rw [Finset.mem_singleton.1 (support_monomial_subset hq)] at h1
+      rw [Finset.mem_singleton.1 (support_monomial_subset hq')] at h2
+      omega
+    have e1 : weightedHomogeneousComponent (pBW J) n (monomial u a) =
+        if Finsupp.weight (pBW J) u = n then monomial u a else 0 := by
+      ext m
+      rw [coeff_weightedHomogeneousComponent,
+        apply_ite (fun q : MvPolynomial (Fin 10) ℤ => q.coeff m), coeff_monomial]
+      by_cases hm : u = m
+      · simp [← hm]
+      · simp [hm]
+    rw [e1]
+    ext m
+    rw [coeff_weightedHomogeneousComponent, apply_ite (gPhi C'), map_zero,
+      apply_ite (fun q : MvPolynomial (Fin 10) ℤ => q.coeff m)]
+    by_cases hm : m ∈ (gPhi C' (monomial u a)).support
+    · rw [hu m hm]; simp
+    · rw [notMem_support_iff.1 hm]; simp
+
 end Transfer
 
 /-- An upper fact in the momenta `f.A * C'`. -/
