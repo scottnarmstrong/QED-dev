@@ -53,25 +53,26 @@ noncomputable def find (p : ℕ) (C : Consts) (K : Sum → Bool) : Bool :=
   List.rec (motive := fun _ => Bool) false
     (fun c _ ih => cond (Nat.beq c.1 p) (K c.2) ih) C
 
-/-- Insert `x` times a sum of products of atoms, in front of the words `q`. -/
-noncomputable def addSum (C : Consts) (x q : ℕ) (m : Sum) : Tree → (Tree → Bool) → Bool :=
+/-- Insert `x - y` times a sum of products of atoms, in front of the words `q`. -/
+noncomputable def addSum (C : Consts) (x y q : ℕ) (m : Sum) : Tree → (Tree → Bool) → Bool :=
   MwordPacked.Sum.rec (motive := fun _ => Tree → (Tree → Bool) → Bool) (fun t K => K t)
-    (fun p a b _ ih t K => find p C fun V => mwpForce (Nat.mul x a) fun a' =>
-      mwpForce (Nat.mul x b) fun b' => addVec q a' b' V t fun t => ih t K) m
+    (fun p a b _ ih t K => find p C fun V =>
+      mwpForce (Nat.add (Nat.mul x a) (Nat.mul y b)) fun a' =>
+      mwpForce (Nat.add (Nat.mul x b) (Nat.mul y a)) fun b' => addVec q a' b' V t fun t => ih t K) m
 
-/-- Insert `x` times a target in the second word; `v` is the first word, `w` the second word so
+/-- Insert `x - y` times a target in the second word; `v` is the first word, `w` the second word so
 far, `d` the place value of its next letter. -/
-noncomputable def addTarget (C : Consts) (x v : ℕ) (F : Target) :
+noncomputable def addTarget (C : Consts) (x y v : ℕ) (F : Target) :
     ℕ → ℕ → Tree → (Tree → Bool) → Bool :=
   Target.rec (motive := fun _ => ℕ → ℕ → Tree → (Tree → Bool) → Bool) (fun _ _ t K => K t)
     (fun k m _ _ is ix w d t K => cond (Nat.blt 0 k) (cond (Nat.blt k 64)
       (mwpForce (Nat.add w (Nat.mul d k)) fun w' => mwpForce (Nat.mul d 64) fun d' =>
         mwpForce (Nat.add v (Nat.mul 16777216 w')) fun q =>
-        addSum C x q m t fun t => is w' d' t fun t => ix w d t K) false) false) F
+        addSum C x y q m t fun t => is w' d' t fun t => ix w d t K) false) false) F
 
-/-- Insert `x` times the results of the second step; `v` is the first word so far, `d` the place
+/-- Insert `x - y` times the results of the second step; `v` is the first word so far, `d` the place
 value of its next letter. -/
-noncomputable def addNodes (C : Consts) (x : ℕ) (F : Target) :
+noncomputable def addNodes (C : Consts) (x y : ℕ) (F : Target) :
     Nodes → ℕ → ℕ → Tree → (Tree → Bool) → Bool :=
   Target.rec (motive := fun _ => Nodes → ℕ → ℕ → Tree → (Tree → Bool) → Bool)
     (fun _ _ _ t K => K t)
@@ -80,13 +81,13 @@ noncomputable def addNodes (C : Consts) (x : ℕ) (F : Target) :
       (fun m' F' f' n' _ _ v d t K => cond (Nat.blt 0 k) (cond (Nat.blt k 64)
         (mwpForce (Nat.add v (Nat.mul d k)) fun v' => mwpForce (Nat.mul d 64) fun d' =>
           cond (Nat.blt v' 16777216)
-            (addSum C x v' m' t fun t => addTarget C x v' F' 0 1 t fun t =>
+            (addSum C x y v' m' t fun t => addTarget C x y v' F' 0 1 t fun t =>
               is f' v' d' t fun t => ix n' v d t K) false) false) false) N) F
 
-/-- Insert `x` times the value of one identity. -/
-noncomputable def addUnit (C : Consts) (x : ℕ) (n₀ : Sum) (N₀ F : Target) (N : Nodes) (t : Tree)
+/-- Insert `x - y` times the value of one identity. -/
+noncomputable def addUnit (C : Consts) (x y : ℕ) (n₀ : Sum) (N₀ F : Target) (N : Nodes) (t : Tree)
     (K : Tree → Bool) : Bool :=
-  addSum C x 0 n₀ t fun t => addTarget C x 0 N₀ 0 1 t fun t => addNodes C x F N 0 1 t K
+  addSum C x y 0 n₀ t fun t => addTarget C x y 0 N₀ 0 1 t fun t => addNodes C x y F N 0 1 t K
 
 /-- A word in base `64` in the numbering `ρ`. -/
 noncomputable def packWord (ρ : ℕ → ℕ) (w : List ℕ) : ℕ :=
@@ -216,30 +217,32 @@ theorem find_eval (hC : C.Ok A D) {p : ℕ} {K : Sum → Bool} (h : find p C K =
       rw [h1] at h
       exact ih (fun c hc => hC c (List.mem_cons_of_mem _ hc)) h
 
-theorem addSum_eval (hC : C.Ok A D) (x q : ℕ) (m : Sum) (t : Tree) (K : Tree → Bool)
-    (h : addSum C x q m t K = true) : ∃ t', K t' = true ∧ t'.eval (val Y Z) =
-      t.eval (val Y Z) + x * D * (m.eval (digitProd A) * words Y Z q) := by
+theorem addSum_eval (hC : C.Ok A D) (x y q : ℕ) (m : Sum) (t : Tree) (K : Tree → Bool)
+    (h : addSum C x y q m t K = true) : ∃ t', K t' = true ∧ t'.eval (val Y Z) =
+      t.eval (val Y Z) + ((x : ℝ) - y) * D * (m.eval (digitProd A) * words Y Z q) := by
   induction m generalizing t with
   | nil => exact ⟨t, h, by simp [Sum.eval]⟩
   | cons p a b m ih =>
-    have h : find p C (fun V => mwpForce (Nat.mul x a) fun a' =>
-        mwpForce (Nat.mul x b) fun b' => addVec q a' b' V t fun t => addSum C x q m t K) = true := h
+    have h : find p C (fun V =>
+        mwpForce (Nat.add (Nat.mul x a) (Nat.mul y b)) fun a' =>
+        mwpForce (Nat.add (Nat.mul x b) (Nat.mul y a)) fun b' =>
+        addVec q a' b' V t fun t => addSum C x y q m t K) = true := h
     obtain ⟨V, h1, e1⟩ := find_eval hC h
     simp only [mwpForce_eq] at h1
     obtain ⟨t1, h2, e2⟩ := addVec_eval (Y := Y) (Z := Z) _ _ _ _ _ _ h1
     obtain ⟨t2, h3, e3⟩ := ih _ h2
     refine ⟨t2, h3, ?_⟩
     rw [e3, e2, e1, Sum.eval]
-    simp only [natMul_eq]
+    simp only [natMul_eq, natAdd_eq]
     push_cast
     ring
 
-theorem addTarget_eval (hC : C.Ok A D) (x : ℕ) {u : List ℕ} (hu : Fits u)
+theorem addTarget_eval (hC : C.Ok A D) (x y : ℕ) {u : List ℕ} (hu : Fits u)
     (hv : Nat.ofDigits 64 u < 16777216) (F : Target) (w : List ℕ) (hw : Fits w) (t : Tree)
     (K : Tree → Bool)
-    (h : addTarget C x (Nat.ofDigits 64 u) F (Nat.ofDigits 64 w) (64 ^ w.length) t K = true) :
+    (h : addTarget C x y (Nat.ofDigits 64 u) F (Nat.ofDigits 64 w) (64 ^ w.length) t K = true) :
     ∃ t', K t' = true ∧ t'.eval (val Y Z) =
-      t.eval (val Y Z) + x * D * (F.value A (fun v => Z (w ++ v)) * Y u) := by
+      t.eval (val Y Z) + ((x : ℝ) - y) * D * (F.value A (fun v => Z (w ++ v)) * Y u) := by
   induction F generalizing w t K with
   | nil => exact ⟨t, h, by simp [Target.value]⟩
   | node k m s n is ix =>
@@ -252,7 +255,7 @@ theorem addTarget_eval (hC : C.Ok A D) (x : ℕ) {u : List ℕ} (hu : Fits u)
     have e' : Nat.mul (64 ^ w.length) 64 = 64 ^ (w ++ [k]).length := by
       rw [List.length_append, List.length_singleton, pow_succ]; rfl
     rw [e, e'] at h
-    obtain ⟨t1, h2, e2⟩ := addSum_eval (Y := Y) (Z := Z) hC _ _ _ _ _ h
+    obtain ⟨t1, h2, e2⟩ := addSum_eval (Y := Y) (Z := Z) hC _ _ _ _ _ _ h
     obtain ⟨t2, h3, e3⟩ := is _ hk _ _ h2
     obtain ⟨t3, h4, e4⟩ := ix _ hw _ _ h3
     refine ⟨t3, h4, ?_⟩
@@ -260,11 +263,11 @@ theorem addTarget_eval (hC : C.Ok A D) (x : ℕ) {u : List ℕ} (hu : Fits u)
     simp only [List.append_assoc, List.singleton_append]
     ring
 
-theorem addNodes_eval (hC : C.Ok A D) (x : ℕ) (hZ : Z [] = 1) (F : Target) (N : Nodes)
+theorem addNodes_eval (hC : C.Ok A D) (x y : ℕ) (hZ : Z [] = 1) (F : Target) (N : Nodes)
     (u : List ℕ) (hu : Fits u) (t : Tree) (K : Tree → Bool)
-    (h : addNodes C x F N (Nat.ofDigits 64 u) (64 ^ u.length) t K = true) :
+    (h : addNodes C x y F N (Nat.ofDigits 64 u) (64 ^ u.length) t K = true) :
     ∃ t', K t' = true ∧ t'.eval (val Y Z) =
-      t.eval (val Y Z) + x * D * Nodes.value A Z F N (fun v => Y (u ++ v)) := by
+      t.eval (val Y Z) + ((x : ℝ) - y) * D * Nodes.value A Z F N (fun v => Y (u ++ v)) := by
   induction F generalizing N u t K with
   | nil => exact ⟨t, h, by simp [Nodes.value]⟩
   | node k m f n is ix =>
@@ -282,8 +285,8 @@ theorem addNodes_eval (hC : C.Ok A D) (x : ℕ) (hZ : Z [] = 1) (F : Target) (N 
       rw [e, e'] at h
       obtain ⟨hv, h⟩ := of_cond h
       have hv := lt_of_blt hv
-      obtain ⟨t1, h2, e2⟩ := addSum_eval (Y := Y) (Z := Z) hC _ _ _ _ _ h
-      obtain ⟨t2, h3, e3⟩ := addTarget_eval (Y := Y) (Z := Z) hC x hk hv F' [] (by simp [Fits])
+      obtain ⟨t1, h2, e2⟩ := addSum_eval (Y := Y) (Z := Z) hC _ _ _ _ _ _ h
+      obtain ⟨t2, h3, e3⟩ := addTarget_eval (Y := Y) (Z := Z) hC x y hk hv F' [] (by simp [Fits])
         _ _ h2
       obtain ⟨t3, h4, e4⟩ := is _ _ hk _ _ h3
       obtain ⟨t4, h5, e5⟩ := ix _ _ hu _ _ h4
@@ -300,14 +303,23 @@ noncomputable def unitVal (A : ℕ → ℝ) (Y Z : List ℕ → ℝ) (n₀ : Sum
     (N : Nodes) : ℝ :=
   n₀.eval (digitProd A) + N₀.value A Z + Nodes.value A Z F N Y
 
-theorem addUnit_eval (hC : C.Ok A D) (x : ℕ) (hY : Y [] = 1) (hZ : Z [] = 1) {n₀ : Sum}
+/-- The value of an identity after the first step is `unitVal`, from the two checks of the second
+step. -/
+theorem unitVal_eq {R : ℕ → ℝ} {W : Table} {fuel : ℕ} {m n₀ : Sum} {N₀ F : Target} {N : Nodes}
+    (hZ : Z [] = 1) (h : ∀ {E m : Sum} {F : Target}, check W fuel E m F = true →
+      E.eval (keyVal Z R) = m.eval (digitProd A) + F.value A Z)
+    (h₀ : check W fuel m.shift n₀ N₀ = true) (hN : Nodes.Ok R A Z F N) :
+    m.eval (digitProd R) + F.value R Y = unitVal A Y Z n₀ N₀ F N := by
+  rw [← Sum.eval_shift hZ m, h h₀, hN.value, unitVal]
+
+theorem addUnit_eval (hC : C.Ok A D) (x y : ℕ) (hY : Y [] = 1) (hZ : Z [] = 1) {n₀ : Sum}
     {N₀ F : Target} {N : Nodes} (t : Tree) (K : Tree → Bool)
-    (h : addUnit C x n₀ N₀ F N t K = true) : ∃ t', K t' = true ∧ t'.eval (val Y Z) =
-      t.eval (val Y Z) + x * D * unitVal A Y Z n₀ N₀ F N := by
+    (h : addUnit C x y n₀ N₀ F N t K = true) : ∃ t', K t' = true ∧ t'.eval (val Y Z) =
+      t.eval (val Y Z) + ((x : ℝ) - y) * D * unitVal A Y Z n₀ N₀ F N := by
   have h0 : Fits [] := by simp [Fits]
-  obtain ⟨t1, h1, e1⟩ := addSum_eval (Y := Y) (Z := Z) hC _ _ _ _ _ h
-  obtain ⟨t2, h2, e2⟩ := addTarget_eval (Y := Y) (Z := Z) hC x h0 (by simp) N₀ [] h0 _ _ h1
-  obtain ⟨t3, h3, e3⟩ := addNodes_eval (Y := Y) hC x hZ F N [] h0 _ _ h2
+  obtain ⟨t1, h1, e1⟩ := addSum_eval (Y := Y) (Z := Z) hC _ _ _ _ _ _ h
+  obtain ⟨t2, h2, e2⟩ := addTarget_eval (Y := Y) (Z := Z) hC x y h0 (by simp) N₀ [] h0 _ _ h1
+  obtain ⟨t3, h3, e3⟩ := addNodes_eval (Y := Y) hC x y hZ F N [] h0 _ _ h2
   refine ⟨t3, h3, ?_⟩
   have e4 : words Y Z 0 = 1 := by simp [words, unpack, hY, hZ]
   rw [e3, e2, e1, e4, unitVal, hY]
@@ -483,6 +495,20 @@ theorem constsOk_eval {V : ℕ → Option HplCertK} (h1 : A 0 = 1)
     rw [prodK_eval h1 hV _ _ h3]
     push_cast at h4
     linear_combination h4
+
+/-! ### Words with other names of the letters -/
+
+/-- The words in the letters `ρ` of a family of kernels are the words in the real letters `S`. -/
+theorem words_of_kernels {K : ℕ → ℝ → ℝ} {ρ : ℕ → ℕ} {S : ℕ → ℝ}
+    (h0 : ∀ a, (ρ a).pred = 0 ↔ S a = 0) (hK : ∀ a t, K (ρ a).pred t = (t + S a)⁻¹) (x : ℝ)
+    (w : List ℕ) : mwordK K 0 ((w.map ρ).map Nat.pred) x = mword (w.map S) x := by
+  have e (a : ℕ) : (K (ρ a).pred 0)⁻¹ = S a := by rw [hK, zero_add, inv_inv]
+  rw [mwordK_eq_mword (c := fun i => (K i 0)⁻¹)]
+  · simp only [List.map_map, Function.comp_def, e]
+  · simp only [List.forall_mem_map, e]
+    exact fun a _ => h0 a
+  · simp only [List.forall_mem_map, e]
+    exact fun a _ t => hK a t
 
 end QED.ThreeLoopE.WB2Conv
 
