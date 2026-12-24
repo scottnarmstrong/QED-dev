@@ -173,9 +173,9 @@
   {
    "set": "e",
    "item": "analytic layer: data, bridges and sharp densities of all ten families, and the bounds of f3a, f3c, f3d, f3f, f3j are proved; left: the bounds of f3b (f3e), f3g, f3h, f3i, and the link of the family integrals to the masters (first step proved)",
-   "spent": 30,
+   "spent": 31,
    "lo": 8,
-   "hi": 27
+   "hi": 26
   },
   {
    "set": "e",
@@ -194,9 +194,9 @@
   {
    "set": "asm",
    "item": "model link for set (e) and the total: the diagram limits of all ten families are proved, and (H6) follows from (HD6) and (HE6); left: the scheme comparison (reviewed on paper, first Lean test running) and the seal audit",
-   "spent": 36,
-   "lo": 9,
-   "hi": 22
+   "spent": 37,
+   "lo": 8,
+   "hi": 21
   },
   {
    "set": "asm",
