@@ -35,21 +35,21 @@ namespace QED.ThreeLoopE
 
 /-! ### The checks -/
 
-private theorem ibp0 : jetIbpOk f3h (f3hU9 ++ f3hΦ9) 0 = true := by decide +kernel
+private theorem ibp0 : jetIbpOk f3h 4 (f3hU9 ++ f3hΦ9) 0 = true := by decide +kernel
 
-private theorem ibp1 : jetIbpOk f3h (f3hU9 ++ f3hΦ9) 1 = true := by decide +kernel
+private theorem ibp1 : jetIbpOk f3h 4 (f3hU9 ++ f3hΦ9) 1 = true := by decide +kernel
 
-private theorem ibp2 : jetIbpOk f3h (f3hU9 ++ f3hΦ9) 2 = true := by decide +kernel
+private theorem ibp2 : jetIbpOk f3h 4 (f3hU9 ++ f3hΦ9) 2 = true := by decide +kernel
 
-private theorem ibp : ∀ i < f3h.nLoop, jetIbpOk f3h (f3hU9 ++ f3hΦ9) i = true := fun i hi =>
+private theorem ibp : ∀ i < f3h.nLoop, jetIbpOk f3h 4 (f3hU9 ++ f3hΦ9) i = true := fun i hi =>
   match i, hi with
   | 0, _ => ibp0
   | 1, _ => ibp1
   | 2, _ => ibp2
   | _ + 3, h => absurd h (by change ¬ _ < 3; omega)
 
-private theorem zero_ok : jetZeroOk f3h f3hSplit9.jet.g f3hFacetG = true := by
-  change jetZeroOk f3h f3hSplit9.g f3hFacetG = true
+private theorem zero_ok : jetZeroOk f3h 4 f3hSplit9.jet.g f3hFacetG = true := by
+  change jetZeroOk f3h 4 f3hSplit9.g f3hFacetG = true
   decide +kernel
 
 private theorem seeds_off :
