@@ -5,7 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ThreeLoopE.SetEF3jACert
+public import QED.ThreeLoopE.SetEF3jARow
 public import QED.ThreeLoopE.SetEMassBlock
 import QED.ThreeLoopE.SetEF3jPCLetter
 import Mathlib.Tactic.FieldSimp
@@ -248,38 +248,45 @@ theorem jsTerm_A (ha₀ : 0 < a₀) (ha : 0 < a) (hb : 0 < b) {y : Fin 3 → ℝ
 
 /-! ### The integral -/
 
-/-- The value from a certificate whose constant is a polynomial in `d / 2`. -/
-theorem val_cert {T : Table} {C : LetterCert} {D V n : CPoly} (hD : C.data = D)
-    (hV : C.value = V) (hn : C.kNum = n) (hk : C.kDen = [([], 1)]) (h : C.check T = true)
-    (S : Block T) {x₀ : Fin T.n → ℝ} (hx : x₀ ∈ orth (Fin T.n)) :
-    S.val D = n.eval (S.pt x₀) * S.val V := by
-  subst hD hV hn
-  have h1 := (LetterCert.sound T C S h x₀ hx (by
-    rw [hk, eval_const]; exact Int.cast_ne_zero.2 one_ne_zero)).2
-  simpa only [hk, eval_const, Int.cast_one, div_one] using h1
+/-- The value of `rel l` through the labels of `l`. -/
+theorem eval_rel (u v x y : ℝ) (l : LinComb) : LinComb.eval (lv u v x y) d (rel l) =
+    LinComb.eval (fun t => LinComb.eval (lv u v x y) d (rel [(t, [1])])) d l := by
+  induction l with
+  | nil => rfl
+  | cons t l ih =>
+    rw [LinComb.eval_cons, ← ih]
+    obtain ⟨t, c⟩ := t
+    simp only [rel, List.map_cons, List.map_nil, LinComb.eval_cons, LinComb.eval_nil]
+    split <;> simp
+
+/-- The division `phH_ok` for the values over the block. -/
+theorem bl_phH (ha : 0 < a) {x : Fin 2 → ℝ} (hx : x ∈ orth (Fin 2)) :
+    (d + 2) * bl ph0 d a₀ a x + 4 * bl ph1 d a₀ a x =
+      (d + 2) * (d - 2) ^ 2 * bl phH d a₀ a x := by
+  simp only [bl, eval_dat ha hx]
+  rw [eval_rel _ _ _ _ ph0, eval_rel _ _ _ _ ph1, eval_rel _ _ _ _ phH]
+  set J := fun t => LinComb.eval (lv (uF a (x 1)) (vF a₀ a (x 0) (x 1)) (xF a (x 1))
+    (yF a₀ a (x 0) (x 1))) d (rel [(t, [1])])
+  have h := congrArg (LinComb.eval J d) phH_ok
+  rw [LinComb.eval_add, LinComb.eval_add, LinComb.eval_smul, LinComb.eval_smul,
+    LinComb.eval_smul, LinComb.eval_nil] at h
+  simp only [Poly.eval_cons, Poly.eval_nil] at h
+  push_cast at h
+  linear_combination (x 0 ^ 2 * x 1 ^ 2 * wt d a₀ a x) * h
 
 /-- The photon-damped row after the integration over the line `5`. -/
 theorem val_ph (hd : 0 < d) (ha₀ : 0 < a₀) (ha : 0 < a) :
     (d + 2) * (∫ x in orth (Fin 2), bl ph0 d a₀ a x) + 4 * ∫ x in orth (Fin 2), bl ph1 d a₀ a x =
       8 * (d + 2) * (d - 2) ^ 2 * (block hd.le ha₀ ha).val valueP := by
   set S := block hd.le ha₀ ha
-  have hx₀ : (fun _ => 1 : Fin 2 → ℝ) ∈ orth (Fin 2) := mem_orth.2 fun _ => one_pos
-  have h1 := val_cert (D := add (mul [([], 2), ([1], 2)] (dat ph0)) (smul 4 (dat ph1)))
-    (V := valueP) (n := smul 2 cH) (by rw [cert]) (by rw [cert]) (by rw [cert])
-    (by rw [cert]) cert_check S hx₀
-  have e2 : (smul 2 cH).eval (S.pt fun _ => 1) = 8 * (d + 2) * (d - 2) ^ 2 := by
-    change (smul 2 cH).eval (fun j => at' d a₀ a j fun _ => 1) = _
-    simp [cH, CPoly.eval_smul, Mono.eval, at']; ring
-  refine Eq.trans ?_ (h1.trans (congrArg (· * S.val valueP) e2))
+  have h1 : ∫ x in orth (Fin 2), bl phH d a₀ a x = (8 : ℤ) * S.val valueP :=
+    (val_of_check (C := cert) (D := dat phH) (V := valueP) (k := 8) (by rw [cert]) (by rw [cert])
+      cert_check (by rw [cert]) (by rw [cert]) S).2
   have i0 : IntegrableOn (bl ph0 d a₀ a) (orth (Fin 2)) := S.integrable (dat ph0)
   have i1 : IntegrableOn (bl ph1 d a₀ a) (orth (Fin 2)) := S.integrable (dat ph1)
   rw [← integral_const_mul, ← integral_const_mul,
-    ← integral_add (i0.const_mul _) (i1.const_mul _)]
-  refine integral_congr_ae (.of_forall fun (x : Fin 2 → ℝ) => ?_)
-  change _ = (add (mul [([], 2), ([1], 2)] (dat ph0)) (smul 4 (dat ph1))).eval
-    (fun j => at' d a₀ a j x) * wt d a₀ a x
-  rw [CPoly.eval_add, CPoly.eval_mul, CPoly.eval_smul]
-  simp only [bl, eval_cons, eval_nil, Mono.eval, at']
+    ← integral_add (i0.const_mul _) (i1.const_mul _),
+    setIntegral_congr_fun measurableSet_orth fun x hx => bl_phH ha hx, integral_const_mul, h1]
   push_cast
   ring
 
