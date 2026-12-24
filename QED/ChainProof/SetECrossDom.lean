@@ -192,7 +192,8 @@ theorem measurable_bareRho (d : ℂ) (f : Fin 10) : Measurable (bareRho d f) := 
   fin_cases f
   exacts [measurable_eInt (q := 5) (measurable_aTerm .one d), b,
     measurable_eInt (q := 5) (measurable_cBare d), e, b, e,
-    (measurable_eInt (q := 4) hg).const_mul (1 / 2), (measurable_eInt (q := 3) hh).const_mul (1 / 6),
+    (measurable_eInt (q := 4) hg).const_mul (1 / 2),
+    (measurable_eInt (q := 3) hh).const_mul (1 / 6),
     (measurable_eInt (q := 4) hi).const_mul (1 / 2),
     (measurable_eInt (q := 3) (measurable_jBare d)).const_mul (1 / 4)]
 
