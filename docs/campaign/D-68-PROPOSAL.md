@@ -21,7 +21,8 @@ until Scott rules and the ruling is recorded in `DECISIONS.md`. Evidence: `SETE-
    needs the two-order soft terms of section 8.
 4. **Close by the sum.** A family exports its domination and its face terms. Only the ten-family sum with
    the counterterm diagrams has a finite residual, on the dimensional-regularization side too.
-5. **New packets.** Add the two-loop constants of `SETE-RESIDUAL.md` section 5, and d-dependent scaleless
+5. **New packets.** Add the scheme comparison, preferably in the form of `SETE-RESIDUAL.md` section 9c
+   (heavy-photon insertions, instead of two-loop constants block by block), and d-dependent scaleless
    completions for the nine families other than f3j.
 6. **Pilot.** Release f3j for its domination theorem only, with the undamped terms. Its measured cost
    decides whether f3c follows as a second pilot. No other family starts before that.
@@ -29,13 +30,15 @@ until Scott rules and the ruling is recorded in `DECISIONS.md`. Evidence: `SETE-
 ## What could still go wrong
 
 - No majorant has been built for any family; margins are ray checks, not integrability proofs.
-- The full three-loop sum closes except for two-loop constants not yet computed in either scheme
-  (`SETE-RESIDUAL.md` section 9b.2). They affect the closing value, not any family's domination.
+- The scheme difference of the full three-loop sum is zero by a standard large-Λ argument
+  (`SETE-RESIDUAL.md` section 9c), not by a proof. Its key identity, V = W for heavy-photon insertions
+  at one and two loops, was checked numerically at three values of d. This affects the closing value,
+  not any family's domination.
 - The f3h C₂ and f3b E coefficients are computed at d = 4 only.
 - Undamped margins away from d = 4 are checked for f3j only (with the on-shell mass of item 3: margin 1
   at d = 4 and at two random d).
 
 ## Alternative
 
-Hold f3j until the full three-loop sum is computed offline. This is safer, but delays the cost
+Hold f3j until the argument of section 9c has a written proof. This is safer, but delays the cost
 measurement on which the plan for the other nine families depends.

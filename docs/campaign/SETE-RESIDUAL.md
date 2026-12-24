@@ -20,9 +20,14 @@ no known obstruction is left. This is not yet a proof: the items marked [A] and 
 - **f3h [C].** Closed-form undamped terms, margin 1 at d = 4. No damped term is kept anywhere.
 - **Ten-family bookkeeping (section 9b.2).** All 111 forest terms are listed and typed; the face counts
   equal the counterterm insertion counts. Every one-loop finite constant is scheme independent [C].
-- **Open [O], precisely:** (i) the scheme difference of the two-loop finite constants t₂, μ₂ (and the
-  two-loop contact row), which multiply only F2_1 and F2_1′; (ii) the one-soft faces f3h C₂, f3b E,
-  f3e E and the matching F₁ faces at d ≠ 4. All majorants remain to be built.
+- **Two-loop scheme constants (section 9c).** `Δt₂·F2_1 + Δμ₂·F2_1′ + Δcontact₂ = 0`, with no
+  numerical error, but by an argument [A] resting on one exact computation [C]. For large Λ the model
+  equals DR with photon mass λ plus local heavy-photon insertions V, W, Q. Those insertions satisfy
+  V = W at one and two loops (60 digits, three values of d) [C], so on-shell renormalization absorbs
+  them. Δt₂, Δμ₂ and Δcontact₂ were **not** computed separately.
+- **Open [O], precisely:** (i) a proof of the large-Λ expansion used in 9c, which is standard but
+  argued here; (ii) the one-soft faces f3h C₂, f3b E, f3e E and the matching F₁ faces at d ≠ 4, which
+  this packet did not reach. All majorants remain to be built.
 - **The bare projected sum does not give `a1SixSetE` in DR.** Mass counterterms and the Ward
   (charge) terms are needed there too, and they are the same polynomial as in the model.
 - D-67's phrase "a commutative-ring identity valid in both schemes" is justified only with the
@@ -414,11 +419,75 @@ F2_1 and F2_1′, so a₃ in the two schemes can differ at most by one number of
 - d = 4 only [C]: the other UV face factorizations; f3h C₂, f3b E (f3e E by mirror); margins of f3b,
   f3g, f3h, f3i.
 - argued [A]: the forest grouping (Bogoliubov); one f2a one-soft face −4·F1_1.
-- open [O]: two-loop constants in both schemes; one-soft faces f3h C₂, f3b E, f3e E and F₁'s
-  one-soft faces at d ≠ 4.
+- open [O]: one-soft faces f3h C₂, f3b E, f3e E and F₁'s one-soft faces at d ≠ 4. The two-loop
+  constants are replaced by section 9c.
+
+## 9c. Two-loop scheme constants via heavy-photon insertions
+
+**Why not block by block.** The 12 + 2 two-loop K constants are needed in both schemes, each to a
+finite part under poles up to 1/ε². Their differences enter t₂ and μ₂ next to the one-loop constants
+(`cas.py`). That would be about 30 two-loop projective integrals with large cancellations, so it was
+not attempted. The formulation below computes the scheme difference by itself.
+
+**Formulation [A].** Write the model photon as `1/(k²+λ²) − 1/(k²+Λ²)`. Then expand a model
+integral for Λ ≫ m, λ by regions. This is the standard large-mass expansion; it is argued here, not
+proven.
+- **All loop momenta soft.** The Pauli–Villars term is a power series in 1/Λ², so this region is the
+  DR integral with photon mass λ at leading power.
+- **Some loops heavy.** The heavy loops form 1PI subgraphs of the electron line. Expanded in m and in
+  their external momenta at leading power, a self-energy subgraph gives `W·k̸ + Q·m`, and a vertex
+  subgraph gives `V·γ^μ`.
+- **Massless photon pairs.** A term with two massless photons in the doubly heavy region is scaleless.
+  The pairs (PV, PV), (PV, 0) and (0, PV) carry the signs +, −, −.
+- **Result.** In the model, each n-loop subgraph acts as the DR one with an extra local counterterm
+  `(δ₁, δ₂, δ_m) += (V_n, W_n, Q_n)`, for n = 1, 2. Three-loop insertions multiply F2_0 = 0, or enter
+  1 + F̂1 only at e⁸.
+- **Why it is absorbed.** If `V_n = W_n`, every graph of order e^{2n} carries 2n internal vertices
+  and 2n internal propagators. The extra counterterm then multiplies the whole vertex function by one
+  factor `Z_h = 1 + W₁ + W₂`, and the mass shifts by `(1+Q)/Z_h`. `a = F̂2/(1+F̂1)` is blind to
+  `Z_h`, which is ring4's statement that u drops out. The on-shell condition fixes the mass in each
+  scheme.
+- **Conclusion.** Hence `a₃(model; λ, Λ) = a₃(DR with photon mass λ) + O(1/Λ)`, identically.
+- **Link to route K.** The subtracted integrals are common, and `s′ = s`, `S₂′ = S₂` hold in each
+  scheme. By section 9b.2 the difference is therefore exactly `Δt₂·F2_1 + Δμ₂·F2_1′ + Δcontact₂`, so
+  that combination is 0.
+- **IR step [A].** This compares the model with DR at photon mass λ. The UV block constants are
+  continuous as λ → 0, so the same holds against DR with a massless photon.
+
+**Computed [C]** (`heavy.py`, `heavy2.py`). Dirac traces are done symbolically in d. The vacuum
+integrals are exact Γ-function formulas: one-loop tadpole, two-loop with one or two massive lines.
+Everything is evaluated at d = 3.7183, 4.3141 + 0.2i and 5.137 with 60 digits.
+- `V₁ − W₁ = 0` to 10⁻⁶⁰.
+- `V₂ − W₂ = 0` to 10⁻⁵⁸. This holds separately for each photon assignment (PV, PV), (PV, 0) and
+  (0, PV), and separately for the rainbow and the crossed topology (V summed over insertion points).
+- V is the zero-momentum vertex insertion; W is ∂/∂p, including the photon line of the crossed
+  graph. Their equality after integration is therefore a real Ward-identity check of the code.
+
+**Validation [C]** (`heavy_m2.py`). The model on-shell mass is computed as
+`m_n(model) = m_n(DR) + heavy insertions`, with `L = ln Λ²`.
+- **One loop.** The result is `3L + 3/2`, the textbook Pauli–Villars mass shift. It also agrees with
+  section 9b.2 (model finite part 3/2).
+- **Two loops.** The input is the DR value m₂ = −9/(2ε²) − 45/(4ε) − 15.8310029 from the certificates
+  (closed form 199/8 − 5π² + 8π² ln 2 − 12ζ₃). The poles cancel against the heavy two-loop pieces as
+  ε → 0: the result is stable to 10⁻⁵ at ε = 10⁻⁶ and extrapolates in ε.
+- **Model value.** In the certificate's sign convention, m₂(model) = −(9/2)L² − 3L + 11.7794587. The
+  cubic check is 10⁻²⁴. The L² coefficient 9/2 = 3²/2 is the one fixed by the one-loop logarithm. No
+  outside value of the constant 11.77946 was found to compare with.
+- `a1SixSetE` was not used anywhere.
+
+**What this does not give.** It does not give the separate numbers Δt₂, Δμ₂, Δcontact₂, which
+depend on how K splits blocks. It gives only their combination in a₃.
+
+**For the formal proof.** The smallest reformulation that avoids two-loop K constants is to prove
+the model-side statement above instead. Model bare quantities equal DR(λ) bare quantities with
+counterterm-shaped insertions V = W, Q. This needs the ten closed-form heavy constants (V, W, Q at one
+and two loops, and the three photon assignments) and a large-Λ bound for the soft region. It replaces
+scheme constants block by block.
 
 ## 10. Limits
 
+- Section 9c: the large-Λ expansion is argued, not proven. V = W was checked numerically at three
+  values of d, not symbolically. The IR step from DR(λ) to DR with a massless photon is argued.
 - Not tested: f3h C₂ and f3b E in DR at d ≠ 4; f3e margins (mirror of f3b [A]); f3b, f3g, f3h, f3i
   margins with undamped terms at d ≠ 4.
 - f3a, f3c, f3d, f3f have no soft term and no one-loop self-energy block, so nothing changes for them
@@ -443,6 +512,10 @@ Third orchestrator check, same day: the one-loop scheme differences of section 9
 and the graph row (1/2) agree with the textbook on-shell mass shift and Z₂ in the two schemes, computed
 separately. `book.py` and `ring4.py` were rerun and reproduce.
 
+Fourth orchestrator check, same day: V₁ = W₁ was rederived by hand in dimension d, and the closed form of
+m₂ was re-evaluated. `heavy2.py` and `heavy_m2.py` were rerun and reproduce. The large-Λ expansion and the
+infrared step of section 9c remain arguments, not checked results.
+
 ## 11. Reproduction
 
 A copy of the scripts is in the untracked folder `.scratch/set_e_residual/` of the laptop checkout.
@@ -464,5 +537,6 @@ Scripts in `/private/tmp/claude-501/s/967245993285/scratchpad/residual/` (tempor
 | `gend2.py`, `f1d.py`, `softCi2.py`, `gq.py` | D faces, F₁ two-soft function and f3i C at random or symbolic d; f3g Q |
 | `nsmd.py` (`DIMD`, on-shell at d), `lin.py`, `osd.py` | section 9b.1 |
 | `book.py`, `cas.py`, `sch1.py`, `sch2.py` | section 9b.2 |
+| `heavy.py`, `heavy2.py`, `heavy_m2.py` | section 9c: heavy insertions, V = W, model mass shift |
 | `rb2.py`, `ser.py`, `f1b_new.py` | section 8: outer-loop representation, F1 of f2b |
 | `h3.py`, `hC2.py`, `hint.py`, `bE.py`, `hmar.py`, `hbf.py` | section 8: f3h and f3b E |
