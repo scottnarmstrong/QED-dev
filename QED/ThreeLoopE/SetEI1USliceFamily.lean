@@ -27,7 +27,8 @@ open Set Real QED.Polylog
 
 namespace QED.ThreeLoopE
 
-/-- The letters in `s`. -/
+/-- The letters in `s`. The letters `0, …, 15` occur at infinity, `16, …, 23` between the cuts:
+`-a`, `-b`, `q₃`, `q₄`, `b - a`, `q₃ + b`, `q₄ + b`, `1 / 2`. -/
 def slRatS (g : ℝ) : ℕ → RatLetter
   | 0 => ⟨0, 0, [], [1]⟩
   | 1 => ⟨0, 0, [1], [1]⟩
@@ -49,6 +50,15 @@ def slRatS (g : ℝ) : ℕ → RatLetter
   | 15 => ⟨0, 0, [(g + 1) ^ 2 * (2 * g + 1) ^ 2, 2 * g ^ 2 * (g + 1) ^ 2 * (2 * g + 1),
       g ^ 4 * (2 * g + 1)], [(g + 1) ^ 2 * (2 * g + 1) ^ 2, 2 * g ^ 2 * (g + 1) ^ 2 * (2 * g + 1),
         g ^ 4 * (g + 1) ^ 2]⟩
+  | 16 => ⟨1, 0, [-g ^ 4], [(g + 1) ^ 2 * (2 * g + 1)]⟩
+  | 17 => ⟨1, 0, [-g ^ 4], [(g + 1) ^ 2 * (2 * g + 1), g ^ 2 * (g + 1) ^ 2]⟩
+  | 18 => ⟨1, 0, [g ^ 2], [(g + 1) ^ 2]⟩
+  | 19 => ⟨0, 0, [(g + 1) ^ 2, g ^ 2], [(g + 1) ^ 2]⟩
+  | 20 => ⟨2, 0, [-g ^ 6], [(g + 1) ^ 2 * (2 * g + 1) ^ 2, g ^ 2 * (g + 1) ^ 2 * (2 * g + 1)]⟩
+  | 21 => ⟨1, 0, [g ^ 2 * (g + 1) ^ 2, g ^ 4], [(g + 1) ^ 2 * (2 * g + 1), g ^ 2 * (g + 1) ^ 2]⟩
+  | 22 => ⟨0, 0, [(g + 1) ^ 2 * (2 * g + 1), 2 * g ^ 2 * (g + 1) ^ 2, g ^ 4],
+      [(g + 1) ^ 2 * (2 * g + 1), g ^ 2 * (g + 1) ^ 2]⟩
+  | 23 => ⟨0, 0, [1], [2]⟩
   | _ => ⟨0, 0, [], [1]⟩
 
 /-- The letters in `g`. -/
@@ -152,18 +162,8 @@ theorem sl_familyG (B : ℝ) : MwordFamily slTabG B 0
 
 /-! ### Numbered letters -/
 
-/-- The letters by number: `0, …, 15` move in `s`, the others occur between the cuts. -/
-noncomputable def slLet (s g : ℝ) (i : ℕ) : ℝ :=
-  if i < 16 then (slRatS g i).val s else
-    match i with
-    | 16 => -(slRatS g 9).val s
-    | 17 => -(slRatS g 11).val s
-    | 18 => s * g ^ 2 / (g + 1) ^ 2
-    | 19 => (s * g ^ 2 + (g + 1) ^ 2) / (g + 1) ^ 2
-    | 20 => -(slRatS g 12).val s
-    | 21 => s * g ^ 2 / (g + 1) ^ 2 + (slRatS g 11).val s
-    | 22 => (s * g ^ 2 + (g + 1) ^ 2) / (g + 1) ^ 2 + (slRatS g 11).val s
-    | _ => 1 / 2
+/-- The letters by number. -/
+noncomputable def slLet (s g : ℝ) (i : ℕ) : ℝ := (slRatS g i).val s
 
 /-- The cut at `b`. -/
 def slRootB : RootTable where
@@ -194,8 +194,8 @@ def slRootG : RootTable where
 
 /-- Evaluate numbered letters. -/
 macro "sl_letters" : tactic =>
-  `(tactic| (simp only [slLet, slRootB, slRootA, slRootG, Nat.reduceLT, ite_true, ite_false]
-             try sl_unfold [slRatS]))
+  `(tactic| (simp only [slLet, slRootB, slRootA, slRootG]
+             sl_unfold [slRatS]))
 
 variable {s g : ℝ}
 
@@ -214,8 +214,8 @@ theorem slRootB_ok (hs : 0 < s) (hg : 0 < g) : slRootB.Ok (slLet s g) [16, 17, 1
   obtain ⟨h9, h11, h12, h18, h19⟩ := slLet_pos hs hg
   have ha := slLet_add hs hg
   have e0 : slLet s g 0 = 0 := by sl_letters
-  have e16 : slLet s g 16 = -slLet s g 9 := by simp [slLet]
-  have e17 : slLet s g 17 = -slLet s g 11 := by simp [slLet]
+  have e16 : slLet s g 16 = -slLet s g 9 := by sl_rel
+  have e17 : slLet s g 17 = -slLet s g 11 := by sl_rel
   refine ⟨h11, by sl_letters, ?_, ?_, ?_⟩ <;>
     simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] <;>
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -241,9 +241,9 @@ theorem slRootB_ok (hs : 0 < s) (hg : 0 < g) : slRootB.Ok (slLet s g) [16, 17, 1
 theorem slRootA_ok (hs : 0 < s) (hg : 0 < g) : slRootA.Ok (slLet s g) [20, 0, 21, 22, 11] := by
   obtain ⟨h9, h11, h12, h18, h19⟩ := slLet_pos hs hg
   have e0 : slLet s g 0 = 0 := by sl_letters
-  have e20 : slLet s g 20 = -slLet s g 12 := by simp [slLet]
-  have e21 : slLet s g 21 = slLet s g 18 + slLet s g 11 := by simp [slLet]
-  have e22 : slLet s g 22 = slLet s g 19 + slLet s g 11 := by simp [slLet]
+  have e20 : slLet s g 20 = -slLet s g 12 := by sl_rel
+  have e21 : slLet s g 21 = slLet s g 18 + slLet s g 11 := by sl_rel
+  have e22 : slLet s g 22 = slLet s g 19 + slLet s g 11 := by sl_rel
   refine ⟨h12, by sl_letters, ?_, ?_, ?_⟩ <;>
     simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] <;>
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -266,7 +266,7 @@ theorem slRootG_ok (hg : 0 < g) : slRootG.Ok (slLet s g) [0, 1, 23] := by
   have e0 : slLet s g 0 = 0 := by sl_letters
   have e1 : slLet s g 1 = 1 := by sl_letters
   have e2 : slLet s g 2 = g := by sl_letters
-  have e23 : slLet s g 23 = 1 / 2 := by simp [slLet]
+  have e23 : slLet s g 23 = 1 / 2 := by sl_letters
   refine ⟨by rw [show slRootG.root = 2 from rfl, e2]; exact hg, e1, ?_, ?_, ?_⟩ <;>
     simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] <;>
     refine ⟨?_, ?_, ?_⟩
@@ -290,15 +290,15 @@ theorem slRootB_shift (hs : 0 < s) (hg : 0 < g) : ∀ i ∈ [16, 17, 18, 19, 0],
   have e0 : slLet s g 0 = 0 := by sl_letters
   simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
   refine ⟨⟨by decide, ?_⟩, ⟨by decide, ?_⟩, ⟨by decide, ?_⟩, ⟨by decide, ?_⟩, by decide, ?_⟩
-  · have e16 : slLet s g 16 = -slLet s g 9 := by simp [slLet]
-    have e20 : slLet s g 20 = -slLet s g 12 := by simp [slLet]
+  · have e16 : slLet s g 16 = -slLet s g 9 := by sl_rel
+    have e20 : slLet s g 20 = -slLet s g 12 := by sl_rel
     simp only [slRootB, e16, e20]
     linarith
-  · have e17 : slLet s g 17 = -slLet s g 11 := by simp [slLet]
+  · have e17 : slLet s g 17 = -slLet s g 11 := by sl_rel
     simp only [slRootB, e17, e0]
     ring
-  · simp [slRootB, slLet]
-  · simp [slRootB, slLet]
+  · sl_rel
+  · sl_rel
   · simp only [slRootB, e0]
     ring
 
@@ -308,7 +308,7 @@ theorem slRootA_shift (hs : 0 < s) (hg : 0 < g) : ∀ i ∈ [20, 0, 21, 22, 11],
   have e0 : slLet s g 0 = 0 := by sl_letters
   simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
   refine ⟨?_, ?_, ?_, ?_, ha⟩
-  · have e20 : slLet s g 20 = -slLet s g 12 := by simp [slLet]
+  · have e20 : slLet s g 20 = -slLet s g 12 := by sl_rel
     simp only [slRootA, e20, e0]
     ring
   · simp only [slRootA, e0]
