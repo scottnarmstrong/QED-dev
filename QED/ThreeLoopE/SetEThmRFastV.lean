@@ -15,6 +15,7 @@ import QED.ThreeLoopE.SetEThmRVan
 `rayVF` replaces `rayV`. It reads the numerators of a class once: the order of every monomial is
 tested, and the monomials of order `0` go into a binary tree, which collects equal monomials.
 Products of polynomials are compared with the same tree.
+The orders of the atoms are read from a table that is evaluated once per ray.
 The tree is ordered by a hash, a hit is confirmed by equality of the exponents, and the soundness
 `rayV_of_rayVF` uses no property of the hash.
 -/
@@ -79,28 +80,49 @@ noncomputable def sameF (S : Data) (r : Ray) (X Y : Term) : Bool :=
   let q := exFrac S r (l.map Prod.snd ++ Y.ex.drop X.ex.length)
   peq (S.lP r X.u) (S.lP r Y.u) && peqF p.1 q.2 q.1 p.2
 
-/-- Read a list of monomials of the term `X`: `none` if an order is below `-k`; the monomials of
-order `-k` are inserted. -/
-noncomputable def pass (S : Data) (r : Ray) (k : ℕ) (X : Term)
+/-- Apply `f` to an evaluated table. -/
+noncomputable def Tab.strict {β : Type} (t : Tab ℤ) : (Tab ℤ → β) → β :=
+  Tab.rec (motive := fun _ => (Tab ℤ → β) → β) (fun f => f .nil) (fun a _ _ il ir f =>
+    is a fun a => il fun l => ir fun r => f (.nd a l r)) t
+
+/-- The orders of the atoms on a ray. -/
+noncomputable def tabO (S : Data) (r : Ray) : Tab ℤ :=
+  Tab.of ((List.range S.atoms.length).map (S.oA r))
+
+/-- The order of a monomial from the table; `b` is the order of the prefactor. -/
+noncomputable def ordT (d : ℤ) (T : Tab ℤ) (b : ℤ) (m : List (ℕ × ℕ)) : ℤ :=
+  List.rec (motive := fun _ => ℤ) b
+    (fun p _ s => Int.add (Int.mul (Int.ofNat p.2) (Tab.get d T p.1)) s) m
+
+/-- Read a list of monomials: `none` if an order is negative; the monomials of order `0` are
+inserted. -/
+noncomputable def pass (r : Ray) (d : ℤ) (T : Tab ℤ) (b : ℤ)
     (l : List (List ℤ × List (ℕ × ℕ))) : BT → Option BT :=
   List.rec (motive := fun _ => BT → Option BT) (fun t => some t) (fun q _ ih t =>
-    is (S.oM r X q.2 + k) fun o => Int.rec (motive := fun _ => Option BT)
+    is (ordT d T b q.2) fun o => Int.rec (motive := fun _ => Option BT)
       (fun n => Nat.rec (motive := fun _ => Option BT)
         (fc (symM r q.2) fun m => ns (hs m) fun h => (BT.ins h m q.1 t).strict ih)
         (fun _ _ => ih t) n) (fun _ => none) o) l
 
+/-- All monomials of order `-k` of the terms of a class, for the table `T` of the orders. -/
+noncomputable def passes (S : Data) (r : Ray) (k : ℕ) (d : ℤ) (T : Tab ℤ) (c : List ℕ) :
+    Option BT → Option BT :=
+  c.foldl fun t i => t.bind fun t => is (idot S.nu r.v - 2 * r.oP.getD (S.tm i).u 0 + k) fun b =>
+    pass r d T b (S.tm i).num t
+
 /-- The fast check of a class at order `-k`. -/
-noncomputable def classF (S : Data) (r : Ray) (k : ℕ) (c : List ℕ) : Bool :=
-  match c.foldl (fun t i => t.bind fun t => pass S r k (S.tm i) (S.tm i).num t) (some BT.nil) with
+noncomputable def classF (S : Data) (r : Ray) (k : ℕ) (d : ℤ) (T : Tab ℤ) (c : List ℕ) : Bool :=
+  match passes S r k d T c (some BT.nil) with
   | none => false
   | some .nil => true
   | some t => (c.all fun i => sameF S r (S.tm i) (S.tm (c.headD 0))) && t.zero
 
 /-- **The fast check of (V) for one ray.** -/
 noncomputable def rayVF (S : Data) (r : Ray) : Bool :=
-  (r.rep.length == S.atoms.length) &&
+  (r.rep.length == S.atoms.length) && (r.oN.length == S.atoms.length) &&
     ((List.range S.terms.length).all fun i => r.flat (S.tm i) || r.cls.any fun c => c.contains i) &&
-    repF S r r.rep 0 && r.cls.all (classF S r 0)
+    repF S r r.rep 0 &&
+    (tabO S r).strict fun T => r.cls.all (classF S r 0 (S.oA r S.atoms.length) T)
 
 /-! ### Collected coefficients -/
 
@@ -135,7 +157,8 @@ theorem BT.ins_nd (h : ℕ) (m : List ℕ) (c : List ℤ) (l r : BT) (h' : ℕ) 
     (c' : List ℤ) : (BT.nd l h' m' c' r).ins h m c = .nd (l.ins h m c) h' m' c' r ∨
       (BT.nd l h' m' c' r).ins h m c = .nd l h' m' c' (r.ins h m c) ∨
       m = m' ∧ (BT.nd l h' m' c' r).ins h m c = .nd l h' m' (cadd c c') r := by
-  have e : (BT.nd l h' m' c' r).ins h m c = Bool.rec (motive := fun _ => BT) (Bool.rec (motive := fun _ => BT)
+  have e : (BT.nd l h' m' c' r).ins h m c = Bool.rec (motive := fun _ => BT)
+    (Bool.rec (motive := fun _ => BT)
       ((r.ins h m c).strict fun u => .nd l h' m' c' u)
       ((l.ins h m c).strict fun u => .nd u h' m' c' r) (Nat.blt h h'))
     (Bool.rec (motive := fun _ => BT) ((r.ins h m c).strict fun u => .nd l h' m' c' u)
@@ -208,8 +231,8 @@ theorem ins_spec (hφ : ∀ a b, φ (add a b) = φ a + φ b) (m : List ℕ) (c :
         · exact (h2 _ h).imp id (List.mem_cons_of_mem _)
       · rw [cf_cons, cf_cons, h3]; ring
 
-theorem colS_spec (hφ : ∀ a b, φ (add a b) = φ a + φ b) (l : List (List ℕ × γ)) : ∀ t : List (List ℕ × γ),
-    (t.map Prod.fst).Nodup → ((colS add l t).map Prod.fst).Nodup ∧
+theorem colS_spec (hφ : ∀ a b, φ (add a b) = φ a + φ b) (l : List (List ℕ × γ)) :
+    ∀ t : List (List ℕ × γ), (t.map Prod.fst).Nodup → ((colS add l t).map Prod.fst).Nodup ∧
       ∀ m, cf φ m (colS add l t) = cf φ m l + cf φ m t := by
   induction l with
   | nil => exact fun t ht => ⟨ht, fun m => by simp [colS, cf]⟩
@@ -325,8 +348,36 @@ def critS (S : Data) (r : Ray) (k : ℕ) (X : Term) (l : List (List ℤ × List 
     List (List ℕ × List ℤ) :=
   (l.filter fun m => S.oM r X m.2 + k == 0).map fun m => (symM r m.2, m.1)
 
-theorem pass_spec {S : Data} {r : Ray} {k : ℕ} {X : Term} (l : List (List ℤ × List (ℕ × ℕ))) :
-    ∀ {L : List (List ℕ × List ℤ)} {t t' : BT}, Col L t → pass S r k X l t = some t' →
+theorem Tab.strict_eq {β : Type} (t : Tab ℤ) : ∀ f : Tab ℤ → β, t.strict f = f t := by
+  induction t with
+  | nil => exact fun _ => rfl
+  | nd a l r il ir =>
+    intro f
+    change is a (fun a => l.strict fun l => r.strict fun r => f (.nd a l r)) = _
+    rw [is_eq, il, ir]
+
+theorem get_tabO {S : Data} {r : Ray} (h : r.oN.length = S.atoms.length) (a : ℕ) :
+    Tab.get (S.oA r S.atoms.length) (tabO S r) a = S.oA r a := by
+  rw [tabO, Tab.get_of]
+  by_cases ha : a < S.atoms.length
+  · rw [List.getD_eq_getElem _ _ (by simpa using ha)]; simp
+  · rw [List.getD_eq_default _ _ (by simpa using ha)]
+    simp only [Data.oA, Data.at]
+    rw [List.getD_eq_default _ _ h.le, List.getD_eq_default _ _ le_rfl,
+      List.getD_eq_default _ _ (h.trans_le (not_lt.1 ha)), List.getD_eq_default _ _ (not_lt.1 ha)]
+
+theorem ordT_eq {S : Data} {r : Ray} {d : ℤ} {T : Tab ℤ} (h : ∀ a, Tab.get d T a = S.oA r a)
+    (k : ℕ) (X : Term) (m : List (ℕ × ℕ)) :
+    ordT d T (idot S.nu r.v - 2 * r.oP.getD X.u 0 + k) m = S.oM r X m + k := by
+  induction m with
+  | nil => rfl
+  | cons p m ih =>
+    change (p.2 : ℤ) * Tab.get d T p.1 + ordT d T _ m = (p.2 : ℤ) * S.oA r p.1 + S.oM r X m + k
+    rw [ih, h, add_assoc]
+
+theorem pass_spec {S : Data} {r : Ray} {k : ℕ} {X : Term} {d b : ℤ} {T : Tab ℤ}
+    (hT : ∀ m, ordT d T b m = S.oM r X m + k) (l : List (List ℤ × List (ℕ × ℕ))) :
+    ∀ {L : List (List ℕ × List ℤ)} {t t' : BT}, Col L t → pass r d T b l t = some t' →
       (∀ q ∈ l, 0 ≤ S.oM r X q.2 + k) ∧ Col (L ++ critS S r k X l) t' := by
   induction l with
   | nil =>
@@ -335,17 +386,18 @@ theorem pass_spec {S : Data} {r : Ray} {k : ℕ} {X : Term} (l : List (List ℤ 
     simpa [critS] using hL
   | cons q l ih =>
     intro L t t' hL h
-    change is (S.oM r X q.2 + k) (fun o => Int.rec (motive := fun _ => Option BT)
+    change is (ordT d T b q.2) (fun o => Int.rec (motive := fun _ => Option BT)
       (fun n => Nat.rec (motive := fun _ => Option BT)
-        (fc (symM r q.2) fun m => ns (hs m) fun h => (BT.ins h m q.1 t).strict (pass S r k X l))
-        (fun _ _ => pass S r k X l t) n) (fun _ => none) o) = some t' at h
-    rw [is_eq] at h
+        (fc (symM r q.2) fun m => ns (hs m) fun h => (BT.ins h m q.1 t).strict (pass r d T b l))
+        (fun _ _ => pass r d T b l t) n) (fun _ => none) o) = some t' at h
+    rw [is_eq, hT] at h
     rcases ho : S.oM r X q.2 + k with (_ | n) | n <;> rw [ho] at h
     · change fc (symM r q.2) (fun m => ns (hs m) fun h =>
-        (BT.ins h m q.1 t).strict (pass S r k X l)) = some t' at h
+        (BT.ins h m q.1 t).strict (pass r d T b l)) = some t' at h
       rw [fc_eq, ns_eq, BT.strict_eq] at h
       obtain ⟨h1, h2⟩ := ih (L := L ++ [(symM r q.2, q.1)]) ⟨fun j m => by
-        rw [BT.cf_ins, hL.1, cf_append, cf_cons]; simp [cf], fun h => (BT.ins_ne_nil _ _ _ _ h).elim⟩ h
+        rw [BT.cf_ins, hL.1, cf_append, cf_cons]; simp [cf],
+        fun h => (BT.ins_ne_nil _ _ _ _ h).elim⟩ h
       refine ⟨List.forall_mem_cons.2 ⟨ho.ge, h1⟩, ?_⟩
       have e : critS S r k X (q :: l) = (symM r q.2, q.1) :: critS S r k X l := by
         have h0 : S.oM r X q.2 + k = 0 := ho
@@ -358,42 +410,44 @@ theorem pass_spec {S : Data} {r : Ray} {k : ℕ} {X : Term} (l : List (List ℤ 
       rw [e]; exact h2
     · cases h
 
-/-- **The fast check of a class is sound.** -/
-theorem classOK_of_classF {S : Data} {r : Ray} {k : ℕ} {c : List ℕ}
-    (h : classF S r k c = true) :
-    S.classOK r k c = true ∧ ∀ i ∈ c, ∀ m ∈ (S.tm i).num, 0 ≤ S.oM r (S.tm i) m.2 + k := by
-  have key : ∀ (c : List ℕ) (L : List (List ℕ × List ℤ)) (t t' : BT), Col L t →
-      c.foldl (fun t i => t.bind fun t => pass S r k (S.tm i) (S.tm i).num t) (some t) = some t' →
+theorem passes_spec {S : Data} {r : Ray} {k : ℕ} {d : ℤ} {T : Tab ℤ}
+    (hT : ∀ a, Tab.get d T a = S.oA r a) (c : List ℕ) :
+    ∀ {L : List (List ℕ × List ℤ)} {t t' : BT}, Col L t →
+      passes S r k d T c (some t) = some t' →
       (∀ i ∈ c, ∀ m ∈ (S.tm i).num, 0 ≤ S.oM r (S.tm i) m.2 + k) ∧
         Col (L ++ c.flatMap fun i => critS S r k (S.tm i) (S.tm i).num) t' := by
-    intro c
-    induction c with
-    | nil =>
-      intro L t t' hL h
-      obtain rfl : t = t' := Option.some.inj h
-      simpa using hL
-    | cons i c ih =>
-      intro L t t' hL h
-      rw [List.foldl_cons, Option.bind_some] at h
-      cases h' : pass S r k (S.tm i) (S.tm i).num t with
-      | none =>
-        rw [h'] at h
-        have : ∀ c : List ℕ, c.foldl (fun t i => t.bind fun t =>
-            pass S r k (S.tm i) (S.tm i).num t) none = none := fun c => by
-          induction c <;> simp_all
-        rw [this] at h; cases h
-      | some u =>
-        rw [h'] at h
-        obtain ⟨h1, h2⟩ := pass_spec _ hL h'
-        obtain ⟨h3, h4⟩ := ih _ _ _ h2 h
-        exact ⟨List.forall_mem_cons.2 ⟨h1, h3⟩, by rwa [List.flatMap_cons, ← List.append_assoc]⟩
+  induction c with
+  | nil =>
+    intro L t t' hL h
+    obtain rfl : t = t' := Option.some.inj h
+    simpa using hL
+  | cons i c ih =>
+    intro L t t' hL h
+    change passes S r k d T c (is _ fun b => pass r d T b (S.tm i).num t) = _ at h
+    rw [is_eq] at h
+    cases h' : pass r d T (idot S.nu r.v - 2 * r.oP.getD (S.tm i).u 0 + k) (S.tm i).num t with
+    | none =>
+      have h0 : ∀ c : List ℕ, passes S r k d T c none = none := fun c => by
+        induction c with
+        | nil => rfl
+        | cons i c ih => exact ih
+      rw [h', h0] at h; cases h
+    | some u =>
+      rw [h'] at h
+      obtain ⟨h1, h2⟩ := pass_spec (ordT_eq hT k _) _ hL h'
+      obtain ⟨h3, h4⟩ := ih h2 h
+      exact ⟨List.forall_mem_cons.2 ⟨h1, h3⟩, by rwa [List.flatMap_cons, ← List.append_assoc]⟩
+
+/-- **The fast check of a class is sound.** -/
+theorem classOK_of_classF {S : Data} {r : Ray} {k : ℕ} {d : ℤ} {T : Tab ℤ}
+    (hT : ∀ a, Tab.get d T a = S.oA r a) {c : List ℕ} (h : classF S r k d T c = true) :
+    S.classOK r k c = true ∧ ∀ i ∈ c, ∀ m ∈ (S.tm i).num, 0 ≤ S.oM r (S.tm i) m.2 + k := by
   rw [classF] at h
-  cases h' : c.foldl (fun t i => t.bind fun t => pass S r k (S.tm i) (S.tm i).num t)
-    (some BT.nil) with
+  cases h' : passes S r k d T c (some BT.nil) with
   | none => rw [h'] at h; cases h
   | some t =>
     rw [h'] at h
-    obtain ⟨h1, h2⟩ := key c [] .nil t ⟨fun _ _ => rfl, fun _ => rfl⟩ h'
+    obtain ⟨h1, h2⟩ := passes_spec hT c (L := []) ⟨fun _ _ => rfl, fun _ => rfl⟩ h'
     refine ⟨?_, h1⟩
     rw [List.nil_append] at h2
     rw [Data.classOK, Bool.or_eq_true, Bool.and_eq_true]
@@ -404,22 +458,23 @@ theorem classOK_of_classF {S : Data} {r : Ray} {k : ℕ} {c : List ℕ}
       rw [Data.crit, this]; rfl
     | nd l h m d r' =>
       rw [Bool.and_eq_true] at h
-      refine .inr ⟨List.all_eq_true.2 fun i hi => sameExp_of_sameF (List.all_eq_true.1 h.1 i hi), ?_⟩
+      refine .inr
+        ⟨List.all_eq_true.2 fun i hi => sameExp_of_sameF (List.all_eq_true.1 h.1 i hi), ?_⟩
       rw [List.map_flatMap]
       exact List.all_eq_true.2 fun a ha => all_zero.2 fun j => colB_zero (φ := (·.getD j 0))
         (fun a b => getD_cadd a b j) (fun m => (h2.1 j m).symm.trans (BT.cf_zero h.2 j m)) a ha
 
 /-- **The fast check of (V) is sound.** -/
 theorem rayV_of_rayVF {S : Data} {r : Ray} (h : rayVF S r = true) : S.rayV r = true := by
-  simp only [rayVF, Bool.and_eq_true, List.all_eq_true, List.mem_range, Bool.or_eq_true,
-    List.any_eq_true, List.contains_iff_mem] at h
-  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
-  simp only [Data.rayV, Bool.and_eq_true, List.all_eq_true, Bool.or_eq_true, decide_eq_true_eq]
-  refine ⟨⟨⟨fun X hX => ?_, h1⟩, repOK_of_repF _ _ h3⟩, fun c hc => (classOK_of_classF (h4 c hc)).1⟩
+  simp only [rayVF, Tab.strict_eq, Bool.and_eq_true, List.all_eq_true, List.mem_range,
+    Bool.or_eq_true, List.any_eq_true, List.contains_iff_mem, beq_iff_eq (α := ℕ)] at h
+  obtain ⟨⟨⟨⟨h1, h0⟩, h2⟩, h3⟩, h4⟩ := h
+  simp only [Data.rayV, beq_iff_eq (α := ℕ), Bool.and_eq_true, List.all_eq_true, Bool.or_eq_true, decide_eq_true_eq]
+  refine ⟨⟨⟨fun X hX => ?_, h1⟩, repOK_of_repF _ _ h3⟩, fun c hc => (classOK_of_classF (get_tabO h0) (h4 c hc)).1⟩
   obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hX
   have e : S.tm i = S.terms[i] := List.getD_eq_getElem _ _ hi
   rw [← e]
   refine (h2 i hi).imp id fun ⟨c, hc, hic⟩ m hm => ?_
-  simpa using (classOK_of_classF (h4 c hc)).2 i hic m hm
+  simpa using (classOK_of_classF (get_tabO h0) (h4 c hc)).2 i hic m hm
 
 end QED.ThreeLoopE.ThmR.Fast
