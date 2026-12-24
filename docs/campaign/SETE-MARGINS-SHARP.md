@@ -26,7 +26,7 @@ proofs**. Marks: [C] computed, [A] argued, [O] open. Margins are ray checks; the
 | insertion coefficient 1/2 (wrong) | not −9 | −9.25005 | −9.24996 |
 
 **Only this check tests the insertion coefficient.** With 1/2 or 0 in its place all margins tested (f3b, f3e,
-f3g, f3j) are still 1.
+f3g, f3h, f3j, and the two-loop mass shift) are still 1. The −127/3 row omits the ρ_d term.
 
 ## 3. Margins [C]
 
@@ -47,9 +47,10 @@ complete, with **minimum margin 1**; none has a nonpositive margin.
 | f3j | 310 | 679 | ≤ 3 |
 
 - The second random d was scanned with entries ≤ 2 in all ten families.
-- At the scanned rays the margins stay positive for −1/3 < d − 4 < 2/3. Other rays, and uniformity in d: [A].
-- **Controls** at all three d: the bare integrand, each forest element removed and each coefficient altered all
-  fail, in all ten families. In f3h the C₂ of the study damping also fails.
+- At the scanned rays the margins stay positive for −1/3 < d − 4 < 2/3; computed for terms of order ≤ 2, [A] for
+  higher orders. Other rays, and uniformity in d: [A].
+- **Controls** at all three d: the bare integrand, each forest element removed and each single-letter
+  coefficient altered all fail, in all ten families (in f3h B only by symmetry with A). In f3h the C₂ of the study damping also fails.
 
 ## 4. Where the damping sits relative to the soft letters [C]
 
@@ -88,14 +89,24 @@ Terms to add together with their 1↔2 image:
 
 At other d the same rule holds with d-dependent coefficients: `c2_compact.py d`.
 
-## 6. Reruns of the withdrawn scans of SETE-MARGINS-D.md
+## 6. Reruns of the withdrawn scans of SETE-MARGINS-D.md [C]
 
-Study damping, repaired engine. Complete, minimum margin 1 [C]: **f3j** (326 vectors, random d, entries ≤ 3) and
-**f3i** (382, random d, ≤ 3; 198 at d = 4 and at the second random d, ≤ 2). Not finished: f3b, f3g, f3e [O].
+Study damping, repaired engine, all complete, **minimum margin 1**. Largest random-d scan: f3b 1394 vectors
+(entries ≤ 3), f3e 571 (≤ 2), f3g 1071 (≤ 3), f3i 382 (≤ 3), f3j 326 (≤ 3). f3b, f3g and f3i were also rerun at
+d = 4 and a second random d (≤ 2). Controls at one random d: all fail as they should.
 
-## 7. Open [O]
+## 7. Lower loops [C]
+
+- **Two-loop mass shift** (f2a, f2b): margin 1 at d = 4 and two random d. The density f_d w + ρ_d needs electron
+  power 2 in block A. With the sharp mass in place of the on-shell insertion, f2b has margin 0 on a soft ray.
+- **Two-loop F1 (f2a, f2b) with UV letters only: margin 0**, at d = 4 and one random d, only on rays where one or
+  both photons are soft; every other ray is positive. These are the infrared logarithms of F1 at λ = 0. The
+  definitions give no soft letters for this object, so its bound is not covered here [O].
+
+## 8. Open [O]
 
 - Rays above the entry bounds; f3e only up to 2.
-- The reruns above; every majorant.
+- Soft letters for F1 at two loops, or a bound at fixed photon mass.
+- Every majorant.
 
 Scripts: folder `sharp/` of branch `set-e-study-scripts`.

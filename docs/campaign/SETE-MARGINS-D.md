@@ -4,8 +4,8 @@
 > (`eng3.cpp` with `forest.py`) could silently drop series terms when a soft term or the self-energy prefactor
 > has negative order. Every scan of a family with soft terms that used it did not establish "minimum margin 1":
 > **f3b, f3e, f3g, f3i, f3j**, with their controls and their d-range. f3a, f3c, f3d and f3f have no such terms, and
-> f3h uses other code; they stand. The engine is repaired. Reruns with this document's damping are listed in
-> [SETE-MARGINS-SHARP.md](SETE-MARGINS-SHARP.md), section 6. No Lean theorem uses a scan. Sections 1 to 3 stand:
+> f3h uses other code; they stand. The engine is repaired. **The reruns with this document's damping are
+> complete and again give minimum margin 1**; see [SETE-MARGINS-SHARP.md](SETE-MARGINS-SHARP.md), section 6, for their coverage. No Lean theorem uses a scan. Sections 1 to 3 stand:
 > the one-soft faces were rerun with the repaired engine (d = 7, 9, 11) and are unchanged.
 
 Date: 2026-12-24, laptop session. Offline computation, **not Lean proofs**. Marks: [C] computed, [A] argued,
