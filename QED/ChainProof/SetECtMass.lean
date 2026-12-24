@@ -90,9 +90,8 @@ noncomputable def gAtm (q : List (ℤ × ℤ)) (a b : ℝ) (x : Fin q.length →
 
 private theorem eval_gMono (hν : ν.length = q.length) (m : List (ℕ × ℕ)) (i : ℕ) (s : ℝ)
     (x : Fin q.length → ℝ) : (gMono ν m i).eval (fun j => mtAtom q a b s j x) =
-      Mono.eval ν (fun j => mtAtom q a b s j x) *
-        (gAtm q a b x 2 ^ gExp m 2 * gAtm q a b x 4 ^ gExp m 4 *
-        gAtm q a b x 1 ^ gExp m 1 * gAtm q a b x 0 ^ gExp m 0 *
+      Mono.eval ν (fun j => mtAtom q a b s j x) * (gAtm q a b x 2 ^ gExp m 2 *
+        gAtm q a b x 4 ^ gExp m 4 * gAtm q a b x 1 ^ gExp m 1 * gAtm q a b x 0 ^ gExp m 0 *
           (-gAtm q a b x 3) ^ gExp m 3 * s ^ i) := by
   rw [gMono, eval_app, hν]
   simp only [Mono.eval_cons, Mono.eval_nil, mtAtom_add, gAtm, Nat.zero_add, neg_neg]
@@ -229,10 +228,17 @@ private theorem gPt_loop (hx : loopU (vtxU q) (vtxV q) a b x ≠ 0)
 
 end Loop
 
-/-- **A counterterm integrand is a numerator of the massive two-loop block.** -/
-theorem ctInt_mass {n : ℕ} {s : ℤ} {L : Fin 9 → Fin 3 → ℤ} {e : Fin 9 → ℤ} {μ μ₀ : List ℤ}
-    {T : LinComb} {N : List (List ℤ × List (ℕ × ℕ))} {q : List (ℤ × ℤ)} {ν : List ℕ}
-    (hc : nChk L e sgT μ₀ T F2aBare.blk F2aBare.atm s N = true)
+/-- A counterterm integrand is a numerator of the massive two-loop block, from the value `hc` of its
+numerator in the atoms. -/
+theorem ctInt_mass_of {n : ℕ} {s : ℤ} {L : Fin 9 → Fin 3 → ℤ} {e : Fin 9 → ℤ}
+    {μ μ₀ : List ℤ} {T : LinComb}
+    {N : List (List ℤ × List (ℕ × ℕ))} {q : List (ℤ × ℤ)} {ν : List ℕ}
+    (hc : ∀ {x z : Fin 10 → ℂ}, x 9 = z 9 → (∀ v : Fin 9, x v.castSucc =
+      SetEF3h.hVal z (eVal (F2aBare.blk.getD v []))) → s * aeval x (T.map fun t =>
+        C (sgT t.1) * gDim t.2 * gOpPow L e (gPow μ₀ t.1)).sum =
+          (N.map fun t => ThmR.evC t.1 (z 9) * (t.2.map fun p =>
+            (((F2aBare.atm.getD p.1 (0, 0)).2 : ℂ) *
+              z (Fin.ofNat 10 (F2aBare.atm.getD p.1 (0, 0)).1)) ^ p.2).prod).sum)
     (hN : (N.all fun t => t.2.all fun p => Nat.blt p.1 5) = true)
     (h0 : ∀ i : Fin 9, μ.getD i 0 = μ₀.getD i 0) (hν : ν.length = q.length) {d a b : ℝ}
     {β : Fin n → ℝ} {x : Fin q.length → ℝ} (hx : 0 < loopU (vtxU q) (vtxV q) a b x)
@@ -246,7 +252,7 @@ theorem ctInt_mass {n : ℕ} {s : ℤ} {L : Fin 9 → Fin 3 → ℤ} {e : Fin 9 
   have hU := gU_loop hM
   have hF := gF_loop hx.ne' hM hV
   have hz := gPt_loop (d := d) hx.ne' hM hV
-  have h1 := nChk_sound hc (x := gPt L e d (extT β)) (z := gVar q a b d x)
+  have h1 := hc (x := gPt L e d (extT β)) (z := gVar q a b d x)
     ((gPt_nine _ _ _ _).trans (gVar_nine q a b d x).symm) hz
   have h2 (t : List ℤ) : gPow μ t = gPow μ₀ t := funext fun i => by rw [gPow, gPow, h0]
   simp only [← h2] at h1
@@ -254,5 +260,22 @@ theorem ctInt_mass {n : ℕ} {s : ℤ} {L : Fin 9 → Fin 3 → ℤ} {e : Fin 9 
   rw [ctInt, ctNum, mul_left_comm (s : ℂ), h1, gauss_mass hx hU hF, hw, Complex.ofReal_mul,
     eval_gPoly hν hN]
   ring
+
+/-- **A counterterm integrand is a numerator of the massive two-loop block.** -/
+theorem ctInt_mass {n : ℕ} {s : ℤ} {L : Fin 9 → Fin 3 → ℤ} {e : Fin 9 → ℤ}
+    {μ μ₀ : List ℤ} {T : LinComb}
+    {N : List (List ℤ × List (ℕ × ℕ))} {q : List (ℤ × ℤ)} {ν : List ℕ}
+    (hc : nChk L e sgT μ₀ T F2aBare.blk F2aBare.atm s N = true)
+    (hN : (N.all fun t => t.2.all fun p => Nat.blt p.1 5) = true)
+    (h0 : ∀ i : Fin 9, μ.getD i 0 = μ₀.getD i 0) (hν : ν.length = q.length) {d a b : ℝ}
+    {β : Fin n → ℝ} {x : Fin q.length → ℝ} (hx : 0 < loopU (vtxU q) (vtxV q) a b x)
+    (hM : gMat L (extT β) = !![loop00 (vtxU q) a x, loop01 (vtxU q) (vtxV q) x, 0;
+      loop01 (vtxU q) (vtxV q) x, loop11 (vtxV q) b x, 0; 0, 0, 1])
+    (hV : gVec L e (extT β) = ![∑ i, x i * vtxU q i, ∑ i, x i * vtxV q i, 0])
+    (hw : (∏ i, (β i : ℂ) ^ (μ.getD i 0 - 1).toNat) =
+      (Mono.eval ν (fun j => mtAtom q a b (d / 2) j x) : ℝ)) :
+    s * ctInt L e μ T d β = ((gPoly ν N).eval (fun j => mtAtom q a b (d / 2) j x) *
+      massTwoW q a b (d / 2) x : ℝ) :=
+  ctInt_mass_of (fun h9 hz => nChk_sound hc h9 hz) hN h0 hν hx hM hV hw
 
 end QED.ChainProof.SetECrossMaj

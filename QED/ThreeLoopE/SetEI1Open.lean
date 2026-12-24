@@ -27,6 +27,10 @@ open QED.Polylog
 
 namespace QED.ThreeLoopE
 
+/-- **The piece `I1H7`**: the `t` step of side B gives the table `WB1`. -/
+theorem i1H7 : I1H7 i1TabWB1 :=
+  i1H7_of_table (i1H7Table_of_rows i1IdBridges_all i1IdGtSum i1IdLtSum)
+
 /-- The open statements about side B of the first set (e) master. -/
 structure I1Open : Prop where
   /-- The `u` step: the link of the units with the values of the words in the chart `gt`. -/
@@ -36,8 +40,6 @@ structure I1Open : Prop where
 
 /-- **The first set (e) master, conditionally on the open statements about side B.** -/
 theorem i1PInt_zero_of_open (h : I1Open) : i1PInt 0 = setELaurentI1 0 :=
-  i1PInt_zero_of_open_pieces
-    (i1H7_of_table (i1H7Table_of_rows i1IdBridges_all i1IdGtSum i1IdLtSum))
-    (i1H8_join h.h8_linkGt h.h8_linkLt)
+  i1PInt_zero_of_open_pieces i1H7 (i1H8_join h.h8_linkGt h.h8_linkLt)
 
 end QED.ThreeLoopE
