@@ -70,7 +70,7 @@ theorem chk_const : check V 5 m.shift n0 N0 = true := by decide +kernel
 /-- **The second step**, for any values for which its check is sound. -/
 theorem nodes_ok {R A : ℕ → ℝ} {Z : List ℕ → ℝ} (hZ : Z [] = 1)
     (h : ∀ {E m : Sum} {F : Target}, check V 5 E m F = true →
-      E.eval (keyVal Z R) = m.eval (digitProd A) + F.value A Z) : Nodes.Ok R A Z F N :=
+      E.eval (keyVal Z R) = m.eval (digitProd A) + F.value A Z) : Nodes.Ok R A Z F N := by
   have _ := hZ
   have _ := @h
   trivial
