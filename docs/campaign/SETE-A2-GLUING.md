@@ -1,4 +1,4 @@
-<!-- Written 2026-12-24. The inequalities, the shift lemma and the integer certificate were rechecked by the orchestrator; no other reader yet. Programs: set-e-study-scripts, folder a2glue. -->
+<!-- Written 2026-12-24. The inequalities, the shift lemma and the integer certificate were rechecked by the orchestrator; Audited by the he6 session: AUDIT-A2.md, 01c3499 on he6-scheme-notes. The theorem holds; section 5 needs the three repairs written out there, and the text below is not yet changed. Programs: set-e-study-scripts, folder a2glue. -->
 # The gluing of a₂ (obligation M3, third function)
 
 2026-12-24. Offline, not refereed, no Lean, no commit. This file is self-contained except for the inputs marked [A].
