@@ -148,10 +148,12 @@ noncomputable def SetESixLine.family (M : SetESixLine) (hw : ∀ i, 1 ≤ M.w i)
   line T := (M.box_check T).2
 
 /-- The line family of `I₆`. -/
-noncomputable def f3cLine6 : LineFamily 6 := i6SixLine.family (by decide +kernel) (by decide +kernel)
+noncomputable def f3cLine6 : LineFamily 6 :=
+  i6SixLine.family (by decide +kernel) (by decide +kernel)
 
 /-- The line family of `I₇`. -/
-noncomputable def f3cLine7 : LineFamily 6 := i7SixLine.family (by decide +kernel) (by decide +kernel)
+noncomputable def f3cLine7 : LineFamily 6 :=
+  i7SixLine.family (by decide +kernel) (by decide +kernel)
 
 /-! ### The faces -/
 

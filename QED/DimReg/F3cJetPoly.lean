@@ -76,7 +76,8 @@ theorem jetPoly_deg (P : ZPoly) (L : ℕ)
     | nil => simp
     | cons t P ih =>
       rw [List.map_cons, List.sum_cons, map_add]
-      refine (totalDegree_add _ _).trans (max_le ?_ (ih fun t ht => h t (List.mem_cons_of_mem _ ht)))
+      refine (totalDegree_add _ _).trans (max_le ?_
+        (ih fun t ht => h t (List.mem_cons_of_mem _ ht)))
       rw [map_mul, map_C, map_prod]
       refine (totalDegree_mul _ _).trans ?_
       rw [totalDegree_C, zero_add]
@@ -327,7 +328,8 @@ theorem val_eq_zero_of_jetScaleless (F : LineFamily N) (G : NPoly) (hG : F.S.G =
     induction G with
     | nil => simp [jetRaise, NPoly.eval, ZPoly.ofN]
     | cons t G ih =>
-      simp only [jetRaise, NPoly.eval, ZPoly.ofN, List.filter_cons, List.map_cons, List.sum_cons] at ih ⊢
+      simp only [jetRaise, NPoly.eval, ZPoly.ofN, List.filter_cons, List.map_cons,
+        List.sum_cons] at ih ⊢
       rcases Nat.lt_trichotomy (t.1.getD c 0) 1 with h1 | h1 | h1
       · have h0 : t.1.getD c 0 = 0 := by omega
         rw [ite_eq_right (by rw [h0]; decide), ite_eq_left (by rw [h0]; decide), List.map_cons,

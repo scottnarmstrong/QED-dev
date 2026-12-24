@@ -10,6 +10,7 @@ public import QED.DimReg.F3cJetSym
 public import QED.ThreeLoopE.SetECertRelI6Data2
 public import QED.ThreeLoopE.SetECertRelI7Data2
 public import QED.Algebra.IBPCertSym
+import Mathlib.Tactic.Linarith
 
 /-!
 # The relabelling symmetries used by the certificates of `I₆` and `I₇`
@@ -26,6 +27,13 @@ open Complex QED.Algebra.IBPCert QED.DimReg QED.DimReg.F3cJet QED.ThreeLoopE.Set
 open QED.DimReg.TwoLoopSESector (Irr)
 
 namespace QED.ThreeLoopE
+
+/-- The dimension `4 - 2 ε` is not rational for nonreal `ε`. -/
+theorem irr_four_sub_two_mul {ε : ℂ} (h : ε.im ≠ 0) : Irr (4 - 2 * ε) := by
+  intro q hq
+  have H := congrArg Complex.im hq
+  norm_num [sub_im, mul_im] at H
+  exact h (by linarith)
 
 private theorem f3cVal_sym {A : JetFamily 6 9} {T : List (List ℤ × List ℤ)} {ν ν' : List ℤ}
     (p p' : List ℤ) (hp : f3cPartner T (toVec 9 ν) = toVec 9 p)

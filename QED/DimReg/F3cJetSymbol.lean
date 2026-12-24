@@ -228,10 +228,12 @@ theorem jetEv_mul_pow (P : MvPolynomial (Fin K) ℂ) (z : ℂ) (y : Fin K → �
   | monomial α c =>
     rw [jetC, rename_monomial, jetS, X_pow_eq_monomial, monomial_mul_monomial, mul_one,
       jetEv_monomial, eval_monomial, Finsupp.prod_fintype _ _ fun _ => pow_zero _]
-    have h0 : (Finsupp.mapDomain some α + Finsupp.single none j : Option (Fin K) →₀ ℕ) none = j := by
+    have h0 : (Finsupp.mapDomain some α + Finsupp.single none j : Option (Fin K) →₀ ℕ) none =
+        j := by
       simp [Finsupp.mapDomain_of_notMem_range]
     have h1 (b : Fin K) :
-        (Finsupp.mapDomain some α + Finsupp.single none j : Option (Fin K) →₀ ℕ) (some b) = α b := by
+        (Finsupp.mapDomain some α + Finsupp.single none j : Option (Fin K) →₀ ℕ) (some b) =
+          α b := by
       simp [Finsupp.mapDomain_apply_of_injective (Option.some_injective _)]
     simp only [h0, h1]
     ring

@@ -14,8 +14,8 @@ import Mathlib.Tactic.LinearCombination
 # The certificate relation of `I₇` for the value function `f3cI7`
 
 Every seed and every scaleless label of the certificate has nonpositive powers at the positions
-`3, 5, 8`. So the reduction only uses the IBP relations and the scaleless sectors proved for `f3cI7`,
-and the relation holds at every dimension with a nonzero denominator (`f3cRelI7At_f3cI7`).
+`3, 5, 8`. So the reduction only uses the IBP relations and the scaleless sectors proved for
+`f3cI7`, and the relation holds at every dimension with a nonzero denominator (`f3cRelI7At_f3cI7`).
 -/
 
 public section
@@ -106,17 +106,10 @@ private theorem reduction {d : ℂ} (hd : Irr d) (hq : Poly.eval d f3cRelI7Den �
   exact masters_of_comb f3c f3cI7 d f3cRelI7Den f3cRelI7Ms f3cRelI7Masters f3cRelI7Syms ms_comb
     (f3cI7_symHoldsAt hd)
 
-/-- The dimension `4 - 2 ε` is not rational for nonreal `ε`. -/
-theorem f3cVal7_irr {ε : ℂ} (h : ε.im ≠ 0) : Irr (4 - 2 * ε) := by
-  intro q hq
-  have H := congrArg Complex.im hq
-  norm_num [sub_im, mul_im] at H
-  exact h (by linarith)
-
 /-- **The certificate relation of `I₇`** for the values `f3cI7`, at one `ε`. -/
 theorem f3cRelI7At_f3cI7 {ε : ℂ} (him : ε.im ≠ 0)
     (hq : Poly.eval (4 - 2 * ε) f3cRelI7Den ≠ 0) : F3cRelI7At f3cI7 ε := by
-  have h := reduction (f3cVal7_irr him) hq
+  have h := reduction (irr_four_sub_two_mul him) hq
   simp only [f3cRelI7Target, f3cRelI7Target_0, f3cRelI7Masters,
     List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Poly.eval_cons, Poly.eval_nil,
     mul_zero, add_zero] at h

@@ -62,7 +62,8 @@ private def unitEmb17 : Fin 4 ↪ Fin 6 := ⟨![1, 3, 4, 5], by decide⟩
 private theorem unitPoly17 (x : Fin 4 → ℝ) :
     i6SixLine.G.eval (mellinZeroExtend unitEmb17 x) = f3cI17Active x := by
   have h := jetFacePoly_eval unitEmb17 (ZPoly.ofN i6SixLine.G) x
-  rw [ZPoly.eval_ofN, show jetFacePoly 6 (List.ofFn fun i => (unitEmb17 i : ℕ)) (ZPoly.ofN i6SixLine.G) =
+  rw [ZPoly.eval_ofN,
+    show jetFacePoly 6 (List.ofFn fun i => (unitEmb17 i : ℕ)) (ZPoly.ofN i6SixLine.G) =
     [([0, 1, 1, 1], 1), ([1, 0, 1, 1], 1), ([1, 1, 0, 1], 1), ([1, 1, 1, 0], 1), ([2, 0, 1, 1], 1),
      ([2, 1, 0, 1], 1), ([2, 1, 1, 0], 1)] from by decide +kernel] at h
   rw [h]
@@ -76,9 +77,10 @@ theorem f3cIsUnitValue_I6_I17 {ε : ℂ} (him : ε.im ≠ 0) :
     F3cIsUnitValue f3cI17Active f3cI6 f3cLRI17 ε :=
   f3cIsUnitValue_of_face f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI17
     [1, 1, 1, 0, 0, 1, 0, 0, 0] (by decide +kernel) (by decide +kernel)
-    [0, 1, 0, 1, 1, 1] (by decide +kernel) unitEmb17 (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      [(0, [0, 0, 0, 1, 1, 1]), (3, [0, -1, 0, -2, -1, -1]), (4, [0, 0, 0, 0, -1, 0]),
-       (5, [0, 0, 0, 0, 0, -1]), (11, [0, 1, 0, 1, 1, 1])]
+    [0, 1, 0, 1, 1, 1] (by decide +kernel) unitEmb17
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    [(0, [0, 0, 0, 1, 1, 1]), (3, [0, -1, 0, -2, -1, -1]), (4, [0, 0, 0, 0, -1, 0]),
+     (5, [0, 0, 0, 0, 0, -1]), (11, [0, 1, 0, 1, 1, 1])]
     (by decide +kernel) (by decide +kernel) unitPoly17 him
 
 /-! ### `I₁₄` -/
@@ -88,7 +90,8 @@ private def unitEmb14 : Fin 4 ↪ Fin 6 := ⟨![1, 2, 3, 4], by decide⟩
 private theorem unitPoly14 (x : Fin 4 → ℝ) :
     i6SixLine.G.eval (mellinZeroExtend unitEmb14 x) = i14ActivePoly x := by
   have h := jetFacePoly_eval unitEmb14 (ZPoly.ofN i6SixLine.G) x
-  rw [ZPoly.eval_ofN, show jetFacePoly 6 (List.ofFn fun i => (unitEmb14 i : ℕ)) (ZPoly.ofN i6SixLine.G) =
+  rw [ZPoly.eval_ofN,
+    show jetFacePoly 6 (List.ofFn fun i => (unitEmb14 i : ℕ)) (ZPoly.ofN i6SixLine.G) =
     [([0, 1, 1, 1], 1), ([0, 2, 1, 1], 1), ([1, 0, 1, 1], 1), ([1, 1, 0, 1], 1), ([1, 1, 1, 0], 1),
      ([1, 1, 1, 1], 2), ([1, 2, 0, 1], 1), ([1, 2, 1, 0], 1), ([2, 0, 1, 1], 1), ([2, 1, 0, 1], 1),
      ([2, 1, 1, 0], 1)] from by decide +kernel] at h
@@ -103,9 +106,10 @@ theorem f3cIsUnitValue_I6_I14 {ε : ℂ} (him : ε.im ≠ 0) :
     F3cIsUnitValue i14ActivePoly f3cI6 f3cLRI14 ε :=
   f3cIsUnitValue_of_face f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI14
     [1, 1, 0, 0, 0, 1, 0, 1, 0] (by decide +kernel) (by decide +kernel)
-    [0, 1, 1, 1, 1, 0] (by decide +kernel) unitEmb14 (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      [(1, [0, -2, -1, -1, -1, 0]), (2, [0, 1, 1, 1, 1, 0]), (5, [0, 1, 0, 1, 1, 0]),
-       (6, [0, 0, 0, -1, 0, 0]), (7, [0, 0, 0, 0, -1, 0])]
+    [0, 1, 1, 1, 1, 0] (by decide +kernel) unitEmb14
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    [(1, [0, -2, -1, -1, -1, 0]), (2, [0, 1, 1, 1, 1, 0]), (5, [0, 1, 0, 1, 1, 0]),
+     (6, [0, 0, 0, -1, 0, 0]), (7, [0, 0, 0, 0, -1, 0])]
     (by decide +kernel) (by decide +kernel) unitPoly14 him
 
 /-! ### `I₁₂` -/
@@ -123,9 +127,10 @@ theorem f3cIsUnitValue_I6_I12 {ε : ℂ} (him : ε.im ≠ 0) :
     F3cIsUnitValue (fun x : Fin 4 → ℝ => (bananaPoly false).eval x) f3cI6 f3cLRI12 ε :=
   f3cIsUnitValue_of_face f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI12
     [0, 1, 0, 1, 0, 1, 0, 1, 0] (by decide +kernel) (by decide +kernel)
-    [1, 1, 1, 0, 1, 0] (by decide +kernel) unitEmb12 (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      [(6, [-2, -1, -1, 0, -1, 0]), (9, [0, 0, 1, 0, 0, 0]), (14, [1, 1, 0, 0, 1, 0]),
-       (17, [1, 0, 0, 0, 1, 0]), (22, [0, 0, 0, 0, -1, 0])]
+    [1, 1, 1, 0, 1, 0] (by decide +kernel) unitEmb12
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    [(6, [-2, -1, -1, 0, -1, 0]), (9, [0, 0, 1, 0, 0, 0]), (14, [1, 1, 0, 0, 1, 0]),
+     (17, [1, 0, 0, 0, 1, 0]), (22, [0, 0, 0, 0, -1, 0])]
     (by decide +kernel) (by decide +kernel) unitPoly12 him
 
 /-! ### `I₁₈` -/
@@ -135,7 +140,8 @@ private def unitEmb18 : Fin 3 ↪ Fin 6 := ⟨![0, 1, 2], by decide⟩
 private theorem unitPoly18 (x : Fin 3 → ℝ) :
     i6SixLine.G.eval (mellinZeroExtend unitEmb18 x) = tadpoleCubePoly x := by
   have h := jetFacePoly_eval unitEmb18 (ZPoly.ofN i6SixLine.G) x
-  rw [ZPoly.eval_ofN, show jetFacePoly 6 (List.ofFn fun i => (unitEmb18 i : ℕ)) (ZPoly.ofN i6SixLine.G) =
+  rw [ZPoly.eval_ofN,
+    show jetFacePoly 6 (List.ofFn fun i => (unitEmb18 i : ℕ)) (ZPoly.ofN i6SixLine.G) =
     [([1, 1, 1], 1), ([1, 1, 2], 1), ([1, 2, 1], 1), ([2, 1, 1], 1)] from by decide +kernel] at h
   rw [h]
   simp only [ZPoly.eval, mono, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
@@ -148,9 +154,10 @@ theorem f3cIsUnitValue_I6_I18 {ε : ℂ} (him : ε.im ≠ 0) :
     F3cIsUnitValue tadpoleCubePoly f3cI6 f3cLRI18 ε :=
   f3cIsUnitValue_of_face f3cJet6 f3cTab6 rfl (G := i6SixLine.G) rfl f3cLRI18
     [0, 0, 0, 1, 0, 1, 0, 1, 0] (by decide +kernel) (by decide +kernel)
-    [1, 1, 1, 0, 0, 0] (by decide +kernel) unitEmb18 (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      [(22, [-1, -1, -1, 0, 0, 0]), (24, [0, 0, 1, 0, 0, 0]), (27, [0, 1, 0, 0, 0, 0]),
-       (32, [1, 0, 0, 0, 0, 0])]
+    [1, 1, 1, 0, 0, 0] (by decide +kernel) unitEmb18
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    [(22, [-1, -1, -1, 0, 0, 0]), (24, [0, 0, 1, 0, 0, 0]), (27, [0, 1, 0, 0, 0, 0]),
+     (32, [1, 0, 0, 0, 0, 0])]
     (by decide +kernel) (by decide +kernel) unitPoly18 him
 
 end QED.ThreeLoopE

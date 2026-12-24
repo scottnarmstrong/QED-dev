@@ -5,7 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.ThreeLoopE.SetEF3cValDef
+public import QED.ThreeLoopE.SetEF3cValSym
 public import QED.ThreeLoopE.SetEMastersPhysicalFace
 public import QED.ThreeLoopE.SetEMastersPhysicalShared
 import QED.DimReg.LineFaceJet
@@ -16,7 +16,7 @@ import QED.DimReg.LineFaceRelabel
 
 The value of a line family at a label with nonnegative powers is a Gamma factor times the line
 value of its polynomial on the face of the positive powers
-(`LineFamily.exists_isLPLineValue_face`). We deduce the two forms used for the masters: line values
+(`lineFamily_exists_isLPLineValue_face`). We deduce the two forms used for the masters: line values
 on the six lines (`f3cVal_exists_lineValue`), and unit values on a face, where the direction of
 convergence comes from a checked certificate (`f3cIsUnitValue_of_face`).
 -/
@@ -31,7 +31,7 @@ namespace QED.ThreeLoopE
 
 /-- **The value of a line family on a face** as a line value, for any direction in which the
 integrals of the face converge. -/
-theorem LineFamily.exists_isLPLineValue_face {N M : ℕ} (F : LineFamily N) {G : NPoly}
+theorem lineFamily_exists_isLPLineValue_face {N M : ℕ} (F : LineFamily N) {G : NPoly}
     (hG : F.S.G = G) (n : Fin N → ℤ) (hn : ∀ i, 0 ≤ n i) {d : ℂ} (hd : Irr d) (g : Fin M ↪ Fin N)
     (ha : ∀ j, j ∈ Set.range g ↔ 0 < n j)
     (hp : ∀ x ∈ posOrthant M, 0 < G.eval (mellinZeroExtend g x))
@@ -69,13 +69,6 @@ theorem lineFace_linear_witness {N M : ℕ} {G : NPoly} {q : List ℤ}
   · exact absurd ((ha i).2 h) hi
   · exact h
 
-/-- The dimension `4 - 2 ε` is not rational for nonreal `ε`. -/
-theorem irr_four_sub_two_mul {ε : ℂ} (h : ε.im ≠ 0) : Irr (4 - 2 * ε) := by
-  intro q hq
-  have H := congrArg Complex.im hq
-  norm_num [sub_im, mul_im] at H
-  exact h (by linarith)
-
 /-- The value at a label with positive powers on the six lines. -/
 theorem f3cVal_exists_lineValue (A : JetFamily 6 9) (T : List (List ℤ × List ℤ))
     (hLp : A.F.Lp = 4) {G : NPoly} (hG : A.F.S.G = G) (n p : List ℤ) (hn : ∑ b, toVec 9 n b = n.sum)
@@ -92,7 +85,7 @@ theorem f3cVal_exists_lineValue (A : JetFamily 6 9) (T : List (List ℤ × List 
   have he (x : Fin 6 → ℝ) : mellinZeroExtend (Function.Embedding.refl (Fin 6)) x = x :=
     funext fun i => mellinZeroExtend_apply (Function.Embedding.refl (Fin 6)) x i
   have hr (j : Fin 6) : j ∈ Set.range (Function.Embedding.refl (Fin 6)) := ⟨j, rfl⟩
-  obtain ⟨v, hv, hval⟩ := LineFamily.exists_isLPLineValue_face A.F hG q
+  obtain ⟨v, hv, hval⟩ := lineFamily_exists_isLPLineValue_face A.F hG q
     (fun i => by have := hq1 i; omega) (irr_four_sub_two_mul him) (Function.Embedding.refl _)
     (fun j => ⟨fun _ => by have := hq1 j; omega, fun _ => hr j⟩)
     (fun x hx => by rw [he, ← hG]; exact A.F.pos x hx) (fun j hj => absurd (hr j) hj) w h hh
@@ -130,7 +123,7 @@ theorem f3cIsUnitValue_of_face {M : ℕ} (A : JetFamily 6 9) (T : List (List ℤ
       (measurable_mellinZeroExtend g)
       (fun x hx => mellinZeroExtend_nonneg g fun i => (mem_posOrthant.1 hx i).le)
       (fun x i => mellinZeroExtend_apply g x i) c s
-  obtain ⟨v, hv, hval⟩ := LineFamily.exists_isLPLineValue_face A.F hG (toVec 6 q) h1.2.1
+  obtain ⟨v, hv, hval⟩ := lineFamily_exists_isLPLineValue_face A.F hG (toVec 6 q) h1.2.1
     (irr_four_sub_two_mul him) g ha (lineFaceBasis_eval_pos hB g hact)
     (lineFace_linear_witness hlin g ha) w _ (lineFaceBasisDim_pos hB) hbase
   rw [show toVec 6 q ∘ g = fun _ => 1 from funext h1.1] at hv
