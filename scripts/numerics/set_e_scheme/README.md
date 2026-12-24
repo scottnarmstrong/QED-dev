@@ -6,6 +6,7 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 |---|---|
 | `H3-v3.md` | **current**: what each of the ten families must supply (O1 to O12), with status; section 8 lists the changes. Not yet reviewed |
 | `H3-v2.md` | reviewed; superseded by version 3 |
+| `CTDR.md` | the counterterm share in dimensional regularisation equals `setEBridgeCt`, derived independently (`cited/plans/schemeB/ctdr`). Not yet reviewed |
 | `ASSEMBLY-GAP-v2.md` | **current**: the cross statement that is to replace `hresM` and `hresD`, the counterterm share, and the open obligations. Not yet reviewed |
 | `ASSEMBLY-GAP.md` | first version, reviewed; superseded by version 2 |
 | `PROOF-SOFT-v4.md` | **current** proof that the soft terms cancel; section 16 lists the changes. The new parts are not yet reviewed |
