@@ -14,6 +14,8 @@ public import QED.ThreeLoopE.SetEThmRA2a
 public import QED.ThreeLoopE.SetEThmRA2b
 public import QED.ThreeLoopE.SetEThmRJ2aData
 public import QED.ThreeLoopE.SetEThmRY2a
+import QED.ThreeLoopE.SetEThmRVan
+import Mathlib.Tactic.Ring
 
 /-!
 # The unsubtracted terms of the two-loop densities as label tables: the kernel checks
@@ -120,5 +122,19 @@ def numB : List (List ℤ × List (ℕ × ℕ)) := (ThmR.A2b.data.tm 0).num.map 
 theorem chkB : nChk F2bBare.line F2bBare.lineExt sgn [1, 1, 3, 2, 0, 0, 0, 0, 0]
     (pad9 (SetECert.f2bV0pTarget ++ v0pCompletionB)) F2bBare.blk F2bBare.atm 2 numB = true := by
   decide +kernel
+
+theorem evC_mulN (a : List ℤ) (d : ℂ) :
+    ThmR.evC (mulN a) d = 8 * (d - 1) * (d - 2) * ThmR.evC a d := by
+  have h (b : ℤ) (c : List ℤ) : ThmR.evC (c.map fun u => b * u) d = b * ThmR.evC c d := by
+    induction c with
+    | nil => simp [ThmR.evC]
+    | cons a c ih => simp only [List.map_cons, ThmR.evC, ih]; push_cast; ring
+  rw [mulN, ThmR.evC_cadd, h, ThmR.evC, ThmR.evC_cadd, h, ThmR.evC, h]
+  push_cast; ring
+
+theorem len_ok : (∀ t ∈ SetECert.f2aS0Target ++ s0Completion, t.1.length = 5) ∧
+    (∀ t ∈ SetECert.f2aV0tTarget ++ v0tCompletion, t.1.length = 5) ∧
+    (∀ t ∈ SetECert.f2aV0pTarget ++ v0pCompletion, t.1.length = 5) ∧
+    ∀ t ∈ SetECert.f2bV0pTarget ++ v0pCompletionB, t.1.length = 5 := by decide +kernel
 
 end QED.ThreeLoopE.F2aBare
