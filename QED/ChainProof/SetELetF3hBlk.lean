@@ -23,8 +23,8 @@ import Mathlib.Tactic.Ring
 # Numerators in the atoms of f3h, and the block of the lines `3`, `4`
 
 A numerator of a term of f3h is a list of monomials in the atoms. The atoms `0, 1, 8, 9` are the
-variables `u, x, v, y` of the rainbow block of the lines `3`, `4` with the photons `0`, `1`; the atoms
-`2, 3` belong to the one-loop block of the line `5`.
+variables `u, x, v, y` of the rainbow block of the lines `3`, `4` with the photons `0`, `1`; the
+atoms `2, 3` belong to the one-loop block of the line `5`.
 
 * `sum_t2`: the value of a numerator that is linear in the atom `3`.
 * `outI`: the integrand of the two-loop block with the powers `(4, 2)`; `integrable_outI`.
