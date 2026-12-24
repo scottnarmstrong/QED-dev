@@ -102,3 +102,96 @@ P0' steps 1-3 use the electron factor. *Repair:* with photon damping, bound the 
 - PROOF-SOFT-v3 sections 10-15 and the later parts of H3-v2 and ROUTE were not read in full.
 
 Scripts: rays.py, split_check.py, corner.py, domain.py (wordlist.py is a helper).
+
+# Round 2 (ASSEMBLY-GAP-v2.md 4d334b3, DR1.md 872a984)
+
+2026-12-24. Same rules and marks. Read in addition: SetECtTotalMain, SetECtTotalLink, SetEAssemblyLimit, SetEFamilyLimits, SetEBridgeSum, SetEInterior (he6); SETE-NORMALIZATION.md, SETE-COUNTERTERMS.md; dr1_fan.py and the outputs; PROOF-SOFT-v4 rules 1-5 and section 16.
+
+## Verdicts
+
+| item | verdict |
+|---|---|
+| 1. hcross (section 1) | HOLDS (by reading; not elaborated in Lean) |
+| 2. counterterm share (section 3) | HOLDS WITH GAPS: definition right, one normalisation error (R1), two misleading sentences (R5) |
+| 3. product DR, B.1-B.6 (section 4) | HOLDS WITH GAPS: B.1-B.5 right; B.6 needs a repair (R2) |
+| 4. DR1.md | HOLDS. The ray table misses one ray per family (R3) and one sentence is false (R4); the conclusion is unaffected |
+| 5. obligations (section 5) | HOLDS WITH GAPS: no circularity, list incomplete and D2 misplaced (R6) |
+
+## Findings
+
+**R1. MAJOR (normalisation, section 4 TOT-D). The factor 8(d-1)(d-2) is missing.** [H]
+The note states both sum DR[letters] + CT_DR = G_DR and sum rd_f = setEConst (sum DR[letters] + CT_DR) = (4pi)^{3(2-d/2)} G_DR/64.
+But setEConst = (4pi)^{3(2-d/2)}/(512(d-1)(d-2)) (SetEInterior.lean), and the letters and setEBridgeCt carry the raw projector. The two lines differ by 8(d-1)(d-2), which is 48 at d = 4.
+*Repair:* sum DR[letters] + CT_DR = 8(d-1)(d-2) G_DR, with G_DR in F2-normalised lower functions. The second line is then right, as is M1 with 1/64.
+
+**R2. MEDIUM (B.6 items 1 and 3).** [H]
+(a) "nu in C^9" is wrong. The parent has 3 photon and at most 5 electron lines, so at least one of the nine denominators is only a numerator. No Schwinger parameter, and no regulator, belongs to it. Regulate the parent lines (at most 8) and keep the other indices at integers <= 0; IBP relations respect this.
+(b) Item 3 argues "never satisfied at positive integers". The labels also have indices 0 and negative on parent lines (contracted lines, numerators, scaleless completions). There the one-line hyperplane nu_e = -n does contain the point.
+*Repair:* use the parent-lifted density, where the order of every one-line contraction is >= 1 (this is what the fans show); or keep 1/Gamma(nu_e), whose zero cancels this simple pole. Say that the label value is defined by that limit.
+The conclusion of B.6 stands.
+
+**R3. MEDIUM (DR1 section 2, completeness). The overall UV ray (-1,...,-1) is missing in all ten families.** [C; H]
+The script takes the fan of U and F modulo (1,...,1), normalised to trop F = trop U. That is the projective integral; the overall scale gives a further factor Gamma(...), whose ray has F < U.
+Its h is 3 in their convention, d-coefficient -3/2, delta-coefficient (1,1,1). It is nonzero, so (DR1) is unaffected. The radius 1/3 also stands: this ray gives |d-4| = 2k/3 at the least.
+*Repair:* add the ray and one line on why it is the only one: where F < U strictly only the fan of U acts, and its lineality is (1,...,1).
+
+**R4. MINOR (DR1 section 2). "The results are the same at both values of d" is false for the orders.** [C, from their own outputs]
+In all ten families some rays (mostly h = 2 with all three photons) have order 2 at d = 4 and 1 at d = 823746551237; for h, i, j this includes the h = 0 ray of photon 0. The rays, the critical set and the bound "order >= 1 at h = 0" are the same.
+For poles at d != 4 the generic value is the relevant one, so quote that. Eight outputs contain an entry "order None" (all families except g and j); say what it means (I read it as: no term up to the cut).
+
+**R5. MINOR (section 3, wording).** [H]
+- "setEConst carries 512(d-1)(d-2)": it is in the denominator. Compared with `hdr`, dr_f = setEConst (F_f + ct_f) gives N0 = (4pi)^{3 eps} exactly.
+- "N0 carries the (4pi) and Gamma normalization": the Gamma part is not in N0. It is g in `SetEMasterValues`: masters are I/(pi^eps Gamma(1+eps))^3 and the LR loop factor is pi^eps, so g = Gamma(1+eps)^3. Then N = N0 g, continuous at 0 with value 1, as hN, hN0 need.
+- ct in one family: consistent. hDR involves only dr_f - rd_f, hasm only the sum. The model side has ctCoeff outside the families, and hcross contains it once on each side.
+
+**R6. MEDIUM (section 5).** [H]
+(a) X is listed as "from M1, M2, D1, M3", the text below says "M1-M3 and D1-D2". With ct_f defined through CT_DR, hcross does **not** use D2 or B.6. Both belong to **hasm**: CT_DR = setEBridgeCt, and F_f(d,0) = the bridge's family values.
+(b) Missing from the list for the theorem as a whole: hasm itself (`SetEBridgeHyps` for the values F_f(d,0), by B.6; `SetEMasterValues`; h1), (FAM), and hdiag. (FAM) also enters D1.
+(c) D2 is not "new, open" without evidence. SETE-COUNTERTERMS.md compares the 71 graphs with on-shell counterterms with the I15, I16, I18 terms exactly, at six rational d. Open are: symbolic d, the identification of its lower-loop values with DR values in the sense of section 4, and Lean.
+(d) M1: "= G_M/64 + o(1) at each (4, lambda, Lambda)" is not meaningful at a fixed point. ASSEMBLY's corollary is an exact identity, given (I'); state it so.
+(e) hcross follows from c_M = c_D because both limits exist and l and M are independent factors. Say it; D1 alone gives no limit, M3 is needed.
+
+**R7. MINOR.** B.1 should also list the on-shell row part (e^{-Vx^2}, by Step 0) and the soft letters (at fixed a > 0, any d). Section 1 cites SetEAssemblyLimit.lean under ThreeLoopE; it is in QED/ChainProof.
+
+## Item 1 in detail [H]
+
+- Types: z : (R x R) x C, filter (nhdsWithin x atTop) x l; ctCoeff is coerced to C as in the present hresM; `sum f, rm f .. + ct` parses as (sum) + ct, as there.
+- Step 1: hv needs hl, hasm, h1, hN, hN0, and no hresM or hresD. In `tendsto_sum_of_family_limits` it is a separate input, so it can be extracted. The two constants named a1SixSetE are equal by `a1SixSetE_eq`.
+- Step 2: adding hD0 composed with snd removes the DR sum; `map_fst_prod` needs exactly l.NeBot. No uniformity is lost, since the function no longer depends on z.2.
+- Step 3: the old theorem accepts any complex c.
+- Every hypothesis is used. As before, all objects are variables: with dr, rd chosen freely (e.g. rd := dr - fin) hDR is empty and hcross is the conclusion. The content sits in the definitions of section 3, so the wrapper should be applied to those.
+
+## Item 3 in detail [H]
+
+- B.1 without electron damping: right. Prop. I(b) bounds the undamped massless block for 3 < d < 5, and its block bound does not use electron exponentials. At fixed a the block constant is homogeneous, so it is power-bounded for B.2.
+- Exact D letter: after electron integration it is (label in the two soft photons) x (function of the hard photon), because the hard factor is taken at zero soft momentum. T_C acts on the label only. Given K1 this holds in b, e, g, h, j; for g T_C is 0.
+- f3h C2: the letter is sigma(a_soft) x K(b1, b2), with K = kappa_1 V_2 + kappa_2 V_1 up to a factor: a finite sum of products. It is a product only for the sum after the UV letters (H3-v2, K1); B.4 must be applied to that sum. The lower orders of the single terms are power faces and are covered by B.2.
+- f3b, f3e {D,B}, {D,A}: sharp block constant in one soft photon times reduced label, a product; zero singly by counting. f3h {D,A}: the sharp part is a product; the row part e^{-Vx^2} is a chain density (soft row) and enters the D label.
+
+## Item 4 in detail
+
+- Section 1, items 1-6: checked again, correct. The common basis B is a vertex of both polytopes since h_{U+A} = h_U at v, v+, v-. For cones that also have rays outside C, one more line is needed: a common vertex of Newt(U+A) gives Phi >= c prod t_j^{-k_j} over the outside rays, and all derivatives are bounded by powers of the same t_j, so the exponential is flat there. [H]
+- Section 3: the two-variable formula is right. The linearity of the order on a cone holds per numerator monomial, not for the order of the signed sum; say "for each monomial". One can say more: by the lemma cut rays are one-signed, so each single I_Q is already holomorphic at delta = 0. This is what the definition of DR[g] in v2 uses. [H; C]
+- Section 4: for a two-loop sharp block the hyperplane contains the sum of the block's delta_i. [H]
+- **Independent fans, own code** (`fan2.py`): affine fan of U and U+A, not projective; electrons merged. All ten families, uncut; and with the photon cuts for the six families with at most 7 parameters. [C]
+
+  | words | dim | rays in C, uncut | theirs | mixed | h = 0 | with cuts: rays, mixed |
+  |---|---|---|---|---|---|---|
+  | 010212 | 8 | 25 | 24 (a) | 0 | 8 | not run |
+  | 012012, 012021, 012102 | 8 | 26 each | 25 (c, d, f) | 0 | 8 | not run |
+  | 010221, 011202 | 7 | 20 | 19 (b, e) | 0 | 6 | 24, 0 |
+  | 012201 | 7 | 19 | 18 (g) | 0 | 6 | 23, 0 |
+  | 012120 | 7 | 24 | 23 (i) | 0 | 7 | 27, 0 |
+  | 011220 | 6 | 16 | 15 (h) | 0 | 4 | 23, 0 |
+  | 012210 | 6 | 16 | 15 (j) | 0 | 5 | 22, 0 |
+
+  The difference is one ray each time, the overall ray of R3. The match of words to families is by dimension and counts. With cuts, the h = 0 rays are still only one-line contractions.
+  This replaces "the 3-loop hull did not finish" of round 1.
+
+## Not checked in round 2
+
+- Lean elaboration of hcross; their engine orders (I did not rerun dr1_fan.py, only read its outputs); the numerators.
+- Cut fans of a, c, d, f by computation (the lemma covers them).
+- K1 for each family and the 768K polynomial itself; taken from H3-v2 and SETE-SOFT-AUDIT.
+- PROOF-SOFT-v4 beyond rules 1-5 and section 16; Lemmas P0' and P1 were not refereed.
+- Symbolic-d proof of D2; M3, (FAM), (I'), TOT-M, input (N) at complex d.

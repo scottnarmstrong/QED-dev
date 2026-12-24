@@ -85,3 +85,54 @@ I did not see the earlier reader's verdict or the first version of the proof. Qu
 - **Lemma P0'** is stated too widely: it does not cover the true on-shell row of a one-loop self-energy, and its rule 1 damps with electron lines, against D-70. Not proved until repaired.
 - **Findings 3, 5, 6:** repaired in version 3 at fixed parameters. The mixed UV and soft region stays open.
 - Ray tests, not proofs. Scripts: branch set-e-study-scripts, sharp/absent.py and sharp/onesoft.py.
+
+# Verdict on version 4 of the proof and version 3 of the family statement, 2026-12-24
+## 1. The lists
+
+| family | forests | letters |
+|---|---|---|
+| f3a | 1, P, Q, A, B, AB, PA, QB | all vertex blocks, sharp; no mass row, no soft letter |
+| f3b | 1, P, B, A, PA, BA; D, AD, BD, ABD; E, AE, BE, ABE; DE, ADE, BDE, ABDE | on-shell row in A; true insertion nonzero **only in A, BA, AE**; BD, ABD, BDE, ABDE are zero |
+| f3g | 1, P, Q, A, PA, QA; D, AD | on-shell row in A; true insertion nonzero **only in A** |
+| f3h | {1, A, B, AB} x {1, C, D, E, DC, EC} | on-shell rows in A and B; T_DC = T_C(T_D N) |
+| f3i | 1, P, A, B, PA, PB; C, PC, AC, BC, PAC, PBC | A, B vertex blocks; P sharp mass; no on-shell row |
+
+**f3h can be defined with 16 terms instead of 24.** T_C leaves the term {D,A} unchanged, so {D,A} and {D,C,A} cancel exactly. The same holds with B added, and for the mirror. So {D,A}, {D,A,B}, {D,C,A}, {D,C,A,B}, {E,B}, {E,A,B}, {E,C,B}, {E,C,A,B} can be dropped.
+
+- The function is the same, so this does not change D-70. The order of A and D then does not matter, and O6' is not needed for f3h.
+- We confirmed the identity with our own scan letters, at d = 4 and one random d. The control, T_C on the full D term, is not the identity.
+- T_C must still act on the full D term, with its [3,1,0] part.
+
+## 2. To correct before the definitions are frozen
+
+- [ ] **T1. Order of nested blocks.** `PROOF-SOFT-v4.md`, rule 1, says "inner block first". D-70.2 says P before A for f3j. D-70 rules. It matters in f3j only.
+- [ ] **T2. Completion, O1 of `H3-v3.md`.** `SetETraceRemainder*` is specialised to d = 4 in **every** family. The table that depends on d is `f3xScalelessCompletion` in `SetETraceCompletion*`, and it exists for all ten families, f3b and f3e included. It is equal to our fitted tables. A definition for d near 4 has to use the completion.
+- [ ] **T3. Sign of the f3h C2 letter**, section 1 of `H3-v3.md`: `-4 [k1 V2 + k2 V1] * sigma`. The sign -4 belongs to the Euclidean label J(1,2). Since sigma = -J(1,2), it is **+4** with sigma.
+- [ ] **T4.** Please write the lists into H3, and say that each photon of a block is damped **once**. Rule 1 taken literally would damp the inner photon of PA twice.
+- [ ] **T5.** "A unit insertion has no letter" is true only after the electron integration. The terms PC, PAC, PBC of f3i are not zero pointwise and must stay in the definition.
+- [ ] **T6.** The paragraph "Consequence" in section 7.1 still puts f3h {D,A}, {D,C,A} under Lemma V alone.
+
+## 3. f3e from f3b, f3f from f3d
+
+We tried to refute this and could not.
+
+- The traces agree under the Lean permutation with d symbolic: 909 labels for f3e and f3b, 2715 for f3f and f3d.
+- Every forest and every letter has its mirror: f3b (A, B, P, D, E) goes to f3e (B, A, P, D, E), and f3d (A, P, Q) to f3f (A, Q, P).
+- **One thing depends on the labelling:** the sum b + e + h = 0 at each point, and "label by label" in Theorem 2. With f3b in the place of f3e it vanishes only after symmetrisation. So rename the photons at the level of the family integrals, or symmetrise first.
+
+## 4. The two lemmas
+
+- [ ] **P1: true, but the written proof covers other cases.** In f3b, f3e and f3g every P and Q is a **vertex** block at one end of the outer photon, with the external vertex outside it. Version 4 treats a block that contains the external vertex, and a self-energy block. Neither occurs there. Proof that works: the block constant is proportional to gamma_nu, so the reduced graph is the one-loop F2 density `alpha V^(-h) [4x - 2(d-2)x^2] exp(-V x^2)`. After the electron integration it is O(a^(-(Re d - 1)/2)). The auditor checked all eight terms against this density to 12 digits, at d = 3.6, 4 and 4.37.
+- [x] **P0', step 2: right.** The bound decreases in every photon parameter, so it is uniform for a_s >= eta, but not as eta goes to 0. It is a statement after the electron integration and gives no pointwise bound.
+- [ ] In PA of f3j the on-shell row carries `exp(-V x^2)` for photon 2, so "all photons of the block are damped" is false there. It is harmless, because photon 2 is never soft in f3j. Please say so.
+
+## 5. The family statement
+
+No objection of substance. **We would call `H3` final once T1 to T3 are corrected and the lists are written in (T4).**
+
+## How far this was checked
+
+- We confirmed T1, T2, the convention for sigma behind T3, and the identity for f3h ourselves. The rest is the auditor's work.
+- One correction on our side: our review of version 3 had accepted the damping of all lines of a block. That was wrong; the photon parameters only, as in D-70.
+- Not checked: K1 and K3 on f2a, (FAM), (I'), the mixed region of Lemma F2 (e).
+
