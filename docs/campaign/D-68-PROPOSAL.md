@@ -29,10 +29,11 @@ until Scott rules and the ruling is recorded in `DECISIONS.md`. Evidence: `SETE-
 ## What could still go wrong
 
 - No majorant has been built for any family; margins are ray checks, not integrability proofs.
-- The full three-loop sum is argued from its pieces, not computed coefficient by coefficient.
+- The full three-loop sum closes except for two-loop constants not yet computed in either scheme
+  (`SETE-RESIDUAL.md` section 9b.2). They affect the closing value, not any family's domination.
 - The f3h C₂ and f3b E coefficients are computed at d = 4 only.
-- Undamped margins away from d = 4 are checked for f3j only, and there with the K mass, not the on-shell
-  mass that item 3 prescribes. Rechecking this is a small offline run and should precede the Lean work.
+- Undamped margins away from d = 4 are checked for f3j only (with the on-shell mass of item 3: margin 1
+  at d = 4 and at two random d).
 
 ## Alternative
 

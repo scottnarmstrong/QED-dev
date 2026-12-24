@@ -18,8 +18,11 @@ no known obstruction is left. This is not yet a proof: the items marked [A] and 
 - **Three loops, two soft photons.** All coefficients are 16·J(label)·F2_1, at d = 4 and at random d,
   and equal those of F1 **[C]**. The combination `r₂` of section 7 is identically absent.
 - **f3h [C].** Closed-form undamped terms, margin 1 at d = 4. No damped term is kept anywhere.
-- **Remaining [A]/[O]:** the f3h C₂ and f3b E coefficients in DR (computed at d = 4 only); the coefficient-by-coefficient
-  three-loop sum; all majorants.
+- **Ten-family bookkeeping (section 9b.2).** All 111 forest terms are listed and typed; the face counts
+  equal the counterterm insertion counts. Every one-loop finite constant is scheme independent [C].
+- **Open [O], precisely:** (i) the scheme difference of the two-loop finite constants t₂, μ₂ (and the
+  two-loop contact row), which multiply only F2_1 and F2_1′; (ii) the one-soft faces f3h C₂, f3b E,
+  f3e E and the matching F₁ faces at d ≠ 4. All majorants remain to be built.
 - **The bare projected sum does not give `a1SixSetE` in DR.** Mass counterterms and the Ward
   (charge) terms are needed there too, and they are the same polynomial as in the model.
 - D-67's phrase "a commutative-ring identity valid in both schemes" is justified only with the
@@ -301,14 +304,15 @@ f3h keeps no damped term.
 
 ### Can f3j start now as the pilot?
 
-**Yes, for the domination part of f3j at d = 4 with the undamped terms. Not for a closing lemma, which
+**Yes, for the domination part of f3j near d = 4 with the undamped terms and the on-shell mass. Not for a closing lemma, which
 needs all families.** It does not depend on f3h: the f3j terms use label (2,2) and label (1,2), and the
 shared label (2,2) is fixed on the F₁ side by the `−128·D₃` part of f2b E.
 
 Evidence it rests on:
 
-- subtracted f3j, 12 undamped terms: margin 1 on all 518 vectors, at d = 4 with on-shell mass in A, and
-  at a random d with K mass in A (ray entries ≤ 4) [C];
+- subtracted f3j, 12 undamped terms: margin 1 on all 518 vectors, at d = 4 and at two random d with
+  the on-shell mass in A (closed form for all d, section 9b.1), and at a random d with the K mass in A
+  (ray entries ≤ 4) [C]. So no (d−4)ᵏ coefficient has margin below 1;
 - its D face is 16·J(2,2)·F2_1 and its C face −4·J(1,2)·F2_2[f2b] at random d [C], and F1 of f2b carries
   the matching coefficient of label (2,2) at symbolic d [C];
 - f3j's completion is known for all d, unlike those of f3b, f3g, f3h, f3i;
@@ -318,7 +322,100 @@ Evidence it rests on:
 What it does not rest on, and could still go wrong: no majorant has been built; margins are ray checks,
 not a proof of integrability; the E6P0 certificates for the damped terms do not carry over; the f3j
 block P uses the K mass at two loops, and the finite constant this leaves (μ₂ of section 5) is needed only
-at closing time.
+at closing time. Its scheme independence is open (section 9b.2); that affects the closing value, not the
+f3j domination.
+
+## 9b. f3j with on-shell mass at generic d, and the ten-family bookkeeping
+
+### 9b.1 On-shell mass at generic d [C]
+
+The one-loop on-shell mass integrand is `[2 + (d−2)x]·V^(−d/2)·e^(−Vx²)` (labels of `F1aS0`: 4, d−2, 2−d on (1,1), (0,1), (1,0),
+fitted at d = 3…7). Lifted to the parent powers (1,2) it is, exactly,
+
+    α_e · V^(−d/2) · [ f_d(x)/V + ρ_d(x) ] · e^(−Vx²),
+    f_d = 2 + (d²−4)x/2,   ρ_d = x(2−x)(2 + (d−2)x).
+
+At d = 4 this is `2[(1+3x)/V + (1+x)x(2−x)]`, the recipe of SETE-E6P0. The leading A coefficient of
+f3j times V³ is linear in x at a random d as at d = 4, so it splits uniquely as
+`M·f_d/2 + N·(3x−2)`. Here `(3x−2)` is the unique linear shape whose UV weight vanishes for every d.
+The on-shell term `M·μ_d` is therefore defined for all d.
+
+**f3j margins, 12 undamped terms, on-shell mass with these shapes:** 1 on all 518 vectors at d = 4,
+d ≡ 987654321 and d ≡ 55555555557 (mod 2⁶¹−1). At d = 4 the generic code reproduces the earlier run.
+
+**O(d−4) terms.** Every Laurent coefficient along a ray is a polynomial in d. Its value at a random d
+is nonzero unless the polynomial vanishes, so the random-d margin is the minimum of the margins of
+all its (d−4)ᵏ coefficients. Hence no (d−4)ᵏ coefficient has margin below 1 at any ray in the list.
+d = 4 + (small rational) is just another generic residue mod p, so the residues tested are not near 4.
+Caveat: the engine keeps the power U⁻² of d = 4. The factor U^((4−d)/2) moves every ray order by
+O(d−4), so the statement is for d near 4, which is all that is needed.
+
+### 9b.2 Ten-family bookkeeping
+
+Sign of a forest term: (−1)^(number of elements). Each term's integrated value is the product of the
+element constants times the reduced object. Forests (SETE-E6P0 and sections 7a, 8):
+
+| family | forests (111 terms in all) | elements |
+|---|---|---|
+| f3a | 1 P Q A B AB PA QB | A,B 1-loop vertex → f2a; P,Q 2-loop vertex → F2_1 |
+| f3b | 1 P B A PA BA, ×{1, D, E, DE} (18) | B vertex → f2b; A SE → f2a; P 2-loop vertex; D two-soft (1,1,2); E one-soft |
+| f3c | 1 P Q | P,Q 2-loop vertex |
+| f3d, f3f | 1 P Q A PA QA | A vertex → f2a; P,Q 2-loop vertex |
+| f3e | mirror of f3b (18) | A vertex → f2b; B SE → f2a; D two-soft (2,1,1); E one-soft |
+| f3g | 1 P Q A PA QA D AD | A SE → f2a; P,Q 2-loop vertex; D two-soft (1,2,1) |
+| f3h | 1 A B AB, ×{1, C₂, D, E}, DC₂ ADC₂ EC₂ BEC₂ (20) | A,B SE → f2b; C₂ one-soft (two-order); D,E two-soft (3,1) |
+| f3i | 1 P A B PA PB C PC AC BC PAC PBC | A,B vertex → f2b; P 2-loop SE → F2_1; C one-soft → F2_2[f2a] |
+| f3j | 1 P A PA C PC AC PAC D AD CD ACD | A SE → f2b; P 2-loop SE; C one-soft → F2_2[f2b]; D two-soft (2,2) |
+
+**Counts [C]** (`book.py`, from the forest lists). They equal the counterterm insertions of the
+quenched theory:
+
+| face type | reduced object | found | counterterm insertions |
+|---|---|---|---|
+| one-loop vertex | f2a, f2b | 4, 4 | 4 internal vertices of each two-loop graph |
+| one-loop SE | f2a, f2b | 3, 3 | 3 internal electron propagators of each |
+| two-loop vertex | one-loop graph | 12 | 6 two-loop vertex graphs × 2 vertices |
+| two-loop SE | one-loop graph | 2 | 2 two-loop SE graphs × 1 propagator |
+| one-soft | F2_2[f2a], F2_2[f2b]; F₁ faces of f2a (2), f2b (1) | 5 | external-vertex positions; F1_1·a₂ soft part |
+| two-soft | F2_1 | 6 | F1_2·F2_1 soft part, label by label |
+
+**Pairing with the counterterm polynomial.** Vertex and k̸ faces enter only through
+`t₁ = 2(w₁−v₁)`, `t₂`; mass faces through `μ₁ = m₁ − Y₁`, `μ₂`; soft faces drop out by `s′ = s`,
+`S₂′ = S₂` (section 7a); contact rows are finite. `ring4.py` checks the identity
+`a = K2(y; μ)/(1 + K1(y; μ))` exactly to order x³, with independent K constants **[C]**.
+
+**One-loop constants are scheme independent [C]** (`sch1.py`, `sch2.py`). For each face row, compare
+the finite part (DR, Γ(1+ε) removed, minus the model, log Λ² removed) with its pole coefficient. The
+block integral factorizes as (block scale integral) × (reduced integral at d), so this is a
+one-dimensional computation:
+
+| row | pole | DR − model | ratio |
+|---|---|---|---|
+| vertex block (f2a, both) | 1 | −1/2 | −1/2 |
+| SE graph row (f2b A) | −1 | 1/2 | −1/2 |
+| SE mass row (f2b A) | 3 | 5/2 | 5/6 |
+| on-shell m₁ | 3 | 5/2 | 5/6 |
+| contact rows | 0 | 0 | — |
+
+Within each Ward class the ratio is the same, so every pole-free combination has no scheme
+difference: `t₁` and `μ₁` are the same in both schemes. The vertex row includes the d-dependence of
+its reduced integrand, `(d−2)²(d+2)(d+4)/8` times F2_1's (exact, pointwise).
+
+**Two-loop constants [O].** With the one-loop constants written as pole × (L + ρ_class) + finite
+(`cas.py`), `t₂ − 2(w₂−v₂)` and `μ₂ − (m₂−q₂+w₂)` still contain L and ρ. Their scheme independence
+therefore rests on the two-loop K constants v₂, w₂, q₂ of the twelve two-loop vertex blocks and two
+two-loop SE blocks, together with m₂ in both schemes. None of these was computed. They multiply only
+F2_1 and F2_1′, so a₃ in the two schemes can differ at most by one number of the form
+`Δt₂·F2_1 + Δμ₂·F2_1′ + Δ(two-loop contact)`.
+
+**Status of every input:**
+- generic d [C]: f2b A rows; f3j C, f3i C; all six two-soft faces and F₁'s two-soft function; one-loop
+  scheme constants; f3j margins.
+- d = 4 only [C]: the other UV face factorizations; f3h C₂, f3b E (f3e E by mirror); margins of f3b,
+  f3g, f3h, f3i.
+- argued [A]: the forest grouping (Bogoliubov); one f2a one-soft face −4·F1_1.
+- open [O]: two-loop constants in both schemes; one-soft faces f3h C₂, f3b E, f3e E and F₁'s
+  one-soft faces at d ≠ 4.
 
 ## 10. Limits
 
@@ -342,6 +439,10 @@ Second orchestrator check, same day, by rerunning the study's own scripts (not i
 F1[f2b] margins (`f1b_new.py`), f3h margins with the controls bare and without C₂ (`hmar.py`), and the
 f3h C₂ coefficient `8·F1_1 − (8/3)·m₁` (`hint.py`) all reproduce.
 
+Third orchestrator check, same day: the one-loop scheme differences of section 9b.2 for the mass (5/2)
+and the graph row (1/2) agree with the textbook on-shell mass shift and Z₂ in the two schemes, computed
+separately. `book.py` and `ring4.py` were rerun and reproduce.
+
 ## 11. Reproduction
 
 A copy of the scripts is in the untracked folder `.scratch/set_e_residual/` of the laptop checkout.
@@ -361,5 +462,7 @@ Scripts in `/private/tmp/claude-501/s/967245993285/scratchpad/residual/` (tempor
 | `newsoft2.py`, `ns3.py` | two-loop test with the undamped term |
 | `nsm.py`, `nsmd.py`, `f1a_new.py` | margins of section 7a (d = 4; random d; F1 of f2a) |
 | `gend2.py`, `f1d.py`, `softCi2.py`, `gq.py` | D faces, F₁ two-soft function and f3i C at random or symbolic d; f3g Q |
+| `nsmd.py` (`DIMD`, on-shell at d), `lin.py`, `osd.py` | section 9b.1 |
+| `book.py`, `cas.py`, `sch1.py`, `sch2.py` | section 9b.2 |
 | `rb2.py`, `ser.py`, `f1b_new.py` | section 8: outer-loop representation, F1 of f2b |
 | `h3.py`, `hC2.py`, `hint.py`, `bE.py`, `hmar.py`, `hbf.py` | section 8: f3h and f3b E |
