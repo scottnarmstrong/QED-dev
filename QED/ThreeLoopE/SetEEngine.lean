@@ -117,9 +117,13 @@ def sub (P Q : CPoly) : CPoly := add P (smul (-1) Q)
 /-- Whether every coefficient vanishes. -/
 def allZero (P : CPoly) : Bool := P.all fun t => intIsZero t.2
 
+/-- Whether only the atoms in `l` occur in a monomial placed at the atoms `k, k + 1, …`. -/
+def monoUses (l : List ℕ) : ℕ → Mono → Bool
+  | _, [] => true
+  | k, e :: m => (e == 0 || l.contains k) && monoUses l (k + 1) m
+
 /-- Whether only the atoms in `l` occur. -/
-def usesOnly (P : CPoly) (l : List ℕ) : Bool :=
-  P.all fun t => (t.1.zipIdx.all fun p => p.1 == 0 || l.contains p.2)
+def usesOnly (P : CPoly) (l : List ℕ) : Bool := P.all fun t => monoUses l 0 t.1
 
 /-- `Σⱼ ∂ⱼ X^m * D (j + l)` with `X^m` moved up by `l` places: the derivation `D` applied to the
 monomial `X^m` placed at the atoms `l, l + 1, …`. -/
