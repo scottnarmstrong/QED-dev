@@ -233,7 +233,7 @@
   "e": {
    "name": "the diagrams without fermion loops",
    "diagrams": 50,
-   "note": ": the exact Lean statements are frozen, all master integrals but one (I1) are proved, and so are the limits of the diagrams; the last master integral, the bounds of five of the ten diagram families, and the comparison with dimensional regularisation are in progress (this work is on the branch `he6` and not yet merged into `main`)",
+   "note": "proved in Lean on the branch `he6`; an independent audit is under way, and the result is neither sealed nor merged into `main` yet",
    "verb": "are"
   }
  }

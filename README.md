@@ -28,11 +28,9 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   five groups. Five groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
   the chain of two one-loop bubbles (1 diagram), the vacuum-polarization insertion in the two-loop
   vertex (12 diagrams), the light-by-light diagrams (6 diagrams) and the diagrams without fermion
-  loops (50 diagrams; : the exact Lean statements are frozen, all master integrals but one (I1)
-  are proved, and so are the limits of the diagrams; the last master integral, the bounds of five
-  of the ten diagram families, and the comparison with dimensional regularisation are in progress
-  (this work is on the branch `he6` and not yet merged into `main`)). Overall, about 99% of the
-  estimated work is done ([meter](#three-loop-effort-meter)).
+  loops (50 diagrams; proved in Lean on the branch `he6`; an independent audit is under way, and
+  the result is neither sealed nor merged into `main` yet). Overall, about 99% of the estimated
+  work is done ([meter](#three-loop-effort-meter)).
   <!-- HQ:tlstatus:end -->
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
