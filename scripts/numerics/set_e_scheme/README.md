@@ -8,8 +8,10 @@ Do not merge. For the margin test of the sharp damping by the laptop session.
 | `m3/M3.md` | one integrable bound for the densities of j2 and y2, mixed UV and soft region included, with an exact certificate; not yet refereed. `m3/rays.json`: the rays for an independent test |
 | `H3-v3.md` | reviewed; superseded by version 4 |
 | `H3-v2.md` | reviewed; superseded by version 3 |
-| `CTDR.md` | the counterterm share in dimensional regularisation equals `setEBridgeCt`, derived independently (`cited/plans/schemeB/ctdr`). Not yet reviewed |
-| `ASSEMBLY-GAP-v3.md` | **current**: the cross statement, the counterterm share, product DR, and the obligations; section 8 lists the changes |
+| `CTDR-v2.md` | **current**: the counterterm share equals `setEBridgeCt`, exact in d |
+| `CTDR.md` | reviewed; superseded by version 2 |
+| `ASSEMBLY-GAP-v4.md` | **current**: the gap note, row M1 completed, one form of (I'); section 5a not yet reviewed |
+| `ASSEMBLY-GAP-v3.md` | reviewed; superseded by version 4 |
 | `ASSEMBLY-GAP-v2.md` | reviewed; superseded by version 3 |
 | `ASSEMBLY-GAP.md` | first version, reviewed; superseded by version 2 |
 | `PROOF-SOFT-v5.md` | **current**: the soft-term proof with the marked-word rule and a new proof of Lemma P1; section 17 lists the changes; not yet reviewed |

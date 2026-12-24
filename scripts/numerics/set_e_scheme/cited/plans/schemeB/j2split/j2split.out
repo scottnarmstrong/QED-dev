@@ -1,0 +1,13 @@
+least label sum (4 = critical without expansion): {'a': 3, 'b': 3}  degree +2 part (must be 0): {'a': '0.0', 'b': '0.0'}
+check V2a+V2b-V2 max 3.3321e-27
+check Ha mirror max 0.0
+check C sum rule max 7.8886e-31
+check nested f2b max 7.8886e-31
+f2a -24.941082670865  (one point fewer) -24.941082670865  at eps1: -25.22662753  laptop: -24.9410827(3)
+f2b 69.942296740777  (one point fewer) 69.942296740777  at eps1: 70.39578184  laptop: 69.942296743(4)
+sum 45.001214069912  (one point fewer) 45.001214069912  at eps1: 45.16915431  laptop: 45.0012140699
+ctl f2a without CA+EB -4.0  (one point fewer) -4.0  at eps1: -3.998069979 (times eps^2) 
+ctl f2b, mass row sign 36.0  (one point fewer) 36.0  at eps1: 36.0236345 (times eps^2) 
+f2a digits -24.94108267086519915435 spread 3.79e-13 pslq [v,1,pi^2,zeta3,pi^2 ln2,pi^4]: [1363, -564, 1092, -686, 94, 246]
+f2b digits 69.94229674077730261528 spread 5.31e-13 pslq [v,1,pi^2,zeta3,pi^2 ln2,pi^4]: [1454, 1519, 2725, -1152, 1004, -1392]
+sum digits 45.00121406991210346093 spread 1.52e-13 pslq [v,1,pi^2,zeta3,pi^2 ln2,pi^4]: [1187, 878, -371, -2652, -300, -466]
