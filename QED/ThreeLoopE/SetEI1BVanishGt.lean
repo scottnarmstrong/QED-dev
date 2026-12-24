@@ -6,7 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.Polylog.WordExpansionVanish
-public import QED.ThreeLoopE.SetEI1BDensGt
+public import QED.ThreeLoopE.SetEI1BFacesGt
 public import QED.ThreeLoopE.SetEI1BH10Join
 
 /-!
@@ -14,7 +14,8 @@ public import QED.ThreeLoopE.SetEI1BH10Join
 
 `i1BGt_vanish`: for every `s > 0`, from `I1BFpable`, **under the hypothesis** that the density is
 in the class. This is the field `vanish` of `CutGt`. A coefficient that does not vanish at `w = 0`
-is a pole of `i1TabWB2 p q` at `p = q`, against the finite part in `p`.
+is a pole of `i1TabWB2 p q` at `p = q`, against the finite part in `p`. `i1BGt_vanish'` is the same
+with the class membership from `i1BGt_w_zero`, so that only `I1BFpable` is left.
 -/
 
 @[expose] public section
@@ -58,6 +59,11 @@ theorem i1BGt_vanish (hf : I1BFpable) (h : WexpMem {0, 1} fun X Y => i1BGt (exp 
     calc c * q ≤ c * p := by gcongr; exact (mem_Ioi.1 hp).le
       _ ≤ |i1TabWB2 p q| * ((p - q) / p) * p := by gcongr
       _ = _ := by field_simp
+
+/-- `i1BGt_vanish` with the class membership `i1BGt_w_zero`. -/
+theorem i1BGt_vanish' (hf : I1BFpable) (s : ℝ) (hs : 0 < s) :
+    Tendsto (fun w => i1BGt s w) (𝓝[>] 0) (𝓝 0) :=
+  i1BGt_vanish hf i1BGt_w_zero s hs
 
 end QED.ThreeLoopE
 
