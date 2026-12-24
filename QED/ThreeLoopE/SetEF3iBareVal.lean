@@ -12,6 +12,7 @@ public import QED.ThreeLoopE.SetEF3iSharpLift
 public import QED.ThreeLoopE.SetEF3iValLabels
 public import QED.ThreeLoopE.SetEMastersPhysical
 import QED.ThreeLoopE.SetEFamilyKit
+import QED.ThreeLoopE.SetEI4Families
 
 /-!
 # The value of the unsubtracted density of `f3i`
@@ -56,11 +57,9 @@ theorem hasVal_iRho {d : ℝ} (hd : Irr d) (h4 : 4 < d) :
 
 /-- **The density of `f3i`, integrated over the electron parameters, in the masters**, for real
 `ε → 0`, `ε < 0`, with `4 - 2 ε` irrational.
-**Conditional** on two values: that of the master `I₄` of `f3i`, and that of its numerator master,
-which is `I₁₁` of LR96 in the basis of set (e) (`f3cLRI11`). -/
+**Conditional** on the value of the numerator master of `f3i`, which is `I₁₁` of LR96 in the basis
+of set (e) (`f3cLRI11`). -/
 theorem hasVal_iRho_masters : ∀ᶠ ε in irrNearNeg,
-    f3iVal (toVec f3i.nProp [1, 1, 1, 0, 1, 1, 1, 0, 0]) (4 - 2 * ε) =
-      Gamma (1 + ε) ^ 3 * setEPhysicalMasters.I4 ε →
     f3iVal (toVec f3i.nProp [1, -1, 0, 0, 1, 1, 1, 0, 0]) (4 - 2 * ε) = Gamma (1 + ε) ^ 3 *
       (4 / 3 * setEPhysicalMasters.I12 ε
         - (2 * (4 - 2 * ε) - 5) / (3 * (4 - 2 * ε - 2)) * setEPhysicalMasters.I14 ε
@@ -83,9 +82,10 @@ theorem hasVal_iRho_masters : ∀ᶠ ε in irrNearNeg,
       (v := fun d => 2 * setETargetValue f3i f3iTarget f3iVal d) hasVal_iRho,
     irrNearNeg_le (eventually_eval_ne_zero f3iDen_ne_zero), irrNearNeg_le f3iVal_I16,
     irrNearNeg_le f3iVal_I14, irrNearNeg_le f3iVal_I10, irrNearNeg_le f3iVal_I18,
-    irrNearNeg_le f3iVal_I17, irrNearNeg_le f3iVal_I12, irrNearNeg_le f3iVal_I13]
-    with ε ⟨hd, h⟩ hq h16 h14 h10 h18 h17 h12 h13
-  intro h4 h11
+    irrNearNeg_le f3iVal_I17, irrNearNeg_le f3iVal_I12, irrNearNeg_le f3iVal_I4,
+    irrNearNeg_le f3iVal_I13]
+    with ε ⟨hd, h⟩ hq h16 h14 h10 h18 h17 h12 h4 h13
+  intro h11
   simp only [setETargetValue] at h
   rw [f3iVal_reduction hd hq, sum_masters (ls := [
     [1, 1, 0, 0, 1, 0, 1, 0, 0], [0, 1, 1, 0, 1, 0, 1, 0, 0], [1, 1, 1, 0, 1, 0, 1, 0, 0],
@@ -94,7 +94,7 @@ theorem hasVal_iRho_masters : ∀ᶠ ε in irrNearNeg,
     (by decide +kernel) _ _ fun l => f3iVal (toVec f3i.nProp l) _] at h
   simp only [List.zipIdx_cons, List.zipIdx_nil, List.map_cons, List.map_nil, List.sum_cons,
     List.sum_nil, zero_add, Nat.reduceAdd] at h
-  rw [h16 hd, h14 hd, h10 hd, h18 hd, h17 hd, h12 hd, h11, h4, h13 hd] at h
+  rw [h16 hd, h14 hd, h10 hd, h18 hd, h17 hd, h12 hd, h11, h4 hd, h13 hd] at h
   convert h using 1
   simp only [setEPhysicalMasters, setDPhysicalMasters]
   ring
