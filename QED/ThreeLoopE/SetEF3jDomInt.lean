@@ -178,15 +178,15 @@ and `ti` say whether the parameters `s` and `t` are integrated. -/
   decide (3 * m.i + θ < 3) && decide (3 * m.j - θ + φ < 6) && decide (3 * m.k - φ < 6) &&
   decide (0 < 3 * m.c - 3 + 6 * m.k - φ) &&
   (if lx then decide (0 < 3 * m.a + 6 * m.i + θ) else
-    decide (0 < 3 * m.a' + 3 - θ) && decide (-6 ≤ m.i)) &&
+    decide (0 < 3 * m.a' + 3 - θ) && decide (-3 ≤ m.i)) &&
   (if ly then decide (0 < 3 * m.b - 3 + 6 * m.j - θ + φ) else
-    decide (0 < 3 * m.b' + 3 - φ) && decide (-6 ≤ m.j) && decide (θ ≤ 3)) &&
+    decide (0 < 3 * m.b' + 3 - φ) && decide (-3 ≤ m.j) && decide (θ ≤ 9)) &&
   (!si || decide (θ < 3)) && (!ti || decide ((φ : ℤ) < 3 + 3 * m.n))
 
-/-- The condition in all four regions, with gate powers up to one. -/
+/-- The condition in all four regions, with gate powers up to three. -/
 @[expose] def jdOk (si ti : Bool) (m : JMon) : Bool :=
   [true, false].all fun lx => [true, false].all fun ly =>
-    (List.range 4).any fun θ => (List.range 4).any fun φ => jdCk m si ti lx ly θ φ
+    (List.range 10).any fun θ => (List.range 10).any fun φ => jdCk m si ti lx ly θ φ
 
 /-! ### Integrals over the orthant -/
 
@@ -259,7 +259,7 @@ theorem jdSepI_lt_top {m : JMon} {si ti lx ly : Bool} {θ φ : ℕ}
   · cases lx
     · simp only [Bool.false_eq_true, ite_false, Bool.and_eq_true, decide_eq_true_eq] at h5
       have r5 : (1 : ℝ) ≤ 3 * m.a' + 3 - θ := by exact_mod_cast h5.1
-      have r6 : (-6 : ℝ) ≤ m.i := by exact_mod_cast h5.2
+      have r6 : (-3 : ℝ) ≤ m.i := by exact_mod_cast h5.2
       have r7 : (0 : ℝ) ≤ θ := Nat.cast_nonneg θ
       simp only [jdEnd, Bool.false_eq_true, ite_false]
       exact jdI_jdBl_lt_top (by linarith) (by linarith) (by linarith)
@@ -270,8 +270,8 @@ theorem jdSepI_lt_top {m : JMon} {si ti lx ly : Bool} {θ φ : ℕ}
   · cases ly
     · simp only [Bool.false_eq_true, ite_false, Bool.and_eq_true, decide_eq_true_eq] at h6
       have r5 : (1 : ℝ) ≤ 3 * m.b' + 3 - φ := by exact_mod_cast h6.1.1
-      have r6 : (-6 : ℝ) ≤ m.j := by exact_mod_cast h6.1.2
-      have r7 : (θ : ℝ) ≤ 3 := by exact_mod_cast h6.2
+      have r6 : (-3 : ℝ) ≤ m.j := by exact_mod_cast h6.1.2
+      have r7 : (θ : ℝ) ≤ 9 := by exact_mod_cast h6.2
       have r8 : (0 : ℝ) ≤ φ := Nat.cast_nonneg φ
       simp only [jdEnd, Bool.false_eq_true, ite_false]
       exact jdI_jdBl_lt_top (by linarith) (by linarith) (by linarith)
