@@ -12,17 +12,17 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # The two-loop counterterm classes as parametric integrals
 
-For the skeleton `s`, `twoS Q s` is a line list with the electron denominators of `seCtDen2 s` to the
-powers `3, 3, 3` (`s = 0`, 13 lines) or `4, 3, 0` (`s = 1`, 11 lines) and the two regulated lines of
-each photon. `twoP Q s c` is the sum over the target lists of products of the denominators as
-polynomials in the momenta, and
+For the skeleton `s`, `twoS Q s` is a line list with the electron denominators of `seCtDen2 s` to
+the powers `3, 3, 3` (`s = 0`, 13 lines) or `4, 3, 0` (`s = 1`, 11 lines) and the two regulated
+lines of each photon. `twoP Q s c` is the sum over the target lists of products of the denominators
+as polynomials in the momenta, and
 
-`twoP Q s c / ∏ D = linkTwoK Q k₁ k₂ * ∑ₙ c n * seCtTarget2 s n k₁ k₂`.
+`twoP Q s c / ∏ D = linkTwoK Q k₁ k₂ * ∑ₙ c n * seCtTarget2 s n k₁ k₂` (`polyF_twoP`).
 
 The degree condition holds term by term: it is a check of the labels of the target lists
-(`tgChk_two`). The limits at zero transfer of the canonical Pauli projections of the classes `seTwoG`
-and `seTwoF` of a skeleton are `e⁻¹ m⁸ twoPv …` (`tendsto_twoG`, `tendsto_twoF`), for positive electron
-mass, photon mass and `Λ`, without other hypotheses.
+(`tgChk_two`). The limits at zero transfer of the canonical Pauli projections of the classes
+`seTwoG` and `seTwoF` of a skeleton are `e⁻¹ m⁸ twoPv …` (`tendsto_twoG`, `tendsto_twoF`), for
+positive electron mass, photon mass and `Λ`, without other hypotheses.
 
 For `s = 1` the denominator `(k₁ + k₂)²` is massless. It occurs only in numerators, but the trace
 identities need it to be nonzero; this holds near almost every point of the contour
@@ -84,9 +84,9 @@ theorem ae_dotV_add_ne_zero {σ : ℝ} (hσ : σ ≠ 0) : ∀ᵐ ℓ : Fin 2 →
         map_add' := fun _ _ => by simp only [Pi.add_apply]; ring
         map_smul' := fun _ _ => by simp [mul_add] }
     have h : LinearMap.ker f ≠ ⊤ := fun h => by
-      have h1 : (fun _ _ => (1 : ℝ)) ∈ LinearMap.ker f := h ▸ Submodule.mem_top
-      have h2 : (1 : ℝ) + 1 = 0 := h1
-      norm_num at h2
+      have h1 : (1 : ℝ) + 1 = 0 :=
+        (h ▸ Submodule.mem_top : (fun _ _ => (1 : ℝ)) ∈ LinearMap.ker f)
+      norm_num at h1
     exact measure_mono_null (fun ℓ hℓ => by simpa [f] using hℓ)
       (Measure.addHaar_submodule volume _ h)
   filter_upwards [h0] with ℓ hℓ
@@ -166,9 +166,7 @@ end Target
 theorem linComb_eval_append (J : List ℤ → ℂ) (x : ℂ) : ∀ S T : LinComb,
     LinComb.eval J x (S ++ T) = LinComb.eval J x S + LinComb.eval J x T
   | [], T => by simp
-  | t :: S, T => by
-    rw [List.cons_append, LinComb.eval_cons, LinComb.eval_cons, linComb_eval_append J x S T,
-      add_assoc]
+  | t :: S, T => by simp [LinComb.eval_cons, linComb_eval_append J x S T, add_assoc]
 
 /-- The completed target lists of the two skeletons. -/
 noncomputable def tgTwo (s n : Fin 2) : LinComb :=
@@ -206,8 +204,7 @@ theorem denP_degree (r : Fin 2 → ℤ) (q : Fin 4 → ℝ) (M : ℂ) : (denP r 
     (MvPolynomial.totalDegree_pow _ _).trans (by have := h1 μ; omega)
   refine (MvPolynomial.totalDegree_add _ _).trans (max_le ((MvPolynomial.totalDegree_add _ _).trans
     (max_le ?_ (MvPolynomial.totalDegree_finsetSum_le fun j _ => h2 _))) (by simp))
-  rw [MvPolynomial.totalDegree_neg]
-  exact h2 0
+  exact (MvPolynomial.totalDegree_neg _).trans_le (h2 0)
 
 theorem denP_eval (r : Fin 2 → ℤ) (q : Fin 4 → ℝ) (M : ℂ) (k : Fin 2 → Fin 4 → ℝ) :
     MvPolynomial.eval (fun j => cx (k j.1) j.2) (denP r q M) =
@@ -254,43 +251,58 @@ noncomputable def twoP (Q : Params) (s : Fin 2) (c : Fin 2 → ℂ) : MvPolynomi
 
 theorem totalDegree_twoP (Q : Params) (s : Fin 2) (c : Fin 2 → ℂ) :
     (twoP Q s c).totalDegree ≤ 2 * ![8, 6] s := by
-  refine (MvPolynomial.totalDegree_mul _ _).trans ?_
-  rw [MvPolynomial.totalDegree_C, zero_add]
-  refine MvPolynomial.totalDegree_finsetSum_le fun n _ => ?_
-  refine (MvPolynomial.totalDegree_mul _ _).trans ?_
-  rw [MvPolynomial.totalDegree_C, zero_add]
+  have h : ∀ a (q : MvPolynomial (Fin 2 × Fin 4) ℂ), (.C a * q).totalDegree ≤ q.totalDegree :=
+    fun a q => (MvPolynomial.totalDegree_mul _ _).trans (by simp)
+  refine (h _ _).trans (MvPolynomial.totalDegree_finsetSum_le fun n _ => (h _ _).trans ?_)
   exact tgPoly_degree (fun i => denP_degree _ _ _) _ (tgChk_two s n)
+
+/-- The first four denominators do not depend on the skeleton. -/
+theorem den2_low (s : Fin 2) (k₁ k₂ : Fin 4 → ℂ) :
+    seCtDen2 s k₁ k₂ 0 = dotV k₁ k₁ ∧ seCtDen2 s k₁ k₂ 1 = dotV k₂ k₂ ∧
+      seCtDen2 s k₁ k₂ 2 = seCtDen2 0 k₁ k₂ 2 ∧ seCtDen2 s k₁ k₂ 3 = seCtDen2 0 k₁ k₂ 3 := by
+  simp [seCtDen2, seCtMom2]
+
+/-- The denominators of the seven types of lines at a real momentum. -/
+noncomputable def denT (Q : Params) (k : Fin 2 → Fin 4 → ℝ) : Fin 7 → ℂ :=
+  ![seCtDen2 0 (cx (k 0)) (cx (k 1)) 2, seCtDen2 0 (cx (k 0)) (cx (k 1)) 3,
+    seCtDen2 0 (cx (k 0)) (cx (k 1)) 4,
+    dotV (cx (k 0)) (cx (k 0)) + ((Q.mγ / Q.m : ℝ) : ℂ) ^ 2,
+    dotV (cx (k 0)) (cx (k 0)) + ((Q.Λ / Q.m : ℝ) : ℂ) ^ 2,
+    dotV (cx (k 1)) (cx (k 1)) + ((Q.mγ / Q.m : ℝ) : ℂ) ^ 2,
+    dotV (cx (k 1)) (cx (k 1)) + ((Q.Λ / Q.m : ℝ) : ℂ) ^ 2]
 
 /-- The denominators of the line list at a real momentum. -/
 theorem den_twoS (Q : Params) (s : Fin 2) (k : Fin 2 → Fin 4 → ℝ) (i : Fin (lineN s + 1)) :
     (twoS Q s).den 0 0 0 (fun t => cx (k t)) i =
-      ![seCtDen2 0 (cx (k 0)) (cx (k 1)) 2, seCtDen2 0 (cx (k 0)) (cx (k 1)) 3,
-        seCtDen2 0 (cx (k 0)) (cx (k 1)) 4,
-        dotV (cx (k 0)) (cx (k 0)) + ((Q.mγ / Q.m : ℝ) : ℂ) ^ 2,
-        dotV (cx (k 0)) (cx (k 0)) + ((Q.Λ / Q.m : ℝ) : ℂ) ^ 2,
-        dotV (cx (k 1)) (cx (k 1)) + ((Q.mγ / Q.m : ℝ) : ℂ) ^ 2,
-        dotV (cx (k 1)) (cx (k 1)) + ((Q.Λ / Q.m : ℝ) : ℂ) ^ 2] (lineE s i) := by
+      denT Q k (lineE s i) := by
   have h : ∀ {u v : Fin 4 → ℂ}, u = v → dotV u u = dotV v v := fun h => by rw [h]
   have h1 : (twoS Q s).qx 0 0 (fun t => cx (k t)) i = cx (((twoS Q s).row i 0) • k 0 +
       ((twoS Q s).row i 1) • k 1 + (twoS Q s).q i) := by
     funext μ
     simp [ProjLines.qx, cx, Fin.sum_univ_two, twoS]
   rw [ProjLines.den, h1]
-  simp only [twoS, seCtDen2, seCtMom2, ← cx_restU]
+  simp only [twoS, denT, seCtDen2, seCtMom2, ← cx_restU]
   generalize lineE s i = t
   fin_cases t <;> simp <;> exact h (funext fun μ => by simp [cx]; try ring)
+
+theorem denT_ne_zero {Q : Params} {s : Fin 2} {k : Fin 2 → Fin 4 → ℝ}
+    (hD : ∀ i, (twoS Q s).den 0 0 0 (fun t => cx (k t)) i ≠ 0) {t : Fin 7}
+    (h : ∃ i, lineE s i = t) : denT Q k t ≠ 0 := by
+  obtain ⟨i, rfl⟩ := h
+  exact den_twoS Q s k i ▸ hD i
+
+theorem exists_lineE : ∀ s, ∀ t : Fin 7, t ≠ 2 → ∃ i, lineE s i = t := by decide
 
 theorem prod_lineE (g : Fin 7 → ℂ) (s : Fin 2) : ∏ i, (g (lineE s i))⁻¹ =
     (g 0 ^ mxTwo s 2 * g 1 ^ mxTwo s 3 * g 2 ^ mxTwo s 4)⁻¹ *
       (((g 3)⁻¹ * (g 4)⁻¹) * ((g 5)⁻¹ * (g 6)⁻¹)) := by
   revert s
   refine Fin.forall_fin_two.2 ⟨?_, ?_⟩
-  · change (∏ i : Fin 13, (g (![0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 4, 5, 6] i))⁻¹) =
+  on_goal 1 => change (∏ i : Fin 13, (g (![0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 4, 5, 6] i))⁻¹) =
       (g 0 ^ 3 * g 1 ^ 3 * g 2 ^ 3)⁻¹ * _
-    simp only [Fin.prod_univ_succ, Fin.prod_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
-    ring
-  · change (∏ i : Fin 11, (g (![0, 0, 0, 0, 1, 1, 1, 3, 4, 5, 6] i))⁻¹) =
+  on_goal 2 => change (∏ i : Fin 11, (g (![0, 0, 0, 0, 1, 1, 1, 3, 4, 5, 6] i))⁻¹) =
       (g 0 ^ 4 * g 1 ^ 3 * g 2 ^ 0)⁻¹ * _
+  all_goals
     simp only [Fin.prod_univ_succ, Fin.prod_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
     ring
 
@@ -327,17 +339,9 @@ theorem polyF_twoP {Q : Params} (hm : Q.m ≠ 0) (s : Fin 2) (c : Fin 2 → ℂ)
     (hD : ∀ i, (twoS Q s).den 0 0 0 (fun t => cx (k t)) i ≠ 0) :
     (twoS Q s).polyF (twoP Q s c) (fun t => cx (k t)) =
       linkTwoK Q (k 0) (k 1) * ∑ n, c n * seCtTarget2 s n (cx (k 0)) (cx (k 1)) := by
-  have hph : ∀ t : Fin 2, linkPhot Q (k t) = _ := fun t => linkPhot_eq hm (k t)
-    (by
-      have h := hD (![![9, 7], ![11, 9]] t s |> fun j : ℕ => Fin.ofNat (lineN s + 1) j)
-      rw [den_twoS] at h
-      revert h
-      fin_cases s <;> fin_cases t <;> exact id)
-    (by
-      have h := hD (![![10, 8], ![12, 10]] t s |> fun j : ℕ => Fin.ofNat (lineN s + 1) j)
-      rw [den_twoS] at h
-      revert h
-      fin_cases s <;> fin_cases t <;> exact id)
+  have hT := fun t ht => denT_ne_zero hD (exists_lineE s t ht)
+  have hph0 := linkPhot_eq hm (k 0) (hT 3 (by decide)) (hT 4 (by decide))
+  have hph1 := linkPhot_eq hm (k 1) (hT 5 (by decide)) (hT 6 (by decide))
   have hP : MvPolynomial.eval (fun j : Fin 2 × Fin 4 => cx (k j.1) j.2) (twoP Q s c) =
       -I * (Q.e : ℂ) ^ 5 * ((2 * Real.pi) ^ 8 * (Q.m : ℂ) ^ 4)⁻¹ *
         (((Q.Λ : ℂ) ^ 2 - (Q.mγ : ℂ) ^ 2) / (Q.m : ℂ) ^ 4) ^ 2 *
@@ -354,27 +358,20 @@ theorem polyF_twoP {Q : Params} (hm : Q.m ≠ 0) (s : Fin 2) (c : Fin 2 → ℂ)
           (dotV (cx (k 0)) (cx (k 0)) + ((Q.Λ / Q.m : ℝ) : ℂ) ^ 2)⁻¹) *
         ((dotV (cx (k 1)) (cx (k 1)) + ((Q.mγ / Q.m : ℝ) : ℂ) ^ 2)⁻¹ *
           (dotV (cx (k 1)) (cx (k 1)) + ((Q.Λ / Q.m : ℝ) : ℂ) ^ 2)⁻¹)) := by
-    have h0 : ∀ s, seCtDen2 s (cx (k 0)) (cx (k 1)) 0 = dotV (cx (k 0)) (cx (k 0)) :=
-      fun s => add_zero _
-    have h1 : ∀ s, seCtDen2 s (cx (k 0)) (cx (k 1)) 1 = dotV (cx (k 1)) (cx (k 1)) :=
-      fun s => add_zero _
-    have h2 := hE 2
-    have h3 := hE 3
-    have h4 := hE 4
-    have h5 : seCtDen2 0 (cx (k 0)) (cx (k 1)) 2 = seCtDen2 s (cx (k 0)) (cx (k 1)) 2 := by
-      fin_cases s <;> rfl
-    have h6 : seCtDen2 0 (cx (k 0)) (cx (k 1)) 3 = seCtDen2 s (cx (k 0)) (cx (k 1)) 3 := by
-      fin_cases s <;> rfl
+    obtain ⟨h0, h1, h5, h6⟩ := den2_low s (cx (k 0)) (cx (k 1))
+    obtain ⟨h2, h3, h4⟩ : _ ∧ _ ∧ _ := ⟨hE 2, hE 3, hE 4⟩
     have h7 : seCtDen2 0 (cx (k 0)) (cx (k 1)) 4 ^ mxTwo s 4 =
         seCtDen2 s (cx (k 0)) (cx (k 1)) 4 ^ mxTwo s 4 := by
-      fin_cases s <;> rfl
+      clear * -
+      revert s
+      exact Fin.forall_fin_two.2 ⟨rfl, (pow_zero _).trans (pow_zero _).symm⟩
     have h8 : mxTwo s 0 = 1 ∧ mxTwo s 1 = 1 := by fin_cases s <;> exact ⟨rfl, rfl⟩
     simp only [den_twoS]
     rw [prod_lineE, Fin.prod_univ_five, h0, h1, h8.1, h8.2]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    rw [h5, h6, h7]
+    simp only [denT, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    rw [← h5, ← h6, h7]
     field_simp
-  rw [ProjLines.polyF, hP, linkTwoK, hph 0, hph 1]
+  rw [ProjLines.polyF, hP, linkTwoK, hph0, hph1]
   linear_combination (-I * (Q.e : ℂ) ^ 5 * ((2 * Real.pi) ^ 8 * (Q.m : ℂ) ^ 4)⁻¹ *
     (((Q.Λ : ℂ) ^ 2 - (Q.mγ : ℂ) ^ 2) / (Q.m : ℂ) ^ 4) ^ 2 *
       ∑ n, c n * seCtTarget2 s n (cx (k 0)) (cx (k 1))) * hL
@@ -391,12 +388,9 @@ theorem eq_pvL_two {Q : Params} {σ : ℝ} (hσ : Shift Q σ) (s : Fin 2)
     (hR : ∀ k, (∀ i, seCtDen2 s (cx (k 0)) (cx (k 1)) i ≠ 0) →
       R k = linkTwoK Q (k 0) (k 1) * ∑ n, c n * seCtTarget2 s n (cx (k 0)) (cx (k 1))) :
     v = pvL (twoS Q s).α (twoS Q s).q (twoS Q s).M (twoP Q s c) := by
-  have hm := hσ.hm
   refine h.eq_pvL_ae (fun i => ?_) ?_ (fun y hy => ?_) ?_
   · have h1 : ∀ M : ℝ, Q.m * σ < M → σ ^ 2 < (M / Q.m) ^ 2 := fun M hM => by
-      have h2 := (lt_div_iff₀' hm).2 hM
-      have h3 := hσ.pos
-      nlinarith
+      nlinarith [(lt_div_iff₀' hσ.hm).2 hM, hσ.pos]
     have h2 := h1 _ hσ.lt_mγ
     have h3 := h1 _ hσ.lt_Λ
     have h4 : (1 - σ) ^ 2 < (1 : ℝ) ^ 2 := by nlinarith [hσ.pos, hσ.lt_one]
@@ -407,63 +401,38 @@ theorem eq_pvL_two {Q : Params} {σ : ℝ} (hσ : Shift Q σ) (s : Fin 2)
     fin_cases t <;> simp only [Fin.reduceFinMk, Matrix.cons_val, Matrix.cons_val_zero,
       Matrix.cons_val_one, Fin.zero_eta, Fin.mk_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
       Pi.zero_apply, h6]
-    · convert h4 using 2; ring
-    · convert h5 using 2; ring
-    · convert h4 using 2; ring
-    · convert h2 using 2; ring
-    · convert h3 using 2; ring
-    · convert h2 using 2; ring
-    · convert h3 using 2; ring
-  · have := totalDegree_twoP Q s c
-    revert this
-    fin_cases s <;> intro h <;> change _ ≤ _ at h <;> change _ < _
-    · exact (Nat.add_le_add_right h _).trans_lt (by decide)
-    · exact (Nat.add_le_add_right h _).trans_lt (by decide)
-  · have h1 : ∃ i j, lineE s i = 0 ∧ lineE s j = 5 := by clear * -; revert s; decide
-    obtain ⟨i, j, hi, hj⟩ := h1
+    all_goals first
+      | (convert h4 using 2 <;> ring1) | (convert h5 using 2 <;> ring1)
+      | (convert h2 using 2 <;> ring1) | (convert h3 using 2; ring1)
+  · refine (Nat.add_le_add_right (totalDegree_twoP Q s c) _).trans_lt ?_
+    fin_cases s <;> decide
+  · obtain ⟨i, j, hi, hj⟩ : ∃ i j, lineE s i = 0 ∧ lineE s j = 5 := by clear * -; revert s; decide
     have h2 := hy i
     have h3 := hy j
     simp only [twoS, hi, hj, Fin.sum_univ_two] at h2 h3
     simp at h2 h3
-    funext t
-    fin_cases t
-    · exact h2
-    · exact h3
+    exact funext (Fin.forall_fin_two.2 ⟨h2, h3⟩)
   · filter_upwards [ae_energy_ne_zero, ae_dotV_add_ne_zero hσ.pos.ne'] with ℓ h1 h2
     filter_upwards [eventually_dotV_ne_zero (fun _ => hσ.pos.ne') h1, h2] with a h3 h4 hD
     set k := realPt a (fun _ => σ) ℓ
     have hE : ∀ i, seCtDen2 s (cx (k 0)) (cx (k 1)) i ≠ 0 := by
-      have e : ∀ t : Fin 7, (∃ i, lineE s i = t) → ∃ i, lineE s i = t ∧
-        (twoS Q s).den 0 0 0 (fun t => cx (k t)) i ≠ 0 := fun t ⟨i, hi⟩ => ⟨i, hi, hD i⟩
-      simp only [den_twoS] at e
-      obtain ⟨_, e1, e2⟩ := e 0 (by clear * -; revert s; decide)
-      obtain ⟨_, e3, e4⟩ := e 1 (by clear * -; revert s; decide)
-      rw [e1] at e2
-      rw [e3] at e4
+      have hT := fun t ht => denT_ne_zero hD (exists_lineE s t ht)
       have h5 : seCtDen2 s (cx (k 0)) (cx (k 1)) 4 ≠ 0 := by
-        clear hR
+        clear hR hT
         revert s
-        refine Fin.forall_fin_two.2 ⟨fun _ e _ _ _ _ => ?_, fun _ _ _ _ _ _ => ?_⟩
-        · obtain ⟨_, e5, e6⟩ := e 2 (by decide)
-          rw [e5] at e6
-          exact e6
-        · change dotV (cx (k 0) + cx (k 1)) (cx (k 0) + cx (k 1)) + 0 ≠ 0
-          rw [add_zero]
-          have h6 : cx (k 0) + cx (k 1) = cx (k 0 + k 1) := funext fun μ => by simp [cx]
-          rw [h6]
-          exact h4
+        refine Fin.forall_fin_two.2 ⟨fun hD => denT_ne_zero hD (t := 2) (by decide), fun _ => ?_⟩
+        change dotV (cx (k 0) + cx (k 1)) (cx (k 0) + cx (k 1)) + 0 ≠ 0
+        have h6 : cx (k 0) + cx (k 1) = cx (k 0 + k 1) := funext fun μ => by simp [cx]
+        rw [add_zero, h6]
+        exact h4
       intro i
       fin_cases i
-      · change dotV (cx (k 0)) (cx (k 0)) + 0 ≠ 0
-        rw [add_zero]
-        exact h3 0
-      · change dotV (cx (k 1)) (cx (k 1)) + 0 ≠ 0
-        rw [add_zero]
-        exact h3 1
-      · fin_cases s <;> exact e2
-      · fin_cases s <;> exact e4
+      · exact (den2_low s (cx (k 0)) (cx (k 1))).1.trans_ne (h3 0)
+      · exact (den2_low s (cx (k 0)) (cx (k 1))).2.1.trans_ne (h3 1)
+      · exact (den2_low s (cx (k 0)) (cx (k 1))).2.2.1.trans_ne (hT 0 (by decide))
+      · exact (den2_low s (cx (k 0)) (cx (k 1))).2.2.2.trans_ne (hT 1 (by decide))
       · exact h5
-    rw [polyF_twoP hm.ne' s c k hE hD, hR k hE]
+    rw [polyF_twoP hσ.hm.ne' s c k hE hD, hR k hE]
 
 theorem PauliValue.tendsto_two {Q : Params} {σ : ℝ} (hσ : Shift Q σ) (s : Fin 2)
     {X : ℝ → SetEFixed.VertexFun} {G : (Fin 4 → ℂ) → (Fin 4 → ℂ) → ℂ}
