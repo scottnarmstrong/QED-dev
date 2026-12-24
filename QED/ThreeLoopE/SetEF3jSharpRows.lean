@@ -13,8 +13,8 @@ public import QED.ThreeLoopE.SetEF3jSharpLow
 
 For a forest `S` with `A` the difference of the two terms at the same exponentials of the blocks
 `{1, 4}`, `{0, 3}` has a part `jsR1 S` with the on-shell exponential of the lines `2, 5` and a part
-`jsPh S` with the difference of the two exponentials. This file contains the signed sums over the forests and the numerators of the terms
-with `P`. The kernel checks are in `SetEF3jSharpChkA`, `SetEF3jSharpChkB`, `SetEF3jSharpChkQ`.
+`jsPh S` with the difference of the two exponentials. This file contains the signed sums over the
+forests and the numerators of the terms with `P`. The kernel checks are in `SetEF3jSharpChkA`, `SetEF3jSharpChkB`, `SetEF3jSharpChkQ`.
 -/
 
 @[expose] public section

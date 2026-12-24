@@ -63,7 +63,8 @@ private theorem jdBl_cont {p q r a : ℝ} {b : ℝ → ℝ} {s : ℝ} (ha : 0 < 
   have c3 : ContinuousAt (fun s => a / (a + b s)) s := continuousAt_const.div c1 h1
   unfold jdBl jdTwo sepBlock
   exact ((c1.rpow_const (Or.inl h1)).add (c1.rpow_const (Or.inl h1))).mul
-    ((((c1.rpow_const (Or.inl h1)).mul (c2.rpow_const (Or.inl (div_pos h0 (add_pos ha h0)).ne'))).mul
+    ((((c1.rpow_const (Or.inl h1)).mul (c2.rpow_const
+      (Or.inl (div_pos h0 (add_pos ha h0)).ne'))).mul
       (c3.rpow_const (Or.inl (div_pos ha (add_pos ha h0)).ne'))).mul
       (Real.continuous_exp.continuousAt.comp (c1.mul (c2.pow 2)).neg))
 
