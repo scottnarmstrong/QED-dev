@@ -5,11 +5,12 @@ points. The parametric route with its last integral split in two charts is viabl
 fallback: every letter is linear, but constants at the golden ratio and at i appear in the parts, one corner
 correction is not computed, and the two largest steps have about 2,000 words each. No complete route yet.
 
-**A1c (last two parts of this file): the Laporta-Remiddi route is the main line and is now confirmed
-numerically.** The sum of the three cuts reproduces the two-loop vertex with the numerator at four points to
-11-13 digits, and the two outer integrals, done numerically, give -0.74727427511 against the target
--0.74727427517504. Still open: the key function H1 in closed form, its letters, and the outer integrals
-in closed form. The other slicing idea fails its test (genus 1).
+**The Laporta-Remiddi route (A1c and A1d, last parts of this file) is confirmed numerically but stalls at the
+explicit form of its key function H1.** The cuts reproduce the two-loop vertex at four points to 11-13 digits,
+and the two outer integrals, done numerically, give the target to 12 digits. A derivation from the real
+parameters agrees with the cuts at five points to 3-4 digits. No integration order with linear letters was
+found on the parametric side, and the cuts are not separately pure. The other slicing idea fails its test
+(genus 1). The main line is therefore the parametric route split in two charts (A1b, section 9).
 
 Offline notes (2026-12-23); the scripts named below are not in the repository. The target
 `i1PInt 0 = setELaurentI1 0` is open and no complete route is known yet.
@@ -599,3 +600,70 @@ steps but adds (i) and (ii), for which I have no measured analogue. Estimate: 10
 1. (done) Step 1. 2. (done) (A), (B) at maximal-cut level. 3. (done) candidate-4 bounded test.
 4. Compare HVALUES.md with a1d's H1; if they agree, his H1 is the function and its letters decide step 2 for good.
 5. H1 from the cut representation, Int dxi/xi of weight-2 functions, with its symbol; check K1..K12 and linearity in w with mlib's `gen.py`.
+
+# Laporta-Remiddi route, real spectral form (A1d, offline, 2026-12-23)
+
+# A1d: Laporta-Remiddi route for I1, real spectral form (working file, 2026-12-23)
+
+STATUS: STOPPED, INCOMPLETE. Step 1 is derived, and rho was checked numerically against the independent cut values to 3-4 digits.
+Step 2 (an explicit H1) was NOT obtained. Steps 3 and 4 were not done (a1c has the outer integrals numerically to 12 digits).
+VERDICT: the spectral function is confirmed by two independent methods. The parametric route to an EXPLICIT H1 is blocked
+in the charts tried: no linearly reducible order (section 2). No Lean plan can be sized from this packet.
+
+## 0. Conventions (derived, exact; `polys.py` checks them symbolically)
+- Lean: i1PInt 0 = Int_Delta7 (-Q) U^-1 F^-2 = I3 := Int d^4k1 d^4k2 d^4k3/pi^6 (p.k2)/prod D, Euclidean, p^2 = -1.
+- Outer loop = {electron y0, photon y5}. Write q for the outer ELECTRON momentum (p-k1 in Lean labels), so
+  x := q^2+1 (Euclidean), s := (p-q)^2 = k1^2 (outer photon). Then I3 = Int d^4q/pi^2 V(s,x)/(x s).
+- V = Int d^4k2 d^4k3/pi^4 (p.k2)/(6 lines) = Int_Delta5 (N/U) F^-2 (Gamma(2) = 1, U^0), params
+  a1:e2 (q-k2), a2:e3 (q-k2-k3), a3:e4 (p-k2-k3), a4:e5 (p-k3), b2: photon k2, b: photon k3.
+  F = U*(a1+a2)*x - B^T adj B, N = p.(shift of k2) = (x-s) al/2 - ga, linear in s and INDEPENDENT of b2.
+- t := -s (dispersion variable, threshold 4 = two electrons). u := t + x (= LR's t+q^2+m^2 with LR q^2 Euclidean),
+  R^2 = lambda(t,-q^2,1) = u^2 - 4t.
+
+## 1. Step 1: real spectral form of V (derived; numerics in progress)
+- F, U, N are linear in b2 (photon k2): F = F0 + b2 F1, U = U0 + b2 U1, N independent of b2. Exactly (`polys.py`):
+  W := U0 F1 - U1 F0 = -Y+ Y-, Y(r) = ga - r al, with t = P M, x = P + M - P M (P = 1+X, M = 1+Z: t = (1+X)(1+Z), x = 1-XZ,
+  u = 2+X+Z, R = |X-Z|). The b2 integral is closed form: Int_0^oo db2/(U F^2) = U1 log(U1F0/(U0F1))/W^2 + 1/(F0 W)
+  (stable form `vnum.py`: U1/(U0F1)^2 phi(W/(U0F1)), phi(y) = (log(1-y)+y/(1-y))/y^2).
+- Coefficients of s: A0 = a3(a1+a2) >= 0, A1 = a2(a3+a4) >= 0, so F0, F1 have positive s-slope.
+- **Real spectral form, no derivative (exact change of variables nu = C/A, coarea):**
+  V(s,x) = Int dnu [rho_a(nu,x)/(s+nu) + rho_b(nu,x)/(s+nu)^2], rho_a = Int delta(F_t) N1/(U A), rho_b = Int delta(F_t)(N0-N1 t)/(U A),
+  F_t := F at s = -t, N = N0 + N1 s, N1 = -al/2. Solving delta(F_t) for b2 (Moebius): b2* = -F0t/F1t > 0. Both are absolutely
+  convergent 4-dim integrals (pinch where F0t = F1t = 0 is codimension 2 with a 1/r integrand).
+- **Single spectral function** rho = rho_a + d rho_b/dt (V = Int rho/(s+t), the true Im V/pi). With b2 integrated first:
+  rho(t,x) = Int_{a1..a4,b} [ N U1/W^2 (th(F1t<0) - th(F0t<0)) + N delta(F0t)/W ]   (all at s = -t).
+  Checked pointwise against -Im V(-t+i eps)/pi at eps = 1e-4 (`dbg6.py`, 4 digits). The b integral is closed form (`rhonum.G`,
+  checked against mpmath quadrature to 1e-15, `dbg1.py`). The remaining 3-dim integrand has a PRINCIPAL-VALUE pole on the
+  surface Res_b(F0t,F1t) = 0 (b0 = b1), and jumps where b0, b1 cross 0: rho is a conditionally convergent integral in this form.
+- Chart (exact, `chart.py`, measure checked `chartchk.py`): a = (mu(1-pq), p(1+q mu), q(mu+p), 1-pq), J = (mu+p)(1+q mu)(1-pq),
+  p > 0, 0 < q < 1/p, mu > 0. All break loci are low degree: in mu the roots of f00 (quadratic), f10 (linear), Res (quadratic);
+  f01 ~ (mu+p)^2 (q^2+(2-t)q+1), f11 = x(mu+p) > 0. Singular curves in (p,q) and points in p: `land.py`, `land2.py`.
+- Numerical rho: `rho3.py` (PV by mirrored tanh-sinh windows, root polished in long double, all breakpoints).
+
+- **Numerical check (CHECKED to 3-4 digits):** `HVALUES.md`. rho agrees with a1c's ImV1/pi (sum of cuts, 20 digits) at 5 common
+  points, to within 1e-4 to 5e-4 (my quadrature spread). rho(3.8, 2) = 0 exactly (threshold). Normalization and sign agree.
+- Precision limits (measured): rho3 stalls at about 3e-4. It contains a 1/r ridge at the corner (p, pq) = (p-, 1), p- = (t-2-sqrt(t(t-4)))/2,
+  and PV poles near mu = 0 that need long double (`dbg18`-`dbg23`). I did NOT do a direct V-vs-dispersion check at 10 digits;
+  a1c did one (11-13 digits).
+- Recommendation for Lean: use the two-piece form (rho_a, rho_b) with kernels 1/(s+nu) and 1/(s+nu)^2. It is an exact
+  change of variables, absolutely convergent and with no derivative. The single-rho form is a conditionally convergent PV integral.
+
+## 2. Step 2: explicit H1 - NOT obtained (measured obstruction, upper-bound tests)
+Compatibility-graph reductions (`reduc.py` of a1c), all exact:
+- Original parameters with (P,M) (`red1.py`): only b reduces (25 letters, nonlinear in every a_i).
+- Chart (p,q,mu,be) with (P,M) or (v,w) (`red2.py`, `red3.py`): be reduces, then q, mu and p each carry 1-4 quadratic letters
+  (in (v,w): 24 letters, 15 nonlinear in v).
+- The pieces split by the F1 and F0 roots (`red4.py`): one step each.
+- Outer-first, (X,Z) integrated with the inner variables (`red5.py`, chart (p,q,om,ze)): the F1 piece reduces in {q,om,ze,X} (4 variables,
+  letters then quadratic in p and Z). The F0 piece (variables p,q,nu,ze) stops after 2. With F/U = g(x + h(1-pX)(1-pZ) + j(ze-X)(ze-Z))
+  (`jj.py`, exact) in variables (p,ze,Q,h,j,X,Z) (`red7.py`): it stops after 2.
+- Lean's 3-loop F with photon y6 deleted or contracted (`red8.py`): the deleted part reduces {y0,y4,y5,y7}; the contracted part {y5,y7}.
+So in no chart tried do the inner variables integrate with linear letters. a1c reports that the cut integrands are genus 0 in (v,w)
+and free of sqrt(u(u-4)). The cut route, not the parametric route, is where an explicit H1 should be sought. My parametric
+data do not decide the sqrt(u(u-4)) question.
+
+## Files
+`polys.py` (V polynomials, exact checks), `chart.py`, `chartchk.py`, `bp.py`, `res.py`, `rho.py`, `rhonum.py` (G = b-integrated
+discontinuity), `rhopv.py`, `land.py`, `land2.py`, `rho3.py` (rho), `vnum.py` (direct V, `V2` 120 ordered sectors: V(1,2) = -0.1498800
+to about 5e-7), `red*.py` (reducibility), `run_*.log`, `cmp_*.log`. `ends.py`, `psi.py`, `d0num.py`, `f0lin.py`, `chart2.py`, `jj.py`: an earlier
+endpoint formulation, NOT validated (d0num gives nan). The PDF text copy was deleted; the paper must never enter git.
