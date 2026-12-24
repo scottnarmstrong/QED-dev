@@ -34,7 +34,8 @@ Besides `e ≠ 0` and `0 < m`, its hypotheses are the statements that are not pr
 * `LetterAlg`: the algebraic statement;
 * `I1H7` to `I1H11`: the open pieces of the master `I₁`.
 
-`openW` is the choice of the values with everything that is proved put in: the families f3a, f3c, f3d
+`openW` is the choice of the values with everything that is proved put in: the families f3a, f3c,
+f3d
 and the lower functions `j₁`, `F`, `F′`, `y₂`, `a₂`. Its arguments are the values that are open.
 -/
 
