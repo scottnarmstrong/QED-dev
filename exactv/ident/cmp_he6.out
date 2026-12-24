@@ -1,0 +1,20 @@
+terms 9 polynomials 21 atoms 14 nu [1, 1, 1, 4, 2, 2] 
+class KK data terms 1 numerator terms 6940 EQUAL
+class KF data terms 1 numerator terms 3006 EQUAL
+class KS data terms 1 numerator terms 1812 EQUAL
+class FK data terms 1 numerator terms 3006 EQUAL
+class FF data terms 1 numerator terms 2095 EQUAL
+class FS data terms 1 numerator terms 962 EQUAL
+class SK data terms 1 numerator terms 1812 EQUAL
+class SF data terms 1 numerator terms 962 EQUAL
+class SS data terms 1 numerator terms 372 EQUAL
+   data term 0 11EE class KK monomials 945 = 1
+   data term 1 10EE class KF monomials 472 = B + D
+   data term 2 10ES class KS monomials 232 = B + D
+   data term 3 01EE class FK monomials 472 = A + E
+   data term 4 01SE class SK monomials 232 = A + E
+   data term 5 00EE class FF monomials 420 = AB, C, CD, CE (all)
+   data term 6 00ES class FS monomials 164 = AB, C, CD, CE (all)
+   data term 7 00SE class SF monomials 164 = AB, C, CD, CE (all)
+   data term 8 00SS class SS monomials 44 = AB - C total
+RESULT Data.dens = 2 * fhSharp, exactly | 0.4 s

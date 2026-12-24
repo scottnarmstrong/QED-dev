@@ -2,3 +2,4 @@ Exact proof that at/f3g.json is the Lean density: Data.dens d alpha = 4 * fgShar
 Run with QED_ROOT=<checkout with origin/he6 at 876a3bb or later> and python-flint: lnum.py (the Lean recursion, writes lnum.pkl), then ident.py (the proof), controls.py. cost*.py, pack.py: cost model for the kernel.
 f3i: lnum_i.py, ident_i.py, controls_i.py; report docs/campaign/SETE-IDENT-I.md. Data sum = 2 * iSharp.
 f3b: lnum_b.py, ident_b.py, controls_b.py; report docs/campaign/SETE-IDENT-B.md, with the comparison of the three families. Data sum = 4 * bSharp.
+f3h: lnum_h.py, lean_h.py (Lean side), hs_h.py (against our scan representation, needs ../hx/hobj_*.pkl), ray_h.py -2,0,0,-1,0,0 (orders of the groups of terms on a ray), cmp_h.py FILE (compares a data file), conv_h.py (reads m3/f3h/f3h.json of he6-scheme-notes at f3b0b1e3; --raw without the factor d - 2; --controls). Result: (d - 2) * Data.dens = 2 * fhSharp. Report docs/campaign/SETE-IDENT-H.md.

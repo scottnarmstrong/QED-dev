@@ -1,0 +1,7 @@
+labels 219 66 | a priori degree in d 11
+fhNum 15365 terms 2098 monomials without d, degree in d 9 max exponents [10, 3, 3, 4, 3, 3, 1, 3, 1, 9]
+symmetric under k2<->k3: True
+tables: rows {'N': 496, 'A': 53, 'AB': 8} integers {'N': 2239, 'A': 186, 'AB': 18} degree in d {'N': 6, 'A': 4, 'AB': 2}
+table N symmetric under 1<->2: True
+table AB symmetric under 1<->2: True
+0.6 s MB 88

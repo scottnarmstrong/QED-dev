@@ -1,0 +1,44 @@
+unchanged                                      ACCEPTED
+term 0, one coefficient +1                     rejected
+term 0, sign                                   rejected
+term 0 left out                                rejected
+term 1, one coefficient +1                     rejected
+term 1, sign                                   rejected
+term 1 left out                                rejected
+term 2, one coefficient +1                     rejected
+term 2, sign                                   rejected
+term 2 left out                                rejected
+term 3, one coefficient +1                     rejected
+term 3, sign                                   rejected
+term 3 left out                                rejected
+term 4, one coefficient +1                     rejected
+term 4, sign                                   rejected
+term 4 left out                                rejected
+term 5, one coefficient +1                     rejected
+term 5, sign                                   rejected
+term 5 left out                                rejected
+term 6, one coefficient +1                     rejected
+term 6, sign                                   rejected
+term 6 left out                                rejected
+term 7, one coefficient +1                     rejected
+term 7, sign                                   rejected
+term 7 left out                                rejected
+term 8, one coefficient +1                     rejected
+term 8, sign                                   rejected
+term 8 left out                                rejected
+atom 0, one coefficient +1                     rejected
+atom 1, one coefficient +1                     rejected
+atom 2, one coefficient +1                     rejected
+atom 3, one coefficient +1                     rejected
+atom 4, one coefficient +1                     rejected
+atom 5, one coefficient +1                     rejected
+atom 6, one coefficient +1                     rejected
+atom 7, one coefficient +1                     rejected
+atom 8, one coefficient +1                     rejected
+atom 9, one coefficient +1                     rejected
+atom 10, one coefficient +1                    rejected
+atom 11, one coefficient +1                    rejected
+atom 12, one coefficient +1                    rejected
+atom 13, one coefficient +1                    rejected
+scale 3                                        rejected
+altered 42 rejected 42 | atoms used 14 of 14

@@ -1,0 +1,99 @@
+== test_h1.json
+terms 26 polynomials 21 atoms 14 nu [1, 1, 1, 4, 2, 2] 
+class KK data terms 1 numerator terms 6940 EQUAL
+class KF data terms 2 numerator terms 3006 EQUAL
+class KS data terms 2 numerator terms 1812 EQUAL
+class FK data terms 2 numerator terms 3006 EQUAL
+class FF data terms 7 numerator terms 2095 EQUAL
+class FS data terms 4 numerator terms 962 EQUAL
+class SK data terms 2 numerator terms 1812 EQUAL
+class SF data terms 4 numerator terms 962 EQUAL
+class SS data terms 2 numerator terms 372 EQUAL
+   data term 0 1:KK class KK monomials 945 = 1
+   data term 1 C:FF class FF monomials 390 = C
+   data term 2 A:FK class FK monomials 460 = A
+   data term 3 A:SK class SK monomials 238 = A
+   data term 4 CA:FF class FF monomials 220 = CA
+   data term 5 CA:SF class SF monomials 136 = CA
+   data term 6 B:KF class KF monomials 460 = B
+   data term 7 B:KS class KS monomials 238 = B
+   data term 8 CB:FF class FF monomials 220 = CB
+   data term 9 CB:FS class FS monomials 136 = CB
+   data term 10 AB:FF class FF monomials 175 = AB
+   data term 11 AB:FS class FS monomials 110 = AB
+   data term 12 AB:SF class SF monomials 110 = AB
+   data term 13 AB:SS class SS monomials 52 = AB
+   data term 14 CAB:FF class FF monomials 200 = CAB
+   data term 15 CAB:FS class FS monomials 80 = CAB
+   data term 16 CAB:SF class SF monomials 80 = CAB
+   data term 17 CAB:SS class SS monomials 28 = CAB
+   data term 18 D:KF class KF monomials 104 = D
+   data term 19 D:KS class KS monomials 52 = D
+   data term 20 CD:FF class FF monomials 160 = CD
+   data term 21 CD:FS class FS monomials 80 = CD
+   data term 22 E:FK class FK monomials 104 = E
+   data term 23 E:SK class SK monomials 52 = E
+   data term 24 CE:FF class FF monomials 160 = CE
+   data term 25 CE:SF class SF monomials 80 = CE
+RESULT Data.dens = 2 * fhSharp, exactly | 0.5 s
+== test_h2.lean
+terms 10 polynomials 20 atoms 22 nu [1, 1, 1, 4, 2, 2] 
+scale from class KK: 4
+class KK data terms 1 numerator terms 6940 EQUAL
+class KF data terms 1 numerator terms 3006 EQUAL
+class KS data terms 1 numerator terms 1812 EQUAL
+class FK data terms 1 numerator terms 3006 EQUAL
+class FF data terms 2 numerator terms 2095 EQUAL
+class FS data terms 1 numerator terms 962 EQUAL
+class SK data terms 1 numerator terms 1812 EQUAL
+class SF data terms 1 numerator terms 962 EQUAL
+class SS data terms 1 numerator terms 372 EQUAL
+   data term 0  class KK monomials 2098 = 1
+   data term 1  class FF monomials 302 = no single Lean piece (only the class sum counts)
+   data term 2  class FF monomials 366 = no single Lean piece (only the class sum counts)
+   data term 3  class FK monomials 472 = A + E
+   data term 4  class SK monomials 232 = A + E
+   data term 5  class SF monomials 136 = AB, C, CD, CE (all)
+   data term 6  class KF monomials 472 = B + D
+   data term 7  class KS monomials 232 = B + D
+   data term 8  class FS monomials 136 = AB, C, CD, CE (all)
+   data term 9  class SS monomials 44 = AB - C total
+RESULT Data.dens = 4 * fhSharp, exactly | 0.6 s
+== test_h3.json
+terms 26 polynomials 21 atoms 15 nu [1, 1, 1, 3, 2, 2] differs from fhNu: the factor prod alpha^(difference) is included
+class KK data terms 1 numerator terms 6940 EQUAL
+class KF data terms 2 numerator terms 3006 EQUAL
+class KS data terms 2 numerator terms 1812 EQUAL
+class FK data terms 2 numerator terms 3006 EQUAL
+class FF data terms 7 numerator terms 2095 EQUAL
+class FS data terms 4 numerator terms 962 EQUAL
+class SK data terms 2 numerator terms 1812 EQUAL
+class SF data terms 4 numerator terms 962 EQUAL
+class SS data terms 2 numerator terms 372 EQUAL
+   data term 0 1:KK class KK monomials 945 = 1
+   data term 1 C:FF class FF monomials 390 = C
+   data term 2 A:FK class FK monomials 460 = A
+   data term 3 A:SK class SK monomials 238 = A
+   data term 4 CA:FF class FF monomials 220 = CA
+   data term 5 CA:SF class SF monomials 136 = CA
+   data term 6 B:KF class KF monomials 460 = B
+   data term 7 B:KS class KS monomials 238 = B
+   data term 8 CB:FF class FF monomials 220 = CB
+   data term 9 CB:FS class FS monomials 136 = CB
+   data term 10 AB:FF class FF monomials 175 = AB
+   data term 11 AB:FS class FS monomials 110 = AB
+   data term 12 AB:SF class SF monomials 110 = AB
+   data term 13 AB:SS class SS monomials 52 = AB
+   data term 14 CAB:FF class FF monomials 200 = CAB
+   data term 15 CAB:FS class FS monomials 80 = CAB
+   data term 16 CAB:SF class SF monomials 80 = CAB
+   data term 17 CAB:SS class SS monomials 28 = CAB
+   data term 18 D:KF class KF monomials 104 = D
+   data term 19 D:KS class KS monomials 52 = D
+   data term 20 CD:FF class FF monomials 160 = CD
+   data term 21 CD:FS class FS monomials 80 = CD
+   data term 22 E:FK class FK monomials 104 = E
+   data term 23 E:SK class SK monomials 52 = E
+   data term 24 CE:FF class FF monomials 160 = CE
+   data term 25 CE:SF class SF monomials 80 = CE
+RESULT Data.dens = 2 * fhSharp, exactly | 0.5 s

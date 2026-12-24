@@ -1,0 +1,11 @@
+fhSharp = hs all                               ALL EQUAL 9 classes
+1 = hs bare                                    ALL EQUAL 1 classes
+1 - A - B + AB = hs uv                         ALL EQUAL 9 classes
+without D, CD, AD, CAD = hs noD                ALL EQUAL 9 classes
+without CD, CAD, CE, CBE against hs noCD       {'FF': 'DIFFERENT (116 of 1083 terms)', 'FK': 'equal', 'FS': 'DIFFERENT (54 of 383 terms)', 'KF': 'equal', 'KK': 'equal', 'KS': 'equal', 'SF': 'DIFFERENT (54 of 383 terms)', 'SK': 'equal', 'SS': 'DIFFERENT (23 of 146 terms)'}
+   the difference (nested soft terms split differently): {'SS': [(0, 1)], 'SF': [(0, 1)], 'FS': [(0, 1)], 'FF': [(0, 1)]}
+controls (must differ):
+fhSharp against hs with wrong insertion, times (d-1)^2 {'FF': 'DIFFERENT (1646 of 1462 terms)', 'FK': 'DIFFERENT (2258 of 1984 terms)', 'FS': 'DIFFERENT (674 of 492 terms)', 'KF': 'DIFFERENT (2258 of 1984 terms)', 'KK': 'equal', 'KS': 'DIFFERENT (926 of 1019 terms)', 'SF': 'DIFFERENT (674 of 492 terms)', 'SK': 'DIFFERENT (926 of 1019 terms)', 'SS': 'DIFFERENT (192 of 183 terms)'}
+fhSharp against hs noC                         {'FF': 'DIFFERENT (343 of 1019 terms)', 'FK': 'equal', 'FS': 'DIFFERENT (139 of 365 terms)', 'KF': 'equal', 'KK': 'equal', 'KS': 'equal', 'SF': 'DIFFERENT (139 of 365 terms)', 'SK': 'equal', 'SS': 'DIFFERENT (49 of 146 terms)'}
+fhSharp without BE against hs all              {'FF': 'DIFFERENT (48 of 1024 terms)', 'FK': 'equal', 'FS': 'equal', 'KF': 'equal', 'KK': 'equal', 'KS': 'equal', 'SF': 'DIFFERENT (27 of 372 terms)', 'SK': 'equal', 'SS': 'equal'}
+fhSharp against hs altA (A scaled by 8/7)      {'FF': 'DIFFERENT (940 of 1019 terms)', 'FK': 'DIFFERENT (1402 of 1429 terms)', 'FS': 'DIFFERENT (349 of 365 terms)', 'KF': 'equal', 'KK': 'equal', 'KS': 'equal', 'SF': 'DIFFERENT (349 of 365 terms)', 'SK': 'DIFFERENT (792 of 776 terms)', 'SS': 'DIFFERENT (172 of 146 terms)'}
