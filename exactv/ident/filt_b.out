@@ -1,0 +1,11 @@
+A = filter of 1 : True 1214 1214 sign -
+P = filter of 1 : True 4 4 sign -
+B = filter of 1 : True 64 64 sign -
+PA = filter of P : True 2 2 sign -
+BA = filter of B : True 15 15 sign -
+BA:os = filter of A:os : True 24 24 sign -
+BA:fw = filter of A:fw : True 8 8 sign -
+AD = filter of D : True 148 148 sign -
+AE = filter of E : True 84 84 sign -
+ABE = filter of BE : True 6 6 sign -
+ADE = filter of DE : True 42 42 sign -

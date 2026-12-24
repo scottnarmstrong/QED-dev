@@ -1,0 +1,5 @@
+labels 788 121 insertion labels 113 | max insertions 7 5 | a priori degree in d 12 9
+bNum 53715 terms 6941 monomials without d, degree in d 10 max exponents [6, 10, 3, 3, 5, 3, 5, 3, 1, 10]
+bDel 2044 terms 325 monomials without d, degree in d 8 max exponents [6, 7, 0, 3, 4, 0, 3, 0, 0, 8]
+E[D3 D4 D5] 132 terms 74 monomials without d, degree in d 3 max exponents [4, 4, 0, 2, 3, 0, 2, 0, 0, 3]
+4.0 s MB 375

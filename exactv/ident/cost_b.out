@@ -1,0 +1,24 @@
+integrand Lean basis k1,k2,k3      terms   9956  monomials  2337  deg d  5  common factor 1
+   expansion: d symbolic 352038 per power of d [57407, 84285, 79984, 70527, 44037, 14824] sum 351064 | one d 87416
+mean Lean basis k1,k2,k3           terms  53715  monomials  6941  deg d 10  common factor [(x + (-2), 1), (x + (-1), 1)]
+   mean by multidegree: components 154 steps 4562498 largest 159823 checks 29 of at most 159823 | one d: by multidegree 753564 all at once 771089 | degrees 2 to 10
+   mean = bNum coefficient by coefficient: True
+integrand data basis k1,k2,p-k2-k3 (line 6) terms   8120  monomials  1779  deg d  5  common factor 1
+   expansion: d symbolic 406045 per power of d [71216, 98926, 86160, 81563, 50086, 16467] sum 404418 | one d 100372
+mean data basis k1,k2,p-k2-k3 (line 6) terms  47311  monomials  6080  deg d 10  common factor [(x + (-2), 1), (x + (-1), 1)]
+   mean by multidegree: components 136 steps 3726422 largest 144387 checks 25 of at most 150000 | one d: by multidegree 602385 all at once 615572 | degrees 3 to 10
+integrand basis k1,k2,k2+k3 without shift terms   7382  monomials  1752  deg d  5  common factor 1
+   expansion: d symbolic 281247 per power of d [51973, 69161, 62976, 55420, 31638, 9119] sum 280287 | one d 72030
+mean basis k1,k2,k2+k3 without shift terms  44978  monomials  5974  deg d 10  common factor [(x + (-2), 1), (x + (-1), 1)]
+   mean by multidegree: components 124 steps 3546208 largest 144387 checks 24 of at most 150000 | one d: by multidegree 599351 all at once 612149 | degrees 2 to 10
+integrand bDel, Lean basis         terms    571  monomials   145  deg d  4  common factor 1
+   expansion: d symbolic 16572 per power of d [3984, 4106, 4235, 3077, 1091] sum 16493 | one d 4581
+mean bDel, Lean basis              terms   2044  monomials   325  deg d  8  common factor [(x + (-2), 1), (x + (-1), 1)]
+   mean by multidegree: components 29 steps 129605 largest 9200 checks 1 of at most 150000 | one d: by multidegree 25873 all at once 26405 | degrees 3 to 8
+bBlk bNum 53715 -> 52775 terms, steps 2464059
+bBlk bDel 2044 -> 3884 terms, steps 57374
+bBlk E[D3 D4 D5] 132 -> 248 terms, steps 2695
+bNum                               terms  53715  monomials  6941  deg d 10  common factor [(x + (-2), 1), (x + (-1), 1)]
+bDel                               terms   2044  monomials   325  deg d  8  common factor [(x + (-2), 1), (x + (-1), 1)]
+E345                               terms    132  monomials    74  deg d  3  common factor 1
+MB 107

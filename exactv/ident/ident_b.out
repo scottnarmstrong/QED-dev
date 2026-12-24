@@ -1,0 +1,30 @@
+term 1      sign +1 scale 1 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 6080 integers 47311 block terms 52775 deg d 10   0.5 s
+term A      sign -1 scale 1 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 1214 integers 10086 block terms 13459 deg d 10   0.6 s
+term A:os   sign -1 scale 1 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 1950 integers 13572 block terms 21942 deg d 10   0.7 s
+term A:fw   sign -1 scale 1 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 650 integers 4740 block terms 9024 deg d 10   0.7 s
+term P      sign -1 scale 1 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 4 integers 40 block terms 126 deg d 10 set to 0: z,y  0.7 s
+term PA     sign +1 scale 1 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 2 integers 21 block terms 42 deg d 10 set to 0: z,y  0.7 s
+term PA:os  Lean numerator is identically 0; in the data: False
+term PA:fw  Lean numerator is identically 0; in the data: False
+term B      sign -1 scale 1 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 64 integers 600 block terms 633 deg d 10   0.7 s
+term BA     sign +1 scale 1 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 15 integers 146 block terms 135 deg d 10   0.7 s
+term BA:os  sign +1 scale 1 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 24 integers 193 block terms 164 deg d 10   0.7 s
+term BA:fw  sign +1 scale 1 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 8 integers 67 block terms 67 deg d 10   0.7 s
+term D      sign -1 scale 1/16 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 444 integers 2254 block terms 2586 deg d 7   0.7 s
+term AD     sign +1 scale 1/16 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 148 integers 842 block terms 1427 deg d 7   0.7 s
+term AD:os  Lean numerator is identically 0; in the data: False
+term AD:fw  Lean numerator is identically 0; in the data: False
+term E      sign -1 scale 1/2 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 252 integers 1488 block terms 1104 deg d 9   0.7 s
+term AE     sign +1 scale 1/2 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 84 integers 549 block terms 498 deg d 9   0.7 s
+term AE:os  sign +1 scale 1/2 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 198 integers 1050 block terms 897 deg d 8   0.7 s
+term AE:fw  sign +1 scale 1/2 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 66 integers 372 block terms 372 deg d 8   0.7 s
+term BE     sign +1 scale 1/2 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 18 integers 150 block terms 96 deg d 9   0.7 s
+term ABE    sign -1 scale 1/2 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 6 integers 54 block terms 51 deg d 9   0.7 s
+term ABE:os Lean numerator is identically 0; in the data: False
+term ABE:fw Lean numerator is identically 0; in the data: False
+term DE     sign +1 scale 1/32 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 126 integers 600 block terms 372 deg d 7   0.7 s
+term ADE    sign -1 scale 1/32 {'R': True, 'U': True, 'E': True, 'N': True} | data monomials 42 integers 228 block terms 207 deg d 7   0.7 s
+term ADE:os Lean numerator is identically 0; in the data: False
+term ADE:fw Lean numerator is identically 0; in the data: False
+ALL True | terms 20 of 20 | atoms used 36 of 36
+MB 168 0.7 s

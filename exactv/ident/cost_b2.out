@@ -1,0 +1,11 @@
+A: u^1 of bBlk bNum        monomials used (with d)  10092  steps  540559  terms kept  13459  equals the part of bBlk: True
+P: weight 5                monomials used (with d)    124  steps    3229  terms kept    318  equals the part of bBlk: True
+B: p^3                     monomials used (with d)    673  steps   32452  terms kept    633  equals the part of bBlk: True
+E: z^1 w^0                 monomials used (with d)    368  steps   58013  terms kept    368  equals the part of bBlk: True
+E of bDel: z^1 w^0         monomials used (with d)     51  steps    3071  terms kept     51  equals the part of bBlk: True
+B of bDel: p^3             monomials used (with d)     29  steps    1095  terms kept     29  equals the part of bBlk: True
+D: z q^2                   monomials used (with d)    113  steps   17909  terms kept     16  equals the part of bBlk: True
+row of D = (-1024, [(d - 2, 1), (d - 1, 1), (x^3*d - u*x*d^2 - 2*x^3 + 4*u*x + 4*u*d - 8*u - 4*x, 1), (z, 1), (q, 2)])
+max exponents of bBlk bNum [12, 5, 3, 6, 6, 1, 3, 10] | of the data basis: see T
+E[D3 D4 D6] of f3g = E[D3 D4 D5] of f3b as Lean polynomials: True
+max exponents of data term 1 [3, 5, 3, 3, 3, 1, 6, 7, 3]

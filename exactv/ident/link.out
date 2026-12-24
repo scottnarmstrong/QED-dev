@@ -1,0 +1,10 @@
+f3g D = f3b D : [({'e00': 't11', 'e01': 't10', 'e11': 't9', 'f0': 't13', 'f1': 't12', 'q': 't15', 'y': 't14'}, ['t13'], '1')]
+f3g AD = f3b AD : [({'e00': 't11', 'e01': 't10', 'e11': 't9', 'f0': 't13', 'f1': 't12', 'q': 't15', 'y': 't14'}, ['t13'], '1')]
+f3g P = f3b P : [({'P.m0': 't20', 'P.r11': 't17', 'P.r12': 't18', 'P.r22': 't19'}, ['t20'], '-1')]
+f3g PA = f3b PA : [({'PA.A.m0': 't20', 'PA.A.r11': 't37', 'PA.A.r12': 't15', 'PA.A.r22': 't38'}, ['t20'], '-1')]
+f3g A:os f3b A:os sizes differ 2094 1950 7 7
+f3g A:fw f3b A:fw sizes differ 698 650 7 7
+f3g A f3b A sizes differ 1311 1214 9 9
+f3i P f3b P sizes differ 221 4 9 4
+f3i PA = f3b BA : NO
+f3i A f3b B sizes differ 73 64 6 6
