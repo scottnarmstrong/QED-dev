@@ -214,7 +214,8 @@ theorem s2H_eq (Y v : ℝ) {k : ℕ} (hk : k < 3) : (-1) ^ k * s2H k v =
 theorem s2_kernel_ray (T : ℝ) {i : ℕ} (hi : i = 0 ∨ i = 2 ∨ i = 4) :
     S2Eq (fun Y => exp (T - Y) * (exp (T - Y) + s2Let (exp (-1 * Y)) i)⁻¹) fun _ => s2RayK i T := by
   simp only [neg_one_mul]
-  exact .of_rate' (f' := fun T _ => s2RayK i T) (fun b hb => s2_kernel_sub hi hb.le) (.const _)
+  exact .of_rate (f' := fun T _ => s2RayK i T) (fun b hb => s2_kernel_sub hi hb.le)
+    ⟨.C (s2RayK i T), fun Y => by simp⟩
 
 theorem s2F_ray (T : ℝ) : S2Eq (fun Y => s2F (exp (T - Y)) (exp (-1 * Y)))
     fun Y => ∑ k ∈ Finset.range 3, Y ^ k * ((-1) ^ k * s2H k (exp T)) := by
