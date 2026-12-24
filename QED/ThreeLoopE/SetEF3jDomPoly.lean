@@ -107,7 +107,8 @@ def jpK (l : LinComb) : LinComb :=
     | _ => none
 
 /-- `2 E[D₃] = 4 z - 2 z² + d w`. -/
-def jpE : LinComb := [([0, 0, 0, 0, 1, 0], [4]), ([0, 0, 0, 0, 2, 0], [-2]), ([0, 0, 1, 0, 0, 0], [0, 1])]
+def jpE : LinComb :=
+  [([0, 0, 0, 0, 1, 0], [4]), ([0, 0, 0, 0, 2, 0], [-2]), ([0, 0, 1, 0, 0, 0], [0, 1])]
 
 /-- Four times the soft operation of the lines `0, 3`. -/
 def jpC4 (l : LinComb) : LinComb := jpMul jpE (jpK l)

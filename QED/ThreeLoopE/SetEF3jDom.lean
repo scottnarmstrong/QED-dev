@@ -29,6 +29,8 @@ plain labels.
   (if `P` or `C` is in `S`). The term of the empty set is `jBare` (`jTerm_one`).
 * `jSub_dominated`: the signed sum of the twelve terms is bounded, uniformly for complex `d` near
   `4`, by one function that is integrable over the positive orthant.
+* `jSub_eq` is the regrouping into finite differences, with the exact power `U_S ^ (-d / 2)` of
+  each term; `jForU_one`, `jForU_uv`, `jForU_soft`, `jForU_both` give the polynomials `U_S`.
 * `measurable_jSub`, `continuousAt_jSub`: measurability in `α`, continuity in `d` at `4`.
 * `jSub_dominated_reg`: the same function bounds the sum times any factor in `[0, 1]`.
 -/
@@ -100,52 +102,124 @@ or from the soft term `jpD`, then apply `C`, then `P`, then `A`. -/
 /-- The factor of the shift of line `3`: it is absent when `P` or `C` is subtracted. -/
 @[expose] def jParT (S : JForest) : ℝ := bif S.hasP || S.hasC then 0 else 1
 
-/-- The term of the forest set `S`, without its sign. -/
+/-- The first Symanzik polynomial of the term of `S`, as the product of its three blocks. It
+differs from term to term: see `jForU_one`, `jForU_uv`, `jForU_soft`, `jForU_both`. -/
+@[expose] noncomputable def jForU (S : JForest) (α : Fin 6 → ℝ) : ℝ :=
+  jV α * jdW (jParS S) α * jdT (jParS S) (jParT S) α
+
+/-- The exponent `F / U` of the term of `S`: `Σ b² / Z` over its three blocks. -/
+@[expose] noncomputable def jForE (S : JForest) (α : Fin 6 → ℝ) : ℝ :=
+  jdPhi (jParS S) (jParT S) α
+
+/-- The term of the forest set `S`, without its sign:
+`∏ αᵢ ^ (νᵢ - 1) · U_S ^ (-d / 2) · exp (-F_S / U_S) · N_S`, with the polynomial `U_S` of this
+term and the exact power `-d / 2`, as in `jBare`. -/
 @[expose] noncomputable def jTerm (S : JForest) (d : ℂ) (α : Fin 6 → ℝ) : ℂ :=
-  -(d - 1) * (d - 2) * jScale S d * (jdPre α : ℂ) * jpF d (jParS S) (jParT S) α (jNumer S)
+  (∏ i, (α i : ℂ) ^ (jNu i - 1)) * (jForU S α : ℂ) ^ (-d / 2) *
+    (Real.exp (-jForE S α) : ℂ) *
+    (-(d - 1) * (d - 2) * (jScale S d * jpEv d (jParS S) (jParT S) α (jNumer S)))
 
 /-- **The subtracted integrand of f3j**: the signed sum of the twelve terms. -/
 @[expose] noncomputable def jSub (d : ℂ) (α : Fin 6 → ℝ) : ℂ :=
   (JForest.all.map fun S => (-1) ^ S.card * jTerm S d α).sum
 
+/-! ### The polynomials `U` and the exponents of the terms -/
+
+private theorem par_nonneg (S : JForest) : 0 ≤ jParS S ∧ 0 ≤ jParT S := by
+  unfold jParS jParT
+  constructor <;> cases _ || _ <;> simp
+
+/-- For the empty set, `U` is that of f3j. -/
+theorem jForU_one {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) : jForU .one α = jU α := by
+  obtain ⟨eW, eT⟩ := jd_one α
+  rw [jU_eq_blocks (jV_pos h).ne' (jW_pos h).ne', ← eW, ← eT]
+  rfl
+
+/-- For the terms with `P` or `C` and without `A` and `D`:
+`U = U₂ (α₀ + α₃)`, with `U₂` the polynomial of the lines `1, 2, 4, 5`. -/
+theorem jForU_uv {S : JForest} (hs : (S.hasA || S.hasD) = false)
+    (ht : (S.hasP || S.hasC) = true) {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) :
+    jForU S α = ((α 2 + α 5) * (α 1 + α 4) + α 2 * α 5) * (α 0 + α 3) := by
+  have hV : α 2 + α 5 ≠ 0 := (add_pos (h 2) (h 5)).ne'
+  simp only [jForU, jParS, jParT, hs, ht, Bool.cond_false, Bool.cond_true, jdT, jdC, jdW, jdB,
+    jdDel, jV]
+  field_simp; ring
+
+/-- For the terms `A`, `D` and `A D`: `U = (α₂ + α₅) U₂'`, with `U₂'` the polynomial of the
+lines `0, 1, 3, 4`. -/
+theorem jForU_soft {S : JForest} (hs : (S.hasA || S.hasD) = true)
+    (ht : (S.hasP || S.hasC) = false) {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) :
+    jForU S α = (α 2 + α 5) * ((α 1 + α 4) * (α 0 + α 3) + α 1 * α 4) := by
+  have hW : α 1 + α 4 ≠ 0 := (add_pos (h 1) (h 4)).ne'
+  simp only [jForU, jParS, jParT, hs, ht, Bool.cond_false, Bool.cond_true, jdT, jdC, jdW, jdB,
+    jV, zero_mul, add_zero, one_mul]
+  field_simp; ring
+
+/-- For the terms `P A`, `A C`, `P A C`, `C D` and `A C D`, `U` is the product of three
+one-loop polynomials. -/
+theorem jForU_both {S : JForest} (hs : (S.hasA || S.hasD) = true)
+    (ht : (S.hasP || S.hasC) = true) (α : Fin 6 → ℝ) :
+    jForU S α = (α 2 + α 5) * (α 1 + α 4) * (α 0 + α 3) := by
+  simp only [jForU, jParS, jParT, hs, ht, Bool.cond_true, jdT, jdC, jdW, jdB, jV, zero_mul,
+    add_zero]
+
+/-- For the empty set, the exponent is that of f3j. -/
+theorem jForE_one {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) : jForE .one α = jF α / jU α := by
+  obtain ⟨eW, eT⟩ := jd_one α
+  have qV := (jV_pos h).ne'; have qW := (jW_pos h).ne'; have qT := (jT_pos h).ne'
+  have a5 : α 5 = jV α * (1 - jX α) := by unfold jX; field_simp; unfold jV; ring
+  have aB : jdB 1 α = jW α * (1 - jY α) := by
+    unfold jY; field_simp; rw [← eW, jdW]; ring
+  have aC : jdC 1 1 α = jT α * (1 - jZ α) := by
+    unfold jZ; field_simp; rw [← eT, jdT]; ring
+  have a4 : α 4 = jdB 1 α - jV α * (1 - jX α) * jX α := by
+    rw [← a5, jdB, jdDel, jX]; ring
+  have a3 : α 3 = jdC 1 1 α - jdB 1 α * jY α := by rw [jdC, eW, jY]; ring
+  have r (x y : ℝ) (hy : y ≠ 0) : (y * x) ^ 2 / y = y * x ^ 2 := by field_simp
+  change jdPhi 1 1 α = _
+  rw [jF_div_jU h, jdPhi, eW, eT, a3, a4, aC, aB]
+  nth_rewrite 1 [a5]
+  rw [r _ _ qV, r _ _ qW, r _ _ qT]
+  linear_combination (-(1 - jX α * jY α * jZ α)) * a5
+
 /-- The term of the empty set is the unsubtracted integrand. -/
 theorem jTerm_one (d : ℂ) {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) :
     jTerm .one d α = jBare d α := by
-  obtain ⟨eW, eT⟩ := jd_one α
-  have pV := jV_pos h; have pW := jW_pos h; have pT := jT_pos h
-  have hU : jU α = jV α * jW α * jT α := jU_eq_blocks pV.ne' pW.ne'
-  have eK : jdKer d 1 1 α = (jU α : ℂ) ^ (-d / 2) * (Real.exp (-(jF α / jU α)) : ℂ) := by
-    have hP : jdPhi 1 1 α = jF α / jU α := by
-      have qV := pV.ne'; have qW := pW.ne'; have qT := pT.ne'
-      have a5 : α 5 = jV α * (1 - jX α) := by unfold jX; field_simp; unfold jV; ring
-      have aB : jdB 1 α = jW α * (1 - jY α) := by
-        unfold jY; field_simp; rw [← eW, jdW]; ring
-      have aC : jdC 1 1 α = jT α * (1 - jZ α) := by
-        unfold jZ; field_simp; rw [← eT, jdT]; ring
-      have a4 : α 4 = jdB 1 α - jV α * (1 - jX α) * jX α := by
-        rw [← a5, jdB, jdDel, jX]; ring
-      have a3 : α 3 = jdC 1 1 α - jdB 1 α * jY α := by rw [jdC, eW, jY]; ring
-      have r (x y : ℝ) (hy : y ≠ 0) : (y * x) ^ 2 / y = y * x ^ 2 := by field_simp
-      rw [jF_div_jU h, jdPhi, eW, eT, a3, a4, aC, aB]
-      nth_rewrite 1 [a5]
-      rw [r _ _ qV, r _ _ qW, r _ _ qT]
-      linear_combination (-(1 - jX α * jY α * jZ α)) * a5
-    have hL : Real.log (jV α) + Real.log (jW α) + Real.log (jT α) = Real.log (jU α) := by
-      rw [hU, Real.log_mul (mul_pos pV pW).ne' pT.ne', Real.log_mul pV.ne' pW.ne']
-    have h0 : (jU α : ℂ) ≠ 0 := by exact_mod_cast (jU_pos h).ne'
-    rw [jdKer, eW, eT, hL, hP, Complex.cpow_def_of_ne_zero h0,
-      ← Complex.ofReal_log (jU_pos h).le, Complex.ofReal_exp, ← Complex.exp_add]
-    congr 1; push_cast; ring
-  have ePre : (∏ i, (α i : ℂ) ^ (jNu i - 1)) = (jdPre α : ℂ) := by
-    simp [Fin.prod_univ_succ, jNu, jdPre]; ring
-  rw [jBare, jpEv_jpN h, ePre, jTerm, ← mul_assoc]
+  rw [jBare, jpEv_jpN h, jTerm, jForU_one h, jForE_one h]
   simp only [jScale, jParS, jParT, jNumer, JForest.hasA, JForest.hasC, JForest.hasD,
-    JForest.hasP, Bool.or_false, Bool.cond_false, jpF, eK]
+    JForest.hasP, Bool.or_false, Bool.cond_false, one_mul]
+
+/-- The kernel is the power `-d / 2` of the product of the three blocks, times the exponential. -/
+theorem jdKer_eq (d : ℂ) {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) {α : Fin 6 → ℝ}
+    (h : ∀ i, 0 < α i) : jdKer d s t α =
+      ((jV α * jdW s α * jdT s t α : ℝ) : ℂ) ^ (-d / 2) * (Real.exp (-jdPhi s t α) : ℂ) := by
+  have pV := jdV_pos h; have pW := jdW_pos h hs; have pT := jdT_pos h hs ht
+  have pU := mul_pos (mul_pos pV pW) pT
+  have hL : Real.log (jV α) + Real.log (jdW s α) + Real.log (jdT s t α) =
+      Real.log (jV α * jdW s α * jdT s t α) := by
+    rw [Real.log_mul (mul_pos pV pW).ne' pT.ne', Real.log_mul pV.ne' pW.ne']
+  have h0 : ((jV α * jdW s α * jdT s t α : ℝ) : ℂ) ≠ 0 := by exact_mod_cast pU.ne'
+  rw [jdKer, hL, Complex.cpow_def_of_ne_zero h0, ← Complex.ofReal_log pU.le, Complex.ofReal_exp,
+    ← Complex.exp_add]
+  congr 1; push_cast; ring
+
+private theorem pre_eq (α : Fin 6 → ℝ) :
+    (∏ i, (α i : ℂ) ^ (jNu i - 1)) = (jdPre α : ℂ) := by
+  simp [Fin.prod_univ_succ, jNu, jdPre]; ring
+
+private theorem jTerm_eq (S : JForest) (d : ℂ) {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) :
+    jTerm S d α = -(d - 1) * (d - 2) * jScale S d * (jdPre α : ℂ) *
+      jpF d (jParS S) (jParT S) α (jNumer S) := by
+  rw [jTerm, pre_eq, jpF, jdKer_eq d (par_nonneg S).1 (par_nonneg S).2 h, jForU, jForE]
   ring
 
 /-! ### Regrouping -/
 
-private theorem jSub_eq (d : ℂ) (hd : d ^ 2 + 2 ≠ 0) (α : Fin 6 → ℝ) :
+/-- **The four-corner identity**, with the exact kernels: `jpF d s t α l` is the numerator `l`
+times `(V W T) ^ (-d / 2) exp (-Φ)` at the parameters `s, t` (`jdKer_eq`), and the sum of the
+twelve terms is the mixed difference of `jpY1`, the difference in `s` of `jpY2`, the difference in
+`t` of `jpY3`, and the value of `jpY4` at `(1, 1)`. -/
+theorem jSub_eq (d : ℂ) (hd : d ^ 2 + 2 ≠ 0) {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) :
     jSub d α = -(d - 1) * (d - 2) / (8 * (d ^ 2 + 2)) * ((jdPre α : ℂ) *
       ((jpF d 1 1 α jpY1 - jpF d 0 1 α jpY1 - (jpF d 1 0 α jpY1 - jpF d 0 0 α jpY1)) +
         (jpF d 1 1 α jpY2 - jpF d 0 1 α jpY2) + (jpF d 1 1 α jpY3 - jpF d 1 0 α jpY3) +
@@ -155,10 +229,10 @@ private theorem jSub_eq (d : ℂ) (hd : d ^ 2 + 2 ≠ 0) (α : Fin 6 → ℝ) :
     rw [LinComb.eval_smul]
     simp [Poly.eval_smul, jpS, jpDen]; ring
   simp only [jSub, JForest.all, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
-  simp only [jTerm, jScale, jParS, jParT, jNumer, JForest.card, JForest.hasA, JForest.hasC,
-    JForest.hasD, JForest.hasP, Bool.or_false, Bool.or_true,
-    Bool.cond_false, Bool.cond_true, Bool.toNat_true, Bool.toNat_false, jpY1, jpY2, jpY3, jpY4, jpF_sum, n1,
-    jpN2, jpN3, jpN4, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Poly.eval_smul,
+  simp only [jTerm_eq _ d h, jScale, jParS, jParT, jNumer, JForest.card, JForest.hasA,
+    JForest.hasC, JForest.hasD, JForest.hasP, Bool.or_false, Bool.or_true, Bool.cond_false,
+    Bool.cond_true, Bool.toNat_true, Bool.toNat_false, jpY1, jpY2, jpY3, jpY4, jpF_sum, n1, jpN2,
+    jpN3, jpN4, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Poly.eval_smul,
     Poly.eval_neg, Poly.eval_cons, Poly.eval_nil, jpS, jpDen]
   push_cast
   field_simp
@@ -398,7 +472,7 @@ theorem jSub_dominated : ∃ δ > (0 : ℝ), ∃ g : (Fin 6 → ℝ) → ℝ,
   have hα := mem_jdOrth.2 h
   have hd' := hd.le
   have h1 := hC d (by rw [Metric.mem_closedBall, dist_eq_norm]; exact hd')
-  rw [jSub_eq d (den_ne hd') α, norm_mul]
+  rw [jSub_eq d (den_ne hd') h, norm_mul]
   refine mul_le_mul h1 ?_ (norm_nonneg _) ((norm_nonneg _).trans h1)
   rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (jdPre_pos h).le]
   refine (mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans
@@ -432,18 +506,8 @@ private theorem measurable_jpJ (s t : ℝ) (l : List ℤ) : Measurable fun α =>
   · unfold jdMon; fun_prop
   · exact measurable_const
 
-private theorem measurable_jdKer (d : ℂ) (s t : ℝ) : Measurable (jdKer d s t) := by
-  have mV : Measurable jV := by unfold jV; fun_prop
-  have mD : Measurable jdDel := by unfold jdDel jV; fun_prop
-  have mB : Measurable (jdB s) := by unfold jdB; fun_prop
-  have mW : Measurable (jdW s) := by unfold jdW; fun_prop
-  have mC : Measurable (jdC s t) := by unfold jdC; fun_prop
-  have mT : Measurable (jdT s t) := by unfold jdT; fun_prop
-  unfold jdKer jdPhi; fun_prop
-
-private theorem measurable_jpF (d : ℂ) (s t : ℝ) (l : LinComb) :
-    Measurable fun α => jpF d s t α l := by
-  refine Measurable.mul ?_ (measurable_jdKer d s t)
+private theorem measurable_jpEv (d : ℂ) (s t : ℝ) (l : LinComb) :
+    Measurable fun α => jpEv d s t α l := by
   unfold jpEv
   induction l with
   | nil => simp only [LinComb.eval_nil]; exact measurable_const
@@ -452,8 +516,19 @@ private theorem measurable_jpF (d : ℂ) (s t : ℝ) (l : LinComb) :
     exact ((measurable_jpJ s t x.1).const_mul _).add ih
 
 theorem measurable_jTerm (S : JForest) (d : ℂ) : Measurable (jTerm S d) := by
-  have hp : Measurable jdPre := by unfold jdPre; fun_prop
-  exact ((Complex.measurable_ofReal.comp hp).const_mul _).mul (measurable_jpF d _ _ _)
+  have mV : Measurable jV := by unfold jV; fun_prop
+  have mD : Measurable jdDel := by unfold jdDel jV; fun_prop
+  have mB : Measurable (jdB (jParS S)) := by unfold jdB; fun_prop
+  have mW : Measurable (jdW (jParS S)) := by unfold jdW; fun_prop
+  have mC : Measurable (jdC (jParS S) (jParT S)) := by unfold jdC; fun_prop
+  have mT : Measurable (jdT (jParS S) (jParT S)) := by unfold jdT; fun_prop
+  have mU : Measurable (jForU S) := (mV.mul mW).mul mT
+  have mE : Measurable (jForE S) := by unfold jForE jdPhi; fun_prop
+  have mp : Measurable fun α : Fin 6 → ℝ => ∏ i, (α i : ℂ) ^ (jNu i - 1) := by
+    simp only [pre_eq]; unfold jdPre; fun_prop
+  exact ((mp.mul ((Complex.measurable_ofReal.comp mU).pow_const _)).mul
+    (Complex.measurable_ofReal.comp (Real.measurable_exp.comp mE.neg))).mul
+    (((measurable_jpEv d _ _ _).const_mul _).const_mul _)
 
 /-- The forest sum is measurable, for every `d`. -/
 theorem measurable_jSub (d : ℂ) : Measurable (jSub d) := by
@@ -474,16 +549,18 @@ private theorem continuous_jpF (s t : ℝ) (α : Fin 6 → ℝ) (l : LinComb) :
     simp only [LinComb.eval_cons]
     exact ((continuous_polyEval x.2).mul continuous_const).add ih
 
-/-- The forest sum is continuous in `d` at dimension four, at every point. -/
-theorem continuousAt_jSub (α : Fin 6 → ℝ) : ContinuousAt (fun d => jSub d α) 4 := by
+/-- The forest sum is continuous in `d` at dimension four, at every point of the orthant. -/
+theorem continuousAt_jSub {α : Fin 6 → ℝ} (h : ∀ i, 0 < α i) :
+    ContinuousAt (fun d => jSub d α) 4 := by
   have hs (S : JForest) : ContinuousAt (jScale S) 4 := by
     unfold jScale
     refine continuousAt_const.mul ?_
     cases S.hasA
     · exact continuousAt_const
     · exact continuousAt_const.div (by fun_prop) (by norm_num)
-  have hT (S : JForest) : ContinuousAt (fun d => jTerm S d α) 4 :=
-    (((by fun_prop : ContinuousAt (fun d : ℂ => -(d - 1) * (d - 2)) 4).mul (hs S)).mul
+  have hT (S : JForest) : ContinuousAt (fun d => jTerm S d α) 4 := by
+    simp only [jTerm_eq S _ h]
+    exact (((by fun_prop : ContinuousAt (fun d : ℂ => -(d - 1) * (d - 2)) 4).mul (hs S)).mul
       continuousAt_const).mul (continuous_jpF _ _ α _).continuousAt
   unfold jSub
   induction JForest.all with

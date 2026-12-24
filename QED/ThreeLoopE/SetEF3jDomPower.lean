@@ -140,7 +140,8 @@ private theorem gate_identity {V x x' W y y' T z s t : ℝ} (hV : 0 < V) (hx : 0
 /-! ### The two ends of a fraction -/
 
 /-- Exponents of `x` and `1 - x` after the end that is not reached has been discarded. -/
-@[expose] noncomputable def jdEnd (low : Bool) (e e' : ℝ) : ℝ × ℝ := if low then (e, 0) else (20, e')
+@[expose] noncomputable def jdEnd (low : Bool) (e e' : ℝ) : ℝ × ℝ :=
+  if low then (e, 0) else (20, e')
 
 private theorem end_bound (low : Bool) (e e' : ℝ) : ∃ C : ℝ, 0 < C ∧ ∀ x x' : ℝ, 0 < x → 0 < x' →
     x + x' = 1 → (if low then x ≤ 1 / 2 else 1 / 2 ≤ x) →
@@ -273,7 +274,8 @@ theorem jdMaj_le_sep (m : JMon) {θ φ : ℝ} (hθ : 0 ≤ θ) (hφ : 0 ≤ φ) 
     _ ≤ _ := s3
     _ = _ := by
       simp only [jdSep, jdBl, sepBlock, Real.rpow_zero]
-      change _ = C₁ * C₂ * (_ * (jdTwo (jV α) * _ * (jdTwo (jdW s α) * _) * (jdTwo (jdT s t α) * _)))
+      change _ = C₁ * C₂ *
+        (_ * (jdTwo (jV α) * _ * (jdTwo (jdW s α) * _) * (jdTwo (jdT s t α) * _)))
       simp only [show α 2 + α 5 = jV α from rfl, show α 1 + jdB s α = jdW s α from rfl,
         show α 0 + jdC s t α = jdT s t α from rfl]
       ring
