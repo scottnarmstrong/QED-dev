@@ -15,6 +15,10 @@ public import QED.ThreeLoopE.SetEMastersPhysicalRemaining
 `isFormFactorPair_vertexSetE_pauli_limit_of_familyLinks` at `QED.ThreeLoopE.setEPhysicalMasters`.
 The seventeen expansions are replaced by the one input about these masters that is still open
 (`QED.ThreeLoopE.setEPhysicalMasters_expansions_of_I1`).
+
+The theorem stays **conditional**: the ten family statements, the limits `hmodel` and `hDR` of each
+family, the limits `hresM` and `hresD` of the summed remainders, the assembly identity `hasm` and
+the value `h1` are all open. The common value of `hresM` and `hresD` is not zero in general.
 -/
 
 public section
@@ -27,24 +31,26 @@ namespace QED.ChainProof.SetEFixed
 
 open QED.ThreeLoopE (setEPhysicalMasters)
 
-variable {n : ℕ} {l : Filter ℂ} {a : Fin 10 → ℝ → ℝ → ℝ} {fin : Fin 10 → ℝ}
-  {res : Fin 10 → (Fin n → ℂ) → ℂ} {unit : ℝ → ℝ → Fin n → ℂ} {unitDR : ℂ → Fin n → ℂ}
-  {dr : Fin 10 → ℂ → ℂ} {N : ℂ → ℂ}
+variable {l : Filter ℂ} {a : Fin 10 → ℝ → ℝ → ℝ} {fin : Fin 10 → ℝ}
+  {rm : Fin 10 → ℝ → ℝ → ℂ} {rd dr : Fin 10 → ℂ → ℂ} {c : ℂ}
+  {N : ℂ → ℂ}
 
 /-- **(HE₆) from the ten family statements, at the physical masters (conditional).** Open
 obligations:
 * `hfam`: the fixed link of each family, whose coefficient is `a f`;
-* `hmodel`, `hDR`, `hres`: the regulator limits and residuals of the families, described at
+* `hmodel`, `hDR`: the model-side and dimensional limits of the families, described at
   `SetEFam.tendsto_sum_a1SixSetE_of_families`;
+* `hresM`, `hresD`: the sums of the remainders `rm f` and `rd f` tend to one common finite value
+  `c`, not zero in general (scheme comparison; not yet assigned to anybody);
 * `hasm`: the assembly identity, with the physical masters;
 * `h1`: the value at `0` of the finite master `I₁`. -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_physicalMasters [l.NeBot]
     (hl : l ≤ 𝓝[≠] (0 : ℂ)) (P₀ : Params) (hfam : ∀ f, FamilyFixedLink P₀ f (a f))
-    (hmodel : ∀ f, Tendsto (fun r : ℝ × ℝ => (a f r.1 r.2 : ℂ) - res f (unit r.1 r.2))
+    (hmodel : ∀ f, Tendsto (fun r : ℝ × ℝ => (a f r.1 r.2 : ℂ) - rm f r.1 r.2)
       (𝓝[>] 0 ×ˢ atTop) (𝓝 (fin f : ℂ)))
-    (hDR : ∀ f, Tendsto (fun ε : ℂ => dr f (4 - 2 * ε) - res f (unitDR (4 - 2 * ε))) l
-      (𝓝 (fin f : ℂ)))
-    (hres : ∀ u : Fin n → ℂ, ∑ f, res f u = 0)
+    (hDR : ∀ f, Tendsto (fun ε : ℂ => dr f (4 - 2 * ε) - rd f (4 - 2 * ε)) l (𝓝 (fin f : ℂ)))
+    (hresM : Tendsto (fun r : ℝ × ℝ => ∑ f, rm f r.1 r.2) (𝓝[>] 0 ×ˢ atTop) (𝓝 c))
+    (hresD : Tendsto (fun ε : ℂ => ∑ f, rd f (4 - 2 * ε)) l (𝓝 c))
     (hasm : ∀ᶠ ε in l, ∑ f, dr f (4 - 2 * ε) =
       N ε * QED.ThreeLoopE.setECombination setEPhysicalMasters ε)
     (h1 : QED.ThreeLoopE.i1PInt 0 = QED.ThreeLoopE.setELaurentI1 0)
@@ -94,7 +100,7 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_physicalMasters [l.NeBot]
               ∀ F : ℂ × ℂ, QED.OneLoop.IsFormFactorPair P₀.e P₀.m p' p V F →
                 ‖64 * (Real.pi : ℂ) ^ 6 * F.2 / (P₀.e : ℂ) ^ 6 -
                   (QED.ThreeLoop.a1SixSetE : ℂ)‖ < η :=
-  isFormFactorPair_vertexSetE_pauli_limit_of_familyLinks hl P₀ hfam hmodel hDR hres hasm
+  isFormFactorPair_vertexSetE_pauli_limit_of_familyLinks hl P₀ hfam hmodel hDR hresM hresD hasm
     (QED.ThreeLoopE.setEPhysicalMasters_expansions_of_I1 h1) hN hN0 he hm η hη
 
 end QED.ChainProof.SetEFixed

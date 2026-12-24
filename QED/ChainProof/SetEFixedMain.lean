@@ -17,7 +17,9 @@ import QED.ChainProof.SetESplitMain
   statements `FamilyFixedLink P₀ f (a f)`.
 * `isFormFactorPair_vertexSetE_pauli_limit_of_familyLinks`: the conclusion of (HE₆), **conditional**
   on the ten family statements and the regulator and assembly inputs of
-  `SetEFam.isFormFactorPair_vertexSetE_pauli_limit_of_families`.
+  `SetEFam.isFormFactorPair_vertexSetE_pauli_limit_of_families`: the two limits `hmodel`, `hDR` of
+  each family, the limits `hresM`, `hresD` of the summed remainders (one common value, not zero in
+  general; not yet assigned to anybody), the assembly identity and the master expansions.
 -/
 
 public section
@@ -44,23 +46,24 @@ theorem fixedLinkE_of_familyLinks (P₀ : Params) (he : P₀.e ≠ 0) (hm : 0 < 
     FixedLinkE P₀ fun mγ Λ => ∑ f, a f mγ Λ :=
   fixedLinkE_of_families P₀ he (splitLink P₀ he hm) h
 
-variable {n : ℕ} {l : Filter ℂ} {a : Fin 10 → ℝ → ℝ → ℝ} {fin : Fin 10 → ℝ}
-  {res : Fin 10 → (Fin n → ℂ) → ℂ} {unit : ℝ → ℝ → Fin n → ℂ} {unitDR : ℂ → Fin n → ℂ}
-  {dr : Fin 10 → ℂ → ℂ} {M : QED.ThreeLoopE.SetEMasters} {N : ℂ → ℂ}
+variable {l : Filter ℂ} {a : Fin 10 → ℝ → ℝ → ℝ} {fin : Fin 10 → ℝ}
+  {rm : Fin 10 → ℝ → ℝ → ℂ} {rd dr : Fin 10 → ℂ → ℂ} {c : ℂ}
+  {M : QED.ThreeLoopE.SetEMasters} {N : ℂ → ℂ}
 
 /-- **(HE₆) from the ten family statements (conditional).** Open obligations:
 * `hfam`: the fixed link of each family, whose coefficient is `a f`;
-* `hmodel`, `hDR`, `hres`, `hasm`, `hM`: the inputs of `SetEFam.tendsto_sum_a1SixSetE_of_families`,
-  whose docstring describes them and the data.
+* `hmodel`, `hDR`, `hresM`, `hresD`, `hasm`, `hM`: the inputs of
+  `SetEFam.tendsto_sum_a1SixSetE_of_families`, whose docstring describes them and the data. `hresM`
+  and `hresD` are not yet assigned to anybody, and their common value `c` is not zero in general.
 
 The conclusion is that of the frozen (HE₆). -/
 theorem isFormFactorPair_vertexSetE_pauli_limit_of_familyLinks [l.NeBot]
     (hl : l ≤ 𝓝[≠] (0 : ℂ)) (P₀ : Params) (hfam : ∀ f, FamilyFixedLink P₀ f (a f))
-    (hmodel : ∀ f, Tendsto (fun r : ℝ × ℝ => (a f r.1 r.2 : ℂ) - res f (unit r.1 r.2))
+    (hmodel : ∀ f, Tendsto (fun r : ℝ × ℝ => (a f r.1 r.2 : ℂ) - rm f r.1 r.2)
       (𝓝[>] 0 ×ˢ atTop) (𝓝 (fin f : ℂ)))
-    (hDR : ∀ f, Tendsto (fun ε : ℂ => dr f (4 - 2 * ε) - res f (unitDR (4 - 2 * ε))) l
-      (𝓝 (fin f : ℂ)))
-    (hres : ∀ u : Fin n → ℂ, ∑ f, res f u = 0)
+    (hDR : ∀ f, Tendsto (fun ε : ℂ => dr f (4 - 2 * ε) - rd f (4 - 2 * ε)) l (𝓝 (fin f : ℂ)))
+    (hresM : Tendsto (fun r : ℝ × ℝ => ∑ f, rm f r.1 r.2) (𝓝[>] 0 ×ˢ atTop) (𝓝 c))
+    (hresD : Tendsto (fun ε : ℂ => ∑ f, rd f (4 - 2 * ε)) l (𝓝 c))
     (hasm : ∀ᶠ ε in l, ∑ f, dr f (4 - 2 * ε) = N ε * QED.ThreeLoopE.setECombination M ε)
     (hM : M.Expansions) (hN : ContinuousAt N 0) (hN0 : N 0 = 1)
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (η : ℝ) (hη : 0 < η) :
@@ -109,7 +112,7 @@ theorem isFormFactorPair_vertexSetE_pauli_limit_of_familyLinks [l.NeBot]
                 ‖64 * (Real.pi : ℂ) ^ 6 * F.2 / (P₀.e : ℂ) ^ 6 -
                   (QED.ThreeLoop.a1SixSetE : ℂ)‖ < η :=
   SetEFam.isFormFactorPair_vertexSetE_pauli_limit_of_families hl P₀
-    (fixedLinkE_of_familyLinks P₀ he hm hfam) hmodel hDR hres hasm hM hN hN0 he hm η hη
+    (fixedLinkE_of_familyLinks P₀ he hm hfam) hmodel hDR hresM hresD hasm hM hN hN0 he hm η hη
 
 end QED.ChainProof.SetEFixed
 
