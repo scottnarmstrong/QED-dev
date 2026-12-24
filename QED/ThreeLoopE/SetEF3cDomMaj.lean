@@ -116,6 +116,13 @@ end General
   Real.exp (-(p.V * (p.x₄ + (p.x₅ + p.x₆)) ^ 2)) * Real.exp (-(p.W * p.y ^ 2)) *
     Real.exp (-(p.T * p.z ^ 2))
 
+/-- The exponential without the factor of the second block. -/
+@[expose] noncomputable def OvPt.exp₂ (p : OvPt) : ℝ :=
+  Real.exp (-(p.V * (p.x₄ + (p.x₅ + p.x₆)) ^ 2)) * Real.exp (-(p.T * p.z ^ 2))
+
+theorem OvPt.exp_eq (p : OvPt) : p.exp = p.exp₂ * Real.exp (-(p.W * p.y ^ 2)) := by
+  unfold OvPt.exp OvPt.exp₂; ring
+
 /-- The core density of an exponent vector, with a change `s` of the exponent of `V`. -/
 @[expose] noncomputable def ovCoreE (e : List ℤ) (s : ℝ) (x : (ℝ × ℝ) × (ℝ × ℝ)) : ℝ :=
   ovCore ((e.getD 0 0 - e.getD 1 0 - e.getD 2 0 - e.getD 3 0 - e.getD 4 0 - e.getD 5 0 : ℤ) / 12 + s)
@@ -340,7 +347,7 @@ open Classical in
 @[expose] noncomputable def ovMajD (pt : (Fin 8 → ℝ) → OvPt) (k : ℕ) (e : List ℤ) (s : ℝ × ℝ × ℝ)
     (α : Fin 8 → ℝ) : ℝ :=
   if α 2 + α 7 ≤ 8 * (pt α).pair k ∧ α 2 + α 7 ≤ (pt α).T then
-    α 7 * (ovMon e (pt α).log * (pt α).exp * ovTilt s (pt α).V ((pt α).pair k) (pt α).T)
+    α 7 * (ovMon e (pt α).log * (pt α).exp₂ * ovTilt s (pt α).V ((pt α).pair k) (pt α).T)
   else 0
 
 section
@@ -379,6 +386,11 @@ theorem measurable_ovExp : Measurable fun α => (pt α).exp := by
   have h1 := H.V; have h3 := H.x₄; have h4 := H.x₅; have h5 := H.x₆
   have h6 := H.W; have h7 := H.y; have h8 := H.T; have h9 := H.z
   unfold OvPt.exp; fun_prop
+
+theorem measurable_ovExp₂ : Measurable fun α => (pt α).exp₂ := by
+  have h1 := H.V; have h3 := H.x₄; have h4 := H.x₅; have h5 := H.x₆
+  have h8 := H.T; have h9 := H.z
+  unfold OvPt.exp₂; fun_prop
 
 theorem measurable_ovPair (k : ℕ) : Measurable fun α => (pt α).pair k := by
   have h1 := H.V; have h2 := H.x₁; have h3 := H.x₄; have h4 := H.x₅; have h5 := H.x₆
@@ -427,7 +439,7 @@ theorem ovMajD_integrable {k κ : ℕ} {e : List ℤ} (he : ovOkD k κ e = true)
   obtain ⟨s1, s2, s3⟩ := hs
   obtain ⟨τ₂, τ₇, τ₀, τ₃, hτ⟩ := H.shift
   have hm : Measurable (ovMajD pt k e s) := by
-    have h1 := measurable_ovMon H e; have h2 := measurable_ovExp H
+    have h1 := measurable_ovMon H e; have h2 := measurable_ovExp₂ H
     have h3 := H.V; have h4 := measurable_ovPair H k; have h5 := H.T
     unfold ovMajD ovTilt
     have m1 : Measurable fun α : Fin 8 → ℝ => α 2 + α 7 := by fun_prop
@@ -489,7 +501,7 @@ theorem ovMajD_integrable {k κ : ℕ} {e : List ℤ} (he : ovOkD k κ e = true)
     have hM := ovMass_pos k hp hq
     have eG : ovMajD pt k e s (ovMk (p, q, r, t)) = r.2 * (ovMon e (ovPtMk p q
         (r.1 + τ₂ p q, r.2 + τ₇ p q) (t.1 + τ₀ p q r, t.2 + τ₃ p q r)).log * (ovPtMk p q
-        (r.1 + τ₂ p q, r.2 + τ₇ p q) (t.1 + τ₀ p q r, t.2 + τ₃ p q r)).exp *
+        (r.1 + τ₂ p q, r.2 + τ₇ p q) (t.1 + τ₀ p q r, t.2 + τ₃ p q r)).exp₂ *
         ovTilt s (ovPtMk p q (r.1 + τ₂ p q, r.2 + τ₇ p q) (t.1 + τ₀ p q r, t.2 + τ₃ p q r)).V
           (ovMass k (p, q))
           (ovPtMk p q (r.1 + τ₂ p q, r.2 + τ₇ p q) (t.1 + τ₀ p q r, t.2 + τ₃ p q r)).T) := by
@@ -502,7 +514,10 @@ theorem ovMajD_integrable {k κ : ℕ} {e : List ℤ} (he : ovOkD k κ e = true)
       unfold ovCoreE ovCore; positivity
     have n3 : 0 ≤ ovSepE e 9 s.2.2 (t.1 + τ₀ p q r, t.2 + τ₃ p q r) :=
       sepBlock_nonneg _ _ _ ht'.1 ht'.2
-    have b6 : ovSepE e 6 0 (r.1 + τ₂ p q, r.2 + τ₇ p q) ≤ 1 := by
+    set w : ℝ := Real.exp (-((r.1 + τ₂ p q + (r.2 + τ₇ p q)) *
+      ((r.2 + τ₇ p q) / (r.1 + τ₂ p q + (r.2 + τ₇ p q))) ^ 2)) with hw
+    have w0 : 0 < w := Real.exp_pos _
+    have b6 : ovSepE e 6 0 (r.1 + τ₂ p q, r.2 + τ₇ p q) / w ≤ 1 := by
       have h5' : (0 : ℝ) ≤ (e.getD 7 0 : ℤ) := by exact_mod_cast h5
       have h6' : (0 : ℝ) ≤ (e.getD 8 0 : ℤ) := by exact_mod_cast h6
       have hs : 0 < r.1 + τ₂ p q + (r.2 + τ₇ p q) := add_pos hr'.1 hr'.2
@@ -510,22 +525,24 @@ theorem ovMajD_integrable {k κ : ℕ} {e : List ℤ} (he : ovOkD k κ e = true)
         ((div_le_one hs).2 (by linarith [hr'.1])) (div_nonneg h5' (by norm_num : (0 : ℝ) ≤ 12))
       have b := Real.rpow_le_one (div_pos hr'.1 hs).le
         ((div_le_one hs).2 (by linarith [hr'.2])) (div_nonneg h6' (by norm_num : (0 : ℝ) ≤ 12))
-      have c : Real.exp (-((r.1 + τ₂ p q + (r.2 + τ₇ p q)) *
-          ((r.2 + τ₇ p q) / (r.1 + τ₂ p q + (r.2 + τ₇ p q))) ^ 2)) ≤ 1 :=
-        Real.exp_le_one_iff.2 (neg_nonpos.2 (by positivity))
       simp only [ovSepE, sepBlock, h4, Int.cast_zero, zero_div, add_zero, Real.rpow_zero, one_mul]
-      have one : ∀ x y : ℝ, 0 ≤ y → x ≤ 1 → y ≤ 1 → x * y ≤ 1 := fun x y h0 h1 h2 =>
-        (mul_le_of_le_one_left h0 h1).trans h2
-      exact one _ _ (Real.exp_pos _).le (one _ _ (Real.rpow_nonneg (div_pos hr'.1 hs).le _) a b) c
+      rw [← hw, mul_div_cancel_right₀ _ w0.ne']
+      exact (mul_le_of_le_one_left (Real.rpow_nonneg (div_pos hr'.1 hs).le _) a).trans b
     rw [max_eq_left t0, max_eq_left t3]
     refine ⟨hc, ?_⟩
     have eX : ovMajD pt k e s (ovMk (p, q, r, t)) = ovCoreE e s.1 (p, q) *
         ovMass k (p, q) ^ s.2.1 * (r.2 * ovSepE e 9 s.2.2 (t.1 + τ₀ p q r, t.2 + τ₃ p q r)) *
-          ovSepE e 6 0 (r.1 + τ₂ p q, r.2 + τ₇ p q) := by
+          (ovSepE e 6 0 (r.1 + τ₂ p q, r.2 + τ₇ p q) / w) := by
       have k2 : (ovPtMk p q (r.1 + τ₂ p q, r.2 + τ₇ p q)
           (t.1 + τ₀ p q r, t.2 + τ₃ p q r)).W ^ (0 : ℝ) = 1 := Real.rpow_zero _
-      rw [k2, mul_one] at key
+      rw [k2, mul_one, OvPt.exp_eq, show Real.exp (-((ovPtMk p q (r.1 + τ₂ p q, r.2 + τ₇ p q)
+        (t.1 + τ₀ p q r, t.2 + τ₃ p q r)).W * (ovPtMk p q (r.1 + τ₂ p q, r.2 + τ₇ p q)
+        (t.1 + τ₀ p q r, t.2 + τ₃ p q r)).y ^ 2)) = w from rfl] at key
+      have hu : ovSepE e 6 0 (r.1 + τ₂ p q, r.2 + τ₇ p q) =
+          ovSepE e 6 0 (r.1 + τ₂ p q, r.2 + τ₇ p q) / w * w := (div_mul_cancel₀ _ w0.ne').symm
+      rw [hu] at key
       rw [eG, ovTilt]
+      refine mul_right_cancel₀ w0.ne' ?_
       linear_combination r.2 * ovMass k (p, q) ^ s.2.1 * key
     have r0 := hr.2.le
     have n6 : 0 ≤ ovSepE e 6 0 (r.1 + τ₂ p q, r.2 + τ₇ p q) := sepBlock_nonneg _ _ _ hr'.1 hr'.2
