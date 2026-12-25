@@ -69,10 +69,15 @@ theorem la_pinf_eq_of_decRep (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (hmH : ∀ �
   have hH₂ : ∀ ℓ, mH ℓ < M₂ := fun ℓ => by linarith [hH₁ ℓ]
   have hsq : ∀ {r : ℝ}, r ≤ M₁ → r ≤ M₁ ^ 2 ∧ r ≤ M₂ ^ 2 := fun {r} h => by
     have h1 : 1 ≤ M₁ := by linarith
-    constructor <;> nlinarith
+    have h2 : 1 ≤ M₂ := by linarith
+    exact ⟨h.trans (le_self_pow₀ h1 two_ne_zero),
+      (h.trans (by linarith)).trans (le_self_pow₀ h2 two_ne_zero)⟩
   have hR₁₂ := hsq (r := R) (by linarith)
   have hRH₁₂ := fun ℓ => hsq (r := RH ℓ) (by linarith [hS2 ℓ])
-  have hne : M₁ ^ 2 - M₂ ^ 2 ≠ 0 := by nlinarith
+  have hne : M₁ ^ 2 - M₂ ^ 2 ≠ 0 := by
+    have e : M₁ ^ 2 - M₂ ^ 2 = -(2 * M₁ + 1) := by rw [hM₂d]; ring
+    rw [e]
+    exact (by linarith : -(2 * M₁ + 1) < 0).ne
   set c₁ : ℝ := pvC₁ P₀.m M₁ M₂
   set d : Fin n → ℝ := fun ℓ => pvC₁ (mH ℓ) M₁ M₂
   have hc₁ := pvC_sum P₀.m M₁ M₂
@@ -90,7 +95,7 @@ theorem la_pinf_eq_of_decRep (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (hmH : ∀ �
     le_leptonFlavors_mass (regP P₀ M₁ M₂ c₁ (-1 - c₁) P₀.mγ P₀.Λ) H hM₁ hM₂ hmH hH₁ hH₂
   have hPV₁ := leptonFlavors_blockPV₁ (regP P₀ M₁ M₂ c₁ (-1 - c₁) P₀.mγ P₀.Λ) H hc₁ hd₁
   have hPV₂ := leptonFlavors_blockPV₂ (regP P₀ M₁ M₂ c₁ (-1 - c₁) P₀.mγ P₀.Λ) H hc₂ hd₂
-  have h00 : -(4 * P₀.m ^ 2) < 0 := by nlinarith
+  have h00 : -(4 * P₀.m ^ 2) < 0 := neg_lt_zero.2 (by positivity)
   obtain ⟨C₈, hC₈⟩ := asm_exists_norm_sub_polLim_le Φ leptonRep P₀ hm hmass leptonRep_idem
     hPV₁ hPV₂ he hs fun s' h₀ h₁ =>
       hId M₁ M₂ c₁ (-1 - c₁) hM₁ hM₂ hc₁ hc₂ _ _ d (fun ℓ => -1 - d ℓ) hH₁ hH₂ hd₁ hd₂ _ s'
@@ -135,7 +140,7 @@ theorem la_pinf_eq_of_decRep (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (hmH : ∀ �
     have hC : |C₈| * r ≤ η * |P₀.e| ^ 4 / 2 := by
       rw [hr, mul_div_assoc', div_le_div_iff₀ (by positivity) (by norm_num)]
       have h1 : 0 ≤ η * |P₀.e| ^ 4 := by positivity
-      nlinarith [abs_nonneg C₈]
+      nlinarith only [h1, abs_nonneg C₈]
     calc _ ≤ C₈ * (Real.sqrt mγ + Λ⁻¹) := e8
       _ ≤ |C₈| * (Real.sqrt mγ + Λ⁻¹) := mul_le_mul_of_nonneg_right (le_abs_self _) hsum0
       _ ≤ |C₈| * r := mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg _)
