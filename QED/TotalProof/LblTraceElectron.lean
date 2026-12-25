@@ -406,7 +406,8 @@ private theorem pair_spec {is : List ℕ} (hi : ∀ i ∈ is, i < 7) (c : ℤ) (
     obtain ⟨c', ws, h1, h2⟩ := term_spec h.1
     have h3 := contracts_spec ε A φ hi h1
     have h4 := pair_spec hi c w φ (l := l) (rs := rs) h.2
-    simp only [tVal_cons, mul_add, sumOver_add, List.map_cons, List.sum_cons, h4, h2, ← h3, trP_cons,
+    simp only [tVal_cons, mul_add, sumOver_add, List.map_cons, List.sum_cons, h4, h2, ← h3,
+    trP_cons,
       intMul]
     have h5 : (fun φ => trace (wordM ε A φ w) * ((t.2 : ℂ) * trP ε A φ t.1)) =
         fun φ => (t.2 : ℂ) * (trace (wordM ε A φ w) * trP ε A φ t.1) := by
@@ -565,7 +566,8 @@ private theorem part₀_spec {l d p : TSum} (hd : dlt l = some d) (hp : part₀ 
   push_cast
   ring
 
-private theorem part₁_spec {l d la lc da dc q : TSum} (hd : dlt l = some d) (hla : del 0 l = some la)
+private theorem part₁_spec {l d la lc da dc q : TSum} (hd : dlt l = some d) (hla : del 0 l = some
+    la)
     (hlc : del 2 l = some lc) (hda : del 0 d = some da) (hdc : del 2 d = some dc)
     (hq : part₁ la lc da dc = some q)
     (φ : ℕ → Fin 4) (e e' : Fin 4 → M2) (K Q : M2) (he : ∀ i, e i = flag ε (sig i))
