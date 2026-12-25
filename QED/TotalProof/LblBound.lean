@@ -5,7 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.TotalProof.LeptonDPauliLimit
+public import QED.TotalProof.LeptonAssembly
 import QED.TotalProof.LblForm
 import QED.TotalProof.LblLead
 import QED.TotalProof.LblRemFinal
