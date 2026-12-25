@@ -157,13 +157,13 @@ theorem integral_divE {Vx Vy : DomPoly} (hx : (polyDer 6 Vx).isSome = true)
   -- the two parts of the divergence
   set A : ℝ → ℝ → ℝ := fun u w => (D u w * X' u w - 2 * (Dx u w * X u w)) / D u w ^ 3 with hA
   set B : ℝ → ℝ → ℝ := fun u w => (D u w * Y' u w - 2 * (Dy u w * Y u w)) / D u w ^ 3 with hB
-  have sub : tri ⊆ feynTri := fun p hp => ⟨hp.1.le, hp.2.1.le, hp.2.2.le⟩
+  have sub : tri ⊆ redTri := fun p hp => ⟨hp.1.le, hp.2.1.le, hp.2.2.le⟩
   have iA : IntegrableOn (fun p : ℝ × ℝ => A p.1 p.2) tri := by
-    refine (ContinuousOn.integrableOn_compact isCompact_feynTri ?_).mono_set sub
+    refine (ContinuousOn.integrableOn_compact isCompact_redTri ?_).mono_set sub
     exact ((cD.mul cX').sub (continuous_const.mul (cDx.mul cX))).continuousOn.div
       (cD.pow 3).continuousOn fun p hp => pow_ne_zero 3 (hpos hp.1 hp.2.1 hp.2.2)
   have iB : IntegrableOn (fun p : ℝ × ℝ => B p.1 p.2) tri := by
-    refine (ContinuousOn.integrableOn_compact isCompact_feynTri ?_).mono_set sub
+    refine (ContinuousOn.integrableOn_compact isCompact_redTri ?_).mono_set sub
     exact ((cD.mul cY').sub (continuous_const.mul (cDy.mul cY))).continuousOn.div
       (cD.pow 3).continuousOn fun p hp => pow_ne_zero 3 (hpos hp.1 hp.2.1 hp.2.2)
   have e : ∀ p : ℝ × ℝ, ev (certPt r₁ r₂ h p.1 p.2) (divE Vx Vy) /
