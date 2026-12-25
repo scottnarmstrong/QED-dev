@@ -268,7 +268,7 @@ theorem log_bounds_of_pow {y a c : ℝ} (k j : ℕ) (hy : 0 < y) (ha : 0 < a)
   · exact (one_sub_inv_le_log_of_pos ha).trans (log_le_log ha h1)
   · exact (log_le_sub_one_of_pos (by positivity)).trans (by linarith)
 
-/-- **The muon term**: `a2SixVac (m_e/m_μ) = -2.17684(10)·10⁻⁵`. -/
+/-- **The muon term**: `a2SixVac (m_e/m_μ) = -2.177(10)·10⁻⁵`. -/
 theorem a2SixVac_muon : ∀ y ∈ Set.Icc (0.00483633159 : ℝ) 0.00483633181,
     |a2SixVac y + 2.17684e-5| ≤ 1.0e-7 := by
   rintro y ⟨h1, h2⟩
