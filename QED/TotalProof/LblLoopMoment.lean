@@ -160,7 +160,8 @@ private noncomputable def wt (D : ℝ) (L : Fin 4 → ℝ) : ℂ := (((sqE L + D
 
 private noncomputable def ph (μ : Fin 4) : ℂ := if μ = 0 then -I else 1
 
-private noncomputable abbrev Xv (μ : Fin 4) : MvPolynomial (Fin 1 × Fin 4) ℂ := MvPolynomial.X (0, μ)
+private noncomputable abbrev Xv (μ : Fin 4) : MvPolynomial (Fin 1 × Fin 4) ℂ :=
+  MvPolynomial.X (0, μ)
 
 private theorem ph_wickArg (ℓ : Fin 1 → Fin 4 → ℝ) (μ : Fin 4) :
     ph μ * wickArg ℓ (0, μ) = (ℓ 0 μ : ℂ) := by
