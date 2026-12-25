@@ -135,7 +135,8 @@ variable (o : Bool) (g : Fin 3) (γ : Fin 3 → ℝ) (m : ℝ) (ρ : Fin 4) (j :
 
 private theorem value_nine (hγ : ∀ i, 0 < γ i) :
     Integrable (wordE o g γ m ρ false j rs K) ∧
-      sdParamWordValue o g γ m 1 (restMomentum m) 0 (sdRaisedDirection ρ) false (some false) j rs K =
+      sdParamWordValue o g γ m 1 (restMomentum m) 0 (sdRaisedDirection ρ) false (some false) j rs
+          K =
         I ^ 3 * ∫ ℓ, wordE o g γ m ρ false j rs K ℓ := by
   have hdeg := sd_paramWordPoly_degree m 1 (sdRaisedDirection ρ) false g (some false) j rs
   have hI := lbl_integrable_word (n := 8) o (sdParamRows o g) (sdParamClass g)

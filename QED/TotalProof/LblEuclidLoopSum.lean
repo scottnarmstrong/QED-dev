@@ -44,7 +44,8 @@ private theorem continuous_inner {F : ℝ × ℝ → ℂ} (hF : Continuous F) :
     (f := fun x y => F (x, y)) hF (continuous_const.sub continuous_id)
 
 private theorem tri_add {f h : ℝ → ℝ → ℂ} (hf : TriCont f) (hh : TriCont h) :
-    TriCont (fun x y => f x y + h x y) ∧ triInt (fun x y => f x y + h x y) = triInt f + triInt h := by
+    TriCont (fun x y => f x y + h x y) ∧
+      triInt (fun x y => f x y + h x y) = triInt f + triInt h := by
   obtain ⟨F, hF, hF'⟩ := hf
   obtain ⟨H, hH, hH'⟩ := hh
   refine ⟨⟨fun q => F q + H q, hF.add hH, fun x y h1 h2 h3 => by
