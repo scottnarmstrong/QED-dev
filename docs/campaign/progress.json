@@ -801,6 +801,10 @@
     {
       "date": "2026-12-24",
       "change": "Set (d): the headline (HD6) sealed (D-69; independent proof audit and independent seal audit, no blocker), so L3.SETD is done. D-68: route K for set (e) amended and the f3j pilot released (domination only). Two draft anchors remain: (HE6) and (H6)."
+    },
+    {
+      "date": "2026-12-24",
+      "change": "Three loops: the headlines (HE6) and (H6) sealed (D-71; independent audit), so L3.SETE and L3.ASSEMBLY are done. No draft anchor remains. Scope: mass-independent coefficient. Change of scope (D-71): the planned milestone L3.QUAD, certified integration in three or more dimensions, moves to the track for four and five loops as HIGH.QUAD; the exact three-loop value does not need it."
     }
   ],
   "tracks": [
@@ -928,12 +932,6 @@
           "validation": "docs/campaign/STATUS.md"
         },
         {
-          "id": "L3.QUAD",
-          "title": "Certified integration in three or more dimensions",
-          "status": "planned",
-          "evidence": []
-        },
-        {
           "id": "L3.SETD",
           "title": "Set (d): light-by-light scattering, 6 diagrams",
           "status": "done",
@@ -953,16 +951,32 @@
         {
           "id": "L3.SETE",
           "title": "Set (e): no fermion loops, 50 diagrams",
-          "status": "in_progress",
+          "status": "done",
           "evidence": [
-            "QED/ThreeLoopE/SetEMastersLaurent.lean"
-          ]
+            "QED/ThreeLoopE/SetEMastersLaurent.lean",
+            "QED/Frozen/ThreeLoop/VertexSetEPauliLimit.lean",
+            "QED/Provider/ThreeLoop/VertexSetEPauliLimit.lean",
+            "QED/ChainProof/SetEHeadline.lean",
+            "QED/ThreeLoopE/SetEI1Open.lean",
+            "QED/ChainProof/SetELetterThree.lean",
+            "docs/campaign/HE6-AUDIT.md",
+            "docs/campaign/DECISIONS.md"
+          ],
+          "validation": "docs/campaign/STATUS.md"
         },
         {
           "id": "L3.ASSEMBLY",
           "title": "Three-loop coefficient: limit theorem and certified enclosure",
-          "status": "in_progress",
-          "evidence": ["QED/TotalProof/Assembly.lean"]
+          "status": "done",
+          "evidence": [
+            "QED/TotalProof/Assembly.lean",
+            "QED/Frozen/ThreeLoop/VertexOrderSevenPauliLimit.lean",
+            "QED/Provider/ThreeLoop/VertexOrderSevenPauliLimit.lean",
+            "QED/Frozen/ThreeLoop/A1SixLRBounds.lean",
+            "docs/campaign/HE6-AUDIT.md",
+            "docs/campaign/DECISIONS.md"
+          ],
+          "validation": "docs/campaign/STATUS.md"
         }
       ]
     },
@@ -972,6 +986,7 @@
       "kind": "formal",
       "items": [
         {"id": "HIGH.PILOT", "title": "First published higher-loop family certified", "status": "planned", "evidence": []},
+        {"id": "HIGH.QUAD", "title": "Certified integration in three or more dimensions", "status": "planned", "evidence": []},
         {"id": "HIGH.SYMBOLIC", "title": "Reusable higher-loop symbolic and renormalization checks", "status": "planned", "evidence": []},
         {"id": "HIGH.NUMERICAL", "title": "Certified higher-dimensional integration for selected families", "status": "planned", "evidence": []},
         {"id": "HIGH.COMPLETE", "title": "Complete five-loop QED coverage with lepton-mass dependence", "status": "planned", "evidence": []}

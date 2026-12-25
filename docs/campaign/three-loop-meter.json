@@ -193,10 +193,10 @@
   },
   {
    "set": "asm",
-   "item": "model link for set (e) and the total: the statement of (HE6) is proved without hypotheses and not yet sealed; (H6) follows from (HD6) and (HE6); left: the independent audit and the sealing of (HE6) and (H6)",
-   "spent": 75,
-   "lo": 1,
-   "hi": 4
+   "item": "model link for set (e) and the total: complete; (HE6) and (H6) sealed (D-71)",
+   "spent": 78,
+   "lo": 0,
+   "hi": 0
   },
   {
    "set": "asm",
@@ -233,7 +233,7 @@
   "e": {
    "name": "the diagrams without fermion loops",
    "diagrams": 50,
-   "note": "proved in Lean on the branch `he6`; an independent audit is under way, and the result is neither sealed nor merged into `main` yet",
+   "note": "",
    "verb": "are"
   }
  }

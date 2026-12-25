@@ -3445,3 +3445,26 @@ Unchanged: the frozen statement (HE₆), and the release of families (D-68.6). O
 audit of the soft-sum cancellation, which has one argued step and must cover the two-soft terms damped through a
 soft photon (`SETE-MARGINS-SHARP.md` section 4); every majorant with this damping. The f3j and f3c bounds
 reported on `he6` use the earlier pilot damping.
+
+## D-71. Record of 2026-12-24: seal of the set (e) headline (HE₆) and of the three-loop total (H₆)
+
+1. **Approval.** On 2026-12-24 the user of the `he6` session approved the audit ("yes, start the audit once the last batch
+   is pushed"), the merge ("When the audit comes back, merge he6 back to main and then update the readme, declaring that
+   three loops is done") and the seals ("yes, seal both as part of the merge").
+2. **Seals.** `QED.ThreeLoop.isFormFactorPair_vertexSetE_pauli_limit` and
+   `QED.ThreeLoop.isFormFactorPair_vertexOrderSeven_pauli_limit` (statements approved in D-64) are sealed with the body
+   `by exact` and their provider export. The provider of (HE₆) applies `QED.ChainProof.SetEHeadline`; the provider of (H₆)
+   applies `QED.TotalProof.isFormFactorPair_vertexOrderSeven_pauli_limit_of_sets` to the headlines of the sets (d) and (e).
+   The frozen bytes changed only in the two proof bodies and the two manifest states.
+3. **Audit** ([HE6-AUDIT.md](HE6-AUDIT.md)). Four independent agent readers with the task to refute the result (statement and definitions; axioms, rebuild and second checker; independent
+   numbers; chain of the proof): each "pass with notes", no blocker. An independent checker (nanoda) accepted all 157,309 theorems in the closure of both statements. Main limits:
+   the numerical total from the Feynman rules (0.908 ± 0.01) is a test at the level of one percent; the replay by the Lean kernel was still open for 232 of 5865 modules at the verdict; it is
+   not claimed that for d ≠ 4 the densities are the dimensionally regularized diagrams. The readers were AI agents; this is not a refereed review by people.
+4. **Checks of the sealed state.** Full build without errors and without `sorry` warnings; both sealed theorems depend only on `propext`, `Classical.choice` and `Quot.sound`;
+   frozen-anchor guard passed; all 279 interface hashes agree with the manifest; module check passed. The Lean code of the audited commit `e2fc67b6` and of the sealed state differ
+   only by the two proof bodies, their two providers and comments.
+5. **Milestone moved.** The planned milestone L3.QUAD, certified integration in three or more dimensions, moves to the track
+   for four and five loops as HIGH.QUAD (approved by the user of the `he6` session on 2026-12-24). The exact three-loop value
+   does not need it.
+6. **Scope.** The electron block without heavy leptons: the mass-independent A₁⁽⁶⁾ of the one-particle-irreducible vertex. No
+   draft anchor remains. Not claimed: that the densities used at d ≠ 4 are the dimensionally regularized diagrams.

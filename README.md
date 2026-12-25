@@ -23,14 +23,16 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   $\frac{197}{144}+\frac{\pi^2}{12}-\frac{\pi^2}{2}\ln2+\frac34\zeta(3)
   =-0.328\,478\,965\ldots$ (Petermann and Sommerfield, 1957), and the
   smaller contributions from muon and tau loops.
-- **Three loops: in progress.** <!-- HQ:tlstatus:start -->
+- **Three loops: done.** Lean proves the exact three-loop coefficient of the electron,
+  $A_1^{(6)}=1.181\,241\,456\ldots$, in the closed form of Laporta and Remiddi (1996). This is the part
+  that does not depend on lepton masses; the smaller muon and tau contributions at this order are not
+  included. <!-- HQ:tlstatus:start -->
   The target is the exact result of Laporta and Remiddi (1996), which sums 72 Feynman diagrams in
   five groups. Five groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
   the chain of two one-loop bubbles (1 diagram), the vacuum-polarization insertion in the two-loop
   vertex (12 diagrams), the light-by-light diagrams (6 diagrams) and the diagrams without fermion
-  loops (50 diagrams; proved in Lean on the branch `he6`; an independent audit is under way, and
-  the result is neither sealed nor merged into `main` yet). Overall, about 99% of the estimated
-  work is done ([meter](#three-loop-effort-meter)).
+  loops (50 diagrams). Overall, about 100% of the estimated work is done
+  ([meter](#three-loop-effort-meter)).
   <!-- HQ:tlstatus:end -->
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
@@ -63,11 +65,11 @@ become precise; changes to their scope must be recorded.
 | Complete one-loop calculation | 8/8 | `██████████` 100% | Complete |
 | Numerical certification pilot | 4/4 | `██████████` 100% | Complete |
 | Complete two-loop calculation | 4/4 | `██████████` 100% | Complete |
-| Complete three-loop calculation | 6/9 | `██████░░░░` 67% | In progress |
-| Higher loops toward five-loop QED | 0/4 | `░░░░░░░░░░` 0% | Planned |
+| Complete three-loop calculation | 8/8 | `██████████` 100% | Complete |
+| Higher loops toward five-loop QED | 0/5 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 6446. **Total lines of Lean code:** 1,805,803.
+**Tracked Lean source files:** 6446. **Total lines of Lean code:** 1,805,997.
 <!-- HQ:progress:end -->
 
 ### Three-loop effort meter
@@ -88,12 +90,11 @@ worker-sessions spent and a range for what is left, and
 | Set (c) | 87 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (d) | 133 | 0–0 | 100% | 100–100% | `████████████████████` |
 | Set (e) | 135 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Model link and assembly | 77 | 1–4 | 97% | 95–99% | `███████████████████░` |
-| **Total** | 495 | 1–4 | **99%** | 99–100% | `████████████████████` |
+| Model link and assembly | 80 | 0–0 | 100% | 100–100% | `████████████████████` |
+| **Total** | 498 | 0–0 | **100%** | 100–100% | `████████████████████` |
 
 Open items (remaining range, part, item):
 
-- 1–4 (Model link and assembly): model link for set (e) and the total: the statement of (HE6) is proved without hypotheses and not yet sealed; (H6) follows from (HD6) and (HE6); left: the independent audit and the sealing of (HE6) and (H6)
 <!-- HQ:threeloop:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters.
@@ -188,12 +189,9 @@ documented with its evidence in
 
 ## Next steps
 
-- **Finish three loops.** Three frozen goals are unproved: the light-by-light set, the set without
-  closed electron loops, and the total, which is already proved on the assumption of the other
-  two. For the six light-by-light diagrams, bound and evaluate the merged model integral, prove
-  that the Pauli value vanishes for a heavy loop, and assemble the result. For the fifty diagrams
-  without closed electron loops, finish their master integrals and link them to the model.
-- **Then four and five loops.** These are the later phases of the
+- **Lepton masses at three loops.** The muon and tau contributions at this order, as was done at two
+  loops.
+- **Four and five loops.** These are the later phases of the
   [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases), together with a
   comparison with the measured value of $a_e$.
 
@@ -249,15 +247,11 @@ python3 scripts/check_frozen_anchors.py --root . --manifest QED/Frozen/manifest.
 python3 scripts/frozen_abi.py --check        # elaborated ABI hashes of frozen exports
 ```
 
-`lake build` should print no warnings beyond the `sorry` warnings of the draft anchors. The frozen-anchor guard fails on any `sorry`
+`lake build` should print no `sorry` warning. The frozen-anchor guard fails on any `sorry`
 not registered as a `DRAFT_SORRY` body, on any change to frozen bytes, on a sealed
 body other than `by exact <provider export>`, and on any import of a draft anchor or
-its provider outside the allowlist. Two `DRAFT_SORRY` bodies are registered at present, the sixth-order
-headlines of set (e) (HE₆) and of the total (H₆) (decision D-64). The
-statement of (HE₆) is proved in [QED/ChainProof/SetEHeadline.lean](QED/ChainProof/SetEHeadline.lean) but not
-sealed: an independent audit comes first. (H₆) is proved conditionally on (HE₆) and the sealed (HD₆)
-([QED/TotalProof/Assembly.lean](QED/TotalProof/Assembly.lean)). Every other frozen theorem is sealed,
-including the set (a), (b), (c) and (d) headlines, the two-loop headline with heavy leptons (HM₂)
+its provider outside the allowlist. No `DRAFT_SORRY` body is registered at present: every frozen theorem is sealed,
+including the headlines of the sets (a) to (e) and of the three-loop total, the two-loop headline with heavy leptons (HM₂)
 (decision D-51), the two-loop headline theorem (decisions D-41, D-43, D-46) and its companion (HV₀),
 that every term of the order-$e^5$ vertex is a genuine integral (decision D-45).
 

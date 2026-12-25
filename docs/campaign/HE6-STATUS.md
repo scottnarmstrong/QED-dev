@@ -8,8 +8,8 @@ rebuilt and its axioms checked.
 **State of 2026-12-24: the statement of (HE₆) is proved on this branch**, by
 `QED.ChainProof.SetEHeadline.isFormFactorPair_vertexSetE_pauli_limit` (`QED/ChainProof/SetEHeadline.lean`), without
 hypotheses beyond those of the statement (nonzero charge, positive mass, positive tolerance), from the
-standard axioms only. **(HE₆) is not sealed**: the frozen file still has its draft body, and an
-independent audit comes first.
+standard axioms only. **(HE₆) is sealed** together
+with the total (H₆) (decision D-71), after an [independent audit](HE6-AUDIT.md).
 
 ## Setup (2026-12-23)
 

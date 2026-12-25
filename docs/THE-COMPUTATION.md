@@ -268,31 +268,28 @@ addition to Lean's own kernel. The two-loop result alone took about 320 Lean fil
 Formalizing the calculation also found five misprints in the primary textbook source
 ([errata](ERRATA-AND-DEVIATIONS.md)).
 
-**In progress: three loops.** The 72 diagrams fall into five gauge-invariant sets. Three are done.
-The first is two one-loop vacuum-polarization bubbles in a chain on the photon line of the one-loop
-diagram (with its counterterm partners). Its contribution to $A_1^{(6)}$ is proved, exactly, to be
-$\frac83\zeta(3)-\frac{4}{135}\pi^2-\frac{943}{324}\approx0.002\,558\,52$. The other two are the
-vacuum-polarization insertions: the two-loop vacuum polarization in the one-loop vertex (3 diagrams)
-and the one-loop vacuum polarization in the two-loop vertex (12 diagrams). Their contributions are
-proved from the model in the same way. On their own these sets do not improve the prediction; the
-complete $A_1^{(6)}$ does.
+**Done: three loops, for the electron alone.** Lean proves, from the same model, that the three-loop
+coefficient $A_1^{(6)}$ equals the closed form of Laporta and Remiddi. The 72 diagrams fall into five
+gauge-invariant sets, and each has its own theorem: two one-loop vacuum-polarization bubbles in a
+chain on the photon line of the one-loop diagram (with its counterterm partners), whose contribution
+is $\frac83\zeta(3)-\frac{4}{135}\pi^2-\frac{943}{324}\approx0.002\,558\,52$; the two-loop vacuum
+polarization in the one-loop vertex (3 diagrams); the one-loop vacuum polarization in the two-loop
+vertex (12 diagrams); the light-by-light diagrams (6 diagrams); and the diagrams without fermion loops
+(50 diagrams). A last theorem adds them up. The muon and tau contributions at three loops are not
+included.
 
-The accuracy target for three loops is the exact value. Laporta and Remiddi's 1996 result [7] is a
+The value is exact, not a numerical approximation. Laporta and Remiddi's 1996 result [7] is a
 closed form in $\zeta(3)$, $\zeta(5)$, $\pi^2\ln2$, $\pi^4$, $\ln^42$ and
-$\mathrm{Li}_4(\frac12)$, and the aim is to derive that closed form from the model, set by set, as was
-done at two loops, so that their result is reproduced and independently verified rather than merely
-approximated. The target is already fixed in Lean: Laporta and Remiddi's closed form is a definition,
+$\mathrm{Li}_4(\frac12)$, and Lean derives that closed form from the model, set by set, as was done at
+two loops. Laporta and Remiddi's closed form is a definition in Lean,
 with a kernel-checked evaluation to sixteen significant digits,
 
 $$1.181\,241\,456\,587\,199\,5 < A_1^{(6)}\big|_{\text{Laporta–Remiddi}} < 1.181\,241\,456\,587\,200\,3 .$$
 
-What remains is the theorem that the model's three-loop coefficient equals this closed form. The two
-remaining sets are much harder. For the light-by-light diagrams (6), the statements are fixed in
-Lean, the integrals are reduced to master integrals and mostly evaluated, and the link back to the
-model is being built. For the 50 diagrams without fermion loops, the master integrals are being
-evaluated. The plan is to reduce them analytically as far as possible, following the route of the original analytic
-computations. If some piece has to be evaluated numerically for a time, its certified enclosure and
-its width will be stated explicitly ([higher-loop plan](HIGHER-LOOP-PLAN.md)).
+The theorem has the same scope as at two loops: it concerns the one-particle-irreducible vertex, with
+the photon mass, the cutoff and the regulator masses taken to their limits. The hardest part was the
+set without fermion loops. Its integrals were reduced to a list of master integrals, each evaluated exactly,
+and the limits of all diagrams were linked to the model by one integrable bound.
 
 **Long-range goal.** Four and five loops, the mass-dependent terms of those orders, and the hadronic
 and electroweak contributions and $\alpha$ as clearly labelled external inputs, assembled into a
