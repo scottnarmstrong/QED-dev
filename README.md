@@ -27,8 +27,8 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   $A_1^{(6)}=1.181\,241\,456\ldots$, in the closed form of Laporta and Remiddi (1996). This is the part
   that does not depend on lepton masses. For the smaller muon and tau contributions at this order Lean
   proves the limit theorem, for any number of heavier particles, and numerical bounds for the
-  vacuum-polarization part. The size of their light-by-light part, and so the total with muon and tau,
-  is not proved yet. <!-- HQ:tlstatus:start -->
+  vacuum-polarization part. The size of their light-by-light part, and so the numerical total
+  with muon and tau, is proved on the branch `he6` only; its independent audit is still to come. <!-- HQ:tlstatus:start -->
   The target is the exact result of Laporta and Remiddi (1996), which sums 72 Feynman diagrams in
   five groups. Five groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
   the chain of two one-loop bubbles (1 diagram), the vacuum-polarization insertion in the two-loop
@@ -72,7 +72,7 @@ become precise; changes to their scope must be recorded.
 | Higher loops toward five-loop QED | 0/5 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 6583. **Total lines of Lean code:** 1,844,376.
+**Tracked Lean source files:** 6604. **Total lines of Lean code:** 1,852,913.
 <!-- HQ:progress:end -->
 
 ### Three-loop effort meter
@@ -195,7 +195,8 @@ documented with its evidence in
 - **Muon and tau terms at three loops.** The 50 diagrams with a muon or tau loop, which are not part
   of the mass-independent coefficient. They change it by about $-7.4\times10^{-6}$. The limit theorem,
   for any number of heavier leptons, and bounds for the vacuum-polarization part are proved (D-73).
-  Still open is a proved bound for the light-by-light part, and with it the numerical total.
+  The bound for the light-by-light part, and with it the numerical total, is proved on the branch
+  `he6`; an independent audit and the approval of the seal are still to come.
 - **Four and five loops.** These are the later phases of the
   [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases), together with a
   comparison with the measured value of $a_e$.

@@ -211,7 +211,8 @@ theorem contract_spec {i : ℕ} (hi : i < 7) {c c' : ℤ} {ws ws' : List Word}
     (h : contract i c ws = some (c', ws')) :
     (c : ℂ) * ∑ μ, trP ε A (Function.update φ i μ) ws = c' * trP ε A φ ws' := by
   have hm : ∀ x y : ℤ, Int.mul x y = x * y := fun _ _ => rfl
-  have hq : ∀ {f g : ℕ}, f / 2 = i → g / 2 = i → (Nat.beq f g = true ↔ (f + ε) % 2 = (g + ε) % 2) := by
+  have hq : ∀ {f g : ℕ}, f / 2 = i → g / 2 = i →
+      (Nat.beq f g = true ↔ (f + ε) % 2 = (g + ε) % 2) := by
     intro f g hf hg
     refine ⟨fun h => congrArg (fun k => (k + ε) % 2) (Nat.eq_of_beq_eq_true h), fun h => ?_⟩
     have hfg : f = g := by omega
@@ -255,8 +256,8 @@ theorem contract_spec {i : ℕ} (hi : i < 7) {c c' : ℤ} {ws ws' : List Word}
           simp only [Bool.and_eq_true] at hb
           simp only [Option.some.injEq, Prod.mk.injEq, hm] at h
           obtain ⟨rfl, rfl⟩ := h
-          simp only [h2, wordM_free ε A φ _ hb.1, wordM_free ε A φ _ hb.2.1, trP_free ε A φ _ hb.2.2,
-            letM_index ε A φ hi hg, ← mul_assoc, ← Finset.sum_mul]
+          simp only [h2, wordM_free ε A φ _ hb.1, wordM_free ε A φ _ hb.2.1,
+            trP_free ε A φ _ hb.2.2, letM_index ε A φ hi hg, ← mul_assoc, ← Finset.sum_mul]
           rw [mul_assoc (c : ℂ), sum_tr_tr, trP_cons]
           cases he : Nat.beq f g
           · have hne : (f + ε) % 2 ≠ (g + ε) % 2 := fun h => by simp [(hq hf hg).2 h] at he

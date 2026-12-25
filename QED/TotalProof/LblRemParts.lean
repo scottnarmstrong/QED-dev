@@ -19,7 +19,8 @@ With `S = Q₃²` and `M = max Q₁ Q₂`, the twelve terms of the difference ar
 
 * `PartAngle`, `PartPair`, `PartPairFree`: the integral over `t`; the terms of relative order `y`
   are odd in `t` and gain a factor by pairing `t` with `-t`;
-* `PartDirichlet`: the integral of `x^a y^b (1 - x - y)^c` over the triangle, for part `PartLoopBound`;
+* `PartDirichlet`: the integral of `x^a y^b (1 - x - y)^c` over the triangle, for
+  `PartLoopBound`;
 * `PartLoopBound i`: size of the loop function `Π_i`, and its difference between `t` and `-t`;
 * `PartMomOne`, `PartMomThree`: the integrals over `Q₁, Q₂`;
 * `PartCoef i`: the numerators.

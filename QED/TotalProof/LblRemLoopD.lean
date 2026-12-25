@@ -16,9 +16,10 @@ import Mathlib.Tactic.Ring
 /-!
 # The loop functions of the terms 3 and 4
 
-`PartLoopBound 2` and `PartLoopBound 3`. Both integrands are `loopQ`, with `S = Q₃²` in the third or in the
-second place. With `z = 1 - x - y` and the denominators `A = p + c S` and `B`, the three terms of
-`loopQ` are bounded by `8 (x + y) z / A`, `32 x (y + z) (x + y) z / A` and `32 x y nodeMaj / (A B)`.
+`PartLoopBound 2` and `PartLoopBound 3`. Both integrands are `loopQ`, with `S = Q₃²` in the third
+or in the second place. With `z = 1 - x - y` and the denominators `A = p + c S` and `B`, the three
+terms of `loopQ` are bounded by `8 (x + y) z / A`, `32 x (y + z) (x + y) z / A` and `32 x y
+nodeMaj / (A B)`.
 For the decay `1 / A` or `1 / B` is at most `1 / (2 Q √v)` with `v` a product of two of `x, y, z`.
 -/
 

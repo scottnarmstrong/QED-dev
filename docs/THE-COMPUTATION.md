@@ -280,8 +280,9 @@ vertex (12 diagrams); the light-by-light diagrams (6 diagrams); and the diagrams
 **In part: muon and tau at three loops.** With any number of heavier leptons, Lean proves that the
 three-loop coefficient is $A_1^{(6)}$ plus explicit vacuum-polarization integrals plus one
 light-by-light term for each heavier lepton. For the vacuum-polarization part it also proves numerical
-bounds at the measured mass ratios of the muon and the tau. No size of the light-by-light term is
-proved yet, so the numerical total with muon and tau is still open.
+bounds at the measured mass ratios of the muon and the tau. The size of the light-by-light
+term, and with it the numerical total with muon and tau, is proved on the branch `he6` only; its
+independent audit is still to come.
 
 The value is exact, not a numerical approximation. Laporta and Remiddi's 1996 result [7] is a
 closed form in $\zeta(3)$, $\zeta(5)$, $\pi^2\ln2$, $\pi^4$, $\ln^42$ and

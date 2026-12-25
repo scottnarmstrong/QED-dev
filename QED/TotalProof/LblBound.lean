@@ -13,9 +13,10 @@ import QED.TotalProof.LblRemFinal
 /-!
 # The light-by-light term of a heavy lepton at small mass ratio
 
-For `0 < y ≤ 1/200` the light-by-light term `lblLepton y` of one heavy lepton with the mass ratio `y`
-lies between `0.5846 y²` and `0.6466 y²`. The proof uses the exact formula `lblLepton_eq_lblMaster`,
-the bound of the remainder `targetRem` and the leading constant `lblLead = 3/2 ζ(3) - 19/16`.
+For `0 < y ≤ 1/200` the light-by-light term `lblLepton y` of one heavy lepton with the mass ratio
+`y` lies between `0.5846 y²` and `0.6466 y²`. The proof uses the exact formula
+`lblLepton_eq_lblMaster`, the bound of the remainder `targetRem` and the leading constant `lblLead
+= 3/2 ζ(3) - 19/16`.
 -/
 
 public section

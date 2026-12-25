@@ -16,8 +16,8 @@ import Mathlib.Tactic.Positivity
 /-!
 # The loop functions of the terms 9 to 12
 
-`partLoop_eight`, …, `partLoop_eleven` prove `PartLoopBound i` for `i = 8, 9, 10, 11` with the Dirichlet
-integrals `partDirichlet`.
+`partLoop_eight`, …, `partLoop_eleven` prove `PartLoopBound i` for `i = 8, 9, 10, 11` with the
+Dirichlet integrals `partDirichlet`.
 
 * Size. The integrand is bounded in absolute value by a sum of monomials in `√x, √y, √(1 - x - y)`:
   either all denominators are `≥ 1`, or the needed ones are estimated by `1 + u² ≥ 2 u`. For

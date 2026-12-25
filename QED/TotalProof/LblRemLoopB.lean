@@ -17,9 +17,9 @@ import Mathlib.Tactic.Ring
 /-!
 # The loop functions of the terms 5 to 8
 
-`PartLoopBound i` for `i = 4, 5, 6, 7`, from the Dirichlet integrals `PartDirichlet`. At a point of the
-triangle the integrand is `N / ((p₁ + c₁ S) (p₂ + c₂ S) (p₃ + c₃ S))` as a function of `S = Q₃²`.
-It is bounded by `j = |N| / (p₁ p₂ p₃)`, and its difference between `S` and `S' ≤ S` by
+`PartLoopBound i` for `i = 4, 5, 6, 7`, from the Dirichlet integrals `PartDirichlet`. At a point
+of the triangle the integrand is `N / ((p₁ + c₁ S) (p₂ + c₂ S) (p₃ + c₃ S))` as a function of
+`S = Q₃²`. It is bounded by `j = |N| / (p₁ p₂ p₃)`, and its difference between `S` and `S' ≤ S` by
 `3 (S - S') / S * j`. The functions `j` are bounded by sums of monomials: by `p ≥ 1` for all
 momenta, and by `1 + v ≥ 2 √v` for the decay.
 -/

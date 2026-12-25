@@ -289,8 +289,8 @@ def parts (l : TSum) : Option (TSum × TSum) :=
 
 /-! ### Evaluation of the traces -/
 
-/-- The scalar products of the letters `K₁ = V₁ - V₀`, `K₃ = V₂ - V₀`, `V₀, V₁, V₂` and the axis `N`.
-The packed variables are `N · V₀, N · V₁, N · V₂`, then `V₀²`, `V₀ · V₁`, `V₀ · V₂`, `V₁²`,
+/-- The scalar products of the letters `K₁ = V₁ - V₀`, `K₃ = V₂ - V₀`, `V₀, V₁, V₂` and the axis
+`N`. The packed variables are `N · V₀, N · V₁, N · V₂`, then `V₀²`, `V₀ · V₁`, `V₀ · V₂`, `V₁²`,
 `V₁ · V₂`, `V₂²`. -/
 def dots : List (List DomPoly) := [
     [[(32768, 1), (1048576, -2), (1073741824, 1)], [(32768, 1), (1048576, -1), (33554432, -1),
