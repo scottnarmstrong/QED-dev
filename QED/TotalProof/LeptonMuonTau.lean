@@ -19,10 +19,9 @@ import Mathlib.Tactic.Linarith
 /-!
 # The enclosure with the muon and the tau, from bounds of the parts
 
-The theorem (HMμτ) (decision D-72), conditional on numerical bounds for the
-light-by-light terms at the two mass ratios. The vacuum-polarization bounds are proved in
-`QED/TotalProof/LeptonNum.lean`. The tolerances use
-`7.8 × 10⁻⁷` of the `9.8 × 10⁻⁷` that the interval allows.
+The theorem (HMμτ) (decision D-72), conditional on the bound `0.5846 y² ≤ L(y) ≤ 0.6466 y²` of the
+light-by-light term for mass ratios `y ≤ 1/200`. The vacuum-polarization bounds are proved in
+`QED/TotalProof/LeptonNum.lean`.
 -/
 
 public section
@@ -33,10 +32,10 @@ namespace QED.TotalProof
 
 open QED.ThreeLoop
 
-/-- (HMμτ) from the two light-by-light bounds. -/
-theorem exists_isOrderSevenPauliLimit_muon_tau_of_bounds
-    (hlμ : ∀ y ∈ Set.Icc (0.00483633159 : ℝ) 0.00483633181, |lblLepton y - 1.4394e-5| ≤ 5e-7)
-    (hlτ : ∀ y ∈ Set.Icc (0.000287566 : ℝ) 0.000287604, |lblLepton y| ≤ 1.5e-7)
+/-- (HMμτ) from a bound of the light-by-light term at small mass ratios. -/
+theorem exists_isOrderSevenPauliLimit_muon_tau_of_lbl
+    (hL : ∀ y : ℝ, 0 < y → y ≤ 1 / 200 →
+      0.5846 * y ^ 2 ≤ lblLepton y ∧ lblLepton y ≤ 0.6466 * y ^ 2)
     (P₀ : Params) (mμ mτ : ℝ) (he : P₀.e ≠ 0) (hm : 0 < P₀.m)
     (hμ : P₀.m / mμ ∈ Set.Icc (0.00483633159 : ℝ) 0.00483633181)
     (hτ : P₀.m / mτ ∈ Set.Icc (0.000287566 : ℝ) 0.000287604) :
@@ -58,11 +57,15 @@ theorem exists_isOrderSevenPauliLimit_muon_tau_of_bounds
     Matrix.cons_val_zero, Matrix.cons_val_one]
   have b1 := abs_le.1 (VPNum.a2SixVac_muon _ hμ)
   have b2 := abs_le.1 (VPNum.a2SixVac_tau _ hτ)
-  have b3 := abs_le.1 (hlμ _ hμ)
-  have b4 := abs_le.1 (hlτ _ hτ)
+  have b3 := hL _ (lt_of_lt_of_le (by norm_num) hμ.1) (hμ.2.trans (by norm_num))
+  have b4 := hL _ (lt_of_lt_of_le (by norm_num) hτ.1) (hτ.2.trans (by norm_num))
+  have l3 := pow_le_pow_left₀ (by norm_num) hμ.1 2
+  have u3 := pow_le_pow_left₀ (le_trans (by norm_num) hμ.1) hμ.2 2
+  have l4 := pow_le_pow_left₀ (by norm_num) hτ.1 2
+  have u4 := pow_le_pow_left₀ (le_trans (by norm_num) hτ.1) hτ.2 2
   have b5 := VPNum.a3Six_muon_tau _ hμ _ hτ
   have b6 := a1SixLR_bounds
-  norm_num at b1 b2 b3 b4 b5 b6 ⊢
+  norm_num at b1 b2 b3 b4 b5 b6 l3 u3 l4 u4 ⊢
   constructor <;>
     linarith [b1.1, b1.2, b2.1, b2.2, b3.1, b3.2, b4.1, b4.2, b5.1, b5.2, b6.1, b6.2]
 
