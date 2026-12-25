@@ -267,7 +267,8 @@ theorem lbl_integrable_word {n : ℕ} (o : Bool) (a : Fin (n + 1) → Fin 3 → 
       (Finset.measurable_prod _ fun i _ =>
         (measurable_re.comp (measurable_lineE _ e M i)).inv)).aestronglyMeasurable
   · rw [Real.norm_of_nonneg (mul_nonneg (norm_nonneg _) (Finset.prod_nonneg fun i _ => hre i ℓ))]
-    have h1 : _ ≤ N * ∏ i, nu (linF (a i) ℓ) ^ d i := sd_productPoly_eval_bound (fun i s => (a i s : ℝ)) p P K (wickArg ℓ) d hd C₁ hC₁
+    have h1 : _ ≤ N * ∏ i, nu (linF (a i) ℓ) ^ d i :=
+      sd_productPoly_eval_bound (fun i s => (a i s : ℝ)) p P K (wickArg ℓ) d hd C₁ hC₁
       (fun i => nu (linF (a i) ℓ)) (fun i => one_le_nu _) (hline ℓ)
     have h2 : ∏ i, ((lineE (fun i s => (a i s : ℝ)) e M i ℓ).re)⁻¹ ≤
         ∏ i, (C i * (nu (linF (a i) ℓ) ^ 2)⁻¹ * softWeight a e M i ℓ) :=
