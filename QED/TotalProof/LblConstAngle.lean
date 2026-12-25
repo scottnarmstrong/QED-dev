@@ -49,7 +49,8 @@ private theorem even_bounds {G : ℝ → ℝ} {a M r : ℝ} (hG : ContDiff ℝ 2
     have h3 := (h1.congr_of_eventuallyEq (.of_forall fun x => (he x).symm)).unique h2
     linarith
   have key : ∀ y, |y - a| ≤ r → |deriv G y| ≤ M * |y - a| := fun y hy => by
-    have h := (convex_Icc (a - r) (a + r)).norm_image_sub_le_of_norm_deriv_le (f := deriv G) (C := M)
+    have h := (convex_Icc (a - r) (a + r)).norm_image_sub_le_of_norm_deriv_le (f := deriv G)
+      (C := M)
       (fun z _ => hd2 z) (fun z hz => by simpa using hM z hz)
       (show a ∈ Icc (a - r) (a + r) from ⟨by linarith, by linarith⟩)
       (show y ∈ Icc (a - r) (a + r) from
@@ -67,8 +68,8 @@ private theorem even_bounds {G : ℝ → ℝ} {a M r : ℝ} (hG : ContDiff ℝ 2
       ⟨by linarith [neg_abs_le (x - a)], by linarith [le_abs_self (x - a)]⟩)
   simpa [h0] using h
 
-/-- A quotient `F = G / sin` on `(0, π)`, with `G` twice continuously differentiable, even about both
-ends and zero there: its derivative is integrable with integral zero. -/
+/-- A quotient `F = G / sin` on `(0, π)`, with `G` twice continuously differentiable, even about
+both ends and zero there: its derivative is integrable with integral zero. -/
 theorem integral_deriv_quot_sin {F F' G : ℝ → ℝ} (hG : ContDiff ℝ 2 G) (h0 : G 0 = 0) (h1 : G π = 0)
     (e0 : ∀ x, G (-x) = G x) (e1 : ∀ x, G (π - x) = G (π + x))
     (hF : ∀ x ∈ Ioo 0 π, F x = G x / sin x) (hF' : ∀ x ∈ Ioo 0 π, HasDerivAt F (F' x) x) :
@@ -124,7 +125,8 @@ theorem integral_deriv_quot_sin {F F' G : ℝ → ℝ} (hG : ContDiff ℝ 2 G) (
     intro x hx
     have hs := hsin x hx
     obtain ⟨b1, b2⟩ := hb x hx
-    rw [hform x hx, Real.norm_eq_abs, abs_div, abs_of_pos (pow_pos hs 2), div_le_iff₀ (pow_pos hs 2)]
+    rw [hform x hx, Real.norm_eq_abs, abs_div, abs_of_pos (pow_pos hs 2),
+      div_le_iff₀ (pow_pos hs 2)]
     refine (abs_sub _ _).trans ?_
     rw [abs_mul, abs_mul, abs_of_pos hs]
     have b3 := abs_cos_le_one x
@@ -132,10 +134,12 @@ theorem integral_deriv_quot_sin {F F' G : ℝ → ℝ} (hG : ContDiff ℝ 2 G) (
   have hint : IntervalIntegrable F' volume 0 π := by
     rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hπ.le]
     have hcont : ContinuousOn F' (Ioo 0 π) := by
-      refine ContinuousOn.congr (f := fun x => (deriv G x * sin x - G x * cos x) / sin x ^ 2) ?_ hform
+      refine ContinuousOn.congr (f := fun x => (deriv G x * sin x - G x * cos x) / sin x ^ 2)
+        ?_ hform
       refine ContinuousOn.div ?_ (continuous_sin.pow 2).continuousOn
         fun x hx => (pow_pos (hsin x hx) 2).ne'
-      exact ((hd1.continuous.mul continuous_sin).sub (hd.continuous.mul continuous_cos)).continuousOn
+      exact ((hd1.continuous.mul continuous_sin).sub (hd.continuous.mul
+          continuous_cos)).continuousOn
     refine Integrable.mono' (g := fun _ => 6 * M) (integrableOn_const (by simp))
       (hcont.aestronglyMeasurable measurableSet_Ioo) ?_
     exact (ae_restrict_iff' measurableSet_Ioo).2 (.of_forall hbd)
@@ -183,7 +187,8 @@ theorem sinRatio_pi_right : ∀ n : ℕ, sinRatio n π = (-1) ^ n * ((n : ℝ) +
   | 0 => by simp [sinRatio]
   | 1 => by simp [sinRatio]; norm_num
   | n + 2 => by
-    rw [sinRatio, sinRatio_pi_right n, show ((n : ℝ) + 2) * π = ((n + 2 : ℕ) : ℝ) * π by push_cast; ring,
+    rw [sinRatio, sinRatio_pi_right n,
+      show ((n : ℝ) + 2) * π = ((n + 2 : ℕ) : ℝ) * π by push_cast; ring,
       cos_nat_mul_pi, pow_add]
     push_cast; ring
 

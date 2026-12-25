@@ -62,7 +62,8 @@ theorem hasDerivAt_angW {q θ : ℝ} (hq : 0 < q) (hq1 : q < 1) (h0 : 0 < θ) (h
   have dY := (hasDerivAt_angY hq.ne' hc1 hc2 hs' hq2).comp θ dc
   have dT := (hasDerivAt_sinTwo habs θ).sub ((hasDerivAt_sinOne habs θ).const_mul (log q))
   have dl := (hasDerivAt_sideSq q θ).log hs.ne'
-  have d := (dU.mul dT).add ((hasDerivAt_sin θ).mul (((dV.mul dl).add dZ).add (dY.const_mul (log q))))
+  have d := (dU.mul dT).add
+    ((hasDerivAt_sin θ).mul (((dV.mul dl).add dZ).add (dY.const_mul (log q))))
   refine HasDerivAt.congr_deriv d ?_
   have hK := sinQuot_mul_sin habs θ
   have hr : angRest q θ = sinQuot q θ * (mSin q + mCot q * cos θ) +
