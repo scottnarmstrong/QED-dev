@@ -87,7 +87,7 @@ theorem sq_root {Q m : ℝ} (hQ : 0 < Q) : (Q * root Q m) ^ 2 = Q ^ 2 + 4 * m ^ 
   rw [mul_pow, root, Real.sq_sqrt (by positivity)]
   field_simp
 
-theorem one_lt_root {Q m : ℝ} (hQ : 0 < Q) (hm : 0 < m) : 1 < root Q m := by
+theorem root_gt_one {Q m : ℝ} (hQ : 0 < Q) (hm : 0 < m) : 1 < root Q m := by
   rw [root, Real.lt_sqrt zero_le_one]
   have : 0 < 4 * m ^ 2 / Q ^ 2 := by positivity
   linarith
@@ -103,7 +103,7 @@ theorem integral_feynR {Q₁ Q₂ t m : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) (ht
   have hs2 : √(1 - t ^ 2) ^ 2 = 1 - t ^ 2 := Real.sq_sqrt ht'.le
   -- the number `w = √(Q₂² + 4 m²) - Q₂`
   obtain ⟨w, hw⟩ : ∃ w, w = Q₂ * (root Q₂ m - 1) := ⟨_, rfl⟩
-  have hw0 : 0 < w := hw ▸ mul_pos h2 (sub_pos.2 (one_lt_root h2 hm))
+  have hw0 : 0 < w := hw ▸ mul_pos h2 (sub_pos.2 (root_gt_one h2 hm))
   have hw2 : w ^ 2 + 2 * Q₂ * w = 4 * m ^ 2 := by rw [hw]; linear_combination sq_root (m := m) h2
   -- the denominator of the tangent
   have hT (l : ℝ) (hl : l ∈ Icc (0 : ℝ) 1) :
@@ -180,7 +180,7 @@ theorem integral_feynR {Q₁ Q₂ t m : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) (ht
     have hS0 : 0 < √(feynR Q₁ Q₂ t m l) := Real.sqrt_pos.2 (feynR_pos m h1 h2 ht' hl)
     positivity
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hc.intervalIntegrable]
-  have hσ0 : 0 < root Q₁ m := zero_lt_one.trans (one_lt_root h1 hm)
+  have hσ0 : 0 < root Q₁ m := zero_lt_one.trans (root_gt_one h1 hm)
   have hσ2 : Q₁ ^ 2 * root Q₁ m ^ 2 = Q₁ ^ 2 + 4 * m ^ 2 := by rw [← mul_pow, sq_root h1]
   have hS1 : √(feynR Q₁ Q₂ t m 1) = Q₁ ^ 2 * root Q₁ m := by
     rw [Real.sqrt_eq_iff_eq_sq (feynR_pos m h1 h2 ht' ⟨zero_le_one, le_rfl⟩).le (by positivity)]

@@ -62,7 +62,7 @@ theorem tendsto_reg {s : ℝ} (hs : 0 < s) :
 
 theorem measurable_reg (μ Λ : ℝ) : Measurable (reg μ Λ) := by unfold reg; fun_prop
 
-theorem measurableSet_domain : MeasurableSet domain :=
+theorem domain_measurableSet : MeasurableSet domain :=
   measurableSet_Ioi.prod (measurableSet_Ioi.prod measurableSet_Ioo)
 
 theorem thirdSq_pos {Q₁ Q₂ t : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) (ht : -1 < t) :
@@ -102,7 +102,7 @@ theorem lblLepton_eq_lblMaster_of_reg
     exact (((measurable_reg _ _).comp (by fun_prop)).mul
       ((measurable_reg _ _).comp (by fun_prop))).mul ((measurable_reg _ _).comp h3)
   · filter_upwards [hr] with r h
-    filter_upwards [ae_restrict_mem measurableSet_domain] with q hq
+    filter_upwards [ae_restrict_mem domain_measurableSet] with q hq
     obtain ⟨h1, h2, h3, -⟩ := hq
     have b (s : ℝ) (hs : 0 < s) : ‖reg r.1 r.2 s‖ ≤ 1 := by
       rw [Real.norm_of_nonneg (reg_nonneg h.1 h.2 hs)]
@@ -112,7 +112,7 @@ theorem lblLepton_eq_lblMaster_of_reg
       (b _ (pow_pos h2 2))
     exact mul_le_of_le_one_left (norm_nonneg _)
       ((mul_le_of_le_one_left (norm_nonneg _) h12).trans (b _ (thirdSq_pos h1 h2 h3)))
-  · filter_upwards [ae_restrict_mem measurableSet_domain] with q hq
+  · filter_upwards [ae_restrict_mem domain_measurableSet] with q hq
     obtain ⟨h1, h2, h3, -⟩ := hq
     have h := (((tendsto_reg (pow_pos h1 2)).mul (tendsto_reg (pow_pos h2 2))).mul
       (tendsto_reg (thirdSq_pos h1 h2 h3))).mul_const (integrand y q)

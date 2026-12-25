@@ -107,7 +107,7 @@ private theorem one_sub_sq_pos (ht : t ∈ Ioo (-1 : ℝ) 1) : 0 < 1 - t ^ 2 := 
 
 private theorem avgOne_eq {Q : ℝ} (hQ : 0 < Q) (hm : 0 < m) {c : ℝ}
     (hc : c = 4 * m ^ 2 * Q ^ 2) : 2 / (Q ^ 2 + √((Q ^ 2) ^ 2 + c)) = avgOne Q m := by
-  have hr : 0 < root Q m := zero_lt_one.trans (one_lt_root hQ hm)
+  have hr : 0 < root Q m := zero_lt_one.trans (root_gt_one hQ hm)
   have h2 : Q ^ 2 * root Q m ^ 2 = Q ^ 2 + 4 * m ^ 2 := by rw [← mul_pow, sq_root hQ]
   have h : √((Q ^ 2) ^ 2 + c) = Q ^ 2 * root Q m := by
     rw [Real.sqrt_eq_iff_eq_sq (by rw [hc]; positivity) (by positivity), hc]

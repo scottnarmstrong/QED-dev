@@ -310,7 +310,7 @@ noncomputable def pairMeasure : Measure (ℝ × ℝ × ℝ) :=
   (volume.restrict domain).withDensity fun q =>
     ENNReal.ofReal (8 * Real.pi ^ 2 * weight q.1 q.2.1 q.2.2)
 
-theorem measurable_weight : Measurable fun q : ℝ × ℝ × ℝ => weight q.1 q.2.1 q.2.2 := by
+theorem weight_measurable : Measurable fun q : ℝ × ℝ × ℝ => weight q.1 q.2.1 q.2.2 := by
   unfold weight; fun_prop
 
 instance : SFinite pairMeasure := by unfold pairMeasure; infer_instance
@@ -339,7 +339,7 @@ theorem lintegral_pairInv {g : ℝ × ℝ × ℝ × ℝ × ℝ → ℝ≥0∞} (
   have hi : Measurable fun q : ℝ × ℝ × ℝ => ∫⁻ p in disc, g (pairRef q p) :=
     hgr.lintegral_prod_right'
   have hw : Measurable fun q : ℝ × ℝ × ℝ => ENNReal.ofReal (8 * Real.pi ^ 2 *
-      weight q.1 q.2.1 q.2.2) := (measurable_weight.const_mul _).ennreal_ofReal
+      weight q.1 q.2.1 q.2.2) := (weight_measurable.const_mul _).ennreal_ofReal
   have h1 : ∫⁻ k, g (pairInv k) = ∫⁻ k₁ : Fin 4 → ℝ, ∫⁻ k₂ : Fin 4 → ℝ, g (pairInv (k₁, k₂)) :=
     lintegral_prod _ hgi.aemeasurable
   have h2 := lintegral_domain (hw.mul hi)
@@ -354,7 +354,7 @@ theorem map_pairInv : (volume : Measure ((Fin 4 → ℝ) × (Fin 4 → ℝ))).ma
   have hgr : Measurable fun u : (ℝ × ℝ × ℝ) × (ℝ × ℝ) => g (pairRef u.1 u.2) :=
     hg.comp measurable_pairRef
   have hw : Measurable fun q : ℝ × ℝ × ℝ => ENNReal.ofReal (8 * Real.pi ^ 2 *
-      weight q.1 q.2.1 q.2.2) := (measurable_weight.const_mul _).ennreal_ofReal
+      weight q.1 q.2.1 q.2.2) := (weight_measurable.const_mul _).ennreal_ofReal
   have hi : Measurable fun q : ℝ × ℝ × ℝ => ∫⁻ p in disc, g (pairRef q p) :=
     hgr.lintegral_prod_right'
   rw [lintegral_map hg measurable_pairInv, lintegral_map hg measurable_pairRef,
@@ -385,13 +385,13 @@ theorem integral_pairInv [NormedSpace ℝ E] {G : ℝ × ℝ × ℝ × ℝ × �
     ∫ k, G (pairInv k) = ∫ q in domain,
       (8 * Real.pi ^ 2 * weight q.1 q.2.1 q.2.2) • ∫ p in disc, G (pairRef q p) := by
   have hw : Measurable fun q : ℝ × ℝ × ℝ => 8 * Real.pi ^ 2 * weight q.1 q.2.1 q.2.2 :=
-    measurable_weight.const_mul _
+    weight_measurable.const_mul _
   rw [← integral_map measurable_pairInv.aemeasurable hG.aestronglyMeasurable, map_pairInv,
     integral_map measurable_pairRef.aemeasurable hG.aestronglyMeasurable,
     integral_prod _ ((integrable_pairInv_iff hG).1 hint), pairMeasure]
   simp only [ENNReal.ofReal]
   rw [integral_withDensity_eq_integral_smul hw.real_toNNReal]
-  refine setIntegral_congr_fun measurableSet_domain fun q hq => ?_
+  refine setIntegral_congr_fun domain_measurableSet fun q hq => ?_
   have h1 : 0 < q.1 := hq.1
   have h2 : 0 < q.2.1 := hq.2.1
   have : 0 ≤ 8 * Real.pi ^ 2 * weight q.1 q.2.1 q.2.2 := by unfold weight; positivity

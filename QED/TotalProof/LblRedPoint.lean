@@ -65,7 +65,7 @@ end Loop
 private theorem sqE_nonneg (k : Fin 4 → ℝ) : 0 ≤ sqE k := Finset.sum_nonneg fun _ _ => sq_nonneg _
 
 theorem one_le_loopDen (k₁ k₃ : Fin 4 → ℝ) {p : ℝ × ℝ} (hp : p ∈ redTri) :
-    1 ≤ loopDen k₁ k₃ p.1 p.2 := one_le_denA (sqE_nonneg _) (sqE_nonneg _) (sqE_nonneg _) hp
+    1 ≤ loopDen k₁ k₃ p.1 p.2 := one_le_denA_of_mem (sqE_nonneg _) (sqE_nonneg _) (sqE_nonneg _) hp
 
 private theorem continuous_loopNumerator (k₁ k₃ : Fin 4 → ℝ) (q : Fin 3) :
     Continuous fun p : ℝ × ℝ => loopNumerator k₁ k₃ p.1 p.2 q := by

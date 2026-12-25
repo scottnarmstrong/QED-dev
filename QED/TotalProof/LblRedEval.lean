@@ -216,7 +216,7 @@ theorem integral_redTri {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {
   rw [integral_indicator measurableSet_Icc, integral_Icc_eq_integral_Ioc,
     intervalIntegral.integral_of_le zero_le_one]
 
-theorem one_le_denA {s₁ s₂ s₃ : ℝ} (h1 : 0 ≤ s₁) (h2 : 0 ≤ s₂) (h3 : 0 ≤ s₃) {p : ℝ × ℝ}
+theorem one_le_denA_of_mem {s₁ s₂ s₃ : ℝ} (h1 : 0 ≤ s₁) (h2 : 0 ≤ s₂) (h3 : 0 ≤ s₃) {p : ℝ × ℝ}
     (hp : p ∈ redTri) : 1 ≤ denA s₁ s₂ s₃ p.1 p.2 := by
   have hz : 0 ≤ 1 - p.1 - p.2 := by linarith [hp.2.2]
   have a := mul_nonneg h1 (mul_nonneg hp.1 hp.2.1)

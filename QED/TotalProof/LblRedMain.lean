@@ -80,7 +80,7 @@ private theorem setIntegral_redFun {m : ℝ} (hm : 0 < m) (μ Λ : ℝ) {q : ℝ
   have h3 := thirdSq_pos h1 h2 ht.1
   have hD (p : ℝ × ℝ) (hp : p ∈ redTri) :
       0 < denA (thirdSq q.1 q.2.1 q.2.2) (q.1 ^ 2) (q.2.1 ^ 2) p.1 p.2 :=
-    zero_lt_one.trans_le (one_le_denA h3.le (sq_nonneg _) (sq_nonneg _) hp)
+    zero_lt_one.trans_le (one_le_denA_of_mem h3.le (sq_nonneg _) (sq_nonneg _) hp)
   have hr : Continuous (pairRef q) := by unfold pairRef; fun_prop
   -- joint integrability over the disc and the triangle
   have hJ : Integrable (fun u : (ℝ × ℝ) × (ℝ × ℝ) => invInt m (pairRef q u.1) u.2)
@@ -174,13 +174,13 @@ theorem sdPauliFlavour_eq_startLoop (hE : LblEuclidForm) (hT : TraceForm) {m μ 
   constructor
   · have h := ((integrable_pairInv_iff hG).1 hI').integral_prod_left
     have hw : Measurable fun q : ℝ × ℝ × ℝ => 8 * Real.pi ^ 2 * weight q.1 q.2.1 q.2.2 :=
-      measurable_weight.const_mul _
+      weight_measurable.const_mul _
     rw [pairMeasure] at h
     simp only [ENNReal.ofReal] at h
     rw [integrable_withDensity_iff_integrable_smul hw.real_toNNReal] at h
     have h' : IntegrableOn (fun q => -(8 * Real.pi ^ 3 * m) * startIntegrand m μ Λ q) domain := by
       refine h.congr ?_
-      filter_upwards [ae_restrict_mem measurableSet_domain] with q hq
+      filter_upwards [ae_restrict_mem domain_measurableSet] with q hq
       have : 0 ≤ 8 * Real.pi ^ 2 * weight q.1 q.2.1 q.2.2 := by
         have := weight_nonneg hq
         positivity
@@ -188,7 +188,7 @@ theorem sdPauliFlavour_eq_startLoop (hE : LblEuclidForm) (hT : TraceForm) {m μ 
     have hne : -(8 * Real.pi ^ 3 * m) ≠ 0 := neg_ne_zero.2 (by positivity)
     exact (h'.const_mul (-(8 * Real.pi ^ 3 * m))⁻¹).congr
       (Eventually.of_forall fun q => inv_mul_cancel_left₀ hne _)
-  · rw [hval, hval', integral_pairInv hG hI', setIntegral_congr_fun measurableSet_domain he,
+  · rw [hval, hval', integral_pairInv hG hI', setIntegral_congr_fun domain_measurableSet he,
       integral_const_mul]
     field_simp
     ring
@@ -216,7 +216,7 @@ private theorem swapQ_preserving : MeasurePreserving swapQ (volume.restrict doma
       Measurable.lintegral_prod_right' (f := fun p : (ℝ × ℝ) × ℝ => f (p.1.2, p.1.1, p.2))
         (by fun_prop)
     exact lintegral_lintegral_swap (f := fun a b => ∫⁻ c, f (b, a, c)) hm.aemeasurable
-  have h2 := h1.restrict_preimage measurableSet_domain
+  have h2 := h1.restrict_preimage domain_measurableSet
   have h3 : swapQ ⁻¹' domain = domain := by
     ext q
     exact ⟨fun h => ⟨h.2.1, h.1, h.2.2⟩, fun h => ⟨h.2.1, h.1, h.2.2⟩⟩
@@ -238,7 +238,7 @@ private theorem integral_symm {f g : ℝ × ℝ × ℝ → ℝ} (hf : Integrable
       (swapQ_preserving.integrable_comp_emb swapQ_embedding).2 hf
     rw [integral_add hf hf', swapQ_preserving.integral_comp swapQ_embedding, two_mul]
   have h2 : ∫ q in domain, (f q + f (swapQ q)) = ∫ q in domain, (g q + g (swapQ q)) :=
-    setIntegral_congr_fun measurableSet_domain h
+    setIntegral_congr_fun domain_measurableSet h
   rw [key hf, key hg] at h2
   exact mul_left_cancel₀ two_ne_zero h2
 
@@ -253,7 +253,7 @@ theorem integrableOn_reg₃_mul {f : ℝ × ℝ × ℝ → ℝ} (hf : Integrable
   have hr : Measurable (reg₃ μ Λ) := (((measurable_reg _ _).comp (by fun_prop)).mul
     ((measurable_reg _ _).comp (by fun_prop))).mul ((measurable_reg _ _).comp h3)
   refine Integrable.bdd_mul (c := 1) hf hr.aestronglyMeasurable ?_
-  filter_upwards [ae_restrict_mem measurableSet_domain] with q hq
+  filter_upwards [ae_restrict_mem domain_measurableSet] with q hq
   obtain ⟨h1, h2, h3, -⟩ := hq
   have b (s : ℝ) (hs : 0 < s) : ‖reg μ Λ s‖ ≤ 1 := by
     rw [Real.norm_of_nonneg (reg_nonneg hμ hΛ hs)]
