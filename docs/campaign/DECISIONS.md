@@ -3493,3 +3493,19 @@ only when its theorems are proved and the user approves the merge.
    The light-by-light values of eqs. (16) and (18) were not recomputed.
 7. **Open: source copy.** The PDF that arXiv now serves for `kaptari-lashkevich-solovtsova-2025` (v1) does not have the pinned
    checksum. It may have been regenerated; this is not confirmed. The pin is unchanged. The comparison of (Mu₄) used the file served now.
+
+## D-73. Record of 2026-12-25: seal of (HM₆), (Mu₇) and (Mu₈), and their merge into `main`
+
+1. **Approval.** On 2026-12-25 the user of the `he6` session approved both questions put to them: to seal the three proved
+   theorems on `he6`, and then to merge them into `main` without the unproved parts ("1. yes. 2. yes").
+2. **Seals.** `QED.ThreeLoop.exists_isOrderSevenPauliLimit_lepton`, `QED.ThreeLoop.a2SixVac_one` and
+   `QED.ThreeLoop.intervalIntegrable_a2SixVac_a3Six` (statements approved in D-72) are sealed with the body `by exact` and their
+   provider export. The frozen bytes changed only in the three proof bodies and the three manifest states.
+3. **Audit** ([MASS3-AUDIT.md](MASS3-AUDIT.md)). One independent agent reader with the task to refute the result: proved, no blocking
+   and no minor finding. The reader was an AI agent; this is not a refereed review by people.
+4. **What `main` receives.** The six definitions (Mu₁) to (Mu₆), the three sealed theorems with their proofs, and the proved bounds
+   `a2SixVac_muon`, `a2SixVac_tau`, `a3Six_muon_tau` for the vacuum-polarization terms.
+5. **What stays on `he6`.** The goal (HMμτ), `exists_isOrderSevenPauliLimit_muon_tau`, still a draft, and the unfinished work on the
+   light-by-light term.
+6. **Scope.** (HM₆) gives the three-loop coefficient with any number of heavier leptons as a limit theorem. The light-by-light term of
+   a heavy lepton is one function of the mass ratio; no size of it is proved. So the numerical total with muon and tau is open.

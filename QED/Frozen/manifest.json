@@ -43245,7 +43245,7 @@
         "module": "QED.Provider.ThreeLoop.A2SixVacOne",
         "export": "QED.Provider.ThreeLoop.a2SixVac_one"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "702adc5392202c06d48e2faa5d84c391db28969386c4afc7705158f1cc1e5ade",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {
@@ -43304,7 +43304,7 @@
         "module": "QED.Provider.ThreeLoop.IntervalIntegrableA2SixVacA3Six",
         "export": "QED.Provider.ThreeLoop.intervalIntegrable_a2SixVac_a3Six"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "09a4e24850cd45cc6ec85aa8a4118a8e22361b56e3f53e1d9230374117b99db0",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {
@@ -43663,7 +43663,7 @@
         "module": "QED.Provider.ThreeLoop.ExistsOrderSevenPauliLimitLepton",
         "export": "QED.Provider.ThreeLoop.exists_isOrderSevenPauliLimit_lepton"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "0c7913b80868e64740a9ef334f3eab840cccea66fbdf137b507c625f5980aaf2",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {

@@ -4,6 +4,7 @@ Audit of 2026-12-25 by one independent agent reader who had no part in the proof
 refereed review by people. The statements were audited before they were frozen (D-72), in two rounds.
 
 Audited commit: `b6ec40ba` (branch `he6`). At that commit the frozen anchors are still drafts; their providers are proved.
+The anchors of (HM₆), (Mu₇) and (Mu₈) were sealed afterwards (D-73).
 
 | Theorem | Verdict |
 | --- | --- |

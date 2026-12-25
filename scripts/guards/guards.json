@@ -7,19 +7,7 @@
     "*": [
       "docstring_brace"
     ],
-    "QED/Frozen/ThreeLoop/A2SixVacOne.lean": [
-      "docstring_brace",
-      "sorry"
-    ],
-    "QED/Frozen/ThreeLoop/ExistsOrderSevenPauliLimitLepton.lean": [
-      "docstring_brace",
-      "sorry"
-    ],
     "QED/Frozen/ThreeLoop/ExistsOrderSevenPauliLimitMuonTau.lean": [
-      "docstring_brace",
-      "sorry"
-    ],
-    "QED/Frozen/ThreeLoop/IntervalIntegrableA2SixVacA3Six.lean": [
       "docstring_brace",
       "sorry"
     ]

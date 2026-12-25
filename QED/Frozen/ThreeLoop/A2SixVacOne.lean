@@ -20,7 +20,7 @@ namespace QED.ThreeLoop
 the 18 diagrams are the sets (a), (c) and three times the chain (b). -/
 theorem a2SixVac_one : a2SixVac 1 = a1SixSetA + a1SixSetC + 3 * VPChain.a1SixSetB :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact QED.Provider.ThreeLoop.a2SixVac_one
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

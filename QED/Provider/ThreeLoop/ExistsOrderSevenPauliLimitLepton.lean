@@ -20,8 +20,7 @@ import QED.TotalProof.LeptonDPauliLimit
 
 Proves (HM₆) (decision D-72), from `QED/TotalProof/LeptonDPauliLimit.lean` (light-by-light diagrams)
 and `QED/TotalProof/LeptonAssembly.lean` (all diagrams), with the light-by-light term `lblLepton`.
-Until the frozen anchor is sealed, this module is quarantined: only the frozen anchor file may
-import it (`scripts/check_frozen_anchors.py`). It must never import the frozen anchor.
+This module must never import the frozen anchor.
 -/
 
 public section

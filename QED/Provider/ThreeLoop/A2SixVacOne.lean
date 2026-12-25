@@ -17,8 +17,7 @@ import QED.TotalProof.LeptonInt
 
 Proves (Mu₇) (decision D-72), from `QED/TotalProof/LeptonInt.lean`.
 The export uses the binder convention of decision D-13.
-Until the frozen anchor is sealed, this module is quarantined: only the frozen anchor file may
-import it (`scripts/check_frozen_anchors.py`). It must never import the frozen anchor.
+This module must never import the frozen anchor.
 -/
 
 public section

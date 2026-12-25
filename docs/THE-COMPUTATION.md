@@ -275,8 +275,13 @@ chain on the photon line of the one-loop diagram (with its counterterm partners)
 is $\frac83\zeta(3)-\frac{4}{135}\pi^2-\frac{943}{324}\approx0.002\,558\,52$; the two-loop vacuum
 polarization in the one-loop vertex (3 diagrams); the one-loop vacuum polarization in the two-loop
 vertex (12 diagrams); the light-by-light diagrams (6 diagrams); and the diagrams without fermion loops
-(50 diagrams). A last theorem adds them up. The muon and tau contributions at three loops are not
-included.
+(50 diagrams). A last theorem adds them up.
+
+**In part: muon and tau at three loops.** With any number of heavier leptons, Lean proves that the
+three-loop coefficient is $A_1^{(6)}$ plus explicit vacuum-polarization integrals plus one
+light-by-light term for each heavier lepton. For the vacuum-polarization part it also proves numerical
+bounds at the measured mass ratios of the muon and the tau. No size of the light-by-light term is
+proved yet, so the numerical total with muon and tau is still open.
 
 The value is exact, not a numerical approximation. Laporta and Remiddi's 1996 result [7] is a
 closed form in $\zeta(3)$, $\zeta(5)$, $\pi^2\ln2$, $\pi^4$, $\ln^42$ and

@@ -27,7 +27,7 @@ theorem intervalIntegrable_a2SixVac_a3Six (y z : ℝ) :
       IntervalIntegrable (fun x : ℝ => (1 - x) * piHatTwo (y ^ 2 * (x ^ 2 / (1 - x))) *
         piHatTwo (z ^ 2 * (x ^ 2 / (1 - x)))) volume 0 1 :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact QED.Provider.ThreeLoop.intervalIntegrable_a2SixVac_a3Six
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
