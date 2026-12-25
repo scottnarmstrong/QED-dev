@@ -114,7 +114,8 @@ theorem coef5_7 {A B t : ℝ} (hA : A ∈ Icc (0 : ℝ) 1) (hB : B ∈ Icc (0 : 
         3 + 4 * B ^ 2 * t - 8 * B * t ^ 3 - 18 * B * t + 8 * t =
         t * (((8) * (1 - B) ^ 2 + ((-1) * (1 - (t ^ 2)) + (-5) * (t ^ 2)) * (2 * B * (1 - B))
           + ((-6) * (1 - (t ^ 2)) + (-10) * (t ^ 2)) * B ^ 2) * (1 - A) + ((16) * (1 - B) ^ 2
-          + ((2) * (1 - (t ^ 2)) + (-2) * (t ^ 2)) * (2 * B * (1 - B)) + (-4) * B ^ 2) * A) := by ring
+          + ((2) * (1 - (t ^ 2)) + (-2) * (t ^ 2)) * (2 * B * (1 - B)) + (-4) * B ^ 2) * A) := by
+        ring
   rw [e]
   exact abs_t_mul ht (abs_lin_unit hA (abs_quad_unit hB (by nm) (abs_lin_unit hs (by nm) (by
     nm)) (abs_lin_unit hs (by nm) (by nm))) (abs_quad_unit hB (by nm) (abs_lin_unit hs (by nm)
@@ -156,7 +157,8 @@ theorem coef5_10 {t w : ℝ} (hw : w ∈ Icc (-1 : ℝ) 1) (ht : t ∈ Icc (-1 :
 
 theorem coef5_11 {A B t : ℝ} (hA : A ∈ Icc (0 : ℝ) 1) (hB : B ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc
   (-1 : ℝ) 1) :
-    |10 * A * B ^ 2 * t ^ 2 - 4 * A * B + 4 * A + 10 * B ^ 2 * t ^ 2 - 32 * B * t ^ 2 - 4 * B + 4| ≤ 22 := by
+    |10 * A * B ^ 2 * t ^ 2 - 4 * A * B + 4 * A + 10 * B ^ 2 * t ^ 2 - 32 * B * t ^ 2 - 4 * B +
+      4| ≤ 22 := by
   have hs := sq_mem_unit ht
   have e :
       10 * A * B ^ 2 * t ^ 2 - 4 * A * B + 4 * A + 10 * B ^ 2 * t ^ 2 - 32 * B * t ^ 2 - 4 * B
@@ -773,7 +775,8 @@ theorem coef7_11 {A B t : ℝ} (hA : A ∈ Icc (0 : ℝ) 1) (hB : B ∈ Icc (0 :
 
 theorem coef7_12 {A B t w : ℝ} (hA : A ∈ Icc (0 : ℝ) 1) (hB : B ∈ Icc (0 : ℝ) 1) (hw : w ∈ Icc
   (-1 : ℝ) 1) (ht : t ∈ Icc (-1 : ℝ) 1) :
-    |8 * A ^ 2 * t ^ 2 * w - 2 * A ^ 2 * w - 8 * B * t ^ 4 - 2 * B - 8 * t ^ 4 + 16 * t ^ 2 + 4| ≤ 18 := by
+    |8 * A ^ 2 * t ^ 2 * w - 2 * A ^ 2 * w - 8 * B * t ^ 4 - 2 * B - 8 * t ^ 4 + 16 * t ^ 2 +
+      4| ≤ 18 := by
   have hs := sq_mem_unit ht
   have e :
       8 * A ^ 2 * t ^ 2 * w - 2 * A ^ 2 * w - 8 * B * t ^ 4 - 2 * B - 8 * t ^ 4 + 16 * t ^ 2 +
@@ -792,7 +795,8 @@ theorem coef7_12 {A B t w : ℝ} (hA : A ∈ Icc (0 : ℝ) 1) (hB : B ∈ Icc (0
           (1 - B) + ((2) * (1 - (t ^ 2)) ^ 2 + (10) * (2 * (t ^ 2) * (1 - (t ^ 2))) + (2) * (t
           ^ 2) ^ 2) * B) * (2 * A * (1 - A)) + (((2) * (1 - (t ^ 2)) ^ 2 + (14) * (2 * (t ^ 2)
           * (1 - (t ^ 2))) + (18) * (t ^ 2) ^ 2) * (1 - B) + ((0) * (1 - (t ^ 2)) ^ 2 + (12) *
-          (2 * (t ^ 2) * (1 - (t ^ 2))) + (8) * (t ^ 2) ^ 2) * B) * A ^ 2) * ((1 + w) / 2)) := by ring
+          (2 * (t ^ 2) * (1 - (t ^ 2))) + (8) * (t ^ 2) ^ 2) * B) * A ^ 2) * ((1 + w) / 2)) := by
+        ring
   rw [e]
   exact (abs_lin_w hw (abs_quad_unit hA (abs_lin_unit hB (abs_quad_unit hs (by nm) (by nm) (by
     nm)) (abs_quad_unit hs (by nm) (by nm) (by nm))) (abs_lin_unit hB (abs_quad_unit hs (by

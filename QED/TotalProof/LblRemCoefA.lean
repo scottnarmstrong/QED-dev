@@ -544,7 +544,8 @@ theorem coef4_3 {w : ℝ} (hw : w ∈ Icc (-1 : ℝ) 1) :
 
 theorem coef4_4 {A B t w : ℝ} (hA : A ∈ Icc (0 : ℝ) 1) (hB : B ∈ Icc (0 : ℝ) 1) (hw : w ∈ Icc
   (-1 : ℝ) 1) (ht : t ∈ Icc (-1 : ℝ) 1) :
-    |16 * A * B ^ 2 * t ^ 2 - 8 * A * B - 8 * B ^ 2 * t ^ 2 * w + 24 * B ^ 2 * t ^ 2 - 24 * B| ≤ 32 := by
+    |16 * A * B ^ 2 * t ^ 2 - 8 * A * B - 8 * B ^ 2 * t ^ 2 * w + 24 * B ^ 2 * t ^ 2 -
+      24 * B| ≤ 32 := by
   have hs := sq_mem_unit ht
   have e :
       16 * A * B ^ 2 * t ^ 2 - 8 * A * B - 8 * B ^ 2 * t ^ 2 * w + 24 * B ^ 2 * t ^ 2 - 24 * B
