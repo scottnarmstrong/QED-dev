@@ -283,13 +283,28 @@ end
 
 /-! ### The twelve terms -/
 
+/-- The label of the vertex in each place of the word: `0` for `u`, `1` for `ρ`, `q + 2` for the
+photon `q`. -/
+private def vertexLabel (σ : Fin 6) (j : Fin 4) : Fin 5 → Fin 5 :=
+  Fin.insertNth (α := fun _ => Fin 5) j.succ 1 ![0, (sdTracePhotonOrder σ 0).succ.succ,
+    (sdTracePhotonOrder σ 1).succ.succ, (sdTracePhotonOrder σ 2).succ.succ]
+
+/-- The index which belongs to a label. -/
+private def labelIdx (a : Fin 3 → Fin 4) (u ρ : Fin 4) : Fin 5 → Fin 4 :=
+  Fin.cons u (Fin.cons ρ a)
+
+private theorem loopVertex_eq (σ : Fin 6) (j : Fin 4) (a : Fin 3 → Fin 4) (u ρ : Fin 4)
+    (i : Fin 5) : loopVertex σ j a u ρ i = gammaE (labelIdx a u ρ (vertexLabel σ j i)) := by
+  rw [loopVertex, vertexLabel]
+  refine Fin.succAboveCases j.succ ?_ (fun i => ?_) i
+  · simp only [Fin.insertNth_apply_same]
+    rfl
+  · simp only [Fin.insertNth_apply_succAbove]
+    fin_cases i <;> rfl
+
 private theorem rev_loopVertex (σ : Fin 6) (j : Fin 4) (a : Fin 3 → Fin 4) (u ρ : Fin 4)
     (i : Fin 5) : rev (loopVertex σ j a u ρ i) = loopVertex σ j a u ρ i := by
-  rw [loopVertex]
-  refine Fin.succAboveCases j.succ ?_ (fun i => ?_) i
-  · simp only [Fin.insertNth_apply_same, rev_gammaE]
-  · simp only [Fin.insertNth_apply_succAbove]
-    fin_cases i <;> exact rev_gammaE _
+  rw [loopVertex_eq, rev_gammaE]
 
 private theorem loopLine_rev : ∀ (s : Fin 6) (i : Fin 5), loopLine (slotB s).1 (slotB s).2 i =
     loopLine (slotA s).1 (slotA s).2 ((slotA s).2.succ - 1 - i) := by
@@ -299,10 +314,19 @@ private theorem loopMult_rev : ∀ (s : Fin 6) (q : Fin 3), loopMult (slotB s).1
     loopMult (slotA s).1 (slotA s).2 q := by
   decide
 
+private theorem vertexLabel_rev : ∀ (s : Fin 6) (i : Fin 5),
+    vertexLabel (slotB s).1 (slotB s).2 i =
+      Equiv.swap 0 1 (vertexLabel (slotA s).1 (slotA s).2 ((slotA s).2.succ - i)) := by
+  decide
+
+private theorem labelIdx_swap (a : Fin 3 → Fin 4) (u ρ : Fin 4) (c : Fin 5) :
+    labelIdx a u ρ (Equiv.swap 0 1 c) = labelIdx a ρ u c := by
+  fin_cases c <;> rfl
+
 private theorem loopVertex_rev (s : Fin 6) (a : Fin 3 → Fin 4) (u ρ : Fin 4) (i : Fin 5) :
     loopVertex (slotB s).1 (slotB s).2 a u ρ i =
       loopVertex (slotA s).1 (slotA s).2 a ρ u ((slotA s).2.succ - i) := by
-  fin_cases s <;> fin_cases i <;> rfl
+  rw [loopVertex_eq, loopVertex_eq, vertexLabel_rev, labelIdx_swap]
 
 /-- **Reversal of the closed loop** pairs the twelve terms, with `u` and `ρ` exchanged. -/
 theorem partReverse : PartReverse := by
