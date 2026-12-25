@@ -453,7 +453,8 @@ private theorem std_term (i : Fin 12) :
     simp only [loopInt, loopT, loopStd, triShear, denA_shear, Fin.reduceFinMk, Matrix.cons_val]
     generalize denA s₁ s₃ s₂ z.1 z.2 = A at *
     ring
-  · refine finish perm_flop hS (((std_three h₂ h₁ h₃).mul (16 / s₁)).add ((std_one h₂ h₁ h₃).mul (16 / (s₁ * s₁)))) fun z hz => ?_
+  · refine finish perm_flop hS (((std_three h₂ h₁ h₃).mul (16 / s₁)).add ((std_one h₂ h₁ h₃).mul
+      (16 / (s₁ * s₁)))) fun z hz => ?_
     have hA := a₃ z hz
     have hB := b₄ z hz
     simp only [loopInt, loopU, loopStd, triShear, Prod.fst_swap, Prod.snd_swap, denA_flop,
