@@ -159,7 +159,8 @@ noncomputable def triCo_xym_0 (b p q : ℝ) : ℝ := (1 / 3) * b ^ (6 : ℕ) * p
   (3 : ℕ) * q ^ (2 : ℕ) - (100 / 3) * b ^ (2 : ℕ) * p ^ (2 : ℕ) * q ^ (3 : ℕ) - 64 * b * p ^
   (3 : ℕ) * q ^ (3 : ℕ) - 16 * p ^ (4 : ℕ) * q ^ (3 : ℕ) - 16 * p ^ (3 : ℕ) * q ^ (4 : ℕ)
 
-private theorem alg_xym {b p q J00 J01 J02 J03 J10 J11 J12 J13 J20 J21 J22 J30 J31 J40 l1 l2 l3 T : ℝ}
+private theorem alg_xym {b p q J00 J01 J02 J03 J10 J11 J12 J13 J20 J21 J22 J30 J31 J40 l1 l2 l3 T :
+    ℝ}
     (t0 : T = (4) * J22 + (-2) * J21 + (-2) * J12 + J11)
     (r1 : (-p) * J40 + (b) * J31 + (p) * J30 + (-q) * J22 + (q) * J21 + (-(1 / 12)) = 0)
     (r2 : (-p) * J31 + (b) * J22 + (p) * J21 + (-q) * J13 + (q) * J12 + (-(1 / 24)) = 0)
@@ -365,7 +366,8 @@ noncomputable def triCo_zmxy_0 (b p q : ℝ) : ℝ := (23 / 6) * b ^ (6 : ℕ) *
   (3 : ℕ) * q ^ (2 : ℕ) + 32 * b ^ (2 : ℕ) * p ^ (2 : ℕ) * q ^ (3 : ℕ) - 24 * b * p ^ (4 : ℕ) * q ^
   (2 : ℕ) + 24 * b * p ^ (2 : ℕ) * q ^ (4 : ℕ)
 
-private theorem alg_zmxy {b p q J00 J01 J02 J03 J04 J10 J11 J12 J13 J20 J21 J22 J30 J31 l1 l2 l3 T : ℝ}
+private theorem alg_zmxy {b p q J00 J01 J02 J03 J04 J10 J11 J12 J13 J20 J21 J22 J30 J31 l1 l2 l3 T
+    : ℝ}
     (hp : 0 < p) (hq : 0 < q)
     (t0 : T = (-4) * J31 + (2) * J30 + (6) * J21 + (-3) * J20 + (4) * J13 + (-6) * J12 + J10 + (-2)
       * J03 + (3) * J02 + (-1) * J01)
@@ -557,7 +559,8 @@ theorem integral_tri_zmxy (h₁ : 0 < s₁) (h₂ : 0 < s₂) (h₃ : 0 < s₃) 
     1, -2, 3, -1] ![3, 3, 2, 2, 1, 1, 1, 0, 0, 0] ![1, 0, 1, 0, 3, 2, 0, 3, 2, 1]
   simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero,
     Matrix.cons_val_succ, add_zero] at h
-  have t0 : ∫ p in tri, (1 - p.1 - p.2) * ((1 - 2 * p.1) * (1 - 2 * p.2)) * (p.1 - p.2) / triD s₁ s₂ s₃ p.1 p.2 = _ :=
+  have t0 : ∫ p in tri, (1 - p.1 - p.2) * ((1 - 2 * p.1) * (1 - 2 * p.2)) * (p.1 - p.2) / triD s₁
+    s₂ s₃ p.1 p.2 = _ :=
     (setIntegral_congr_fun measurableSet_tri fun p _ => by ring).trans h
   refine alg_zmxy h₂ h₃ (J00 := triJ s₁ s₂ s₃ 0 0) (J01 := triJ s₁ s₂ s₃ 0 1) (J02 := triJ s₁ s₂ s₃
     0 2) (J03 := triJ s₁ s₂ s₃ 0 3) (J04 := triJ s₁ s₂ s₃ 0 4) (J10 := triJ s₁ s₂ s₃ 1 0) (J11 :=
@@ -647,7 +650,8 @@ noncomputable def triCo_xxyz_0 (b p q : ℝ) : ℝ := (1 / 24) * b ^ (7 : ℕ) +
   p ^ (3 : ℕ) * q ^ (3 : ℕ) - (124 / 3) * b * p ^ (2 : ℕ) * q ^ (4 : ℕ) + 12 * p ^ (4 : ℕ) * q ^
   (3 : ℕ) + (32 / 3) * p ^ (3 : ℕ) * q ^ (4 : ℕ) - 12 * p ^ (2 : ℕ) * q ^ (5 : ℕ)
 
-private theorem alg_xxyz {b p q J00 J01 J02 J03 J10 J11 J12 J13 J20 J21 J22 J30 J31 J40 l1 l2 l3 T : ℝ}
+private theorem alg_xxyz {b p q J00 J01 J02 J03 J10 J11 J12 J13 J20 J21 J22 J30 J31 J40 l1 l2 l3 T
+    : ℝ}
     (hp : 0 < p)
     (t0 : T = J40 + (2) * J31 + (-2) * J30 + J22 + (-3) * J21 + J20 + (-1) * J12 + J11)
     (r1 : (-p) * J40 + (b) * J31 + (p) * J30 + (-q) * J22 + (q) * J21 + (-(1 / 12)) = 0)
@@ -840,7 +844,8 @@ theorem integral_tri_xxyz (h₁ : 0 < s₁) (h₂ : 0 < s₂) (h₃ : 0 < s₃) 
     1] ![4, 3, 3, 2, 2, 2, 1, 1] ![0, 1, 0, 2, 1, 0, 2, 1]
   simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero,
     Matrix.cons_val_succ, add_zero] at h
-  have t0 : ∫ p in tri, (1 - p.1) * p.1 * (p.1 + p.2) * (1 - p.1 - p.2) / triD s₁ s₂ s₃ p.1 p.2 = _ :=
+  have t0 : ∫ p in tri, (1 - p.1) * p.1 * (p.1 + p.2) * (1 - p.1 - p.2) / triD s₁ s₂ s₃ p.1 p.2 = _
+    :=
     (setIntegral_congr_fun measurableSet_tri fun p _ => by ring).trans h
   refine alg_xxyz h₂ (J00 := triJ s₁ s₂ s₃ 0 0) (J01 := triJ s₁ s₂ s₃ 0 1) (J02 := triJ s₁ s₂ s₃ 0
     2) (J03 := triJ s₁ s₂ s₃ 0 3) (J10 := triJ s₁ s₂ s₃ 1 0) (J11 := triJ s₁ s₂ s₃ 1 1) (J12 :=

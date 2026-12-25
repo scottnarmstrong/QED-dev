@@ -107,7 +107,8 @@ noncomputable def triCo_sqC_0 (b p q : ℝ) : ℝ := (5 / 3) * b ^ (8 : ℕ) + (
   * p ^ (3 : ℕ) * q ^ (4 : ℕ) - 48 * p ^ (5 : ℕ) * q ^ (3 : ℕ) - 352 * p ^ (4 : ℕ) * q ^ (4 : ℕ) -
   48 * p ^ (3 : ℕ) * q ^ (5 : ℕ)
 
-private theorem alg_sqC {b p q J00 J01 J02 J03 J10 J11 J12 J13 J20 J21 J22 J30 J31 J40 K00 K01 K02 K10 K11 K12 K20 K21 l1 l2 l3 T : ℝ}
+private theorem alg_sqC {b p q J00 J01 J02 J03 J10 J11 J12 J13 J20 J21 J22 J30 J31 J40 K00 K01 K02
+    K10 K11 K12 K20 K21 l1 l2 l3 T : ℝ}
     (hp : 0 < p) (hq : 0 < q) (hs : 0 < b + p + q)
     (t0 : T = (2) * K21 + (-1) * K20 + (2) * K12 + (-3) * K11 + K10 + (-1) * K02 + K01)
     (r1 : (-2 * p) * K21 + (b) * K12 + (p) * K11 + (3) * J22 + (2) * J13 + (-2) * J12 = 0)
@@ -753,7 +754,8 @@ theorem integral_tri_sqC (h₁ : 0 < s₁) (h₂ : 0 < s₂) (h₃ : 0 < s₃) {
     1] ![2, 2, 1, 1, 1, 0, 0] ![1, 0, 2, 1, 0, 2, 1]
   simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero,
     Matrix.cons_val_succ, add_zero] at h
-  have t0 : ∫ p in tri, p.1 * p.2 * (1 - p.1 - p.2) * ((2 * p.1 - 1) * p.2 ^ 2 + p.1 * p.2 * (2 * p.1 - 3) + p.1 * (1 - p.1) + p.2) / triD s₁ s₂ s₃ p.1 p.2 ^ 2 = _ :=
+  have t0 : ∫ p in tri, p.1 * p.2 * (1 - p.1 - p.2) * ((2 * p.1 - 1) * p.2 ^ 2 + p.1 * p.2 * (2 *
+    p.1 - 3) + p.1 * (1 - p.1) + p.2) / triD s₁ s₂ s₃ p.1 p.2 ^ 2 = _ :=
     (setIntegral_congr_fun measurableSet_tri fun p _ => by ring).trans h
   refine alg_sqC h₂ h₃ (by rw [hb]; linarith) (J00 := triJ s₁ s₂ s₃ 0 0) (J01 := triJ s₁ s₂ s₃ 0 1)
     (J02 := triJ s₁ s₂ s₃ 0 2) (J03 := triJ s₁ s₂ s₃ 0 3) (J10 := triJ s₁ s₂ s₃ 1 0) (J11 := triJ
