@@ -3468,3 +3468,28 @@ reported on `he6` use the earlier pilot damping.
    does not need it.
 6. **Scope.** The electron block without heavy leptons: the mass-independent A₁⁽⁶⁾ of the one-particle-irreducible vertex. No
    draft anchor remains. Not claimed: that the densities used at d ≠ 4 are the dimensionally regularized diagrams.
+
+## D-72. Rulings of 2026-12-25: muon and tau terms at three loops, statement packet approved and frozen
+
+**Approval.** On 2026-12-25 the user of the `he6` session approved the statement packet including its numerical interval, its
+freezing on the branch `he6` only, and the start of the proofs. `main` receives no unproved statement: the packet reaches `main`
+only when its theorems are proved and the user approves the merge.
+
+1. **Goal.** A limit theorem and proved numerical bounds for the 50 sixth-order diagrams with a muon or tau loop, not a closed
+   form. The light-by-light term of one heavy lepton is stated as one function `L` of the mass ratio.
+2. **Definitions** (SEALED as definitions, one per file in `QED/Frozen/ThreeLoop/`): (Mu₁) `piHatTwo`, (Mu₂) `fFour`,
+   (Mu₃) `kappaFour`, (Mu₄) `a2SixVac`, (Mu₅) `a3Six`, (Mu₆) `IsOrderSevenPauliLimit`.
+3. **Theorem goals** (DRAFT_SORRY, quarantined provider stubs): (Mu₇) `a2SixVac_one`, (Mu₈)
+   `intervalIntegrable_a2SixVac_a3Six`, (HM₆) `exists_isOrderSevenPauliLimit_lepton`, (HMμτ)
+   `exists_isOrderSevenPauliLimit_muon_tau` with 1.181233 < C < 1.181235.
+4. **Interval.** It leaves about 7 percent of the muon light-by-light value for all errors together. It is narrow enough to
+   see the muon terms (−7.4 × 10⁻⁶), but not the tau terms (−6.6 × 10⁻⁸) or (Mu₅) (1.9 × 10⁻¹³). A sharper theorem may follow later.
+5. **Audit.** An independent agent reader, with the task to refute the packet, read it in two rounds. The first round found that
+   (HM₆) did not determine the vacuum-polarization function, because it stated only the sum with `L`. The repaired (HM₆) also
+   states the light-by-light family (Sd₁) for the same `L`; then (Mu₄) is determined on (0, 1), which was proved in Lean outside
+   the repository. The first round also removed two needless hypotheses of (Mu₈). Second round: approved. Also proved outside the
+   repository: with no heavy lepton the two parts of (HM₆) are (H₆) and (HD₆); (Mu₆) determines the number.
+6. **Numbers** (evidence, not proof). The definitions evaluated from the Lean text agree with Passera (2007), eqs. (15), (17) and (21).
+   The light-by-light values of eqs. (16) and (18) were not recomputed.
+7. **Open: source copy.** The PDF that arXiv now serves for `kaptari-lashkevich-solovtsova-2025` (v1) does not have the pinned
+   checksum. It may have been regenerated; this is not confirmed. The pin is unchanged. The comparison of (Mu₄) used the file served now.

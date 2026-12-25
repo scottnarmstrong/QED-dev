@@ -39,7 +39,7 @@ Milestones (see the [ledger](progress.json)):
 ## Reporting fields
 
 ```text
-DRAFT_ANCHORS: 0
+DRAFT_ANCHORS: 4 on the branch `he6` (D-72); 0 on `main`
 UNREGISTERED_SORRIES: 0 (scripts/check_frozen_anchors.py: FROZEN-ANCHOR GUARD OK)
 DRAFT_IMPORT_VIOLATIONS: 0 (same guard run)
 SEALED_THIS_TURN: 2 — (HE₆) isFormFactorPair_vertexSetE_pauli_limit and (H₆)

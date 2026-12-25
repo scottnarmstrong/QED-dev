@@ -70,7 +70,7 @@ become precise; changes to their scope must be recorded.
 | Higher loops toward five-loop QED | 0/5 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 6446. **Total lines of Lean code:** 1,805,997.
+**Tracked Lean source files:** 6460. **Total lines of Lean code:** 1,806,433.
 <!-- HQ:progress:end -->
 
 ### Three-loop effort meter
@@ -252,7 +252,7 @@ python3 scripts/frozen_abi.py --check        # elaborated ABI hashes of frozen e
 `lake build` should print no `sorry` warning. The frozen-anchor guard fails on any `sorry`
 not registered as a `DRAFT_SORRY` body, on any change to frozen bytes, on a sealed
 body other than `by exact <provider export>`, and on any import of a draft anchor or
-its provider outside the allowlist. No `DRAFT_SORRY` body is registered at present: every frozen theorem is sealed,
+its provider outside the allowlist. On the branch `he6` four `DRAFT_SORRY` bodies are registered (muon and tau terms at three loops, D-72), so `lake build` prints their four warnings there; every other frozen theorem is sealed,
 including the headlines of the sets (a) to (e) and of the three-loop total, the two-loop headline with heavy leptons (HM₂)
 (decision D-51), the two-loop headline theorem (decisions D-41, D-43, D-46) and its companion (HV₀),
 that every term of the order-$e^5$ vertex is a genuine integral (decision D-45).
