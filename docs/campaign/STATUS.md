@@ -7,7 +7,7 @@
 
 - **One loop: complete.** The headline (H) proves F₂ → α/2π and g → 2(1 + α/2π) from the general Wick model with its own LSZ amplitude (D-21). The one-loop numerical pilot (Phase 3) is complete (D-34, D-35).
 - **Two loops: complete** in its stated scope (D-44): the headline (HV₃), 16π⁴F₂/e⁴ → A₁⁽⁴⁾ = 197/144 + π²/12 − (π²/2) ln 2 + (3/4)ζ(3) (D-46 to D-48), and with heavy leptons (HM₂) (D-51).
-- **Three loops: complete** in its stated scope (mass-independent, electron block): the total (H₆), 64π⁶F₂/e⁶ → A₁⁽⁶⁾ of Laporta and Remiddi, and the five sets (a) to (e) are proved and sealed (D-61, D-65, D-69, D-71). No draft anchor remains.
+- **Three loops: complete** in its stated scope (mass-independent, electron block): the total (H₆), 64π⁶F₂/e⁶ → A₁⁽⁶⁾ of Laporta and Remiddi, and the five sets (a) to (e) are proved and sealed (D-61, D-65, D-69, D-71). With heavy leptons: the limit theorem (HM₆) is sealed (D-73); the size of its light-by-light term is open.
   - **Set (d).** (Sd₃), (MD₁), (MD₂), (HD₀) are sealed (D-61). The masters are proved, including I₂, I₃, I₅, I₁₂ (`hasTruncLaurent_setDMasterI2/I3/I5/I12`), and so is the master identification D8 (`d8MasterSum_eq_physicalCombination`). Of the model link, proved: the fixed-regulator link (`fixedLink_setD`), the photon limit (`tendsto_sdPauliFlavour`), the dimension-4 merged integral at unit mass (`ainf_one_eq_merged`, route β, D-66) and the limit of the regulated reduction (`tendsto_sdTargetSum_nonreal`). Also proved: heavy-loop decay (`regLimitPV_sdPauliValue`), domination (`sdMerged_dominated`) and identification (`ainf_eq_a1SixSetD`) of the merged integral (D9), and the headline with the frozen statement (`QED.ChainProof.SetDHeadline.isFormFactorPair_vertexSetD_pauli_limit`, standard axioms). (HD₆) is **sealed** (2026-12-24, D-69), after an [independent audit](HD6-AUDIT.md) of the proof and an independent seal audit. The full `lake build`, the guard and `frozen_abi.py --check` pass. Not run: the Comparator, external checkers.
   - **Set (e).** The five companions are sealed (D-65), and the headline (HE₆) is **sealed** (D-71) after an [independent audit](HE6-AUDIT.md). All masters are proved, `I₁` last (`i1PInt_zero`). The model link goes by route K (D-67, D-68, D-70); dimensional regularization is only a tool: Lean compares the regulated four-dimensional model with explicit densities in d dimensions and proves that both have the same limit at d = 4 (`tendsto_cross`, `letterAlg`). It is not claimed that for d ≠ 4 these densities are the dimensionally regularized diagrams, and the theorem does not need it. Packets and their history: [HE6-STATUS.md](HE6-STATUS.md).
   - **Total.** (H₆) is **sealed** (D-71): `QED/TotalProof/Assembly.lean` combines the five sets (`isFormFactorPair_vertexOrderSeven_pauli_limit_of_sets`).
@@ -33,17 +33,18 @@ Milestones (see the [ledger](progress.json)):
 | L2.COEFFICIENT | done: the five unit links proved and summed to A₁⁽⁴⁾ exactly; the enclosure −0.3285 < A₁⁽⁴⁾ < −0.3284 ((U₂), D-39) |
 | L2.ASSEMBLY | done: the headline (HV₃) proved, sealed and audited (D-46); the two-loop Comparator challenge passes con-ron, NanoDa and Lean's kernel (D-47); fresh-checkout rebuild clean, ABI 144/144, 51 axiom reports all standard (D-48) |
 | L3.LEPTONS, L3.MODEL, L3.SETA, L3.SETB, L3.SETC, L3.SETD, L3.SETE, L3.ASSEMBLY | done, on the evidence in the [ledger](progress.json) |
-| MASS3.STATEMENT, MASS3.VACUUM, MASS3.LIGHT, MASS3.TOTAL | MASS3.STATEMENT in progress, the others planned: muon and tau terms at three loops, 50 diagrams (added 2026-12-25); statement approved, theorem goals frozen on the branch `he6` only |
+| MASS3.STATEMENT, MASS3.VACUUM | done (D-73): muon and tau terms at three loops, 50 diagrams. Sealed: the limit theorem (HM₆) for any number of heavy leptons, (Mu₇), (Mu₈); proved: numerical bounds of all vacuum-polarization terms at the muon and tau mass ratios. [Independent audit](MASS3-AUDIT.md) |
+| MASS3.LIGHT, MASS3.TOTAL | in progress on the branch `he6`; planned. Open: the size of the light-by-light term, needed for the numerical total (HMμτ), whose statement is a draft on `he6` only |
 | HIGH.QUAD (before D-71: L3.QUAD) | planned; moved to the track for four and five loops, not needed for the exact three-loop value |
 
 ## Reporting fields
 
 ```text
-DRAFT_ANCHORS: 0
+DRAFT_ANCHORS: 1 on the branch `he6`, (HMμτ) (D-72); 0 on `main`
 UNREGISTERED_SORRIES: 0 (scripts/check_frozen_anchors.py: FROZEN-ANCHOR GUARD OK)
 DRAFT_IMPORT_VIOLATIONS: 0 (same guard run)
-SEALED_THIS_TURN: 2 — (HE₆) isFormFactorPair_vertexSetE_pauli_limit and (H₆)
-               isFormFactorPair_vertexOrderSeven_pauli_limit (D-71); see HE6-AUDIT.md
+SEALED_THIS_TURN: 3 — (HM₆) exists_isOrderSevenPauliLimit_lepton, (Mu₇) a2SixVac_one and
+               (Mu₈) intervalIntegrable_a2SixVac_a3Six (D-73); see MASS3-AUDIT.md
 ```
 
 | Field | Value |

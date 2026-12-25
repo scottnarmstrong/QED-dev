@@ -25,8 +25,10 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   smaller contributions from muon and tau loops.
 - **Three loops: done.** Lean proves the exact three-loop coefficient of the electron,
   $A_1^{(6)}=1.181\,241\,456\ldots$, in the closed form of Laporta and Remiddi (1996). This is the part
-  that does not depend on lepton masses; the smaller muon and tau contributions at this order are not
-  included. <!-- HQ:tlstatus:start -->
+  that does not depend on lepton masses. For the smaller muon and tau contributions at this order Lean
+  proves the limit theorem, for any number of heavier particles, and numerical bounds for the
+  vacuum-polarization part. The size of their light-by-light part, and so the total with muon and tau,
+  is not proved yet. <!-- HQ:tlstatus:start -->
   The target is the exact result of Laporta and Remiddi (1996), which sums 72 Feynman diagrams in
   five groups. Five groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
   the chain of two one-loop bubbles (1 diagram), the vacuum-polarization insertion in the two-loop
@@ -66,11 +68,11 @@ become precise; changes to their scope must be recorded.
 | Numerical certification pilot | 4/4 | `██████████` 100% | Complete |
 | Complete two-loop calculation | 4/4 | `██████████` 100% | Complete |
 | Complete three-loop calculation | 8/8 | `██████████` 100% | Complete |
-| Muon and tau terms at three loops | 0/4 | `░░░░░░░░░░` 0% | In progress |
+| Muon and tau terms at three loops | 2/4 | `█████░░░░░` 50% | In progress |
 | Higher loops toward five-loop QED | 0/5 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 6446. **Total lines of Lean code:** 1,805,997.
+**Tracked Lean source files:** 6490. **Total lines of Lean code:** 1,815,327.
 <!-- HQ:progress:end -->
 
 ### Three-loop effort meter
@@ -191,8 +193,9 @@ documented with its evidence in
 ## Next steps
 
 - **Muon and tau terms at three loops.** The 50 diagrams with a muon or tau loop, which are not part
-  of the mass-independent coefficient. They change it by about $-7.4\times10^{-6}$. The goal is a limit
-  theorem with proved numerical bounds.
+  of the mass-independent coefficient. They change it by about $-7.4\times10^{-6}$. The limit theorem,
+  for any number of heavier leptons, and bounds for the vacuum-polarization part are proved (D-73).
+  Still open is a proved bound for the light-by-light part, and with it the numerical total.
 - **Four and five loops.** These are the later phases of the
   [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases), together with a
   comparison with the measured value of $a_e$.
@@ -252,7 +255,7 @@ python3 scripts/frozen_abi.py --check        # elaborated ABI hashes of frozen e
 `lake build` should print no `sorry` warning. The frozen-anchor guard fails on any `sorry`
 not registered as a `DRAFT_SORRY` body, on any change to frozen bytes, on a sealed
 body other than `by exact <provider export>`, and on any import of a draft anchor or
-its provider outside the allowlist. No `DRAFT_SORRY` body is registered at present: every frozen theorem is sealed,
+its provider outside the allowlist. On the branch `he6` one `DRAFT_SORRY` body is registered (the numerical total with muon and tau, (HMμτ), D-72), so `lake build` prints its warning there; on `main` there is none. Every other frozen theorem is sealed,
 including the headlines of the sets (a) to (e) and of the three-loop total, the two-loop headline with heavy leptons (HM₂)
 (decision D-51), the two-loop headline theorem (decisions D-41, D-43, D-46) and its companion (HV₀),
 that every term of the order-$e^5$ vertex is a genuine integral (decision D-45).

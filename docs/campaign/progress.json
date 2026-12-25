@@ -813,6 +813,14 @@
     {
       "date": "2026-12-25",
       "change": "MASS3.STATEMENT is in progress: the statement packet for the muon and tau terms at three loops was audited in two rounds and approved by the user of the he6 session, who also released the proofs. The unproved theorem goals are frozen on the branch he6 only (D-72 there); main keeps no unproved statement. Nothing is proved yet."
+    },
+    {
+      "date": "2026-12-25",
+      "change": "MASS3.VACUUM and MASS3.LIGHT are in progress, on the branch he6 only. Proved there with muon and tau, for any number of heavy leptons: the limits of the sets (a), (d) and (e), the step from the five sets to the total, and the integrability and value-at-one theorems (Mu7), (Mu8), whose anchors stay drafts until the user approves sealing. Open: the sets (b) and (c), and the numerical bounds, above all for light-by-light scattering. No milestone is done."
+    },
+    {
+      "date": "2026-12-25",
+      "change": "On the branch he6 the model link now holds for any number of heavy leptons. The limits of all five sets (a) to (e) with heavy leptons are proved, and with them the general limit theorem (HM6); so are the numerical bounds of all vacuum-polarization terms at the muon and tau ratios. The anchors stay drafts until an independent audit and the user's approval, so no milestone is marked done yet. Open for (HMmutau): the two light-by-light bounds."
     }
   ],
   "tracks": [
@@ -993,9 +1001,9 @@
       "title": "Muon and tau terms at three loops",
       "kind": "formal",
       "items": [
-        {"id": "MASS3.STATEMENT", "title": "Statement with muon and tau approved and frozen; electron-only parts of the model link extended", "status": "in_progress", "evidence": []},
-        {"id": "MASS3.VACUUM", "title": "Muon or tau loop inside a photon line: 36 diagrams, and the 2 diagrams with both", "status": "planned", "evidence": []},
-        {"id": "MASS3.LIGHT", "title": "Light-by-light scattering with a muon or tau loop: 12 diagrams, with a proved error bound", "status": "planned", "evidence": []},
+        {"id": "MASS3.STATEMENT", "title": "Statement with muon and tau approved and frozen; electron-only parts of the model link extended", "status": "done", "evidence": ["QED/Frozen/ThreeLoop/ExistsOrderSevenPauliLimitLepton.lean", "QED/Provider/ThreeLoop/ExistsOrderSevenPauliLimitLepton.lean", "QED/TotalProof/LeptonAssembly.lean", "docs/campaign/MASS3-AUDIT.md", "docs/campaign/DECISIONS.md"], "validation": "docs/campaign/MASS3-AUDIT.md"},
+        {"id": "MASS3.VACUUM", "title": "Muon or tau loop inside a photon line: 36 diagrams, and the 2 diagrams with both", "status": "done", "evidence": ["QED/Frozen/ThreeLoop/A2SixVac.lean", "QED/Frozen/ThreeLoop/A3Six.lean", "QED/Frozen/ThreeLoop/A2SixVacOne.lean", "QED/TotalProof/LeptonTotal.lean", "QED/TotalProof/LeptonNum.lean", "docs/campaign/MASS3-AUDIT.md"], "validation": "docs/campaign/MASS3-AUDIT.md"},
+        {"id": "MASS3.LIGHT", "title": "Light-by-light scattering with a muon or tau loop: 12 diagrams, with a proved error bound", "status": "in_progress", "evidence": []},
         {"id": "MASS3.TOTAL", "title": "Three-loop coefficient with muon and tau: limit theorem and proved numerical bounds", "status": "planned", "evidence": []}
       ]
     },

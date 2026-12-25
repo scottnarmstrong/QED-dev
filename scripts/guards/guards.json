@@ -6,18 +6,6 @@
   "allow": {
     "*": [
       "docstring_brace"
-    ],
-    "QED/Frozen/ThreeLoop/VertexOrderSevenPauliLimit.lean": [
-      "docstring_brace",
-      "sorry"
-    ],
-    "QED/Frozen/ThreeLoop/VertexSetDPauliLimit.lean": [
-      "docstring_brace",
-      "sorry"
-    ],
-    "QED/Frozen/ThreeLoop/VertexSetEPauliLimit.lean": [
-      "docstring_brace",
-      "sorry"
     ]
   },
   "extra_tokens": {},
