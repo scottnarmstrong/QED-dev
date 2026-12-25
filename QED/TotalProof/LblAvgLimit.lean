@@ -56,7 +56,8 @@ theorem tendsto_reg {s : ℝ} (hs : 0 < s) :
     simp only [one_div]
     exact tendsto_inv_atTop_zero.comp
       (tendsto_atTop_add_const_left _ s (tendsto_pow_atTop two_ne_zero))
-  have h := ((h1.comp (tendsto_fst (g := (atTop : Filter ℝ)))).sub (h2.comp tendsto_snd)).const_mul s
+  have h := ((h1.comp (tendsto_fst (g := (atTop : Filter ℝ)))).sub
+    (h2.comp tendsto_snd)).const_mul s
   simpa [reg, Function.comp_def, hs.ne'] using h
 
 theorem measurable_reg (μ Λ : ℝ) : Measurable (reg μ Λ) := by unfold reg; fun_prop

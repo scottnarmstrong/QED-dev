@@ -79,7 +79,8 @@ theorem lintegral_halfPlane {f : ℝ × ℝ → ℝ≥0∞} (hf : Measurable f) 
         (Real.sin_nonpos_of_nonpos_of_neg_pi_le (not_lt.1 h0) hθ.1.le)
       rw [indicator_of_notMem (fun h : θ ∈ Ioo 0 Real.pi => h0 h.1),
         indicator_of_notMem (by simpa [polarCoord_symm_apply] using hs), smul_zero]
-  have h3 : Ioo 0 Real.pi ⊆ Ioo (-Real.pi) Real.pi := Ioo_subset_Ioo_left (by linarith [Real.pi_pos])
+  have h3 : Ioo 0 Real.pi ⊆ Ioo (-Real.pi) Real.pi :=
+    Ioo_subset_Ioo_left (by linarith [Real.pi_pos])
   rw [setLIntegral_congr_fun measurableSet_Ioo h2, lintegral_indicator measurableSet_Ioo,
     Measure.restrict_restrict measurableSet_Ioo, inter_eq_left.2 h3, lintegral_angle]
   refine setLIntegral_congr_fun measurableSet_Ioo fun x hx => ?_

@@ -133,7 +133,8 @@ private theorem lintegral_gram {x z : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) (hz : z
       ring
   rw [lintegral_indicator hS, Measure.restrict_restrict hS, ← him,
     lintegral_image_eq_lintegral_abs_deriv_mul measurableSet_Ioo (f' := fun _ => d)
-      (fun c _ => by simpa using (((hasDerivAt_id c).const_mul d).const_add (x * z)).hasDerivWithinAt)
+      (fun c _ => by
+        simpa using (((hasDerivAt_id c).const_mul d).const_add (x * z)).hasDerivWithinAt)
       (fun c _ c' _ h => by simpa [hd0.ne'] using h)]
   simp only [abs_of_pos hd0]
 
