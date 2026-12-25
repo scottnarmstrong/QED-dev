@@ -62,7 +62,7 @@ private theorem continuous_loopNum₄ (H : Fin 5 → Matrix (Fin 4) (Fin 4) ℂ)
 
 end Loop
 
-theorem sqE_nonneg (k : Fin 4 → ℝ) : 0 ≤ sqE k := Finset.sum_nonneg fun _ _ => sq_nonneg _
+private theorem sqE_nonneg (k : Fin 4 → ℝ) : 0 ≤ sqE k := Finset.sum_nonneg fun _ _ => sq_nonneg _
 
 theorem one_le_loopDen (k₁ k₃ : Fin 4 → ℝ) {p : ℝ × ℝ} (hp : p ∈ feynTri) :
     1 ≤ loopDen k₁ k₃ p.1 p.2 := one_le_denA (sqE_nonneg _) (sqE_nonneg _) (sqE_nonneg _) hp
