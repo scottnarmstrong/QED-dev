@@ -82,3 +82,9 @@ All programs of this part were written from the Lean definitions, without the nu
 - Note: the step from the momentum integrals to the closed or parametric forms of the masters is a recorded convention, not a theorem.
 - Not checked in this part: the integral of the common density (kernel only), the reduction to masters except through the final value, the continuation of
   I₃, I₆, I₇ to ε = 0, the regulators and the order of the limits, any gauge other than Feynman gauge.
+
+## Addendum of 2026-12-25: end of the replay by the Lean kernel
+
+The replay that was open at the verdict has ended. Of the 5865 modules, 5862 passed in the normal mode, `QED/ChainProof/SetDDomRun.lean` among them. The other three
+(`SetCMainBKKCov`, `SetDCovWordValue`, `SetDWardParamWordLimit` in `QED/ChainProof/`) need more than 40 GB of memory in the normal mode; they passed with
+their imports loaded at the exported level, where a planted false proof was rejected. No module was rejected. The verdict is unchanged.
