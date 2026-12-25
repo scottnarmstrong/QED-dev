@@ -4,6 +4,11 @@
 [Two-loop derivation](TWO-LOOP-DERIVATION.md) · [Two-loop units](TWO-LOOP-UNITS.md) ·
 [Sources](SOURCES.md) · [Decisions](campaign/DECISIONS.md)
 
+**Outcome (2026-12-25).** The three-loop part of this plan is finished, and went further than planned: all five
+sets of three-loop diagrams, their total and the muon and tau terms are proved
+([STATUS.md](campaign/STATUS.md)). The four-loop and five-loop chains mentioned below are not proved. The text
+below is the plan as it stood in November 2026; four loops will get a plan of its own.
+
 **Status (2026-11-18): planning document; design rulings in D-49** (Stage 0, then set (b); the
 D-37 order with one regulator threshold; exact where feasible; minimal successor packets).
 No declaration has been approved or frozen yet.
@@ -24,11 +29,11 @@ $A^{(2n)}$ for a coefficient of $r^n$ in $a_e$.
 - **Recommended first higher-loop family: the vacuum-polarization chains.** These are the
   one-loop vertex with its photon line dressed by $n\ge2$ one-loop lepton bubbles in a chain.
   At sixth order this is AKN's set (b), one diagram (AKN Fig. 3, p. 9). Its value is
-  $(8/3)\zeta(3)-(4/135)\pi^2-943/324=0.002\,558\,524\,936\ldots$; that closed form was found
+  $(8/3)\zeta(3)-(4/135)\pi^2-943/324=0.002558524936\ldots$; that closed form was found
   by integer-relation detection on a 50-digit evaluation and still needs a pinned source. The same proof also gives:
-  - the eighth-order I(a) diagram, $0.000\,876\,865\ldots$ (AHKN Table 1, p. 6; analytic,
+  - the eighth-order I(a) diagram, $0.000876865\ldots$ (AHKN Table 1, p. 6; analytic,
     ref. [49]);
-  - the tau-muon chain $A_3^{(6)}=1.909\,45(62)\times10^{-13}$ (Pas (21));
+  - the tau-muon chain $A_3^{(6)}=1.90945(62)\times10^{-13}$ (Pas (21));
   - the $e\mu$ and $e\tau$ chains inside $A_2^{(6)}(\text{vac})$.
 
   It is the only bounded three-loop family that is both correctly renormalized by the
@@ -91,7 +96,7 @@ AHKN Fig. 3, p. 3 shows the same five representatives):
 | (c) | one second-order VP inserted in the two-loop vertex without fermion loops | 12 | one-loop VP, vertex and self-energy; **two-loop** vertex and self-energy subgraphs containing the bubble | analytic (Barbieri–Remiddi 1974, **to pin**) | no |
 | (d) | light-by-light (LbyL): an electron loop with four photons, the external one among them | 6 | none after summing the six (each is log divergent alone); with the model's regulator fermions each is finite | analytic (Laporta–Remiddi 1991, **to pin**); about $0.371$ (**recalled**) | no |
 | (e) | no fermion loop | 50 | nested and overlapping vertex and self-energy subgraphs up to two loops; infrared | analytic (Laporta–Remiddi 1996, completing earlier work, **to pin**) | no |
-| total | $A_1^{(6)}$ | 72 | | $=1.181\,241\,456\,587\ldots$, closed form with $\zeta(5)$, $\pi^2\zeta(3)$, $\pi^4$, $\mathrm{Li}_4(\tfrac12)$, $\ln^42$ | yes: Pas (14), p. 2; AHKN (2.8), p. 5; AKN Table 1, p. 4 |
+| total | $A_1^{(6)}$ | 72 | | $=1.181241456587\ldots$, closed form with $\zeta(5)$, $\pi^2\zeta(3)$, $\pi^4$, $\mathrm{Li}_4(\tfrac12)$, $\ln^42$ | yes: Pas (14), p. 2; AHKN (2.8), p. 5; AKN Table 1, p. 4 |
 
 Corrections to the brief, and source notes:
 
@@ -115,7 +120,7 @@ $r^3=1.25\times10^{-8}$, $r^4=2.91\times10^{-11}$.
 
 | Term | Coefficient | Contribution to $a_e$ | / exp. uncertainty |
 | --- | --- | --- | --- |
-| set (b) | $0.002\,558\,5$ | $3.2\times10^{-11}$ | ≈ 250 |
+| set (b) | $0.0025585$ | $3.2\times10^{-11}$ | ≈ 250 |
 | $A_2^{(4)}(m_e/m_\mu)$ | $5.197\times10^{-7}$ | $2.8\times10^{-12}$ | ≈ 22 |
 | $A_2^{(6)}(m_e/m_\mu)$ | $-7.37\times10^{-6}$ (Pas (19)) | $-9.2\times10^{-14}$ | ≈ 0.7 |
 | eighth-order I(a) | $8.77\times10^{-4}$ | $2.6\times10^{-14}$ | ≈ 0.2 |
@@ -164,18 +169,18 @@ integral; "evaluation" means the value of that integral.
 - **Published value and form:**
   - set (b): analytic, to pin. Numerics (section 9) give
     $(8/3)\zeta(3)-(4/135)\pi^2-943/324$ to 51 digits.
-  - eighth-order I(a): $0.000\,876\,865\ldots$, analytic (source: AHKN Table 1, p. 6, ref.
+  - eighth-order I(a): $0.000876865\ldots$, analytic (source: AHKN Table 1, p. 6, ref.
     [49] Caffo–Turrini–Remiddi, Nucl. Phys. B 141 (1978) 302). Numerics give
     $151849/40824+(32/63)\zeta(3)-(2/45)\pi^4$ to 59 digits.
-  - tenth-order I(a): $0.000\,470\,94(6)$, numerical (source: AHKN Table 2, p. 7). Numerics
-    here give $0.000\,470\,905\,716\ldots$, $0.6\sigma$ from AHKN's value.
-  - $A_3^{(6)}=1.909\,45(62)\times10^{-13}$ (source: Pas (21), p. 3; numerics reproduce
-    $1.909\,446\times10^{-13}$).
+  - tenth-order I(a): $0.00047094(6)$, numerical (source: AHKN Table 2, p. 7). Numerics
+    here give $0.000470905716\ldots$, $0.6\sigma$ from AHKN's value.
+  - $A_3^{(6)}=1.90945(62)\times10^{-13}$ (source: Pas (21), p. 3; numerics reproduce
+    $1.909446\times10^{-13}$).
 - **Representation** (Lautrup–Peterman–de Rafael type, to pin; reproduced here from the
-  pinned one-loop formulas): writing $\hat\Pi_M(s)=2\int_0^1t(1-t)\ln(1+t(1-t)s/M^2)\,dt$
+  pinned one-loop formulas): writing $\hat\Pi_M(s)=2\int_0^1t(1-t)\ln(1+t(1-t)s/M^2)\thinspace dt$
   (Srednicki (62.25) normalized by $r$, Euclidean $s=k^2/m_e^2$),
   $$A_{\text{chain}}(f_1,\dots,f_n)=\binom{n}{n_e,n_\mu,n_\tau}\int_0^1(1-x)
-  \prod_{i=1}^n\hat\Pi_{M_{f_i}}\!\Big(\frac{x^2}{1-x}\Big)\,dx .$$
+  \prod_{i=1}^n\hat\Pi_{M_{f_i}}\negthinspace \Big(\frac{x^2}{1-x}\Big)\thinspace dx .$$
   The case $n=1$ is the proved VP unit (`integral_vpUnit`, $119/36-\pi^2/3$).
 - **What carries over:**
   - the nested-form proofs of the VP class (O2-8 for VP), the spectral form of the model's
@@ -205,9 +210,9 @@ integral; "evaluation" means the value of that integral.
 - **Published value and form:** an exact closed form in $\mathrm{Li}_2$, Pas (10), p. 2
   (source), valid for all mass ratios with real parts taken for $x>1$; originally Elend 1966
   (to pin). Values:
-  - $5.197\,386\,70(28)\times10^{-7}$ and $1.837\,62(60)\times10^{-9}$ (Pas (11)–(12));
-  - $5.197\,386\,67(26)\times10^{-7}$ and $1.837\,98(34)\times10^{-9}$ (AHKN (2.6)–(2.7));
-  - $0.519\,738\,676(24)\times10^{-6}$ and $0.183\,790(25)\times10^{-8}$ (AKN Table 1).
+  - $5.19738670(28)\times10^{-7}$ and $1.83762(60)\times10^{-9}$ (Pas (11)–(12));
+  - $5.19738667(26)\times10^{-7}$ and $1.83798(34)\times10^{-9}$ (AHKN (2.6)–(2.7));
+  - $0.519738676(24)\times10^{-6}$ and $0.183790(25)\times10^{-8}$ (AKN Table 1).
 
   The three differ only through the CODATA mass ratios they use. Numerics reproduce all
   six values from the spectral integral and from Pas (10), which agree to 15 digits (section
@@ -231,7 +236,7 @@ integral; "evaluation" means the value of that integral.
 
 - **Gauge invariance:** yes.
 - **Published value and form:** analytic, Pas (14) (source; Laporta–Remiddi 1996, to pin).
-  The numerical value $1.181\,259(40)$ is Kinoshita 1995 (recalled).
+  The numerical value $1.181259(40)$ is Kinoshita 1995 (recalled).
 - **Requirements:** all five sets, so graded counterterms; a three-loop enumeration (72
   diagrams plus counterterm graphs, beyond kernel `decide`); three-loop parametric forms
   (the energy integral in odd loop number has half-integer powers again; section 4);
@@ -258,7 +263,7 @@ integral; "evaluation" means the value of that integral.
     renormalization needs $\delta_1^{(4)},\delta_2^{(4)},\delta_m^{(4)}$ for the two-loop
     subgraphs containing the bubble.
   - This is the natural second family (Stage 3).
-- **The mass-dependent LbyL $A_2^{(6)}(m_e/m_\mu,\text{lbl})=1.439\,445\,989(77)\times10^{-5}$**
+- **The mass-dependent LbyL $A_2^{(6)}(m_e/m_\mu,\text{lbl})=1.439445989(77)\times10^{-5}$**
   (Pas (16), source). Same difficulty as set (d), with a heavy loop that converges faster.
   Later.
 
@@ -318,7 +323,7 @@ Reuse route A unchanged:
 Changing the regularization (dimensional regularization, declined in D-36.1) would break
 the chain to the frozen model, and nothing at three loops forces it. For the chain family
 the reuse is direct. The value is the outer one-loop vertex of the photon function
-$D\,[\Pi k^2D]^2$, obtained by nesting rather than by a three-loop parametric
+$D\thinspace [\Pi k^2D]^2$, obtained by nesting rather than by a three-loop parametric
 representation. So the missing three-loop parametric formulas are not on the critical path
 of Stages 0–1.
 
@@ -514,7 +519,7 @@ after author approval, and none may be added as a hypothesis of a source-facing 
 | O3-3 | Family predicate `F` and family vertex $V^{\mu}_{(b)}$ | definition (meaning-carrying) | AKN Fig. 3 (b) | moderate (audit of meaning) | Q3 | `VertexOrderFive` |
 | O3-4 | The predicate equals the relabelling orbit of 4 representatives (bubble-bubble, bubble-$\delta_3$, $\delta_3$-bubble, $\delta_3$-$\delta_3$, with the `photonCt` slot pairings); trivial stabilizer, so coefficient one per class, by an orbit argument and not by kernel enumeration | theorem | Srednicki ch. 58 | moderate | O3-2, O3-3 | `RelabelInvariance`, `RelabelCounterterm*` |
 | O3-5 | Integrability (T₉′) at $\varepsilon>0$ for every family contraction, at three loops; each bubble flavour-summed under the two PV conditions | theorem | — | moderate | O3-4 | `ClassIntegrableVP`, (HV₀) |
-| O3-6 | Nested equals joint, with two inner one-loop functions: the family value at fixed $\varepsilon$ is the outer one-loop integral of $D\,(\Pi_{\rm loop}k^2D)^2$ and its $\delta_3$ partners; then $\varepsilon\to0^+$ | theorem | — | **high** (Fubini at three loops; the two-loop analogue needed sharper bounds) | O3-5 | `NestedVP*`, `VPUnitNested*` |
+| O3-6 | Nested equals joint, with two inner one-loop functions: the family value at fixed $\varepsilon$ is the outer one-loop integral of $D\thinspace (\Pi_{\rm loop}k^2D)^2$ and its $\delta_3$ partners; then $\varepsilon\to0^+$ | theorem | — | **high** (Fubini at three loops; the two-loop analogue needed sharper bounds) | O3-5 | `NestedVP*`, `VPUnitNested*` |
 | O3-7 | Counterterm combination: the four types sum to $\Pi_R^2$ inserted, with $\delta_3=e^2d_3$ from (Z₈); order separation at order 7 | theorem | (62.10); D-37.3 | low | O3-6 | `VPUnitNestedD3`, O2-27 |
 | O3-8 | Covariance, no $q^\mu$ term (the family is mirror-closed), $\exists!$ form-factor pair of $V^\mu_{(b)}$; projector | theorem | packet 2 | moderate | O3-6 | `LimitCovarianceVP`, `LimitMirrorVP`, `FormFactorClause` |
 | O3-9 | $q^2\to0^+$ at fixed regulators, uniform over on-shell pairs; the regulated coefficient $F_{2,(b)}(0;m_\gamma,\Lambda,M_f)$ | $\exists!$ theorem, then definition | — | moderate | O3-8 | `PauliZeroLimitVP` |
@@ -522,7 +527,7 @@ after author approval, and none may be added as a hypothesis of a source-facing 
 | O3-11 | $(m_\gamma,\Lambda)\to(0,\infty)$ at fixed $M_f$; partial fractions in $s$ as in TWO-LOOP-DERIVATION 11.6 item 4 | theorem | — | moderate | O3-10 | `tendsto_vpUnitReg` |
 | O3-12 | Decoupling of the regulator fermions in products. Write the flavour-summed bubble as $\Pi_{R,e}+\Delta_M$, where $\Delta_M=c_1\Pi_{R,1}+c_2\Pi_{R,2}$ is a divided difference. The cross terms $2\Pi_{R,e}\Delta_M$ and $\Delta_M^2$ tend to $0$ as $\min M_f\to\infty$, with no constraint on $M_2/M_1$. | theorem | — | moderate (log growth of $\Pi_{R,e}$ against the decay of $\Delta_M$ for $s\lesssim M^2$; the region $s\gtrsim M^2$ has weight $O(M^{-2}\ln^2M)$) | O3-11 | `abs_vpLimSum_sub_le` |
 | O3-13 | Exact value $\int_0^1(1-x)\hat\Pi(x^2/(1-x))^2dx=A_{(b)}$, with integrability | theorem | numerics; source to pin | moderate (weight 3; Landau variable; $\mathrm{Li}_2$, $\mathrm{Li}_3$ of rational arguments; endpoint cancellations) | O2-24 | `integral_vpUnit`, `QED/Polylog/` |
-| O3-14 | Enclosure $A_{(b)}\in[0.002\,558\,52,\,0.002\,558\,53]$ | theorem | — | low | O3-1 | `a1Four_bounds` |
+| O3-14 | Enclosure $A_{(b)}\in[0.00255852,\thinspace 0.00255853]$ | theorem | — | low | O3-1 | `a1Four_bounds` |
 | O3-15 | Assembly: (HC₃) in the Q1 order from O3-9, O3-11, O3-12, O3-13 | theorem by combination | — | low | all | `pauliLimit_of_unitLimits` |
 | O3-16 | Embedding: at order ≤ 5 the extended scope and any new anchors reproduce T1 | theorem | (T₁₄) | low | O3-2 | `OneLoopEmbedding` |
 
@@ -574,7 +579,7 @@ To pin, by priority:
    - if the quadrature track is pursued, S. Volkov, arXiv:1507.06435 (three-loop
      subtraction without residual renormalization).
 7. Phase 6 inputs: the CODATA 2022 mass ratios (AKN uses
-   $m_e/m_\mu=0.483\,633\,170(11)\times10^{-2}$ and $m_e/m_\tau=0.287\,585(19)\times10^{-3}$,
+   $m_e/m_\mu=0.483633170(11)\times10^{-2}$ and $m_e/m_\tau=0.287585(19)\times10^{-3}$,
    Table 1).
 
 ### 8.2 Risks
@@ -634,16 +639,16 @@ evidence, not proof.
 
 | Quantity | Computed | Reference | Status |
 | --- | --- | --- | --- |
-| one electron bubble, $\int(1-x)\hat\Pi$ | $0.015\,687\,421\,859\,102\,682\,610\,725\ldots$ | $119/36-\pi^2/3$ (BMR-II (1.10); `integral_vpUnit`) | agrees to 30 digits |
-| $A_2^{(4)}$, $m_e/m_\mu=4.836\,331\,67\times10^{-3}$ | $5.197\,386\,696\,96\times10^{-7}$ (spectral integral and Pas (10) agree to 15 digits) | Pas (11) $5.197\,386\,70(28)\times10^{-7}$ | agrees |
-| same, AHKN ratio $4.836\,331\,66\times10^{-3}$ | $5.197\,386\,675\times10^{-7}$ | AHKN (2.6) $5.197\,386\,67(26)\times10^{-7}$ | agrees |
-| same, AKN ratio $4.836\,331\,70\times10^{-3}$ | $5.197\,386\,761\times10^{-7}$ | AKN Table 1 $0.519\,738\,676(24)\times10^{-6}$ | agrees |
-| $A_2^{(4)}(m_e/m_\tau)$, Pas, AHKN and AKN ratios | $1.837\,622\,6$, $1.837\,980\,5$, $1.837\,891\,0$ ($\times10^{-9}$) | Pas (12) $1.837\,62(60)$, AHKN (2.7) $1.837\,98(34)$, AKN $1.837\,90(25)$ | agree. Pas (10) needs about 50 digits at $x\approx3477$ because of cancellations. |
-| $A_3^{(6)}$, $2\int(1-x)\hat\Pi_\mu\hat\Pi_\tau$ | $1.909\,446\times10^{-13}$ | Pas (21) $1.909\,45(62)\times10^{-13}$ | agrees |
-| set (b), $\int(1-x)\hat\Pi^2$ | $0.002\,558\,524\,936\,517\,345\,199\,267\,462\,799\,635\ldots$ | — | equals $(8/3)\zeta(3)-(4/135)\pi^2-943/324$ to $1.3\times10^{-51}$ (PSLQ, then residual) |
-| eighth-order I(a), $\int(1-x)\hat\Pi^3$ | $0.000\,876\,865\,858\,889\,990\,697\,9\ldots$ | AHKN Table 1 $0.000\,876\,865\cdots$ | agrees; equals $151849/40824+(32/63)\zeta(3)-(2/45)\pi^4$ to $1.6\times10^{-59}$ |
-| tenth-order I(a), $\int(1-x)\hat\Pi^4$ | $0.000\,470\,905\,716$ | AHKN Table 2 $0.000\,470\,94(6)$ | $0.6\sigma$ |
-| $e\mu$ chain, $2\int(1-x)\hat\Pi_e\hat\Pi_\mu$ | $2.634\,672\times10^{-7}$ | part of Pas (15) | no pinned comparison |
+| one electron bubble, $\int(1-x)\hat\Pi$ | $0.015687421859102682610725\ldots$ | $119/36-\pi^2/3$ (BMR-II (1.10); `integral_vpUnit`) | agrees to 30 digits |
+| $A_2^{(4)}$, $m_e/m_\mu=4.83633167\times10^{-3}$ | $5.19738669696\times10^{-7}$ (spectral integral and Pas (10) agree to 15 digits) | Pas (11) $5.19738670(28)\times10^{-7}$ | agrees |
+| same, AHKN ratio $4.83633166\times10^{-3}$ | $5.197386675\times10^{-7}$ | AHKN (2.6) $5.19738667(26)\times10^{-7}$ | agrees |
+| same, AKN ratio $4.83633170\times10^{-3}$ | $5.197386761\times10^{-7}$ | AKN Table 1 $0.519738676(24)\times10^{-6}$ | agrees |
+| $A_2^{(4)}(m_e/m_\tau)$, Pas, AHKN and AKN ratios | $1.8376226$, $1.8379805$, $1.8378910$ ($\times10^{-9}$) | Pas (12) $1.83762(60)$, AHKN (2.7) $1.83798(34)$, AKN $1.83790(25)$ | agree. Pas (10) needs about 50 digits at $x\approx3477$ because of cancellations. |
+| $A_3^{(6)}$, $2\int(1-x)\hat\Pi_\mu\hat\Pi_\tau$ | $1.909446\times10^{-13}$ | Pas (21) $1.90945(62)\times10^{-13}$ | agrees |
+| set (b), $\int(1-x)\hat\Pi^2$ | $0.002558524936517345199267462799635\ldots$ | — | equals $(8/3)\zeta(3)-(4/135)\pi^2-943/324$ to $1.3\times10^{-51}$ (PSLQ, then residual) |
+| eighth-order I(a), $\int(1-x)\hat\Pi^3$ | $0.0008768658588899906979\ldots$ | AHKN Table 1 $0.000876865\cdots$ | agrees; equals $151849/40824+(32/63)\zeta(3)-(2/45)\pi^4$ to $1.6\times10^{-59}$ |
+| tenth-order I(a), $\int(1-x)\hat\Pi^4$ | $0.000470905716$ | AHKN Table 2 $0.00047094(6)$ | $0.6\sigma$ |
+| $e\mu$ chain, $2\int(1-x)\hat\Pi_e\hat\Pi_\mu$ | $2.634672\times10^{-7}$ | part of Pas (15) | no pinned comparison |
 
 Conventions: $\hat\Pi_M(s)=\tfrac13\bigl[-\tfrac53+a+(1-\tfrac a2)\beta\ln\tfrac{(\beta+1)^2}{a}\bigr]$,
 with $a=4M^2/s$ and $\beta=\sqrt{1+a}$. Its Taylor series is used for $s/M^2<0.1$. It is
@@ -671,8 +676,8 @@ Script `scripts/numerics/phase5_chains.py` (record `scripts/numerics/phase5_chai
 - **O3-12.** Both cross terms decay with no constraint on $M_2/M_1$; ratios tried from
   $1+10^{-6}$ to $10^3$.
 - **Stage 0 analogue.** The heavy lepton's own VP unit, with its own Pauli–Villars pair,
-  converges to Pas (10). The regulators must lie far above $m_\ell$: at $M=(2,3)\,m_\ell$ the value
-  shifts by $-33\%$. The bound has the form of `abs_vpLimSum_sub_le`, which is proved only for
+  converges to Pas (10). The regulators must lie far above $m_\ell$: at $M=(2,3)\thinspace m_\ell$ the value
+  shifts by $-33$%. The bound has the form of `abs_vpLimSum_sub_le`, which is proved only for
   loop mass 1.
 - **One discrepancy (candidate finding, not an erratum).** AHKN Table 1, eighth-order I(a), the
   $A_2^{(8)}(m_e/m_\tau)$ entry: at AHKN's own stated ratio $2.87592\times10^{-4}$ the chain
@@ -686,7 +691,7 @@ Script `scripts/numerics/phase5_chains.py` (record `scripts/numerics/phase5_chai
 **Task T2 is done.** O3-13 and O3-14 are proved at helper level (`QED/Chain/`).
 
 **O3-M3 is done** (helper level, `QED/Chain/HeavyLepton*.lean`, `scripts/numerics/chain/heavy_lepton.py`):
-- `integral_heavy`: $\int_0^1(1-x)\hat\Pi(y^2x^2/(1-x))\,dx$ equals Passera (10) at $x=1/y$, rewritten with
+- `integral_heavy`: $\int_0^1(1-x)\hat\Pi(y^2x^2/(1-x))\thinspace dx$ equals Passera (10) at $x=1/y$, rewritten with
   dilogarithms of arguments in $(-1,1)$ (`a2Heavy`), for $y\in(0,1)$, with integrability;
 - the limits $y\to0^+$ (with $0\le A(y)\le y^2/45$) and $y\to1^-$ ($119/36-\pi^2/3$);
 - monotonicity;

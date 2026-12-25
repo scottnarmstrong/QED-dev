@@ -504,7 +504,7 @@ Each of these theorems depends only on the axioms `propext`,
     counterterm $-\delta_3$, and $\Pi(0)=0$ holds for exactly one $\delta_3$.
     The library shows that this value is $\Pi_{\mathrm{loop}}(0)$, where
     $$\Pi_{\mathrm{loop}}(s)=\frac{e^2}{2\pi^2}\int_0^1dx\ x(1-x)\sum_fc_f\log\bigl(M_f^2+x(1-x)s\bigr).$$
-    Since $\int_0^1x(1-x)\,dx=1/6$, this gives
+    Since $\int_0^1x(1-x)\thinspace dx=1/6$, this gives
     $$\delta_3=\frac{e^2}{12\pi^2}\sum_fc_f\log M_f^2,$$
     the regulated analogue of (62.24) (`vacuumPolarizationLoop_zero` in
     [PhotonCounterterm.lean](../QED/WickModel/PhotonCounterterm.lean)). The
@@ -534,8 +534,8 @@ Each of these theorems depends only on the axioms `propext`,
     insertion, counterterm included; the LSZ formulas for photons
     (56.1)–(56.8) are not used. Between on-shell spinors the term
     $q^\rho q^\mu$ of $\Pi^{\rho\mu}(q)$ drops out, since
-    $\bar u(p')\not q\,u(p)=0$, and the LSZ amplitude is
-    $$M^\mu_{s's}(p',p)=\bar u_{s'}(p')V^\mu(p',p)u_s(p)+e\,q^2D(q^2)\,\Pi(q^2)\ \bar u_{s'}(p')\gamma^\mu u_s(p),\qquad D(q^2)=\frac{1}{q^2+m_\gamma^2}-\frac{1}{q^2+\Lambda^2},$$
+    $\bar u(p')\not q\thinspace u(p)=0$, and the LSZ amplitude is
+    $$M^\mu_{s's}(p',p)=\bar u_{s'}(p')V^\mu(p',p)u_s(p)+e\thinspace q^2D(q^2)\thinspace \Pi(q^2)\ \bar u_{s'}(p')\gamma^\mu u_s(p),\qquad D(q^2)=\frac{1}{q^2+m_\gamma^2}-\frac{1}{q^2+\Lambda^2},$$
     with $q=p'-p$, $V^\mu$ the vertex function at $Z_1=1+\delta_1$, $D$ the
     scalar part of the photon propagator of Deviation 1 at $\epsilon=0$, and
     $\Pi$ the vacuum polarization of Deviation 13. The formula holds for every
@@ -589,7 +589,7 @@ Each of these theorems depends only on the axioms `propext`,
     momentum space, as an iterated limit. Let $G^\mu_\epsilon(r',r)$ be the
     connected three-point function of order $e^3$, amputated by the free
     external propagators, with the corrections on the external legs kept.
-    First $\epsilon\to0^+$ in $(1/i)\,\bar u_{s'}(p')G^\mu_\epsilon(r',r)u_s(p)$
+    First $\epsilon\to0^+$ in $(1/i)\thinspace \bar u_{s'}(p')G^\mu_\epsilon(r',r)u_s(p)$
     at off-shell momenta $r'$, $r$; then $(r',r)\to(p',p)$ through off-shell
     momenta, along every approach. The spinors stay at the on-shell limit
     momenta $p'$, $p$. For $m,m_\gamma,\Lambda\gt0$, regulator fermions as in
@@ -729,7 +729,7 @@ None.
   The identity $(m-\not r)(\not r+m)=r^2+m^2$, which on a solution of
   $(\not p+m)u(p)=0$ reads $(m-\not r)(\not r-\not p)u(p)=(r^2+m^2)u(p)$,
   gives
-  $$\tilde S_0(r)\Sigma(r)=A(r^2)+m\,\frac{(B-A)(r^2)}{r^2+m^2}\,(m-\not r).$$
+  $$\tilde S_0(r)\Sigma(r)=A(r^2)+m\thinspace \frac{(B-A)(r^2)}{r^2+m^2}\thinspace (m-\not r).$$
   The condition $\Sigma(-m)=0$ says $(B-A)(-m^2)=0$, so the quotient tends to
   $(B-A)'(-m^2)$, while $(m-\not r)u(p)\to2mu(p)$; the limit is
   $\Sigma'(-m)u(p)=0$. The outgoing leg is the same with the factors in the

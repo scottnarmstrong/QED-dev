@@ -21,7 +21,7 @@ to that source.
 The target object is the vertex function $V^\mu$ of (62.39), the sum of 1PI
 diagrams, and $F_2$ is defined from it by (63.18). Relative to the tree vertex,
 $V^\mu$ has exactly two order-$e^2$ contributions: the counterterm
-$(Z_1-1)e\gamma^\mu$ and the one-loop diagram $V^\mu_{1\,\mathrm{loop}}$
+$(Z_1-1)e\gamma^\mu$ and the one-loop diagram $V^\mu_{1\thinspace \mathrm{loop}}$
 (62.40). The on-shell amplitude in which $V^\mu$ appears (Fig. 63.1) also
 carries external-leg factors. These are **not** part of $V^\mu$:
 
@@ -56,7 +56,7 @@ is needed even though $F_2(0)$ is UV and IR finite:
   object.
 - Without an IR regulator the on-shell loop at $q^2=0$ does not exist. Its
   $\gamma^\mu$ part contains
-  $\int_0^1dx_3\,(1-x_3)(1-4x_3+x_3^2)/(1-x_3)^2$, which diverges at $x_3\to1$
+  $\int_0^1dx_3\thinspace (1-x_3)(1-4x_3+x_3^2)/(1-x_3)^2$, which diverges at $x_3\to1$
   (the integral of (63.12)). Projecting the integrand onto $F_2$ before
   integration would substitute a different object for the vertex function.
 
@@ -64,7 +64,7 @@ is needed even though $F_2(0)$ is UV and IR finite:
 
 | Route | Mathematical objects required | Fidelity / gauge | Lean feasibility for the pilot | Reuse beyond one loop |
 | --- | --- | --- | --- | --- |
-| **A. Dimensional regularization** in the UV, photon mass in the IR (the primary source's route, pp. 371–376) | meromorphic continuation in $d$ of $\int d^d\ell\,(\ell^2+D)^{-s}$; a formal $d$-dimensional Dirac algebra with $\gamma_\rho\gamma^\mu\gamma^\rho=(d-2)\gamma^\mu$ (62.48), which has no finite-dimensional realization for non-integer $d$ | the source's route; manifestly gauge invariant | heavy: a formal Clifford algebra over $\mathbb Q(d)$ and continuation theory, all unnecessary for a UV-finite $F_2$ | high: the standard route at two loops and beyond |
+| **A. Dimensional regularization** in the UV, photon mass in the IR (the primary source's route, pp. 371–376) | meromorphic continuation in $d$ of $\int d^d\ell\thinspace (\ell^2+D)^{-s}$; a formal $d$-dimensional Dirac algebra with $\gamma_\rho\gamma^\mu\gamma^\rho=(d-2)\gamma^\mu$ (62.48), which has no finite-dimensional realization for non-integer $d$ | the source's route; manifestly gauge invariant | heavy: a formal Clifford algebra over $\mathbb Q(d)$ and continuation theory, all unnecessary for a UV-finite $F_2$ | high: the standard route at two loops and beyond |
 | **B. Pauli–Villars photon + photon mass** (4D), on-shell scheme | ordinary 4D integrals; photon propagator $\frac{1}{k^2+m_\gamma^2-i\epsilon}-\frac{1}{k^2+\Lambda^2-i\epsilon}$; explicit Dirac matrices | Ward identity preserved (only the photon line is modified, and it couples to the conserved current); the photon-mass IR regulator is the source's own (62.29) | moderate: every object is a finite-dimensional integral or matrix | partial: the photon regulator does not regulate fermion loops, so two loops (vacuum-polarization insertions) need regulator fermions, dimensional regularization, or subtraction |
 | **C. Integrand subtraction (BPHZ / $K$-operation)** with an absolutely convergent Minkowski prescription | Zimmermann's forest formula; subtraction operators on integrands; photon mass for the IR | the subtracted amplitude is related to the on-shell scheme by a finite renormalization | heavy setup; at one loop it has the same $F_2$ limit as route B | high; close to the numerical higher-loop architecture of `ahkn-2012` |
 | D. Project the integrand onto $F_2$ first | a UV/IR-finite scalar integral | **rejected**: the projected integral is not shown to be the amplitude's form factor | trivial | none |
@@ -116,7 +116,7 @@ well-definedness needs only $m_\gamma,\Lambda>0$.
 - Regulated photon propagator in Feynman gauge: $\frac1i\tilde\Delta_{\nu\rho}(\ell)$
   with
   $$\tilde\Delta_{\nu\rho}(\ell)=g_{\nu\rho}\left[\frac{1}{\ell^2+m_\gamma^2-i\epsilon}-\frac{1}{\ell^2+\Lambda^2-i\epsilon}\right]
-  =g_{\nu\rho}\,\frac{\Lambda^2-m_\gamma^2}{(\ell^2+m_\gamma^2-i\epsilon)(\ell^2+\Lambda^2-i\epsilon)}.$$
+  =g_{\nu\rho}\thinspace \frac{\Lambda^2-m_\gamma^2}{(\ell^2+m_\gamma^2-i\epsilon)(\ell^2+\Lambda^2-i\epsilon)}.$$
   The first term alone is the source's (62.29).
 - Vertex $ie\gamma^\mu$. The loop measure $\int\frac{d^4\ell}{(2\pi)^4}$ is
   defined in section 4.
@@ -151,7 +151,7 @@ $\mathbb R^4$, even at fixed $\epsilon>0$ and even for UV-convergent integrands.
 Near the light-cone shell $\ell^0\approx\pm\sqrt{|\vec\ell|^2+D}$,
 
 $$\int_{\mathbb R}\frac{d\ell^0}{\bigl|-(\ell^0)^2+|\vec\ell|^2+D-i\epsilon\bigr|^{n}}
-\;\ge\;\frac{c_n}{|\vec\ell|\,\epsilon^{\,n-1}}\qquad(|\vec\ell|\ \text{large},\ c_n>0),$$
+\thickspace \ge\thickspace \frac{c_n}{|\vec\ell|\thinspace \epsilon^{\thinspace n-1}}\qquad(|\vec\ell|\ \text{large},\ c_n>0),$$
 
 so $\int d^3\ell$ of it diverges for every $n\ge1$; see finding F-1 in the
 [findings ledger](campaign/FINDINGS.md). Translation invariance, Fubini, and
@@ -161,7 +161,7 @@ rotation informally (chapter 14, (14.16), p. 112). The model needs a definition.
 **Prescription M1 (selected).** For an integrand $f_\epsilon(\ell^0,\vec\ell)$
 that is rational in $\ell^0$ with no real poles,
 
-$$\int_M d^4\ell\,f:=\lim_{\epsilon\to0^+}\int_{\mathbb R^3}d^3\ell\left(\int_{\mathbb R}d\ell^0\,f_\epsilon(\ell^0,\vec\ell)\right),$$
+$$\int_M d^4\ell\thinspace f:=\lim_{\epsilon\to0^+}\int_{\mathbb R^3}d^3\ell\left(\int_{\mathbb R}d\ell^0\thinspace f_\epsilon(\ell^0,\vec\ell)\right),$$
 
 with the energy integral taken first. This makes explicit the order of
 operations that textbooks use when they Wick-rotate $\ell^0$ at fixed
@@ -196,7 +196,7 @@ momenta, and $q^2\ge0$ (the only case the pilot needs), the steps are:
 
 Alternatives considered:
 
-- **M2: Zimmermann's prescription**, with $i\epsilon(\vec\ell^{\,2}+m^2)$ in each
+- **M2: Zimmermann's prescription**, with $i\epsilon(\vec\ell^{\thinspace 2}+m^2)$ in each
   denominator (W. Zimmermann, *Commun. Math. Phys.* 11 (1968) 1–8; not pinned).
   It makes UV-convergent Minkowski integrals absolutely convergent and is the
   classical rigorous BPHZ setting. It changes the integrand away from the
@@ -221,7 +221,7 @@ claimed; if later work needs it, it becomes a separate theorem.
 - Electron propagator pole at $\not p=-m$ with unit residue:
   $\Sigma(-m)=\Sigma'(-m)=0$ ((62.27), p. 373; (62.36)–(62.38)). The external
   lines carry "the unit residue of the pole" (Fig. 63.1).
-- Charge: $\bar u(p')V^\mu u(p)=e\,\bar u(p')\gamma^\mu u(p)$ on shell at $q^2=0$
+- Charge: $\bar u(p')V^\mu u(p)=e\thinspace \bar u(p')\gamma^\mu u(p)$ on shell at $q^2=0$
   ((63.1)–(63.2)), hence $F_1(0)=1$ exactly ((64.2)). This fixes $Z_1$ through
   $\kappa_1$ (63.7).
 - Photon: $\Pi(0)=0$ ((62.11), p. 370; (62.24)). At this order it affects only
@@ -264,9 +264,9 @@ With these choices the reduction of (62.41)–(63.20), to be proved in the
 $$F_2(q^2;m_\gamma,\Lambda)=\frac{e^2}{8\pi^2}\int dF_3\left[\frac{x_3-x_3^2}{x_1x_2q^2/m^2+(1-x_3)^2+x_3m_\gamma^2/m^2}-\frac{x_3-x_3^2}{x_1x_2q^2/m^2+(1-x_3)^2+x_3\Lambda^2/m^2}\right]+O(e^4).$$
 
 The first term with $m_\gamma=0$ is (63.20). With $r=\alpha/\pi$, so that
-$e^2/8\pi^2=r/2$, and with $\int dF_3\,g(x_3)=2\int_0^1dx_3\,(1-x_3)\,g(x_3)$:
+$e^2/8\pi^2=r/2$, and with $\int dF_3\thinspace g(x_3)=2\int_0^1dx_3\thinspace (1-x_3)\thinspace g(x_3)$:
 
-$$F_2(0;m_\gamma,\Lambda)=r\,C_1(m_\gamma,\Lambda)+O(r^2),\qquad
+$$F_2(0;m_\gamma,\Lambda)=r\thinspace C_1(m_\gamma,\Lambda)+O(r^2),\qquad
 C_1=\frac12\int_0^1dx_3\left[\frac{2x_3(1-x_3)^2}{(1-x_3)^2+x_3m_\gamma^2/m^2}-\frac{2x_3(1-x_3)^2}{(1-x_3)^2+x_3\Lambda^2/m^2}\right].$$
 
 The first term increases to $\tfrac12$ as $m_\gamma\to0^+$. With
@@ -275,7 +275,7 @@ $a\int_0^1\frac{(1-u)^2}{u^2+a(1-u)}du$. Since
 $\frac{(1-u)^2}{u^2+a(1-u)}\le\frac{1}{u^2+a}$ on $[0,1]$, the deficit lies in
 $[0,\tfrac{\pi}{2}\tfrac{m_\gamma}{m}]$. Its leading behaviour is
 $\tfrac{\pi}{2}\tfrac{m_\gamma}{m}+O\bigl((m_\gamma/m)^2\ln(m/m_\gamma)\bigr)$. The second lies in
-$[0,\,m^2/(3\Lambda^2)]$, because its denominator is at least
+$[0,\thinspace m^2/(3\Lambda^2)]$, because its denominator is at least
 $x_3\Lambda^2/m^2$. Hence $C_1\to\tfrac12$ jointly,
 which is (63.22). Numerical sanity values (not proofs):
 $C_1=0.38353,\ 0.48513,\ 0.49844,\ 0.49984$ at
@@ -292,7 +292,7 @@ available building blocks.
 | Feynman parameters | $\frac{1}{ABC}=2\int_{\text{simplex}}\frac{1}{(x_1A+x_2B+x_3C)^3}$ for $A,B,C$ in an open half-plane whose boundary line passes through $0$ (here the lower half-plane) | simplex integral as iterated interval integrals; missing from Mathlib |
 | Energy integral | holomorphy of $w\mapsto\int_{\mathbb R}(-t^2+w)^{-3}dt$ on $\mathbb C\setminus[0,\infty)$, the explicit value $-\tfrac{3\pi}{8}(-w)^{-5/2}$ for $w<0$, and the identity theorem | **proved** (`QED/Integration/EnergyIntegral.lean`, 2026-11-08) |
 | Spatial integral | $\int_{\mathbb R^3}(|\vec\ell|^2+D)^{-5/2}d^3\ell=\frac{4\pi}{3D}$ and the Pauli–Villars-paired $\tilde\ell^2$ terms | radial integration in $\mathbb R^3$ (`integral_fun_norm_addHaar`) |
-| Integrability and Fubini | uniform bounds on the inner integrals; joint integrability on simplex $\times\,\mathbb R^3$ | estimates near the light-cone shell at fixed $\epsilon$ |
+| Integrability and Fubini | uniform bounds on the inner integrals; joint integrability on simplex $\times\thinspace \mathbb R^3$ | estimates near the light-cone shell at fixed $\epsilon$ |
 | Limits | dominated convergence in $\epsilon$, $q^2$, $m_\gamma$, $\Lambda$ | uniform positivity of $D$ |
 | Projection | uniqueness of the $(F_1,F_2)$ decomposition for $q\neq0$ on shell; Gordon identity; counterterm structures | linear independence of on-shell bilinears |
 

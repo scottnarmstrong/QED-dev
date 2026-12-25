@@ -3,11 +3,20 @@
 [Campaign HQ](../README.md) · [What does "proved" mean?](WHAT-IS-PROVED.md) ·
 [Progress ledger](campaign/progress.json)
 
-For the initial working assignment and operating instructions, see the
-[orchestrator launch brief](ORCHESTRATOR-LAUNCH.md).
+**Established:** 2026-11-07. **Status on 2026-12-25:** phases 0 to 4 are complete, and phase 5 is
+complete through three loops. The outline below is the original plan; it is kept because its
+definitions of scope and its acceptance rules still apply. The [campaign status](campaign/STATUS.md) has
+the current state.
 
-**Established:** 2026-11-07. **Status:** initial outline; no exact Lean
-declarations or regulator prescription have been approved or frozen.
+| Phase | State |
+| --- | --- |
+| 0. Establish HQ | complete |
+| 1. Fix the one-loop calculation | complete |
+| 2. Complete one loop | complete, including the $g$-factor |
+| 3. Certify numerical evaluation | complete for the one-loop pilot |
+| 4. Complete two loops | complete, with the muon and tau terms |
+| 5. Certify higher-loop families | three loops complete: all 72 diagrams exactly, and bounds with the muon and tau. Four loops is [next](../README.md#the-next-phase-four-loops); five loops later |
+| 6. Assemble an experimental comparison | planned; a [comparison by ordinary arithmetic](THE-COMPUTATION.md#three-loops-against-75-years-of-experiments) is published, not a Lean theorem |
 
 ## 1. Purpose and first target
 
@@ -21,9 +30,9 @@ moment,
 
 $$a_e=\frac{g_e-2}{2}.$$
 
-The first complete result is the one-loop Schwinger correction. The subsequent
-targets are the complete two-loop contribution, selected higher-loop families,
-and eventually the five-loop QED contribution used in precision predictions.
+The first complete result was the one-loop Schwinger correction, followed by the complete
+two-loop and three-loop contributions. The remaining targets are four loops and
+eventually the five-loop QED contribution used in precision predictions.
 Infrastructure is developed to serve these calculations, with numerical
 certification treated as part of the project from the beginning.
 
@@ -65,7 +74,7 @@ Lean declaration or a frozen statement.
 The calculation must connect:
 
 1. The chosen regularized perturbative QED model and interaction conventions.
-2. The order-$e^2$ correction to the electron-photon vertex, including the diagram
+2. The correction of order $e^2$ to the electron-photon vertex, including the diagram
    coefficient and fermionic conventions.
 3. On-shell spinor identities and extraction of the Pauli form factor $F_2$.
 4. Justified parameterization, loop integration, and regulator removal.
@@ -219,9 +228,9 @@ claim requires correspondingly stronger remainder and external-input results.
 
 ## 5. Proposed implementation areas
 
-The following names describe responsibilities, not existing directories or
-frozen module interfaces. Introduce modules when their first real contents are
-ready and adjust boundaries after the Mathlib inventory.
+This was the proposal of 2026-11-07. The directories that exist now are listed in the
+[repository map](../README.md#repository-map); some names below were not used. The names describe
+responsibilities, not frozen module interfaces.
 
 | Proposed area | Responsibility |
 | --- | --- |
@@ -292,6 +301,6 @@ archive or an endorsement of every intermediate derivation.
    `4e2182f2b6f0a54207a2fa62002c264217f875d6`.
    [Repository snapshot](https://github.com/leanprover-community/physlib/tree/4e2182f2b6f0a54207a2fa62002c264217f875d6).
 
-Phase 1 must add a full one-loop derivation, pin the selected material, and
-record exact equation-level provenance. Later literature and input datasets
+The sources that were pinned since then, with exact equation-level provenance, are in
+[SOURCES.md](SOURCES.md). Later literature and input datasets
 must be checked again when the corresponding phase begins.

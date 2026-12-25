@@ -2,6 +2,7 @@
 
 Branch `he6`, created 2026-12-23 from `hd6-local` at `9238001`. Launch prompt:
 [HE6-LAUNCH.md](HE6-LAUNCH.md). This file records what is running and what has landed on `he6`.
+**Finished:** (HE₆) and the muon and tau terms are sealed and in `main` since 2026-12-25; nothing is running. The rest is a record.
 It is not a proof record: a master or a family counts only when its target theorem is proved,
 rebuilt and its axioms checked.
 

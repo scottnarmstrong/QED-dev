@@ -6,10 +6,11 @@ around the electron's anomalous magnetic moment, $a_e=(g_e-2)/2$: from the QED
 rules, through renormalized amplitudes, to certified numerical results and an
 explicit uncertainty budget.
 
-The first scientific milestone is the **complete one-loop Schwinger calculation**,
-$a_e^{(1)}=\alpha/(2\pi)$. The longer route runs through two loops and selected
-higher-loop contributions toward a verified five-loop QED prediction. Each stage
-should produce reusable tools for real physics calculations.
+**One, two and three loops are finished**: Lean proves the coefficients of
+$\alpha/\pi$, $(\alpha/\pi)^2$ and $(\alpha/\pi)^3$ from the rules of QED. Three loops fix the
+first 7 digits of $a_e$, or 10 digits of $g/2$
+([compared with experiment](#how-precise-are-three-loops)). The next phase is
+[four loops](#the-next-phase-four-loops); the long-range goal is a verified five-loop prediction.
 
 [The computation](docs/THE-COMPUTATION.md) explains, for non-specialists, what
 $a_e$ is, why each loop order is harder, and how far the verification has come.
@@ -20,8 +21,8 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   mass and charge conditions, Lean proves Schwinger's result: the electron's
   $g$-factor is $2(1+\alpha/2\pi)$ at this order.
 - **Two loops: done.** Lean proves the exact two-loop coefficient,
-  $\frac{197}{144}+\frac{\pi^2}{12}-\frac{\pi^2}{2}\ln2+\frac34\zeta(3)
-  =-0.328478965\ldots$ (Petermann and Sommerfield, 1957), and the
+  $\frac{197}{144}+\frac{\pi^2}{12}-\frac{\pi^2}{2}\ln2+\frac34\zeta(3)=-0.328478965\ldots$
+  (Petermann and Sommerfield, 1957), and the
   smaller contributions from muon and tau loops.
 - **Three loops: done.** Lean proves the exact three-loop coefficient of the electron,
   $A_1^{(6)}=1.181241456\ldots$, in the closed form of Laporta and Remiddi (1996). This is the part
@@ -39,15 +40,56 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
 The one- and two-loop main results were also re-checked by two independent
-proof checkers. [The computation](docs/THE-COMPUTATION.md) explains these
-results in more detail; the [campaign status](docs/campaign/STATUS.md) has the
-working detail.
+proof checkers (con-ron and nanoda), and the three-loop results, with the muon and tau,
+by one (nanoda). AI agents audited the three-loop results
+([electron](docs/campaign/HE6-AUDIT.md),
+[muon and tau](docs/campaign/MASS3-TOTAL-AUDIT.md)); they have not been refereed by
+people. [The computation](docs/THE-COMPUTATION.md) explains these results in more detail; the
+[campaign status](docs/campaign/STATUS.md) has the working detail.
 
 **Start here:** [What does "proved" mean?](docs/WHAT-IS-PROVED.md) ·
 [Project outline](docs/PROJECT-OUTLINE.md) ·
-[Orchestrator launch](docs/ORCHESTRATOR-LAUNCH.md) ·
 [Campaign status](docs/campaign/STATUS.md) · [Immediate next steps](#next-steps) ·
 [Progress data](docs/campaign/progress.json) · [Working rules](AGENTS.md)
+
+## How precise are three loops?
+
+**Three loops give about 7 correct digits of $a_e$, which is about 10 correct digits of $g/2$.**
+
+| | $a_e$ | $g/2$ |
+| --- | --- | --- |
+| Theory through three loops | **0.001159652**234 | **1.001159652**234 |
+| Measured (2023) | **0.001159652**18059(13) | **1.001159652**18059(13) |
+
+The difference is $5.3\times10^{-11}$. Nearly all of it is the four-loop term that is still missing
+($-5.6\times10^{-11}$). The table shows how this compares with the experiments. The last column divides the
+error of the three-loop theory by the uncertainty of the experiment: below 1, three loops are more precise than
+the measurement.
+
+| Year | Experiment | Uncertainty of $a_e$ | Digits of $a_e$ measured | Three-loop error ÷ uncertainty |
+| ---: | --- | ---: | ---: | ---: |
+| 1948 | Kusch, Foley | 5 × 10⁻⁵ | 1.4 | 0.000001 |
+| 1961 | Schupp, Pidd, Crane | 2.4 × 10⁻⁶ | 2.7 | 0.00002 |
+| 1963 | Wilkinson, Crane | 2.7 × 10⁻⁸ | 4.6 | 0.002 |
+| 1971 | Wesley, Rich | 3.5 × 10⁻⁹ | 5.5 | 0.02 |
+| 1977 | Van Dyck, Schwinberg, Dehmelt | 2 × 10⁻¹⁰ | 6.8 | 0.3 |
+| 1981 | Schwinberg, Van Dyck, Dehmelt (positron) | 5 × 10⁻¹¹ | 7.4 | 1.1 |
+| 1987 | Van Dyck, Schwinberg, Dehmelt | 4.3 × 10⁻¹² | 8.4 | 12 |
+| 2006 | Odom, Hanneke, D'Urso, Gabrielse | 7.6 × 10⁻¹³ | 9.2 | 70 |
+| 2008 | Hanneke, Fogwell, Gabrielse | 2.8 × 10⁻¹³ | 9.6 | 190 |
+| 2023 | Fan, Myers, Sukra, Gabrielse | 1.3 × 10⁻¹³ | 10.0 | 410 |
+
+So three loops are enough for every measurement up to about 1981. Since 1987 experiment needs the
+four-loop term, and today's measurement is about 400 times more precise than three-loop theory.
+
+The precision of what Lean proves is not the limit. The proved interval for the three-loop
+coefficient, $1.181233$ to $1.181235$, leaves an uncertainty of only $2.5\times10^{-14}$ in $a_e$, a fifth of
+today's experimental uncertainty. To catch up with experiment one needs the four-loop coefficient to
+about $\pm0.004$, and then the small five-loop and hadronic terms.
+
+These figures use the CODATA 2022 value of $\alpha$, and this comparison is ordinary arithmetic, not
+yet a Lean theorem. [The computation](docs/THE-COMPUTATION.md#three-loops-against-75-years-of-experiments)
+has the sources and the details.
 
 ## The next phase: four loops
 
@@ -137,20 +179,23 @@ installed.
 | Numerical certification | Checkable certificates for integral enclosures, including rounding and integration errors |
 | Experimental comparison | Sourced inputs, propagated uncertainties, and explicit treatment of omitted contributions |
 
-These are parts of one calculation. The one-loop result counts only when the
-chain from the defined perturbative QED model to the magnetic observable is
+These are parts of one calculation. A loop order counts as done only when the
+chain from the defined perturbative QED model to the magnetic form factor is
 proved. Checking an integral supplied at the end of a derivation is useful, but
-does not complete that chain.
+does not complete that chain. The first five parts are in place through three loops, with
+the limits stated [below](#scientific-targets); the experimental comparison has not started.
 
 ## Scientific targets
 
-1. **One loop:** derive the magnetic form factor and prove its first QED
+1. **One loop (done):** derive the magnetic form factor and prove its first QED
    coefficient, including the connection to the measured observable.
-2. **Two loops:** certify the complete contribution, including counterterms and
-   cancellations, using infrastructure that extends beyond the one-loop case.
-3. **Higher loops:** certify a selected published family, then expand toward the
-   full five-loop QED contribution, including lepton-mass dependence.
-4. **Prediction:** assemble certified coefficient bounds with independent physical
+2. **Two loops (done):** prove the complete contribution, including counterterms,
+   cancellations, and the muon and tau terms.
+3. **Three loops (done):** prove the complete electron coefficient exactly, and bounds
+   for the total with the muon and tau.
+4. **Four loops (next), then five:** prove an explicit interval for each coefficient,
+   including lepton-mass dependence.
+5. **Prediction (planned):** assemble certified coefficient bounds with independent physical
    inputs and the required non-QED contributions to support an experimental test.
 
 The [outline](docs/PROJECT-OUTLINE.md) gives the scope, stages, proposed module
@@ -159,17 +204,18 @@ declarations. The exact Lean statements are fixed stage by stage: those of the o
 result are approved and frozen; for two loops, the model is approved and frozen, and the
 target constant, the one-loop Ward identity and the headline statement are approved and
 frozen (decisions D-39 to D-41, approved in D-43); for three loops, the graded counterterm model and
-the statements of all five groups and of the total are approved and frozen (D-53, D-57, D-59,
-D-63, D-64).
+the statements of all five groups, of the total, and of the muon and tau terms are approved and
+frozen (D-53, D-57, D-59, D-63, D-64, D-72). All frozen theorems are proved. No four-loop statement
+has been fixed yet.
 
-**Scope of the two-loop headline.** The two-loop headline theorem is a statement about the
-one-particle-irreducible electron–photon vertex at order $e^5$, with the one-loop counterterms
-fixed by the on-shell and charge conditions: its magnetic form factor $F_2$ tends to
-$e^4A_1^{(4)}/(16\pi^4)$ in the stated order of regulator limits. It does not include the
-order-$e^5$ vertex counterterm or the two-loop external-leg factors, which $F_2$ does not need;
-without them the order-$e^5$ electric form factor $F_1$ is not renormalized. Lifting the result to
-the measured magnetic moment through the model's own LSZ amplitude, as the one-loop headline does,
-needs counterterms graded by order and is future work (decisions D-37, D-44).
+**Scope of the two- and three-loop headlines.** These theorems are statements about the
+one-particle-irreducible electron–photon vertex at orders $e^5$ and $e^7$, with the counterterms of
+lower order fixed by the on-shell and charge conditions. Its magnetic form factor $F_2$ tends to
+$e^4A_1^{(4)}/(16\pi^4)$ and $e^6A_1^{(6)}/(64\pi^6)$, in the stated order of regulator limits. The
+electric form factor $F_1$ is not covered. At one loop the headline goes further, to the $g$-factor itself, through
+the model's own amplitude for an electron in an external field (the LSZ amplitude). At two loops the limit of
+$F_2$ is also proved for that amplitude (decision D-57), but it is not yet restated as a value of $g$. At
+three loops neither step is done.
 
 ## What a result certifies
 
@@ -215,17 +261,20 @@ documented with its evidence in
 | Path | Role |
 | --- | --- |
 | [README.md](README.md) | Campaign HQ: purpose, current state, progress, and next actions |
+| [docs/THE-COMPUTATION.md](docs/THE-COMPUTATION.md) | The computation for non-specialists: what $a_e$ is, its history, each loop order, precision against experiment, references |
 | [docs/WHAT-IS-PROVED.md](docs/WHAT-IS-PROVED.md) | What a proved QED calculation certifies, from model and rules to experimental comparison |
 | [docs/PROJECT-OUTLINE.md](docs/PROJECT-OUTLINE.md) | Scientific and implementation outline |
-| [docs/ORCHESTRATOR-LAUNCH.md](docs/ORCHESTRATOR-LAUNCH.md) | Reusable launch prompt, first assignment, delegation, review gates, and reporting |
+| [docs/ORCHESTRATOR-LAUNCH.md](docs/ORCHESTRATOR-LAUNCH.md) | The launch prompt of the one-loop stage, kept as a record; its rules on review gates still apply |
 | [docs/SOURCES.md](docs/SOURCES.md) | Pinned primary, secondary, and background sources, with hashes and coverage |
 | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) | Metric, units, Dirac algebra, spinors, Feynman rules, form factors, and the mostly-minus dictionary |
 | [docs/REGULARIZATION.md](docs/REGULARIZATION.md) | Regulator comparison and choice, the Minkowski-integral prescription, renormalization, and order of limits |
 | [docs/ONE-LOOP-DERIVATION.md](docs/ONE-LOOP-DERIVATION.md) | Source-linked derivation from the interaction to the magnetic moment, with numbered proof obligations |
-| [docs/TWO-LOOP-DERIVATION.md](docs/TWO-LOOP-DERIVATION.md) | The two-loop plan: enumeration, divergences, route, exact evaluation, and numbered proof obligations for the fourth-order coefficient |
-| [docs/HIGHER-LOOP-PLAN.md](docs/HIGHER-LOOP-PLAN.md) | The Phase 5 plan for higher-loop families: candidate families, the recommended first family (vacuum-polarization chains) and the mass-dependent two-loop term, route, obligations and open design questions |
+| [docs/TWO-LOOP-DERIVATION.md](docs/TWO-LOOP-DERIVATION.md) | The two-loop derivation: enumeration, divergences, route, exact evaluation, and numbered proof obligations for the fourth-order coefficient |
+| [docs/TWO-LOOP-ENUMERATION.md](docs/TWO-LOOP-ENUMERATION.md), [docs/TWO-LOOP-UNITS.md](docs/TWO-LOOP-UNITS.md) | The two-loop diagrams and their combinatorics; the exact value of each two-loop unit |
+| [docs/HIGHER-LOOP-PLAN.md](docs/HIGHER-LOOP-PLAN.md) | The plan of 2026-11-18 from which the three-loop work started: families of diagrams, the vacuum-polarization chains and the mass-dependent two-loop term |
 | [docs/MATHLIB-INVENTORY.md](docs/MATHLIB-INVENTORY.md) | What Mathlib `v4.35.0` provides and what the pilot must build |
 | [docs/campaign/STATUS.md](docs/campaign/STATUS.md) | Current state, validation, and next work |
+| [HD6-AUDIT.md](docs/campaign/HD6-AUDIT.md), [HE6-AUDIT.md](docs/campaign/HE6-AUDIT.md), [MASS3-AUDIT.md](docs/campaign/MASS3-AUDIT.md), [MASS3-TOTAL-AUDIT.md](docs/campaign/MASS3-TOTAL-AUDIT.md) | Audits of the three-loop results: light-by-light set, set without fermion loops and electron total, muon and tau limit theorem, muon and tau numerical total |
 | [docs/campaign/DECISIONS.md](docs/campaign/DECISIONS.md) | Decisions, author rulings, and pending questions |
 | [docs/ERRATA-AND-DEVIATIONS.md](docs/ERRATA-AND-DEVIATIONS.md) | Errors found in the sources and how the formal route departs from them |
 | [docs/campaign/FINDINGS.md](docs/campaign/FINDINGS.md) | Source errata, gaps, and deviations with evidence |
@@ -235,6 +284,11 @@ documented with its evidence in
 | [QED/Frozen/](QED/Frozen) | Author-approved frozen declarations and their [manifest](QED/Frozen/manifest.json); immutable, checked by the frozen-anchor guard |
 | [QED/Provider/](QED/Provider) | Proof providers for frozen theorem goals; quarantined until the goal is sealed |
 | [QED/OneLoop/](QED/OneLoop), [QED/Wick/](QED/Wick), [QED/WickModel/](QED/WickModel) | Proved helper modules: the one-loop vertex, form factors and magnetic moments; the order-e³ Wick expansion; the general model with regulator fermions, the self-energy and vacuum polarization, the LSZ amplitude, and the headline assembly |
+| [QED/TwoLoop/](QED/TwoLoop), [QED/LeptonProof/](QED/LeptonProof) | Two loops: the vertex of order $e^5$, its units and their exact values; the muon and tau terms |
+| [QED/GradedProof/](QED/GradedProof) | The model with counterterms graded by order, used from the two-loop LSZ amplitude on |
+| [QED/Chain/](QED/Chain), [QED/ThreeLoopD/](QED/ThreeLoopD), [QED/ThreeLoopE/](QED/ThreeLoopE) | Three loops: values of the vacuum-polarization sets, and the reductions and master integrals of the light-by-light set (d) and of the set without fermion loops (e) |
+| [QED/ChainProof/](QED/ChainProof), [QED/TotalProof/](QED/TotalProof) | Three loops: the links from the model to these values, set by set, and the assembly of the total |
+| [QED/DimReg/](QED/DimReg), [QED/Polylog/](QED/Polylog) | Tools: parametric integrals in $d$ dimensions, and polylogarithms with certified enclosures |
 | [QED/Numerics/](QED/Numerics), [certificates/](certificates) | Certified numerics: integer interval arithmetic, the box-partition quadrature checker with its soundness theorem, the Pauli form-factor certificates, and their provenance and replay |
 | [QEDChallenge.lean](QEDChallenge.lean), [QEDSolution.lean](QEDSolution.lean), [comparator.json](comparator.json) | Comparator challenge: a Mathlib-only statement of the headline theorem and its proof from the library |
 | [QEDChallengeTwoLoop.lean](QEDChallengeTwoLoop.lean), [QEDSolutionTwoLoop.lean](QEDSolutionTwoLoop.lean), [challenges/two-loop/comparator.json](challenges/two-loop/comparator.json) | Two-loop Comparator challenge: the two-loop headline, the integrability of every term and the enclosure of A₁⁽⁴⁾, stated over Mathlib only, with their proofs from the library |
@@ -244,12 +298,9 @@ documented with its evidence in
 | [scripts/fetch_sources.py](scripts/fetch_sources.py) | Fetch and verify the pinned source bytes |
 | [scripts/check_frozen_anchors.py](scripts/check_frozen_anchors.py) | Frozen-anchor guard (from the lean-orchestrator skill; accepts `sorry` only in the Comparator Challenge) |
 | [scripts/frozen_abi.py](scripts/frozen_abi.py) | Recompute and check elaborated ABI hashes of frozen exports |
-| [scripts/numerics/one_loop_sanity.py](scripts/numerics/one_loop_sanity.py) | Floating-point sanity checks of the one-loop algebra (not proofs) |
+| [scripts/numerics/](scripts/numerics) | Numerical checks (not proofs) and the generators of some Lean files and certificates, with a README in most folders |
 | [AGENTS.md](AGENTS.md) | Scope, integrity rules, and shared-machine conventions |
 | [LICENSE](LICENSE) | Apache License, Version 2.0 |
-
-Certificate datasets will be added when their first concrete contents are
-ready.
 
 ## Build and validation
 
@@ -268,7 +319,7 @@ body other than `by exact <provider export>`, and on any import of a draft ancho
 its provider outside the allowlist. No `DRAFT_SORRY` body is registered at present: every frozen theorem is sealed,
 including the headlines of the sets (a) to (e), of the three-loop total and of the total with muon and tau (HMμτ) (decision D-74), the two-loop headline with heavy leptons (HM₂)
 (decision D-51), the two-loop headline theorem (decisions D-41, D-43, D-46) and its companion (HV₀),
-that every term of the order-$e^5$ vertex is a genuine integral (decision D-45).
+that every term of the vertex of order $e^5$ is a genuine integral (decision D-45).
 
 Every regular `.lean` file must be a Lean module. Landings run the
 `lean-project-architecture` skill's `check_lean_modules.py --root .`. On this

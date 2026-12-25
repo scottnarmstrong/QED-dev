@@ -44,7 +44,7 @@ $n$ of 27), **BMR04** (`bmr-2004`, arXiv v1), **Pet** (`petermann-1958`), **Pas*
 The target is the coefficient of $r^2$ in the Pauli form factor at zero momentum transfer,
 from diagrams with photons and a single lepton flavour:
 $$A_1^{(4)}=\frac{197}{144}+\frac{\pi^2}{12}-\frac{\pi^2}{2}\ln2+\frac34\zeta(3)
-=-0.328\,478\,965\,579\,193\,784\,582\ldots$$
+=-0.328478965579193784582\ldots$$
 It is stated in this form in Pas (9), and as $F_2^{(4)}(0)$ in BMR-I (1.7), p. 830,
 and BMR-I p. 853 (source); BMR04 (117), section 7, gives the same constant term
 $\tfrac{197}{144}+\tfrac12\zeta(2)-3\zeta(2)\ln2+\tfrac34\zeta(3)$ in dimensional
@@ -54,14 +54,14 @@ It splits into two gauge-invariant parts:
 
 | Part | Closed form | Value (numerics, 40 digits computed) |
 | --- | --- | --- |
-| Vacuum-polarization (VP) insertion, electron loop | $\frac{119}{36}-\frac{\pi^2}{3}$ | $+0.015\,687\,421\,859\,102\,682\,610\,725$ |
-| No fermion loop ("$q$-type": ladder, crossed, two corners, two self-energy insertions) | $-\frac{31}{16}+\frac{5\pi^2}{12}-\frac{\pi^2}{2}\ln2+\frac34\zeta(3)$ | $-0.344\,166\,387\,438\,296\,467\,192\,898$ |
-| Sum | $A_1^{(4)}$ | $-0.328\,478\,965\,579\,193\,784\,582\,173$ |
+| Vacuum-polarization (VP) insertion, electron loop | $\frac{119}{36}-\frac{\pi^2}{3}$ | $+0.015687421859102682610725$ |
+| No fermion loop ("$q$-type": ladder, crossed, two corners, two self-energy insertions) | $-\frac{31}{16}+\frac{5\pi^2}{12}-\frac{\pi^2}{2}\ln2+\frac34\zeta(3)$ | $-0.344166387438296467192898$ |
+| Sum | $A_1^{(4)}$ | $-0.328478965579193784582173$ |
 
 The sum of the two rows equals $A_1^{(4)}$ to all 40 computed digits; the rational parts
 satisfy $\tfrac{119}{36}-\tfrac{31}{16}=\tfrac{197}{144}$ exactly. Agreement with
-published values: Pas (9) prints $-0.328\,478\,965\,579\,193\,78\ldots$; AHKN (7.18) and AKN
-(97) quote the $q$-type analytic value $-0.344\,166\cdots$ (source). The VP value is BMR-II
+published values: Pas (9) prints $-0.32847896557919378\ldots$; AHKN (7.18) and AKN
+(97) quote the $q$-type analytic value $-0.344166\cdots$ (source). The VP value is BMR-II
 (1.10), p. 869, and BMR-I p. 852 (source).
 
 BMR-I p. 852 (rendered page checked) also lists the contribution of each Feynman-graph
@@ -70,11 +70,11 @@ renormalized on shell:
 
 | Graph class (BMR-I Fig. 2) | $F_2^{(4)}(0)$ contribution (source) | Value without the log (numerics) |
 | --- | --- | --- |
-| a) VP insertion | $\frac{119}{36}-2\zeta(2)$ | $+0.015\,687\,421\,859$ |
-| b) two self-mass insertions | $\frac{11}{24}-\frac13\zeta(2)+\ln\frac{\lambda}{m}$ | $-0.089\,978\,022\,283$ |
-| c) two corner graphs | $-\frac{67}{24}+2\zeta(2)\ln2+\frac13\zeta(2)-\frac12\zeta(3)-\ln\frac{\lambda}{m}$ | $-0.564\,020\,941\,345$ |
-| d) ladder | $\frac{11}{48}+\frac13\zeta(2)$ | $+0.777\,478\,022\,283$ |
-| e) crossed ladder | $\frac16-5\zeta(2)\ln2+\frac{13}{6}\zeta(2)+\frac54\zeta(3)$ | $-0.467\,645\,446\,094$ |
+| a) VP insertion | $\frac{119}{36}-2\zeta(2)$ | $+0.015687421859$ |
+| b) two self-mass insertions | $\frac{11}{24}-\frac13\zeta(2)+\ln\frac{\lambda}{m}$ | $-0.089978022283$ |
+| c) two corner graphs | $-\frac{67}{24}+2\zeta(2)\ln2+\frac13\zeta(2)-\frac12\zeta(3)-\ln\frac{\lambda}{m}$ | $-0.564020941345$ |
+| d) ladder | $\frac{11}{48}+\frac13\zeta(2)$ | $+0.777478022283$ |
+| e) crossed ladder | $\frac16-5\zeta(2)\ln2+\frac{13}{6}\zeta(2)+\frac54\zeta(3)$ | $-0.467645446094$ |
 
 The five rows sum to $A_1^{(4)}$ (checked exactly and to 30 digits). The logarithms cancel
 between rows b) and c). These per-graph numbers depend on how the counterterms are
@@ -140,7 +140,7 @@ Five gauge vertices and $L=2$. Classify by closed fermion loops.
 
 - **No closed loop.** The open line has five vertices $v_1,\dots,v_5$ in order, one of
   which, $v_j$, carries the external photon; the other four are paired by two photon lines.
-  If $j\in\{1,5\}$, the line from $v_j$ inward is a bridge, so $j\in\{2,3,4\}$. Of the
+  If $j\in\lbrace 1,5\rbrace $, the line from $v_j$ inward is a bridge, so $j\in\lbrace 2,3,4\rbrace $. Of the
   $3\times3$ pairings, one per value of $j$ leaves a bridge (a leg correction). The six
   1PI classes are:
 
@@ -160,7 +160,7 @@ Five gauge vertices and $L=2$. Classify by closed fermion loops.
   Reversing the open line ($v_i\mapsto v_{6-i}$, the **mirror**) exchanges C₊ with C₋ and
   S₊ with S₋, and maps L, X and the VP graph to themselves (checked on the pairings above).
 - **One closed loop with two vertices** (VP insertion): the open line has three vertices,
-  the middle one external. One contraction; the flavour sum over $f\in\{0,1,2\}$ with
+  the middle one external. One contraction; the flavour sum over $f\in\lbrace 0,1,2\rbrace $ with
   weights $c_f$ ($c_0=1$) sits inside its value (X₂₆, D-24).
 - **One closed loop with three vertices, the external photon on the loop** (Furry
   triangles): two contractions, the two cyclic orientations of the loop.
@@ -253,7 +253,7 @@ tree; a closed loop gives $-1$ (X₅).
   identities: `python3 scripts/numerics/two_loop_crosschecks.py furry`.
 - **O2-4 (tadpoles).** Tadpoles do not enter the 1PI function. For the connected and LSZ
   functions they vanish at fixed $\varepsilon$: the flavour-summed loop integrand
-  $\sum_fc_f\,\mathrm{tr}[\gamma^\mu\tilde S_f(\ell)]$ is odd in $\ell$ and decays like
+  $\sum_fc_f\thinspace \mathrm{tr}[\gamma^\mu\tilde S_f(\ell)]$ is odd in $\ell$ and decays like
   $|\ell|^{-5}$. Theorem; low risk; needed only for the LSZ form.
 
 ## 4. Stage 2 — The regulated two-loop integrals (route A)
@@ -325,7 +325,7 @@ convergent. Two side remarks that may simplify proofs:
 
 Write $\ell_s=(t_s,\vec v_s)$. Two prescriptions extend M1:
 
-- **Joint:** $\displaystyle\int_{\mathbb R^6}d^3v_1\,d^3v_2\left(\int_{\mathbb R^2}dt_1\,dt_2\,
+- **Joint:** $\displaystyle\int_{\mathbb R^6}d^3v_1\thinspace d^3v_2\left(\int_{\mathbb R^2}dt_1\thinspace dt_2\thinspace
   f_\varepsilon\right)$, then $\varepsilon\to0^+$.
 - **Nested:** `energyFirstIntegral` applied twice, $\int d^3v_2\int dt_2\int d^3v_1\int dt_1
   f_\varepsilon$.
@@ -339,14 +339,14 @@ $w=\vec v^{\mathsf T}A\vec v+V-i\varepsilon$. At one loop, F-1 showed that the a
 energy integral behaves like $1/(\omega\varepsilon^{n-1})$. At two loops it does not decay
 at all in the spatial momenta: for $A=I$,
 $$\int_{\mathbb R^2}\frac{dt}{\bigl|-|t|^2+R-i\varepsilon\bigr|^n}
-=\pi\int_0^\infty\frac{du}{|R-u-i\varepsilon|^n}\ \longrightarrow\ \pi\,c_n\,\varepsilon^{1-n}
+=\pi\int_0^\infty\frac{du}{|R-u-i\varepsilon|^n}\ \longrightarrow\ \pi\thinspace c_n\thinspace \varepsilon^{1-n}
 \quad(R\to\infty),$$
 which is independent of $R$ (numerically $628.3$ for $n=3$, $\varepsilon=0.1$, at
 $R=10,10^2,10^3$). So Tonelli fails on (energies) $\times$ (space) after parametrization,
 more severely than at one loop, and any Fubini step there must use the signed energy integral.
 The signed integral is elementary, with integer powers and no branch choice:
-$$\int_{\mathbb R^2}\frac{dt_1\,dt_2}{(-t^{\mathsf T}At+w)^n}
-=-\frac{\pi}{n-1}\,(\det A)^{-1/2}\,w^{1-n}\qquad(n\ge2,\ \mathrm{Im}w<0).$$
+$$\int_{\mathbb R^2}\frac{dt_1\thinspace dt_2}{(-t^{\mathsf T}At+w)^n}
+=-\frac{\pi}{n-1}\thinspace (\det A)^{-1/2}\thinspace w^{1-n}\qquad(n\ge2,\ \mathrm{Im}w<0).$$
 Proof: diagonalize $A$, pass to polar coordinates, and use the antiderivative of
 $(w-u)^{-n}$; $w-u\ne0$ because $\mathrm{Im}w<0$. Checked numerically for $n=2,3$,
 two values of $w$ and a non-diagonal $A$ (section 10). This replaces the holomorphy argument
@@ -563,8 +563,8 @@ numbers (D-37.3); that they have this form, and that the coefficient below is wh
 truncated vertex delivers, is obligation O2-27. The vertex factor of
 `fermionCt` is $-i(\delta_2\not k+\delta_mm)$ (V₁₉). Since
 $(\not k+m)(-\not k+m)=k^2+m^2$,
-$$\tfrac1i\tilde S\,[-i(\delta_2\not k+\delta_mm)]\,\tfrac1i\tilde S
-=\tfrac1i\Bigl[-\delta_2\tilde S+(\delta_2-\delta_m)\,m\,\tilde S^2\Bigr]+O(\varepsilon).$$
+$$\tfrac1i\tilde S\thinspace [-i(\delta_2\not k+\delta_mm)]\thinspace \tfrac1i\tilde S
+=\tfrac1i\Bigl[-\delta_2\tilde S+(\delta_2-\delta_m)\thinspace m\thinspace \tilde S^2\Bigr]+O(\varepsilon).$$
 The $O(\varepsilon)$ comes from
 $(\not k+m)\tilde S_\varepsilon=1+i\varepsilon/(k^2+m^2-i\varepsilon)$.
 It is not zero at fixed $\varepsilon$, so the identity holds only in the limit. The
@@ -573,8 +573,8 @@ $D(k)=\frac1{k^2+m_\gamma^2}-\frac1{k^2+\Lambda^2}$ by $-\delta_3k^2D(k)^2$, plu
 $k^\mu k^\nu$ terms, which reach $F_1$ only (O2-14). A `gaugeCt` insertion multiplies the
 graph by $\delta_1$. Hence, for the coefficient of $e^4$ in $F_2$ (with the Furry pair
 cancelling, O2-3):
-$$[e^4]F_2=\sum_{G\in\{\mathrm L,\mathrm X,\mathrm C_\pm,\mathrm S_\pm,\mathrm{VP}\}}F_2[G]
-+(3d_1-2d_2)\,F_2^{(2)}+(d_2-d_m)\,F_2^{*}-d_3\,F_2^{(\gamma)} .$$
+$$[e^4]F_2=\sum_{G\in\lbrace \mathrm L,\mathrm X,\mathrm C_\pm,\mathrm S_\pm,\mathrm{VP}\rbrace }F_2[G]
++(3d_1-2d_2)\thinspace F_2^{(2)}+(d_2-d_m)\thinspace F_2^{*}-d_3\thinspace F_2^{(\gamma)} .$$
 Here $F_2^{(2)}$ is the one-loop Pauli coefficient, $F_2^{*}$ the sum over the two internal
 electron lines of the mass-insertion graphs ($\tilde S\to m\tilde S^2$), and $F_2^{(\gamma)}$
 the one-loop graph with $D\to k^2D^2$. All are at fixed regulators. A single class need not
@@ -702,27 +702,27 @@ At one loop D-32 held for every $\delta_3$: the photon is an external field, and
 photon-leg term carries $q^2/(q^2+m_\gamma^2)$, which vanishes as $q\to0$ at fixed
 $m_\gamma$. At order $e^5$ the vacuum polarization also sits on an **internal** line. By
 (62.10) the first-order correction to the transverse photon factor is
-$D\to D+\Pi(k^2)\,k^2D^2$, where $\Pi$ is the frozen vacuum polarization function (Z₇) with
+$D\to D+\Pi(k^2)\thinspace k^2D^2$, where $\Pi$ is the frozen vacuum polarization function (Z₇) with
 $-\delta_3$ included. Writing $\Pi(k^2)=[\Pi(k^2)-\Pi(0)]+\Pi(0)$:
-$$F_2[\mathrm{VP}+\delta_3]=F_2\bigl[D\to\Pi_R(k^2)k^2D^2\bigr]+\Pi(0)\,F_2^{(\gamma)},\qquad
+$$F_2[\mathrm{VP}+\delta_3]=F_2\bigl[D\to\Pi_R(k^2)k^2D^2\bigr]+\Pi(0)\thinspace F_2^{(\gamma)},\qquad
 F_2^{(\gamma)}\to\tfrac1{8\pi^2}\ (m_\gamma\to0,\ \Lambda\to\infty).$$
 The second term is nonzero unless $\Pi(0)=0$, and it is not bounded as $M_f\to\infty$,
 because the unsubtracted regulated $\Pi(0)$ grows like $\ln M_f$ (recalled). The limit of
 $k^2D^2$: $k^2/(k^2+m_\gamma^2)^2=1/(k^2+m_\gamma^2)-m_\gamma^2/(k^2+m_\gamma^2)^2$, and the second
-term contributes $m_\gamma^2\,\partial_{m_\gamma^2}F_2^{(2)}=O(m_\gamma/m)$, by the one-loop
+term contributes $m_\gamma^2\thinspace \partial_{m_\gamma^2}F_2^{(2)}=O(m_\gamma/m)$, by the one-loop
 deficit bound of REGULARIZATION.md section 6. So the photon condition (Z₈) is a premise of
 the two-loop result, and the "for every $\delta_3$" of D-32 does not carry over (D-36,
 source: the decision record).
 
 - **O2-18 (VP unit).** With (Z₈), $\Pi_R=\sum_fc_f\Pi_{R,f}$, and for each flavour $f$
-  $$\Pi_{R,f}(k^2)=\frac{e^2}{2\pi^2}\int_0^1dx\,x(1-x)\ln\frac{M_f^2+x(1-x)k^2}{M_f^2}
-  =\frac{e^2}{4\pi^2}\int_0^1dv\,\rho(v)\,\frac{k^2}{k^2+4M_f^2/(1-v^2)},$$
+  $$\Pi_{R,f}(k^2)=\frac{e^2}{2\pi^2}\int_0^1dx\thinspace x(1-x)\ln\frac{M_f^2+x(1-x)k^2}{M_f^2}
+  =\frac{e^2}{4\pi^2}\int_0^1dv\thinspace \rho(v)\thinspace \frac{k^2}{k^2+4M_f^2/(1-v^2)},$$
   with $M_0=m$ and $\rho(v)=v^2(1-v^2/3)/(1-v^2)$. The first form is Srednicki (62.25),
   p. 372, at $M_f=m$ (source); it is positive for $k^2>0$. The second, spectral, form is
   **recalled**; its equality with the first is an elementary integral identity, checked
   numerically (ratio $1$ to 20 digits at $k^2=0.3$ and $5$, section 10). At $m_\gamma=0$,
   $\Lambda=\infty$, where $D=1/k^2$, it gives
-  $\Pi_{R,f}k^2D^2=\frac{e^2}{4\pi^2}\int_0^1dv\,\rho(v)/(k^2+\mu_v^2)$ with
+  $\Pi_{R,f}k^2D^2=\frac{e^2}{4\pi^2}\int_0^1dv\thinspace \rho(v)/(k^2+\mu_v^2)$ with
   $\mu_v=2M_f/\sqrt{1-v^2}$: the VP-inserted photon line is **replaced** by a
   $v$-superposition of massive photon lines of mass $\mu_v$, and the VP unit becomes a
   superposition of one-loop vertices. The superposition is exact only at $m_\gamma=0$,
@@ -731,7 +731,7 @@ source: the decision record).
   Partial fractions in $k^2$ give the finite-regulator value exactly in terms of the
   one-loop $F_2$ of a massive photon and its mass derivative (section 11.6, item 4).
   Theorem; moderate. Its limit for the electron flavour is
-  $$\int_0^1dv\,\frac{v^2(1-v^2/3)}{1-v^2}\int_0^1dx\,\frac{x^2(1-x)}{x^2+(1-x)\,\frac{4}{1-v^2}}
+  $$\int_0^1dv\thinspace \frac{v^2(1-v^2/3)}{1-v^2}\int_0^1dx\thinspace \frac{x^2(1-x)}{x^2+(1-x)\thinspace \frac{4}{1-v^2}}
   =\frac{119}{36}-\frac{\pi^2}{3}$$
   (numerics: 40 digits). The inner integral is the one-loop $F_2/r$ with photon mass
   $\lambda$, $\lambda^2/m^2=4/(1-v^2)$; it is the same function as $C_1$ in
@@ -745,7 +745,7 @@ source: the decision record).
 - **O2-19 (regulator-fermion decoupling).** By D-37.4 the masses $M_1,M_2$ are removed
   last, after $q^2\to0^+$ and after $m_\gamma\to0$, $\Lambda\to\infty$ at fixed $M_f$. So the
   object is the already-limited VP-unit contribution of one flavour of squared mass $\mu$,
-  $g(\mu)=\lim_{m_\gamma\to0,\,\Lambda\to\infty}g(\mu;m_\gamma,\Lambda)$, which exists by
+  $g(\mu)=\lim_{m_\gamma\to0,\thinspace \Lambda\to\infty}g(\mu;m_\gamma,\Lambda)$, which exists by
   O2-18 (at $m_\gamma=0$, $\Lambda=\infty$ it is the superposition of one-loop vertices with
   photon masses $2\sqrt\mu/\sqrt{1-v^2}$). The flavours $f=1,2$ contribute
   $c_1g(M_1^2)+c_2g(M_2^2)$. No uniformity in $m_\gamma$ or $\Lambda$ is needed.
@@ -754,8 +754,8 @@ source: the decision record).
   $M_2\to M_1$. Solving the conditions,
   $c_1=(M_2^2-m^2)/(M_1^2-M_2^2)$ and $c_2=(M_1^2-m^2)/(M_2^2-M_1^2)$, so with
   $h(\mu)=g(\mu)/(\mu-m^2)$
-  $$c_1g(M_1^2)+c_2g(M_2^2)=(M_1^2-m^2)(M_2^2-m^2)\,h[M_1^2,M_2^2]
-  =(M_1^2-m^2)(M_2^2-m^2)\int_0^1h'\bigl(M_2^2+\theta(M_1^2-M_2^2)\bigr)\,d\theta ,$$
+  $$c_1g(M_1^2)+c_2g(M_2^2)=(M_1^2-m^2)(M_2^2-m^2)\thinspace h[M_1^2,M_2^2]
+  =(M_1^2-m^2)(M_2^2-m^2)\int_0^1h'\bigl(M_2^2+\theta(M_1^2-M_2^2)\bigr)\thinspace d\theta ,$$
   a divided difference. The obligation is therefore a **derivative bound** on the limited
   function, for example $|h'(\mu)|\lesssim m^2\mu^{-3}\ln(\mu/m^2)$ for $\mu$ beyond a
   threshold (it follows from $|g|\lesssim(m^2/\mu)\ln(\mu/m^2)$ together with
@@ -963,7 +963,7 @@ At fixed $m_\gamma>0$ every unit is finite. As $m_\gamma\to0$:
   $a_{\mathrm L}=a_{\mathrm X}=a_{\mathrm{VP}}=0$ (BMR-I p. 834, item a), and p. 852),
   and $a_{\mathrm S}+a_{\mathrm C}=0$ by O2-15. **Caution (numerics, 11.3 and 11.6):** at
   finite $\Lambda$ the coefficients of S and C alone are $\pm1$ only up to terms
-  $\pm c\,m^2/\Lambda^2$ ($c\approx0.67$), which cancel in S$+$C. So the expansion with
+  $\pm c\thinspace m^2/\Lambda^2$ ($c\approx0.67$), which cancel in S$+$C. So the expansion with
   $\Lambda$-independent $a_U$ holds for the groupings S$+$C, L, X, VP, not for S and C
   separately, and a joint limit in $(m_\gamma,\Lambda)$ exists for S$+$C but not for S or C
   alone. State the obligation on S$+$C (as O2-25 does). Conclusion: at fixed $M_1,M_2$ the regulated
@@ -978,7 +978,7 @@ At fixed $m_\gamma>0$ every unit is finite. As $m_\gamma\to0$:
 **The joint limit in $q^2$ and $m_\gamma$ does not exist at order $e^5$.** The frozen
 one-loop headlines (I) and (H) take $q^2\to0^+$ jointly with the regulator limit, one $\delta$
 bounding both $q^2$ and $m_\gamma$. That pattern cannot be copied. At $q^2\ne0$ the
-order-$e^4$ Pauli form factor has an infrared logarithm $\ln(\lambda/m)\,B(t)F_2^{(2)}(t)$,
+order-$e^4$ Pauli form factor has an infrared logarithm $\ln(\lambda/m)\thinspace B(t)F_2^{(2)}(t)$,
 with $B(0)=0$ but $B(t)\ne0$ for $t\ne0$ (BMR-I (1.20), p. 834), carried by ladder plus
 crossed (BMR-I p. 834, item c), source). BMR04 (117) shows the same in dimensional regularization:
 $F_2^{(2l)}$ has an infrared pole $-q^2/\bigl(6(D-4)\bigr)$ at order $q^2$ (source). Near
@@ -986,7 +986,7 @@ $t=0$, $|B|\approx q^2/(3m^2)$ (the small-$t$ expansion of BMR-I (1.18a); **reca
 $[r^2]F_2$ contains about $(q^2/6m^2)\ln(m/m_\gamma)$, using $F_2^{(2)}(0)=\tfrac12$; the
 coefficient agrees with BMR04's pole under the standard correspondence
 $1/(D-4)\leftrightarrow\ln(\lambda/m)$ (**recalled**). With $q^2=\delta m^2/2$ and
-$m_\gamma=m\,e^{-100/\delta}$ this term is about $8$, so no choice of $(\delta,R)$ works.
+$m_\gamma=m\thinspace e^{-100/\delta}$ this term is about $8$, so no choice of $(\delta,R)$ works.
 
 **Ruled order (D-37.1, D-37.4).** $\varepsilon\to0^+$ at fixed everything; then
 $q^2\to0^+$ at fixed regulators, uniformly over on-shell pairs (O2-22); then
@@ -1042,7 +1042,7 @@ polylogarithm or Nielsen function**, and no closed form is expected for $\zeta(3
   $\mathrm{Li}_3(\tfrac12)=\tfrac78\zeta(3)-\tfrac12\zeta(2)\ln2+\tfrac16\ln^32$, the
   reflection $\mathrm{Li}_2(x)+\mathrm{Li}_2(1-x)=\zeta(2)-\ln x\ln(1-x)$, and the
   definite integrals that the reduction produces, for example
-  $\int_0^1\ln x\ln(1+x)\,dx/x=-\tfrac34\zeta(3)$. The values at $\tfrac12$ and the last
+  $\int_0^1\ln x\ln(1+x)\thinspace dx/x=-\tfrac34\zeta(3)$. The values at $\tfrac12$ and the last
   integral are checked numerically (section 10); the identities are classical (**recalled**).
   Infrastructure; moderate (FTC with singular endpoints, Abel summation at $x=\pm1$).
   **Status (2026-11-18): proved for the listed values and identities** (`QED/Polylog/`).
@@ -1254,7 +1254,7 @@ with AKN. The independent review (2026-11-17) re-checked the rendered pages and 
 items 1, 2, 3, 5 and 6 with its own evidence, given after each item; it refuted item 4, which
 is withdrawn.
 
-1. **(7.5), prefactor.** AHKN prints $(-\tfrac14)^2\,2$; AKN (67) has $(-\alpha/4\pi)^2$
+1. **(7.5), prefactor.** AHKN prints $(-\tfrac14)^22$; AKN (67) has $(-\alpha/4\pi)^2$
    with no factor 2. AHKN's own (4.31) at $n=2$ gives $(-\tfrac14)^2(n-1)!=\tfrac1{16}$. With
    $\tfrac1{16}$ the integral reproduces $0.218$; with the 2 it would be $0.437$.
    *Confirmed:* (4.31) at $n=2$ gives $\tfrac1{16}$, AKN (67) has no 2, and $\tfrac1{16}$
@@ -1262,7 +1262,7 @@ is withdrawn.
 2. **(7.6), $G$.** AHKN prints $G=z_1A_1+z_2A_2+z_2A_3$; AKN (57) has $G=\sum z_iA_i$.
    Evidence: AHKN (4.46) and (7.10), and the $1\leftrightarrow3$ symmetry of $M_{4a}$.
    *Confirmed:* the printed $G$ differs from $\sum z_iA_i$ by $(z_2-z_3)A_3\ne0$; with it,
-   $V\le0$ on about $0.56\%$ of the simplex interior (minimum $-0.058$), so the integrand is
+   $V\le0$ on about $0.56$% of the simplex interior (minimum $-0.058$), so the integrand is
    not even integrable.
 3. **(7.7), $N_0$ and the $z_2$ term of $Z_0$.** AHKN prints
    $N_0=8G(2A_1A_2A_3-\sum A_iA_j-\sum A_i)$ and the $z_2$ term
@@ -1284,9 +1284,9 @@ is withdrawn.
    $-8\sum C_{ij}=-24z_az_b/U$, which is AKN's $C_0$ exactly (independent review).
 5. **(7.9), $N_1$.** AHKN prints $N_1=8GB_{12}(2-A_3)$; AKN (71) has
    $8z_3A_3B_{12}(2-A_3)$. With the full $G$, the $K_{12}$ term behaves like $t^{-2}$ as
-   $z_3,z_b\sim t\to0$ (measure $t\,dt$), a spurious log divergence. $z_3A_3=G_{G/S}$ is
+   $z_3,z_b\sim t\to0$ (measure $t\thinspace dt$), a spurious log divergence. $z_3A_3=G_{G/S}$ is
    what the factorization (AKN (72), CK-UV (2.17)) requires. *Confirmed:* the power count
-   $t^{-2}\cdot t\,dt$ as $z_3,z_b\to0$; numerically $-31.4,-33.6,-35.3$ on successive grids,
+   $t^{-2}\cdot t\thinspace dt$ as $z_3,z_b\to0$; numerically $-31.4,-33.6,-35.3$ on successive grids,
    growing logarithmically.
 6. **(7.10), $A_i$.** AHKN prints $A_i=1-z_1B_{1i}-z_2B_{2i}-z_3B_{3i}$; AKN (70) says
    "the same form as (55)", which has $/U$. $A_i$ must be homogeneous of degree 0 (AHKN
@@ -1294,12 +1294,12 @@ is withdrawn.
    (70) refers back to (55), and without it the integral diverges numerically.
 
 Numerical confirmation (section 10): with AKN (67), (68), (70), (71) the $K$-subtracted
-crossing integral $\Delta M_{4a}$ evaluates to $0.22260,\,0.21925,\,0.21856,\,0.21840$ on
+crossing integral $\Delta M_{4a}$ evaluates to $0.22260,\thinspace 0.21925,\thinspace 0.21856,\thinspace 0.21840$ on
 $24^4,40^4,64^4,96^4$ Gauss–Legendre nodes with endpoint clustering. Successive differences
 shrink by about 4.5, which extrapolates to about $0.21835$, matching AHKN (7.17) and AKN
-(96), $0.218\,347(32)$. The independent review reproduced $0.222603$ at $24^4$ with the
+(96), $0.218347(32)$. The independent review reproduced $0.222603$ at $24^4$ with the
 same clustering, and with stronger clustering obtained
-$0.218420,\,0.218361,\,0.218339,\,0.218335$ on $48^4,64^4,96^4,128^4$ nodes. With AHKN
+$0.218420,\thinspace 0.218361,\thinspace 0.218339,\thinspace 0.218335$ on $48^4,64^4,96^4,128^4$ nodes. With AHKN
 (7.5)–(7.10) as printed (only the factor 2 of (7.5) removed) the same quadrature does not
 settle ($-108,-134,-155$ on $16^4,24^4,32^4$ nodes), as items 3 and 5 predict. Items 1–3, 5
 and 6 have now had the independent check that the ledger rules require; recording them in
@@ -1357,7 +1357,7 @@ Method:
 
 - **Representation.** Each graph is written in the covariant Feynman-parametric form of 4.4,
   with the 8-dimensional loop integral done in closed form, including the
-  $\ell\ell\to-g\,(U^{-1})\Delta/(2(n-5))$ rule. These numerics test the **parametric values**,
+  $\ell\ell\to-g\thinspace (U^{-1})\Delta/(2(n-5))$ rule. These numerics test the **parametric values**,
   not the energy-first prescription. O2-7, O2-8 and O2-20 are untested here.
 - **Photon lines.** Each Pauli–Villars photon is the difference of the masses $m_\gamma$ and
   $\Lambda$, combined point by point in the integrand.
@@ -1373,7 +1373,7 @@ Method:
   $|\text{fine}-\text{coarse}|$, which is a heuristic, not a bound.
 - **S in insertion form.** The on-shell renormalized Pauli–Villars self-energy is a mass
   superposition,
-  $\Sigma_R(k)=\tfrac r4\int_0^1\!\frac{dx}x\int_{m_\gamma^2}^{\Lambda^2}\!d\mu\,
+  $\Sigma_R(k)=\tfrac r4\int_0^1\negthinspace \frac{dx}x\int_{m_\gamma^2}^{\Lambda^2}\negthinspace d\mu\thinspace
   (\not k-m)^2(\alpha\not k+\beta)/(M^2-k^2)$, with $M^2=m^2/(1-x)+\mu/x$. With its two
   adjacent propagators it becomes a single line of mass $M$. The S unit is then an outer
   one-loop vertex integrated over $(x,\mu)$. Its integrand has no power-like cancellation.
@@ -1409,7 +1409,7 @@ Quadrature errors: L $3\times10^{-8}$, C $10^{-4}$, S $10^{-5}$, X $2\times10^{-
 
 - **Bare graphs.** $\delta_1$ falls by $\tfrac12\ln10$ per factor 10 in $\Lambda$
   ($\delta_1\ni-\tfrac12r\ln\Lambda$). The bare L and C graphs grow by $0.56$ and $1.12$,
-  i.e. by $\tfrac12\ln10\,F_2^{(2)}$ and twice that, as the counterterms require.
+  i.e. by $\tfrac12\ln10\thinspace F_2^{(2)}$ and twice that, as the counterterms require.
 - **Units.** Every unit settles. Successive differences shrink by about 9 per factor 3 in
   $\Lambda$, which is the $\Lambda^{-2}$ behaviour expected of the decoupling terms. Claim
   (a) of the plan holds for every unit.
@@ -1421,7 +1421,7 @@ Quadrature errors: L $3\times10^{-8}$, C $10^{-4}$, S $10^{-5}$, X $2\times10^{-
 - **A finding for O2-23.** For S and C separately, the finite-$\Lambda$ remainder depends on
   $m_\gamma$:
   - $S(100)-S(1000)=1.18,1.34,1.49,1.64\times10^{-3}$ at $m_\gamma=10^{-2},10^{-3},10^{-4},10^{-5}$.
-  - That is about $0.67\,(m^2/\Lambda^2)\ln(m/m_\gamma)$, and C carries the opposite term.
+  - That is about $0.67\thinspace (m^2/\Lambda^2)\ln(m/m_\gamma)$, and C carries the opposite term.
   - S$+$C is free of it at every $\Lambda$.
   - L, X and VP have $m_\gamma$-independent remainders: $1.9\times10^{-4}$,
     $5.7\times10^{-5}$ and $1.6\times10^{-5}$ between $\Lambda=100$ and $1000$.
@@ -1525,7 +1525,7 @@ numerical checks of the covariant parametric values. Items for the plan:
 
 1. **O2-23 should use the infrared-finite groupings.** At finite $\Lambda$ the infrared
    coefficients of S and C alone are not $\pm1$ exactly: they carry
-   $\pm0.67\,m^2/\Lambda^2$ (11.3). So "$a_U\ln m_\gamma+b_U(\Lambda)+o(1)$ with $a_U$
+   $\pm0.67\thinspace m^2/\Lambda^2$ (11.3). So "$a_U\ln m_\gamma+b_U(\Lambda)+o(1)$ with $a_U$
    independent of $\Lambda$" is false for S and C, and a joint limit
    $(m_\gamma,\Lambda)\to(0,\infty)$ of S or C alone fails along $m_\gamma=e^{-\Lambda^3}$.
    S$+$C, L, X and VP each have $a=0$ at every $\Lambda$ tested, to within the fit
@@ -1546,8 +1546,8 @@ numerical checks of the covariant parametric values. Items for the plan:
    $\ln\Lambda$, and $\delta_m\sim\ln\Lambda$.
 4. **O2-18 has an exact finite-regulator form.** By partial fractions in $k^2$, the VP unit
    at finite $(m_\gamma,\Lambda,M_f)$ equals
-   $$\int_0^1dv\,\rho(v)\sum_fc_f\Bigl[A\,f(\mu_v^2)
-   +\sum_{c\in\{m_\gamma^2,\Lambda^2\}}\bigl(B_cf(c)-E_cf'(c)\bigr)\Bigr],$$
+   $$\int_0^1dv\thinspace \rho(v)\sum_fc_f\Bigl[A\thinspace f(\mu_v^2)
+   +\sum_{c\in\lbrace m_\gamma^2,\Lambda^2\rbrace }\bigl(B_cf(c)-E_cf'(c)\bigr)\Bigr],$$
    where $f$ is the one-loop $F_2$ of a massive photon and $A,B_c,E_c$ are the
    partial-fraction coefficients of $k^4D^2/(k^2+\mu_v^2)$. The difference from the
    superposition at $m_\gamma=0$, $\Lambda=\infty$ is then explicit.

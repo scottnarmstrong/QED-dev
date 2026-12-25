@@ -6,6 +6,12 @@ separate steps. The generator scripts are not trusted. If a certificate is wrong
 tampered with, the kernel check fails; it cannot produce a false theorem. The data is stored as
 Lean modules under `QED/Numerics/Certificates/` so that `lake build` checks it.
 
+**Scope of this page.** It documents the certificates of the one-loop pilot. The two- and three-loop proofs
+also contain a large amount of generated data that the kernel checks: polylogarithm enclosures in `QED/Polylog/`, and the
+integral reductions and master integrals in `QED/ThreeLoopD/` and `QED/ThreeLoopE/`. Those files are ordinary
+Lean modules, documented in their headers; the generators that are kept are under
+[`scripts/numerics/`](../scripts/numerics).
+
 ## Pauli enclosures (packet Q; decisions D-34, D-35)
 
 **Theorems served.** These certificates prove packet Q's (Q₁), (Q₂) and (Q₃). Take

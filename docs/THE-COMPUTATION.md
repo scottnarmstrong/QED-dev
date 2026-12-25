@@ -11,17 +11,17 @@ references at the end give the published values and their uncertainties.
 ## 1. What is being computed
 
 An electron has spin, and with it a magnetic moment: it behaves like a very small bar magnet. The
-moment is proportional to the spin, with a constant of proportionality $g\,e/2m$, where $e$ and $m$
+moment is proportional to the spin, with a constant of proportionality $g\thinspace e/2m$, where $e$ and $m$
 are the electron's charge and mass and $g$ is a pure number, the *g-factor*. Dirac's relativistic
 equation for the electron [1] predicts $g=2$ exactly. In 1947–48 Kusch and Foley [2] measured a value
 slightly larger than 2. The excess is the *anomalous magnetic moment*,
 
-$$a_e=\frac{g-2}{2}\approx 0.001\,159\,652\,180\,59 .$$
+$$a_e=\frac{g-2}{2}\approx 0.00115965218059 .$$
 
 In quantum electrodynamics (QED), the quantum theory of electrons and photons, $a_e$ comes from the
 electron's interaction with virtual photons and virtual electron–positron pairs. It is computed as a
 power series in the fine-structure constant $\alpha\approx1/137.036$, written in the variable
-$\alpha/\pi\approx0.002\,32$:
+$\alpha/\pi\approx0.00232$:
 
 $$a_e=\sum_{n\ge1}A_1^{(2n)}\left(\frac{\alpha}{\pi}\right)^{n}+a_e(\mu,\tau)+a_e(\text{hadronic})+a_e(\text{electroweak}).$$
 
@@ -47,33 +47,44 @@ QED. The two-loop coefficient (7 diagrams) was first computed by Karplus and Kro
 error in that work was found, and the correct value obtained, by Petermann [5] and independently by
 Sommerfield [6] in 1957. Its closed form is
 
-$$A_1^{(4)}=\frac{197}{144}+\frac{\pi^2}{12}-\frac{\pi^2}{2}\ln2+\frac34\zeta(3)=-0.328\,478\,965\,579\ldots$$
+$$A_1^{(4)}=\frac{197}{144}+\frac{\pi^2}{12}-\frac{\pi^2}{2}\ln2+\frac34\zeta(3)=-0.328478965579\ldots$$
 
 The three-loop coefficient (72 diagrams) was evaluated analytically set by set over more than two
 decades, a program completed by Laporta and Remiddi in 1996 [7]:
 
-$$A_1^{(6)}=\frac{83}{72}\pi^2\zeta(3)-\frac{215}{24}\zeta(5)+\frac{100}{3}\left[\mathrm{Li}_4\!\left(\tfrac12\right)+\frac{\ln^42}{24}-\frac{\pi^2\ln^22}{24}\right]-\frac{239}{2160}\pi^4+\frac{139}{18}\zeta(3)-\frac{298}{9}\pi^2\ln2+\frac{17101}{810}\pi^2+\frac{28259}{5184}=1.181\,241\,456\,587\ldots$$
+$$A_1^{(6)}=\frac{83}{72}\pi^2\zeta(3)-\frac{215}{24}\zeta(5)+\frac{100}{3}\left[\mathrm{Li}_4\negthinspace \left(\tfrac12\right)+\frac{\ln^42}{24}-\frac{\pi^2\ln^22}{24}\right]-\frac{239}{2160}\pi^4+\frac{139}{18}\zeta(3)-\frac{298}{9}\pi^2\ln2+\frac{17101}{810}\pi^2+\frac{28259}{5184}=1.181241456587\ldots$$
 
 The four-loop coefficient (891 diagrams) was computed numerically over many years by Kinoshita and
 collaborators. In 2017 Laporta evaluated all 891 diagrams to 1100 digits [8], "finalizing a
-twenty-year effort" in his words, and obtained $A_1^{(8)}=-1.912\,245\,764\,926\,445\,574\ldots$.
+twenty-year effort" in his words, and obtained $A_1^{(8)}=-1.912245764926445574\ldots$.
 He fitted a semi-analytic expression to this value. It contains harmonic polylogarithms at roots of
 unity, one-dimensional integrals of products of complete elliptic integrals, and six pieces still
 known only numerically (to 4800 digits). His value agrees with the numerical result of Aoyama,
-Hayakawa, Kinoshita and Nio, $-1.912\,98(84)$, within 0.9 standard deviations. The five-loop
+Hayakawa, Kinoshita and Nio, $-1.91298(84)$, within 0.9 standard deviations. The five-loop
 coefficient is the subject of section 3.
 
-**Experiment.** Modern measurements observe a single electron held in a Penning trap.
+**Experiment.** Kusch and Foley compared the magnetic properties of atoms. From the 1960s, experiments
+measured $a_e$ directly, from the difference between the rate at which an electron's spin turns in a
+magnetic field and the rate at which the electron circles in it. The Michigan experiments did this with many
+electrons at 100 keV. Since 1977 the best measurements observe a single electron, or a single positron,
+held in a Penning trap.
 
-| Year | Measurement | Uncertainty of $a_e$ | Relative to $g/2$ | Relative to $a_e$ |
+| Year | Measurement | Measured $a_e$ | Uncertainty | Relative to $a_e$ |
 | --- | --- | ---: | ---: | ---: |
-| 1987 | Van Dyck, Schwinberg, Dehmelt [16] | ≈ 4 × 10⁻¹² | ≈ 4 ppt | ≈ 4 ppb |
-| 2006 | Odom, Hanneke, D'Urso, Gabrielse [17] | ≈ 0.76 × 10⁻¹² | ≈ 0.76 ppt | ≈ 0.65 ppb |
-| 2008 | Hanneke, Fogwell, Gabrielse [18] | 0.28 × 10⁻¹² | 0.28 ppt | 0.24 ppb |
-| 2023 | Fan, Myers, Sukra, Gabrielse [19] | 0.13 × 10⁻¹² | 0.13 ppt | 0.11 ppb |
+| 1948 | Kusch, Foley [2] | 0.00119(5) | 5 × 10⁻⁵ | 4% |
+| 1961 | Schupp, Pidd, Crane [25] | 0.0011609(24) | 2.4 × 10⁻⁶ | 0.2% |
+| 1963 | Wilkinson, Crane [26] | 0.001159622(27) | 2.7 × 10⁻⁸ | 23 ppm |
+| 1971 | Wesley, Rich [27] | 0.0011596577(35) | 3.5 × 10⁻⁹ | 3 ppm |
+| 1977 | Van Dyck, Schwinberg, Dehmelt [28] | 0.001159652410(200) | 2 × 10⁻¹⁰ | 0.17 ppm |
+| 1981 | Schwinberg, Van Dyck, Dehmelt [29], positron | 0.001159652222(50) | 5 × 10⁻¹¹ | 43 ppb |
+| 1987 | Van Dyck, Schwinberg, Dehmelt [16, 30] | 0.0011596521884(43) | 4.3 × 10⁻¹² | 3.7 ppb |
+| 2006 | Odom, Hanneke, D'Urso, Gabrielse [17] | 0.00115965218085(76) | 7.6 × 10⁻¹³ | 0.66 ppb |
+| 2008 | Hanneke, Fogwell, Gabrielse [18] | 0.00115965218073(28) | 2.8 × 10⁻¹³ | 0.24 ppb |
+| 2023 | Fan, Myers, Sukra, Gabrielse [19] | 0.00115965218059(13) | 1.3 × 10⁻¹³ | 0.11 ppb |
 
-The 2023 result is $g/2=1.001\,159\,652\,180\,59(13)$. The 1987 and 2006 uncertainties are inferred
-from the 2008 paper, which reports an uncertainty 15 and 2.7 times smaller than theirs.
+The digits in parentheses are the uncertainty of the last digits. The 2023 result is usually quoted as
+$g/2=1.00115965218059(13)$, that is $1+a_e$. The 1987 value is taken from [30], where it is quoted; the
+other older values are from the abstracts of the papers. The table is a selection, not every measurement.
 
 ## 3. Five loops: two independent computations
 
@@ -161,7 +172,7 @@ to Laporta's 1100 digits in 2017. At five loops there is still no exact value.
 
 ## 5. What each loop buys
 
-With the CODATA 2022 value $\alpha^{-1}=137.035\,999\,177$ [22], so $\alpha/\pi=0.002\,322\,819\,464$,
+With the CODATA 2022 value $\alpha^{-1}=137.035999177$ [22], so $\alpha/\pi=0.002322819464$,
 the terms of the series are as follows. The last column is the uncertainty in each coefficient at which
 its contribution would be uncertain by the 2023 experimental uncertainty, $1.3\times10^{-13}$.
 
@@ -192,20 +203,65 @@ and tau terms of those orders; the error is the size of everything omitted, rela
 | 5 loops, with hadronic and electroweak terms | ≈ 1 × 10⁻¹¹ (theory, excluding $\alpha$) | ≈ 10 (experiment) | ≈ 13 (experiment) |
 
 The number of correct digits is about $-\log_{10}$ of the relative error. Because $a_e$ is about
-$10^{-3}$ of $g/2=1.001\,159\ldots$, each digit count for $g/2$ is about three more than for $a_e$. At
+$10^{-3}$ of $g/2=1.001159\ldots$, each digit count for $g/2$ is about three more than for $a_e$. At
 three loops the error is dominated by the four-loop term; at four loops, by the hadronic and five-loop
 terms. For predicting $a_e$ alone, $A_1^{(6)}$ to about $\pm10^{-3}$ would already be enough at
 three loops: it moves $a_e$ by at most $1.3\times10^{-11}$, under a quarter of the four-loop term.
-This project aims higher than that (see section 6).
+This project proved much more than that: the electron coefficient exactly, and the total with muon and tau to
+$\pm10^{-6}$ (section 6).
 
 With all five loops and the non-QED terms, the theory's own uncertainty, from the five-loop and
 hadronic terms, is about $10^{-14}$ in $a_e$ [12, 14], below the experimental $1.3\times10^{-13}$.
 The limiting input is then $\alpha$ itself, since $a_e$ is very nearly proportional to it. The two
 most precise determinations of $\alpha$ come from measuring the recoil of atoms absorbing photons:
-caesium at Berkeley in 2018, $\alpha^{-1}=137.035\,999\,046(27)$ [20], and rubidium at the
-Laboratoire Kastler Brossel in Paris in 2020, $\alpha^{-1}=137.035\,999\,206(11)$ [21]. They
+caesium at Berkeley in 2018, $\alpha^{-1}=137.035999046(27)$ [20], and rubidium at the
+Laboratoire Kastler Brossel in Paris in 2020, $\alpha^{-1}=137.035999206(11)$ [21]. They
 differ by more than five standard deviations [21], and the predictions of $a_e$ they give differ by
 about $1.4\times10^{-12}$, ten times the experimental uncertainty.
+
+### Three loops against 75 years of experiments
+
+With the CODATA 2022 value of $\alpha$ and the coefficients through three loops, including the muon and tau terms,
+
+$$a_e^{\text{3 loops}}=0.00115965223396\ldots\qquad\text{and}\qquad a_e^{\text{measured}}=0.00115965218059(13).$$
+
+The two agree in the first seven significant digits, $0.001159652$, so $g/2$ agrees in the first ten. The difference is
+$5.3\times10^{-11}$, and the four-loop term $-5.57\times10^{-11}$ accounts for nearly all of it.
+
+The next table compares this error with the uncertainty of each experiment in section 2. The number of digits is
+$-\log_{10}$ of the relative uncertainty, as above. The last column is the error of the three-loop prediction,
+$5.4\times10^{-11}$ (everything omitted), divided by the experimental uncertainty.
+
+| Year | Uncertainty of $a_e$ | Digits of $a_e$ | Digits of $g/2$ | Three-loop error ÷ uncertainty | Loops needed |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 1948 | 5 × 10⁻⁵ | 1.4 | 4.3 | 0.000001 | 1 |
+| 1961 | 2.4 × 10⁻⁶ | 2.7 | 5.6 | 0.00002 | 1 |
+| 1963 | 2.7 × 10⁻⁸ | 4.6 | 7.6 | 0.002 | 2 |
+| 1971 | 3.5 × 10⁻⁹ | 5.5 | 8.5 | 0.02 | 3 |
+| 1977 | 2 × 10⁻¹⁰ | 6.8 | 9.7 | 0.3 | 3 |
+| 1981 | 5 × 10⁻¹¹ | 7.4 | 10.3 | 1.1 | 3 or 4 (about equal) |
+| 1987 | 4.3 × 10⁻¹² | 8.4 | 11.4 | 12 | 4 |
+| 2006 | 7.6 × 10⁻¹³ | 9.2 | 12.1 | 70 | 4, with the hadronic term |
+| 2008 | 2.8 × 10⁻¹³ | 9.6 | 12.6 | 190 | 5, with the hadronic term |
+| 2023 | 1.3 × 10⁻¹³ | 10.0 | 12.9 | 410 | 5, with the hadronic term |
+
+"Loops needed" is the smallest number of loops at which the omitted terms are no larger than the experimental
+uncertainty.
+
+- **Until about 1981 three loops were enough.** The omitted terms were smaller than the experimental
+  uncertainty, or about equal to it.
+- **Since 1987 they are not.** The 1987 measurement was already 12 times more precise than the three-loop
+  prediction, and the 2023 measurement is about 400 times more precise.
+- **The proved numbers are not what limits this.** The proved interval $1.181233<C<1.181235$ for the
+  three-loop coefficient with muon and tau corresponds to an interval of width $2.5\times10^{-14}$ in $a_e$, five
+  times smaller than the 2023 uncertainty. What is missing is the four-loop term. Its coefficient is
+  needed to about $\pm0.004$, that is, to about three digits, to match the 2023 experiment.
+
+Two cautions. The table applies today's knowledge to old experiments. In the 1970s the three-loop coefficient was
+known only approximately, and $\alpha$ was known less well, so the theory of the time was less precise than the table suggests. And
+the comparison is ordinary arithmetic with an input value of $\alpha$, not a Lean theorem: Lean proves the
+coefficients. The choice of $\alpha$ does not matter at this level: the Berkeley and Paris values differ
+by $1.4\times10^{-12}$ in $a_e$, about 40 times less than the three-loop error.
 
 ## 6. What this project does differently
 
@@ -244,7 +300,7 @@ explains this in more detail.
   $F_2\to\alpha/2\pi$ and $g\to2(1+\alpha/2\pi)$, where $F_2$ is the magnetic form factor. A
   kernel-checked enclosure for the CODATA 2022 value of $\alpha$ places $\alpha/2\pi$ in the interval
 
-  $$0.001\,161\,409\,731\,9 < \frac{\alpha}{2\pi} < 0.001\,161\,409\,732\,3 .$$
+  $$0.0011614097319 < \frac{\alpha}{2\pi} < 0.0011614097323 .$$
 
 - **Two loops.** The complete mass-independent coefficient, exactly: the magnetic form factor of the
   two-loop electron–photon vertex tends to the closed form
@@ -252,19 +308,20 @@ explains this in more detail.
   limit is this exact expression, not a decimal approximation, so the derivation reproduces the
   Petermann–Sommerfield result itself. A separate, much smaller theorem evaluates the expression
   numerically, to sixteen significant digits, confirming that it is the published number
-  $-0.328\,478\,965\,579\,193\,78\ldots$:
+  $-0.32847896557919378\ldots$:
 
-  $$-0.328\,478\,965\,579\,193\,80 < A_1^{(4)} < -0.328\,478\,965\,579\,193\,76 .$$
+  $$-0.32847896557919380 < A_1^{(4)} < -0.32847896557919376 .$$
 
   These bounds come from kernel-checked interval arithmetic on $\pi$, $\ln2$ and $\zeta(3)$, and
   can be tightened further. The mass-dependent two-loop terms from a muon or tau loop are also
   proved, as exact functions of the mass ratio, with certified enclosures at the measured ratios.
-  The two-loop theorems concern the one-particle-irreducible vertex, which is all the coefficient
-  needs; extending the full chain to the measured magnetic moment at two loops, as was done at one
-  loop, is future work.
+  The main two-loop theorem concerns the one-particle-irreducible vertex, which is all the coefficient
+  needs. The same limit, with the muon and tau terms, is also proved for the model's full amplitude of an
+  electron in an external field (the LSZ amplitude). What remains is to restate it as a value of $g$, as was done at
+  one loop.
 
 The one- and two-loop main theorems have also been re-checked by two independent proof checkers in
-addition to Lean's own kernel. The two-loop result alone took about 320 Lean files and 100,000 lines.
+addition to Lean's own kernel, and the three-loop theorems below by one. The two-loop result alone took about 320 Lean files and 100,000 lines.
 Formalizing the calculation also found five misprints in the primary textbook source
 ([errata](ERRATA-AND-DEVIATIONS.md)).
 
@@ -272,7 +329,7 @@ Formalizing the calculation also found five misprints in the primary textbook so
 coefficient $A_1^{(6)}$ equals the closed form of Laporta and Remiddi. The 72 diagrams fall into five
 gauge-invariant sets, and each has its own theorem: two one-loop vacuum-polarization bubbles in a
 chain on the photon line of the one-loop diagram (with its counterterm partners), whose contribution
-is $\frac83\zeta(3)-\frac{4}{135}\pi^2-\frac{943}{324}\approx0.002\,558\,52$; the two-loop vacuum
+is $\frac83\zeta(3)-\frac{4}{135}\pi^2-\frac{943}{324}\approx0.00255852$; the two-loop vacuum
 polarization in the one-loop vertex (3 diagrams); the one-loop vacuum polarization in the two-loop
 vertex (12 diagrams); the light-by-light diagrams (6 diagrams); and the diagrams without fermion loops
 (50 diagrams). A last theorem adds them up.
@@ -280,7 +337,7 @@ vertex (12 diagrams); the light-by-light diagrams (6 diagrams); and the diagrams
 **Done: muon and tau at three loops, with proved bounds.** With any number of heavier leptons, Lean
 proves that the three-loop coefficient is $A_1^{(6)}$ plus explicit vacuum-polarization integrals
 plus one light-by-light term for each heavier lepton. For the muon and the tau at their measured mass
-ratios it proves that the total lies between $1.181\,233$ and $1.181\,235$. The 50 diagrams with a
+ratios it proves that the total lies between $1.181233$ and $1.181235$. The 50 diagrams with a
 muon or tau loop change the coefficient by about $-7.4\times10^{-6}$. The proved interval is narrow
 enough to see the effect of the muon, but not that of the tau (about $-6.6\times10^{-8}$). It is a bound,
 not a closed form. Values in the literature are much sharper; they were used only for comparison.
@@ -291,10 +348,13 @@ $\mathrm{Li}_4(\frac12)$, and Lean derives that closed form from the model, set 
 two loops. Laporta and Remiddi's closed form is a definition in Lean,
 with a kernel-checked evaluation to sixteen significant digits,
 
-$$1.181\,241\,456\,587\,199\,5 < A_1^{(6)}\big|_{\text{Laporta–Remiddi}} < 1.181\,241\,456\,587\,200\,3 .$$
+$$1.1812414565871995 < A_1^{(6)}\big|_{\text{Laporta–Remiddi}} < 1.1812414565872003 .$$
 
-The theorem has the same scope as at two loops: it concerns the one-particle-irreducible vertex, with
-the photon mass, the cutoff and the regulator masses taken to their limits. The hardest part was the
+The theorem has the scope of the main two-loop theorem: it concerns the one-particle-irreducible vertex, with
+the photon mass, the cutoff and the regulator masses taken to their limits. The step to the full amplitude has
+not been done at three loops. AI agents audited the three-loop results
+([electron](campaign/HE6-AUDIT.md), [muon and tau](campaign/MASS3-TOTAL-AUDIT.md)); they have not been
+refereed by people. The hardest part was the
 set without fermion loops. Its integrals were reduced to a list of master integrals, each evaluated exactly,
 and the limits of all diagrams were linked to the model by one integrable bound.
 
@@ -372,3 +432,19 @@ the next phase; [HQ](../README.md#the-next-phase-four-loops) explains what it in
 24. T. Kinoshita and W. B. Lindquist, "Eighth-order anomalous magnetic moment of the electron",
     *Phys. Rev. Lett.* **47**, 1573–1576 (1981).
     [doi:10.1103/PhysRevLett.47.1573](https://doi.org/10.1103/PhysRevLett.47.1573)
+25. A. A. Schupp, R. W. Pidd and H. R. Crane, "Measurement of the g factor of free, high-energy
+    electrons", *Phys. Rev.* **121**, 1–17 (1961).
+    [doi:10.1103/PhysRev.121.1](https://doi.org/10.1103/PhysRev.121.1)
+26. D. T. Wilkinson and H. R. Crane, "Precision measurement of the g factor of the free electron",
+    *Phys. Rev.* **130**, 852–863 (1963).
+    [doi:10.1103/PhysRev.130.852](https://doi.org/10.1103/PhysRev.130.852)
+27. J. C. Wesley and A. Rich, "High-field electron g−2 measurement", *Phys. Rev. A* **4**, 1341–1363
+    (1971). [doi:10.1103/PhysRevA.4.1341](https://doi.org/10.1103/PhysRevA.4.1341)
+28. R. S. Van Dyck Jr., P. B. Schwinberg and H. G. Dehmelt, "Precise measurements of axial, magnetron,
+    cyclotron, and spin-cyclotron-beat frequencies on an isolated 1-meV electron", *Phys. Rev. Lett.*
+    **38**, 310–314 (1977). [doi:10.1103/PhysRevLett.38.310](https://doi.org/10.1103/PhysRevLett.38.310)
+29. P. B. Schwinberg, R. S. Van Dyck Jr. and H. G. Dehmelt, "New comparison of the positron and electron
+    g factors", *Phys. Rev. Lett.* **47**, 1679–1682 (1981).
+    [doi:10.1103/PhysRevLett.47.1679](https://doi.org/10.1103/PhysRevLett.47.1679)
+30. A. Czarnecki and W. J. Marciano, "Lepton anomalous magnetic moments: a theory update" (1998), eq. (13).
+    [arXiv:hep-ph/9810512](https://arxiv.org/abs/hep-ph/9810512)

@@ -21,7 +21,7 @@ misprints a step, the [findings ledger](campaign/FINDINGS.md) says so.
 
 ## Target
 
-$$[r]\,F_2(0;r)=\tfrac12,\qquad r=\alpha/\pi,$$
+$$[r]\thinspace F_2(0;r)=\tfrac12,\qquad r=\alpha/\pi,$$
 
 where $F_2$ is the Pauli form factor of the on-shell renormalized vertex
 function (63.18), and $[r]$ extracts the coefficient of $r$. The result is to
@@ -79,7 +79,7 @@ Fig. 63.1, p. 379.
 
 The vertex function $iV^\mu(p',p)$ is the sum of 1PI diagrams with incoming
 electron $p$, outgoing electron $p'$, and incoming photon $q=p'-p$ (62.39):
-$$iV^\mu(p',p)=iZ_1e\gamma^\mu+iV^\mu_{1\,\mathrm{loop}}(p',p)+O(e^5).$$
+$$iV^\mu(p',p)=iZ_1e\gamma^\mu+iV^\mu_{1\thinspace \mathrm{loop}}(p',p)+O(e^5).$$
 
 The target object is $V^\mu$ itself, as in the source: $F_2$ is defined from it
 by (63.18). Leg corrections are not part of $V^\mu$; they enter the on-shell
@@ -93,7 +93,7 @@ amplitude (Fig. 63.1).
   theorem, problem 58.2) and that disconnected and vacuum terms cancel by the
   normalization $Z(0,0,0)=1$ (58.21).
 - **O-2 (coefficient and sign of the loop).** The 1PI diagram equals
-  $$iV^\mu_{1\,\mathrm{loop}}=(ie)^3\bigl(\tfrac1i\bigr)^3\int_M\frac{d^4\ell}{(2\pi)^4}\bigl[\gamma^\rho\tilde S(\not p'+\not\ell)\gamma^\mu\tilde S(\not p+\not\ell)\gamma^\nu\bigr]\tilde\Delta_{\nu\rho}(\ell)
+  $$iV^\mu_{1\thinspace \mathrm{loop}}=(ie)^3\bigl(\tfrac1i\bigr)^3\int_M\frac{d^4\ell}{(2\pi)^4}\bigl[\gamma^\rho\tilde S(\not p'+\not\ell)\gamma^\mu\tilde S(\not p+\not\ell)\gamma^\nu\bigr]\tilde\Delta_{\nu\rho}(\ell)
   \qquad\text{(62.40)}$$
   with coefficient one. This includes the fermion-line ordering and the
   absence of a closed-loop sign.
@@ -110,7 +110,7 @@ amplitude (Fig. 63.1).
 ## Stage 2 — The regulated loop integral
 
 Denominators: $A_1=(p+\ell)^2+m^2-i\epsilon$, $A_2=(p'+\ell)^2+m^2-i\epsilon$,
-and $A_3^{(M)}=\ell^2+M^2-i\epsilon$ for $M\in\{m_\gamma,\Lambda\}$. The
+and $A_3^{(M)}=\ell^2+M^2-i\epsilon$ for $M\in\lbrace m_\gamma,\Lambda\rbrace $. The
 Pauli–Villars photon is the difference of the $M=m_\gamma$ and $M=\Lambda$
 terms. Each term below carries a subscript $M$, and only the difference is
 integrated in the outer integral.
@@ -127,7 +127,7 @@ integrated in the outer integral.
   with $a_1,a_2$ from (63.9); this is (63.10), whose contraction identities are
   left to problem 47.2.
 - **O-5 (Feynman parameters).** For $A_1,A_2,A_3$ with negative imaginary part,
-  $$\frac{1}{A_1A_2A_3}=\int dF_3\,\frac{1}{(x_1A_1+x_2A_2+x_3A_3)^3},\qquad
+  $$\frac{1}{A_1A_2A_3}=\int dF_3\thinspace \frac{1}{(x_1A_1+x_2A_2+x_3A_3)^3},\qquad
   x_1A_1+x_2A_2+x_3A_3=\tilde\ell^2+D_M-i\epsilon,$$
   with $\int dF_3$ as in (62.42) and $D_M$ as in (62.44), with $m_\gamma\to M$.
   The source states the formula as (14.9)–(14.11) and leaves its proof to
@@ -150,7 +150,7 @@ integrated in the outer integral.
   with the shifted closed forms of `QED/Integration/ShiftedEnergyIntegral.lean`.
 - **O-7 (energy integrals; the Wick rotation).** For $w\in\mathbb C\setminus[0,\infty)$:
   $$\int_{\mathbb R}\frac{dt}{(-t^2+w)^3}=-\frac{3\pi}{8}(-w)^{-5/2},\qquad
-  \int_{\mathbb R}\frac{t^2\,dt}{(-t^2+w)^3}=-\frac{\pi}{8}(-w)^{-3/2},$$
+  \int_{\mathbb R}\frac{t^2\thinspace dt}{(-t^2+w)^3}=-\frac{\pi}{8}(-w)^{-3/2},$$
   with principal branches. The proof is by holomorphy in $w$ and the identity
   theorem, starting from $w<0$. This replaces the informal contour argument
   (14.16) and the explicit rotation K(40). **Proved in Lean** (2026-11-08) as
@@ -177,7 +177,7 @@ integrated in the outer integral.
   - The Lean bound is $D_M\ge(1-y)M^2+y^2m^2\ge\frac34\min(M^2,m^2)$
     (`QED.OneLoop.feynmanMass_ge`, `feynmanMass_pos`). $q^2\ge0$ comes from
     reverse Cauchy–Schwarz (`QED.Minkowski.dot_le_neg_sq_of_onShell`).
-  - The Pauli–Villars difference is bounded by $C(1+\|\vec\ell\|)^{-5}$,
+  - The Pauli–Villars difference is bounded by $C(1+\Vert \vec\ell\Vert )^{-5}$,
     uniformly in $\epsilon>0$ (`norm_timeT_sub_le`).
   - The spatial shift and the tensor reduction of O-9 were not needed for
     existence. They remain open for the closed forms (O-11).
@@ -189,7 +189,7 @@ integrated in the outer integral.
   counterpart of the pole in (62.49).
 
 **Result of stage 2** (to be proved):
-$$V^\mu_{1\,\mathrm{loop}}(p',p)=\frac{e^3}{16\pi^2}\int dF_3\left[\ln\frac{D_\Lambda}{D_{m_\gamma}}\,\gamma^\mu+\frac{\tilde N^\mu}{2D_{m_\gamma}}-\frac{\tilde N^\mu}{2D_\Lambda}\right].$$
+$$V^\mu_{1\thinspace \mathrm{loop}}(p',p)=\frac{e^3}{16\pi^2}\int dF_3\left[\ln\frac{D_\Lambda}{D_{m_\gamma}}\thinspace \gamma^\mu+\frac{\tilde N^\mu}{2D_{m_\gamma}}-\frac{\tilde N^\mu}{2D_\Lambda}\right].$$
 Compare (62.49), which has the same $\tilde N^\mu/(2D)$ term and the
 dimensional pole in place of the logarithm.
 
@@ -200,7 +200,7 @@ Set $p^2=p'^2=-m^2$ and sandwich between $\bar u_{s'}(p')$ and $u_s(p)$.
 - **O-12 (on-shell numerator).** Moving every $\not p$ right (where
   $\not p u=-mu$) and every $\not p'$ left gives (63.13). With
   $p\cdot p'=-\tfrac12q^2-m^2$ this becomes (63.14):
-  $$\tilde N^\mu\to2\bigl[(1-2x_3-x_3^2)m^2-(x_3+x_1x_2)q^2\bigr]\gamma^\mu-2m(x_3-x_3^2)(p'+p)^\mu-2m\bigl[(x_1+x_1^2)-(x_2+x_2^2)\bigr]\,(p'-p)^\mu .$$
+  $$\tilde N^\mu\to2\bigl[(1-2x_3-x_3^2)m^2-(x_3+x_1x_2)q^2\bigr]\gamma^\mu-2m(x_3-x_3^2)(p'+p)^\mu-2m\bigl[(x_1+x_1^2)-(x_2+x_2^2)\bigr]\thinspace (p'-p)^\mu .$$
   The source states (63.13) without displaying the computation. The
   $\gamma^\mu$ coefficient agrees with an independent derivation and with the
   numerical sanity script after translation (CONVENTIONS.md, section 7).
@@ -213,7 +213,7 @@ Set $p^2=p'^2=-m^2$ and sandwich between $\bar u_{s'}(p')$ and $u_s(p)$.
   38.4. It gives (63.17).
 - **O-15 (well-definedness of the form factors).** For on-shell $p\neq p'$ with
   $q^2>0$, the pair $(F_1,F_2)$ in
-  $$\bar u_{s'}(p')V^\mu u_s(p)=e\,\bar u_{s'}(p')\bigl[F_1\gamma^\mu-\tfrac{i}{m}F_2S^{\mu\nu}q_\nu\bigr]u_s(p)\qquad\text{for all }\mu,s,s'\qquad\text{(63.18)}$$
+  $$\bar u_{s'}(p')V^\mu u_s(p)=e\thinspace \bar u_{s'}(p')\bigl[F_1\gamma^\mu-\tfrac{i}{m}F_2S^{\mu\nu}q_\nu\bigr]u_s(p)\qquad\text{for all }\mu,s,s'\qquad\text{(63.18)}$$
   **exists and is unique**. Uniqueness is the linear independence of the two
   on-shell bilinears when $q\neq0$. Existence comes from stages 2–3, not from
   the general argument of problem 63.1, which the source leaves as an exercise.
@@ -227,7 +227,7 @@ Set $p^2=p'^2=-m^2$ and sandwich between $\bar u_{s'}(p')$ and $u_s(p)$.
   ([REGULARIZATION.md, section 1](REGULARIZATION.md#1-what-has-to-be-regulated-at-order-e2)).
   The leg factors of O-3 are not part of $V^\mu$.
 - **O-16 (the regulated Pauli form factor).** From stages 2–3:
-  $$F_2(q^2;m_\gamma,\Lambda)=\frac{e^2}{8\pi^2}\int dF_3\,(x_3-x_3^2)\left[\frac{1}{x_1x_2q^2/m^2+(1-x_3)^2+x_3m_\gamma^2/m^2}-\frac{1}{x_1x_2q^2/m^2+(1-x_3)^2+x_3\Lambda^2/m^2}\right]+O(e^4).$$
+  $$F_2(q^2;m_\gamma,\Lambda)=\frac{e^2}{8\pi^2}\int dF_3\thinspace (x_3-x_3^2)\left[\frac{1}{x_1x_2q^2/m^2+(1-x_3)^2+x_3m_\gamma^2/m^2}-\frac{1}{x_1x_2q^2/m^2+(1-x_3)^2+x_3\Lambda^2/m^2}\right]+O(e^4).$$
   The first term at $m_\gamma=0$ is (63.20). The source sets $m_\gamma=0$
   there (p. 382). The project keeps $m_\gamma>0$ until the final limit.
 - **O-17 (charge condition).** The condition (63.1)–(63.2) determines the finite
@@ -243,8 +243,8 @@ Set $p^2=p'^2=-m^2$ and sandwich between $\bar u_{s'}(p')$ and $u_s(p)$.
 - **O-18 ($q^2\to0^+$).** $F_2(q^2;m_\gamma,\Lambda)\to F_2(0;m_\gamma,\Lambda)$,
   by dominated convergence using positivity of $D_M$.
 - **O-19 (regulator removal).** With $e^2/8\pi^2=r/2$ and
-  $\int dF_3\,g(x_3)=2\int_0^1(1-x_3)g(x_3)\,dx_3$:
-  $$F_2(0;m_\gamma,\Lambda)=r\,C_1(m_\gamma,\Lambda)+O(r^2),\qquad C_1(m_\gamma,\Lambda)\to\tfrac12\ \text{as}\ (m_\gamma,\Lambda)\to(0,\infty)\ \text{jointly}.$$
+  $\int dF_3\thinspace g(x_3)=2\int_0^1(1-x_3)g(x_3)\thinspace dx_3$:
+  $$F_2(0;m_\gamma,\Lambda)=r\thinspace C_1(m_\gamma,\Lambda)+O(r^2),\qquad C_1(m_\gamma,\Lambda)\to\tfrac12\ \text{as}\ (m_\gamma,\Lambda)\to(0,\infty)\ \text{jointly}.$$
   The bounds and numerical values are in
   [REGULARIZATION.md, section 6](REGULARIZATION.md#6-regulator-dependence-of-the-target-and-bounded-feasibility).
   For $q^2>0$ the source's one-variable form (63.21) has the wrong sign in its
@@ -282,7 +282,7 @@ that the source does not prove (F-8).
 - **O-22 (Breit-frame structure).** For on-shell momenta in the Breit frame
   $p=(E,-\vec q/2)$, $p'=(E,\vec q/2)$, the spatial components of the bracket in
   (63.18), sandwiched between spinors, equal an exact multiple of
-  $\epsilon^{ijk}q^j\,\xi'^\dagger\sigma^k\xi\,(F_1+F_2)$, the magnetic Sachs form
+  $\epsilon^{ijk}q^j\thinspace \xi'^\dagger\sigma^k\xi\thinspace (F_1+F_2)$, the magnetic Sachs form
   factor. A numerical check in the mostly-minus convention is check 8 of the
   sanity script. It is the core of the response definition below, and a
   route to O-21.
@@ -333,7 +333,7 @@ infrastructure, and the source-facing work it unblocks is:
 | Weyl gamma matrices with the Clifford relation (36.9), $S^{\mu\nu}$, Dirac adjoint | infrastructure, meaning-carrying | proved (`QED/Algebra/Dirac.lean`), with the contraction identities (47.18)–(47.21) at $d=4$ (`QED/Algebra/Contraction.lean`) |
 | On-shell spinors $u_s(p)$, normalization (38.17), Gordon identity | infrastructure, meaning-carrying | proved for the closed-form spinors: Dirac equations (38.1) and (38.16), normalization (38.17), and Gordon (38.18) (`QED/Algebra/Gordon.lean`, `QED/Algebra/Spinor.lean`). Equality with the source's boost definition (38.12) is pending. |
 | Regulated propagators; the Minkowski integral of prescription M1 with explicit integrability (no silent zero for non-integrable data) | source-facing definitions | design open; the energy-integral evaluation it relies on (O-7) is proved |
-| Regulated one-loop vertex $V^\mu_{1\,\mathrm{loop}}(p',p;m_\gamma,\Lambda)$ (62.40) | source-facing literal definition | depends on the rows above |
+| Regulated one-loop vertex $V^\mu_{1\thinspace \mathrm{loop}}(p',p;m_\gamma,\Lambda)$ (62.40) | source-facing literal definition | depends on the rows above |
 | Wick expansion at order $e^3$ with fermionic signs, from momentum-space propagators (D-8) | source-facing definition; meaning-carrying | missing; needs Wick and Grassmann-sign infrastructure (inventory 8.4) |
 | Renormalized order-$e^3$ vertex with the charge condition | source-facing definition | depends on the Wick expansion and O-17 |
 | Existence and uniqueness of $(F_1,F_2)$ (O-15), then the form factors from it | theorem, then definition | depends on the rows above |
@@ -377,13 +377,13 @@ packet 1b and frozen the same day (decision D-12).
 | 1b | The integrand of (62.40), as a $4\times4$ complex matrix for each $\mu$, per unit $e^3$ | literal definition |
 | 1c | The energy-first iterated integral over $\mathbb R\times\mathbb R^3$ | definition of a generic operation; used only inside statements that assert integrability |
 | 1d | **Well-definedness (frozen theorem goal):** for $m>0$, $m_\gamma>0$, $\Lambda>0$, and on-shell positive-energy $p',p$, the inner and outer integrals are integrable for every $\epsilon>0$, and the iterated integral has a unique limit as $\epsilon\to0^+$. Here $q^2\ge0$ follows from the premises, so it is not assumed. | $\exists!$ theorem |
-| 1e | After 1d is proved and audited: $V^\mu_{1\,\mathrm{loop}}(p',p;m_\gamma,\Lambda)$ as that limit, landed with its characterization theorem | definition and theorem |
+| 1e | After 1d is proved and audited: $V^\mu_{1\thinspace \mathrm{loop}}(p',p;m_\gamma,\Lambda)$ as that limit, landed with its characterization theorem | definition and theorem |
 
 **Packet 2: the Pauli form factor and the headline.**
 
 | Step | Declaration (planned) | Kind |
 | --- | --- | --- |
-| 2a | **Decomposition (frozen theorem goal):** for on-shell $p\neq p'$ with $q^2>0$, there is a unique pair $(A,B)$ with $\bar u_{s'}(p')V^\mu_{1\,\mathrm{loop}}u_s(p)=\bar u_{s'}(p')[A\gamma^\mu-\tfrac{i}{m}BS^{\mu\nu}q_\nu]u_s(p)$ for all $\mu,s,s'$. This is O-15 for the loop. The counterterm only shifts $A$ (O-8), so $F_2$ is the $B$ of the loop. | $\exists!$ theorem |
+| 2a | **Decomposition (frozen theorem goal):** for on-shell $p\neq p'$ with $q^2>0$, there is a unique pair $(A,B)$ with $\bar u_{s'}(p')V^\mu_{1\thinspace \mathrm{loop}}u_s(p)=\bar u_{s'}(p')[A\gamma^\mu-\tfrac{i}{m}BS^{\mu\nu}q_\nu]u_s(p)$ for all $\mu,s,s'$. This is O-15 for the loop. The counterterm only shifts $A$ (O-8), so $F_2$ is the $B$ of the loop. | $\exists!$ theorem |
 | 2b | After 2a: $F_2^{(1)}(p',p;m_\gamma,\Lambda)$ as the coefficient of $e^2$, with its characterization | definition and theorem |
 | 2c | **Headline (frozen theorem goal):** $F_2^{(1)}\to\frac{1}{8\pi^2}$ jointly as $q^2\to0^+$ over on-shell pairs, $m_\gamma\to0^+$, and $\Lambda\to\infty$. Since $r=e^2/4\pi^2$, this is $[r]F_2(0)=\tfrac12$. | theorem |
 

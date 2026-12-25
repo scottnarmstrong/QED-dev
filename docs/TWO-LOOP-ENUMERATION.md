@@ -14,7 +14,7 @@ The object is the order-exactly-5 part of the frozen two-loop 1PI function (T₁
 the vertex, $n_f=n_A=1$:
 `onePIFunction₂ P 1 1 5 … − onePIFunction₂ P 1 1 4 …`, the (HV₁) vertex of packet T3 (frozen
 provisionally, D-41). It sums, over $N$, the kind sequences
-$\kappa:\mathrm{Fin}\,N\to$ `VertexKind` of total order exactly 5 and their 1PI
+$\kappa:\mathrm{Fin}\thinspace N\to$ `VertexKind` of total order exactly 5 and their 1PI
 contractions, each with $1/N!$ and its fermionic sign.
 
 ## 1. Inventory

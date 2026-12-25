@@ -12,15 +12,17 @@ the interaction determines amplitudes, the amplitudes determine coefficients,
 and the coefficients and physical inputs determine a prediction. A proof should
 follow that chain far enough to support the claim attached to it.
 
-This document explains the campaign's intended meaning of proof. The exact
-regulator, renormalization route, and source-facing Lean declarations still
-need to be selected and reviewed. The formulas below explain the mathematics;
-they are not approved or frozen Lean declarations.
+This document explains what the campaign means by proof. One, two and three
+loops are now proved in this sense; [HQ](../README.md) lists the results. The
+regulator and the renormalization route are described in
+[REGULARIZATION.md](REGULARIZATION.md), and the exact Lean statements are in
+[QED/Frozen](../QED/Frozen). The formulas below explain the mathematics; they are
+not themselves the Lean declarations.
 
 ## 1. The claim has a model, an order, and a scope
 
-Consider the electron anomaly, $a_e=(g_e-2)/2$. Write $r=\alpha/\pi$. A first
-target is:
+Consider the electron anomaly, $a_e=(g_e-2)/2$. Write $r=\alpha/\pi$. The first
+result was:
 
 > In the specified formulation of renormalized perturbative QED, the coefficient
 > of $r$ in the magnetic anomaly is $1/2$.
@@ -52,8 +54,8 @@ $$
 
 where $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$, $\xi\ne0$ is a gauge
 parameter, and $\mathcal L_{\mathrm{ct}}$ contains counterterms. Here we use
-natural units, $\hbar=c=1$; the sign convention for the coupling must be recorded
-when this schematic expression becomes an actual specification.
+natural units, $\hbar=c=1$; the sign convention for the coupling and all other
+conventions of the Lean model are recorded in [CONVENTIONS.md](CONVENTIONS.md).
 
 This expression identifies the theory's ingredients. A computation additionally
 needs the following data and constructions:
@@ -80,8 +82,8 @@ Rigorous perturbative frameworks already give mathematical meanings to such
 constructions. Perturbative algebraic QFT, for example, uses formal series and
 defines renormalization through extensions of time-ordered products. It is a
 useful reference for the distinction between perturbative construction and a
-nonperturbative theory; choosing our precise computational route remains a
-project decision. [Brunetti, Fredenhagen, and Rejzner](https://arxiv.org/html/2512.14227v1)
+nonperturbative theory. This project uses a more elementary route: a formal Wick
+expansion with explicit regulators, which are removed at the end. [Brunetti, Fredenhagen, and Rejzner](https://arxiv.org/html/2512.14227v1)
 
 ## 3. Where do the computational rules come from?
 
@@ -100,13 +102,13 @@ reusable theorem. A tactic can apply that theorem and discharge its conditions.
 The resulting proof is checked in the same way as other Lean mathematics.
 
 We can also represent the calculational language explicitly. Let $E$ be an
-expression and $[\![E]\!]_M$ its mathematical interpretation in
+expression and $[\negthinspace [E]\negthinspace ]_M$ its mathematical interpretation in
 model $M$. A sound rewrite system establishes a statement of the form
 
 $$
 \mathrm{Derivable}_M(E,E')
 \quad\Longrightarrow\quad
-[\![E]\!]_M=[\![E']\!]_M,
+[\negthinspace [E]\negthinspace ]_M=[\negthinspace [E']\negthinspace ]_M,
 $$
 
 with the necessary domain conditions included. For truncations or enclosures,
@@ -293,18 +295,18 @@ spin coupling in an external magnetic field gives
 $$g_e=2[F_1(0)+F_2(0)],\qquad a_e=F_2(0).$$
 
 These statements initially concern the regulated perturbative amplitudes and
-their specified limits. The matching is a mathematical part of the calculation,
-which the campaign must prove. The standard computational treatment of the
+their specified limits. The matching is a mathematical part of the calculation.
+The campaign has proved it at one loop. The standard computational treatment of the
 form factors and magnetic projection is described in
 [Aoyama et al., section 4](https://doi.org/10.1093/ptep/pts030).
 
-Our first complete result should derive the formal coefficient
+The first complete result derived the formal coefficient
 
 $$[r]F_2(0;r)=\frac12,$$
 
 where $[r]$ means coefficient extraction. This proves the one-loop contribution
 $a_e^{(1)}=\alpha/(2\pi)$ through the chain of independently defined objects.
-The known answer is the conclusion to prove, not the definition of $F_2$.
+The known answer is the conclusion of the proof, not the definition of $F_2$.
 
 ## 8. What would a certified numerical computation prove?
 
@@ -439,9 +441,16 @@ precision, and any retained external inputs.
 | External theory estimate retained | Any error guarantee using that estimate remains conditional on it |
 | Experimental comparison verified | The stated comparison follows from its recorded theoretical and experimental premises |
 
-The immediate work is to make the model specification in section 2 concrete
-for one full one-loop derivation. The selected prescriptions and exact Lean
-definitions will determine the actual proof obligations. The
-[project outline](PROJECT-OUTLINE.md#phase-1--fix-the-one-loop-calculation)
-sets out that next stage. This explanatory document itself proves no QED
-coefficient and does not fix a regulator or freeze a theorem statement.
+**Where the campaign stands** (2026-12-25).
+
+- *One-loop anomaly proved*: yes, including the magnetic-moment interpretation.
+- *QED coefficient proved*: yes at two and three loops, for the magnetic form factor. With the muon and tau
+  included, the three-loop coefficient is proved to lie in an interval.
+- *Finite-order prediction certified*: only at one loop, where the contribution $\alpha/(2\pi)$ is
+  bounded for the CODATA value of $\alpha$.
+- *Analytic remainder proved* and *experimental comparison verified*: no. The
+  [comparison with experiment](THE-COMPUTATION.md#three-loops-against-75-years-of-experiments)
+  that we publish is ordinary arithmetic with the proved coefficients.
+
+This explanatory document itself proves nothing. The [campaign status](campaign/STATUS.md) links each
+claim to its Lean theorem and its audit.

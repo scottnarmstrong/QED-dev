@@ -54,8 +54,8 @@ unjustified as stated.
 $\ell^0=\pm\omega$ the denominator is about $\mp2\omega(\ell^0\mp\omega)-i\epsilon$,
 so
 $$\int_{\mathbb R}\frac{d\ell^0}{|-(\ell^0)^2+\omega^2-i\epsilon|^{n}}\ \ge\
-\frac{c_n}{\omega\,\epsilon^{n-1}}\qquad(\rho\ \text{large}),$$
-and $\int_{\mathbb R^3}d^3\ell\,\omega^{-1}=4\pi\int\rho^2\omega^{-1}d\rho=\infty$.
+\frac{c_n}{\omega\thinspace \epsilon^{n-1}}\qquad(\rho\ \text{large}),$$
+and $\int_{\mathbb R^3}d^3\ell\thinspace \omega^{-1}=4\pi\int\rho^2\omega^{-1}d\rho=\infty$.
 
 **Evidence.** For $n=3$, $\epsilon=0.1$, and $D=1$,
 [`scripts/numerics/one_loop_sanity.py`](../../scripts/numerics/one_loop_sanity.py)
@@ -100,7 +100,7 @@ during source selection; it is not committed.
 | ID | Location (draft) | Printed text | Correction | Independent evidence |
 | --- | --- | --- | --- | --- |
 | F-3 | (56.6), p. 339 | $\langle k,\lambda\vert A^i(x)\vert0\rangle=\varepsilon^i_\lambda(k)e^{ikx}$ | $e^{-ikx}$ | Author's errata ("p.344, eq.(56.6), e^ikx should be e^-ikx") |
-| F-4 | (63.6), p. 379 | "$[-(1-x_1)\not p+x_2\not p'\ m]$" | "$+\,m$" | Inconsistent with (62.46) on p. 376, which has "$+x_2\not p'+m$"; author's errata ("p.387, eq.(63.6), there should be a plus sign in front of the final m") |
+| F-4 | (63.6), p. 379 | "$[-(1-x_1)\not p+x_2\not p'\ m]$" | "$+\thinspace m$" | Inconsistent with (62.46) on p. 376, which has "$+x_2\not p'+m$"; author's errata ("p.387, eq.(63.6), there should be a plus sign in front of the final m") |
 | F-5 | p. 380, last paragraph | "with $p^2=-p'^2=-m^2$" | $p^2=p'^2=-m^2$ | Contradicts the on-shell conditions used throughout chapter 63; author's errata ("p.388 ... $-p'^2$ should be $+p'^2$") |
 | F-6 | (63.21), p. 382 | denominator "$1-y(1-y)q^2/m^2$" | $1+y(1-y)q^2/m^2$ | Substituting $x_1=(1-x_3)y$ into (63.20) gives $x_1x_2q^2/m^2+(1-x_3)^2=(1-x_3)^2[1+y(1-y)q^2/m^2]$ (orchestrator derivation). At $q^2/m^2=0.7$, (63.20) gives $0.8975456$, which matches the corrected form; the printed form gives $1.1359$ (source worker's numerical check). Author's errata ("p.389, eq.(63.21), 1-y(1-y)... should be 1+y(1-y)") |
 

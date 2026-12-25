@@ -3,7 +3,7 @@
 [Campaign HQ](../../README.md) · [Decisions](DECISIONS.md) · [Findings](FINDINGS.md) ·
 [Progress ledger](progress.json)
 
-**As of 2026-12-24.**
+**As of 2026-12-25.** One, two and three loops are complete, including the muon and tau terms at two and three loops. No proof work is running. Next: four loops, at the planning stage ([HQ](../../README.md#the-next-phase-four-loops)).
 
 - **One loop: complete.** The headline (H) proves F₂ → α/2π and g → 2(1 + α/2π) from the general Wick model with its own LSZ amplitude (D-21). The one-loop numerical pilot (Phase 3) is complete (D-34, D-35).
 - **Two loops: complete** in its stated scope (D-44): the headline (HV₃), 16π⁴F₂/e⁴ → A₁⁽⁴⁾ = 197/144 + π²/12 − (π²/2) ln 2 + (3/4)ζ(3) (D-46 to D-48), and with heavy leptons (HM₂) (D-51).
@@ -56,6 +56,9 @@ SEALED_THIS_TURN: 1 — (HMμτ) exists_isOrderSevenPauliLimit_muon_tau (D-74); 
 
 ## Work completed
 
+This section is the record of the one-loop stage, in the words of that time ("in progress" and "remain" refer to
+November 2026). The two- and three-loop stages are recorded in [DECISIONS.md](DECISIONS.md) and in the audits.
+
 - **Sources** ([SOURCES.md](../SOURCES.md), D-6).
   - Primary source: the Srednicki draft, chapters 58 and 62–64. Secondary
     source: the Kaplunovsky vertex notes. Three background sources.
@@ -68,7 +71,7 @@ SEALED_THIS_TURN: 1 — (HMμτ) exists_isOrderSevenPauliLimit_muon_tau (D-74); 
   conventions, with a dictionary to the mostly-minus convention.
 - **Route** ([REGULARIZATION.md](../REGULARIZATION.md), D-5).
   - Three regulator routes compared, with a reasoned choice for the pilot.
-  - A definition of the Minkowski loop integral, needed because Feynman-$i\epsilon$
+  - A definition of the Minkowski loop integral, needed because Feynman $i\epsilon$
     integrals are not Lebesgue integrals (F-1).
   - Renormalization conditions, gauge, order of limits, positivity bounds, and
     the explicit regulator dependence of the target.
@@ -106,7 +109,7 @@ SEALED_THIS_TURN: 1 — (HMμτ) exists_isOrderSevenPauliLimit_muon_tau (D-74); 
     with $(\not p+m)u=0$ and any row vector $w$ with $w(\not p'+m)=0$ (obligation
     O-14).
   - `QED/Algebra/Contraction.lean`: `gammaLower`, the anticommutators
-    $\{\gamma_\mu,\not a\}=-2a_\mu$ and $\{\not a,\not b\}=-2(a\cdot b)$, the
+    $\lbrace \gamma_\mu,\not a\rbrace =-2a_\mu$ and $\lbrace \not a,\not b\rbrace =-2(a\cdot b)$, the
     recursion `contract_mul_slash`, and the contraction identities (47.18)–(47.21)
     at $d=4$. These are the identities obligation O-4 uses.
   - `QED/Algebra/Spinor.lean`: the Dirac adjoint `bar` (38.7), the rest spinors
@@ -146,7 +149,7 @@ SEALED_THIS_TURN: 1 — (HMμτ) exists_isOrderSevenPauliLimit_muon_tau (D-74); 
     square (O-5, `QED/Integration/FeynmanParameter.lean`);
   - Fubini is applied on $\mathbb R\times[0,1]^2$, and the energy integral is
     evaluated in closed form (O-6, `QED/Integration/ShiftedEnergyIntegral.lean`);
-  - the Pauli–Villars difference is bounded by $C(1+\|\vec\ell\|)^{-5}$,
+  - the Pauli–Villars difference is bounded by $C(1+\Vert \vec\ell\Vert )^{-5}$,
     uniformly in $\epsilon$.
 
   The bound holds because the Feynman mass term satisfies
@@ -176,7 +179,7 @@ SEALED_THIS_TURN: 1 — (HMμτ) exists_isOrderSevenPauliLimit_muon_tau (D-74); 
   - `QED/OneLoop/VertexClosedForm.lean`: the Fubini swap at $\epsilon=0$, and the
     $x\leftrightarrow1-x$ symmetry of the Feynman measure.
   - `QED/Integration/SpatialIntegral.lean`:
-    $\int d^3v\,(v^2+D)^{-5/2}=4\pi/(3D)$; the Pauli–Villars log integral
+    $\int d^3v\thinspace (v^2+D)^{-5/2}=4\pi/(3D)$; the Pauli–Villars log integral
     $2\pi\ln(D_2/D_1)$; vanishing odd moments; isotropy of second moments.
   - `QED/OneLoop/NumeratorReduction.lean`: the $d=4$ contraction of the
     numerator, and its on-shell reduction (63.14)–(63.17). The $(p'-p)^\mu$
@@ -184,14 +187,14 @@ SEALED_THIS_TURN: 1 — (HMμτ) exists_isOrderSevenPauliLimit_muon_tau (D-74); 
   - `QED/OneLoop/VertexSpatial.lean`, `VertexFormFactors.lean`, and
     `PauliLimit.lean`:
     - the closed form
-      $(1/i)\lim=\frac{e^3}{16\pi^2}\int dF_3\,[\ln(D_\Lambda/D_{m_\gamma})\gamma^\mu+\tilde N^\mu/(2D_{m_\gamma})-\tilde N^\mu/(2D_\Lambda)]$;
+      $(1/i)\lim=\frac{e^3}{16\pi^2}\int dF_3\thinspace [\ln(D_\Lambda/D_{m_\gamma})\gamma^\mu+\tilde N^\mu/(2D_{m_\gamma})-\tilde N^\mu/(2D_\Lambda)]$;
     - its sandwich between on-shell Dirac solutions, which equals
-      $e\,\bar u'[A\gamma^\mu-\frac im BS^{\mu\nu}q_\nu]u$ with explicit $A$ and
-      $B=\frac{e^2}{8\pi^2}\int dF_3\,(x_3-x_3^2)m^2(1/D_{m_\gamma}-1/D_\Lambda)$
+      $e\thinspace \bar u'[A\gamma^\mu-\frac im BS^{\mu\nu}q_\nu]u$ with explicit $A$ and
+      $B=\frac{e^2}{8\pi^2}\int dF_3\thinspace (x_3-x_3^2)m^2(1/D_{m_\gamma}-1/D_\Lambda)$
       (`sandwich_vertexLimit`);
     - the joint limit of the normalized $B$, which is $1$ as $m_\gamma\to0^+$,
       $\Lambda\to\infty$, $q^2\to0^+$ (`tendsto_integral_pauliIntegrand`),
-      also in $\epsilon$–$\delta$ form.
+      also in $\epsilon$ and $\delta$ form.
 
     These are the analytic contents of packet 2's goals (G) (existence) and
     (I). The proofs of (G) and (I) remain to be assembled once packet 2 is
@@ -218,6 +221,10 @@ SEALED_THIS_TURN: 1 — (HMμτ) exists_isOrderSevenPauliLimit_muon_tau (D-74); 
 
 | Check | Command | Result |
 | --- | --- | --- |
+| **Current state (three loops with muon and tau, `7bdc1711`, 2026-12-25)** | full build; frozen-anchor guard; ABI hashes; module check; axiom reports | build without errors and without `sorry` warnings (10088 jobs); guard OK; ABI 289/289; module check PASS; only `propext`, `Classical.choice`, `Quot.sound` |
+| **Independent checker, three loops** | nanoda 0.4.19 on the closure of the headlines | all theorems accepted: 157,309 for the electron ([HE6-AUDIT.md](HE6-AUDIT.md)), 162,572 with muon and tau ([MASS3-TOTAL-AUDIT.md](MASS3-TOTAL-AUDIT.md)) |
+| **Replay by Lean's kernel, three loops (electron)** | `leanchecker` | none of the 5865 modules rejected; three of them passed only with imports loaded at the exported level ([HE6-AUDIT.md](HE6-AUDIT.md)) |
+| *Below: one-loop stage, November 2026* | | |
 | Baseline environment | `lake build --no-build` after copying the dependency tree | Mathlib and its dependencies up to date; no rebuild |
 | Transient import probe | `lake env lean` on an untracked module importing the focused sets (file deleted) | 26/26 sampled inventory names elaborate; all loaded from cache in under 5 s |
 | Project build | `nice -n 10 lake build` in a fresh clone of `82c5dfd` from GitHub, Mathlib from the cache (2026-11-15) | success; 3169 jobs; no warnings |
@@ -243,64 +250,18 @@ SEALED_THIS_TURN: 1 — (HMμτ) exists_isOrderSevenPauliLimit_muon_tau (D-74); 
 A documentation check is not a Lean build. A floating-point check is not a
 proof.
 
-## Remaining obligations and next bounded tasks
+## Remaining obligations and next tasks
 
-The one-loop result is complete. Next, per the
-[outline](../PROJECT-OUTLINE.md#4-campaign-phases):
+No obligation of the one-, two- and three-loop results is open in their stated scope. The earlier list of
+two-loop obligations is in the history of this file.
 
-1. **Phase 3 is complete for the one-loop pilot (D-34, D-35).** Possible
-   extensions: higher-order quadrature rules on the same arithmetic, and a
-   machine-checked corollary composing the headline (H) with (Q₄).
-2. **Phase 4, two loops (D-36).** Route A (4D Pauli–Villars, parametric
-   subtractive renormalization); first milestone the full mass-independent
-   A₁⁽⁴⁾ in exact closed form. Sources pinned; the two-loop derivation with 27
-   proof obligations is written and reviewed (`docs/TWO-LOOP-DERIVATION.md`);
-   follow-ups ruled (D-37); every route-A unit checked numerically against
-   BMR-I (`scripts/numerics/two_loop_units.py`). Packet T1, the two-loop Wick
-   model, is frozen, and its theorems (T₁₂)–(T₁₄) are proved and audited (D-38).
-   Packets T2, T4 and T3 are frozen and approved (D-39–D-41, D-43); (U₂) and
-   (WI₁) are sealed.
-   - **Proved** (statements and hypotheses in `docs/TWO-LOOP-DERIVATION.md`):
-     - O2-2, combinatorics: coefficient one per class, under momentum conservation;
-     - O2-3: the Furry pair;
-     - O2-5 (i)–(iii): the routing;
-     - O2-6: the invariances of the joint prescription;
-     - O2-10: the scalar parametric representation, with the U⁻² integrability
-       criterion, at helper level;
-     - O2-12: positivity of V for the classes L and X, at helper level;
-     - O2-15: the one-loop Ward identity;
-     - O2-18, O2-19: values at helper level, for the explicit vacuum-polarization
-       double integral and its regulator limits;
-     - O2-24: polylogarithm infrastructure;
-     - O2-27, items 1–2: order separation of the counterterms.
-   - **Open:**
-     - O2-7: integrability and the ε → 0⁺ limit;
-     - O2-8: nested equals joint, for the insertion classes;
-     - O2-11: numerators and the projection to F₂ (in progress);
-     - O2-13, O2-14: counterterm insertions and longitudinal terms;
-     - O2-16, O2-17: the overall divergence and the UV cancellation;
-     - O2-20 to O2-23: covariance, the q^μ term, q² → 0⁺ and the infrared limit;
-     - O2-25, O2-26: the exact unit values and the assembly;
-     - the remaining classes of O2-12;
-     - grouping the counterterm contractions of O2-2 into classes.
-
-   **Update (2026-11-18, later).** The list above is superseded: the proof of
-   (HV₃) is assembled in Lean (`pauliLimit_of_unitLimits`), and the only input it
-   still lacks is the corner graph's joint limit `CornerPartLimit` (in progress),
-   the last step of O2-25/O2-26. Given it, (HV₃) follows by
-   `pauliLimit_of_unitLimits`; then the seal, an independent refute-first audit,
-   and a two-loop Comparator challenge. Also recommended by an independent
-   strategy review (2026-11-18): a sorry-free theorem that the Furry classes
-   F₊, F₋ are individually integrable (the cancellation `furry_pair` holds for
-   every integrand, so (HV₃) does not depend on it, but the record should show
-   that every class value is a genuine integral), and porting the confirmed AHKN
-   (2012) items to [ERRATA-AND-DEVIATIONS.md](../ERRATA-AND-DEVIATIONS.md).
-
-   **(HV₃) is sealed (D-46).** The two-loop Comparator challenge passes (D-47); the
-   fresh-checkout audit is clean (D-48). Next: Phase 5 (HIGHER-LOOP-PLAN.md, rulings Q1–Q8); then the cleanups recommended by
-   the strategy review (D-44) and the AHKN errata port.
-3. **Later phases.** Selected higher-loop families and an experimental
-   comparison.
-4. **Optional.** A public release of the one-loop result (Palomar would also
-   need a `formalization.yaml` and a scrubbed public tree); cleanups of the
-   duplicated helper lemmas noted in audits.
+1. **Four loops (next).** Planning stage; no statement has been drafted or approved. See
+   [HQ](../../README.md#the-next-phase-four-loops).
+2. **Optional extensions of finished results.**
+   - Two loops: restate the limit for the LSZ amplitude (D-57) as a value of $g$.
+   - Three loops: carry the result from the one-particle-irreducible vertex to the LSZ amplitude, and then to $g$.
+   - Muon and tau: a sharper interval that also sees the tau.
+3. **Experimental comparison.** Planned. The published
+   [comparison](../THE-COMPUTATION.md#three-loops-against-75-years-of-experiments) is ordinary arithmetic, not a Lean theorem.
+4. **Open question on a source.** The PDF that arXiv now serves for `kaptari-lashkevich-solovtsova-2025` does not have the pinned
+   checksum (D-72). No proof depends on it.

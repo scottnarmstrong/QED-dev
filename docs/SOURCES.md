@@ -164,7 +164,7 @@ a derivation; statements that use it say so and are conditional on it.
 | Field | Value |
 | --- | --- |
 | Quantity | Inverse fine-structure constant $\alpha^{-1}$ |
-| Value | $137.035\,999\,177(21)$: standard uncertainty $0.000\,000\,021$, relative standard uncertainty $1.6\times10^{-10}$ |
+| Value | $137.035999177(21)$: standard uncertainty $0.000000021$, relative standard uncertainty $1.6\times10^{-10}$ |
 | Source | 2022 CODATA recommended values (NIST) |
 | URL | `https://physics.nist.gov/cgi-bin/cuu/Value?alphinv` |
 | Retrieved | 2026-11-15T19:06Z |

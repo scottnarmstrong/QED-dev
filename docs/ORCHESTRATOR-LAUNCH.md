@@ -3,7 +3,13 @@
 [Campaign HQ](../README.md) · [Project outline](PROJECT-OUTLINE.md) ·
 [What a proof certifies](WHAT-IS-PROVED.md)
 
-Use the following prompt to start a new orchestrator session. It authorizes the
+**Historical document (2026-11-07).** This brief started the one-loop stage, which is complete, as are
+two and three loops. Its prompt, its first assignment and its description of the repository are out of date.
+Do not start a new session from it. The rules on exact declarations, approval, proofs and machine use still
+apply; the current ones are in [AGENTS.md](../AGENTS.md), and the current state is in
+[STATUS.md](campaign/STATUS.md).
+
+The following prompt was used to start the orchestrator session. It authorizes the
 preparation work described below, including bounded delegation and routine
 commits and pushes. Writing this launch brief does not itself launch agents.
 
