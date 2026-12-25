@@ -44,8 +44,8 @@ theorem abs_mainB8_le {B t : ℝ} (hB : B ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (
 
 theorem coef8_1 {A B t : ℝ} (hA : A ∈ Icc (0 : ℝ) 1) (hB : B ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc
   (-1 : ℝ) 1) :
-    |8 * A * B * t ^ 2 + 4 * A * B - 8 * A * t ^ 2 - 4 * A + 8 * B * t ^ 2 + 4 * B - 8 * t ^ 2 - 4| ≤
-      24 := by
+    |8 * A * B * t ^ 2 + 4 * A * B - 8 * A * t ^ 2 - 4 * A + 8 * B * t ^ 2 + 4 * B - 8 * t ^ 2 -
+      4| ≤ 24 := by
   have hs := sq_mem_unit ht
   have e :
       8 * A * B * t ^ 2 + 4 * A * B - 8 * A * t ^ 2 - 4 * A + 8 * B * t ^ 2 + 4 * B - 8 * t ^
