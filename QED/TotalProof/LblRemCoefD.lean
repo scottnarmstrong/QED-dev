@@ -270,7 +270,8 @@ theorem coef11_15 {t w : ℝ} (hw : w ∈ Icc (-1 : ℝ) 1) (ht : t ∈ Icc (-1 
 
 theorem coef11_16 {A B t : ℝ} (hA : A ∈ Icc (0 : ℝ) 1) (hB : B ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc
   (-1 : ℝ) 1) :
-    |-8 * A * B ^ 2 * t ^ 3 - 8 * A * B ^ 2 * t - 8 * B ^ 2 * t ^ 3 - 8 * B ^ 2 * t + 32 * B * t| ≤ 24 := by
+    |-8 * A * B ^ 2 * t ^ 3 - 8 * A * B ^ 2 * t - 8 * B ^ 2 * t ^ 3 - 8 * B ^ 2 * t + 32 * B * t| ≤
+      24 := by
   have hs := sq_mem_unit ht
   have e :
       -8 * A * B ^ 2 * t ^ 3 - 8 * A * B ^ 2 * t - 8 * B ^ 2 * t ^ 3 - 8 * B ^ 2 * t + 32 * B
@@ -448,7 +449,8 @@ theorem coef12_6 {A B t w : ℝ} (hA : A ∈ Icc (0 : ℝ) 1) (hB : B ∈ Icc (0
   have e :
       4 * A * B * t ^ 3 * w + 4 * A * B * t ^ 3 - 6 * A * B * t * w + 4 * A * B * t =
         t * (((0) * (1 - A) + ((0) * (1 - B) + (10) * B) * A) * ((1 - w) / 2) + ((0) * (1 - A)
-          + ((0) * (1 - B) + ((-2) * (1 - (t ^ 2)) + (6) * (t ^ 2)) * B) * A) * ((1 + w) / 2)) := by ring
+          + ((0) * (1 - B) + ((-2) * (1 - (t ^ 2)) + (6) * (t ^ 2)) * B) * A) * ((1 + w) / 2)) := by
+        ring
   rw [e]
   exact abs_t_mul ht (abs_lin_w hw (abs_lin_unit hA (by nm) (abs_lin_unit hB (by nm) (by nm)))
     (abs_lin_unit hA (by nm) (abs_lin_unit hB (by nm) (abs_lin_unit hs (by nm) (by nm)))))
