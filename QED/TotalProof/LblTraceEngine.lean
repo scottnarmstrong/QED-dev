@@ -181,14 +181,27 @@ def paths : List Fac → ℕ → List Path
 def closed (l : List Fac) : List Path :=
   ((paths l 0).filter fun t => Nat.beq t.1 0) ++ (paths l 1).filter fun t => Nat.beq t.1 1
 
+/-- All values of a list of optional values. -/
+def allO {α : Type} : List (Option α) → Option (List α)
+  | [] => some []
+  | none :: _ => none
+  | some a :: l => match allO l with
+    | none => none
+    | some r => some (a :: r)
+
 /-- One term with its words in normal form. -/
-def term (o : Option (ℤ × List Word)) : TSum :=
-  match o with
-  | none => []
-  | some (c, ws) => let r := canonWs ws; [(r.2, Int.mul c r.1)]
+def term : Option (ℤ × List Word) → Option TSum
+  | none => none
+  | some (c, ws) => let r := canonWs ws; some [(r.2, Int.mul c r.1)]
+
+/-- The sum of optional terms. -/
+def gather (l : List (Option TSum)) : Option TSum :=
+  match allO l with
+  | none => none
+  | some r => some (tSum 40 r)
 
 /-- The loop words of one contraction pattern, with the indices `is` removed. -/
-def loopTerms (is : List ℕ) (l : List Fac) : List TSum :=
+def loopTerms (is : List ℕ) (l : List Fac) : List (Option TSum) :=
   (closed l).map fun t => term (contracts is t.2.1 [t.2.2.2])
 
 /-! ### Loop words -/
@@ -223,38 +236,56 @@ def patterns : ℕ → List (List (ℕ × ℕ))
       | _ => []
 
 /-- The loop for the order `σ`, the slot `j` and the degree `2 * n`. -/
-def loopSum (σ j n : ℕ) : TSum :=
-  tSum 40 ((patterns n).flatMap fun P =>
+def loopSum (σ j n : ℕ) : Option TSum :=
+  gather ((patterns n).flatMap fun P =>
     loopTerms ([[], [5], [5, 6]].getD n []) (facs P 0 (vertIds σ j) (lineIds σ j)))
 
 /-! ### The electron line -/
 
-/-- Contraction with the unit vector of the axis: the letters with id `i` are deleted. -/
-def del (i : ℕ) (l : TSum) : TSum :=
-  tSum 40 (l.map fun t => term (some (Int.mul (-2) t.2,
-    t.1.map fun w => w.filter fun k => !Nat.beq (Nat.div k 2) i)))
+/-- Remove the only letter with the id `i`. -/
+def delWs (i : ℕ) (ws : List Word) : Option (List Word) :=
+  match findWs i ws with
+  | none => none
+  | some (r, _, vs) => bif freeW i r && freeWs i vs then some (r :: vs) else none
+
+/-- Contraction with the unit vector of the axis: the letter with id `i` is deleted. -/
+def del (i : ℕ) (l : TSum) : Option TSum :=
+  gather (l.map fun t => match delWs i t.1 with
+    | none => none
+    | some ws => term (some (Int.mul (-2) t.2, ws)))
 
 /-- The trace over the indices `u` and `ρ`. -/
-def dlt (l : TSum) : TSum :=
-  tSum 40 (l.map fun t => term (contracts [4] t.2 (t.1.map fun w => w.map fun k =>
+def dlt (l : TSum) : Option TSum :=
+  gather (l.map fun t => term (contracts [4] t.2 (t.1.map fun w => w.map fun k =>
     bif Nat.beq (Nat.div k 2) 3 then Nat.add k 2 else k)))
 
 /-- Contraction with a word. -/
-def pair (is : List ℕ) (c : ℤ) (w : Word) (l : TSum) : List TSum :=
+def pair (is : List ℕ) (c : ℤ) (w : Word) (l : TSum) : List (Option TSum) :=
   l.map fun t => term (contracts is (Int.mul c t.2) (w :: t.1))
 
-/-- The part with two photon momenta of the electron line. -/
-def part₀ (l d : TSum) : TSum :=
-  tSum 40 (pair [0, 1, 2, 3, 4] 4 [0, 15, 2, 17, 4, 8, 7] l ++
+/-- The part with two photon momenta of the electron line, twice for one flag. -/
+def part₀ (l d : TSum) : Option TSum :=
+  gather (pair [0, 1, 2, 3, 4] 4 [0, 15, 2, 17, 4, 8, 7] l ++
     (pair [0, 1, 2, 3, 4] 4 [0, 15, 2, 17, 4, 9, 6] l ++ pair [0, 1, 2] 8 [0, 15, 2, 17, 4] d))
 
-/-- The part with one photon momentum and one power of the mass. -/
-def part₁ (l d : TSum) : TSum :=
-  let la := del 0 l
-  let lc := del 2 l
-  tSum 40 (pair [1, 2, 3, 4] 4 [2, 17, 4, 8, 7] la ++ (pair [1, 2, 3, 4] 4 [2, 17, 4, 9, 6] la ++
+/-- The part with one photon momentum and one power of the mass, twice for one flag. The arguments
+are the loop without the index `a 0`, without `a 2`, and the same after the trace over `u, ρ`. -/
+def part₁ (la lc da dc : TSum) : Option TSum :=
+  gather (pair [1, 2, 3, 4] 4 [2, 17, 4, 8, 7] la ++ (pair [1, 2, 3, 4] 4 [2, 17, 4, 9, 6] la ++
     (pair [0, 1, 3, 4] 4 [0, 15, 2, 8, 7] lc ++ (pair [0, 1, 3, 4] 4 [0, 15, 2, 9, 6] lc ++
-    (pair [1, 2] 8 [2, 17, 4] (del 0 d) ++ pair [0, 1] 8 [0, 15, 2] (del 2 d))))))
+    (pair [1, 2] 8 [2, 17, 4] da ++ pair [0, 1] 8 [0, 15, 2] dc)))))
+
+/-- Both parts. -/
+def parts (l : TSum) : Option (TSum × TSum) :=
+  match dlt l with
+  | none => none
+  | some d => match part₀ l d with
+    | none => none
+    | some p => match del 0 l, del 2 l, del 0 d, del 2 d with
+      | some la, some lc, some da, some dc => match part₁ la lc da dc with
+        | none => none
+        | some q => some (p, q)
+      | _, _, _, _ => none
 
 /-! ### Evaluation of the traces -/
 
@@ -291,28 +322,45 @@ def picks : ℤ → Word → Word → List (ℤ × ℕ × Word)
   | s, p, l :: w => (s, l, p ++ w) :: picks (Int.neg s) (p ++ [l]) w
 
 /-- The trace of an alternating word, with fuel. -/
-def pf : ℕ → Word → DomPoly
-  | _, [] => [(0, 2)]
-  | 0, _ => []
-  | n + 1, a :: w => domSum 40 ((picks (-1) [] w).map fun t =>
-      let q := pf n t.2.2
-      bif domValid q then domMul (domShift (0, t.1) (dotL a t.2.1)) q else [])
+def pf : ℕ → Word → Option DomPoly
+  | _, [] => some [(0, 2)]
+  | 0, _ :: _ => none
+  | n + 1, a :: w =>
+    match allO ((picks (-1) [] w).map fun t => match pf n t.2.2 with
+      | none => none
+      | some q => domMulO (domShift (0, t.1) (dotL a t.2.1)) q) with
+    | none => none
+    | some r => some (domSum 40 r)
 
-/-- The product of the traces of the words. -/
-def pfs : List Word → DomPoly → DomPoly
-  | [], p => p
-  | w :: ws, p => let q := pf 6 (alt w 0)
-    let r := pfs ws p
-    bif domValid q && domValid r then domMul q r else []
+/-- Only letters of vectors occur. -/
+def okW : Word → Bool
+  | [] => true
+  | l :: w => Nat.ble 14 l && (Nat.ble l 23 && okW w)
+
+/-- The product of the traces of the words with a polynomial. -/
+def pfs : List Word → DomPoly → Option DomPoly
+  | [], p => some p
+  | w :: ws, p => bif okW w then
+      match pf 6 (alt w 0), pfs ws p with
+      | some q, some r => domMulO q r
+      | _, _ => none
+    else none
 
 /-- The value of a sum of products of traces. -/
-def value (l : TSum) : DomPoly := domSum 40 (l.map fun t => pfs t.1 [(0, t.2)])
+def value (l : TSum) : Option DomPoly :=
+  match allO (l.map fun t => pfs t.1 [(0, t.2)]) with
+  | none => none
+  | some r => some (domSum 40 r)
 
 /-- The two parts of the contraction for the order `σ`, the slot `j` and the degree `2 * n`. -/
-def slot (σ j n : ℕ) : DomPoly × DomPoly :=
-  let l := loopSum σ j n
-  let d := dlt l
-  (value (part₀ l d), value (part₁ l d))
+def slot (σ j n : ℕ) : Option (DomPoly × DomPoly) :=
+  match loopSum σ j n with
+  | none => none
+  | some l => match parts l with
+    | none => none
+    | some (p, q) => match value p, value q with
+      | some F, some G => some (F, G)
+      | _, _ => none
 
 end QED.TotalProof.Lbl.Tr
 

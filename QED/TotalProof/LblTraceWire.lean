@@ -40,17 +40,18 @@ noncomputable def sig : Fin 4 → M2
 /-- A block with a flag. -/
 noncomputable def flag (f : ℕ) (X : M2) : M2 := if f % 2 = 0 then X else X.adjugate
 
-/-- The matrix of a letter: `φ` gives the summation indices and `A` the other letters. -/
-noncomputable def letM (A : ℕ → M2) (φ : ℕ → Fin 4) (l : ℕ) : M2 :=
-  flag l (if l / 2 < 7 then sig (φ (l / 2)) else A (l / 2))
+/-- The matrix of a letter: `φ` gives the summation indices and `A` the other letters. For odd `ε`
+all flags are exchanged. -/
+noncomputable def letM (ε : ℕ) (A : ℕ → M2) (φ : ℕ → Fin 4) (l : ℕ) : M2 :=
+  flag (l + ε) (if l / 2 < 7 then sig (φ (l / 2)) else A (l / 2))
 
 /-- The matrix of a word. -/
-noncomputable def wordM (A : ℕ → M2) (φ : ℕ → Fin 4) (w : Word) : M2 :=
-  (w.map (letM A φ)).prod
+noncomputable def wordM (ε : ℕ) (A : ℕ → M2) (φ : ℕ → Fin 4) (w : Word) : M2 :=
+  (w.map (letM ε A φ)).prod
 
 /-- The product of the traces of the words. -/
-noncomputable def trP (A : ℕ → M2) (φ : ℕ → Fin 4) (ws : List Word) : ℂ :=
-  (ws.map fun w => trace (wordM A φ w)).prod
+noncomputable def trP (ε : ℕ) (A : ℕ → M2) (φ : ℕ → Fin 4) (ws : List Word) : ℂ :=
+  (ws.map fun w => trace (wordM ε A φ w)).prod
 
 /-! ### Fierz identities -/
 
@@ -93,20 +94,20 @@ theorem sum_tr_diff {f g : ℕ} (h : f % 2 ≠ g % 2) (X Y : M2) :
 
 /-! ### Words -/
 
-variable (A : ℕ → M2) (φ : ℕ → Fin 4)
+variable (ε : ℕ) (A : ℕ → M2) (φ : ℕ → Fin 4)
 
-@[simp] theorem wordM_nil : wordM A φ [] = 1 := rfl
+@[simp] theorem wordM_nil : wordM ε A φ [] = 1 := rfl
 
 @[simp] theorem wordM_cons (l : ℕ) (w : Word) :
-    wordM A φ (l :: w) = letM A φ l * wordM A φ w := by simp [wordM]
+    wordM ε A φ (l :: w) = letM ε A φ l * wordM ε A φ w := by simp [wordM]
 
 @[simp] theorem wordM_append (v w : Word) :
-    wordM A φ (v ++ w) = wordM A φ v * wordM A φ w := by simp [wordM]
+    wordM ε A φ (v ++ w) = wordM ε A φ v * wordM ε A φ w := by simp [wordM]
 
-@[simp] theorem trP_nil : trP A φ [] = 1 := rfl
+@[simp] theorem trP_nil : trP ε A φ [] = 1 := rfl
 
 @[simp] theorem trP_cons (w : Word) (ws : List Word) :
-    trP A φ (w :: ws) = trace (wordM A φ w) * trP A φ ws := by simp [trP]
+    trP ε A φ (w :: ws) = trace (wordM ε A φ w) * trP ε A φ ws := by simp [trP]
 
 theorem flag_adj (f : ℕ) (X : M2) : flag (f + 1) X = (flag f X).adjugate := by
   rcases Nat.mod_two_eq_zero_or_one f with h | h
@@ -117,21 +118,23 @@ theorem flag_adj (f : ℕ) (X : M2) : flag (f + 1) X = (flag f X).adjugate := by
     ext i j
     fin_cases i <;> fin_cases j <;> simp [adj2]
 
-theorem letM_flip (l : ℕ) : letM A φ (flip l) = (letM A φ l).adjugate := by
+theorem letM_flip (l : ℕ) : letM ε A φ (flip l) = (letM ε A φ l).adjugate := by
   unfold flip
   cases h : Nat.beq (Nat.mod l 2) 0
   · have h0 : l % 2 ≠ 0 := Nat.ne_of_beq_eq_false h
     obtain ⟨k, rfl⟩ : ∃ k, l = k + 1 := ⟨l - 1, by omega⟩
     have hk : (k + 1) / 2 = k / 2 := by omega
-    simp only [Bool.cond_false, Nat.pred_eq_sub_one, Nat.add_sub_cancel, letM, hk, flag_adj]
+    simp only [Bool.cond_false, Nat.pred_eq_sub_one, Nat.add_sub_cancel, letM, hk,
+      Nat.add_right_comm k 1 ε, flag_adj]
     ext i j
     fin_cases i <;> fin_cases j <;> simp [adj2]
   · have h0 : l % 2 = 0 := Nat.eq_of_beq_eq_true h
     have hk : (l + 1) / 2 = l / 2 := by omega
-    simp only [Bool.cond_true, Nat.succ_eq_add_one, letM, hk, flag_adj]
+    simp only [Bool.cond_true, Nat.succ_eq_add_one, letM, hk, Nat.add_right_comm l 1 ε,
+      flag_adj]
 
 theorem wordM_adjOnto : ∀ w v : Word,
-    wordM A φ (adjOnto w v) = (wordM A φ w).adjugate * wordM A φ v
+    wordM ε A φ (adjOnto w v) = (wordM ε A φ w).adjugate * wordM ε A φ v
   | [], v => by simp [adjOnto]
   | l :: w, v => by
     rw [adjOnto, wordM_adjOnto w, wordM_cons, wordM_cons, adjugate_mul_distrib, letM_flip,
@@ -160,7 +163,7 @@ theorem findL_spec {i : ℕ} : ∀ {w x y : Word} {f : ℕ}, findL i w = some (x
 
 theorem findWs_spec {i : ℕ} : ∀ {ws vs : List Word} {r : Word} {f : ℕ},
     findWs i ws = some (r, f, vs) → f / 2 = i ∧
-      ∀ φ, trP A φ ws = trace (letM A φ f * wordM A φ r) * trP A φ vs
+      ∀ φ, trP ε A φ ws = trace (letM ε A φ f * wordM ε A φ r) * trP ε A φ vs
   | [], _, _, _, h => by simp [findWs] at h
   | w :: ws, vs, r, f, h => by
     rw [findWs] at h
@@ -182,7 +185,7 @@ theorem findWs_spec {i : ℕ} : ∀ {ws vs : List Word} {r : Word} {f : ℕ},
         ring
 
 theorem wordM_free {i : ℕ} (μ : Fin 4) : ∀ {w : Word}, freeW i w = true →
-    wordM A (Function.update φ i μ) w = wordM A φ w
+    wordM ε A (Function.update φ i μ) w = wordM ε A φ w
   | [], _ => rfl
   | l :: w, h => by
     rw [freeW] at h
@@ -193,32 +196,32 @@ theorem wordM_free {i : ℕ} (μ : Fin 4) : ∀ {w : Word}, freeW i w = true →
     · simp [hb] at h
 
 theorem trP_free {i : ℕ} (μ : Fin 4) : ∀ {ws : List Word}, freeWs i ws = true →
-    trP A (Function.update φ i μ) ws = trP A φ ws
+    trP ε A (Function.update φ i μ) ws = trP ε A φ ws
   | [], _ => rfl
   | w :: ws, h => by
     rw [freeWs, Bool.and_eq_true] at h
-    rw [trP_cons, trP_cons, wordM_free A φ μ h.1, trP_free μ h.2]
+    rw [trP_cons, trP_cons, wordM_free ε A φ μ h.1, trP_free μ h.2]
 
 private theorem letM_index {i f : ℕ} (hi : i < 7) (h : f / 2 = i) (μ : Fin 4) :
-    letM A (Function.update φ i μ) f = flag f (sig μ) := by
+    letM ε A (Function.update φ i μ) f = flag (f + ε) (sig μ) := by
   rw [letM, h, ite_eq_left hi, Function.update_self]
 
 /-- **Soundness of one contraction.** -/
 theorem contract_spec {i : ℕ} (hi : i < 7) {c c' : ℤ} {ws ws' : List Word}
     (h : contract i c ws = some (c', ws')) :
-    (c : ℂ) * ∑ μ, trP A (Function.update φ i μ) ws = c' * trP A φ ws' := by
+    (c : ℂ) * ∑ μ, trP ε A (Function.update φ i μ) ws = c' * trP ε A φ ws' := by
   have hm : ∀ x y : ℤ, Int.mul x y = x * y := fun _ _ => rfl
-  have hq : ∀ {f g : ℕ}, f / 2 = i → g / 2 = i → (Nat.beq f g = true ↔ f % 2 = g % 2) := by
+  have hq : ∀ {f g : ℕ}, f / 2 = i → g / 2 = i → (Nat.beq f g = true ↔ (f + ε) % 2 = (g + ε) % 2) := by
     intro f g hf hg
-    refine ⟨fun h => congrArg (· % 2) (Nat.eq_of_beq_eq_true h), fun h => ?_⟩
+    refine ⟨fun h => congrArg (fun k => (k + ε) % 2) (Nat.eq_of_beq_eq_true h), fun h => ?_⟩
     have hfg : f = g := by omega
     exact hfg ▸ Nat.beq_refl f
   rw [contract] at h
   split at h
   · simp at h
   · rename_i r f vs h1
-    obtain ⟨hf, h1⟩ := findWs_spec A h1
-    simp only [h1, letM_index A φ hi hf]
+    obtain ⟨hf, h1⟩ := findWs_spec ε A h1
+    simp only [h1, letM_index ε A φ hi hf]
     split at h
     · rename_i x g y h2
       obtain ⟨rfl, hg⟩ := findL_spec h2
@@ -226,13 +229,13 @@ theorem contract_spec {i : ℕ} (hi : i < 7) {c c' : ℤ} {ws ws' : List Word}
       · simp [hb] at h
       · rw [hb, Bool.cond_true] at h
         simp only [Bool.and_eq_true] at hb
-        simp only [wordM_append, wordM_cons, wordM_free A φ _ hb.1, wordM_free A φ _ hb.2.1,
-          trP_free A φ _ hb.2.2, letM_index A φ hi hg, ← Finset.sum_mul]
+        simp only [wordM_append, wordM_cons, wordM_free ε A φ _ hb.1, wordM_free ε A φ _ hb.2.1,
+          trP_free ε A φ _ hb.2.2, letM_index ε A φ hi hg, ← Finset.sum_mul]
         cases he : Nat.beq f g
         · rw [he, Bool.cond_false] at h
           simp only [Option.some.injEq, Prod.mk.injEq, hm] at h
           obtain ⟨rfl, rfl⟩ := h
-          have hne : f % 2 ≠ g % 2 := fun h => by simp [(hq hf hg).2 h] at he
+          have hne : (f + ε) % 2 ≠ (g + ε) % 2 := fun h => by simp [(hq hf hg).2 h] at he
           rw [sum_tr_diff hne, trP_cons, trP_cons]
           push_cast
           ring
@@ -245,18 +248,18 @@ theorem contract_spec {i : ℕ} (hi : i < 7) {c c' : ℤ} {ws ws' : List Word}
     · split at h
       · simp at h
       · rename_i r' g us h2
-        obtain ⟨hg, h2⟩ := findWs_spec A h2
+        obtain ⟨hg, h2⟩ := findWs_spec ε A h2
         cases hb : freeW i r && (freeW i r' && freeWs i us)
         · simp [hb] at h
         · rw [hb, Bool.cond_true] at h
           simp only [Bool.and_eq_true] at hb
           simp only [Option.some.injEq, Prod.mk.injEq, hm] at h
           obtain ⟨rfl, rfl⟩ := h
-          simp only [h2, wordM_free A φ _ hb.1, wordM_free A φ _ hb.2.1, trP_free A φ _ hb.2.2,
-            letM_index A φ hi hg, ← mul_assoc, ← Finset.sum_mul]
+          simp only [h2, wordM_free ε A φ _ hb.1, wordM_free ε A φ _ hb.2.1, trP_free ε A φ _ hb.2.2,
+            letM_index ε A φ hi hg, ← mul_assoc, ← Finset.sum_mul]
           rw [mul_assoc (c : ℂ), sum_tr_tr, trP_cons]
           cases he : Nat.beq f g
-          · have hne : f % 2 ≠ g % 2 := fun h => by simp [(hq hf hg).2 h] at he
+          · have hne : (f + ε) % 2 ≠ (g + ε) % 2 := fun h => by simp [(hq hf hg).2 h] at he
             rw [ite_eq_right hne, Bool.cond_false, wordM_append]
             push_cast
             ring
@@ -279,7 +282,7 @@ theorem sumOver_mul (c : ℂ) : ∀ (is : List ℕ) (F : (ℕ → Fin 4) → ℂ
 /-- **Soundness of several contractions.** -/
 theorem contracts_spec : ∀ {is : List ℕ}, (∀ i ∈ is, i < 7) → ∀ {c c' : ℤ} {ws ws' : List Word},
     contracts is c ws = some (c', ws') →
-      (c : ℂ) * sumOver is (fun φ => trP A φ ws) φ = c' * trP A φ ws'
+      (c : ℂ) * sumOver is (fun φ => trP ε A φ ws) φ = c' * trP ε A φ ws'
   | [], _, c, c', ws, ws', h => by
     simp only [contracts, Option.some.injEq, Prod.mk.injEq] at h
     obtain ⟨rfl, rfl⟩ := h
@@ -289,7 +292,7 @@ theorem contracts_spec : ∀ {is : List ℕ}, (∀ i ∈ is, i < 7) → ∀ {c c
     split at h
     · simp at h
     · rename_i d vs h1
-      have h2 := fun φ => contract_spec A φ (hi i List.mem_cons_self) h1
+      have h2 := fun φ => contract_spec ε A φ (hi i List.mem_cons_self) h1
       rw [← contracts_spec (fun j hj => hi j (List.mem_cons_of_mem _ hj)) h, sumOver,
         ← sumOver_mul, ← sumOver_mul]
       simp only [h2]
