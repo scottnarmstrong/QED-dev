@@ -29,5 +29,17 @@ the seal itself, one shorter proof (finding below), line breaks, unused variable
 - **Finding, minor:** the proof of one private lemma (`productPoly_repeat_one`) was correct but very slow for a kernel that sees all definitions, as external checkers do. It was
   replaced by a shorter proof of the same statement, which the auditor checked (accepted in 7 ms). No blocking finding.
 
-Not checked: the full project build (done separately, no error); an external proof checker; theorems that were already on `main`, except for a scan for axioms and `sorry`; most of the
+Not checked by the auditor: the full project build (done separately, no error); an external proof checker (done separately, see below); theorems that were already on `main`, except for a scan for axioms and `sorry`; most of the
 `Lbl*` files were not read, only checked by the kernel and by the walk; whether the definitions are the right physics, which the statement audits examined.
+
+## External proof checker (2026-12-25, after the audit)
+
+Run by the coordinating agent session on commit `7bdc1711`, not by the auditor, with the tools of the audit of (HE₆) ([HE6-AUDIT.md](HE6-AUDIT.md)).
+
+- **Result.** nanoda 0.4.19, which does not use the Lean kernel, accepts (HMμτ), (HM₆), (Mu₇) and (Mu₈) with everything they depend on: 162,572 theorems, axioms only `propext`,
+  `Classical.choice` and `Quot.sound`.
+- **How.** 18,543 theorems were checked now, in 12 slices: 5,439 new ones, and 13,104 whose export differs from the earlier one in the names of bound variables. The other 144,029 are identical to
+  theorems that nanoda accepted in the audit of (HE₆). All 216,388 declarations common to both exports agree up to the names of bound variables. In a slice the theorems of the other slices stand
+  as axioms; a separate program compared them with the export. Every theorem is covered exactly once.
+- **Controls.** A wrong proof planted in `lblLepton_bounds` was rejected; the same slice without it was accepted. With one slice left out, the coverage count reports the gap.
+- **Limits.** The result relies on the export tool and on the slicing and comparison programs. Whether the statements say the right thing is a matter for the statement audits, not for a proof checker.
