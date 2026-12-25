@@ -16,8 +16,9 @@ import QED.Polylog.Deriv
 
 For `0 < q < 1`, with `s = sideSq q θ` and `S = sinTwo q θ - log q sinOne q θ`, the integrals over
 `0 ≤ θ ≤ π` of `1/s`, `log s`, `log s/s`, `sinQuot q θ`, `sinQuot q θ cos θ` and `S sin θ/s`, each
-with its integrability; the fourth and the fifth also with `S/sin θ` for `sinQuot q θ`. All functions are series in `q` which converge uniformly in the angle, and
-the integrals follow from the orthogonality of the cosines and of the sines.
+with its integrability; the fourth and the fifth also with `S/sin θ` for `sinQuot q θ`. All
+functions are series in `q` which converge uniformly in the angle, and the integrals follow from the
+orthogonality of the cosines and of the sines.
 -/
 
 public section
@@ -369,7 +370,8 @@ private theorem integral_congr_Ioo {f g : ℝ → ℝ} {v : ℝ} (h : ∀ θ ∈
     IntervalIntegrable g volume 0 π ∧ ∫ θ in (0 : ℝ)..π, g θ = v := by
   rw [intervalIntegrable_iff_integrableOn_Ioo_of_le pi_pos.le,
     intervalIntegral.integral_of_le pi_pos.le, integral_Ioc_eq_integral_Ioo] at hf ⊢
-  exact ⟨hf.1.congr_fun h measurableSet_Ioo, by rw [← setIntegral_congr_fun measurableSet_Ioo h, hf.2]⟩
+  exact ⟨hf.1.congr_fun h measurableSet_Ioo,
+    by rw [← setIntegral_congr_fun measurableSet_Ioo h, hf.2]⟩
 
 /-- The integral of `S/sin θ`. -/
 theorem integral_sinDiff_div_sin (hq : 0 < q) (hq1 : q < 1) :
