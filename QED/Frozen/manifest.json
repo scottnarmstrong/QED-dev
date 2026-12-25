@@ -43982,7 +43982,7 @@
         "module": "QED.Provider.ThreeLoop.ExistsOrderSevenPauliLimitMuonTau",
         "export": "QED.Provider.ThreeLoop.exists_isOrderSevenPauliLimit_muon_tau"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "c05b2a0e226279344b8ebbb11c30f811d1e0d9dc4ff047831eebcaac3f228e62",
       "suffix_sha256": "1f9dd69c780fa2146137f9ff8c06409bb93e4adb6dc5711b50152c1c626daca1",
       "draft_allowlist": {

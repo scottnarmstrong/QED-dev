@@ -1,0 +1,30 @@
+# (HMμτ): independent refute-first audit of the numerical total with muon and tau
+
+Audit of 2026-12-25 by one independent agent reader who had no part in the proof, with the task to refute the result. It is not a
+refereed review by people. The statement was audited before it was frozen (D-72), in two rounds.
+
+Audited commit: `6f140ee2` (branch `he6`). At that commit the frozen anchor is still a draft; its provider is proved. The sealed state differs from it in
+the seal itself, one shorter proof (finding below), line breaks, unused variable names and documents.
+
+| Theorem | Verdict |
+| --- | --- |
+| (HMμτ) `exists_isOrderSevenPauliLimit_muon_tau`: 1.181233 < C < 1.181235 at the measured mass ratios | PROVED |
+| `lblLepton_bounds`: 0.5846 y² ≤ L(y) ≤ 0.6466 y² for 0 < y ≤ 1/200 | PROVED |
+| `lblLepton_eq_lblMaster`: the light-by-light term is an explicit integral with twelve terms | PROVED |
+| `targetRem`: bound of the remainder; `lblLead_eq`: leading constant 3/2 ζ(3) − 19/16 | PROVED |
+
+- **Exact goal.** The provider closes the frozen statement copied verbatim. Twelve planted wrong versions are not accepted: ten are rejected, one more ended in a
+  time-out and was then refuted in Lean, and for one (all contractions in place of the 1PI ones) a time-out is the only evidence.
+- **Genuine proof.** A walk over the 225,276 constants that the theorem reaches, without use of stored axiom records, finds only `propext`, `Classical.choice` and
+  `Quot.sound`, no `sorry` and no draft anchor. The kernel accepted the 5,959 theorems and 1,255 definitions of 120 modules again, and 115 files elaborate from source.
+- **No junk values.** Proved in Lean: the integrands are integrable, the light-by-light term is an actual limit, both sides of the formula are positive, exactly one number
+  satisfies the statement at concrete masses, and 1.18124 is refuted.
+- **Numbers** by separate code from the Lean definitions: C = 1.181 234 016 818 at the central mass ratios; Passera (2007), eq. (22): 1.181 234 016 827(19). This is a comparison,
+  not an input of the proof.
+- **Direct check of the light-by-light term** from its definition, without the integral formula: SIMULATION-PENDING
+- **Margins.** The proved inputs place C in (1.18123316, 1.18123488); the slack to the frozen interval is 1.6 · 10⁻⁷ below and 1.2 · 10⁻⁷ above.
+- **Finding, minor:** the proof of one private lemma (`productPoly_repeat_one`) was correct but very slow for a kernel that sees all definitions, as external checkers do. It was
+  replaced by a shorter proof of the same statement, which the auditor checked (accepted in 7 ms). No blocking finding.
+
+Not checked: the full project build (done separately, no error); an external proof checker; theorems that were already on `main`, except for a scan for axioms and `sorry`; most of the
+`Lbl*` files were not read, only checked by the kernel and by the walk; whether the definitions are the right physics, which the statement audits examined.

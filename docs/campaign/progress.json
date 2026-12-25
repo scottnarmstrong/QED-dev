@@ -821,6 +821,14 @@
     {
       "date": "2026-12-25",
       "change": "On the branch he6 the model link now holds for any number of heavy leptons. The limits of all five sets (a) to (e) with heavy leptons are proved, and with them the general limit theorem (HM6); so are the numerical bounds of all vacuum-polarization terms at the muon and tau ratios. The anchors stay drafts until an independent audit and the user's approval, so no milestone is marked done yet. Open for (HMmutau): the two light-by-light bounds."
+    },
+    {
+      "date": "2026-12-25",
+      "change": "MASS3.STATEMENT and MASS3.VACUUM are done: (HM6), (Mu7) and (Mu8) sealed after an independent audit and merged into main (D-73)."
+    },
+    {
+      "date": "2026-12-25",
+      "change": "MASS3.LIGHT and MASS3.TOTAL are done: the light-by-light term of a heavy lepton is bounded at small mass ratio, and the numerical total with muon and tau (HMmutau), 1.181233 < C < 1.181235, is sealed after an independent audit (D-74). The interval sees the muon terms, not the tau terms. No draft anchor remains."
     }
   ],
   "tracks": [
@@ -1003,8 +1011,8 @@
       "items": [
         {"id": "MASS3.STATEMENT", "title": "Statement with muon and tau approved and frozen; electron-only parts of the model link extended", "status": "done", "evidence": ["QED/Frozen/ThreeLoop/ExistsOrderSevenPauliLimitLepton.lean", "QED/Provider/ThreeLoop/ExistsOrderSevenPauliLimitLepton.lean", "QED/TotalProof/LeptonAssembly.lean", "docs/campaign/MASS3-AUDIT.md", "docs/campaign/DECISIONS.md"], "validation": "docs/campaign/MASS3-AUDIT.md"},
         {"id": "MASS3.VACUUM", "title": "Muon or tau loop inside a photon line: 36 diagrams, and the 2 diagrams with both", "status": "done", "evidence": ["QED/Frozen/ThreeLoop/A2SixVac.lean", "QED/Frozen/ThreeLoop/A3Six.lean", "QED/Frozen/ThreeLoop/A2SixVacOne.lean", "QED/TotalProof/LeptonTotal.lean", "QED/TotalProof/LeptonNum.lean", "docs/campaign/MASS3-AUDIT.md"], "validation": "docs/campaign/MASS3-AUDIT.md"},
-        {"id": "MASS3.LIGHT", "title": "Light-by-light scattering with a muon or tau loop: 12 diagrams, with a proved error bound", "status": "in_progress", "evidence": []},
-        {"id": "MASS3.TOTAL", "title": "Three-loop coefficient with muon and tau: limit theorem and proved numerical bounds", "status": "in_progress", "evidence": []}
+        {"id": "MASS3.LIGHT", "title": "Light-by-light scattering with a muon or tau loop: 12 diagrams, with a proved error bound", "status": "done", "evidence": ["QED/TotalProof/LblForm.lean", "QED/TotalProof/LblRemFinal.lean", "QED/TotalProof/LblLead.lean", "QED/TotalProof/LblBound.lean", "docs/campaign/MASS3-TOTAL-AUDIT.md"], "validation": "docs/campaign/MASS3-TOTAL-AUDIT.md"},
+        {"id": "MASS3.TOTAL", "title": "Three-loop coefficient with muon and tau: limit theorem and proved numerical bounds", "status": "done", "evidence": ["QED/Frozen/ThreeLoop/ExistsOrderSevenPauliLimitMuonTau.lean", "QED/Provider/ThreeLoop/ExistsOrderSevenPauliLimitMuonTau.lean", "QED/TotalProof/LeptonMuonTau.lean", "docs/campaign/MASS3-TOTAL-AUDIT.md", "docs/campaign/DECISIONS.md"], "validation": "docs/campaign/MASS3-TOTAL-AUDIT.md"}
       ]
     },
     {

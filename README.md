@@ -25,10 +25,9 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   smaller contributions from muon and tau loops.
 - **Three loops: done.** Lean proves the exact three-loop coefficient of the electron,
   $A_1^{(6)}=1.181\,241\,456\ldots$, in the closed form of Laporta and Remiddi (1996). This is the part
-  that does not depend on lepton masses. For the smaller muon and tau contributions at this order Lean
-  proves the limit theorem, for any number of heavier particles, and numerical bounds for the
-  vacuum-polarization part. The size of their light-by-light part, and so the numerical total
-  with muon and tau, is proved on the branch `he6` only; its independent audit is still to come. <!-- HQ:tlstatus:start -->
+  that does not depend on lepton masses. With the smaller muon and tau contributions, Lean proves that the
+  three-loop coefficient lies between $1.181\,233$ and $1.181\,235$ at the measured mass ratios. This is
+  narrow enough to see the effect of the muon, but not that of the tau. <!-- HQ:tlstatus:start -->
   The target is the exact result of Laporta and Remiddi (1996), which sums 72 Feynman diagrams in
   five groups. Five groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
   the chain of two one-loop bubbles (1 diagram), the vacuum-polarization insertion in the two-loop
@@ -68,11 +67,11 @@ become precise; changes to their scope must be recorded.
 | Numerical certification pilot | 4/4 | `██████████` 100% | Complete |
 | Complete two-loop calculation | 4/4 | `██████████` 100% | Complete |
 | Complete three-loop calculation | 8/8 | `██████████` 100% | Complete |
-| Muon and tau terms at three loops | 2/4 | `█████░░░░░` 50% | In progress |
+| Muon and tau terms at three loops | 4/4 | `██████████` 100% | Complete |
 | Higher loops toward five-loop QED | 0/5 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 6604. **Total lines of Lean code:** 1,852,947.
+**Tracked Lean source files:** 6604. **Total lines of Lean code:** 1,852,950.
 <!-- HQ:progress:end -->
 
 ### Three-loop effort meter
@@ -192,11 +191,6 @@ documented with its evidence in
 
 ## Next steps
 
-- **Muon and tau terms at three loops.** The 50 diagrams with a muon or tau loop, which are not part
-  of the mass-independent coefficient. They change it by about $-7.4\times10^{-6}$. The limit theorem,
-  for any number of heavier leptons, and bounds for the vacuum-polarization part are proved (D-73).
-  The bound for the light-by-light part, and with it the numerical total, is proved on the branch
-  `he6`; an independent audit and the approval of the seal are still to come.
 - **Four and five loops.** These are the later phases of the
   [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases), together with a
   comparison with the measured value of $a_e$.
@@ -256,8 +250,8 @@ python3 scripts/frozen_abi.py --check        # elaborated ABI hashes of frozen e
 `lake build` should print no `sorry` warning. The frozen-anchor guard fails on any `sorry`
 not registered as a `DRAFT_SORRY` body, on any change to frozen bytes, on a sealed
 body other than `by exact <provider export>`, and on any import of a draft anchor or
-its provider outside the allowlist. On the branch `he6` one `DRAFT_SORRY` body is registered (the numerical total with muon and tau, (HMμτ), D-72), so `lake build` prints its warning there; on `main` there is none. Every other frozen theorem is sealed,
-including the headlines of the sets (a) to (e) and of the three-loop total, the two-loop headline with heavy leptons (HM₂)
+its provider outside the allowlist. No `DRAFT_SORRY` body is registered at present: every frozen theorem is sealed,
+including the headlines of the sets (a) to (e), of the three-loop total and of the total with muon and tau (HMμτ) (decision D-74), the two-loop headline with heavy leptons (HM₂)
 (decision D-51), the two-loop headline theorem (decisions D-41, D-43, D-46) and its companion (HV₀),
 that every term of the order-$e^5$ vertex is a genuine integral (decision D-45).
 

@@ -3509,3 +3509,17 @@ only when its theorems are proved and the user approves the merge.
    light-by-light term.
 6. **Scope.** (HM₆) gives the three-loop coefficient with any number of heavier leptons as a limit theorem. The light-by-light term of
    a heavy lepton is one function of the mass ratio; no size of it is proved. So the numerical total with muon and tau is open.
+
+## D-74. Record of 2026-12-25: seal of the numerical total with muon and tau (HMμτ), and its merge into `main`
+
+1. **Approval.** On 2026-12-25 the user of the `he6` session approved the seal and the merge into `main` ("yes to both, seal it and merge into main").
+2. **Seal.** `QED.ThreeLoop.exists_isOrderSevenPauliLimit_muon_tau` (statement approved in D-72) is sealed with the body `by exact` and its provider export. The
+   frozen bytes changed only in the proof body and the manifest state.
+3. **Proof.** The provider applies (HM₆)'s explicit form with the proved vacuum-polarization bounds and `lblLepton_bounds`. The latter combines the exact formula of the
+   light-by-light term (`lblLepton_eq_lblMaster`), its leading constant (`lblLead_eq`) and the bound of the remainder (`targetRem`). Everything is proved from the
+   definitions of the model; the literature was a guide and a comparison, not an input.
+4. **Audit** ([MASS3-TOTAL-AUDIT.md](MASS3-TOTAL-AUDIT.md)). One independent agent reader with the task to refute the result: proved, no blocking finding, one minor finding, repaired.
+   The reader was an AI agent; this is not a refereed review by people.
+5. **Scope.** An interval, not a closed form: 1.181233 < C < 1.181235 for the mass ratios in the statement. It is narrow enough to see the muon terms (−7.4 × 10⁻⁶), but not the tau
+   terms (−6.6 × 10⁻⁸) or (Mu₅) (1.9 × 10⁻¹³). A sharper theorem may follow later.
+6. **State.** All milestones of the track MASS3 are done. No draft anchor remains; `main` and `he6` agree again.

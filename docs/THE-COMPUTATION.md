@@ -277,12 +277,13 @@ polarization in the one-loop vertex (3 diagrams); the one-loop vacuum polarizati
 vertex (12 diagrams); the light-by-light diagrams (6 diagrams); and the diagrams without fermion loops
 (50 diagrams). A last theorem adds them up.
 
-**In part: muon and tau at three loops.** With any number of heavier leptons, Lean proves that the
-three-loop coefficient is $A_1^{(6)}$ plus explicit vacuum-polarization integrals plus one
-light-by-light term for each heavier lepton. For the vacuum-polarization part it also proves numerical
-bounds at the measured mass ratios of the muon and the tau. The size of the light-by-light
-term, and with it the numerical total with muon and tau, is proved on the branch `he6` only; its
-independent audit is still to come.
+**Done: muon and tau at three loops, with proved bounds.** With any number of heavier leptons, Lean
+proves that the three-loop coefficient is $A_1^{(6)}$ plus explicit vacuum-polarization integrals
+plus one light-by-light term for each heavier lepton. For the muon and the tau at their measured mass
+ratios it proves that the total lies between $1.181\,233$ and $1.181\,235$. The 50 diagrams with a
+muon or tau loop change the coefficient by about $-7.4\times10^{-6}$. The proved interval is narrow
+enough to see the effect of the muon, but not that of the tau (about $-6.6\times10^{-8}$). It is a bound,
+not a closed form. Values in the literature are much sharper; they were used only for comparison.
 
 The value is exact, not a numerical approximation. Laporta and Remiddi's 1996 result [7] is a
 closed form in $\zeta(3)$, $\zeta(5)$, $\pi^2\ln2$, $\pi^4$, $\ln^42$ and

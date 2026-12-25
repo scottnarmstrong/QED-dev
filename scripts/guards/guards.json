@@ -6,10 +6,6 @@
   "allow": {
     "*": [
       "docstring_brace"
-    ],
-    "QED/Frozen/ThreeLoop/ExistsOrderSevenPauliLimitMuonTau.lean": [
-      "docstring_brace",
-      "sorry"
     ]
   },
   "extra_tokens": {},

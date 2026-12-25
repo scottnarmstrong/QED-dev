@@ -27,7 +27,7 @@ theorem exists_isOrderSevenPauliLimit_muon_tau (P₀ : Params) (mμ mτ : ℝ) (
     ∃ A ∈ Set.Ioo (1.181233 : ℝ) 1.181235, IsOrderSevenPauliLimit P₀ ![mμ, mτ]
       (fun C _ => IsOnePI C) A :=
   -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact QED.Provider.ThreeLoop.exists_isOrderSevenPauliLimit_muon_tau
   -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
