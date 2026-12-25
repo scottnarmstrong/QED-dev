@@ -11,6 +11,7 @@ public import QED.Frozen.ThreeLoop.A3Six
 public import QED.Frozen.ThreeLoop.IsOrderSevenPauliLimit
 public import QED.Frozen.WickModel.IsOnePI
 import QED.Frozen.ThreeLoop.A1SixLRBounds
+import QED.TotalProof.LeptonNum
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
@@ -18,7 +19,8 @@ import Mathlib.Tactic.Linarith
 # The enclosure with the muon and the tau, from bounds of the parts
 
 The step from (HM₆) to (HMμτ) (decision D-72), conditional on numerical bounds for the
-vacuum-polarization and light-by-light terms at the two mass ratios. The tolerances use
+light-by-light terms at the two mass ratios. The vacuum-polarization bounds are proved in
+`QED/TotalProof/LeptonNum.lean`. The tolerances use
 `7.8 × 10⁻⁷` of the `9.8 × 10⁻⁷` that the interval allows.
 -/
 
@@ -30,19 +32,15 @@ namespace QED.TotalProof
 
 open QED.ThreeLoop
 
-/-- (HMμτ) from (HM₆) and the five numerical bounds. -/
+/-- (HMμτ) from (HM₆) and the two light-by-light bounds. -/
 theorem exists_isOrderSevenPauliLimit_muon_tau_of_bounds (L : ℝ → ℝ)
     (hL : ∀ (n : ℕ) (P₀ : Params) (mH : Fin n → ℝ), P₀.e ≠ 0 → 0 < P₀.m →
       (∀ ℓ, P₀.m < mH ℓ) →
       IsOrderSevenPauliLimit P₀ mH (fun C _ => IsOnePI C)
         (a1SixLR + ∑ ℓ, (a2SixVac (P₀.m / mH ℓ) + L (P₀.m / mH ℓ)) +
           ∑ ℓ, ∑ ℓ' ∈ Finset.Ioi ℓ, a3Six (P₀.m / mH ℓ) (P₀.m / mH ℓ')))
-    (hvμ : ∀ y ∈ Set.Icc (0.00483633159 : ℝ) 0.00483633181, |a2SixVac y + 2.17684e-5| ≤ 1.0e-7)
-    (hvτ : ∀ y ∈ Set.Icc (0.000287566 : ℝ) 0.000287604, |a2SixVac y + 1.1672e-7| ≤ 3e-8)
     (hlμ : ∀ y ∈ Set.Icc (0.00483633159 : ℝ) 0.00483633181, |L y - 1.4394e-5| ≤ 5e-7)
     (hlτ : ∀ y ∈ Set.Icc (0.000287566 : ℝ) 0.000287604, |L y| ≤ 1.5e-7)
-    (h3 : ∀ y ∈ Set.Icc (0.00483633159 : ℝ) 0.00483633181,
-      ∀ z ∈ Set.Icc (0.000287566 : ℝ) 0.000287604, 0 ≤ a3Six y z ∧ a3Six y z ≤ 1e-9)
     (P₀ : Params) (mμ mτ : ℝ) (he : P₀.e ≠ 0) (hm : 0 < P₀.m)
     (hμ : P₀.m / mμ ∈ Set.Icc (0.00483633159 : ℝ) 0.00483633181)
     (hτ : P₀.m / mτ ∈ Set.Icc (0.000287566 : ℝ) 0.000287604) :
@@ -62,11 +60,11 @@ theorem exists_isOrderSevenPauliLimit_muon_tau_of_bounds (L : ℝ → ℝ)
   have i1 : Finset.Ioi (1 : Fin 2) = ∅ := by decide
   simp only [Fin.sum_univ_two, i0, i1, Finset.sum_singleton, Finset.sum_empty,
     Matrix.cons_val_zero, Matrix.cons_val_one]
-  have b1 := abs_le.1 (hvμ _ hμ)
-  have b2 := abs_le.1 (hvτ _ hτ)
+  have b1 := abs_le.1 (VPNum.a2SixVac_muon _ hμ)
+  have b2 := abs_le.1 (VPNum.a2SixVac_tau _ hτ)
   have b3 := abs_le.1 (hlμ _ hμ)
   have b4 := abs_le.1 (hlτ _ hτ)
-  have b5 := h3 _ hμ _ hτ
+  have b5 := VPNum.a3Six_muon_tau _ hμ _ hτ
   have b6 := a1SixLR_bounds
   norm_num at b1 b2 b3 b4 b5 b6 ⊢
   constructor <;>
