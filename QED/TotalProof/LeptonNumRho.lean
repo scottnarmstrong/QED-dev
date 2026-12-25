@@ -321,36 +321,6 @@ theorem abs_insertion_sub_le {b s : ℝ} (hb : 0 < b) (hs : s ∈ Ioo (0 : ℝ) 
   · rw [← intervalIntegral.integral_of_le zero_le_one, intervalIntegral.integral_const_mul]
     nlinarith [mul_le_mul_of_nonneg_left integral_abs_rho_le hK0]
 
-/-- `Π̂⁽⁴⁾` is continuous on `[0, ∞)`. -/
-theorem continuousOn_piHatFour : ContinuousOn piHatFour (Ici 0) := by
-  rw [piHatFour_eq]
-  intro u₀ hu₀
-  have hu₀ : 0 ≤ u₀ := hu₀
-  have hiρ : IntervalIntegrable ksRho volume 0 1 :=
-    (intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).2 integrableOn_ksRho
-  unfold piHat4
-  refine intervalIntegral.continuousWithinAt_of_dominated_interval
-    (bound := fun δ => (u₀ + 1) / 2 * |ksRho δ|) ?_ ?_ (hiρ.abs.const_mul _) ?_
-  · filter_upwards [self_mem_nhdsWithin] with u hu
-    exact (intervalIntegrable_iff.1 (intervalIntegrable_piHat4_integrand hu)).aestronglyMeasurable
-  · filter_upwards [self_mem_nhdsWithin,
-      mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (lt_add_one u₀))] with u hu hu1
-    rw [uIoc_of_le zero_le_one, ← ae_restrict_iff' measurableSet_Ioc]
-    filter_upwards [ae_mem_Ioo_Ioc] with δ hδ
-    obtain ⟨w0, w1⟩ := piHat4_weight_mem hu hδ.1.le hδ.2
-    have hu1 : u < u₀ + 1 := hu1
-    rw [show 2 * δ / (1 - δ ^ 2) * ksRho δ * (u / (u + 4 / (1 - δ ^ 2))) =
-      2 * δ / (1 - δ ^ 2) * (u / (u + 4 / (1 - δ ^ 2))) * ksRho δ by ring, norm_mul,
-      Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg w0]
-    exact mul_le_mul_of_nonneg_right (by linarith) (abs_nonneg _)
-  · rw [uIoc_of_le zero_le_one, ← ae_restrict_iff' measurableSet_Ioc]
-    filter_upwards [ae_mem_Ioo_Ioc] with δ hδ
-    have hq : 0 < 1 - δ ^ 2 := by nlinarith [hδ.1, hδ.2]
-    refine (continuousAt_const.mul (continuousAt_id.div (by fun_prop) ?_)).continuousWithinAt
-    have : 0 < 4 / (1 - δ ^ 2) := by positivity
-    change u₀ + 4 / (1 - δ ^ 2) ≠ 0
-    linarith
-
 end QED.TotalProof.VPNum
 
 end

@@ -19,8 +19,7 @@ import Mathlib.Tactic.Ring
 # Elementary bounds of the one-loop vacuum polarization and the term with two heavy leptons
 
 For `u ≥ 0`: `u/15 - u²/(15(8+u)) ≤ Π̂⁽²⁾(u) ≤ min (u/15) (√u/6)`, from
-`2v/(2+v) ≤ log (1+v) ≤ min v √v`. The upper bounds give `0 ≤ a3Six y z ≤ 2yz²/45`, hence the
-numerical bound of `a3Six` at the muon and tau mass ratios.
+`2v/(2+v) ≤ log (1+v) ≤ min v √v`. The upper bounds give `0 ≤ a3Six y z ≤ 2yz²/45`.
 -/
 
 public section
@@ -137,24 +136,6 @@ theorem le_piHatTwo {u : ℝ} (hu : 0 ≤ u) : u / 15 - u ^ 2 / (15 * (8 + u)) �
   rw [e]
   linarith
 
-/-- `Π̂⁽²⁾` is continuous on `[0, ∞)`. -/
-theorem continuousOn_piHatTwo : ContinuousOn piHatTwo (Ici 0) := by
-  have h : Continuous fun u : ℝ =>
-      2 * ∫ t in (0 : ℝ)..1, t * (1 - t) * log (1 + |t * (1 - t)| * |u|) := by
-    refine continuous_const.mul
-      (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
-        (f := fun u t : ℝ => t * (1 - t) * log (1 + |t * (1 - t)| * |u|)) ?_ 0 1)
-    refine Continuous.mul (by fun_prop) (Continuous.log (by fun_prop) fun p => ?_)
-    positivity
-  refine h.continuousOn.congr fun u hu => ?_
-  have hu : 0 ≤ u := hu
-  unfold piHatTwo
-  congr 1
-  refine intervalIntegral.integral_congr fun t ht => ?_
-  rw [uIcc_of_le zero_le_one] at ht
-  have h : 0 ≤ t * (1 - t) := mul_nonneg ht.1 (by linarith [ht.2])
-  simp only [abs_of_nonneg h, abs_of_nonneg hu]
-
 /-! ### The photon variable -/
 
 /-- `y² x²/(1-x)` at `x = 1 - s`, with `b = y²`. -/
@@ -162,10 +143,6 @@ theorem continuousOn_piHatTwo : ContinuousOn piHatTwo (Ici 0) := by
 
 theorem phU_nonneg {b s : ℝ} (hb : 0 ≤ b) (hs : 0 < s) : 0 ≤ phU b s := by
   unfold phU; positivity
-
-theorem continuousOn_phU (b : ℝ) : ContinuousOn (phU b) (Ioo 0 1) := by
-  unfold phU
-  exact continuousOn_const.mul (ContinuousOn.div (by fun_prop) (by fun_prop) fun s hs => hs.1.ne')
 
 theorem sqrt_phU {b s : ℝ} (hb : 0 ≤ b) (hs : s ∈ Ioo (0 : ℝ) 1) :
     √(phU b s) = √b * (1 - s) / √s := by
@@ -249,18 +226,6 @@ theorem a3Six_mem {y : ℝ} (hy : 0 ≤ y) (z : ℝ) :
       exact (intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).1 (hi.const_mul _)
     rw [intervalIntegral.integral_const_mul, hv] at h
     linarith
-
-/-- **The term with one muon and one tau loop** is at most `10⁻⁹` at the physical mass ratios. -/
-theorem a3Six_muon_tau_mem {y z : ℝ} (hy : y ∈ Icc (0.00483633159 : ℝ) 0.00483633181)
-    (hz : z ∈ Icc (0.000287566 : ℝ) 0.000287604) : 0 ≤ a3Six y z ∧ a3Six y z ≤ 1e-9 := by
-  have hy0 : 0 ≤ y := le_trans (by norm_num) hy.1
-  have hz0 : 0 ≤ z := le_trans (by norm_num) hz.1
-  obtain ⟨h0, h1⟩ := a3Six_mem hy0 z
-  refine ⟨h0, h1.trans ?_⟩
-  have : y * z ^ 2 ≤ 0.00483633181 * 0.000287604 ^ 2 :=
-    mul_le_mul hy.2 (pow_le_pow_left₀ hz0 hz.2 2) (by positivity) (by norm_num)
-  norm_num at this ⊢
-  linarith
 
 end QED.TotalProof.VPNum
 

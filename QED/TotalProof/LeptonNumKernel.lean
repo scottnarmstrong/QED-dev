@@ -129,8 +129,8 @@ theorem abs_thP_le {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) : |thP s| ≤ 1 := by
   ring
 
 theorem abs_thQ_le {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) : |thQ s| ≤ 1 := by
-  have h := QED.Chain.HeavyLepton.abs_Li₂_sub_lT_le (t := -s) (by rw [abs_neg, abs_of_pos hs.1];
-    exact hs.2) 3
+  have h := QED.Chain.HeavyLepton.abs_Li₂_sub_lT_le (t := -s)
+    (by rw [abs_neg, abs_of_pos hs.1]; exact hs.2) 3
   rw [abs_neg, abs_of_pos hs.1] at h
   refine exists_theta hs (le_trans (le_of_eq ?_) h)
   congr 1
