@@ -140,7 +140,8 @@ theorem abs_Li₂_neg_sub_le {q : ℝ} (h0 : 1 / 2 ≤ q) (h1 : q < 1) :
   rw [eq_div_iff hd.ne', Li₂_neg_one] at he
   have hs := abs_log_one_add_sub_le hy0.le hy.2.le
   have hl : |Real.log 2| ≤ 1 := by
-    rw [abs_of_pos (Real.log_pos (by norm_num))]; linarith [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
+    rw [abs_of_pos (Real.log_pos (by norm_num))]
+    linarith [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
   have hB : |-Real.log (1 + y) / y + Real.log 2| ≤ 4 * (1 - q) := by
     have e : -Real.log (1 + y) / y + Real.log 2 =
         (-(Real.log (1 + y) - Real.log 2) - Real.log 2 * (1 - y)) / y := by
