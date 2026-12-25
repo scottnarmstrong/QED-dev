@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "history": [
     {
       "date": "2026-11-07",
@@ -805,6 +805,10 @@
     {
       "date": "2026-12-24",
       "change": "Three loops: the headlines (HE6) and (H6) sealed (D-71; independent audit), so L3.SETE and L3.ASSEMBLY are done. No draft anchor remains. Scope: mass-independent coefficient. Change of scope (D-71): the planned milestone L3.QUAD, certified integration in three or more dimensions, moves to the track for four and five loops as HIGH.QUAD; the exact three-loop value does not need it."
+    },
+    {
+      "date": "2026-12-25",
+      "change": "New track MASS3, muon and tau terms at three loops, with four planned milestones (approved by the user of the he6 session on 2026-12-25). It covers the 50 sixth-order diagrams with at least one muon or tau loop, which are not part of the mass-independent coefficient and until now were only implied by HIGH.COMPLETE. Goal: a limit theorem with proved numerical bounds, not a closed form. The track for three loops is unchanged; no mathematical milestone status changed."
     }
   ],
   "tracks": [
@@ -978,6 +982,17 @@
           ],
           "validation": "docs/campaign/STATUS.md"
         }
+      ]
+    },
+    {
+      "id": "MASS3",
+      "title": "Muon and tau terms at three loops",
+      "kind": "formal",
+      "items": [
+        {"id": "MASS3.STATEMENT", "title": "Statement with muon and tau approved and frozen; electron-only parts of the model link extended", "status": "planned", "evidence": []},
+        {"id": "MASS3.VACUUM", "title": "Muon or tau loop inside a photon line: 36 diagrams, and the 2 diagrams with both", "status": "planned", "evidence": []},
+        {"id": "MASS3.LIGHT", "title": "Light-by-light scattering with a muon or tau loop: 12 diagrams, with a proved error bound", "status": "planned", "evidence": []},
+        {"id": "MASS3.TOTAL", "title": "Three-loop coefficient with muon and tau: limit theorem and proved numerical bounds", "status": "planned", "evidence": []}
       ]
     },
     {

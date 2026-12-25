@@ -56,7 +56,7 @@ The longer-term milestone lists will be refined as their sources and statements
 become precise; changes to their scope must be recorded.
 
 <!-- HQ:progress:start -->
-**Ledger updated:** 2026-12-24. Only milestones marked `done` contribute to the meters.
+**Ledger updated:** 2026-12-25. Only milestones marked `done` contribute to the meters.
 
 | Workstream | Complete | Milestone meter | State |
 | --- | ---: | --- | --- |
@@ -66,6 +66,7 @@ become precise; changes to their scope must be recorded.
 | Numerical certification pilot | 4/4 | `██████████` 100% | Complete |
 | Complete two-loop calculation | 4/4 | `██████████` 100% | Complete |
 | Complete three-loop calculation | 8/8 | `██████████` 100% | Complete |
+| Muon and tau terms at three loops | 0/4 | `░░░░░░░░░░` 0% | Planned |
 | Higher loops toward five-loop QED | 0/5 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
@@ -189,8 +190,9 @@ documented with its evidence in
 
 ## Next steps
 
-- **Lepton masses at three loops.** The muon and tau contributions at this order, as was done at two
-  loops.
+- **Muon and tau terms at three loops.** The 50 diagrams with a muon or tau loop, which are not part
+  of the mass-independent coefficient. They change it by about $-7.4\times10^{-6}$. The goal is a limit
+  theorem with proved numerical bounds.
 - **Four and five loops.** These are the later phases of the
   [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases), together with a
   comparison with the measured value of $a_e$.
