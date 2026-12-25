@@ -22,9 +22,7 @@ loop, a level-`0` `photonCt` vertex, or a level-`1` counterterm vertex on the op
 other counterterm vertex is of level `0` and on the open line. Its amplitude is linear in the loop
 measure `∑_f c_f δ_{M_f}`, in `d₃ 0` and in the level-`1` coefficients of the open line together.
 So if flavour data and counterterms `(Φ, D)` are a combination `∑_j w_j (Ψ_j, E_j)` in this sense
-(`CombData`), the amplitudes, the values, the selected parts and the family vertices of such
-contractions are the same combination (`regulatedAmplitude_comb`, `contractionValue_comb`,
-`selectedPart_comb`, `familyVertex_comb`, `selfEnergySelPart_comb`).
+(`CombData`), the amplitudes, the values and the selected parts of such 
 -/
 
 @[expose] public section
