@@ -150,6 +150,7 @@ theorem lead_homogeneous {r q t : ℝ} (hr : 0 < r) (hq : 0 < q) (ht : -1 < t �
     generalize √(1 - t ^ 2) = w at * <;>
     generalize q ^ 2 + 2 * q * 1 * t + 1 ^ 2 = E at * <;>
     field_simp
+  simp only [mul_zero]
 
 /-- Almost every shape is nondegenerate and without a right angle. -/
 theorem lead_shape_ae : ∀ᵐ p : ℝ × ℝ ∂volume.restrict shapeDomain,
