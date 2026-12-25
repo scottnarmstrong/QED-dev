@@ -66,7 +66,7 @@ become precise; changes to their scope must be recorded.
 | Numerical certification pilot | 4/4 | `██████████` 100% | Complete |
 | Complete two-loop calculation | 4/4 | `██████████` 100% | Complete |
 | Complete three-loop calculation | 8/8 | `██████████` 100% | Complete |
-| Muon and tau terms at three loops | 0/4 | `░░░░░░░░░░` 0% | Planned |
+| Muon and tau terms at three loops | 0/4 | `░░░░░░░░░░` 0% | In progress |
 | Higher loops toward five-loop QED | 0/5 | `░░░░░░░░░░` 0% | Planned |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 

@@ -809,6 +809,10 @@
     {
       "date": "2026-12-25",
       "change": "New track MASS3, muon and tau terms at three loops, with four planned milestones (approved by the user of the he6 session on 2026-12-25). It covers the 50 sixth-order diagrams with at least one muon or tau loop, which are not part of the mass-independent coefficient and until now were only implied by HIGH.COMPLETE. Goal: a limit theorem with proved numerical bounds, not a closed form. The track for three loops is unchanged; no mathematical milestone status changed."
+    },
+    {
+      "date": "2026-12-25",
+      "change": "MASS3.STATEMENT is in progress: the statement packet for the muon and tau terms at three loops was audited in two rounds and approved by the user of the he6 session, who also released the proofs. The unproved theorem goals are frozen on the branch he6 only (D-72 there); main keeps no unproved statement. Nothing is proved yet."
     }
   ],
   "tracks": [
@@ -989,7 +993,7 @@
       "title": "Muon and tau terms at three loops",
       "kind": "formal",
       "items": [
-        {"id": "MASS3.STATEMENT", "title": "Statement with muon and tau approved and frozen; electron-only parts of the model link extended", "status": "planned", "evidence": []},
+        {"id": "MASS3.STATEMENT", "title": "Statement with muon and tau approved and frozen; electron-only parts of the model link extended", "status": "in_progress", "evidence": []},
         {"id": "MASS3.VACUUM", "title": "Muon or tau loop inside a photon line: 36 diagrams, and the 2 diagrams with both", "status": "planned", "evidence": []},
         {"id": "MASS3.LIGHT", "title": "Light-by-light scattering with a muon or tau loop: 12 diagrams, with a proved error bound", "status": "planned", "evidence": []},
         {"id": "MASS3.TOTAL", "title": "Three-loop coefficient with muon and tau: limit theorem and proved numerical bounds", "status": "planned", "evidence": []}
