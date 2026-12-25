@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.TotalProof.LblRemParts
+import QED.TotalProof.LblRemDir
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.Tactic.FieldSimp
@@ -606,6 +607,20 @@ theorem partLoop_seven : PartLoop 7 := by
             (by positivity) (mul_self_nonneg _)
 
 end dirichlet
+
+/-! ### Without the hypothesis -/
+
+/-- **Term 5**, unconditional. -/
+theorem partLoopT5 : PartLoop 4 := partLoop_four partDirichlet
+
+/-- **Term 6**, unconditional. -/
+theorem partLoopT6 : PartLoop 5 := partLoop_five partDirichlet
+
+/-- **Term 7**, unconditional. -/
+theorem partLoopT7 : PartLoop 6 := partLoop_six partDirichlet
+
+/-- **Term 8**, unconditional. -/
+theorem partLoopT8 : PartLoop 7 := partLoop_seven partDirichlet
 
 end QED.TotalProof.Lbl.LoopB
 
