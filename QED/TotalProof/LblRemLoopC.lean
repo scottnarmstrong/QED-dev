@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.TotalProof.LblRemParts
+import QED.TotalProof.LblRemDir
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.FieldSimp
@@ -15,12 +16,12 @@ import Mathlib.Tactic.Positivity
 /-!
 # The loop functions of the terms 9 to 12
 
-`partLoop_eight`, …, `partLoop_eleven` prove `PartLoop i` for `i = 8, 9, 10, 11` from the Dirichlet
-integrals `PartDirichlet`.
+`partLoop_eight`, …, `partLoop_eleven` prove `PartLoop i` for `i = 8, 9, 10, 11` with the Dirichlet
+integrals `partDirichlet`.
 
 * Size. The integrand is bounded in absolute value by a sum of monomials in `√x, √y, √(1 - x - y)`:
-  either all denominators are `≥ 1`, or the needed ones are estimated by `1 + u² ≥ 2 u`. For `i = 10`
-  and `Q₁ ≤ Q₂` there are two regions: for `Q₁ ≥ 0.55 Q₂` the decay in `Q₁` is used, for
+  either all denominators are `≥ 1`, or the needed ones are estimated by `1 + u² ≥ 2 u`. For
+  `i = 10` and `Q₁ ≤ Q₂` there are two regions: for `Q₁ ≥ 0.55 Q₂` the decay in `Q₁` is used, for
   `Q₁ ≤ 0.55 Q₂` the lower bound `Q₃² ≥ (0.45 Q₂)²`.
 * Difference. Every integrand is a constant times products of three factors `(p + q S)⁻¹`, so it
   changes between `S' ≤ S` by at most `3 (S - S') / S` times its absolute value at `S'`
@@ -573,7 +574,8 @@ private theorem mono_values (hD : PartDirichlet) :
       HasInt (mono 3 0 2) (Real.pi / 12) := by
   obtain ⟨g, hg⟩ : ∃ g, g = √Real.pi := ⟨_, rfl⟩
   have q : g ^ 2 = Real.pi := by rw [hg, Real.sq_sqrt Real.pi_pos.le]
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩,
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   · apply HasInt.congr
     first
       | exact hasInt_mono hD _ _ _ 3 rfl
@@ -604,12 +606,13 @@ private theorem absBound_loopMaj {Q₁ Q₂ t : ℝ} {i : Fin 12} (hi : loopPow 
       rw [max_eq_left (not_le.1 h12).le]
       exact hK₁ (not_le.1 h12)
 
-private theorem pow_inv_mul_le {M c K : ℝ} (hM : 0 < M) (h : c ≤ K) : (M ^ 3)⁻¹ * c ≤ K / M ^ 3 := by
+private theorem pow_inv_mul_le {M c K : ℝ} (hM : 0 < M) (h : c ≤ K) :
+    (M ^ 3)⁻¹ * c ≤ K / M ^ 3 := by
   rw [div_eq_inv_mul]
   gcongr
 
-/-- **`PartLoop` for the term 9.** -/
-theorem partLoop_eight (hD : PartDirichlet) : PartLoop 8 := by
+/-- `PartLoop` for the term 9, from the Dirichlet integrals. -/
+theorem partLoop_eight_of (hD : PartDirichlet) : PartLoop 8 := by
   obtain ⟨⟨c1, -⟩, ⟨d1, -, d2, -⟩, -⟩ := mono_values hD
   have hpi := Real.pi_lt_d2
   refine partLoop_of_absBound 8 (by decide) fun Q₁ Q₂ t h1 h2 ht => ?_
@@ -630,8 +633,8 @@ theorem partLoop_eight (hD : PartDirichlet) : PartLoop 8 := by
       rw [loopS_swap, ← mono_swap]
       exact loopS_decOne h2 (sq_nonneg _) hS hy hx (by linarith)
 
-/-- **`PartLoop` for the term 10.** -/
-theorem partLoop_nine (hD : PartDirichlet) : PartLoop 9 := by
+/-- `PartLoop` for the term 10, from the Dirichlet integrals. -/
+theorem partLoop_nine_of (hD : PartDirichlet) : PartLoop 9 := by
   obtain ⟨⟨-, c1, c2, c3, -⟩, ⟨-, d1, -, d2, d3, d4, d5, d6⟩, -⟩ := mono_values hD
   have hpi := Real.pi_lt_d2
   refine partLoop_of_absBound 9 (by decide) fun Q₁ Q₂ t h1 h2 ht => ?_
@@ -650,8 +653,8 @@ theorem partLoop_nine (hD : PartDirichlet) : PartLoop 9 := by
     change _ ≤ (2.6 : ℝ)
     linarith
 
-/-- **`PartLoop` for the term 11.** -/
-theorem partLoop_ten (hD : PartDirichlet) : PartLoop 10 := by
+/-- `PartLoop` for the term 11, from the Dirichlet integrals. -/
+theorem partLoop_ten_of (hD : PartDirichlet) : PartLoop 10 := by
   obtain ⟨⟨-, -, -, -, c1, c2⟩, -, d1, d2, d3, d4, d5, d6, d7⟩ := mono_values hD
   have hpi := Real.pi_lt_d2
   refine partLoop_of_absBound 10 (by decide) fun Q₁ Q₂ t h1 h2 ht => ?_
@@ -686,8 +689,8 @@ theorem partLoop_ten (hD : PartDirichlet) : PartLoop 10 := by
             mul_le_mul (inv_anti₀ (by positivity) k) (by linarith) (by positivity) (by positivity)
         _ = _ := by field_simp
 
-/-- **`PartLoop` for the term 12.** -/
-theorem partLoop_eleven (hD : PartDirichlet) : PartLoop 11 := by
+/-- `PartLoop` for the term 12, from the Dirichlet integrals. -/
+theorem partLoop_eleven_of (hD : PartDirichlet) : PartLoop 11 := by
   obtain ⟨⟨-, -, -, -, c1, c2⟩, -, d1, d2, d3, d4, d5, d6, d7⟩ := mono_values hD
   have hpi := Real.pi_lt_d2
   refine partLoop_of_absBound 11 (by decide) fun Q₁ Q₂ t h1 h2 ht => ?_
@@ -708,6 +711,20 @@ theorem partLoop_eleven (hD : PartDirichlet) : PartLoop 11 := by
     · change |loopU _ _ _ x y| ≤ _
       rw [loopU_swap, abs_neg, ← mono_swap 2 2, ← mono_swap 0 4, ← mono_swap 2 1, ← mono_swap 0 3]
       exact loopU_decOne h2 (sq_nonneg _) hS hy hx (by linarith)
+
+/-! ### Without hypothesis -/
+
+/-- **`PartLoop` for the term 9.** -/
+theorem partLoop_eight : PartLoop 8 := partLoop_eight_of partDirichlet
+
+/-- **`PartLoop` for the term 10.** -/
+theorem partLoop_nine : PartLoop 9 := partLoop_nine_of partDirichlet
+
+/-- **`PartLoop` for the term 11.** -/
+theorem partLoop_ten : PartLoop 10 := partLoop_ten_of partDirichlet
+
+/-- **`PartLoop` for the term 12.** -/
+theorem partLoop_eleven : PartLoop 11 := partLoop_eleven_of partDirichlet
 
 end QED.TotalProof.Lbl
 
