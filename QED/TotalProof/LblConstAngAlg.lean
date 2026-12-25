@@ -43,7 +43,8 @@ noncomputable def angU' (q c : ℝ) : ℝ :=
 
 theorem hasDerivAt_angU {q c : ℝ} (hq : q ≠ 0) (h1 : c - 1 ≠ 0) (h2 : c + 1 ≠ 0)
     (hs : -2 * c * q + q ^ 2 + 1 ≠ 0) : HasDerivAt (angU q) (angU' q c) c := by
-  have hN := hasDerivAt_six (32 * q ^ 6 + 284 * q ^ 4 + 284 * q ^ 2 + 32) (68 * q ^ 5 + 144 * q ^ 3 + 68 * q) (-32 * q ^
+  have hN := hasDerivAt_six (32 * q ^ 6 + 284 * q ^ 4 + 284 * q ^ 2 + 32) (68 * q ^ 5 + 144 * q ^ 3
+      + 68 * q) (-32 * q ^
     6 - 680 * q ^ 4 - 680 * q ^ 2 - 32) (0) (192 * q ^ 4 + 192 * q ^ 2) (128 * q ^ 3) (0) c
   have hD := hasDerivAt_six (-q ^ 8 - q ^ 6) (2 * q ^ 7) (q ^ 8 + q ^ 6) (-2 * q ^ 7) (0) (0) (0) c
   have e1 : (c - 1) * (c + 1) * q ^ 6 * (-2 * c * q + q ^ 2 + 1) ≠ 0 := by
@@ -51,7 +52,8 @@ theorem hasDerivAt_angU {q c : ℝ} (hq : q ≠ 0) (h1 : c - 1 ≠ 0) (h2 : c + 
   have e2 : (c - 1) ^ 2 * (c + 1) ^ 2 * q ^ 5 * (-2 * c * q + q ^ 2 + 1) ^ 2 ≠ 0 := by
     positivity
   have e3 := e1
-  rw [show (c - 1) * (c + 1) * q ^ 6 * (-2 * c * q + q ^ 2 + 1) = (-q ^ 8 - q ^ 6) + (2 * q ^ 7) * c + (q ^ 8 + q ^ 6) * c ^ 2 + (-2 * q ^ 7) * c ^ 3 + (0) *
+  rw [show (c - 1) * (c + 1) * q ^ 6 * (-2 * c * q + q ^ 2 + 1) = (-q ^ 8 - q ^ 6) + (2 * q ^ 7) * c
+      + (q ^ 8 + q ^ 6) * c ^ 2 + (-2 * q ^ 7) * c ^ 3 + (0) *
     c ^ 4 + (0) * c ^ 5 + (0) * c ^ 6 by ring] at e3
   refine ((hN.div hD e3).congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun x => ?_)
   · unfold angU'
@@ -74,17 +76,20 @@ noncomputable def angV' (q c : ℝ) : ℝ :=
 
 theorem hasDerivAt_angV {q c : ℝ} (hq : q ≠ 0) (h1 : c - 1 ≠ 0) (h2 : c + 1 ≠ 0)
     (hs : -2 * c * q + q ^ 2 + 1 ≠ 0) : HasDerivAt (angV q) (angV' q c) c := by
-  have hN := hasDerivAt_six (-108 * q ^ 8 + 1838 * q ^ 6 + 4564 * q ^ 4 + 1838 * q ^ 2 - 108) (108 * q ^ 7 - 4018 * q ^
+  have hN := hasDerivAt_six (-108 * q ^ 8 + 1838 * q ^ 6 + 4564 * q ^ 4 + 1838 * q ^ 2 - 108) (108 *
+      q ^ 7 - 4018 * q ^
     5 - 4018 * q ^ 3 + 108 * q) (108 * q ^ 8 - 1444 * q ^ 6 - 3884 * q ^ 4 - 1444 * q ^ 2 + 108)
     (-108 * q ^ 7 + 3164 * q ^ 5 + 3164 * q ^ 3 - 108 * q) (-88 * q ^ 6 + 544 * q ^ 4 - 88 * q ^
     2) (-64 * q ^ 5 - 64 * q ^ 3) (0) c
-  have hD := hasDerivAt_six (-9 * q ^ 9 - 9 * q ^ 7) (18 * q ^ 8) (9 * q ^ 9 + 9 * q ^ 7) (-18 * q ^ 8) (0) (0) (0) c
+  have hD := hasDerivAt_six (-9 * q ^ 9 - 9 * q ^ 7) (18 * q ^ 8) (9 * q ^ 9 + 9 * q ^ 7) (-18 * q
+      ^ 8) (0) (0) (0) c
   have e1 : 9 * (c - 1) * (c + 1) * q ^ 7 * (-2 * c * q + q ^ 2 + 1) ≠ 0 := by
     positivity
   have e2 : 9 * (c - 1) ^ 2 * (c + 1) ^ 2 * q ^ 6 * (-2 * c * q + q ^ 2 + 1) ^ 2 ≠ 0 := by
     positivity
   have e3 := e1
-  rw [show 9 * (c - 1) * (c + 1) * q ^ 7 * (-2 * c * q + q ^ 2 + 1) = (-9 * q ^ 9 - 9 * q ^ 7) + (18 * q ^ 8) * c + (9 * q ^ 9 + 9 * q ^ 7) * c ^ 2 + (-18 * q ^
+  rw [show 9 * (c - 1) * (c + 1) * q ^ 7 * (-2 * c * q + q ^ 2 + 1) = (-9 * q ^ 9 - 9 * q ^ 7) + (18
+      * q ^ 8) * c + (9 * q ^ 9 + 9 * q ^ 7) * c ^ 2 + (-18 * q ^
     8) * c ^ 3 + (0) * c ^ 4 + (0) * c ^ 5 + (0) * c ^ 6 by ring] at e3
   refine ((hN.div hD e3).congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun x => ?_)
   · unfold angV'
@@ -104,18 +109,21 @@ noncomputable def angZ' (q c : ℝ) : ℝ :=
 
 theorem hasDerivAt_angZ {q c : ℝ} (hq : q ≠ 0)
     (hs : -2 * c * q + q ^ 2 + 1 ≠ 0) : HasDerivAt (angZ q) (angZ' q c) c := by
-  have hN := hasDerivAt_six (-330 * q ^ 10 + 3332 * q ^ 8 + 11394 * q ^ 6 + 11394 * q ^ 4 + 3332 * q ^ 2 - 330) (1314 *
+  have hN := hasDerivAt_six (-330 * q ^ 10 + 3332 * q ^ 8 + 11394 * q ^ 6 + 11394 * q ^ 4 + 3332 * q
+      ^ 2 - 330) (1314 *
     q ^ 9 - 16310 * q ^ 7 - 34672 * q ^ 5 - 16310 * q ^ 3 + 1314 * q) (-1088 * q ^ 8 + 20120 * q
     ^ 6 + 20120 * q ^ 4 - 1088 * q ^ 2) (-424 * q ^ 7 - 1280 * q ^ 5 - 424 * q ^ 3) (-32 * q ^ 6
     - 32 * q ^ 4) (0) (0) c
-  have hD := hasDerivAt_six (27 * q ^ 11 + 54 * q ^ 9 + 27 * q ^ 7) (-108 * q ^ 10 - 108 * q ^ 8) (108 * q ^ 9) (0) (0)
+  have hD := hasDerivAt_six (27 * q ^ 11 + 54 * q ^ 9 + 27 * q ^ 7) (-108 * q ^ 10 - 108 * q ^ 8)
+      (108 * q ^ 9) (0) (0)
     (0) (0) c
   have e1 : 27 * q ^ 7 * (-2 * c * q + q ^ 2 + 1) ^ 2 ≠ 0 := by
     positivity
   have e2 : 27 * q ^ 6 * (-2 * c * q + q ^ 2 + 1) ^ 3 ≠ 0 := by
     positivity
   have e3 := e1
-  rw [show 27 * q ^ 7 * (-2 * c * q + q ^ 2 + 1) ^ 2 = (27 * q ^ 11 + 54 * q ^ 9 + 27 * q ^ 7) + (-108 * q ^ 10 - 108 * q ^ 8) * c + (108 * q ^ 9)
+  rw [show 27 * q ^ 7 * (-2 * c * q + q ^ 2 + 1) ^ 2 = (27 * q ^ 11 + 54 * q ^ 9 + 27 * q ^ 7) +
+      (-108 * q ^ 10 - 108 * q ^ 8) * c + (108 * q ^ 9)
     * c ^ 2 + (0) * c ^ 3 + (0) * c ^ 4 + (0) * c ^ 5 + (0) * c ^ 6 by ring] at e3
   refine ((hN.div hD e3).congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun x => ?_)
   · unfold angZ'
@@ -143,20 +151,26 @@ theorem hasDerivAt_angY {q c : ℝ} (hq : q ≠ 0) (h1 : c - 1 ≠ 0) (h2 : c + 
     (hs : -2 * c * q + q ^ 2 + 1 ≠ 0) (hq1 : q ^ 2 ≠ 1) : HasDerivAt (angY q) (angY' q c) c := by
   have h3 : q - 1 ≠ 0 := fun h => hq1 (by rw [sub_eq_zero.1 h]; norm_num)
   have h4 : q + 1 ≠ 0 := fun h => hq1 (by rw [eq_neg_of_add_eq_zero_left h]; norm_num)
-  have hN := hasDerivAt_six (216 * q ^ 10 - 1276 * q ^ 8 - 7456 * q ^ 6 - 6044 * q ^ 4 + 1888 * q ^ 2 + 2400) (-648 * q
+  have hN := hasDerivAt_six (216 * q ^ 10 - 1276 * q ^ 8 - 7456 * q ^ 6 - 6044 * q ^ 4 + 1888 * q
+      ^ 2 + 2400) (-648 * q
     ^ 9 + 6568 * q ^ 7 + 16380 * q ^ 5 - 2776 * q ^ 3 - 9252 * q) (-216 * q ^ 10 + 920 * q ^ 8 -
     728 * q ^ 6 + 4904 * q ^ 4 + 7792 * q ^ 2 - 2400) (648 * q ^ 9 - 3896 * q ^ 7 - 15984 * q ^
     5 + 320 * q ^ 3 + 8640 * q) (-256 * q ^ 8 + 4768 * q ^ 6 + 2720 * q ^ 4 - 7232 * q ^ 2)
     (-224 * q ^ 7 + 1440 * q ^ 5 - 1216 * q ^ 3) (-256 * q ^ 6 + 256 * q ^ 4) c
-  have hD := hasDerivAt_six (-9 * q ^ 11 - 9 * q ^ 9 + 9 * q ^ 7 + 9 * q ^ 5) (36 * q ^ 10 - 36 * q ^ 6) (9 * q ^ 11 -
+  have hD := hasDerivAt_six (-9 * q ^ 11 - 9 * q ^ 9 + 9 * q ^ 7 + 9 * q ^ 5) (36 * q ^ 10 - 36 * q
+      ^ 6) (9 * q ^ 11 -
     27 * q ^ 9 + 27 * q ^ 7 - 9 * q ^ 5) (-36 * q ^ 10 + 36 * q ^ 6) (36 * q ^ 9 - 36 * q ^ 7)
     (0) (0) c
-  have e1 : 9 * (c - 1) * (q - 1) * (c + 1) * (q + 1) * q ^ 5 * (-2 * c * q + q ^ 2 + 1) ^ 2 ≠ 0 := by
+  have e1 :
+      9 * (c - 1) * (q - 1) * (c + 1) * (q + 1) * q ^ 5 * (-2 * c * q + q ^ 2 + 1) ^ 2 ≠ 0 := by
     positivity
-  have e2 : 9 * (q - 1) * (q + 1) * (c - 1) ^ 2 * (c + 1) ^ 2 * q ^ 4 * (-2 * c * q + q ^ 2 + 1) ^ 3 ≠ 0 := by
+  have e2 :
+      9 * (q - 1) * (q + 1) * (c - 1) ^ 2 * (c + 1) ^ 2 * q ^ 4 * (-2 * c * q + q ^ 2 + 1) ^ 3
+        ≠ 0 := by
     positivity
   have e3 := e1
-  rw [show 9 * (c - 1) * (q - 1) * (c + 1) * (q + 1) * q ^ 5 * (-2 * c * q + q ^ 2 + 1) ^ 2 = (-9 * q ^ 11 - 9 * q ^ 9 + 9 * q ^ 7 + 9 * q ^ 5) + (36 * q ^ 10 - 36 * q ^ 6) * c + (9 * q
+  rw [show 9 * (c - 1) * (q - 1) * (c + 1) * (q + 1) * q ^ 5 * (-2 * c * q + q ^ 2 + 1) ^ 2 = (-9 *
+      q ^ 11 - 9 * q ^ 9 + 9 * q ^ 7 + 9 * q ^ 5) + (36 * q ^ 10 - 36 * q ^ 6) * c + (9 * q
     ^ 11 - 27 * q ^ 9 + 27 * q ^ 7 - 9 * q ^ 5) * c ^ 2 + (-36 * q ^ 10 + 36 * q ^ 6) * c ^ 3 +
     (36 * q ^ 9 - 36 * q ^ 7) * c ^ 4 + (0) * c ^ 5 + (0) * c ^ 6 by ring] at e3
   refine ((hN.div hD e3).congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun x => ?_)

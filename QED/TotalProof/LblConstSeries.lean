@@ -110,7 +110,8 @@ theorem hasSum_cos_geometric {q : ℝ} (hq : |q| < 1) (θ : ℝ) :
   push_cast; rfl
 
 private theorem summable_geo {q : ℝ} (hq : |q| < 1) : Summable fun n : ℕ => |q| ^ (n + 1) :=
-  ((summable_geometric_of_lt_one (abs_nonneg q) hq).mul_left |q|).congr fun _ => (pow_succ' _ _).symm
+  ((summable_geometric_of_lt_one (abs_nonneg q) hq).mul_left |q|).congr fun _ => (pow_succ' _
+      _).symm
 
 theorem hasDerivAt_sinTwo {q : ℝ} (hq : |q| < 1) (θ : ℝ) :
     HasDerivAt (sinTwo q) (-(log (sideSq q θ) / 2)) θ := by
@@ -125,7 +126,8 @@ theorem hasDerivAt_sinTwo {q : ℝ} (hq : |q| < 1) (θ : ℝ) :
     have : (n : ℝ) + 1 ≠ 0 := by positivity
     simp only [id]
     field_simp
-  · rw [Real.norm_eq_abs, abs_div, abs_mul, abs_pow, abs_of_pos (show (0 : ℝ) < n + 1 by positivity)]
+  · rw [Real.norm_eq_abs, abs_div, abs_mul, abs_pow, abs_of_pos (show (0 : ℝ) < n + 1 by
+        positivity)]
     refine (div_le_self (by positivity) (by linarith [n.cast_nonneg (α := ℝ)])).trans ?_
     exact mul_le_of_le_one_right (by positivity) (abs_cos_le_one _)
   · simp
@@ -206,8 +208,10 @@ theorem norm_iteratedFDeriv_sinRatio (k : ℕ) (x : ℝ) :
     refine (norm_add_le _ _).trans ((add_le_add (norm_iteratedFDeriv_sinRatio k x n)
       (norm_iteratedFDeriv_cos_mul k _ x (by positivity))).trans ?_)
     have h0 : (0 : ℝ) ≤ n := n.cast_nonneg
-    have h1 : ((n : ℝ) + 1) ^ k ≤ ((n : ℝ) + 3) ^ k := pow_le_pow_left₀ (by positivity) (by linarith) k
-    have h2 : ((n : ℝ) + 2) ^ k ≤ ((n : ℝ) + 3) ^ k := pow_le_pow_left₀ (by positivity) (by linarith) k
+    have h1 : ((n : ℝ) + 1) ^ k ≤ ((n : ℝ) + 3) ^ k := pow_le_pow_left₀ (by positivity) (by
+        linarith) k
+    have h2 : ((n : ℝ) + 2) ^ k ≤ ((n : ℝ) + 3) ^ k := pow_le_pow_left₀ (by positivity) (by
+        linarith) k
     rw [show (((n + 2 : ℕ) : ℝ) + 1) = (n : ℝ) + 3 by push_cast; ring, pow_succ, pow_succ]
     nlinarith
 

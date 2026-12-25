@@ -10,8 +10,8 @@ public import QED.TotalProof.LblConstDefs
 /-!
 # The constant of the light-by-light term: the sum over the six orderings
 
-Rational identities: the coefficients of the triangle function, of the three logarithms and of `1` in
-`∑ i, lead_i * closed_i` for one ordering of the three momenta, over the common denominator.
+Rational identities: the coefficients of the triangle function, of the three logarithms and of `1`
+in `∑ i, lead_i * closed_i` for one ordering of the three momenta, over the common denominator.
 -/
 
 @[expose] public section
@@ -169,7 +169,7 @@ noncomputable def ordNumPhi (s₁ s₂ s₃ : ℝ) : ℝ :=
     s₂ s₃ + ordNumPhi0 s₂ s₃
 
 /-- The coefficient of `s₁ ^ 13` in `ordNumLog₁`. -/
-noncomputable def ordNumLog₁P13 (s₂ s₃ : ℝ) : ℝ :=
+noncomputable def ordNumLog₁P13 (_s₂ _s₃ : ℝ) : ℝ :=
   14
 
 /-- The coefficient of `s₁ ^ 12` in `ordNumLog₁`. -/
@@ -251,11 +251,11 @@ noncomputable def ordNumLog₁ (s₁ s₂ s₃ : ℝ) : ℝ :=
     s₁ * ordNumLog₁P1 s₂ s₃ + ordNumLog₁P0 s₂ s₃
 
 /-- The coefficient of `s₁ ^ 13` in `ordNumLog₂`. -/
-noncomputable def ordNumLog₂P13 (s₂ s₃ : ℝ) : ℝ :=
+noncomputable def ordNumLog₂P13 (_s₂ _s₃ : ℝ) : ℝ :=
   (-2)
 
 /-- The coefficient of `s₁ ^ 12` in `ordNumLog₂`. -/
-noncomputable def ordNumLog₂P12 (s₂ s₃ : ℝ) : ℝ :=
+noncomputable def ordNumLog₂P12 (s₂ _s₃ : ℝ) : ℝ :=
   222 * s₂
 
 /-- The coefficient of `s₁ ^ 11` in `ordNumLog₂`. -/
@@ -333,7 +333,7 @@ noncomputable def ordNumLog₂ (s₁ s₂ s₃ : ℝ) : ℝ :=
     s₁ * ordNumLog₂P1 s₂ s₃ + ordNumLog₂P0 s₂ s₃
 
 /-- The coefficient of `s₁ ^ 13` in `ordNumLog₃`. -/
-noncomputable def ordNumLog₃P13 (s₂ s₃ : ℝ) : ℝ :=
+noncomputable def ordNumLog₃P13 (_s₂ _s₃ : ℝ) : ℝ :=
   (-12)
 
 /-- The coefficient of `s₁ ^ 12` in `ordNumLog₃`. -/
@@ -416,7 +416,7 @@ noncomputable def ordNumLog₃ (s₁ s₂ s₃ : ℝ) : ℝ :=
     s₁ * ordNumLog₃P1 s₂ s₃ + ordNumLog₃P0 s₂ s₃
 
 /-- The coefficient of `s₁ ^ 13` in `ordNumOne`. -/
-noncomputable def ordNumOne13 (s₂ s₃ : ℝ) : ℝ :=
+noncomputable def ordNumOne13 (_s₂ _s₃ : ℝ) : ℝ :=
   (-30)
 
 /-- The coefficient of `s₁ ^ 12` in `ordNumOne`. -/
