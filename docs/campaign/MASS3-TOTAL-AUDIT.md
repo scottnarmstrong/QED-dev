@@ -21,7 +21,10 @@ the seal itself, one shorter proof (finding below), line breaks, unused variable
   satisfies the statement at concrete masses, and 1.18124 is refuted.
 - **Numbers** by separate code from the Lean definitions: C = 1.181 234 016 818 at the central mass ratios; Passera (2007), eq. (22): 1.181 234 016 827(19). This is a comparison,
   not an input of the proof.
-- **Direct check of the light-by-light term** from its definition, without the integral formula: SIMULATION-PENDING
+- **Direct check of the light-by-light term** from its definition, without the integral formula: a 12-dimensional Monte Carlo simulation. L(y)/y² with one
+  standard deviation, and the expected value: 0.595 ± 0.036 (0.6154) at the muon mass ratio; 0.631 ± 0.022 (0.6138) at y = 0.02; 0.598 ± 0.006 (0.5957) at y = 0.1, two runs
+  combined, the second added because the first was 1.5 standard deviations high; 0.374 ± 0.010 (0.3710) at y = 1, where a single sample dominates, so that this error is not reliable.
+  Only the muon point lies in the proved range y ≤ 1/200, and there the check is good to 6 percent. Two planted errors are detected.
 - **Margins.** The proved inputs place C in (1.18123316, 1.18123488); the slack to the frozen interval is 1.6 · 10⁻⁷ below and 1.2 · 10⁻⁷ above.
 - **Finding, minor:** the proof of one private lemma (`productPoly_repeat_one`) was correct but very slow for a kernel that sees all definitions, as external checkers do. It was
   replaced by a shorter proof of the same statement, which the auditor checked (accepted in 7 ms). No blocking finding.
