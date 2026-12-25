@@ -10,6 +10,7 @@ public import QED.Frozen.ThreeLoop.A2SixVac
 public import QED.Frozen.ThreeLoop.A3Six
 public import QED.Frozen.ThreeLoop.IsOrderSevenPauliLimit
 public import QED.Frozen.WickModel.IsOnePI
+public import QED.TotalProof.LeptonAssembly
 import QED.Frozen.ThreeLoop.A1SixLRBounds
 import QED.TotalProof.LeptonNum
 import Mathlib.Tactic.FinCases
@@ -18,7 +19,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # The enclosure with the muon and the tau, from bounds of the parts
 
-The step from (HM₆) to (HMμτ) (decision D-72), conditional on numerical bounds for the
+The theorem (HMμτ) (decision D-72), conditional on numerical bounds for the
 light-by-light terms at the two mass ratios. The vacuum-polarization bounds are proved in
 `QED/TotalProof/LeptonNum.lean`. The tolerances use
 `7.8 × 10⁻⁷` of the `9.8 × 10⁻⁷` that the interval allows.
@@ -32,15 +33,10 @@ namespace QED.TotalProof
 
 open QED.ThreeLoop
 
-/-- (HMμτ) from (HM₆) and the two light-by-light bounds. -/
-theorem exists_isOrderSevenPauliLimit_muon_tau_of_bounds (L : ℝ → ℝ)
-    (hL : ∀ (n : ℕ) (P₀ : Params) (mH : Fin n → ℝ), P₀.e ≠ 0 → 0 < P₀.m →
-      (∀ ℓ, P₀.m < mH ℓ) →
-      IsOrderSevenPauliLimit P₀ mH (fun C _ => IsOnePI C)
-        (a1SixLR + ∑ ℓ, (a2SixVac (P₀.m / mH ℓ) + L (P₀.m / mH ℓ)) +
-          ∑ ℓ, ∑ ℓ' ∈ Finset.Ioi ℓ, a3Six (P₀.m / mH ℓ) (P₀.m / mH ℓ')))
-    (hlμ : ∀ y ∈ Set.Icc (0.00483633159 : ℝ) 0.00483633181, |L y - 1.4394e-5| ≤ 5e-7)
-    (hlτ : ∀ y ∈ Set.Icc (0.000287566 : ℝ) 0.000287604, |L y| ≤ 1.5e-7)
+/-- (HMμτ) from the two light-by-light bounds. -/
+theorem exists_isOrderSevenPauliLimit_muon_tau_of_bounds
+    (hlμ : ∀ y ∈ Set.Icc (0.00483633159 : ℝ) 0.00483633181, |lblLepton y - 1.4394e-5| ≤ 5e-7)
+    (hlτ : ∀ y ∈ Set.Icc (0.000287566 : ℝ) 0.000287604, |lblLepton y| ≤ 1.5e-7)
     (P₀ : Params) (mμ mτ : ℝ) (he : P₀.e ≠ 0) (hm : 0 < P₀.m)
     (hμ : P₀.m / mμ ∈ Set.Icc (0.00483633159 : ℝ) 0.00483633181)
     (hτ : P₀.m / mτ ∈ Set.Icc (0.000287566 : ℝ) 0.000287604) :
@@ -51,7 +47,7 @@ theorem exists_isOrderSevenPauliLimit_muon_tau_of_bounds (L : ℝ → ℝ)
       by_contra h
       exact absurd h0 (not_lt.2 (div_nonpos_of_nonneg_of_nonpos hm.le (not_lt.1 h)))
     exact (div_lt_one hM).1 h1
-  have h := hL 2 P₀ ![mμ, mτ] he hm (fun ℓ => by
+  have h := isOrderSevenPauliLimit_lepton P₀ ![mμ, mτ] he hm (fun ℓ => by
     fin_cases ℓ
     · exact mass mμ (lt_of_lt_of_le (by norm_num) hμ.1) (lt_of_le_of_lt hμ.2 (by norm_num))
     · exact mass mτ (lt_of_lt_of_le (by norm_num) hτ.1) (lt_of_le_of_lt hτ.2 (by norm_num)))
