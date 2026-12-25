@@ -19,16 +19,17 @@ public import QED.Frozen.VPChain.IsVPChain
 public import QED.ChainProof.SetDPauliValue
 public import QED.TotalProof.LeptonShape
 import QED.TotalProof.LeptonAReg
+import QED.TotalProof.LeptonCFinal
 import QED.TotalProof.LeptonDPauliLimit
 import QED.TotalProof.LeptonEMain
 import QED.TotalProof.LeptonInt
 import QED.TotalProof.LeptonTotal
 
 /-!
-# The three-loop coefficient with heavy leptons, from the sets (b) and (c)
+# The three-loop coefficient with heavy leptons, from the set (b)
 
-The coefficient of (HM₆) (decision D-72), conditional on the limits of the sets (b) and (c) with
-heavy leptons. The sets (a), (d) and (e), the split of the vertex and the algebra of the
+The coefficient of (HM₆) (decision D-72), conditional on the limit of the set (b) with heavy
+leptons. The sets (a), (c), (d) and (e), the split of the vertex and the algebra of the
 coefficients are proved.
 -/
 
@@ -44,15 +45,12 @@ open QED.ThreeLoop
 massless-photon value of the set (d) at external mass `1` and loop mass `1/y`. -/
 noncomputable def lblLepton (y : ℝ) : ℝ := ChainProof.SetDPauli.Ainf (m := 1) (1 / y)
 
-/-- (HM₆) for one choice of parameters, from the limits of the sets (b) and (c). -/
-theorem isOrderSevenPauliLimit_lepton_of_sets {n : ℕ} (P₀ : Params) (mH : Fin n → ℝ)
+/-- (HM₆) for one choice of parameters, from the limit of the set (b). -/
+theorem isOrderSevenPauliLimit_lepton_of_setB {n : ℕ} (P₀ : Params) (mH : Fin n → ℝ)
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (hmH : ∀ ℓ, P₀.m < mH ℓ)
     (hB : IsOrderSevenPauliLimit P₀ mH (fun C _ => IsOnePI C ∧ VPChain.IsVPChain 2 C)
       (VPChain.a1SixSetB + ∑ ℓ, 2 * setBPair 1 (P₀.m / mH ℓ) +
-        ∑ ℓ, ∑ ℓ', setBPair (P₀.m / mH ℓ) (P₀.m / mH ℓ')))
-    (hC : IsOrderSevenPauliShareLimit P₀ mH (fun C g => IsOnePI C ∧ IsSetC C g)
-      (fun D s => D.withLevel 1 (fun _ => s) (D.d₃ 1))
-      (a1SixSetC + ∑ ℓ, setCHeavy (P₀.m / mH ℓ))) :
+        ∑ ℓ, ∑ ℓ', setBPair (P₀.m / mH ℓ) (P₀.m / mH ℓ'))) :
     IsOrderSevenPauliLimit P₀ mH (fun C _ => IsOnePI C)
       (a1SixLR + ∑ ℓ, (a2SixVac (P₀.m / mH ℓ) + lblLepton (P₀.m / mH ℓ)) +
         ∑ ℓ, ∑ ℓ' ∈ Finset.Ioi ℓ, a3Six (P₀.m / mH ℓ) (P₀.m / mH ℓ')) := by
@@ -60,7 +58,8 @@ theorem isOrderSevenPauliLimit_lepton_of_sets {n : ℕ} (P₀ : Params) (mH : Fi
     (fun ℓ => LeptonInt.a2SixVac_eq_sets (P₀.m / mH ℓ)) LeptonInt.a3Six_eq_setBPair
     LeptonInt.setBPair_comm]
   exact targetTotal P₀ mH he hm hmH _ _ _ _ _
-    (LeptonA.isOrderSevenPauliLimit_setA_lepton P₀ mH he hm hmH) hB hC
+    (LeptonA.isOrderSevenPauliLimit_setA_lepton P₀ mH he hm hmH) hB
+    (LeptonC.isOrderSevenPauliShareLimit_setC he hm hmH)
     (LeptonD.isOrderSevenPauliLimit_setD_ratio P₀ mH he hm hmH)
     (isOrderSevenPauliShareLimit_setE P₀ mH he hm hmH)
 

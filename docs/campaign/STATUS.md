@@ -33,7 +33,7 @@ Milestones (see the [ledger](progress.json)):
 | L2.COEFFICIENT | done: the five unit links proved and summed to A₁⁽⁴⁾ exactly; the enclosure −0.3285 < A₁⁽⁴⁾ < −0.3284 ((U₂), D-39) |
 | L2.ASSEMBLY | done: the headline (HV₃) proved, sealed and audited (D-46); the two-loop Comparator challenge passes con-ron, NanoDa and Lean's kernel (D-47); fresh-checkout rebuild clean, ABI 144/144, 51 axiom reports all standard (D-48) |
 | L3.LEPTONS, L3.MODEL, L3.SETA, L3.SETB, L3.SETC, L3.SETD, L3.SETE, L3.ASSEMBLY | done, on the evidence in the [ledger](progress.json) |
-| MASS3.STATEMENT, MASS3.VACUUM, MASS3.LIGHT, MASS3.TOTAL | the first three in progress, MASS3.TOTAL planned: muon and tau terms at three loops, 50 diagrams (added 2026-12-25); statement approved, theorem goals frozen on the branch `he6` only; proved there: the limits of the sets (a), (d) and (e) with heavy leptons and the step to the total; also proved: the numerical bounds of all vacuum-polarization terms; open: the sets (b) and (c) and the light-by-light bound |
+| MASS3.STATEMENT, MASS3.VACUUM, MASS3.LIGHT, MASS3.TOTAL | the first three in progress, MASS3.TOTAL planned: muon and tau terms at three loops, 50 diagrams (added 2026-12-25); statement approved, theorem goals frozen on the branch `he6` only; proved there: the limits of the sets (a), (c), (d) and (e) with heavy leptons and the step to the total; also proved: the numerical bounds of all vacuum-polarization terms; open: the set (b) and the light-by-light bound |
 | HIGH.QUAD (before D-71: L3.QUAD) | planned; moved to the track for four and five loops, not needed for the exact three-loop value |
 
 ## Reporting fields
