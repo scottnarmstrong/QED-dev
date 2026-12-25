@@ -111,10 +111,14 @@ private theorem productPoly_repeat_one (a : Fin 9 → Fin 3 → ℝ) (p : Fin 9 
     (P : Fin 9 → MvPolynomial (Fin 4) ℂ) (K : ℂ) (j : Fin 4) :
     sdProductPoly (sdParamRepeat a j) (sdParamRepeat p j) (Fin.snoc P 1) K =
       sdProductPoly a p P K := by
+  have h (i : Fin 9) :
+      sdLinePoly (sdParamRepeat a j) (sdParamRepeat p j) i.castSucc = sdLinePoly a p i := by
+    funext μ
+    simp only [sdLinePoly, sdParamRepeat, Fin.snoc_castSucc]
   unfold sdProductPoly
-  rw [Fin.prod_univ_castSucc]
-  simp only [Fin.snoc_castSucc, Fin.snoc_last, map_one, mul_one]
-  congr 1
+  rw [Fin.prod_univ_castSucc, Fin.snoc_last, map_one, mul_one]
+  refine congrArg _ (Finset.prod_congr rfl fun i _ => ?_)
+  rw [h, Fin.snoc_castSucc]
 
 private theorem repeated_alpha (o : Bool) (g : Fin 3) (j : Fin 4) :
     (fun (i : Fin 10) (s : Fin 3) => (sdParamRepeat (sdParamRows o g) j i s : ℝ)) =
