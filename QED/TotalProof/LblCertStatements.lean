@@ -144,8 +144,8 @@ noncomputable def certO (s₁ s₂ g : ℝ) : Fin 12 → ℝ :=
 
 /-! ### The averaged integrand -/
 
-/-- The coefficient of `τ₁ ^ i τ₃ ^ j` in the contracted integrand. The coefficient of degree zero is
-divided by `m²`; the others do not contain the mass. -/
+/-- The coefficient of `τ₁ ^ i τ₃ ^ j` in the contracted integrand. The coefficient of degree
+zero is divided by `m²`; the others do not contain the mass. -/
 noncomputable def startCoef (i j : ℕ) (s₁ s₂ g x y : ℝ) : ℝ :=
   startSum (fun a b => if a = i ∧ b = j then 1 else 0) ![s₁, s₂, g, 1, x, y]
     (denA (s₁ + s₂ - 2 * g) s₁ s₂ x y)

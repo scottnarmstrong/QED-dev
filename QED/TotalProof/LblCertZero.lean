@@ -178,13 +178,15 @@ theorem integral_divE {Vx Vy : DomPoly} (hx : (polyDer 6 Vx).isSome = true)
   rw [integral_add iA iB]
   have tA := setIntegral_tri_dx (V := fun u w => X u w / D u w ^ 2) (V' := A)
     (fun w hw => (cX.comp (continuous_id.prodMk continuous_const)).continuousOn.div
-      ((cD.comp (continuous_id.prodMk continuous_const)).pow 2).continuousOn fun u hu => pow_ne_zero 2 (hpos hu.1 hw.1.le (show u + w ≤ 1 by linarith [hu.2])))
+      ((cD.comp (continuous_id.prodMk continuous_const)).pow 2).continuousOn
+        fun u hu => pow_ne_zero 2 (hpos hu.1 hw.1.le (show u + w ≤ 1 by linarith [hu.2])))
     (fun w hw u hu => hasDerivAt_quot (V' := fun u => X' u w) (D' := fun u => Dx u w)
       (hasDerivAt_num_x hx u w) (hdx u w)
       (hpos hu.1.le hw.1.le (by linarith [hu.2]))) iA
   have tB := setIntegral_tri_dy (V := fun u w => Y u w / D u w ^ 2) (V' := B)
     (fun u hu => (cY.comp (continuous_const.prodMk continuous_id)).continuousOn.div
-      ((cD.comp (continuous_const.prodMk continuous_id)).pow 2).continuousOn fun w hw => pow_ne_zero 2 (hpos hu.1.le hw.1 (show u + w ≤ 1 by linarith [hw.2])))
+      ((cD.comp (continuous_const.prodMk continuous_id)).pow 2).continuousOn
+        fun w hw => pow_ne_zero 2 (hpos hu.1.le hw.1 (show u + w ≤ 1 by linarith [hw.2])))
     (fun u hu w hw => hasDerivAt_quot (V' := fun w => Y' u w) (D' := fun w => Dy u w)
       (hasDerivAt_num_y hy u w) (hdy u w)
       (hpos hu.1.le hw.1.le (by linarith [hw.2]))) iB

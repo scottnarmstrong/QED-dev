@@ -11,8 +11,8 @@ public import QED.ChainProof.SetDDomPoly
 # Data of the certificates for the 12-term formula
 
 Generated data. For each of the three combinations the numerators over `D ^ 2` of a vector field on
-the triangle, as packed polynomials in the variables `2, 3, 4, 6, 7`, which are `s₁`, `s₂`, `g`, `x`,
-`y`. The lists are sorted by the packed monomial.
+the triangle, as packed polynomials in the variables `2, 3, 4, 6, 7`, which are `s₁`, `s₂`, `g`,
+`x`, `y`. The lists are sorted by the packed monomial.
 -/
 
 @[expose] public section
