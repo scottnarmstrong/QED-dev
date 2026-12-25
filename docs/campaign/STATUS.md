@@ -12,7 +12,7 @@
   - **Set (e).** The five companions are sealed (D-65), and the headline (HE₆) is **sealed** (D-71) after an [independent audit](HE6-AUDIT.md). All masters are proved, `I₁` last (`i1PInt_zero`). The model link goes by route K (D-67, D-68, D-70); dimensional regularization is only a tool: Lean compares the regulated four-dimensional model with explicit densities in d dimensions and proves that both have the same limit at d = 4 (`tendsto_cross`, `letterAlg`). It is not claimed that for d ≠ 4 these densities are the dimensionally regularized diagrams, and the theorem does not need it. Packets and their history: [HE6-STATUS.md](HE6-STATUS.md).
   - **Total.** (H₆) is **sealed** (D-71): `QED/TotalProof/Assembly.lean` combines the five sets (`isFormFactorPair_vertexOrderSeven_pauli_limit_of_sets`).
 
-Effort estimates are in [HQ](../../README.md#three-loop-effort-meter). Details of the earlier stages are in [DECISIONS.md](DECISIONS.md), the [ledger](progress.json), [TWO-LOOP-UNITS.md](../TWO-LOOP-UNITS.md) and [TWO-LOOP-DERIVATION.md](../TWO-LOOP-DERIVATION.md) (wording corrections: D-42).
+Details of the earlier stages are in [DECISIONS.md](DECISIONS.md), the [ledger](progress.json), [TWO-LOOP-UNITS.md](../TWO-LOOP-UNITS.md) and [TWO-LOOP-DERIVATION.md](../TWO-LOOP-DERIVATION.md) (wording corrections: D-42).
 
 Milestones (see the [ledger](progress.json)):
 

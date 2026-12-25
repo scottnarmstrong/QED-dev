@@ -27,14 +27,11 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   $A_1^{(6)}=1.181\,241\,456\ldots$, in the closed form of Laporta and Remiddi (1996). This is the part
   that does not depend on lepton masses. With the smaller muon and tau contributions, Lean proves that the
   three-loop coefficient lies between $1.181\,233$ and $1.181\,235$ at the measured mass ratios. This is
-  narrow enough to see the effect of the muon, but not that of the tau. <!-- HQ:tlstatus:start -->
-  The target is the exact result of Laporta and Remiddi (1996), which sums 72 Feynman diagrams in
-  five groups. Five groups are proved: the two-loop vacuum-polarization insertion (3 diagrams),
-  the chain of two one-loop bubbles (1 diagram), the vacuum-polarization insertion in the two-loop
-  vertex (12 diagrams), the light-by-light diagrams (6 diagrams) and the diagrams without fermion
-  loops (50 diagrams). Overall, about 100% of the estimated work is done
-  ([meter](#three-loop-effort-meter)).
-  <!-- HQ:tlstatus:end -->
+  narrow enough to see the effect of the muon, but not that of the tau.
+  The electron coefficient sums 72 Feynman diagrams in five groups: the two-loop
+  vacuum-polarization insertion (3 diagrams), the chain of two one-loop bubbles (1 diagram), the
+  vacuum-polarization insertion in the two-loop vertex (12 diagrams), the light-by-light diagrams
+  (6 diagrams) and the diagrams without fermion loops (50 diagrams).
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
 The one- and two-loop main results were also re-checked by two independent
@@ -73,31 +70,6 @@ become precise; changes to their scope must be recorded.
 
 **Tracked Lean source files:** 6604. **Total lines of Lean code:** 1,852,950.
 <!-- HQ:progress:end -->
-
-### Three-loop effort meter
-
-The milestone meter above moves only when a whole set is finished. This second meter
-estimates how much of the three-loop work is done, weighted by effort: the
-[meter data](docs/campaign/three-loop-meter.json) lists each remaining piece with the
-worker-sessions spent and a range for what is left, and
-[scripts/three_loop_meter.py](scripts/three_loop_meter.py) renders it here.
-
-<!-- HQ:threeloop:start -->
-**Updated:** 2026-12-24. Unit: worker-sessions (one bounded worker run, typically 500-1500 Lean lines). Completion = spent / (spent + midpoint of the remaining range); the range column uses the two ends of that range. These are estimates, not milestone counts.
-
-| Part | Spent | Remaining | Estimate | Range | Meter |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Set (a) | 53 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Set (b) | 10 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Set (c) | 87 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Set (d) | 133 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Set (e) | 135 | 0–0 | 100% | 100–100% | `████████████████████` |
-| Model link and assembly | 80 | 0–0 | 100% | 100–100% | `████████████████████` |
-| **Total** | 498 | 0–0 | **100%** | 100–100% | `████████████████████` |
-
-Open items (remaining range, part, item):
-
-<!-- HQ:threeloop:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters.
 Update an item's status and evidence, then run:
