@@ -304,7 +304,8 @@ prediction of $a_e$ with an explicit uncertainty budget to compare with experime
 general formal treatment of nested and overlapping divergences and certified numerical integration in
 many dimensions, both substantial research problems for formal mathematics.
 
-**Not done.** None of the three-, four- or five-loop coefficients has yet been formally verified.
+**Not done.** Neither the four-loop nor the five-loop coefficient has yet been formally verified. Four loops is
+the next phase; [HQ](../README.md#the-next-phase-four-loops) explains what it involves.
 
 ## 7. References
 

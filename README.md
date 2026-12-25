@@ -21,17 +21,21 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   $g$-factor is $2(1+\alpha/2\pi)$ at this order.
 - **Two loops: done.** Lean proves the exact two-loop coefficient,
   $\frac{197}{144}+\frac{\pi^2}{12}-\frac{\pi^2}{2}\ln2+\frac34\zeta(3)
-  =-0.328\,478\,965\ldots$ (Petermann and Sommerfield, 1957), and the
+  =-0.328478965\ldots$ (Petermann and Sommerfield, 1957), and the
   smaller contributions from muon and tau loops.
 - **Three loops: done.** Lean proves the exact three-loop coefficient of the electron,
-  $A_1^{(6)}=1.181\,241\,456\ldots$, in the closed form of Laporta and Remiddi (1996). This is the part
+  $A_1^{(6)}=1.181241456\ldots$, in the closed form of Laporta and Remiddi (1996). This is the part
   that does not depend on lepton masses. With the smaller muon and tau contributions, Lean proves that the
-  three-loop coefficient lies between $1.181\,233$ and $1.181\,235$ at the measured mass ratios. This is
+  three-loop coefficient lies between $1.181233$ and $1.181235$ at the measured mass ratios. This is
   narrow enough to see the effect of the muon, but not that of the tau.
   The electron coefficient sums 72 Feynman diagrams in five groups: the two-loop
   vacuum-polarization insertion (3 diagrams), the chain of two one-loop bubbles (1 diagram), the
   vacuum-polarization insertion in the two-loop vertex (12 diagrams), the light-by-light diagrams
   (6 diagrams) and the diagrams without fermion loops (50 diagrams).
+- **Four loops: next.** This is the phase we are starting now: 891 Feynman diagrams, computed by
+  Laporta in 2017 after twenty years of work. We are trying to prove the four-loop coefficient in
+  Lean. Nothing at four loops is proved in this repository yet
+  ([what this involves](#the-next-phase-four-loops)).
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
 The one- and two-loop main results were also re-checked by two independent
@@ -44,6 +48,44 @@ working detail.
 [Orchestrator launch](docs/ORCHESTRATOR-LAUNCH.md) ·
 [Campaign status](docs/campaign/STATUS.md) · [Immediate next steps](#next-steps) ·
 [Progress data](docs/campaign/progress.json) · [Working rules](AGENTS.md)
+
+## The next phase: four loops
+
+At four loops, the part of $a_e$ that does not depend on lepton masses is a sum of **891 Feynman
+diagrams**. Its coefficient, which multiplies $(\alpha/\pi)^4$, is
+
+$$A_1^{(8)}=-1.912245764926\ldots$$
+
+Stefano Laporta computed it to 1100 digits and published it in 2017
+([arXiv:1704.06996](https://arxiv.org/abs/1704.06996)), completing what he calls a twenty-year effort.
+It agrees with the earlier, less precise value $-1.91298(84)$ that Kinoshita and his coworkers found by
+direct numerical integration.
+
+**How Laporta did it.** Not by hand: the main part of the calculation ran on a computing cluster and a
+supercomputer in Zurich.
+
+1. **Reduction.** Computer algebra rewrites the 891 diagrams in terms of only **334 basic integrals**,
+   called master integrals. It does this by solving very large systems of exact linear equations between
+   Feynman integrals. This method is now standard and is known as the Laporta algorithm.
+2. **Evaluation.** The master integrals are not integrated directly. They are computed from difference and
+   differential equations, to as many as 9600 digits.
+3. **Recognition.** With that many digits, a search program (PSLQ) finds exact formulas that fit the
+   numbers. Such formulas are extremely well tested, but they are fits, not proofs. Six constants had no
+   known formula when the paper appeared.
+
+**What we are trying to do.** We want to formalize the four-loop calculation in Lean: to prove, starting from
+the rules of QED as at one, two and three loops, that the coefficient exists and lies in an explicit interval.
+Laporta's result is our guide and our comparison, not an assumption. A promising route follows his steps:
+
+- **Check the reduction.** Finding the linear equations is the hard part. Lean only has to check the ones that
+  are used, although they may be very large.
+- **Bound the master integrals.** Each one needs a proved error bound. An interval needs far fewer digits than
+  the search for exact formulas.
+- **Connect it to our model.** Calculations of this kind use dimensional regularization. Our Lean model uses
+  heavy regulator particles instead, so we must prove that both give the same coefficient.
+
+This phase is at the planning stage. It is much harder than three loops, where 72 diagrams had to be summed, and
+we do not know yet whether the complete coefficient is within reach.
 
 ## Progress
 
@@ -163,9 +205,10 @@ documented with its evidence in
 
 ## Next steps
 
-- **Four and five loops.** These are the later phases of the
-  [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases), together with a
-  comparison with the measured value of $a_e$.
+- **Four loops.** The next phase, described [above](#the-next-phase-four-loops): first a complete small group of
+  diagrams, then one hard group, to measure what the full calculation would cost.
+- **Later.** Five loops and a comparison with the measured value of $a_e$; see the
+  [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases).
 
 ## Repository map
 
