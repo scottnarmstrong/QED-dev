@@ -78,16 +78,16 @@ private theorem setIntegral_redFun {m : ℝ} (hm : 0 < m) (μ Λ : ℝ) {q : ℝ
   have h1 : 0 < q.1 := h1
   have h2 : 0 < q.2.1 := h2
   have h3 := thirdSq_pos h1 h2 ht.1
-  have hD (p : ℝ × ℝ) (hp : p ∈ feynTri) :
+  have hD (p : ℝ × ℝ) (hp : p ∈ redTri) :
       0 < denA (thirdSq q.1 q.2.1 q.2.2) (q.1 ^ 2) (q.2.1 ^ 2) p.1 p.2 :=
     zero_lt_one.trans_le (one_le_denA h3.le (sq_nonneg _) (sq_nonneg _) hp)
   have hr : Continuous (pairRef q) := by unfold pairRef; fun_prop
   -- joint integrability over the disc and the triangle
   have hJ : Integrable (fun u : (ℝ × ℝ) × (ℝ × ℝ) => invInt m (pairRef q u.1) u.2)
-      ((volume.restrict disc).prod (volume.restrict feynTri)) := by
+      ((volume.restrict disc).prod (volume.restrict redTri)) := by
     rw [Measure.prod_restrict, ← Measure.volume_eq_prod]
     have hc : ContinuousOn (fun u : (ℝ × ℝ) × (ℝ × ℝ) => invInt m (pairRef q u.1) u.2)
-        ((Icc (-1 : ℝ) 1 ×ˢ Icc (-1 : ℝ) 1) ×ˢ feynTri) := by
+        ((Icc (-1 : ℝ) 1 ×ˢ Icc (-1 : ℝ) 1) ×ˢ redTri) := by
       refine continuousOn_invInt m (hr.comp continuous_fst) continuous_snd (fun u hu => ?_)
         fun u _ => ?_
       · rw [invThird_ref]
@@ -95,8 +95,8 @@ private theorem setIntegral_redFun {m : ℝ} (hm : 0 < m) (μ Λ : ℝ) {q : ℝ
       · rw [invEl_ref]
         exact mul_ne_zero (den₁_ne_zero h1 m _) (den₂_ne_zero h2 _ m _)
     exact (hc.integrableOn_compact ((isCompact_Icc.prod isCompact_Icc).prod
-      isCompact_feynTri)).mono_set (prod_mono disc_subset Subset.rfl)
-  have hin : Integrable (fun d => -(m : ℂ) * ∫ p in feynTri, invInt m (pairRef q d) p)
+      isCompact_redTri)).mono_set (prod_mono disc_subset Subset.rfl)
+  have hin : Integrable (fun d => -(m : ℂ) * ∫ p in redTri, invInt m (pairRef q d) p)
       (volume.restrict disc) := hJ.integral_prod_left.const_mul _
   have hph (d : ℝ × ℝ) : invPhoton μ Λ (pairRef q d) = photon₃ μ Λ q := by
     rw [invPhoton, invThird_ref]; rfl
@@ -109,25 +109,25 @@ private theorem setIntegral_redFun {m : ℝ} (hm : 0 < m) (μ Λ : ℝ) {q : ℝ
     rw [dirAvg, inv_mul_eq_iff_eq_mul₀ (ofReal_ne_zero.2 Real.pi_ne_zero)] at h
     rw [h, ofReal_mul]
     rfl
-  have hsc : ContinuousOn (fun p : ℝ × ℝ => startAvg q.1 q.2.1 q.2.2 m p.1 p.2) feynTri := by
+  have hsc : ContinuousOn (fun p : ℝ × ℝ => startAvg q.1 q.2.1 q.2.2 m p.1 p.2) redTri := by
     have hv (k : Fin 6) : Continuous fun p : ℝ × ℝ =>
         startPoint (q.1 ^ 2) (q.2.1 ^ 2) (-(q.1 * q.2.1 * q.2.2)) m p.1 p.2 k := by
       fin_cases k <;> simp only [startPoint] <;> dsimp <;> fun_prop
     have he (l : QED.ChainProof.SetDModel.DomPoly) :=
       (continuous_startEval (M := fun _ : ℝ × ℝ => startMoment q.1 q.2.1 q.2.2 m)
-        (fun _ _ => continuous_const) hv l).continuousOn (s := feynTri)
+        (fun _ _ => continuous_const) hv l).continuousOn (s := redTri)
     have hd : ContinuousOn (fun p : ℝ × ℝ =>
-        denA (thirdSq q.1 q.2.1 q.2.2) (q.1 ^ 2) (q.2.1 ^ 2) p.1 p.2) feynTri := by
+        denA (thirdSq q.1 q.2.1 q.2.2) (q.1 ^ 2) (q.2.1 ^ 2) p.1 p.2) redTri := by
       unfold denA; fun_prop
     unfold startAvg startSum
     exact (((he _).div (hd.pow 3) fun p hp => (pow_pos (hD p hp) 3).ne').add
       ((he _).div (hd.pow 2) fun p hp => (pow_pos (hD p hp) 2).ne')).add
         ((he _).div hd fun p hp => (hD p hp).ne')
-  have hL : ∫ p in feynTri, startAvg q.1 q.2.1 q.2.2 m p.1 p.2 =
+  have hL : ∫ p in redTri, startAvg q.1 q.2.1 q.2.2 m p.1 p.2 =
       startLoop q.1 q.2.1 q.2.2 m :=
-    (integral_feynTri (f := fun p : ℝ × ℝ => startAvg q.1 q.2.1 q.2.2 m p.1 p.2) hsc).symm
-  have hre : ∫ d in disc, (-(m : ℂ) * ∫ p in feynTri, invInt m (pairRef q d) p).re =
-      (∫ d in disc, -(m : ℂ) * ∫ p in feynTri, invInt m (pairRef q d) p).re :=
+    (integral_redTri (f := fun p : ℝ × ℝ => startAvg q.1 q.2.1 q.2.2 m p.1 p.2) hsc).symm
+  have hre : ∫ d in disc, (-(m : ℂ) * ∫ p in redTri, invInt m (pairRef q d) p).re =
+      (∫ d in disc, -(m : ℂ) * ∫ p in redTri, invInt m (pairRef q d) p).re :=
     Complex.reCLM.integral_comp_comm hin
   simp only [redFun, hph]
   rw [integral_const_mul, hre, integral_const_mul, integral_integral_swap hJ]

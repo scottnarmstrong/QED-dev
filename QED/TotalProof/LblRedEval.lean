@@ -14,7 +14,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 * `continuous_startEval`, `startEval_ofReal`: general facts on `startEval`;
 * `dirAvg_startEval`: the direction average of an evaluated polynomial over the two electron
   denominators replaces the powers of the axis components by `startMoment`;
-* `feynTri`, `integral_feynTri`: the Feynman triangle and its iterated integral.
+* `redTri`, `integral_redTri`: the Feynman triangle and its iterated integral.
 -/
 
 @[expose] public section
@@ -178,9 +178,9 @@ theorem dirAvg_startSum (h1 : 0 < Q₁) (h2 : 0 < Q₂) (ht : t ∈ Ioo (-1 : �
 /-! ### The Feynman triangle -/
 
 /-- The closed Feynman triangle. -/
-def feynTri : Set (ℝ × ℝ) := {p | 0 ≤ p.1 ∧ 0 ≤ p.2 ∧ p.1 + p.2 ≤ 1}
+def redTri : Set (ℝ × ℝ) := {p | 0 ≤ p.1 ∧ 0 ≤ p.2 ∧ p.1 + p.2 ≤ 1}
 
-theorem isCompact_feynTri : IsCompact feynTri := by
+theorem isCompact_redTri : IsCompact redTri := by
   have h : IsCompact (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) := isCompact_Icc.prod isCompact_Icc
   refine h.of_isClosed_subset ?_ fun p hp =>
     ⟨⟨hp.1, by linarith [hp.2.1, hp.2.2]⟩, ⟨hp.2.1, by linarith [hp.1, hp.2.2]⟩⟩
@@ -188,36 +188,36 @@ theorem isCompact_feynTri : IsCompact feynTri := by
     ((isClosed_le continuous_const continuous_snd).inter
       (isClosed_le (continuous_fst.add continuous_snd) continuous_const))
 
-theorem measurableSet_feynTri : MeasurableSet feynTri := isCompact_feynTri.measurableSet
+theorem measurableSet_redTri : MeasurableSet redTri := isCompact_redTri.measurableSet
 
 /-- The iterated integral over the triangle. -/
-theorem integral_feynTri {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ × ℝ → E}
-    (hf : ContinuousOn f feynTri) :
-    ∫ x in (0 : ℝ)..1, ∫ y in (0 : ℝ)..(1 - x), f (x, y) = ∫ p in feynTri, f p := by
-  have hI : Integrable (feynTri.indicator f) (volume : Measure (ℝ × ℝ)) :=
-    (hf.integrableOn_compact isCompact_feynTri).integrable_indicator measurableSet_feynTri
-  have h1 (x : ℝ) : ∫ y, feynTri.indicator f (x, y) =
+theorem integral_redTri {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ × ℝ → E}
+    (hf : ContinuousOn f redTri) :
+    ∫ x in (0 : ℝ)..1, ∫ y in (0 : ℝ)..(1 - x), f (x, y) = ∫ p in redTri, f p := by
+  have hI : Integrable (redTri.indicator f) (volume : Measure (ℝ × ℝ)) :=
+    (hf.integrableOn_compact isCompact_redTri).integrable_indicator measurableSet_redTri
+  have h1 (x : ℝ) : ∫ y, redTri.indicator f (x, y) =
       (Icc (0 : ℝ) 1).indicator (fun x => ∫ y in (0 : ℝ)..(1 - x), f (x, y)) x := by
     by_cases hx : x ∈ Icc (0 : ℝ) 1
     · rw [indicator_of_mem hx, intervalIntegral.integral_of_le (by linarith [hx.2]),
         ← integral_Icc_eq_integral_Ioc, ← integral_indicator measurableSet_Icc]
       refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-      have : (x, y) ∈ feynTri ↔ y ∈ Icc 0 (1 - x) :=
+      have : (x, y) ∈ redTri ↔ y ∈ Icc 0 (1 - x) :=
         ⟨fun h => ⟨h.2.1, by linarith [h.2.2]⟩, fun h => ⟨hx.1, h.1, by linarith [h.2]⟩⟩
-      by_cases h : (x, y) ∈ feynTri
+      by_cases h : (x, y) ∈ redTri
       · simp only [indicator_of_mem h, indicator_of_mem (this.1 h)]
       · simp only [indicator_of_notMem h, indicator_of_notMem (fun h' => h (this.2 h'))]
     · rw [indicator_of_notMem hx]
-      have (y : ℝ) : feynTri.indicator f (x, y) = 0 :=
+      have (y : ℝ) : redTri.indicator f (x, y) = 0 :=
         indicator_of_notMem (fun h => hx ⟨h.1, by linarith [h.2.1, h.2.2]⟩) _
       simp [this]
-  rw [← integral_indicator measurableSet_feynTri, Measure.volume_eq_prod, integral_prod _ hI]
+  rw [← integral_indicator measurableSet_redTri, Measure.volume_eq_prod, integral_prod _ hI]
   simp only [h1]
   rw [integral_indicator measurableSet_Icc, integral_Icc_eq_integral_Ioc,
     intervalIntegral.integral_of_le zero_le_one]
 
 theorem one_le_denA {s₁ s₂ s₃ : ℝ} (h1 : 0 ≤ s₁) (h2 : 0 ≤ s₂) (h3 : 0 ≤ s₃) {p : ℝ × ℝ}
-    (hp : p ∈ feynTri) : 1 ≤ denA s₁ s₂ s₃ p.1 p.2 := by
+    (hp : p ∈ redTri) : 1 ≤ denA s₁ s₂ s₃ p.1 p.2 := by
   have hz : 0 ≤ 1 - p.1 - p.2 := by linarith [hp.2.2]
   have a := mul_nonneg h1 (mul_nonneg hp.1 hp.2.1)
   have b := mul_nonneg h2 (mul_nonneg hp.1 hz)

@@ -64,7 +64,7 @@ end Loop
 
 private theorem sqE_nonneg (k : Fin 4 → ℝ) : 0 ≤ sqE k := Finset.sum_nonneg fun _ _ => sq_nonneg _
 
-theorem one_le_loopDen (k₁ k₃ : Fin 4 → ℝ) {p : ℝ × ℝ} (hp : p ∈ feynTri) :
+theorem one_le_loopDen (k₁ k₃ : Fin 4 → ℝ) {p : ℝ × ℝ} (hp : p ∈ redTri) :
     1 ≤ loopDen k₁ k₃ p.1 p.2 := one_le_denA (sqE_nonneg _) (sqE_nonneg _) (sqE_nonneg _) hp
 
 private theorem continuous_loopNumerator (k₁ k₃ : Fin 4 → ℝ) (q : Fin 3) :
@@ -77,14 +77,14 @@ private theorem continuous_loopNumerator (k₁ k₃ : Fin 4 → ℝ) (q : Fin 3)
 
 private theorem continuousOn_loopTerm (σ : Fin 6) (j : Fin 4) (k₁ k₃ : Fin 4 → ℝ)
     (a : Fin 3 → Fin 4) (u ρ : Fin 4) :
-    ContinuousOn (fun p : ℝ × ℝ => loopTerm σ j k₁ k₃ p.1 p.2 a u ρ) feynTri := by
+    ContinuousOn (fun p : ℝ × ℝ => loopTerm σ j k₁ k₃ p.1 p.2 a u ρ) redTri := by
   have hS : Continuous fun (p : ℝ × ℝ) (i : Fin 5) =>
       loopNumerator k₁ k₃ p.1 p.2 (loopLine σ j i) :=
     continuous_pi fun i => continuous_loopNumerator k₁ k₃ _
   have hD : Continuous fun p : ℝ × ℝ => (loopDen k₁ k₃ p.1 p.2 : ℂ) := by
     unfold loopDen denA
     fun_prop
-  have hne (p : ℝ × ℝ) (hp : p ∈ feynTri) : (loopDen k₁ k₃ p.1 p.2 : ℂ) ≠ 0 :=
+  have hne (p : ℝ × ℝ) (hp : p ∈ redTri) : (loopDen k₁ k₃ p.1 p.2 : ℂ) ≠ 0 :=
     ofReal_ne_zero.2 (zero_lt_one.trans_le (one_le_loopDen k₁ k₃ hp)).ne'
   have hw : Continuous fun p : ℝ × ℝ => (loopWeight σ j p.1 p.2 : ℂ) := by
     unfold loopWeight
@@ -117,18 +117,18 @@ private theorem continuousOn_list_sum {X ι : Type*} [TopologicalSpace X] {S : S
 
 /-- The loop is continuous on the closed Feynman triangle. -/
 theorem continuousOn_loopParam (k₁ k₃ : Fin 4 → ℝ) (a : Fin 3 → Fin 4) (u ρ : Fin 4) :
-    ContinuousOn (fun p : ℝ × ℝ => loopParam k₁ k₃ p.1 p.2 a u ρ) feynTri := by
+    ContinuousOn (fun p : ℝ × ℝ => loopParam k₁ k₃ p.1 p.2 a u ρ) redTri := by
   unfold loopParam
   refine continuousOn_finsetSum _ fun σ _ => continuousOn_const.mul ?_
   exact continuousOn_list_sum (fun j => continuousOn_loopTerm σ j k₁ k₃ a u ρ) _
 
 /-- The contraction as an integral over the Feynman triangle. -/
 theorem euclidContraction_eq (m : ℝ) (k₁ k₃ : Fin 4 → ℝ) :
-    euclidContraction m k₁ k₃ = ∫ p in feynTri, ∑ a : Fin 3 → Fin 4, ∑ u : Fin 4, ∑ ρ : Fin 4,
+    euclidContraction m k₁ k₃ = ∫ p in redTri, ∑ a : Fin 3 → Fin 4, ∑ u : Fin 4, ∑ ρ : Fin 4,
       electronLine m k₁ k₃ a u ρ * loopParam k₁ k₃ p.1 p.2 a u ρ := by
   have hi (a : Fin 3 → Fin 4) (u ρ : Fin 4) : Integrable (fun p : ℝ × ℝ =>
-      electronLine m k₁ k₃ a u ρ * loopParam k₁ k₃ p.1 p.2 a u ρ) (volume.restrict feynTri) :=
-    ((continuousOn_loopParam k₁ k₃ a u ρ).integrableOn_compact isCompact_feynTri).const_mul _
+      electronLine m k₁ k₃ a u ρ * loopParam k₁ k₃ p.1 p.2 a u ρ) (volume.restrict redTri) :=
+    ((continuousOn_loopParam k₁ k₃ a u ρ).integrableOn_compact isCompact_redTri).const_mul _
   rw [integral_finsetSum _ fun a _ => integrable_finsetSum _ fun u _ =>
     integrable_finsetSum _ fun ρ _ => hi a u ρ, euclidContraction]
   refine Finset.sum_congr rfl fun a _ => ?_
@@ -136,7 +136,7 @@ theorem euclidContraction_eq (m : ℝ) (k₁ k₃ : Fin 4 → ℝ) :
   refine Finset.sum_congr rfl fun u _ => ?_
   rw [integral_finsetSum _ fun ρ _ => hi a u ρ]
   refine Finset.sum_congr rfl fun ρ _ => ?_
-  rw [integral_const_mul, loopTensor, integral_feynTri (f := fun p : ℝ × ℝ =>
+  rw [integral_const_mul, loopTensor, integral_redTri (f := fun p : ℝ × ℝ =>
     loopParam k₁ k₃ p.1 p.2 a u ρ) (continuousOn_loopParam k₁ k₃ a u ρ)]
 
 /-! ### The function of the invariants -/
@@ -163,7 +163,7 @@ noncomputable def invPhoton (μ Λ : ℝ) (c : ℝ × ℝ × ℝ × ℝ × ℝ) 
 
 /-- The Euclidean integrand as a function of the invariants. -/
 noncomputable def redFun (m μ Λ : ℝ) (c : ℝ × ℝ × ℝ × ℝ × ℝ) : ℝ :=
-  invPhoton μ Λ c * (-(m : ℂ) * ∫ p in feynTri, invInt m c p).re
+  invPhoton μ Λ c * (-(m : ℂ) * ∫ p in redTri, invInt m c p).re
 
 theorem euclidIntegrand_eq (hT : TraceForm) (m μ Λ : ℝ) (k : (Fin 4 → ℝ) × (Fin 4 → ℝ)) :
     euclidIntegrand m μ Λ (k.1, -k.2) = redFun m μ Λ (pairInv k) := by
@@ -229,7 +229,7 @@ private theorem measurable_invInt (m : ℝ) :
         ((continuous_invEl m).measurable.comp measurable_fst)
 
 theorem stronglyMeasurable_redFun (m μ Λ : ℝ) : StronglyMeasurable (redFun m μ Λ) := by
-  have h1 : StronglyMeasurable fun c => ∫ p in feynTri, invInt m c p :=
+  have h1 : StronglyMeasurable fun c => ∫ p in redTri, invInt m c p :=
     (measurable_invInt m).stronglyMeasurable.integral_prod_right
   have h2 : Measurable (invPhoton μ Λ) := by unfold invPhoton photonE invThird; fun_prop
   exact (h2.mul (Complex.measurable_re.comp
