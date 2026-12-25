@@ -70,7 +70,7 @@ noncomputable def loopStd (s₁ s₂ s₃ x y : ℝ) : Fin 12 → ℝ :=
       - 2 * x) / (s₁ * s₂ * denA s₃ s₁ s₂ x y)]
 
 /-- The coefficients of `angleTerm` in the twelve kernels; `g = -Q₁ Q₂ t`. -/
-noncomputable def coefX (s₁ s₂ g : ℝ) : Fin 12 → ℝ :=
+noncomputable def certX (s₁ s₂ g : ℝ) : Fin 12 → ℝ :=
   ![
     (8 * (g ^ 2 - s₁ * s₂)) / (s₁ * s₂ * (s₁ + s₂ - 2 * g)),
     (16 * (g ^ 2 - s₁ * s₂)) / (s₁ * s₂ * (s₁ + s₂ - 2 * g)),
@@ -87,7 +87,7 @@ noncomputable def coefX (s₁ s₂ g : ℝ) : Fin 12 → ℝ :=
     (-4 * (g ^ 2 + s₁ * s₂) * (s₁ - s₂)) / (s₁ * s₂ * (s₁ + s₂ - 2 * g))]
 
 /-- The coefficients of `partA` in the twelve kernels; `g = -Q₁ Q₂ t`. -/
-noncomputable def coefA (s₁ s₂ g : ℝ) : Fin 12 → ℝ :=
+noncomputable def certA (s₁ s₂ g : ℝ) : Fin 12 → ℝ :=
   ![
     (-2 * (g - s₂)) / (s₂ * (s₁ + s₂ - 2 * g)),
     (4 * (g ^ 2 - s₁ * s₂)) / (s₁ * s₂ * (s₁ + s₂ - 2 * g)),
@@ -106,7 +106,7 @@ noncomputable def coefA (s₁ s₂ g : ℝ) : Fin 12 → ℝ :=
       2) / (2 * s₁ * s₂ * (s₁ + s₂ - 2 * g))]
 
 /-- The coefficients of `partB` in the twelve kernels; `g = -Q₁ Q₂ t`. -/
-noncomputable def coefB (s₁ s₂ g : ℝ) : Fin 12 → ℝ :=
+noncomputable def certB (s₁ s₂ g : ℝ) : Fin 12 → ℝ :=
   ![
     (-2 * (g - s₁)) / (s₁ * (s₁ + s₂ - 2 * g)),
     0,
@@ -127,7 +127,7 @@ noncomputable def coefB (s₁ s₂ g : ℝ) : Fin 12 → ℝ :=
       ^ 2) / (2 * s₁ * s₂ * (s₁ + s₂ - 2 * g))]
 
 /-- The coefficients of `partO` in the twelve kernels; `g = -Q₁ Q₂ t`. -/
-noncomputable def coefO (s₁ s₂ g : ℝ) : Fin 12 → ℝ :=
+noncomputable def certO (s₁ s₂ g : ℝ) : Fin 12 → ℝ :=
   ![
     0,
     0,
@@ -182,10 +182,10 @@ def LoopStdForm : Prop :=
 def KernelSplit : Prop :=
   ∀ Q₁ Q₂ t m : ℝ, 0 < Q₁ → 0 < Q₂ → -1 < t → t < 1 → 0 < m → ∀ i,
     kernel Q₁ Q₂ t m i =
-      coefX (Q₁ ^ 2) (Q₂ ^ 2) (-(Q₁ * Q₂ * t)) i * angleTerm Q₁ Q₂ t m +
-      coefA (Q₁ ^ 2) (Q₂ ^ 2) (-(Q₁ * Q₂ * t)) i * partA Q₁ Q₂ t m +
-      coefB (Q₁ ^ 2) (Q₂ ^ 2) (-(Q₁ * Q₂ * t)) i * partB Q₁ Q₂ t m +
-      coefO (Q₁ ^ 2) (Q₂ ^ 2) (-(Q₁ * Q₂ * t)) i * partO Q₁ Q₂ t m
+      certX (Q₁ ^ 2) (Q₂ ^ 2) (-(Q₁ * Q₂ * t)) i * angleTerm Q₁ Q₂ t m +
+      certA (Q₁ ^ 2) (Q₂ ^ 2) (-(Q₁ * Q₂ * t)) i * partA Q₁ Q₂ t m +
+      certB (Q₁ ^ 2) (Q₂ ^ 2) (-(Q₁ * Q₂ * t)) i * partB Q₁ Q₂ t m +
+      certO (Q₁ ^ 2) (Q₂ ^ 2) (-(Q₁ * Q₂ * t)) i * partO Q₁ Q₂ t m
 
 /-- The averaged integrand in terms of the same four functions. -/
 def StartSplit : Prop :=
@@ -205,8 +205,8 @@ def PairZero (f f' : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ) (c c' : ℝ �
 
 /-- The three certificates. -/
 def CertZero : Prop :=
-  PairZero (startCoef 0 0) (startCoef 0 0) coefX coefX ∧ PairZero startA startB coefA coefB ∧
-    PairZero startO startO coefO coefO
+  PairZero (startCoef 0 0) (startCoef 0 0) certX certX ∧ PairZero startA startB certA certB ∧
+    PairZero startO startO certO certO
 
 /-- The assembly. -/
 def CertAssembly : Prop := LoopStdForm → KernelSplit → StartSplit → CertZero → CertForm

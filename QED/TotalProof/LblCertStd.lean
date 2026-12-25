@@ -14,13 +14,10 @@ import Mathlib.Tactic.FieldSimp
 
 `stdExprX, stdExprA, stdExprB, stdExprO`: for each kernel the product of its coefficient with the
 loop integrand, multiplied by `256 s₁³ s₂³ s₃ D³`, as a polynomial expression (generated), and the
-comparison with `coefX, coefA, coefB, coefO` and `loopStd`.
+comparison with `certX, certA, certB, certO` and `loopStd`.
 -/
 
 @[expose] public section
-
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace QED.TotalProof.Lbl
 
@@ -33,7 +30,7 @@ def thirdExpr (a b g : CertExpr) : CertExpr := a + b - int 2 * g
 def denExpr (a b g x y : CertExpr) : CertExpr :=
   int 1 + thirdExpr a b g * (x * y) + a * (x * (int 1 - x - y)) + b * (y * (int 1 - x - y))
 
-/-- The terms with the coefficients `coefX`. -/
+/-- The terms with the coefficients `certX`. -/
 def stdExprX (a b g x y : CertExpr) : Fin 12 → CertExpr :=
   let c := thirdExpr a b g
   let z := int 1 - x - y
@@ -70,7 +67,7 @@ def stdExprX (a b g x y : CertExpr) : Fin 12 → CertExpr :=
       int 2 * y)) * D + int (-4096) * a * b * (-int 4 * (g ^ 2 + a * b) * (a - b)) * (x * (int 1
       - int 2 * x)) * D ^ 2]
 
-/-- The terms with the coefficients `coefA`. -/
+/-- The terms with the coefficients `certA`. -/
 def stdExprA (a b g x y : CertExpr) : Fin 12 → CertExpr :=
   let c := thirdExpr a b g
   let z := int 1 - x - y
@@ -110,7 +107,7 @@ def stdExprA (a b g x y : CertExpr) : Fin 12 → CertExpr :=
       int (-2048) * a * b * (int 4 * g ^ 3 - int 2 * g ^ 2 * a + int 3 * g * a ^ 2 - int 5 * g *
       a * b + int 3 * a ^ 2 * b + a * b ^ 2) * (x * (int 1 - int 2 * x)) * D ^ 2]
 
-/-- The terms with the coefficients `coefB`. -/
+/-- The terms with the coefficients `certB`. -/
 def stdExprB (a b g x y : CertExpr) : Fin 12 → CertExpr :=
   let c := thirdExpr a b g
   let z := int 1 - x - y
@@ -148,7 +145,7 @@ def stdExprB (a b g x y : CertExpr) : Fin 12 → CertExpr :=
       int (-2048) * a * b * (-int 4 * g ^ 3 + int 2 * g ^ 2 * b + int 5 * g * a * b - int 3 * g
       * b ^ 2 - a ^ 2 * b - int 3 * a * b ^ 2) * (x * (int 1 - int 2 * x)) * D ^ 2]
 
-/-- The terms with the coefficients `coefO`. -/
+/-- The terms with the coefficients `certO`. -/
 def stdExprO (a b g x y : CertExpr) : Fin 12 → CertExpr :=
   let c := thirdExpr a b g
   let z := int 1 - x - y
@@ -200,10 +197,10 @@ variable {v : Fin 11 → ℝ} {a b g x y : CertExpr}
 private theorem ev_stdExprX_0 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprX coefX 0 := by
+    StdEq v a b g x y stdExprX certX 0 := by
   unfold StdEq
-  simp only [stdExprX, coefX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprX, certX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -213,10 +210,10 @@ private theorem ev_stdExprX_0 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprX_1 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprX coefX 1 := by
+    StdEq v a b g x y stdExprX certX 1 := by
   unfold StdEq
-  simp only [stdExprX, coefX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprX, certX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -226,10 +223,10 @@ private theorem ev_stdExprX_1 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprX_2 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprX coefX 2 := by
+    StdEq v a b g x y stdExprX certX 2 := by
   unfold StdEq
-  simp only [stdExprX, coefX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprX, certX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -239,9 +236,9 @@ private theorem ev_stdExprX_2 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprX_3 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprX coefX 3 := by
+    StdEq v a b g x y stdExprX certX 3 := by
   unfold StdEq
-  simp only [stdExprX, coefX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+  simp only [stdExprX, certX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
     ev_pow', ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
@@ -252,10 +249,10 @@ private theorem ev_stdExprX_3 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprX_4 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprX coefX 4 := by
+    StdEq v a b g x y stdExprX certX 4 := by
   unfold StdEq
-  simp only [stdExprX, coefX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprX, certX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+    ev_pow', ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -265,10 +262,10 @@ private theorem ev_stdExprX_4 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprX_5 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprX coefX 5 := by
+    StdEq v a b g x y stdExprX certX 5 := by
   unfold StdEq
-  simp only [stdExprX, coefX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprX, certX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -278,10 +275,10 @@ private theorem ev_stdExprX_5 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprX_6 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprX coefX 6 := by
+    StdEq v a b g x y stdExprX certX 6 := by
   unfold StdEq
-  simp only [stdExprX, coefX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprX, certX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -291,10 +288,10 @@ private theorem ev_stdExprX_6 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprX_7 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprX coefX 7 := by
+    StdEq v a b g x y stdExprX certX 7 := by
   unfold StdEq
-  simp only [stdExprX, coefX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprX, certX, loopStd, Matrix.cons_val, ev_mul', ev_sub', ev_neg', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -304,10 +301,10 @@ private theorem ev_stdExprX_7 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprX_8 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprX coefX 8 := by
+    StdEq v a b g x y stdExprX certX 8 := by
   unfold StdEq
-  simp only [stdExprX, coefX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprX, certX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -317,10 +314,10 @@ private theorem ev_stdExprX_8 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprX_9 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprX coefX 9 := by
+    StdEq v a b g x y stdExprX certX 9 := by
   unfold StdEq
-  simp only [stdExprX, coefX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprX, certX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -330,10 +327,10 @@ private theorem ev_stdExprX_9 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprX_10 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprX coefX 10 := by
+    StdEq v a b g x y stdExprX certX 10 := by
   unfold StdEq
-  simp only [stdExprX, coefX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprX, certX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -343,9 +340,9 @@ private theorem ev_stdExprX_10 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprX_11 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprX coefX 11 := by
+    StdEq v a b g x y stdExprX certX 11 := by
   unfold StdEq
-  simp only [stdExprX, coefX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+  simp only [stdExprX, certX, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
     ev_pow', ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
@@ -356,7 +353,7 @@ private theorem ev_stdExprX_11 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 theorem ev_stdExprX (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    ∀ i, StdEq v a b g x y stdExprX coefX i
+    ∀ i, StdEq v a b g x y stdExprX certX i
   | 0 => ev_stdExprX_0 ha hb hc hD
   | 1 => ev_stdExprX_1 ha hb hc hD
   | 2 => ev_stdExprX_2 ha hb hc hD
@@ -373,9 +370,9 @@ theorem ev_stdExprX (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprA_0 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprA coefA 0 := by
+    StdEq v a b g x y stdExprA certA 0 := by
   unfold StdEq
-  simp only [stdExprA, coefA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+  simp only [stdExprA, certA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
     ev_pow', ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
@@ -386,10 +383,10 @@ private theorem ev_stdExprA_0 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprA_1 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprA coefA 1 := by
+    StdEq v a b g x y stdExprA certA 1 := by
   unfold StdEq
-  simp only [stdExprA, coefA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprA, certA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -399,10 +396,10 @@ private theorem ev_stdExprA_1 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprA_2 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprA coefA 2 := by
+    StdEq v a b g x y stdExprA certA 2 := by
   unfold StdEq
-  simp only [stdExprA, coefA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprA, certA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -412,10 +409,10 @@ private theorem ev_stdExprA_2 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprA_3 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprA coefA 3 := by
+    StdEq v a b g x y stdExprA certA 3 := by
   unfold StdEq
-  simp only [stdExprA, coefA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprA, certA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -425,10 +422,10 @@ private theorem ev_stdExprA_3 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprA_4 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprA coefA 4 := by
+    StdEq v a b g x y stdExprA certA 4 := by
   unfold StdEq
-  simp only [stdExprA, coefA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprA, certA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -438,10 +435,10 @@ private theorem ev_stdExprA_4 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprA_5 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprA coefA 5 := by
+    StdEq v a b g x y stdExprA certA 5 := by
   unfold StdEq
-  simp only [stdExprA, coefA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprA, certA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -451,10 +448,10 @@ private theorem ev_stdExprA_5 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprA_6 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprA coefA 6 := by
+    StdEq v a b g x y stdExprA certA 6 := by
   unfold StdEq
-  simp only [stdExprA, coefA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprA, certA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+    ev_pow', ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -464,9 +461,9 @@ private theorem ev_stdExprA_6 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprA_7 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprA coefA 7 := by
+    StdEq v a b g x y stdExprA certA 7 := by
   unfold StdEq
-  simp only [stdExprA, coefA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+  simp only [stdExprA, certA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
     ev_pow', ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
@@ -477,9 +474,9 @@ private theorem ev_stdExprA_7 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprA_8 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprA coefA 8 := by
+    StdEq v a b g x y stdExprA certA 8 := by
   unfold StdEq
-  simp only [stdExprA, coefA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+  simp only [stdExprA, certA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
     ev_pow', ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
@@ -490,10 +487,10 @@ private theorem ev_stdExprA_8 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprA_9 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprA coefA 9 := by
+    StdEq v a b g x y stdExprA certA 9 := by
   unfold StdEq
-  simp only [stdExprA, coefA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprA, certA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+    ev_pow', ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -503,10 +500,10 @@ private theorem ev_stdExprA_9 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprA_10 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprA coefA 10 := by
+    StdEq v a b g x y stdExprA certA 10 := by
   unfold StdEq
-  simp only [stdExprA, coefA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprA, certA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -516,10 +513,10 @@ private theorem ev_stdExprA_10 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprA_11 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprA coefA 11 := by
+    StdEq v a b g x y stdExprA certA 11 := by
   unfold StdEq
-  simp only [stdExprA, coefA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprA, certA, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -529,7 +526,7 @@ private theorem ev_stdExprA_11 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 theorem ev_stdExprA (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    ∀ i, StdEq v a b g x y stdExprA coefA i
+    ∀ i, StdEq v a b g x y stdExprA certA i
   | 0 => ev_stdExprA_0 ha hb hc hD
   | 1 => ev_stdExprA_1 ha hb hc hD
   | 2 => ev_stdExprA_2 ha hb hc hD
@@ -546,9 +543,9 @@ theorem ev_stdExprA (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprB_0 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprB coefB 0 := by
+    StdEq v a b g x y stdExprB certB 0 := by
   unfold StdEq
-  simp only [stdExprB, coefB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+  simp only [stdExprB, certB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
     ev_pow', ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
@@ -556,20 +553,20 @@ private theorem ev_stdExprB_0 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
   field_simp
   ring
 
-private theorem ev_stdExprB_1 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
-    (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
-    (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprB coefB 1 := by
+private theorem ev_stdExprB_1 (_ha : ev v a ≠ 0) (_hb : ev v b ≠ 0)
+    (_hc : ev v a + ev v b - 2 * ev v g ≠ 0)
+    (_hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
+    StdEq v a b g x y stdExprB certB 1 := by
   unfold StdEq
-  simp only [stdExprB, coefB, Matrix.cons_val, ev_int]; push_cast; ring
+  simp only [stdExprB, certB, Matrix.cons_val, ev_int]; push_cast; ring
 
 private theorem ev_stdExprB_2 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprB coefB 2 := by
+    StdEq v a b g x y stdExprB certB 2 := by
   unfold StdEq
-  simp only [stdExprB, coefB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprB, certB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -579,9 +576,9 @@ private theorem ev_stdExprB_2 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprB_3 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprB coefB 3 := by
+    StdEq v a b g x y stdExprB certB 3 := by
   unfold StdEq
-  simp only [stdExprB, coefB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+  simp only [stdExprB, certB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
     ev_pow', ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
@@ -592,10 +589,10 @@ private theorem ev_stdExprB_3 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprB_4 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprB coefB 4 := by
+    StdEq v a b g x y stdExprB certB 4 := by
   unfold StdEq
-  simp only [stdExprB, coefB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprB, certB, loopStd, Matrix.cons_val, ev_mul', ev_sub', ev_pow', ev_int,
+    thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -605,10 +602,10 @@ private theorem ev_stdExprB_4 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprB_5 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprB coefB 5 := by
+    StdEq v a b g x y stdExprB certB 5 := by
   unfold StdEq
-  simp only [stdExprB, coefB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprB, certB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -618,10 +615,10 @@ private theorem ev_stdExprB_5 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprB_6 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprB coefB 6 := by
+    StdEq v a b g x y stdExprB certB 6 := by
   unfold StdEq
-  simp only [stdExprB, coefB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprB, certB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -631,10 +628,10 @@ private theorem ev_stdExprB_6 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprB_7 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprB coefB 7 := by
+    StdEq v a b g x y stdExprB certB 7 := by
   unfold StdEq
-  simp only [stdExprB, coefB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprB, certB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -644,9 +641,9 @@ private theorem ev_stdExprB_7 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprB_8 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprB coefB 8 := by
+    StdEq v a b g x y stdExprB certB 8 := by
   unfold StdEq
-  simp only [stdExprB, coefB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+  simp only [stdExprB, certB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
     ev_pow', ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
@@ -657,10 +654,10 @@ private theorem ev_stdExprB_8 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprB_9 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprB coefB 9 := by
+    StdEq v a b g x y stdExprB certB 9 := by
   unfold StdEq
-  simp only [stdExprB, coefB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprB, certB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+    ev_pow', ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -670,10 +667,10 @@ private theorem ev_stdExprB_9 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprB_10 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprB coefB 10 := by
+    StdEq v a b g x y stdExprB certB 10 := by
   unfold StdEq
-  simp only [stdExprB, coefB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprB, certB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -683,9 +680,9 @@ private theorem ev_stdExprB_10 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprB_11 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprB coefB 11 := by
+    StdEq v a b g x y stdExprB certB 11 := by
   unfold StdEq
-  simp only [stdExprB, coefB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+  simp only [stdExprB, certB, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
     ev_pow', ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
@@ -696,7 +693,7 @@ private theorem ev_stdExprB_11 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 theorem ev_stdExprB (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    ∀ i, StdEq v a b g x y stdExprB coefB i
+    ∀ i, StdEq v a b g x y stdExprB certB i
   | 0 => ev_stdExprB_0 ha hb hc hD
   | 1 => ev_stdExprB_1 ha hb hc hD
   | 2 => ev_stdExprB_2 ha hb hc hD
@@ -710,27 +707,27 @@ theorem ev_stdExprB (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
   | 10 => ev_stdExprB_10 ha hb hc hD
   | 11 => ev_stdExprB_11 ha hb hc hD
 
-private theorem ev_stdExprO_0 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
-    (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
-    (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprO coefO 0 := by
+private theorem ev_stdExprO_0 (_ha : ev v a ≠ 0) (_hb : ev v b ≠ 0)
+    (_hc : ev v a + ev v b - 2 * ev v g ≠ 0)
+    (_hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
+    StdEq v a b g x y stdExprO certO 0 := by
   unfold StdEq
-  simp only [stdExprO, coefO, Matrix.cons_val, ev_int]; push_cast; ring
+  simp only [stdExprO, certO, Matrix.cons_val, ev_int]; push_cast; ring
 
-private theorem ev_stdExprO_1 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
-    (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
-    (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprO coefO 1 := by
+private theorem ev_stdExprO_1 (_ha : ev v a ≠ 0) (_hb : ev v b ≠ 0)
+    (_hc : ev v a + ev v b - 2 * ev v g ≠ 0)
+    (_hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
+    StdEq v a b g x y stdExprO certO 1 := by
   unfold StdEq
-  simp only [stdExprO, coefO, Matrix.cons_val, ev_int]; push_cast; ring
+  simp only [stdExprO, certO, Matrix.cons_val, ev_int]; push_cast; ring
 
 private theorem ev_stdExprO_2 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprO coefO 2 := by
+    StdEq v a b g x y stdExprO certO 2 := by
   unfold StdEq
-  simp only [stdExprO, coefO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprO, certO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -740,10 +737,10 @@ private theorem ev_stdExprO_2 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprO_3 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprO coefO 3 := by
+    StdEq v a b g x y stdExprO certO 3 := by
   unfold StdEq
-  simp only [stdExprO, coefO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprO, certO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -753,10 +750,10 @@ private theorem ev_stdExprO_3 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprO_4 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprO coefO 4 := by
+    StdEq v a b g x y stdExprO certO 4 := by
   unfold StdEq
-  simp only [stdExprO, coefO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprO, certO, loopStd, Matrix.cons_val, ev_mul', ev_sub', ev_neg', ev_pow',
+    ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -766,10 +763,10 @@ private theorem ev_stdExprO_4 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprO_5 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprO coefO 5 := by
+    StdEq v a b g x y stdExprO certO 5 := by
   unfold StdEq
-  simp only [stdExprO, coefO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprO, certO, loopStd, Matrix.cons_val, ev_mul', ev_sub', ev_neg', ev_pow',
+    ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -779,10 +776,10 @@ private theorem ev_stdExprO_5 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprO_6 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprO coefO 6 := by
+    StdEq v a b g x y stdExprO certO 6 := by
   unfold StdEq
-  simp only [stdExprO, coefO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprO, certO, loopStd, Matrix.cons_val, ev_mul', ev_sub', ev_neg', ev_pow',
+    ev_int, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -792,10 +789,10 @@ private theorem ev_stdExprO_6 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprO_7 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprO coefO 7 := by
+    StdEq v a b g x y stdExprO certO 7 := by
   unfold StdEq
-  simp only [stdExprO, coefO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprO, certO, loopStd, Matrix.cons_val, ev_mul', ev_sub', ev_neg', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -805,30 +802,30 @@ private theorem ev_stdExprO_7 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprO_8 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprO coefO 8 := by
+    StdEq v a b g x y stdExprO certO 8 := by
   unfold StdEq
-  simp only [stdExprO, coefO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprO, certO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
   field_simp
   ring
 
-private theorem ev_stdExprO_9 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
-    (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
-    (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprO coefO 9 := by
+private theorem ev_stdExprO_9 (_ha : ev v a ≠ 0) (_hb : ev v b ≠ 0)
+    (_hc : ev v a + ev v b - 2 * ev v g ≠ 0)
+    (_hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
+    StdEq v a b g x y stdExprO certO 9 := by
   unfold StdEq
-  simp only [stdExprO, coefO, Matrix.cons_val, ev_int]; push_cast; ring
+  simp only [stdExprO, certO, Matrix.cons_val, ev_int]; push_cast; ring
 
 private theorem ev_stdExprO_10 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprO coefO 10 := by
+    StdEq v a b g x y stdExprO certO 10 := by
   unfold StdEq
-  simp only [stdExprO, coefO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
-    ev_pow', ev_int, ev_denExpr, thirdExpr]
+  simp only [stdExprO, certO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_pow',
+    ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
   generalize ev v a + ev v b - 2 * ev v g = c at *
@@ -838,9 +835,9 @@ private theorem ev_stdExprO_10 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 private theorem ev_stdExprO_11 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    StdEq v a b g x y stdExprO coefO 11 := by
+    StdEq v a b g x y stdExprO certO 11 := by
   unfold StdEq
-  simp only [stdExprO, coefO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
+  simp only [stdExprO, certO, loopStd, Matrix.cons_val, ev_add', ev_mul', ev_sub', ev_neg',
     ev_pow', ev_int, ev_denExpr, thirdExpr]
   push_cast
   generalize denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) = D at *
@@ -851,7 +848,7 @@ private theorem ev_stdExprO_11 (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
 theorem ev_stdExprO (ha : ev v a ≠ 0) (hb : ev v b ≠ 0)
     (hc : ev v a + ev v b - 2 * ev v g ≠ 0)
     (hD : denA (ev v a + ev v b - 2 * ev v g) (ev v a) (ev v b) (ev v x) (ev v y) ≠ 0) :
-    ∀ i, StdEq v a b g x y stdExprO coefO i
+    ∀ i, StdEq v a b g x y stdExprO certO i
   | 0 => ev_stdExprO_0 ha hb hc hD
   | 1 => ev_stdExprO_1 ha hb hc hD
   | 2 => ev_stdExprO_2 ha hb hc hD
