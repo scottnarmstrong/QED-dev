@@ -8,32 +8,31 @@ module
 public import QED.TotalProof.LblRemMain
 import QED.TotalProof.LblRemAngle
 import QED.TotalProof.LblRemMom
-import QED.TotalProof.LblRemDir
 import QED.TotalProof.LblRemLoopA
 import QED.TotalProof.LblRemLoopB
 import QED.TotalProof.LblRemLoopC
+import QED.TotalProof.LblRemLoopD
 import QED.TotalProof.LblRemCoef
 
 /-!
-# The remainder estimate, with the finished parts put in
+# The remainder estimate of the light-by-light integral
 
-`targetRem_of_loop_two_three`: `TargetRem` from the loop bounds of the terms 3 and 4. All the other
-parts of `targetRem_of_parts` are proved: the angle, the momentum integrals, the numerators and the
-loop functions of the other ten terms.
+`targetRem`: `|lblMaster y - lblLead y²| ≤ 0.028 y²` for `0 < y ≤ 1/200`. The parts of
+`targetRem_of_parts` are the angle (`LblRemAngle`), the momentum integrals (`LblRemMom`), the
+numerators (`LblRemCoef`) and the loop functions (`LblRemLoopA` to `LblRemLoopD`).
 -/
 
 @[expose] public section
 
 namespace QED.TotalProof.Lbl
 
-/-- `TargetRem` from the loop bounds of the terms 3 and 4. -/
-theorem targetRem_of_loop_two_three (l2 : PartLoop 2) (l3 : PartLoop 3) : TargetRem := by
+/-- The remainder of the light-by-light integral after its leading term `lblLead y²`. -/
+theorem targetRem : TargetRem := by
   refine targetRem_of_parts partPair partPairFree (fun i => ?_) partMomOne partMomThree partCoef
   fin_cases i
-  exacts [partLoop_zero, partLoop_one, l2, l3, LoopB.partLoop_four partDirichlet,
-    LoopB.partLoop_five partDirichlet, LoopB.partLoop_six partDirichlet,
-    LoopB.partLoop_seven partDirichlet, partLoop_eight, partLoop_nine, partLoop_ten,
-    partLoop_eleven]
+  exacts [partLoop_zero, partLoop_one, LoopD.partLoopT3, LoopD.partLoopT4, LoopB.partLoopT5,
+    LoopB.partLoopT6, LoopB.partLoopT7, LoopB.partLoopT8, partLoop_eight, partLoop_nine,
+    partLoop_ten, partLoop_eleven]
 
 end QED.TotalProof.Lbl
 
