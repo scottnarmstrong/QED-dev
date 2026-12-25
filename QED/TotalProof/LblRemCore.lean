@@ -140,7 +140,8 @@ noncomputable def coreMaj (V : ℝ → ℝ → ℝ) (n a b : ℝ × ℝ → ℝ)
 def IsForm (V : ℝ → ℝ → ℝ) : Prop := (V = fun _ Q₂ => Q₂) ∨ V = fun Q₁ Q₂ => Q₁ - Q₂
 
 theorem IsForm.lintegral_le {V : ℝ → ℝ → ℝ} (hV : IsForm V) {b : ℝ} (hb : 0 < b) (Q₁ : ℝ) :
-    ∫⁻ Q₂ in Ioi (0 : ℝ), ENNReal.ofReal (1 + b * V Q₁ Q₂ ^ 2)⁻¹ ≤ ENNReal.ofReal (Real.pi / √b) := by
+    ∫⁻ Q₂ in Ioi (0 : ℝ), ENNReal.ofReal (1 + b * V Q₁ Q₂ ^ 2)⁻¹ ≤
+      ENNReal.ofReal (Real.pi / √b) := by
   refine (setLIntegral_le_lintegral _ _).trans ?_
   rcases hV with rfl | rfl
   · exact (lintegral_inv_one_add_mul_sq hb).le
@@ -236,7 +237,8 @@ theorem integrableOn_core {V : ℝ → ℝ → ℝ} (hV : IsForm V) {n a b : ℝ
   have hm := measurable_coreMaj hV hn ha hb
   refine ⟨hm.aestronglyMeasurable, ?_⟩
   have hnn : ∀ᵐ q ∂(volume.restrict (domain ×ˢ feynTri)), 0 ≤ coreMaj V n a b q := by
-    refine ae_restrict_of_forall_mem (measurableSet_domain.prod measurableSet_feynTri) fun q hq => ?_
+    refine ae_restrict_of_forall_mem
+      (measurableSet_domain.prod measurableSet_feynTri) fun q hq => ?_
     have a0 := ha0 q.2 hq.2
     have b0 := hb0 q.2 hq.2
     have n0 := hn0 q.2 hq.2

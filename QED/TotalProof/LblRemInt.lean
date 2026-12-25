@@ -13,11 +13,11 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 /-!
 # Absolute convergence of the light-by-light integral
 
-* `integrableOn_kernel_mul_loopInt`, `integrableOn_leadKernel_mul_loopInt`: each of the twelve terms,
-  with the exact or the leading electron kernel, is integrable on `domain ×ˢ feynTri`, that is, in
+* `integrableOn_kernel_mul_loopInt`, `integrableOn_leadKernel_mul_loopInt`: each of the twelve
+  terms, with the exact or the leading electron kernel, is integrable on `domain ×ˢ feynTri`, that is, in
   the momenta and the Feynman variables together;
-* `integrableOn_lblMaster`, `integrableOn_lblLead`: the integrands of `lblMaster m` and `lblLead` are
-  integrable on `domain`.
+* `integrableOn_lblMaster`, `integrableOn_lblLead`: the integrands of `lblMaster m` and `lblLead`
+  are integrable on `domain`.
 
 Both kernels are `m²` or `1` times the same polynomial over `Q₃²`, so one bound serves for both.
 -/

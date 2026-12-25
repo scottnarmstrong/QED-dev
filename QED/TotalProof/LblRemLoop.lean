@@ -218,7 +218,8 @@ theorem inv_mul_le_product (ha : 0 ≤ a) (hb : 0 ≤ b) (hu : 0 ≤ u) (hv : 0 
     (h1 : 1 + a * u ≤ A) (h2 : 1 + b * v ≤ B) :
     (A * B)⁻¹ ≤ (1 + a * u)⁻¹ * (1 + b * v)⁻¹ := by
   rw [← mul_inv]
-  exact inv_anti₀ (by positivity) (mul_le_mul h1 h2 (by positivity) (by nlinarith [mul_nonneg ha hu]))
+  exact inv_anti₀ (by positivity)
+    (mul_le_mul h1 h2 (by positivity) (by nlinarith [mul_nonneg ha hu]))
 
 theorem inv_cube_le_product (ha : 0 < a) (hb : 0 < b) (hu : 0 ≤ u) (hv : 0 ≤ v)
     (h : 1 + a * u + b * v ≤ A) :
