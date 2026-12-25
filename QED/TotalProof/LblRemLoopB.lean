@@ -17,7 +17,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The loop functions of the terms 5 to 8
 
-`PartLoop i` for `i = 4, 5, 6, 7`, from the Dirichlet integrals `PartDirichlet`. At a point of the
+`PartLoopBound i` for `i = 4, 5, 6, 7`, from the Dirichlet integrals `PartDirichlet`. At a point of the
 triangle the integrand is `N / ((p₁ + c₁ S) (p₂ + c₂ S) (p₃ + c₃ S))` as a function of `S = Q₃²`.
 It is bounded by `j = |N| / (p₁ p₂ p₃)`, and its difference between `S` and `S' ≤ S` by
 `3 (S - S') / S * j`. The functions `j` are bounded by sums of monomials: by `p ≥ 1` for all
@@ -159,12 +159,12 @@ theorem Maj.diff (h : Maj Q₁ Q₂ i G) (h1 : 0 < Q₁) (h2 : 0 < Q₂) {t : �
     _ ≤ 3 * (4 * (Q₁ * Q₂ * t) / max Q₁ Q₂ ^ 2) * G := by gcongr
     _ = _ := by ring
 
-/-- The two conclusions of `PartLoop` from a majorant at small and one at large momenta. -/
+/-- The two conclusions of `PartLoopBound` from a majorant at small and one at large momenta. -/
 theorem partLoop_of_maj (hl : loopLip i = 3) (hp : loopPow i = 3)
     (h0 : ∀ Q₁ Q₂ : ℝ, 0 < Q₁ → 0 < Q₂ → Maj Q₁ Q₂ i (loopCap i))
     (hone : ∀ Q₁ Q₂ : ℝ, 0 < Q₁ → 0 < Q₂ → Maj Q₁ Q₂ i (loopDecOne i / Q₁ ^ 3))
     (htwo : ∀ Q₁ Q₂ : ℝ, 0 < Q₁ → 0 < Q₂ → Maj Q₁ Q₂ i (loopDecTwo i / Q₂ ^ 3)) :
-    PartLoop i := by
+    PartLoopBound i := by
   intro Q₁ Q₂ h1 h2
   have hd : Maj Q₁ Q₂ i ((if Q₁ ≤ Q₂ then loopDecTwo i else loopDecOne i) / max Q₁ Q₂ ^ 3) := by
     split_ifs with h
@@ -427,7 +427,7 @@ private theorem dir_2_2_0 : IntegrableOn (mon 2 2 0) feynTri ∧
     norm_num)
 
 /-- **Term 5.** -/
-theorem partLoop_four : PartLoop 4 := by
+theorem partLoop_four : PartLoopBound 4 := by
   have hpi := Real.pi_lt_d4
   have hl : ∀ Q₁ Q₂ S x y : ℝ, loopInt (Q₁ ^ 2) (Q₂ ^ 2) S x y 4 =
       -64 * x * y ^ 2 * (1 - x - y) * (1 - 2 * x) * (1 - y) /
@@ -455,7 +455,7 @@ theorem partLoop_four : PartLoop 4 := by
     · positivity
 
 /-- **Term 6.** -/
-theorem partLoop_five : PartLoop 5 := by
+theorem partLoop_five : PartLoopBound 5 := by
   have hpi := Real.pi_lt_d4
   have hl : ∀ Q₁ Q₂ S x y : ℝ, loopInt (Q₁ ^ 2) (Q₂ ^ 2) S x y 5 =
       -64 * x * y ^ 2 * (1 - x - y) * (1 - 2 * x) * (1 - y) /
@@ -483,7 +483,7 @@ theorem partLoop_five : PartLoop 5 := by
     · positivity
 
 /-- **Term 7.** -/
-theorem partLoop_six : PartLoop 6 := by
+theorem partLoop_six : PartLoopBound 6 := by
   have hpi := Real.pi_lt_d4
   have hl : ∀ Q₁ Q₂ S x y : ℝ, loopInt (Q₁ ^ 2) (Q₂ ^ 2) S x y 6 =
       -64 * x * y ^ 2 * (1 - x - y) * (1 - 2 * x) * (1 - y) /
@@ -532,7 +532,7 @@ theorem frac_seven {Q₁ Q₂ x y j : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < 1
       (by rw [abs_neg]; exact abs_node_le hx.le hy.le hz.le)
 
 /-- **Term 8.** -/
-theorem partLoop_seven : PartLoop 7 := by
+theorem partLoop_seven : PartLoopBound 7 := by
   have hpi := Real.pi_lt_d4
   refine partLoop_of_maj rfl rfl (fun Q₁ Q₂ h1 h2 => ?_) (fun Q₁ Q₂ h1 h2 => ?_)
     fun Q₁ Q₂ h1 h2 => ?_
@@ -611,16 +611,16 @@ end dirichlet
 /-! ### Without the hypothesis -/
 
 /-- **Term 5**, unconditional. -/
-theorem partLoopT5 : PartLoop 4 := partLoop_four partDirichlet
+theorem partLoopT5 : PartLoopBound 4 := partLoop_four partDirichlet
 
 /-- **Term 6**, unconditional. -/
-theorem partLoopT6 : PartLoop 5 := partLoop_five partDirichlet
+theorem partLoopT6 : PartLoopBound 5 := partLoop_five partDirichlet
 
 /-- **Term 7**, unconditional. -/
-theorem partLoopT7 : PartLoop 6 := partLoop_six partDirichlet
+theorem partLoopT7 : PartLoopBound 6 := partLoop_six partDirichlet
 
 /-- **Term 8**, unconditional. -/
-theorem partLoopT8 : PartLoop 7 := partLoop_seven partDirichlet
+theorem partLoopT8 : PartLoopBound 7 := partLoop_seven partDirichlet
 
 end QED.TotalProof.Lbl.LoopB
 

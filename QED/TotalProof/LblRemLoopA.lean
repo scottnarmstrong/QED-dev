@@ -13,7 +13,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # The first two loop functions
 
-`partLoop_zero : PartLoop 0` and `partLoop_one : PartLoop 1`. The integrand is
+`partLoop_zero : PartLoopBound 0` and `partLoop_one : PartLoopBound 1`. The integrand is
 `-16 x z / A² - 16 x y (1 - 2 x) (1 - 2 y) / (A B)`; the majorants keep one inverse denominator,
 bounded by `1` at small momenta and by `1 / (2 Q √u)` with `u` one of `x y, x z, y z` otherwise.
 -/
@@ -267,12 +267,12 @@ theorem loopBd1_two (h1 : 0 < Q₁) (h2 : 0 < Q₂) :
     ring
 
 /-- Part C for the term 1. -/
-theorem partLoop_zero : PartLoop 0 :=
+theorem partLoop_zero : PartLoopBound 0 :=
   partLoop_of (fun _ _ => loopBd0_small) (fun _ _ h1 h2 _ => loopBd0_one h1 h2)
     fun _ _ h1 h2 _ => loopBd0_two h1 h2
 
 /-- Part C for the term 2. -/
-theorem partLoop_one : PartLoop 1 :=
+theorem partLoop_one : PartLoopBound 1 :=
   partLoop_of (fun _ _ => loopBd1_small) (fun _ _ h1 h2 _ => loopBd1_one h1 h2)
     fun _ _ h1 h2 _ => loopBd1_two h1 h2
 

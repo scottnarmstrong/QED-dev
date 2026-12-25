@@ -15,7 +15,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 `targetRem_of_parts`: the parts of `LblRemParts.lean` imply `TargetRem`. For each of the twelve
 terms, the integral over `t` is estimated by `PartPair` (or `PartPairFree` for the ninth term) with
-the data of `PartCoef` and `PartLoop`, and then the integral over `Q₁, Q₂` by `PartMomOne` or
+the data of `PartCoef` and `PartLoopBound`, and then the integral over `Q₁, Q₂` by `PartMomOne` or
 `PartMomThree`.
 -/
 
@@ -224,12 +224,12 @@ theorem max_sq_ge {Q₁ Q₂ : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) :
 theorem loopLip_nonneg (i : Fin 12) : 0 ≤ loopLip i := by
   fin_cases i <;> norm_num [loopLip]
 
-theorem loopMaj_nonneg {Q₁ Q₂ : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) {i : Fin 12} (hL : PartLoop i) :
+theorem loopMaj_nonneg {Q₁ Q₂ : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) {i : Fin 12} (hL : PartLoopBound i) :
     0 ≤ loopMaj Q₁ Q₂ i :=
   (abs_nonneg _).trans ((hL Q₁ Q₂ h1 h2).1 0 ⟨by norm_num, by norm_num⟩)
 
 /-- The data of one term in the form needed for the pairing lemma. -/
-theorem exists_pairData {m : ℝ} (hm : 0 < m) {i : Fin 12} (hB : PartCoef i) (hL : PartLoop i)
+theorem exists_pairData {m : ℝ} (hm : 0 < m) {i : Fin 12} (hB : PartCoef i) (hL : PartLoopBound i)
     {Q₁ Q₂ : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) : ∃ g h r : ℝ → ℝ,
     PairData Q₁ Q₂ (loopMaj Q₁ Q₂ i) (loopLip i) (coefMa i) (coefMb i)
       (max Q₁ Q₂ ^ (2 * halfDeg i - 2) *
@@ -286,7 +286,7 @@ theorem momWeight_mono_of_le {la lb oa ob Q₁ Q₂ α β : ℝ} (hla : 0 ≤ la
 
 /-- Terms 1 to 4. -/
 theorem abs_integral_remTerm_one (hA : PartPair) {m : ℝ} (hm : 0 < m) (hm' : m ≤ 1 / 200)
-    {i : Fin 12} (hB : PartCoef i) (hL : PartLoop i) (hd : halfDeg i = 1) (hi : i ≠ 8)
+    {i : Fin 12} (hB : PartCoef i) (hL : PartLoopBound i) (hd : halfDeg i = 1) (hi : i ≠ 8)
     {Q₁ Q₂ : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) :
     |∫ t in Ioo (-1 : ℝ) 1, remTerm m i (Q₁, Q₂, t)| ≤ m ^ 2 * (Real.pi / 2 *
       (momWeight (coefLa i + (2 + 0.85 * loopLip i) * coefMa i)
@@ -321,7 +321,7 @@ theorem abs_integral_remTerm_one (hA : PartPair) {m : ℝ} (hm : 0 < m) (hm' : m
 
 /-- Terms 5 to 8 and 10 to 12. -/
 theorem abs_integral_remTerm_two (hA : PartPair) {m : ℝ} (hm : 0 < m) (hm' : m ≤ 1 / 200)
-    {i : Fin 12} (hB : PartCoef i) (hL : PartLoop i) (hd : halfDeg i = 2) (hi : i ≠ 8)
+    {i : Fin 12} (hB : PartCoef i) (hL : PartLoopBound i) (hd : halfDeg i = 2) (hi : i ≠ 8)
     {Q₁ Q₂ : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) :
     |∫ t in Ioo (-1 : ℝ) 1, remTerm m i (Q₁, Q₂, t)| ≤ m ^ 2 * (Real.pi / 2 *
       (momWeight (coefLa i + (2 + 0.85 * loopLip i) * coefMa i)
@@ -382,7 +382,7 @@ theorem abs_integral_remTerm_two (hA : PartPair) {m : ℝ} (hm : 0 < m) (hm' : m
 
 /-- Term 9. -/
 theorem abs_integral_remTerm_nine (hA : PartPairFree) {m : ℝ} (hm : 0 < m) (hm' : m ≤ 1 / 200)
-    (hB : PartCoef 8) (hL : PartLoop 8) {Q₁ Q₂ : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) :
+    (hB : PartCoef 8) (hL : PartLoopBound 8) {Q₁ Q₂ : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) :
     |∫ t in Ioo (-1 : ℝ) 1, remTerm m 8 (Q₁, Q₂, t)| ≤ m ^ 2 * (Real.pi / 2 *
       (momWeight (coefLa 8 + 0.85 * loopLip 8 * coefMa 8)
         (coefLb 8 + 0.85 * loopLip 8 * coefMb 8) (coefOa 8) (coefOb 8)
@@ -469,7 +469,7 @@ theorem halfDeg_cases (i : Fin 12) : i = 8 ∨ (i ≠ 8 ∧ halfDeg i = 1 ∧ lo
     (i ≠ 8 ∧ halfDeg i = 2 ∧ loopPow i = 3) := by
   fin_cases i <;> decide
 
-theorem abs_integral_term_le (hA : PartPair) (hA' : PartPairFree) (hL : ∀ i, PartLoop i)
+theorem abs_integral_term_le (hA : PartPair) (hA' : PartPairFree) (hL : ∀ i, PartLoopBound i)
     (h1 : PartMomOne) (h3 : PartMomThree) (hB : ∀ i, PartCoef i) {m : ℝ} (hm : 0 < m)
     (hm' : m ≤ 1 / 200) (i : Fin 12) :
     |∫ q in domain, remTerm m i q| ≤ m ^ 2 * (Real.pi / 2 * (1 / 40000 * termVal i)) := by
@@ -544,7 +544,7 @@ theorem lblMaster_sub_eq {m : ℝ} (hm : 0 < m) : lblMaster m - lblLead * m ^ 2 
   ring
 
 /-- The remainder estimate from its parts. -/
-theorem targetRem_of_parts (hA : PartPair) (hA' : PartPairFree) (hL : ∀ i, PartLoop i)
+theorem targetRem_of_parts (hA : PartPair) (hA' : PartPairFree) (hL : ∀ i, PartLoopBound i)
     (h1 : PartMomOne) (h3 : PartMomThree) (hB : ∀ i, PartCoef i) : TargetRem := by
   intro y hy hy'
   have hpi := Real.pi_pos

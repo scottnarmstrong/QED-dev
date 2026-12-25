@@ -16,7 +16,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The loop functions of the terms 3 and 4
 
-`PartLoop 2` and `PartLoop 3`. Both integrands are `loopQ`, with `S = Q₃²` in the third or in the
+`PartLoopBound 2` and `PartLoopBound 3`. Both integrands are `loopQ`, with `S = Q₃²` in the third or in the
 second place. With `z = 1 - x - y` and the denominators `A = p + c S` and `B`, the three terms of
 `loopQ` are bounded by `8 (x + y) z / A`, `32 x (y + z) (x + y) z / A` and `32 x y nodeMaj / (A B)`.
 For the decay `1 / A` or `1 / B` is at most `1 / (2 Q √v)` with `v` a product of two of `x, y, z`.
@@ -255,7 +255,7 @@ theorem decay_const {Q v K : ℝ} (hQ : 0 < Q) (h : v ≤ K) : Q⁻¹ * v ≤ K 
   gcongr
 
 /-- **Term 3.** -/
-theorem partLoopT3 : PartLoop 2 := by
+theorem partLoopT3 : PartLoopBound 2 := by
   have hpi := Real.pi_lt_d4
   refine partLoop_of (fun Q₁ Q₂ h1 h2 => ?_) (fun Q₁ Q₂ h1 h2 _ => ?_) fun Q₁ Q₂ h1 h2 _ => ?_
   · refine loopBd_of_lip h1 h2 tri_cap (by change _ ≤ (1.52 : ℝ); norm_num)
@@ -288,7 +288,7 @@ theorem partLoopT3 : PartLoop 2 := by
       linarith
 
 /-- **Term 4.** -/
-theorem partLoopT4 : PartLoop 3 := by
+theorem partLoopT4 : PartLoopBound 3 := by
   have hpi := Real.pi_lt_d4
   refine partLoop_of (fun Q₁ Q₂ h1 h2 => ?_) (fun Q₁ Q₂ h1 h2 _ => ?_) fun Q₁ Q₂ h1 h2 _ => ?_
   · have hA : ∀ x y : ℝ, 0 < x → 0 < y → 0 < 1 - x - y →

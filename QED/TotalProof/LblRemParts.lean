@@ -19,8 +19,8 @@ With `S = Q₃²` and `M = max Q₁ Q₂`, the twelve terms of the difference ar
 
 * `PartAngle`, `PartPair`, `PartPairFree`: the integral over `t`; the terms of relative order `y`
   are odd in `t` and gain a factor by pairing `t` with `-t`;
-* `PartDirichlet`: the integral of `x^a y^b (1 - x - y)^c` over the triangle, for part `PartLoop`;
-* `PartLoop i`: size of the loop function `Π_i`, and its difference between `t` and `-t`;
+* `PartDirichlet`: the integral of `x^a y^b (1 - x - y)^c` over the triangle, for part `PartLoopBound`;
+* `PartLoopBound i`: size of the loop function `Π_i`, and its difference between `t` and `-t`;
 * `PartMomOne`, `PartMomThree`: the integrals over `Q₁, Q₂`;
 * `PartCoef i`: the numerators.
 -/
@@ -110,7 +110,7 @@ noncomputable def loopMaj (Q₁ Q₂ : ℝ) (i : Fin 12) : ℝ :=
   capDecay (loopCap i) (loopDecOne i) (loopDecTwo i) (loopPow i) Q₁ Q₂
 
 /-- Part C for the term `i`. -/
-def PartLoop (i : Fin 12) : Prop := ∀ Q₁ Q₂ : ℝ, 0 < Q₁ → 0 < Q₂ →
+def PartLoopBound (i : Fin 12) : Prop := ∀ Q₁ Q₂ : ℝ, 0 < Q₁ → 0 < Q₂ →
   (∀ t ∈ Ioo (-1 : ℝ) 1, |loopFun Q₁ Q₂ t i| ≤ loopMaj Q₁ Q₂ i) ∧
   ∀ t ∈ Ioo (0 : ℝ) 1, |loopFun Q₁ Q₂ t i - loopFun Q₁ Q₂ (-t) i| ≤
     4 * loopLip i * (Q₁ * Q₂) * t / max Q₁ Q₂ ^ 2 * loopMaj Q₁ Q₂ i

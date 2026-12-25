@@ -16,7 +16,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # The loop functions of the terms 9 to 12
 
-`partLoop_eight`, …, `partLoop_eleven` prove `PartLoop i` for `i = 8, 9, 10, 11` with the Dirichlet
+`partLoop_eight`, …, `partLoop_eleven` prove `PartLoopBound i` for `i = 8, 9, 10, 11` with the Dirichlet
 integrals `partDirichlet`.
 
 * Size. The integrand is bounded in absolute value by a sum of monomials in `√x, √y, √(1 - x - y)`:
@@ -253,7 +253,7 @@ private theorem loopInt_lip {s₁ s₂ S S' x y : ℝ} (h1 : 0 ≤ s₁) (h2 : 0
     exact lip_two r1 r2 r3 c1 c2 c3
   · exact lip_two p1 p2 p3 b1 b2 b3
 
-/-! ### From the integral of the absolute value to `PartLoop` -/
+/-! ### From the integral of the absolute value to `PartLoopBound` -/
 
 /-- The integral of the absolute value of the integrand is bounded by the majorant. -/
 private def AbsBound (Q₁ Q₂ t : ℝ) (i : Fin 12) (v : ℝ) : Prop :=
@@ -291,7 +291,7 @@ private theorem thirdSq_pos {Q₁ Q₂ t : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) 
   nlinarith [sq_nonneg (Q₁ - Q₂)]
 
 private theorem partLoop_of_absBound (i : Fin 12) (hi : 8 ≤ i) (h : ∀ Q₁ Q₂ t : ℝ, 0 < Q₁ → 0 < Q₂ →
-    t ∈ Ioo (-1 : ℝ) 1 → AbsBound Q₁ Q₂ t i (loopMaj Q₁ Q₂ i)) : PartLoop i := by
+    t ∈ Ioo (-1 : ℝ) 1 → AbsBound Q₁ Q₂ t i (loopMaj Q₁ Q₂ i)) : PartLoopBound i := by
   intro Q₁ Q₂ h1 h2
   have e : ∀ t ∈ Ioo (-1 : ℝ) 1, loopFun Q₁ Q₂ t i =
       ∫ p in feynTri, loopInt (Q₁ ^ 2) (Q₂ ^ 2) (thirdSq Q₁ Q₂ t) p.1 p.2 i := fun t ht =>
@@ -611,8 +611,8 @@ private theorem pow_inv_mul_le {M c K : ℝ} (hM : 0 < M) (h : c ≤ K) :
   rw [div_eq_inv_mul]
   gcongr
 
-/-- `PartLoop` for the term 9, from the Dirichlet integrals. -/
-theorem partLoop_eight_of (hD : PartDirichlet) : PartLoop 8 := by
+/-- `PartLoopBound` for the term 9, from the Dirichlet integrals. -/
+theorem partLoop_eight_of (hD : PartDirichlet) : PartLoopBound 8 := by
   obtain ⟨⟨c1, -⟩, ⟨d1, -, d2, -⟩, -⟩ := mono_values hD
   have hpi := Real.pi_lt_d2
   refine partLoop_of_absBound 8 (by decide) fun Q₁ Q₂ t h1 h2 ht => ?_
@@ -633,8 +633,8 @@ theorem partLoop_eight_of (hD : PartDirichlet) : PartLoop 8 := by
       rw [loopS_swap, ← mono_swap]
       exact loopS_decOne h2 (sq_nonneg _) hS hy hx (by linarith)
 
-/-- `PartLoop` for the term 10, from the Dirichlet integrals. -/
-theorem partLoop_nine_of (hD : PartDirichlet) : PartLoop 9 := by
+/-- `PartLoopBound` for the term 10, from the Dirichlet integrals. -/
+theorem partLoop_nine_of (hD : PartDirichlet) : PartLoopBound 9 := by
   obtain ⟨⟨-, c1, c2, c3, -⟩, ⟨-, d1, -, d2, d3, d4, d5, d6⟩, -⟩ := mono_values hD
   have hpi := Real.pi_lt_d2
   refine partLoop_of_absBound 9 (by decide) fun Q₁ Q₂ t h1 h2 ht => ?_
@@ -653,8 +653,8 @@ theorem partLoop_nine_of (hD : PartDirichlet) : PartLoop 9 := by
     change _ ≤ (2.6 : ℝ)
     linarith
 
-/-- `PartLoop` for the term 11, from the Dirichlet integrals. -/
-theorem partLoop_ten_of (hD : PartDirichlet) : PartLoop 10 := by
+/-- `PartLoopBound` for the term 11, from the Dirichlet integrals. -/
+theorem partLoop_ten_of (hD : PartDirichlet) : PartLoopBound 10 := by
   obtain ⟨⟨-, -, -, -, c1, c2⟩, -, d1, d2, d3, d4, d5, d6, d7⟩ := mono_values hD
   have hpi := Real.pi_lt_d2
   refine partLoop_of_absBound 10 (by decide) fun Q₁ Q₂ t h1 h2 ht => ?_
@@ -689,8 +689,8 @@ theorem partLoop_ten_of (hD : PartDirichlet) : PartLoop 10 := by
             mul_le_mul (inv_anti₀ (by positivity) k) (by linarith) (by positivity) (by positivity)
         _ = _ := by field_simp
 
-/-- `PartLoop` for the term 12, from the Dirichlet integrals. -/
-theorem partLoop_eleven_of (hD : PartDirichlet) : PartLoop 11 := by
+/-- `PartLoopBound` for the term 12, from the Dirichlet integrals. -/
+theorem partLoop_eleven_of (hD : PartDirichlet) : PartLoopBound 11 := by
   obtain ⟨⟨-, -, -, -, c1, c2⟩, -, d1, d2, d3, d4, d5, d6, d7⟩ := mono_values hD
   have hpi := Real.pi_lt_d2
   refine partLoop_of_absBound 11 (by decide) fun Q₁ Q₂ t h1 h2 ht => ?_
@@ -714,17 +714,17 @@ theorem partLoop_eleven_of (hD : PartDirichlet) : PartLoop 11 := by
 
 /-! ### Without hypothesis -/
 
-/-- **`PartLoop` for the term 9.** -/
-theorem partLoop_eight : PartLoop 8 := partLoop_eight_of partDirichlet
+/-- **`PartLoopBound` for the term 9.** -/
+theorem partLoop_eight : PartLoopBound 8 := partLoop_eight_of partDirichlet
 
-/-- **`PartLoop` for the term 10.** -/
-theorem partLoop_nine : PartLoop 9 := partLoop_nine_of partDirichlet
+/-- **`PartLoopBound` for the term 10.** -/
+theorem partLoop_nine : PartLoopBound 9 := partLoop_nine_of partDirichlet
 
-/-- **`PartLoop` for the term 11.** -/
-theorem partLoop_ten : PartLoop 10 := partLoop_ten_of partDirichlet
+/-- **`PartLoopBound` for the term 11.** -/
+theorem partLoop_ten : PartLoopBound 10 := partLoop_ten_of partDirichlet
 
-/-- **`PartLoop` for the term 12.** -/
-theorem partLoop_eleven : PartLoop 11 := partLoop_eleven_of partDirichlet
+/-- **`PartLoopBound` for the term 12.** -/
+theorem partLoop_eleven : PartLoopBound 11 := partLoop_eleven_of partDirichlet
 
 end QED.TotalProof.Lbl
 

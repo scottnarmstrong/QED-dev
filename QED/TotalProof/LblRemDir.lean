@@ -18,7 +18,7 @@ import Mathlib.Tactic.Positivity
   and `hasTri_triMono`, its integral by the half-integer values `gHalf n = Γ((n + 1)/2)`;
 * `Lip k S S' a a' j`: `|a|, |a'| ≤ j` and `S |a - a'| ≤ k (S - S') j`; closed under sums and
   products;
-* `loopBd_of_lip` and `partLoop_of`: from a majorant of the loop integrand to `PartLoop i`.
+* `loopBd_of_lip` and `partLoop_of`: from a majorant of the loop integrand to `PartLoopBound i`.
 -/
 
 public section
@@ -402,7 +402,7 @@ theorem abs_node_le_nodeMaj (x y : ℝ) : |(1 - 2 * x) * (1 - 2 * y)| ≤ nodeMa
 
 /-! ### From a majorant of the integrand to the loop function -/
 
-/-- The two bounds of `PartLoop i` at given momenta, with the bound `G`. -/
+/-- The two bounds of `PartLoopBound i` at given momenta, with the bound `G`. -/
 @[expose] def LoopBd (Q₁ Q₂ : ℝ) (i : Fin 12) (G : ℝ) : Prop :=
   (∀ t ∈ Ioo (-1 : ℝ) 1, |loopFun Q₁ Q₂ t i| ≤ G) ∧
   ∀ t ∈ Ioo (0 : ℝ) 1, |loopFun Q₁ Q₂ t i - loopFun Q₁ Q₂ (-t) i| ≤
@@ -413,13 +413,13 @@ theorem LoopBd.min {Q₁ Q₂ G G' : ℝ} {i : Fin 12} (h : LoopBd Q₁ Q₂ i G
   rcases min_choice G G' with e | e <;> rw [e]
   exacts [h, h']
 
-/-- `PartLoop i` from the three separate bounds. -/
+/-- `PartLoopBound i` from the three separate bounds. -/
 theorem partLoop_of {i : Fin 12}
     (h0 : ∀ Q₁ Q₂ : ℝ, 0 < Q₁ → 0 < Q₂ → LoopBd Q₁ Q₂ i (loopCap i))
     (h1 : ∀ Q₁ Q₂ : ℝ, 0 < Q₁ → 0 < Q₂ → Q₂ < Q₁ →
       LoopBd Q₁ Q₂ i (loopDecOne i / Q₁ ^ loopPow i))
     (h2 : ∀ Q₁ Q₂ : ℝ, 0 < Q₁ → 0 < Q₂ → Q₁ ≤ Q₂ →
-      LoopBd Q₁ Q₂ i (loopDecTwo i / Q₂ ^ loopPow i)) : PartLoop i := by
+      LoopBd Q₁ Q₂ i (loopDecTwo i / Q₂ ^ loopPow i)) : PartLoopBound i := by
   intro Q₁ Q₂ p1 p2
   refine (h0 Q₁ Q₂ p1 p2).min ?_
   by_cases h : Q₁ ≤ Q₂
