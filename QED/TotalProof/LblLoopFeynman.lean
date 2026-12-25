@@ -14,10 +14,11 @@ import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Feynman parameters for five denominators on three lines
 
-Three positive functions `a₀, a₁, a₂`, two of them (`p` and `q`, possibly equal) repeated once more.
-The five-fold Feynman formula is merged to the triangle, where every parameter carries its power over
-the factorial (`lblFeynman_merged`). For a numerator with an absolutely convergent momentum integral,
-the parameter integral and the momentum integral can be exchanged (`lblFeynman_fubini`).
+Three positive functions `a₀, a₁, a₂`, two of them (`p` and `q`, possibly equal) repeated once
+more. The five-fold Feynman formula is merged to the triangle, where every parameter carries its
+power over the factorial (`lblFeynman_merged`). For a numerator with an absolutely convergent
+momentum integral, the parameter integral and the momentum integral can be exchanged
+(`lblFeynman_fubini`).
 -/
 
 public section
