@@ -246,7 +246,8 @@ private theorem lift_spec (m : ℝ) (k₁ k₃ : Fin 4 → ℝ) (x y : ℝ) : �
           List.sum_cons, mul_add]
         congr 1
         rw [h4, h5, hm]
-        simp only [startTerm, axisPow, startPoint, mon, resE, Fin.prod_univ_succ, Fin.prod_univ_zero]
+        simp only [startTerm, axisPow, startPoint, mon, resE, Fin.prod_univ_succ,
+          Fin.prod_univ_zero]
         simp
         ring
 
