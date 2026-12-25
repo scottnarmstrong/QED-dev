@@ -68,7 +68,8 @@ theorem isOrderSevenPauliShareLimit_setE {n : ℕ} (P₀ : Params) (mH : Fin n �
   · let E := patchCt D₀ D (.inl 0)
     have hEr : IsRenormalizedThrough P (Lepton.leptonFlavors P H₀) E leptonRep 2 :=
       (ChainProof.SetANestedAt.isRenormalizedThrough_congr (D := E) (D' := D₀)
-        ⟨fun f k hk => by simp only [E, patchCt, hk, ↓reduceIte, and_self], fun k _ => rfl⟩ P _ leptonRep).2 hD₀
+        ⟨fun f k hk => by simp only [E, patchCt, hk, ↓reduceIte, and_self],
+          fun k _ => rfl⟩ P _ leptonRep).2 hD₀
     obtain ⟨⟨s', hs'⟩, hV⟩ := hE E hEr
     obtain ⟨q₀, hq₀, hlim⟩ := hV s' hs'
     have hlow := LeptonE.noLoopRemainder_transfer (Φ := Lepton.leptonFlavors P H)
