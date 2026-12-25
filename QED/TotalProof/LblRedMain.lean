@@ -17,8 +17,10 @@ polynomial `startLoop` over the lengths and the angle (`sdPauliFlavour_eq_startL
 certificate this is the regulated 12-term integral:
 
 * `targetReg_of_forms`: from `CertForm`, given the absolute convergence of the master integral,
-  which the exchange of the two photons needs;
-* `targetReg_of_certFormStrong`: from the certificate without symmetrization, no further input.
+  which the exchange of the two photons needs. The certificate holds only after the
+  symmetrization in the two lengths;
+* `lblLepton_eq_lblMaster_of_forms`: the light-by-light coefficient is the 12-term integral, from
+  the same inputs.
 -/
 
 @[expose] public section
@@ -27,17 +29,6 @@ open MeasureTheory Set Filter Topology Complex
 open QED.ChainProof.SetDPauli (sdPauliFlavour)
 
 namespace QED.TotalProof.Lbl
-
-/-- The certificate without symmetrization in the two lengths. -/
-def CertFormStrong : Prop :=
-  ∀ Q₁ Q₂ t m : ℝ, 0 < Q₁ → 0 < Q₂ → -1 < t → t < 1 → 0 < m →
-    startLoop Q₁ Q₂ t m = 16 * (Q₁ ^ 2 * Q₂ ^ 2 * thirdSq Q₁ Q₂ t) * masterSum Q₁ Q₂ t m
-
-theorem CertFormStrong.certForm (h : CertFormStrong) : CertForm := by
-  intro Q₁ Q₂ t m h1 h2 ht ht' hm
-  have e : thirdSq Q₂ Q₁ t = thirdSq Q₁ Q₂ t := by unfold thirdSq; ring
-  rw [h Q₁ Q₂ t m h1 h2 ht ht' hm, h Q₂ Q₁ t m h2 h1 ht ht' hm, e]
-  ring
 
 /-- The product of the three regulated photon propagators. -/
 noncomputable def photon₃ (μ Λ : ℝ) (q : ℝ × ℝ × ℝ) : ℝ :=
@@ -290,23 +281,6 @@ theorem sdPauliFlavour_eq_reg (hE : LblEuclidForm) (hT : TraceForm) (hC : CertFo
     linear_combination (√(1 - q.2.2 ^ 2) * q.1 ^ 3 * q.2.1 ^ 3 * (photonE μ Λ (q.1 ^ 2) *
       photonE μ Λ (thirdSq q.1 q.2.1 q.2.2) * photonE μ Λ (q.2.1 ^ 2))) * h
 
-/-- The value at fixed regulators, from the certificate without symmetrization. -/
-theorem sdPauliFlavour_eq_reg_strong (hE : LblEuclidForm) (hT : TraceForm) (hC : CertFormStrong)
-    {m μ Λ : ℝ} (hm : 0 < m) (hμ : 0 < μ) (hΛ : μ ≤ Λ) :
-    IntegrableOn (fun q => reg₃ μ Λ q * integrand m q) domain ∧ sdPauliFlavour 1 m μ Λ 1 =
-      1 / (24 * Real.pi) * ∫ q in domain, reg₃ μ Λ q * integrand m q := by
-  obtain ⟨hI, hval⟩ := sdPauliFlavour_eq_startLoop hE hT hm hμ hΛ
-  have he (q : ℝ × ℝ × ℝ) (hq : q ∈ domain) :
-      startIntegrand m μ Λ q = 16 * (reg₃ μ Λ q * integrand m q) := by
-    rw [startIntegrand, hC q.1 q.2.1 q.2.2 m hq.1 hq.2.1 hq.2.2.1 hq.2.2.2 hm, integrand_eq,
-      reg₃_eq]
-    ring
-  constructor
-  · have h := (hI.congr_fun he measurableSet_domain).const_mul (16 : ℝ)⁻¹
-    exact h.congr (Eventually.of_forall fun q => inv_mul_cancel_left₀ (by norm_num) _)
-  · rw [hval, setIntegral_congr_fun measurableSet_domain he, integral_const_mul]
-    ring
-
 private theorem eventually_reg : ∀ᶠ r : ℝ × ℝ in 𝓝[>] (0 : ℝ) ×ˢ atTop, 0 < r.1 ∧ r.1 ≤ r.2 := by
   have h1 : ∀ᶠ μ : ℝ in 𝓝[>] 0, 0 < μ ∧ μ ≤ 1 := Ioc_mem_nhdsGT one_pos
   filter_upwards [h1.prod_mk (eventually_ge_atTop (1 : ℝ))] with r h
@@ -323,16 +297,6 @@ theorem targetReg_of_forms (hE : LblEuclidForm) (hT : TraceForm) (hC : CertForm)
   intro y hy hy1
   filter_upwards [eventually_reg] with r hr
   exact sdPauliFlavour_eq_reg hE hT hC hy hr.1 hr.2 (hint y hy hy1)
-
-/-- The representation at fixed photon regulators, from the certificate without symmetrization. -/
-theorem targetReg_of_certFormStrong (hE : LblEuclidForm) (hT : TraceForm) (hC : CertFormStrong) :
-    ∀ y : ℝ, 0 < y → y ≤ 1 / 100 → ∀ᶠ r in 𝓝[>] (0 : ℝ) ×ˢ atTop,
-      sdPauliFlavour 1 y r.1 r.2 1 = 1 / (24 * Real.pi) * ∫ q in domain,
-        reg r.1 r.2 (q.1 ^ 2) * reg r.1 r.2 (q.2.1 ^ 2) *
-          reg r.1 r.2 (thirdSq q.1 q.2.1 q.2.2) * integrand y q := by
-  intro y hy _
-  filter_upwards [eventually_reg] with r hr
-  exact (sdPauliFlavour_eq_reg_strong hE hT hC hy hr.1 hr.2).2
 
 /-- The light-by-light coefficient is the master integral, from the three algebraic and analytic
 statements and absolute convergence. -/
