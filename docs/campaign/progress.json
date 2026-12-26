@@ -835,7 +835,8 @@
       "change": "Four loops started. HIGH.PILOT is in progress: a separate working study has proved the limits of 61 of the 891 four-loop diagrams, and numbers for 55 of them; the 55-diagram part is being rebuilt and audited for this repository. HQ has a table of the 13 groups with one meter each (four-loops.json). Nothing at four loops is merged yet, so no milestone is marked done."
     },
     {"date": "2026-12-26", "change": "The contribution of the first 55 four-loop diagrams (groups I(a), I(b), II(a), II(c)) is merged after a rebuild and an independent audit (D-75, FOUR55-AUDIT.md). HIGH.PILOT stays in progress until the two open points of the audit, group labels and counterterm shares, are Lean theorems."},
-    {"date": "2026-12-26", "change": "HQ shows a four-loop row, counted in diagrams from four-loops.json, in place of the track HIGH (higher loops toward five-loop QED). The milestones of HIGH stay in this ledger."}
+    {"date": "2026-12-26", "change": "HQ shows a four-loop row, counted in diagrams from four-loops.json, in place of the track HIGH (higher loops toward five-loop QED). The milestones of HIGH stay in this ledger."},
+    {"date": "2026-12-26", "change": "The two open points of the 55-diagram audit are Lean theorems, and each of the groups I(a), I(b), II(a), II(c) has its own limit theorem and coefficient (D-76). HIGH.PILOT is done."}
   ],
   "tracks": [
     {
@@ -1026,7 +1027,7 @@
       "title": "Higher loops toward five-loop QED",
       "kind": "formal",
       "items": [
-        {"id": "HIGH.PILOT", "title": "First published higher-loop family certified", "status": "in_progress", "evidence": []},
+        {"id": "HIGH.PILOT", "title": "First published higher-loop family certified", "status": "done", "evidence": ["QED/FourLoop/Results/GroupCoefficients.lean", "docs/campaign/FOUR55-AUDIT.md"], "validation": "docs/campaign/FOUR55-AUDIT.md"},
         {"id": "HIGH.QUAD", "title": "Certified integration in three or more dimensions", "status": "planned", "evidence": []},
         {"id": "HIGH.SYMBOLIC", "title": "Reusable higher-loop symbolic and renormalization checks", "status": "planned", "evidence": []},
         {"id": "HIGH.NUMERICAL", "title": "Certified higher-dimensional integration for selected families", "status": "planned", "evidence": []},

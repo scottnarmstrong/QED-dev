@@ -255,8 +255,8 @@ proof.
 No obligation of the one-, two- and three-loop results is open in their stated scope. The earlier list of
 two-loop obligations is in the history of this file.
 
-1. **Four loops (started).** Now: prove the two open points of the [55-diagram audit](FOUR55-AUDIT.md) (group labels, counterterm
-   shares), and draft the four-loop statement for approval. No four-loop statement is approved yet. See
+1. **Four loops (started).** The groups I(a), I(b), II(a), II(c) are proved, one theorem each, and the two open points of the
+   [55-diagram audit](FOUR55-AUDIT.md) are closed (D-76). Next: a proved number for II(b), and one hard family of group V. See
    [HQ](../../README.md#four-loop-progress-the-891-diagrams-by-group).
 2. **Optional extensions of finished results.**
    - Two loops: restate the limit for the LSZ amplitude (D-57) as a value of $g$.

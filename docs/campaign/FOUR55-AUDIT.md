@@ -43,12 +43,40 @@ The published values are a comparison, not an input.
 
 | No. | Severity | Note | State |
 | --- | --- | --- | --- |
-| 1 | medium | For II(a), II(c) and part of I(b) the group of a diagram is an entry of a generated table. No Lean theorem states that these are exactly the diagrams of that shape. The auditor recomputed the group of every row from its graph by a separate script: all labels of the 55 diagrams and their counterterm rows are right | open |
-| 2 | medium | Parts of the counterterms of group V are assigned to II(a) and II(c) by explicit formulas. No Lean theorem states that they are the on-shell shares, as `IsVPShareOnShell` does at three loops. They agree with the published definition (hep-ph/0507249) | open |
+| 1 | medium | For II(a), II(c) and part of I(b) the group of a diagram is an entry of a generated table. No Lean theorem states that these are exactly the diagrams of that shape. The auditor recomputed the group of every row from its graph by a separate script: all labels of the 55 diagrams and their counterterm rows are right | closed, see below |
+| 2 | medium | Parts of the counterterms of group V are assigned to II(a) and II(c) by explicit formulas. No Lean theorem states that they are the on-shell shares, as `IsVPShareOnShell` does at three loops. They agree with the published definition (hep-ph/0507249) | closed, see below |
 | 3 | low | `fifty_five` alone does not mention the existence of counterterms, uniqueness or the number 55; these are in `available`, `unique` and `size` | quote them together |
 | 4 | low | In the remainder, the parts called I(c), I(d), III and V are not the published groups one by one; only their sum has a meaning | stated here |
 
-None of the notes makes a theorem false or empty. Notes 1 and 2 should be closed before a four-loop statement is frozen.
+None of the notes makes a theorem false or empty.
+
+## Notes 1 and 2 are closed: one theorem per group
+
+Added later on 2026-12-26 (D-76): 58 new files in `QED/FourLoop/`, no change to the files audited above.
+
+- **Group labels** ([Shapes.lean](../../QED/FourLoop/Groups/Shapes.lean), [Labels.lean](../../QED/FourLoop/Groups/Labels.lean)). `IsSetIIa`, `IsSetIIc` and
+  `IsSetIb` define the groups by the shape of the graph alone. A one-particle-irreducible graph of order e⁹ has the label II(a), II(c) or I(b) exactly
+  when it has that shape. The groups have 36, 12 and 6 diagrams up to the numbering of the vertices (`card_IIa`, `card_IIc`, `card_Ib`).
+- **Counterterm shares** ([Definitions.lean](../../QED/FourLoop/Shares/Definitions.lean), [Existence.lean](../../QED/FourLoop/Shares/Existence.lean),
+  [PortionA.lean](../../QED/FourLoop/Shares/PortionA.lean), [PortionC.lean](../../QED/FourLoop/Shares/PortionC.lean)). The shares of II(a) and II(c) are defined by the on-shell
+  conditions of order e⁶ and e⁷, as `IsVPShareOnShell` does one order lower. Each share exists, is unique, and equals the formula used in the proofs.
+- **One theorem per group** ([Limits.lean](../../QED/FourLoop/Groups/Limits.lean), [GroupCoefficients.lean](../../QED/FourLoop/Results/GroupCoefficients.lean)).
+  `isOrderNineLimit_Ia`, `isOrderNineLimit_Ib`, `isOrderNineShareLimit_IIa` and `isOrderNineShareLimit_IIc` have the form of the approved three-loop theorem for set (c).
+  The coefficients are defined in [Coefficients.lean](../../QED/FourLoop/Groups/Coefficients.lean). Each is the only number for which its theorem holds, and
+  `coefficient_intervals` bounds all four and their sum.
+
+Three independent agent readers, with no part in the proofs, audited the shapes, the shares and the final statements. All three verdicts are pass, with notes. The false
+sentence and the unclear docstrings that they found are corrected, and the coefficients were rewritten afterwards as they advised, with proofs that they equal the audited
+constants. What the readers did independently of our proofs:
+
+- a list of all 4,264 graph classes of this order, with the groups rebuilt from the published definition: the shapes select exactly the right ones;
+- the shares computed at other regulator values: agreement to 4·10⁻¹² for II(a) and 8·10⁻¹⁴ for II(c);
+- the four coefficients by quadrature, to at least 34 decimals, and against Laporta (arXiv:1704.06996, Table 2): agreement in all printed digits. He
+  splits II(a) and II(c) into two sets each; the reader matched these pairs by their sums;
+- wrong versions of the definitions and statements, which the checks reject.
+
+One difference from three loops is deliberate. In the definition of the shares, the tree graph is the one with a single vertex. The three-loop wording, "no `gauge` vertex", would
+admit one wrong graph at order e⁶; at the three-loop orders the two wordings select the same graphs.
 
 ## Checks of the repository version
 
@@ -59,5 +87,8 @@ None of the notes makes a theorem false or empty. Notes 1 and 2 should be closed
   error. It ran before the line break was removed; the terms are the same.
 - **Guards.** The frozen-anchor guard and the module check pass.
 - **Generated files.** 278 of the modules are generated. [regenerate.py](../../scripts/numerics/four_loop/regenerate.py) reproduces all of them byte for byte.
+
+**With the later files.** `QED/FourLoop/` has 1,646 modules. The full project build (11,737 jobs) has no errors or warnings, the axiom walk covers 169,524 constants
+(143,257 theorems) with the same result, and the guards pass. The external checker has not been run on the later files.
 
 Not checked: the proofs were not read line by line.

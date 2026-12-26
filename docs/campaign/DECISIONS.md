@@ -3535,3 +3535,17 @@ only when its theorems are proved and the user approves the merge.
    II(a) and II(c) as the on-shell ones. Both were checked outside Lean and are to be proved next.
 5. **Not frozen.** No four-loop statement is approved or frozen. The definition `QED.OrderNine.Target` is a proposal; Lean confirms that it is (H₆) one order up.
 6. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 836 diagrams is claimed.
+
+## D-76. Record of 2026-12-26: one theorem per group for I(a), I(b), II(a), II(c); the two open points of D-75 are closed
+
+1. **Approval.** On 2026-12-26 the user of the `he6` session approved the merge ("Merge!") and, in a separate message, the freeze of the four-loop statements. The freeze is a
+   separate commit with its own record.
+2. **Content.** 58 new files in `QED/FourLoop/Groups/`, `QED/FourLoop/Shares/` and `QED/FourLoop/Results/`. The groups are defined by the shape of their graphs, the
+   counterterm shares of II(a) and II(c) by on-shell conditions, and each group has a theorem in the form of (HS₆): `QED.FourLoop.isOrderNineLimit_Ia`,
+   `isOrderNineLimit_Ib`, `isOrderNineShareLimit_IIa`, `isOrderNineShareLimit_IIc`.
+3. **Audit.** Three independent agent readers: pass, with notes; the notes on wording are repaired ([FOUR55-AUDIT.md](FOUR55-AUDIT.md)). The readers were AI agents; this is
+   not a refereed review by people.
+4. **Tree clause.** The share definitions ask for a graph with one vertex (`N = 1`) where the three-loop definition asks for no `gauge` vertex. The old clause would admit one
+   wrong graph at order e⁶.
+5. **Scope.** As in D-75: the full four-loop coefficient is open. The share of group III in the level-2 counterterms is still inside group V, so III and V cannot yet be compared
+   with their published values one by one.

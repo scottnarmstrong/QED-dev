@@ -170,9 +170,10 @@ no proof uses them. The difficulty column is our own judgment.
 
 **What is proved so far.** With their counterterms, the groups I(a), I(b), II(a) and II(c) have a well-defined
 contribution when the regulators are removed, and it lies between $-0.477732267266949$ and $-0.477732267266946$
-([theorems](QED/FourLoop/Results/FiftyFiveBase.lean), [audit](docs/campaign/FOUR55-AUDIT.md)). Two points have so far been
-checked outside Lean only, and are to be proved next: that the diagrams labelled II(a), II(c) and part of I(b) are exactly those of
-the described shape, and that the counterterm parts assigned to II(a) and II(c) are the standard on-shell ones.
+([theorems](QED/FourLoop/Results/GroupCoefficients.lean), [audit](docs/campaign/FOUR55-AUDIT.md)). Each of the four groups has
+its own theorem and its own coefficient. The groups are defined by the shape of their diagrams, and the counterterm parts that
+belong to II(a) and II(c) are defined by the on-shell conditions, as at three loops. The coefficients of I(a), I(b) and II(c) are
+exact formulas; that of II(a) is a one-dimensional integral. Together, 55 of the 891 diagrams are done.
 
 **What makes a group easy or hard**
 
@@ -218,7 +219,7 @@ become precise; changes to their scope must be recorded.
 | [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 55/891 | `█░░░░░░░░░` 6% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 8192. **Total lines of Lean code:** 2,127,793.
+**Tracked Lean source files:** 8250. **Total lines of Lean code:** 2,138,161.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and
@@ -318,8 +319,7 @@ documented with its evidence in
 
 ## Next steps
 
-- **Four loops.** Described [above](#the-next-phase-four-loops). First, prove the two open points of the
-  [55-diagram audit](docs/campaign/FOUR55-AUDIT.md) and fix the four-loop statement. Then finish group II, and carry one hard
+- **Four loops.** Described [above](#the-next-phase-four-loops). First, finish group II, and carry one hard
   family of group V to a proved number, to measure what the full calculation would cost.
 - **Later.** Five loops and a comparison with the measured value of $a_e$; see the
   [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases).

@@ -18,5 +18,5 @@
     {"id": "IV(d)", "what": "Light-by-light, with the external field on the electron's own line instead of on the closed loop", "diagrams": 18, "value": "−0.9907", "difficulty": "Hard", "study": 0, "here": 0, "state": "Not started"},
     {"id": "V", "what": "No electron loops at all: four photons on one electron line", "diagrams": 518, "value": "−2.1755", "difficulty": "Hardest", "study": 0, "here": 0, "state": "Limits of 63 diagrams proved in the study; numbers still missing"}
   ],
-  "evidence": ["QED/FourLoop/Results/FiftyFiveResidual.lean", "docs/campaign/FOUR55-AUDIT.md"]
+  "evidence": ["QED/FourLoop/Results/GroupCoefficients.lean", "QED/FourLoop/Results/FiftyFiveResidual.lean", "docs/campaign/FOUR55-AUDIT.md"]
 }
