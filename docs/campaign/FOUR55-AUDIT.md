@@ -89,9 +89,14 @@ admit one wrong graph at order e⁶; at the three-loop orders the two wordings s
 - **Generated files.** 278 of the modules are generated. [regenerate.py](../../scripts/numerics/four_loop/regenerate.py) reproduces all of them byte for byte.
 
 **With the later files.** At the merge of D-76, `QED/FourLoop/` had 1,646 modules. The full project build (11,737 jobs) has no errors or warnings, the axiom walk covers 169,524 constants
-(143,257 theorems) with the same result, and the guards pass. The external checker has not been run on the later files.
+(143,257 theorems) with the same result, and the guards pass.
 
 **After the freeze (D-77).** The definitions and limit theorems moved to `QED/Frozen/FourLoop/` with unchanged Lean code: Lean prints them identically in full detail, apart from the
 names of generated auxiliary proofs. An independent agent reader audited the freeze: pass, with notes on wording, which are repaired. The full build (11,774 jobs) and the guard (317 anchors) pass, and the guard rejects a manifest with a changed hash.
+
+**External checker on the frozen theorems.** On 2026-12-26 nanoda also accepted the eight frozen theorems, as they are at `95ddea1a`, with all their dependencies: 258,798 declarations
+(213,632 theorems), no error, only `propext`, `Classical.choice` and `Quot.sound`. The same run covers the uniqueness of the four coefficients (`coefficient_Ia_iff` and the three analogous theorems),
+`coefficient_intervals`, the counts of diagrams (`card_Ib`, `card_IIa`, `card_IIc`, `card_levelTwoInsertion`), `amplitude_shapes`, the existence and uniqueness of the on-shell
+shares and their equality with the explicit formulas, and `isOrderNineCoefficient_iff_target`. That last theorem only identifies two forms of the goal; the goal is not proved.
 
 Not checked: the proofs were not read line by line.

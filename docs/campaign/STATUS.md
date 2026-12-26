@@ -223,6 +223,7 @@ November 2026). The two- and three-loop stages are recorded in [DECISIONS.md](DE
 | --- | --- | --- |
 | **Current state (with the four-loop groups I(a), I(b), II(a), II(c); 2026-12-26)** | the same checks as in the next row | build without errors or warnings (11774 jobs); guard OK (317 anchors, none draft); ABI 317/317; module check PASS; only `propext`, `Classical.choice`, `Quot.sound` |
 | **Three loops with muon and tau (`7bdc1711`, 2026-12-25)** | full build; frozen-anchor guard; ABI hashes; module check; axiom reports | build without errors and without `sorry` warnings (10088 jobs); guard OK; ABI 289/289; module check PASS; only `propext`, `Classical.choice`, `Quot.sound` |
+| **Independent checker, four loops** | nanoda on the closure of the frozen group theorems at `95ddea1a` and their companions | all accepted: 258,798 declarations, 213,632 of them theorems ([FOUR55-AUDIT.md](FOUR55-AUDIT.md)) |
 | **Independent checker, three loops** | nanoda 0.4.19 on the closure of the headlines | all theorems accepted: 157,309 for the electron ([HE6-AUDIT.md](HE6-AUDIT.md)), 162,572 with muon and tau ([MASS3-TOTAL-AUDIT.md](MASS3-TOTAL-AUDIT.md)) |
 | **Replay by Lean's kernel, three loops (electron)** | `leanchecker` | none of the 5865 modules rejected; three of them passed only with imports loaded at the exported level ([HE6-AUDIT.md](HE6-AUDIT.md)) |
 | *Below: one-loop stage, November 2026* | | |
