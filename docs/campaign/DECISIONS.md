@@ -3549,3 +3549,25 @@ only when its theorems are proved and the user approves the merge.
    wrong graph at order e⁶.
 5. **Scope.** As in D-75: the full four-loop coefficient is open. The share of group III in the level-2 counterterms is still inside group V, so III and V cannot yet be compared
    with their published values one by one.
+
+## D-77. Rulings of 2026-12-26: four-loop statement packet approved and frozen
+
+1. **Approval.** On 2026-12-26 the user of the `he6` session approved the freeze: "I approve the freeze of the four-loop statements as well". The proposal named the
+   definitions of the group shapes, the counterterm shares and the four coefficients; the four group theorems with their numerical bounds; and the statement of the full
+   four-loop goal, as a definition only.
+2. **Frozen definitions** (`QED/Frozen/FourLoop/`, 20 anchors).
+   - Shapes: `vertexOrder`, `OnOpenLine`, `SameElement`, `IsVPElement`, `IsSetIIa`, `IsSetIIc`, `IsSetIb`, `IsLevelTwoInsertion`.
+   - Shares: `Shares.IsTwoLoopVPSelfEnergy`, `Shares.IsVPChainSelfEnergy`, `Shares.IsTwoLoopVPShareOnShell`, `Shares.IsVPChainTwoShareOnShell`.
+   - Statement forms, which the group theorems need: `electronFlavors`, `IsOrderNineLimit`, `IsOrderNineShareLimit`.
+   - Coefficients: `a1EightSetIa`, `a1EightSetIb`, `a1EightSetIIa`, `a1EightSetIIc`.
+   - Goal: `IsOrderNineCoefficient`, the statement (H₆) one order up. It is not proved that such a number exists. `isOrderNineCoefficient_iff_target` proves that it is
+     the target of the proofs, `QED.OrderNine.Target`.
+3. **Frozen theorems** (8 anchors, sealed at once, because the proofs exist): `isOrderNineLimit_Ia`, `isOrderNineLimit_Ib`, `isOrderNineShareLimit_IIa`,
+   `isOrderNineShareLimit_IIc`, and the bounds `a1EightSetIa_bounds`, `a1EightSetIb_bounds`, `a1EightSetIIa_bounds`, `a1EightSetIIc_bounds`.
+4. **No change of content.** The definitions and the four limit theorems were moved from the version merged with D-76. Their Lean code is unchanged: Lean prints them
+   identically in full detail, apart from the names of generated auxiliary proofs. Two unclear sentences in descriptions were reworded after the audit
+   (`isOrderNineLimit_Ia`, `IsTwoLoopVPShareOnShell`). The four bounds are the parts of `coefficient_intervals`, one theorem each. The goal is new as a file; its text
+   follows (H₆).
+5. **Tree clause.** The user was told of the one deliberate difference from the three-loop share definition (`N = 1` in place of "no `gauge` vertex", D-76.4) before the approval.
+6. **Audit.** An independent agent reader compared the frozen texts with the merged ones and the goal with (H₆), and checked the manifest: pass, with notes on wording, which are
+   repaired. The reader was an AI agent; this is not a refereed review by people.

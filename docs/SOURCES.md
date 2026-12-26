@@ -156,6 +156,17 @@ exact fourth-order results.
 The earlier analytic results that the 1996 paper builds on (light-by-light, the other sets and
 their master integrals) will be pinned here as they are acquired.
 
+## Four-loop sources
+
+Retrieved 2026-12-26 from arXiv, under its non-exclusive distribution license; not redistributed here.
+
+| Id | Citation | Role | Size / SHA-256 |
+| --- | --- | --- | --- |
+| `ahkn-2012-tenth` | T. Aoyama, M. Hayakawa, T. Kinoshita, M. Nio, 'Tenth-order QED contribution to the electron g-2 and an improved value of the fine structure constant', Phys. Rev. Lett. 109 (2012) 111807, arXiv:1205.5368v2 | primary, four loops (Table I: the 13 groups of the 891 diagrams, with their numbers of diagrams and values) | 202784 / `c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07` |
+| `kinoshita-nio-2006` | T. Kinoshita, M. Nio, 'Improved α⁴ term of the electron anomalous magnetic moment', Phys. Rev. D 73 (2006) 013003, arXiv:hep-ph/0507249v2 | primary, four loops (definition of the groups; eqs. (33), (35): the counterterm parts of II(a) and II(c)) | 601284 / `f74f9a9f55ea6069925f908b49ffbc620c3855a5e94f0933228293402a91e7ac` |
+
+The kernel in the coefficient of II(a) is that of `balzani-laporta-passera-2022`.
+
 ## Physical input: the fine-structure constant
 
 Used by the Phase 3 contribution bound (D-34). This is a numerical input, not

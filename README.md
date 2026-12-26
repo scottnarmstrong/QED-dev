@@ -171,7 +171,7 @@ no proof uses them. The difficulty column is our own judgment.
 **What is proved so far.** With their counterterms, the groups I(a), I(b), II(a) and II(c) have a well-defined
 contribution when the regulators are removed, and it lies between $-0.477732267266949$ and $-0.477732267266946$
 ([theorems](QED/FourLoop/Results/GroupCoefficients.lean), [audit](docs/campaign/FOUR55-AUDIT.md)). Each of the four groups has
-its own theorem and its own coefficient. The groups are defined by the shape of their diagrams, and the counterterm parts that
+its own theorem and its own coefficient, and these [statements are frozen](QED/Frozen/FourLoop). The groups are defined by the shape of their diagrams, and the counterterm parts that
 belong to II(a) and II(c) are defined by the on-shell conditions, as at three loops. The coefficients of I(a), I(b) and II(c) are
 exact formulas; that of II(a) is a one-dimensional integral. Together, 55 of the 891 diagrams are done.
 
@@ -219,7 +219,7 @@ become precise; changes to their scope must be recorded.
 | [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 55/891 | `█░░░░░░░░░` 6% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 8250. **Total lines of Lean code:** 2,138,161.
+**Tracked Lean source files:** 8287. **Total lines of Lean code:** 2,139,129.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and
@@ -273,8 +273,9 @@ result are approved and frozen; for two loops, the model is approved and frozen,
 target constant, the one-loop Ward identity and the headline statement are approved and
 frozen (decisions D-39 to D-41, approved in D-43); for three loops, the graded counterterm model and
 the statements of all five groups, of the total, and of the muon and tau terms are approved and
-frozen (D-53, D-57, D-59, D-63, D-64, D-72). All frozen theorems are proved. No four-loop statement
-has been fixed yet.
+frozen (D-53, D-57, D-59, D-63, D-64, D-72); for four loops, the statements of the groups I(a), I(b),
+II(a) and II(c), and the definition of the complete goal (D-77). All frozen theorems are proved. The
+complete four-loop goal is a definition, not a theorem.
 
 **Scope of the two- and three-loop headlines.** These theorems are statements about the
 one-particle-irreducible electron–photon vertex at orders $e^5$ and $e^7$, with the counterterms of

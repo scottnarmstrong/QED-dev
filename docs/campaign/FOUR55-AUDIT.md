@@ -22,8 +22,8 @@ The theorems are in [FiftyFiveBase.lean](../../QED/FourLoop/Results/FiftyFiveBas
 - **Count** (`size`, `four_loop_census`). The four groups have 1 + 6 + 36 + 12 = 55 diagrams. The model has 1,323 diagrams of this order, of
   which 891 have no closed electron loop with an odd number of photons.
 
-**Not claimed.** The theorems do not say that the complete four-loop coefficient exists, or that the other 836 diagrams have a value. No four-loop
-statement is frozen yet.
+**Not claimed.** The theorems do not say that the complete four-loop coefficient exists, or that the other 836 diagrams have a value. The complete
+four-loop goal is frozen as a definition only (D-77).
 
 | Group | Diagrams | Proved value, to the digits shown | Published (arXiv:1205.5368, Table I) |
 | --- | ---: | ---: | ---: |
@@ -54,15 +54,15 @@ None of the notes makes a theorem false or empty.
 
 Added later on 2026-12-26 (D-76): 58 new files in `QED/FourLoop/`, no change to the files audited above.
 
-- **Group labels** ([Shapes.lean](../../QED/FourLoop/Groups/Shapes.lean), [Labels.lean](../../QED/FourLoop/Groups/Labels.lean)). `IsSetIIa`, `IsSetIIc` and
+- **Group labels** ([IsSetIIa.lean](../../QED/Frozen/FourLoop/IsSetIIa.lean), [Labels.lean](../../QED/FourLoop/Groups/Labels.lean)). `IsSetIIa`, `IsSetIIc` and
   `IsSetIb` define the groups by the shape of the graph alone. A one-particle-irreducible graph of order e⁹ has the label II(a), II(c) or I(b) exactly
   when it has that shape. The groups have 36, 12 and 6 diagrams up to the numbering of the vertices (`card_IIa`, `card_IIc`, `card_Ib`).
-- **Counterterm shares** ([Definitions.lean](../../QED/FourLoop/Shares/Definitions.lean), [Existence.lean](../../QED/FourLoop/Shares/Existence.lean),
+- **Counterterm shares** ([IsTwoLoopVPShareOnShell.lean](../../QED/Frozen/FourLoop/IsTwoLoopVPShareOnShell.lean), [Existence.lean](../../QED/FourLoop/Shares/Existence.lean),
   [PortionA.lean](../../QED/FourLoop/Shares/PortionA.lean), [PortionC.lean](../../QED/FourLoop/Shares/PortionC.lean)). The shares of II(a) and II(c) are defined by the on-shell
   conditions of order e⁶ and e⁷, as `IsVPShareOnShell` does one order lower. Each share exists, is unique, and equals the formula used in the proofs.
-- **One theorem per group** ([Limits.lean](../../QED/FourLoop/Groups/Limits.lean), [GroupCoefficients.lean](../../QED/FourLoop/Results/GroupCoefficients.lean)).
+- **One theorem per group** ([frozen statements](../../QED/Frozen/FourLoop), [GroupCoefficients.lean](../../QED/FourLoop/Results/GroupCoefficients.lean)).
   `isOrderNineLimit_Ia`, `isOrderNineLimit_Ib`, `isOrderNineShareLimit_IIa` and `isOrderNineShareLimit_IIc` have the form of the approved three-loop theorem for set (c).
-  The coefficients are defined in [Coefficients.lean](../../QED/FourLoop/Groups/Coefficients.lean). Each is the only number for which its theorem holds, and
+  Each coefficient is the only number for which its theorem holds, and
   `coefficient_intervals` bounds all four and their sum.
 
 Three independent agent readers, with no part in the proofs, audited the shapes, the shares and the final statements. All three verdicts are pass, with notes. The false
@@ -88,7 +88,10 @@ admit one wrong graph at order e⁶; at the three-loop orders the two wordings s
 - **Guards.** The frozen-anchor guard and the module check pass.
 - **Generated files.** 278 of the modules are generated. [regenerate.py](../../scripts/numerics/four_loop/regenerate.py) reproduces all of them byte for byte.
 
-**With the later files.** `QED/FourLoop/` has 1,646 modules. The full project build (11,737 jobs) has no errors or warnings, the axiom walk covers 169,524 constants
+**With the later files.** At the merge of D-76, `QED/FourLoop/` had 1,646 modules. The full project build (11,737 jobs) has no errors or warnings, the axiom walk covers 169,524 constants
 (143,257 theorems) with the same result, and the guards pass. The external checker has not been run on the later files.
+
+**After the freeze (D-77).** The definitions and limit theorems moved to `QED/Frozen/FourLoop/` with unchanged Lean code: Lean prints them identically in full detail, apart from the
+names of generated auxiliary proofs. An independent agent reader audited the freeze: pass, with notes on wording, which are repaired. The full build (11,774 jobs) and the guard (317 anchors) pass, and the guard rejects a manifest with a changed hash.
 
 Not checked: the proofs were not read line by line.

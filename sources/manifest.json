@@ -222,6 +222,28 @@
       "sha256": "285594c721d849dc525523a41f07de1c1aefff0f0887744eec465ca8aeb70651",
       "license": "arXiv non-exclusive distribution license; kept in the ignored cache, not committed.",
       "stability": "arXiv version v1; fixed."
+    },
+    {
+      "id": "ahkn-2012-tenth",
+      "role": "primary, four loops (Table I: the 13 gauge-invariant groups of the 891 eighth-order diagrams, their numbers of diagrams and values)",
+      "citation": "T. Aoyama, M. Hayakawa, T. Kinoshita, M. Nio, 'Tenth-order QED contribution to the electron g-2 and an improved value of the fine structure constant', Phys. Rev. Lett. 109 (2012) 111807, arXiv:1205.5368v2",
+      "url": "https://arxiv.org/pdf/1205.5368v2",
+      "retrieved_utc": "2026-12-26T11:57:11Z",
+      "bytes": 202784,
+      "sha256": "c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+      "license": "arXiv non-exclusive distribution license; kept in the ignored cache, not committed.",
+      "stability": "arXiv version; the bytes can change when arXiv regenerates the PDF."
+    },
+    {
+      "id": "kinoshita-nio-2006",
+      "role": "primary, four loops (definition of the diagram groups; eqs. (33), (35): the counterterm parts of groups II(a) and II(c))",
+      "citation": "T. Kinoshita, M. Nio, 'Improved alpha^4 term of the electron anomalous magnetic moment', Phys. Rev. D 73 (2006) 013003, arXiv:hep-ph/0507249v2",
+      "url": "https://arxiv.org/pdf/hep-ph/0507249v2",
+      "retrieved_utc": "2026-12-26T11:57:11Z",
+      "bytes": 601284,
+      "sha256": "f74f9a9f55ea6069925f908b49ffbc620c3855a5e94f0933228293402a91e7ac",
+      "license": "arXiv non-exclusive distribution license; kept in the ignored cache, not committed.",
+      "stability": "arXiv version; the bytes can change when arXiv regenerates the PDF."
     }
   ]
 }

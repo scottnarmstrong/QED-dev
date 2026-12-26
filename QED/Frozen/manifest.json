@@ -43989,6 +43989,3935 @@
         "frozen_paths": [],
         "audit_paths": []
       }
+    },
+    {
+      "id": "fourloop.vertex_order_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
+        "range": "order in e of a vertex with its counterterm level; the summand of the graded order; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.vertex_order",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/VertexOrder.lean",
+      "export": "QED.FourLoop.vertexOrder",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.vertex_order",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "3fc779abf4d2a4b447bcdb6e3caf899d76c1e989417a3e049a2512b1b0172f12",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "4fad0fce5ca459587d02b230720040a3d11afaa4b3864e0c508f655611d1b912"
+    },
+    {
+      "id": "fourloop.on_open_line_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "kinoshita-nio-2006 sha256:f74f9a9f55ea6069925f908b49ffbc620c3855a5e94f0933228293402a91e7ac",
+        "range": "a vertex on the open electron line; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.on_open_line",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/OnOpenLine.lean",
+      "export": "QED.FourLoop.OnOpenLine",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.on_open_line",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "9a5b76c86aff2d59774a2389f3570a634b738c393e754bdd22f191887e1edc9d",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "2013f6b9a17592a0aa7437836c451c894804574152bec4bf219929e2645980c8"
+    },
+    {
+      "id": "fourloop.same_element_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "kinoshita-nio-2006 sha256:f74f9a9f55ea6069925f908b49ffbc620c3855a5e94f0933228293402a91e7ac",
+        "range": "two vertices on the same closed electron loop, or the same vertex; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.same_element",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/SameElement.lean",
+      "export": "QED.FourLoop.SameElement",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.same_element",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "2bfe1ebcb19657f972c909f0652e15704bd59a40e875556ea69686d16b93ae1f",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "7b73c9d70b8a7936ccce6c53f83a5227ad970555b60491c785151dba28344f6d"
+    },
+    {
+      "id": "fourloop.is_vp_element_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "kinoshita-nio-2006 sha256:f74f9a9f55ea6069925f908b49ffbc620c3855a5e94f0933228293402a91e7ac",
+        "range": "a vacuum-polarization element of order 2k with one electron loop, or its photon counterterm; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_vp_element",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsVPElement.lean",
+      "export": "QED.FourLoop.IsVPElement",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_vp_element",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "0713d48bbf7861ed5cfe1288cf4fca0fead08ddee36f887bd83b6c4b2e46550e",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/OnOpenLine.lean",
+          "sha256": "2013f6b9a17592a0aa7437836c451c894804574152bec4bf219929e2645980c8"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/SameElement.lean",
+          "sha256": "7b73c9d70b8a7936ccce6c53f83a5227ad970555b60491c785151dba28344f6d"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/VertexOrder.lean",
+          "sha256": "4fad0fce5ca459587d02b230720040a3d11afaa4b3864e0c508f655611d1b912"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "febda5b341216f5fb9b81f8febeca44640d312ca4601acc5625aaa857822e265"
+    },
+    {
+      "id": "fourloop.is_set_iia_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group II(a), with counterterm graphs; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_set_iia",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsSetIIa.lean",
+      "export": "QED.FourLoop.IsSetIIa",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_set_iia",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "349355e3b57d2b49b7df69a009de5ee9f8d2b1baf827a9de6a99877228696607",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/OnOpenLine.lean",
+          "sha256": "2013f6b9a17592a0aa7437836c451c894804574152bec4bf219929e2645980c8"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/SameElement.lean",
+          "sha256": "7b73c9d70b8a7936ccce6c53f83a5227ad970555b60491c785151dba28344f6d"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/VertexOrder.lean",
+          "sha256": "4fad0fce5ca459587d02b230720040a3d11afaa4b3864e0c508f655611d1b912"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsVPElement.lean",
+          "sha256": "febda5b341216f5fb9b81f8febeca44640d312ca4601acc5625aaa857822e265"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "5d54d5530c9587bb865e645cd1bc527fd4ae4dc9229d7a3445bb5b9d7acfc4d2"
+    },
+    {
+      "id": "fourloop.is_set_iic_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group II(c), with counterterm graphs; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_set_iic",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsSetIIc.lean",
+      "export": "QED.FourLoop.IsSetIIc",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_set_iic",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "501d5709863a8761c846ed8e292822d186274b08d9acc2e1176d06f913f6adb6",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/OnOpenLine.lean",
+          "sha256": "2013f6b9a17592a0aa7437836c451c894804574152bec4bf219929e2645980c8"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/SameElement.lean",
+          "sha256": "7b73c9d70b8a7936ccce6c53f83a5227ad970555b60491c785151dba28344f6d"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/VertexOrder.lean",
+          "sha256": "4fad0fce5ca459587d02b230720040a3d11afaa4b3864e0c508f655611d1b912"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsVPElement.lean",
+          "sha256": "febda5b341216f5fb9b81f8febeca44640d312ca4601acc5625aaa857822e265"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "1b29dc8a45bf574f0d348e8b6d19c45d5f2115f4504449df502d8f148850126b"
+    },
+    {
+      "id": "fourloop.is_set_ib_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group I(b), with counterterm graphs; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_set_ib",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsSetIb.lean",
+      "export": "QED.FourLoop.IsSetIb",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_set_ib",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "21b6e73e287da3f9731863003f52c430cc95dd53af047b199567eccdfc74d9b8",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/OnOpenLine.lean",
+          "sha256": "2013f6b9a17592a0aa7437836c451c894804574152bec4bf219929e2645980c8"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/SameElement.lean",
+          "sha256": "7b73c9d70b8a7936ccce6c53f83a5227ad970555b60491c785151dba28344f6d"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/VertexOrder.lean",
+          "sha256": "4fad0fce5ca459587d02b230720040a3d11afaa4b3864e0c508f655611d1b912"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsVPElement.lean",
+          "sha256": "febda5b341216f5fb9b81f8febeca44640d312ca4601acc5625aaa857822e265"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "377adeda8135d0a6814cee05e0316c30d149754ece6b733f150363b36fc37005"
+    },
+    {
+      "id": "fourloop.is_level_two_insertion_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "kinoshita-nio-2006 sha256:f74f9a9f55ea6069925f908b49ffbc620c3855a5e94f0933228293402a91e7ac",
+        "range": "the counterterm graphs of the last terms of eqs. (33), (35): one-loop vertex with one level-2 electron counterterm; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_level_two_insertion",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsLevelTwoInsertion.lean",
+      "export": "QED.FourLoop.IsLevelTwoInsertion",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_level_two_insertion",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "ad18993f71a2ac922d32ad630c5e2ce78dca32e5572504a44d1df6b604812481",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/IsOpenLineOnly.lean",
+          "sha256": "2ee89a04f764773afbf5849cac63ba8dc2d6d644ef666820cfee3c2325898b3f"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "1a4be10231e7f5455443e7ee7aab1168c5f30ce574883150b1e764b80fb97e81"
+    },
+    {
+      "id": "fourloop.is_two_loop_vp_self_energy_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "kinoshita-nio-2006 sha256:f74f9a9f55ea6069925f908b49ffbc620c3855a5e94f0933228293402a91e7ac",
+        "range": "the self-energy with a fourth-order vacuum polarization, whose constants enter eq. (33); D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_two_loop_vp_self_energy",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsTwoLoopVPSelfEnergy.lean",
+      "export": "QED.FourLoop.Shares.IsTwoLoopVPSelfEnergy",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_two_loop_vp_self_energy",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "0693fe9c32692b898012d9265bc4474b88f2d863bb7e4b72bd7370f0783b3c34",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "5c80535b502626c5a916a99acb3bfa82c7fedd88bbf73f73cd84f5a2dfca9a79"
+    },
+    {
+      "id": "fourloop.is_vp_chain_self_energy_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "kinoshita-nio-2006 sha256:f74f9a9f55ea6069925f908b49ffbc620c3855a5e94f0933228293402a91e7ac",
+        "range": "the self-energy with a chain of second-order vacuum polarizations, whose constants for n = 2 enter eq. (35); D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_vp_chain_self_energy",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsVPChainSelfEnergy.lean",
+      "export": "QED.FourLoop.Shares.IsVPChainSelfEnergy",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_vp_chain_self_energy",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "89f52948fb99780df672451bb2db694160ff20084ae3778e8a040e299d968b7e",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "29bf833d71999bb83bc3bfb876a22e612ff27439557594d8c338bfb9e14cfb3e"
+    },
+    {
+      "id": "fourloop.is_two_loop_vp_share_on_shell_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "kinoshita-nio-2006 sha256:f74f9a9f55ea6069925f908b49ffbc620c3855a5e94f0933228293402a91e7ac",
+        "range": "on-shell conditions for the counterterm part of II(a), eq. (33); (Sc2) one order up; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_two_loop_vp_share_on_shell",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsTwoLoopVPShareOnShell.lean",
+      "export": "QED.FourLoop.Shares.IsTwoLoopVPShareOnShell",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_two_loop_vp_share_on_shell",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "31be6028b54cd095c578a1750c24763d1d6e972fe446bd53f4a358fa47b92e31",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/WickModel/Params.lean",
+          "sha256": "7ccc466513e0c9b77e165c331cd80119b2cfd3aa58389634b7553dff9db71a7d"
+        },
+        {
+          "path": "QED/Frozen/Lepton/Flavors.lean",
+          "sha256": "f63ee0b1ac08a9efa8d4190c6b43ded2716376112b7f9da2df26d410768763b8"
+        },
+        {
+          "path": "QED/Frozen/Graded/Counterterms.lean",
+          "sha256": "e2a041541f8fda9dd4b8a292bed6cac63cf469e489c4b86250d7c400c4a7033a"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Metric.lean",
+          "sha256": "200d7b9d255ce2dc5e936ecdeebcec40bcac0cbb42c78cb2e0d782c8b22c6a64"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Dot.lean",
+          "sha256": "9342fb96c1584ed7461544f18f20680f98e081829e040c38ef37dc18e68d46a3"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindFintype.lean",
+          "sha256": "6305aab0522d513a0b3f6abf1e11ab160e9673baabdb19389dbc9cf25ad5dbab"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/Graded/GradedOrder.lean",
+          "sha256": "f08615a2d58f5acc05a66801c58a0f8427473222fdb21187cae6fe6b3e7be3c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionSign.lean",
+          "sha256": "aac966cd1dc7dd5f56c3cad02aad576bd64fe0033ca6c64c2a922ed8e3d29efb"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/JointEnergyFirstIntegral.lean",
+          "sha256": "396a299022fb8c9f9ae33a3b9ab122291ca4a03a31c96e8efe9be8bf8d3e1c89"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLine.lean",
+          "sha256": "8671cfd639c69c7b4b57a84f11ffa388059cbac0706c2e7f5efc8a6c66090623"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonKey.lean",
+          "sha256": "3f04d9f48b4458414b0a78d7e173b879574241649fe099991ccc5e7b49a367f4"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLine.lean",
+          "sha256": "720e2d5f646c0d3e98cad64bd3cae326b19863b215ebcb8bd52ac78cb969987e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Line.lean",
+          "sha256": "ab97843c944e8d3d397452839a28f0a1b7e0f47162b990743acad02fd88e3a53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineEnds.lean",
+          "sha256": "23a4f47822cccf184c51590a932359f88a9e57317514927b952cf400be08038a"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLineTail.lean",
+          "sha256": "a9b0bf9620029f5a7c5c979c9ad9b17cd3cab63ed36bc47ce7730807e65ae234"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLineHead.lean",
+          "sha256": "2e56aa11888e33d51020a4a313800d3d059a14952233c67c07ea666d67a1fe24"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Joined.lean",
+          "sha256": "ba9fdb5f3027e2c01c9ee7dfcdfb5035dbe1fbd9b883ba15eaf895ab7cf6e62b"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineLabel.lean",
+          "sha256": "7cd715e9250c213d2c7372619eaf59599381b12aafc9a4995677c9a87d139721"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/IsChord.lean",
+          "sha256": "c5e446872bfbc87175456e7f0e819c35de00489d41821bae1d3de4b8ae9568d4"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LoopCount.lean",
+          "sha256": "f6bd4aa6ebe9b95d22fc7aae9331e5deee40ad3e8b50547d12ee2d7dbbde5b12"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionValue.lean",
+          "sha256": "4d95127c2623573830adc260713276ed182fcd12dbea48397e569065075fbb6b"
+        },
+        {
+          "path": "QED/Frozen/Graded/Flavoring.lean",
+          "sha256": "c567618ec40f575099081e6718abf78f4c8f8800949b08efc2a3422d875dd052"
+        },
+        {
+          "path": "QED/Frozen/Graded/FermionFlavor.lean",
+          "sha256": "9e4f1f4481c384807e84ea618b3bd5effdce6cd02fc746ee1d7e2825b3fa50d5"
+        },
+        {
+          "path": "QED/Frozen/Graded/Preserves.lean",
+          "sha256": "f0bdc4688f7a9bab8188f1744ea0cd46971b71b57e9a61de541051f80e41e5c8"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ClosedLoop.lean",
+          "sha256": "fae7c6695f07de7d1ac53871ac52cce49b1118ed0892894521d512801b21a12f"
+        },
+        {
+          "path": "QED/Frozen/Graded/LoopWeight.lean",
+          "sha256": "7bbddd925532c20115c9f2de880192ac2bb9a2cfe7002a4c82d44c0a22f7192a"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexFactor.lean",
+          "sha256": "11cc4a1bd4b4557194e60eba9b8ed1ce22f53c06c9897e388a9e27f9fbce498e"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Gamma.lean",
+          "sha256": "b3f35f90f3108b6d7f065194ee3388b2fce773f00f1e07ce05f5ef1c658fc9f8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Lower.lean",
+          "sha256": "fbef13d182bd38c9bd39cdc4e13738800fb25feb443a6726963d1c42c21a8e0c"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Slash.lean",
+          "sha256": "4f3b64e27e7ff4d3b0ea9b69916c136099d045cc615dc402fd9fc98f53016676"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PsiMomentum.lean",
+          "sha256": "50d02f02cf344783ada58f444ff592c0214e9741a850bcbdb281f5bb15ac9c14"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PhotonMomentum.lean",
+          "sha256": "d84f0c309287c466649dc110d8a4aefd29fec5d2324d894f32a3479cb8c3562c"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/ElectronPropagator.lean",
+          "sha256": "3795db2b6a768cad363c54e526e879e4579f3f369bdc1bc620d703d34475ee58"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/PhotonPropagator.lean",
+          "sha256": "30ef99bc24e236e4a59ad6dc39fa97a7d71adf997ebb7fee6c7ba4a981c154fb"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionAmplitude.lean",
+          "sha256": "8191e479acdb67b34acafb531d290f43fcb5176e123c21c385b5b6dfeee0d73c"
+        },
+        {
+          "path": "QED/Frozen/Graded/RegulatedAmplitude.lean",
+          "sha256": "3fffdced861ac23ba08e43c42269e4b5fb182e11bd45ba7f3a1351cfe589f758"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/ChordMomentum.lean",
+          "sha256": "7d4d372d59b8120a9fa213370d8564fe846733d1c599846f74376f143528a87e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalMomentum.lean",
+          "sha256": "444be78b3c79fdc832fb8e7dbbbcd038abeccb1b3f236a84589164b7b9dba99b"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LineMomentum.lean",
+          "sha256": "ea93293ab66f8a3baa07709143d5d804ec839e1a03777dbba2b4d0d863907645"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelectedPart.lean",
+          "sha256": "1852edd719cc1d81597c26af7cf9f87d931a84dbe19e9de345ae1af58093fc31"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelfEnergySelPart.lean",
+          "sha256": "6bb4f9633236f741509f47e8911aa0197be0a564c1a39944ea664a61e1186159"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsOnShellSelAt.lean",
+          "sha256": "3f2887273257f232a7f6ca57bc0e018b7a2a6aceca8eb4f3eb3e5a8380cfdd45"
+        },
+        {
+          "path": "QED/Frozen/Graded/CountertermsWithLevel.lean",
+          "sha256": "d75a1306160c7d4b870b9c0f1b254651c62a96a7968bd716fbae1567418d86c8"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalsAttached.lean",
+          "sha256": "5ed9a270cba470ee016b75483d817e7a489de233f21d3319e1078a93d8548a4f"
+        },
+        {
+          "path": "QED/Frozen/WickModel/VerticesConnected.lean",
+          "sha256": "13511ae7fe92466c0a92d6f3cad77e46e337dd4bdedcb71575ecc34a56032c9d"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsBridge.lean",
+          "sha256": "e3e345d60564722dd3508445e0b5e944fa3185f85ca2fdd4e4eeac94fd735f6c"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsOnePI.lean",
+          "sha256": "8d22227e74b6b1de6e3e7b8161029c6535b7fcd18a9f902fcca1447be8ab4002"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsTwoLoopVPSelfEnergy.lean",
+          "sha256": "5c80535b502626c5a916a99acb3bfa82c7fedd88bbf73f73cd84f5a2dfca9a79"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsChargeNormalizedSelAt.lean",
+          "sha256": "707b1c43593581b824f7ac2c3629d0b9aa95ff97ab60aec4e532069c6a32c599"
+        },
+        {
+          "path": "QED/Frozen/Graded/FamilyVertex.lean",
+          "sha256": "100056b3a4bc3adeb83eb7b62c74494d4bf09514de340062efc69674ff4a8c5b"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/IsSetA.lean",
+          "sha256": "4decfdc7f81403c9711987ac9df40c40315247c235eedbc1b715e3c29adab24f"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "6babe0908c0846bfa77672495cb82983e42ec7dd47243758055db67a161e1010"
+    },
+    {
+      "id": "fourloop.is_vp_chain_two_share_on_shell_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "kinoshita-nio-2006 sha256:f74f9a9f55ea6069925f908b49ffbc620c3855a5e94f0933228293402a91e7ac",
+        "range": "on-shell conditions for the counterterm part of II(c), eq. (35); (Sc2) one order up; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_vp_chain_two_share_on_shell",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsVPChainTwoShareOnShell.lean",
+      "export": "QED.FourLoop.Shares.IsVPChainTwoShareOnShell",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_vp_chain_two_share_on_shell",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "e1ccf6337c62182e4bea57a605561f13670d7641a7f4a06b16bb84285572bd33",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/WickModel/Params.lean",
+          "sha256": "7ccc466513e0c9b77e165c331cd80119b2cfd3aa58389634b7553dff9db71a7d"
+        },
+        {
+          "path": "QED/Frozen/Lepton/Flavors.lean",
+          "sha256": "f63ee0b1ac08a9efa8d4190c6b43ded2716376112b7f9da2df26d410768763b8"
+        },
+        {
+          "path": "QED/Frozen/Graded/Counterterms.lean",
+          "sha256": "e2a041541f8fda9dd4b8a292bed6cac63cf469e489c4b86250d7c400c4a7033a"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Metric.lean",
+          "sha256": "200d7b9d255ce2dc5e936ecdeebcec40bcac0cbb42c78cb2e0d782c8b22c6a64"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Dot.lean",
+          "sha256": "9342fb96c1584ed7461544f18f20680f98e081829e040c38ef37dc18e68d46a3"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindFintype.lean",
+          "sha256": "6305aab0522d513a0b3f6abf1e11ab160e9673baabdb19389dbc9cf25ad5dbab"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/Graded/GradedOrder.lean",
+          "sha256": "f08615a2d58f5acc05a66801c58a0f8427473222fdb21187cae6fe6b3e7be3c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionSign.lean",
+          "sha256": "aac966cd1dc7dd5f56c3cad02aad576bd64fe0033ca6c64c2a922ed8e3d29efb"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/JointEnergyFirstIntegral.lean",
+          "sha256": "396a299022fb8c9f9ae33a3b9ab122291ca4a03a31c96e8efe9be8bf8d3e1c89"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLine.lean",
+          "sha256": "8671cfd639c69c7b4b57a84f11ffa388059cbac0706c2e7f5efc8a6c66090623"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonKey.lean",
+          "sha256": "3f04d9f48b4458414b0a78d7e173b879574241649fe099991ccc5e7b49a367f4"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLine.lean",
+          "sha256": "720e2d5f646c0d3e98cad64bd3cae326b19863b215ebcb8bd52ac78cb969987e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Line.lean",
+          "sha256": "ab97843c944e8d3d397452839a28f0a1b7e0f47162b990743acad02fd88e3a53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineEnds.lean",
+          "sha256": "23a4f47822cccf184c51590a932359f88a9e57317514927b952cf400be08038a"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLineTail.lean",
+          "sha256": "a9b0bf9620029f5a7c5c979c9ad9b17cd3cab63ed36bc47ce7730807e65ae234"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLineHead.lean",
+          "sha256": "2e56aa11888e33d51020a4a313800d3d059a14952233c67c07ea666d67a1fe24"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Joined.lean",
+          "sha256": "ba9fdb5f3027e2c01c9ee7dfcdfb5035dbe1fbd9b883ba15eaf895ab7cf6e62b"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineLabel.lean",
+          "sha256": "7cd715e9250c213d2c7372619eaf59599381b12aafc9a4995677c9a87d139721"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/IsChord.lean",
+          "sha256": "c5e446872bfbc87175456e7f0e819c35de00489d41821bae1d3de4b8ae9568d4"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LoopCount.lean",
+          "sha256": "f6bd4aa6ebe9b95d22fc7aae9331e5deee40ad3e8b50547d12ee2d7dbbde5b12"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionValue.lean",
+          "sha256": "4d95127c2623573830adc260713276ed182fcd12dbea48397e569065075fbb6b"
+        },
+        {
+          "path": "QED/Frozen/Graded/Flavoring.lean",
+          "sha256": "c567618ec40f575099081e6718abf78f4c8f8800949b08efc2a3422d875dd052"
+        },
+        {
+          "path": "QED/Frozen/Graded/FermionFlavor.lean",
+          "sha256": "9e4f1f4481c384807e84ea618b3bd5effdce6cd02fc746ee1d7e2825b3fa50d5"
+        },
+        {
+          "path": "QED/Frozen/Graded/Preserves.lean",
+          "sha256": "f0bdc4688f7a9bab8188f1744ea0cd46971b71b57e9a61de541051f80e41e5c8"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ClosedLoop.lean",
+          "sha256": "fae7c6695f07de7d1ac53871ac52cce49b1118ed0892894521d512801b21a12f"
+        },
+        {
+          "path": "QED/Frozen/Graded/LoopWeight.lean",
+          "sha256": "7bbddd925532c20115c9f2de880192ac2bb9a2cfe7002a4c82d44c0a22f7192a"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexFactor.lean",
+          "sha256": "11cc4a1bd4b4557194e60eba9b8ed1ce22f53c06c9897e388a9e27f9fbce498e"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Gamma.lean",
+          "sha256": "b3f35f90f3108b6d7f065194ee3388b2fce773f00f1e07ce05f5ef1c658fc9f8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Lower.lean",
+          "sha256": "fbef13d182bd38c9bd39cdc4e13738800fb25feb443a6726963d1c42c21a8e0c"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Slash.lean",
+          "sha256": "4f3b64e27e7ff4d3b0ea9b69916c136099d045cc615dc402fd9fc98f53016676"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PsiMomentum.lean",
+          "sha256": "50d02f02cf344783ada58f444ff592c0214e9741a850bcbdb281f5bb15ac9c14"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PhotonMomentum.lean",
+          "sha256": "d84f0c309287c466649dc110d8a4aefd29fec5d2324d894f32a3479cb8c3562c"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/ElectronPropagator.lean",
+          "sha256": "3795db2b6a768cad363c54e526e879e4579f3f369bdc1bc620d703d34475ee58"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/PhotonPropagator.lean",
+          "sha256": "30ef99bc24e236e4a59ad6dc39fa97a7d71adf997ebb7fee6c7ba4a981c154fb"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionAmplitude.lean",
+          "sha256": "8191e479acdb67b34acafb531d290f43fcb5176e123c21c385b5b6dfeee0d73c"
+        },
+        {
+          "path": "QED/Frozen/Graded/RegulatedAmplitude.lean",
+          "sha256": "3fffdced861ac23ba08e43c42269e4b5fb182e11bd45ba7f3a1351cfe589f758"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/ChordMomentum.lean",
+          "sha256": "7d4d372d59b8120a9fa213370d8564fe846733d1c599846f74376f143528a87e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalMomentum.lean",
+          "sha256": "444be78b3c79fdc832fb8e7dbbbcd038abeccb1b3f236a84589164b7b9dba99b"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LineMomentum.lean",
+          "sha256": "ea93293ab66f8a3baa07709143d5d804ec839e1a03777dbba2b4d0d863907645"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelectedPart.lean",
+          "sha256": "1852edd719cc1d81597c26af7cf9f87d931a84dbe19e9de345ae1af58093fc31"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelfEnergySelPart.lean",
+          "sha256": "6bb4f9633236f741509f47e8911aa0197be0a564c1a39944ea664a61e1186159"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsOnShellSelAt.lean",
+          "sha256": "3f2887273257f232a7f6ca57bc0e018b7a2a6aceca8eb4f3eb3e5a8380cfdd45"
+        },
+        {
+          "path": "QED/Frozen/Graded/CountertermsWithLevel.lean",
+          "sha256": "d75a1306160c7d4b870b9c0f1b254651c62a96a7968bd716fbae1567418d86c8"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalsAttached.lean",
+          "sha256": "5ed9a270cba470ee016b75483d817e7a489de233f21d3319e1078a93d8548a4f"
+        },
+        {
+          "path": "QED/Frozen/WickModel/VerticesConnected.lean",
+          "sha256": "13511ae7fe92466c0a92d6f3cad77e46e337dd4bdedcb71575ecc34a56032c9d"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsBridge.lean",
+          "sha256": "e3e345d60564722dd3508445e0b5e944fa3185f85ca2fdd4e4eeac94fd735f6c"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsOnePI.lean",
+          "sha256": "8d22227e74b6b1de6e3e7b8161029c6535b7fcd18a9f902fcca1447be8ab4002"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsVPChainSelfEnergy.lean",
+          "sha256": "29bf833d71999bb83bc3bfb876a22e612ff27439557594d8c338bfb9e14cfb3e"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsChargeNormalizedSelAt.lean",
+          "sha256": "707b1c43593581b824f7ac2c3629d0b9aa95ff97ab60aec4e532069c6a32c599"
+        },
+        {
+          "path": "QED/Frozen/Graded/FamilyVertex.lean",
+          "sha256": "100056b3a4bc3adeb83eb7b62c74494d4bf09514de340062efc69674ff4a8c5b"
+        },
+        {
+          "path": "QED/Frozen/VPChain/IsVPChain.lean",
+          "sha256": "e3458240335ba011ccd1649e6252aa7d74cd73ea0c4114bc0e92dd99eed94910"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "cee06b58b11ff551d115d73d7ca6c13d423ab8ccd2f05ed8bf4aa9593cfcc74a"
+    },
+    {
+      "id": "fourloop.electron_flavors_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
+        "range": "the electron and its two regulator fermions, as in (H6); D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.electron_flavors",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/ElectronFlavors.lean",
+      "export": "QED.FourLoop.electronFlavors",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.electron_flavors",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "0776b5be78b96fc046c22212bf8a8b379dab019250d847003c9a3a575fa7f282",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/WickModel/Params.lean",
+          "sha256": "7ccc466513e0c9b77e165c331cd80119b2cfd3aa58389634b7553dff9db71a7d"
+        },
+        {
+          "path": "QED/Frozen/Lepton/Flavors.lean",
+          "sha256": "f63ee0b1ac08a9efa8d4190c6b43ded2716376112b7f9da2df26d410768763b8"
+        },
+        {
+          "path": "QED/Frozen/Lepton/HeavyLepton.lean",
+          "sha256": "bb543ddfe5374b7028cb59af670399a4185d1f53cdea0af99f6c0390e54fad53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsMass.lean",
+          "sha256": "4fbb3fa28ac47219e73cdc1acb30e4f533ddbcf1fa7424ac4e76a40cb74c12c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsLoopCoeff.lean",
+          "sha256": "1f422a4c65084cdaa346066d9f8cea04271bad8cdbac16f064ba1abab63e8bf7"
+        },
+        {
+          "path": "QED/Frozen/Lepton/LeptonFlavors.lean",
+          "sha256": "049c426e584671cd5d973a5eff9030d15df52ae0045c8749cb83f783e9d15287"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "d6e6ff80d7182670193feb479216158db18f6318780a7494f85cef0de3855d01"
+    },
+    {
+      "id": "fourloop.is_order_nine_limit_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
+        "range": "(63.18), (63.22) at order alpha^4 for a selected family of diagrams, with the binders and the order of limits of (H6); D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_order_nine_limit",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsOrderNineLimit.lean",
+      "export": "QED.FourLoop.IsOrderNineLimit",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_order_nine_limit",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "47086f11b48ccf5f1edc294e2210a6d30e6a7459db8f8688e3a793493340bbc4",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Params.lean",
+          "sha256": "7ccc466513e0c9b77e165c331cd80119b2cfd3aa58389634b7553dff9db71a7d"
+        },
+        {
+          "path": "QED/Frozen/Graded/Counterterms.lean",
+          "sha256": "e2a041541f8fda9dd4b8a292bed6cac63cf469e489c4b86250d7c400c4a7033a"
+        },
+        {
+          "path": "QED/Frozen/Lepton/Flavors.lean",
+          "sha256": "f63ee0b1ac08a9efa8d4190c6b43ded2716376112b7f9da2df26d410768763b8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Metric.lean",
+          "sha256": "200d7b9d255ce2dc5e936ecdeebcec40bcac0cbb42c78cb2e0d782c8b22c6a64"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Dot.lean",
+          "sha256": "9342fb96c1584ed7461544f18f20680f98e081829e040c38ef37dc18e68d46a3"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindFintype.lean",
+          "sha256": "6305aab0522d513a0b3f6abf1e11ab160e9673baabdb19389dbc9cf25ad5dbab"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/Graded/GradedOrder.lean",
+          "sha256": "f08615a2d58f5acc05a66801c58a0f8427473222fdb21187cae6fe6b3e7be3c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionSign.lean",
+          "sha256": "aac966cd1dc7dd5f56c3cad02aad576bd64fe0033ca6c64c2a922ed8e3d29efb"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/JointEnergyFirstIntegral.lean",
+          "sha256": "396a299022fb8c9f9ae33a3b9ab122291ca4a03a31c96e8efe9be8bf8d3e1c89"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLine.lean",
+          "sha256": "8671cfd639c69c7b4b57a84f11ffa388059cbac0706c2e7f5efc8a6c66090623"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonKey.lean",
+          "sha256": "3f04d9f48b4458414b0a78d7e173b879574241649fe099991ccc5e7b49a367f4"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLine.lean",
+          "sha256": "720e2d5f646c0d3e98cad64bd3cae326b19863b215ebcb8bd52ac78cb969987e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Line.lean",
+          "sha256": "ab97843c944e8d3d397452839a28f0a1b7e0f47162b990743acad02fd88e3a53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineEnds.lean",
+          "sha256": "23a4f47822cccf184c51590a932359f88a9e57317514927b952cf400be08038a"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLineTail.lean",
+          "sha256": "a9b0bf9620029f5a7c5c979c9ad9b17cd3cab63ed36bc47ce7730807e65ae234"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLineHead.lean",
+          "sha256": "2e56aa11888e33d51020a4a313800d3d059a14952233c67c07ea666d67a1fe24"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Joined.lean",
+          "sha256": "ba9fdb5f3027e2c01c9ee7dfcdfb5035dbe1fbd9b883ba15eaf895ab7cf6e62b"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineLabel.lean",
+          "sha256": "7cd715e9250c213d2c7372619eaf59599381b12aafc9a4995677c9a87d139721"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/IsChord.lean",
+          "sha256": "c5e446872bfbc87175456e7f0e819c35de00489d41821bae1d3de4b8ae9568d4"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LoopCount.lean",
+          "sha256": "f6bd4aa6ebe9b95d22fc7aae9331e5deee40ad3e8b50547d12ee2d7dbbde5b12"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionValue.lean",
+          "sha256": "4d95127c2623573830adc260713276ed182fcd12dbea48397e569065075fbb6b"
+        },
+        {
+          "path": "QED/Frozen/Graded/Flavoring.lean",
+          "sha256": "c567618ec40f575099081e6718abf78f4c8f8800949b08efc2a3422d875dd052"
+        },
+        {
+          "path": "QED/Frozen/Graded/FermionFlavor.lean",
+          "sha256": "9e4f1f4481c384807e84ea618b3bd5effdce6cd02fc746ee1d7e2825b3fa50d5"
+        },
+        {
+          "path": "QED/Frozen/Graded/Preserves.lean",
+          "sha256": "f0bdc4688f7a9bab8188f1744ea0cd46971b71b57e9a61de541051f80e41e5c8"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ClosedLoop.lean",
+          "sha256": "fae7c6695f07de7d1ac53871ac52cce49b1118ed0892894521d512801b21a12f"
+        },
+        {
+          "path": "QED/Frozen/Graded/LoopWeight.lean",
+          "sha256": "7bbddd925532c20115c9f2de880192ac2bb9a2cfe7002a4c82d44c0a22f7192a"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexFactor.lean",
+          "sha256": "11cc4a1bd4b4557194e60eba9b8ed1ce22f53c06c9897e388a9e27f9fbce498e"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Gamma.lean",
+          "sha256": "b3f35f90f3108b6d7f065194ee3388b2fce773f00f1e07ce05f5ef1c658fc9f8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Lower.lean",
+          "sha256": "fbef13d182bd38c9bd39cdc4e13738800fb25feb443a6726963d1c42c21a8e0c"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Slash.lean",
+          "sha256": "4f3b64e27e7ff4d3b0ea9b69916c136099d045cc615dc402fd9fc98f53016676"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PsiMomentum.lean",
+          "sha256": "50d02f02cf344783ada58f444ff592c0214e9741a850bcbdb281f5bb15ac9c14"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PhotonMomentum.lean",
+          "sha256": "d84f0c309287c466649dc110d8a4aefd29fec5d2324d894f32a3479cb8c3562c"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/ElectronPropagator.lean",
+          "sha256": "3795db2b6a768cad363c54e526e879e4579f3f369bdc1bc620d703d34475ee58"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/PhotonPropagator.lean",
+          "sha256": "30ef99bc24e236e4a59ad6dc39fa97a7d71adf997ebb7fee6c7ba4a981c154fb"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionAmplitude.lean",
+          "sha256": "8191e479acdb67b34acafb531d290f43fcb5176e123c21c385b5b6dfeee0d73c"
+        },
+        {
+          "path": "QED/Frozen/Graded/RegulatedAmplitude.lean",
+          "sha256": "3fffdced861ac23ba08e43c42269e4b5fb182e11bd45ba7f3a1351cfe589f758"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/ChordMomentum.lean",
+          "sha256": "7d4d372d59b8120a9fa213370d8564fe846733d1c599846f74376f143528a87e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalMomentum.lean",
+          "sha256": "444be78b3c79fdc832fb8e7dbbbcd038abeccb1b3f236a84589164b7b9dba99b"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LineMomentum.lean",
+          "sha256": "ea93293ab66f8a3baa07709143d5d804ec839e1a03777dbba2b4d0d863907645"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelectedPart.lean",
+          "sha256": "1852edd719cc1d81597c26af7cf9f87d931a84dbe19e9de345ae1af58093fc31"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalsAttached.lean",
+          "sha256": "5ed9a270cba470ee016b75483d817e7a489de233f21d3319e1078a93d8548a4f"
+        },
+        {
+          "path": "QED/Frozen/WickModel/VerticesConnected.lean",
+          "sha256": "13511ae7fe92466c0a92d6f3cad77e46e337dd4bdedcb71575ecc34a56032c9d"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsBridge.lean",
+          "sha256": "e3e345d60564722dd3508445e0b5e944fa3185f85ca2fdd4e4eeac94fd735f6c"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsOnePI.lean",
+          "sha256": "8d22227e74b6b1de6e3e7b8161029c6535b7fcd18a9f902fcca1447be8ab4002"
+        },
+        {
+          "path": "QED/Frozen/Graded/OnePIPart.lean",
+          "sha256": "eac69d0adc91737c7beb4edb66ebac3af01554e0ba0b3eb346b5eedfed832079"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelfEnergyPart.lean",
+          "sha256": "b1ffc448fd90472fd1c89ccdc494db3b5f74bb92db929de7661c8730676657bb"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsOnShellAt.lean",
+          "sha256": "a75b9addc7686f1654afa54e6373985fe6271de24ba0afcd52f12b2406522967"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsChargeNormalizedAt.lean",
+          "sha256": "6181452359377b873d01153dcf79b9b0a1279768756e11f67e9e3de97f46b346"
+        },
+        {
+          "path": "QED/Frozen/Graded/VertexPart.lean",
+          "sha256": "066ba6b8ed69d35b08edad79055f3103466cedfbcf6f266321a54f3c88c04ae7"
+        },
+        {
+          "path": "QED/Frozen/Graded/VacuumPolarizationPart.lean",
+          "sha256": "f1845cbe9c9b8fe3dfc2efb29ab4692cdfda0887dbfdb3d5f2484a5245d19b44"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsPhotonOnShellAt.lean",
+          "sha256": "cd2576b4b72beef6b966d907cb489ce5bf5e1a0dc29ebe92a88e4901bd135103"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsRenormalizedThrough.lean",
+          "sha256": "470ac91343e46f3db894e97fa22bce5da17a392cc970326641223d3e1bb21e28"
+        },
+        {
+          "path": "QED/Frozen/Lepton/HeavyLepton.lean",
+          "sha256": "bb543ddfe5374b7028cb59af670399a4185d1f53cdea0af99f6c0390e54fad53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsMass.lean",
+          "sha256": "4fbb3fa28ac47219e73cdc1acb30e4f533ddbcf1fa7424ac4e76a40cb74c12c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsLoopCoeff.lean",
+          "sha256": "1f422a4c65084cdaa346066d9f8cea04271bad8cdbac16f064ba1abab63e8bf7"
+        },
+        {
+          "path": "QED/Frozen/Lepton/LeptonFlavors.lean",
+          "sha256": "049c426e584671cd5d973a5eff9030d15df52ae0045c8749cb83f783e9d15287"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/ElectronFlavors.lean",
+          "sha256": "d6e6ff80d7182670193feb479216158db18f6318780a7494f85cef0de3855d01"
+        },
+        {
+          "path": "QED/Frozen/Graded/LeptonRep.lean",
+          "sha256": "81b0a54f85c8bf7c3b9392378f573d2be184418fac9502146eec185ade05783e"
+        },
+        {
+          "path": "QED/Frozen/Graded/FamilyVertex.lean",
+          "sha256": "100056b3a4bc3adeb83eb7b62c74494d4bf09514de340062efc69674ff4a8c5b"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsFamilyVertexLimit.lean",
+          "sha256": "2323fbb8078c4094c180eb454759e3237b4902a16a3200527e63ed483be7bdfe"
+        },
+        {
+          "path": "QED/Frozen/Algebra/LorentzGen.lean",
+          "sha256": "39598d4ab4273e5e449fe524b2513bb80683885ac011255c66b8bdf351849b49"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/IsFormFactorPair.lean",
+          "sha256": "6ee27d4525ed478a020c9c0b53d21c4daac42b2cd0245dd86d7e098c9ec6520c"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "c3a0b037faf1f43202ee5f9987854b500e6530613c6b01250586a3bef7e47426"
+    },
+    {
+      "id": "fourloop.is_order_nine_share_limit_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
+        "range": "(63.18), (63.22) at order alpha^4 for a selected family with its counterterm share, with the binders and the order of limits of (HS6); D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_order_nine_share_limit",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsOrderNineShareLimit.lean",
+      "export": "QED.FourLoop.IsOrderNineShareLimit",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_order_nine_share_limit",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "dce36483dbe6efaac242a92a3d9d484a04abaf5bd7ab0b676f6acad77f7fc327",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Params.lean",
+          "sha256": "7ccc466513e0c9b77e165c331cd80119b2cfd3aa58389634b7553dff9db71a7d"
+        },
+        {
+          "path": "QED/Frozen/Graded/Counterterms.lean",
+          "sha256": "e2a041541f8fda9dd4b8a292bed6cac63cf469e489c4b86250d7c400c4a7033a"
+        },
+        {
+          "path": "QED/Frozen/Lepton/Flavors.lean",
+          "sha256": "f63ee0b1ac08a9efa8d4190c6b43ded2716376112b7f9da2df26d410768763b8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Metric.lean",
+          "sha256": "200d7b9d255ce2dc5e936ecdeebcec40bcac0cbb42c78cb2e0d782c8b22c6a64"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Dot.lean",
+          "sha256": "9342fb96c1584ed7461544f18f20680f98e081829e040c38ef37dc18e68d46a3"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindFintype.lean",
+          "sha256": "6305aab0522d513a0b3f6abf1e11ab160e9673baabdb19389dbc9cf25ad5dbab"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/Graded/GradedOrder.lean",
+          "sha256": "f08615a2d58f5acc05a66801c58a0f8427473222fdb21187cae6fe6b3e7be3c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionSign.lean",
+          "sha256": "aac966cd1dc7dd5f56c3cad02aad576bd64fe0033ca6c64c2a922ed8e3d29efb"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/JointEnergyFirstIntegral.lean",
+          "sha256": "396a299022fb8c9f9ae33a3b9ab122291ca4a03a31c96e8efe9be8bf8d3e1c89"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLine.lean",
+          "sha256": "8671cfd639c69c7b4b57a84f11ffa388059cbac0706c2e7f5efc8a6c66090623"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonKey.lean",
+          "sha256": "3f04d9f48b4458414b0a78d7e173b879574241649fe099991ccc5e7b49a367f4"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLine.lean",
+          "sha256": "720e2d5f646c0d3e98cad64bd3cae326b19863b215ebcb8bd52ac78cb969987e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Line.lean",
+          "sha256": "ab97843c944e8d3d397452839a28f0a1b7e0f47162b990743acad02fd88e3a53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineEnds.lean",
+          "sha256": "23a4f47822cccf184c51590a932359f88a9e57317514927b952cf400be08038a"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLineTail.lean",
+          "sha256": "a9b0bf9620029f5a7c5c979c9ad9b17cd3cab63ed36bc47ce7730807e65ae234"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLineHead.lean",
+          "sha256": "2e56aa11888e33d51020a4a313800d3d059a14952233c67c07ea666d67a1fe24"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Joined.lean",
+          "sha256": "ba9fdb5f3027e2c01c9ee7dfcdfb5035dbe1fbd9b883ba15eaf895ab7cf6e62b"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineLabel.lean",
+          "sha256": "7cd715e9250c213d2c7372619eaf59599381b12aafc9a4995677c9a87d139721"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/IsChord.lean",
+          "sha256": "c5e446872bfbc87175456e7f0e819c35de00489d41821bae1d3de4b8ae9568d4"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LoopCount.lean",
+          "sha256": "f6bd4aa6ebe9b95d22fc7aae9331e5deee40ad3e8b50547d12ee2d7dbbde5b12"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionValue.lean",
+          "sha256": "4d95127c2623573830adc260713276ed182fcd12dbea48397e569065075fbb6b"
+        },
+        {
+          "path": "QED/Frozen/Graded/Flavoring.lean",
+          "sha256": "c567618ec40f575099081e6718abf78f4c8f8800949b08efc2a3422d875dd052"
+        },
+        {
+          "path": "QED/Frozen/Graded/FermionFlavor.lean",
+          "sha256": "9e4f1f4481c384807e84ea618b3bd5effdce6cd02fc746ee1d7e2825b3fa50d5"
+        },
+        {
+          "path": "QED/Frozen/Graded/Preserves.lean",
+          "sha256": "f0bdc4688f7a9bab8188f1744ea0cd46971b71b57e9a61de541051f80e41e5c8"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ClosedLoop.lean",
+          "sha256": "fae7c6695f07de7d1ac53871ac52cce49b1118ed0892894521d512801b21a12f"
+        },
+        {
+          "path": "QED/Frozen/Graded/LoopWeight.lean",
+          "sha256": "7bbddd925532c20115c9f2de880192ac2bb9a2cfe7002a4c82d44c0a22f7192a"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexFactor.lean",
+          "sha256": "11cc4a1bd4b4557194e60eba9b8ed1ce22f53c06c9897e388a9e27f9fbce498e"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Gamma.lean",
+          "sha256": "b3f35f90f3108b6d7f065194ee3388b2fce773f00f1e07ce05f5ef1c658fc9f8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Lower.lean",
+          "sha256": "fbef13d182bd38c9bd39cdc4e13738800fb25feb443a6726963d1c42c21a8e0c"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Slash.lean",
+          "sha256": "4f3b64e27e7ff4d3b0ea9b69916c136099d045cc615dc402fd9fc98f53016676"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PsiMomentum.lean",
+          "sha256": "50d02f02cf344783ada58f444ff592c0214e9741a850bcbdb281f5bb15ac9c14"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PhotonMomentum.lean",
+          "sha256": "d84f0c309287c466649dc110d8a4aefd29fec5d2324d894f32a3479cb8c3562c"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/ElectronPropagator.lean",
+          "sha256": "3795db2b6a768cad363c54e526e879e4579f3f369bdc1bc620d703d34475ee58"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/PhotonPropagator.lean",
+          "sha256": "30ef99bc24e236e4a59ad6dc39fa97a7d71adf997ebb7fee6c7ba4a981c154fb"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionAmplitude.lean",
+          "sha256": "8191e479acdb67b34acafb531d290f43fcb5176e123c21c385b5b6dfeee0d73c"
+        },
+        {
+          "path": "QED/Frozen/Graded/RegulatedAmplitude.lean",
+          "sha256": "3fffdced861ac23ba08e43c42269e4b5fb182e11bd45ba7f3a1351cfe589f758"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/ChordMomentum.lean",
+          "sha256": "7d4d372d59b8120a9fa213370d8564fe846733d1c599846f74376f143528a87e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalMomentum.lean",
+          "sha256": "444be78b3c79fdc832fb8e7dbbbcd038abeccb1b3f236a84589164b7b9dba99b"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LineMomentum.lean",
+          "sha256": "ea93293ab66f8a3baa07709143d5d804ec839e1a03777dbba2b4d0d863907645"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelectedPart.lean",
+          "sha256": "1852edd719cc1d81597c26af7cf9f87d931a84dbe19e9de345ae1af58093fc31"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalsAttached.lean",
+          "sha256": "5ed9a270cba470ee016b75483d817e7a489de233f21d3319e1078a93d8548a4f"
+        },
+        {
+          "path": "QED/Frozen/WickModel/VerticesConnected.lean",
+          "sha256": "13511ae7fe92466c0a92d6f3cad77e46e337dd4bdedcb71575ecc34a56032c9d"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsBridge.lean",
+          "sha256": "e3e345d60564722dd3508445e0b5e944fa3185f85ca2fdd4e4eeac94fd735f6c"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsOnePI.lean",
+          "sha256": "8d22227e74b6b1de6e3e7b8161029c6535b7fcd18a9f902fcca1447be8ab4002"
+        },
+        {
+          "path": "QED/Frozen/Graded/OnePIPart.lean",
+          "sha256": "eac69d0adc91737c7beb4edb66ebac3af01554e0ba0b3eb346b5eedfed832079"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelfEnergyPart.lean",
+          "sha256": "b1ffc448fd90472fd1c89ccdc494db3b5f74bb92db929de7661c8730676657bb"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsOnShellAt.lean",
+          "sha256": "a75b9addc7686f1654afa54e6373985fe6271de24ba0afcd52f12b2406522967"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsChargeNormalizedAt.lean",
+          "sha256": "6181452359377b873d01153dcf79b9b0a1279768756e11f67e9e3de97f46b346"
+        },
+        {
+          "path": "QED/Frozen/Graded/VertexPart.lean",
+          "sha256": "066ba6b8ed69d35b08edad79055f3103466cedfbcf6f266321a54f3c88c04ae7"
+        },
+        {
+          "path": "QED/Frozen/Graded/VacuumPolarizationPart.lean",
+          "sha256": "f1845cbe9c9b8fe3dfc2efb29ab4692cdfda0887dbfdb3d5f2484a5245d19b44"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsPhotonOnShellAt.lean",
+          "sha256": "cd2576b4b72beef6b966d907cb489ce5bf5e1a0dc29ebe92a88e4901bd135103"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsRenormalizedThrough.lean",
+          "sha256": "470ac91343e46f3db894e97fa22bce5da17a392cc970326641223d3e1bb21e28"
+        },
+        {
+          "path": "QED/Frozen/Lepton/HeavyLepton.lean",
+          "sha256": "bb543ddfe5374b7028cb59af670399a4185d1f53cdea0af99f6c0390e54fad53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsMass.lean",
+          "sha256": "4fbb3fa28ac47219e73cdc1acb30e4f533ddbcf1fa7424ac4e76a40cb74c12c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsLoopCoeff.lean",
+          "sha256": "1f422a4c65084cdaa346066d9f8cea04271bad8cdbac16f064ba1abab63e8bf7"
+        },
+        {
+          "path": "QED/Frozen/Lepton/LeptonFlavors.lean",
+          "sha256": "049c426e584671cd5d973a5eff9030d15df52ae0045c8749cb83f783e9d15287"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/ElectronFlavors.lean",
+          "sha256": "d6e6ff80d7182670193feb479216158db18f6318780a7494f85cef0de3855d01"
+        },
+        {
+          "path": "QED/Frozen/Graded/LeptonRep.lean",
+          "sha256": "81b0a54f85c8bf7c3b9392378f573d2be184418fac9502146eec185ade05783e"
+        },
+        {
+          "path": "QED/Frozen/Graded/FamilyVertex.lean",
+          "sha256": "100056b3a4bc3adeb83eb7b62c74494d4bf09514de340062efc69674ff4a8c5b"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsFamilyVertexLimit.lean",
+          "sha256": "2323fbb8078c4094c180eb454759e3237b4902a16a3200527e63ed483be7bdfe"
+        },
+        {
+          "path": "QED/Frozen/Graded/CountertermsWithLevel.lean",
+          "sha256": "d75a1306160c7d4b870b9c0f1b254651c62a96a7968bd716fbae1567418d86c8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/LorentzGen.lean",
+          "sha256": "39598d4ab4273e5e449fe524b2513bb80683885ac011255c66b8bdf351849b49"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/IsFormFactorPair.lean",
+          "sha256": "6ee27d4525ed478a020c9c0b53d21c4daac42b2cd0245dd86d7e098c9ec6520c"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "821dcb59945e9ca9ec861d8ac844ee81809aa399f1adf0eb6af61ae254e06481"
+    },
+    {
+      "id": "fourloop.a1_eight_set_ia_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group I(a): closed form, proved equal to the integral of the cube of the one-loop vacuum polarization; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.a1_eight_set_ia",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/A1EightSetIa.lean",
+      "export": "QED.FourLoop.a1EightSetIa",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.a1_eight_set_ia",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "db712e5698f630283e1068bf5908f90bc8189a0baddb4fca8357ddc456b794d3",
+      "definition_closure": [],
+      "state": "SEALED",
+      "full_file_sha256": "e86588e9ebb981e99dddfa9277d3b4e92520ed28de3d8206590e7e50c5311d90"
+    },
+    {
+      "id": "fourloop.a1_eight_set_ib_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group I(b): closed form, proved equal to the integral of the product of the one- and two-loop vacuum polarizations; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.a1_eight_set_ib",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/A1EightSetIb.lean",
+      "export": "QED.FourLoop.a1EightSetIb",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.a1_eight_set_ib",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "12a0cae88cfa75bbd92c8ce8e522b36a9c669c5ff743bc8e0ed7b3c8d7993781",
+      "definition_closure": [],
+      "state": "SEALED",
+      "full_file_sha256": "012a71baa6dea9fe1e7feddae7d727eab23d68a6592a7a97fb0f6d7aa28f7603"
+    },
+    {
+      "id": "fourloop.a1_eight_set_iia_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "balzani-laporta-passera-2022 sha256:cd190af861de2cbfccd136783f7cc88b715c38dec3f2f22e9a24d335983c6c29",
+        "range": "eqs. (21), (22), (24), (38): the space-like kernel, integrated with the fourth-order vacuum polarization; group II(a); D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.a1_eight_set_iia",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/A1EightSetIIa.lean",
+      "export": "QED.FourLoop.a1EightSetIIa",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.a1_eight_set_iia",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "72585845962562beedeb4d5aaa2802e8c709b07f9fad6bc21e20e8490fbe7b6a",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/ThreeLoop/KappaFour.lean",
+          "sha256": "ef5cdd917b3c752baf0174878a641465141331b2e1edfed9f6164aa06bca2443"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/FFour.lean",
+          "sha256": "446c318a1753b109ecfc578e29202d6da9f191115280dcb107717722c3a57ebf"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/PiHatTwo.lean",
+          "sha256": "25defde07e2980e30d0c64a28592ae923891f9ecd52572af4d4bf1cf56479eea"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/PiHatFour.lean",
+          "sha256": "328b34d4f24051387442d9ff4c0c8a2f0227275b79c4fa8de7259cc61947a86b"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/KsRhoFour.lean",
+          "sha256": "2bc50046e83dad6270036003e462469665edc765e14f540aebb18ce391a91987"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "356fa3bcdeeb079f30f00df05d7b5a9b813d7fbbf68680a89f2b96fa2987e5df"
+    },
+    {
+      "id": "fourloop.a1_eight_set_iic_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group II(c): closed form; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.a1_eight_set_iic",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/A1EightSetIIc.lean",
+      "export": "QED.FourLoop.a1EightSetIIc",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.a1_eight_set_iic",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "8bc6927fcbd85848c63f03d9453e01a911eff6b5ed6aa768d2a1191a421b5929",
+      "definition_closure": [],
+      "state": "SEALED",
+      "full_file_sha256": "27943b4a26839881c85bde642f4490edbbea196a77f328965c0402c4132a2f48"
+    },
+    {
+      "id": "fourloop.is_order_nine_coefficient_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "srednicki-draft sha256:7990bad06ed96750f742729bcc65292f169589739af29012bb110b70649b5621",
+        "range": "(63.18), (63.22) at order alpha^4: the complete coefficient, (H6) one order up; a definition, existence not claimed; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_order_nine_coefficient",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsOrderNineCoefficient.lean",
+      "export": "QED.FourLoop.IsOrderNineCoefficient",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_order_nine_coefficient",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "af3ecbfea66e66b2255ba45c7e9eccc2f903a28af8dc7f9aaa2673541792cf8b",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/WickModel/Params.lean",
+          "sha256": "7ccc466513e0c9b77e165c331cd80119b2cfd3aa58389634b7553dff9db71a7d"
+        },
+        {
+          "path": "QED/Frozen/Graded/Counterterms.lean",
+          "sha256": "e2a041541f8fda9dd4b8a292bed6cac63cf469e489c4b86250d7c400c4a7033a"
+        },
+        {
+          "path": "QED/Frozen/Lepton/Flavors.lean",
+          "sha256": "f63ee0b1ac08a9efa8d4190c6b43ded2716376112b7f9da2df26d410768763b8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Metric.lean",
+          "sha256": "200d7b9d255ce2dc5e936ecdeebcec40bcac0cbb42c78cb2e0d782c8b22c6a64"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Dot.lean",
+          "sha256": "9342fb96c1584ed7461544f18f20680f98e081829e040c38ef37dc18e68d46a3"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindFintype.lean",
+          "sha256": "6305aab0522d513a0b3f6abf1e11ab160e9673baabdb19389dbc9cf25ad5dbab"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/Graded/GradedOrder.lean",
+          "sha256": "f08615a2d58f5acc05a66801c58a0f8427473222fdb21187cae6fe6b3e7be3c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionSign.lean",
+          "sha256": "aac966cd1dc7dd5f56c3cad02aad576bd64fe0033ca6c64c2a922ed8e3d29efb"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/JointEnergyFirstIntegral.lean",
+          "sha256": "396a299022fb8c9f9ae33a3b9ab122291ca4a03a31c96e8efe9be8bf8d3e1c89"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLine.lean",
+          "sha256": "8671cfd639c69c7b4b57a84f11ffa388059cbac0706c2e7f5efc8a6c66090623"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonKey.lean",
+          "sha256": "3f04d9f48b4458414b0a78d7e173b879574241649fe099991ccc5e7b49a367f4"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLine.lean",
+          "sha256": "720e2d5f646c0d3e98cad64bd3cae326b19863b215ebcb8bd52ac78cb969987e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Line.lean",
+          "sha256": "ab97843c944e8d3d397452839a28f0a1b7e0f47162b990743acad02fd88e3a53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineEnds.lean",
+          "sha256": "23a4f47822cccf184c51590a932359f88a9e57317514927b952cf400be08038a"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLineTail.lean",
+          "sha256": "a9b0bf9620029f5a7c5c979c9ad9b17cd3cab63ed36bc47ce7730807e65ae234"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLineHead.lean",
+          "sha256": "2e56aa11888e33d51020a4a313800d3d059a14952233c67c07ea666d67a1fe24"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Joined.lean",
+          "sha256": "ba9fdb5f3027e2c01c9ee7dfcdfb5035dbe1fbd9b883ba15eaf895ab7cf6e62b"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineLabel.lean",
+          "sha256": "7cd715e9250c213d2c7372619eaf59599381b12aafc9a4995677c9a87d139721"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/IsChord.lean",
+          "sha256": "c5e446872bfbc87175456e7f0e819c35de00489d41821bae1d3de4b8ae9568d4"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LoopCount.lean",
+          "sha256": "f6bd4aa6ebe9b95d22fc7aae9331e5deee40ad3e8b50547d12ee2d7dbbde5b12"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionValue.lean",
+          "sha256": "4d95127c2623573830adc260713276ed182fcd12dbea48397e569065075fbb6b"
+        },
+        {
+          "path": "QED/Frozen/Graded/Flavoring.lean",
+          "sha256": "c567618ec40f575099081e6718abf78f4c8f8800949b08efc2a3422d875dd052"
+        },
+        {
+          "path": "QED/Frozen/Graded/FermionFlavor.lean",
+          "sha256": "9e4f1f4481c384807e84ea618b3bd5effdce6cd02fc746ee1d7e2825b3fa50d5"
+        },
+        {
+          "path": "QED/Frozen/Graded/Preserves.lean",
+          "sha256": "f0bdc4688f7a9bab8188f1744ea0cd46971b71b57e9a61de541051f80e41e5c8"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ClosedLoop.lean",
+          "sha256": "fae7c6695f07de7d1ac53871ac52cce49b1118ed0892894521d512801b21a12f"
+        },
+        {
+          "path": "QED/Frozen/Graded/LoopWeight.lean",
+          "sha256": "7bbddd925532c20115c9f2de880192ac2bb9a2cfe7002a4c82d44c0a22f7192a"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexFactor.lean",
+          "sha256": "11cc4a1bd4b4557194e60eba9b8ed1ce22f53c06c9897e388a9e27f9fbce498e"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Gamma.lean",
+          "sha256": "b3f35f90f3108b6d7f065194ee3388b2fce773f00f1e07ce05f5ef1c658fc9f8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Lower.lean",
+          "sha256": "fbef13d182bd38c9bd39cdc4e13738800fb25feb443a6726963d1c42c21a8e0c"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Slash.lean",
+          "sha256": "4f3b64e27e7ff4d3b0ea9b69916c136099d045cc615dc402fd9fc98f53016676"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PsiMomentum.lean",
+          "sha256": "50d02f02cf344783ada58f444ff592c0214e9741a850bcbdb281f5bb15ac9c14"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PhotonMomentum.lean",
+          "sha256": "d84f0c309287c466649dc110d8a4aefd29fec5d2324d894f32a3479cb8c3562c"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/ElectronPropagator.lean",
+          "sha256": "3795db2b6a768cad363c54e526e879e4579f3f369bdc1bc620d703d34475ee58"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/PhotonPropagator.lean",
+          "sha256": "30ef99bc24e236e4a59ad6dc39fa97a7d71adf997ebb7fee6c7ba4a981c154fb"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionAmplitude.lean",
+          "sha256": "8191e479acdb67b34acafb531d290f43fcb5176e123c21c385b5b6dfeee0d73c"
+        },
+        {
+          "path": "QED/Frozen/Graded/RegulatedAmplitude.lean",
+          "sha256": "3fffdced861ac23ba08e43c42269e4b5fb182e11bd45ba7f3a1351cfe589f758"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/ChordMomentum.lean",
+          "sha256": "7d4d372d59b8120a9fa213370d8564fe846733d1c599846f74376f143528a87e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalMomentum.lean",
+          "sha256": "444be78b3c79fdc832fb8e7dbbbcd038abeccb1b3f236a84589164b7b9dba99b"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LineMomentum.lean",
+          "sha256": "ea93293ab66f8a3baa07709143d5d804ec839e1a03777dbba2b4d0d863907645"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelectedPart.lean",
+          "sha256": "1852edd719cc1d81597c26af7cf9f87d931a84dbe19e9de345ae1af58093fc31"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalsAttached.lean",
+          "sha256": "5ed9a270cba470ee016b75483d817e7a489de233f21d3319e1078a93d8548a4f"
+        },
+        {
+          "path": "QED/Frozen/WickModel/VerticesConnected.lean",
+          "sha256": "13511ae7fe92466c0a92d6f3cad77e46e337dd4bdedcb71575ecc34a56032c9d"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsBridge.lean",
+          "sha256": "e3e345d60564722dd3508445e0b5e944fa3185f85ca2fdd4e4eeac94fd735f6c"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsOnePI.lean",
+          "sha256": "8d22227e74b6b1de6e3e7b8161029c6535b7fcd18a9f902fcca1447be8ab4002"
+        },
+        {
+          "path": "QED/Frozen/Graded/OnePIPart.lean",
+          "sha256": "eac69d0adc91737c7beb4edb66ebac3af01554e0ba0b3eb346b5eedfed832079"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelfEnergyPart.lean",
+          "sha256": "b1ffc448fd90472fd1c89ccdc494db3b5f74bb92db929de7661c8730676657bb"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsOnShellAt.lean",
+          "sha256": "a75b9addc7686f1654afa54e6373985fe6271de24ba0afcd52f12b2406522967"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsChargeNormalizedAt.lean",
+          "sha256": "6181452359377b873d01153dcf79b9b0a1279768756e11f67e9e3de97f46b346"
+        },
+        {
+          "path": "QED/Frozen/Graded/VertexPart.lean",
+          "sha256": "066ba6b8ed69d35b08edad79055f3103466cedfbcf6f266321a54f3c88c04ae7"
+        },
+        {
+          "path": "QED/Frozen/Graded/VacuumPolarizationPart.lean",
+          "sha256": "f1845cbe9c9b8fe3dfc2efb29ab4692cdfda0887dbfdb3d5f2484a5245d19b44"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsPhotonOnShellAt.lean",
+          "sha256": "cd2576b4b72beef6b966d907cb489ce5bf5e1a0dc29ebe92a88e4901bd135103"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsRenormalizedThrough.lean",
+          "sha256": "470ac91343e46f3db894e97fa22bce5da17a392cc970326641223d3e1bb21e28"
+        },
+        {
+          "path": "QED/Frozen/Lepton/HeavyLepton.lean",
+          "sha256": "bb543ddfe5374b7028cb59af670399a4185d1f53cdea0af99f6c0390e54fad53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsMass.lean",
+          "sha256": "4fbb3fa28ac47219e73cdc1acb30e4f533ddbcf1fa7424ac4e76a40cb74c12c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsLoopCoeff.lean",
+          "sha256": "1f422a4c65084cdaa346066d9f8cea04271bad8cdbac16f064ba1abab63e8bf7"
+        },
+        {
+          "path": "QED/Frozen/Lepton/LeptonFlavors.lean",
+          "sha256": "049c426e584671cd5d973a5eff9030d15df52ae0045c8749cb83f783e9d15287"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/ElectronFlavors.lean",
+          "sha256": "d6e6ff80d7182670193feb479216158db18f6318780a7494f85cef0de3855d01"
+        },
+        {
+          "path": "QED/Frozen/Graded/LeptonRep.lean",
+          "sha256": "81b0a54f85c8bf7c3b9392378f573d2be184418fac9502146eec185ade05783e"
+        },
+        {
+          "path": "QED/Frozen/Graded/FamilyVertex.lean",
+          "sha256": "100056b3a4bc3adeb83eb7b62c74494d4bf09514de340062efc69674ff4a8c5b"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsFamilyVertexLimit.lean",
+          "sha256": "2323fbb8078c4094c180eb454759e3237b4902a16a3200527e63ed483be7bdfe"
+        },
+        {
+          "path": "QED/Frozen/Algebra/LorentzGen.lean",
+          "sha256": "39598d4ab4273e5e449fe524b2513bb80683885ac011255c66b8bdf351849b49"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/IsFormFactorPair.lean",
+          "sha256": "6ee27d4525ed478a020c9c0b53d21c4daac42b2cd0245dd86d7e098c9ec6520c"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "fd4adf9154cf0cb92358082a0537a6862dc76b92f43a2990d2c724166540bf48"
+    },
+    {
+      "id": "fourloop.is_order_nine_limit_ia_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group I(a); D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_order_nine_limit_ia",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsOrderNineLimitIa.lean",
+      "export": "QED.FourLoop.isOrderNineLimit_Ia",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_order_nine_limit_ia",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "6183097ba5c292a3df24f9404dc11c22a261b19f2307c9695264fd878a482144",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Params.lean",
+          "sha256": "7ccc466513e0c9b77e165c331cd80119b2cfd3aa58389634b7553dff9db71a7d"
+        },
+        {
+          "path": "QED/Frozen/Graded/Counterterms.lean",
+          "sha256": "e2a041541f8fda9dd4b8a292bed6cac63cf469e489c4b86250d7c400c4a7033a"
+        },
+        {
+          "path": "QED/Frozen/Lepton/Flavors.lean",
+          "sha256": "f63ee0b1ac08a9efa8d4190c6b43ded2716376112b7f9da2df26d410768763b8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Metric.lean",
+          "sha256": "200d7b9d255ce2dc5e936ecdeebcec40bcac0cbb42c78cb2e0d782c8b22c6a64"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Dot.lean",
+          "sha256": "9342fb96c1584ed7461544f18f20680f98e081829e040c38ef37dc18e68d46a3"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindFintype.lean",
+          "sha256": "6305aab0522d513a0b3f6abf1e11ab160e9673baabdb19389dbc9cf25ad5dbab"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/Graded/GradedOrder.lean",
+          "sha256": "f08615a2d58f5acc05a66801c58a0f8427473222fdb21187cae6fe6b3e7be3c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionSign.lean",
+          "sha256": "aac966cd1dc7dd5f56c3cad02aad576bd64fe0033ca6c64c2a922ed8e3d29efb"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/JointEnergyFirstIntegral.lean",
+          "sha256": "396a299022fb8c9f9ae33a3b9ab122291ca4a03a31c96e8efe9be8bf8d3e1c89"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLine.lean",
+          "sha256": "8671cfd639c69c7b4b57a84f11ffa388059cbac0706c2e7f5efc8a6c66090623"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonKey.lean",
+          "sha256": "3f04d9f48b4458414b0a78d7e173b879574241649fe099991ccc5e7b49a367f4"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLine.lean",
+          "sha256": "720e2d5f646c0d3e98cad64bd3cae326b19863b215ebcb8bd52ac78cb969987e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Line.lean",
+          "sha256": "ab97843c944e8d3d397452839a28f0a1b7e0f47162b990743acad02fd88e3a53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineEnds.lean",
+          "sha256": "23a4f47822cccf184c51590a932359f88a9e57317514927b952cf400be08038a"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLineTail.lean",
+          "sha256": "a9b0bf9620029f5a7c5c979c9ad9b17cd3cab63ed36bc47ce7730807e65ae234"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLineHead.lean",
+          "sha256": "2e56aa11888e33d51020a4a313800d3d059a14952233c67c07ea666d67a1fe24"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Joined.lean",
+          "sha256": "ba9fdb5f3027e2c01c9ee7dfcdfb5035dbe1fbd9b883ba15eaf895ab7cf6e62b"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineLabel.lean",
+          "sha256": "7cd715e9250c213d2c7372619eaf59599381b12aafc9a4995677c9a87d139721"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/IsChord.lean",
+          "sha256": "c5e446872bfbc87175456e7f0e819c35de00489d41821bae1d3de4b8ae9568d4"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LoopCount.lean",
+          "sha256": "f6bd4aa6ebe9b95d22fc7aae9331e5deee40ad3e8b50547d12ee2d7dbbde5b12"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionValue.lean",
+          "sha256": "4d95127c2623573830adc260713276ed182fcd12dbea48397e569065075fbb6b"
+        },
+        {
+          "path": "QED/Frozen/Graded/Flavoring.lean",
+          "sha256": "c567618ec40f575099081e6718abf78f4c8f8800949b08efc2a3422d875dd052"
+        },
+        {
+          "path": "QED/Frozen/Graded/FermionFlavor.lean",
+          "sha256": "9e4f1f4481c384807e84ea618b3bd5effdce6cd02fc746ee1d7e2825b3fa50d5"
+        },
+        {
+          "path": "QED/Frozen/Graded/Preserves.lean",
+          "sha256": "f0bdc4688f7a9bab8188f1744ea0cd46971b71b57e9a61de541051f80e41e5c8"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ClosedLoop.lean",
+          "sha256": "fae7c6695f07de7d1ac53871ac52cce49b1118ed0892894521d512801b21a12f"
+        },
+        {
+          "path": "QED/Frozen/Graded/LoopWeight.lean",
+          "sha256": "7bbddd925532c20115c9f2de880192ac2bb9a2cfe7002a4c82d44c0a22f7192a"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexFactor.lean",
+          "sha256": "11cc4a1bd4b4557194e60eba9b8ed1ce22f53c06c9897e388a9e27f9fbce498e"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Gamma.lean",
+          "sha256": "b3f35f90f3108b6d7f065194ee3388b2fce773f00f1e07ce05f5ef1c658fc9f8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Lower.lean",
+          "sha256": "fbef13d182bd38c9bd39cdc4e13738800fb25feb443a6726963d1c42c21a8e0c"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Slash.lean",
+          "sha256": "4f3b64e27e7ff4d3b0ea9b69916c136099d045cc615dc402fd9fc98f53016676"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PsiMomentum.lean",
+          "sha256": "50d02f02cf344783ada58f444ff592c0214e9741a850bcbdb281f5bb15ac9c14"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PhotonMomentum.lean",
+          "sha256": "d84f0c309287c466649dc110d8a4aefd29fec5d2324d894f32a3479cb8c3562c"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/ElectronPropagator.lean",
+          "sha256": "3795db2b6a768cad363c54e526e879e4579f3f369bdc1bc620d703d34475ee58"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/PhotonPropagator.lean",
+          "sha256": "30ef99bc24e236e4a59ad6dc39fa97a7d71adf997ebb7fee6c7ba4a981c154fb"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionAmplitude.lean",
+          "sha256": "8191e479acdb67b34acafb531d290f43fcb5176e123c21c385b5b6dfeee0d73c"
+        },
+        {
+          "path": "QED/Frozen/Graded/RegulatedAmplitude.lean",
+          "sha256": "3fffdced861ac23ba08e43c42269e4b5fb182e11bd45ba7f3a1351cfe589f758"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/ChordMomentum.lean",
+          "sha256": "7d4d372d59b8120a9fa213370d8564fe846733d1c599846f74376f143528a87e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalMomentum.lean",
+          "sha256": "444be78b3c79fdc832fb8e7dbbbcd038abeccb1b3f236a84589164b7b9dba99b"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LineMomentum.lean",
+          "sha256": "ea93293ab66f8a3baa07709143d5d804ec839e1a03777dbba2b4d0d863907645"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelectedPart.lean",
+          "sha256": "1852edd719cc1d81597c26af7cf9f87d931a84dbe19e9de345ae1af58093fc31"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalsAttached.lean",
+          "sha256": "5ed9a270cba470ee016b75483d817e7a489de233f21d3319e1078a93d8548a4f"
+        },
+        {
+          "path": "QED/Frozen/WickModel/VerticesConnected.lean",
+          "sha256": "13511ae7fe92466c0a92d6f3cad77e46e337dd4bdedcb71575ecc34a56032c9d"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsBridge.lean",
+          "sha256": "e3e345d60564722dd3508445e0b5e944fa3185f85ca2fdd4e4eeac94fd735f6c"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsOnePI.lean",
+          "sha256": "8d22227e74b6b1de6e3e7b8161029c6535b7fcd18a9f902fcca1447be8ab4002"
+        },
+        {
+          "path": "QED/Frozen/Graded/OnePIPart.lean",
+          "sha256": "eac69d0adc91737c7beb4edb66ebac3af01554e0ba0b3eb346b5eedfed832079"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelfEnergyPart.lean",
+          "sha256": "b1ffc448fd90472fd1c89ccdc494db3b5f74bb92db929de7661c8730676657bb"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsOnShellAt.lean",
+          "sha256": "a75b9addc7686f1654afa54e6373985fe6271de24ba0afcd52f12b2406522967"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsChargeNormalizedAt.lean",
+          "sha256": "6181452359377b873d01153dcf79b9b0a1279768756e11f67e9e3de97f46b346"
+        },
+        {
+          "path": "QED/Frozen/Graded/VertexPart.lean",
+          "sha256": "066ba6b8ed69d35b08edad79055f3103466cedfbcf6f266321a54f3c88c04ae7"
+        },
+        {
+          "path": "QED/Frozen/Graded/VacuumPolarizationPart.lean",
+          "sha256": "f1845cbe9c9b8fe3dfc2efb29ab4692cdfda0887dbfdb3d5f2484a5245d19b44"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsPhotonOnShellAt.lean",
+          "sha256": "cd2576b4b72beef6b966d907cb489ce5bf5e1a0dc29ebe92a88e4901bd135103"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsRenormalizedThrough.lean",
+          "sha256": "470ac91343e46f3db894e97fa22bce5da17a392cc970326641223d3e1bb21e28"
+        },
+        {
+          "path": "QED/Frozen/Lepton/HeavyLepton.lean",
+          "sha256": "bb543ddfe5374b7028cb59af670399a4185d1f53cdea0af99f6c0390e54fad53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsMass.lean",
+          "sha256": "4fbb3fa28ac47219e73cdc1acb30e4f533ddbcf1fa7424ac4e76a40cb74c12c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsLoopCoeff.lean",
+          "sha256": "1f422a4c65084cdaa346066d9f8cea04271bad8cdbac16f064ba1abab63e8bf7"
+        },
+        {
+          "path": "QED/Frozen/Lepton/LeptonFlavors.lean",
+          "sha256": "049c426e584671cd5d973a5eff9030d15df52ae0045c8749cb83f783e9d15287"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/ElectronFlavors.lean",
+          "sha256": "d6e6ff80d7182670193feb479216158db18f6318780a7494f85cef0de3855d01"
+        },
+        {
+          "path": "QED/Frozen/Graded/LeptonRep.lean",
+          "sha256": "81b0a54f85c8bf7c3b9392378f573d2be184418fac9502146eec185ade05783e"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsOrderNineLimit.lean",
+          "sha256": "c3a0b037faf1f43202ee5f9987854b500e6530613c6b01250586a3bef7e47426"
+        },
+        {
+          "path": "QED/Frozen/Graded/FamilyVertex.lean",
+          "sha256": "100056b3a4bc3adeb83eb7b62c74494d4bf09514de340062efc69674ff4a8c5b"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsFamilyVertexLimit.lean",
+          "sha256": "2323fbb8078c4094c180eb454759e3237b4902a16a3200527e63ed483be7bdfe"
+        },
+        {
+          "path": "QED/Frozen/Algebra/LorentzGen.lean",
+          "sha256": "39598d4ab4273e5e449fe524b2513bb80683885ac011255c66b8bdf351849b49"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/IsFormFactorPair.lean",
+          "sha256": "6ee27d4525ed478a020c9c0b53d21c4daac42b2cd0245dd86d7e098c9ec6520c"
+        },
+        {
+          "path": "QED/Frozen/VPChain/IsVPChain.lean",
+          "sha256": "e3458240335ba011ccd1649e6252aa7d74cd73ea0c4114bc0e92dd99eed94910"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/A1EightSetIa.lean",
+          "sha256": "e86588e9ebb981e99dddfa9277d3b4e92520ed28de3d8206590e7e50c5311d90"
+        }
+      ],
+      "implementation": {
+        "module": "QED.Provider.FourLoop.IsOrderNineLimitIa",
+        "export": "QED.Provider.FourLoop.isOrderNineLimit_Ia"
+      },
+      "state": "SEALED",
+      "prefix_sha256": "1532b00685b693e42984a323503d55824f6161af6ec25628fdce51b6dbb5ab5c",
+      "suffix_sha256": "fa00593dfe7bbc3a9e24c9c8d57e729dcfcb5b30fbdfa40d5367608164f9e44c",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "fourloop.is_order_nine_limit_ib_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group I(b); D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_order_nine_limit_ib",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsOrderNineLimitIb.lean",
+      "export": "QED.FourLoop.isOrderNineLimit_Ib",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_order_nine_limit_ib",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "a90f23f419234593732725ae8fb0c8f2ebefaef04f4e70b4c646f37cc977d994",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Params.lean",
+          "sha256": "7ccc466513e0c9b77e165c331cd80119b2cfd3aa58389634b7553dff9db71a7d"
+        },
+        {
+          "path": "QED/Frozen/Graded/Counterterms.lean",
+          "sha256": "e2a041541f8fda9dd4b8a292bed6cac63cf469e489c4b86250d7c400c4a7033a"
+        },
+        {
+          "path": "QED/Frozen/Lepton/Flavors.lean",
+          "sha256": "f63ee0b1ac08a9efa8d4190c6b43ded2716376112b7f9da2df26d410768763b8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Metric.lean",
+          "sha256": "200d7b9d255ce2dc5e936ecdeebcec40bcac0cbb42c78cb2e0d782c8b22c6a64"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Dot.lean",
+          "sha256": "9342fb96c1584ed7461544f18f20680f98e081829e040c38ef37dc18e68d46a3"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindFintype.lean",
+          "sha256": "6305aab0522d513a0b3f6abf1e11ab160e9673baabdb19389dbc9cf25ad5dbab"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/Graded/GradedOrder.lean",
+          "sha256": "f08615a2d58f5acc05a66801c58a0f8427473222fdb21187cae6fe6b3e7be3c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionSign.lean",
+          "sha256": "aac966cd1dc7dd5f56c3cad02aad576bd64fe0033ca6c64c2a922ed8e3d29efb"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/JointEnergyFirstIntegral.lean",
+          "sha256": "396a299022fb8c9f9ae33a3b9ab122291ca4a03a31c96e8efe9be8bf8d3e1c89"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLine.lean",
+          "sha256": "8671cfd639c69c7b4b57a84f11ffa388059cbac0706c2e7f5efc8a6c66090623"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonKey.lean",
+          "sha256": "3f04d9f48b4458414b0a78d7e173b879574241649fe099991ccc5e7b49a367f4"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLine.lean",
+          "sha256": "720e2d5f646c0d3e98cad64bd3cae326b19863b215ebcb8bd52ac78cb969987e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Line.lean",
+          "sha256": "ab97843c944e8d3d397452839a28f0a1b7e0f47162b990743acad02fd88e3a53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineEnds.lean",
+          "sha256": "23a4f47822cccf184c51590a932359f88a9e57317514927b952cf400be08038a"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLineTail.lean",
+          "sha256": "a9b0bf9620029f5a7c5c979c9ad9b17cd3cab63ed36bc47ce7730807e65ae234"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLineHead.lean",
+          "sha256": "2e56aa11888e33d51020a4a313800d3d059a14952233c67c07ea666d67a1fe24"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Joined.lean",
+          "sha256": "ba9fdb5f3027e2c01c9ee7dfcdfb5035dbe1fbd9b883ba15eaf895ab7cf6e62b"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineLabel.lean",
+          "sha256": "7cd715e9250c213d2c7372619eaf59599381b12aafc9a4995677c9a87d139721"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/IsChord.lean",
+          "sha256": "c5e446872bfbc87175456e7f0e819c35de00489d41821bae1d3de4b8ae9568d4"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LoopCount.lean",
+          "sha256": "f6bd4aa6ebe9b95d22fc7aae9331e5deee40ad3e8b50547d12ee2d7dbbde5b12"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionValue.lean",
+          "sha256": "4d95127c2623573830adc260713276ed182fcd12dbea48397e569065075fbb6b"
+        },
+        {
+          "path": "QED/Frozen/Graded/Flavoring.lean",
+          "sha256": "c567618ec40f575099081e6718abf78f4c8f8800949b08efc2a3422d875dd052"
+        },
+        {
+          "path": "QED/Frozen/Graded/FermionFlavor.lean",
+          "sha256": "9e4f1f4481c384807e84ea618b3bd5effdce6cd02fc746ee1d7e2825b3fa50d5"
+        },
+        {
+          "path": "QED/Frozen/Graded/Preserves.lean",
+          "sha256": "f0bdc4688f7a9bab8188f1744ea0cd46971b71b57e9a61de541051f80e41e5c8"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ClosedLoop.lean",
+          "sha256": "fae7c6695f07de7d1ac53871ac52cce49b1118ed0892894521d512801b21a12f"
+        },
+        {
+          "path": "QED/Frozen/Graded/LoopWeight.lean",
+          "sha256": "7bbddd925532c20115c9f2de880192ac2bb9a2cfe7002a4c82d44c0a22f7192a"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexFactor.lean",
+          "sha256": "11cc4a1bd4b4557194e60eba9b8ed1ce22f53c06c9897e388a9e27f9fbce498e"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Gamma.lean",
+          "sha256": "b3f35f90f3108b6d7f065194ee3388b2fce773f00f1e07ce05f5ef1c658fc9f8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Lower.lean",
+          "sha256": "fbef13d182bd38c9bd39cdc4e13738800fb25feb443a6726963d1c42c21a8e0c"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Slash.lean",
+          "sha256": "4f3b64e27e7ff4d3b0ea9b69916c136099d045cc615dc402fd9fc98f53016676"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PsiMomentum.lean",
+          "sha256": "50d02f02cf344783ada58f444ff592c0214e9741a850bcbdb281f5bb15ac9c14"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PhotonMomentum.lean",
+          "sha256": "d84f0c309287c466649dc110d8a4aefd29fec5d2324d894f32a3479cb8c3562c"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/ElectronPropagator.lean",
+          "sha256": "3795db2b6a768cad363c54e526e879e4579f3f369bdc1bc620d703d34475ee58"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/PhotonPropagator.lean",
+          "sha256": "30ef99bc24e236e4a59ad6dc39fa97a7d71adf997ebb7fee6c7ba4a981c154fb"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionAmplitude.lean",
+          "sha256": "8191e479acdb67b34acafb531d290f43fcb5176e123c21c385b5b6dfeee0d73c"
+        },
+        {
+          "path": "QED/Frozen/Graded/RegulatedAmplitude.lean",
+          "sha256": "3fffdced861ac23ba08e43c42269e4b5fb182e11bd45ba7f3a1351cfe589f758"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/ChordMomentum.lean",
+          "sha256": "7d4d372d59b8120a9fa213370d8564fe846733d1c599846f74376f143528a87e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalMomentum.lean",
+          "sha256": "444be78b3c79fdc832fb8e7dbbbcd038abeccb1b3f236a84589164b7b9dba99b"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LineMomentum.lean",
+          "sha256": "ea93293ab66f8a3baa07709143d5d804ec839e1a03777dbba2b4d0d863907645"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelectedPart.lean",
+          "sha256": "1852edd719cc1d81597c26af7cf9f87d931a84dbe19e9de345ae1af58093fc31"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalsAttached.lean",
+          "sha256": "5ed9a270cba470ee016b75483d817e7a489de233f21d3319e1078a93d8548a4f"
+        },
+        {
+          "path": "QED/Frozen/WickModel/VerticesConnected.lean",
+          "sha256": "13511ae7fe92466c0a92d6f3cad77e46e337dd4bdedcb71575ecc34a56032c9d"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsBridge.lean",
+          "sha256": "e3e345d60564722dd3508445e0b5e944fa3185f85ca2fdd4e4eeac94fd735f6c"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsOnePI.lean",
+          "sha256": "8d22227e74b6b1de6e3e7b8161029c6535b7fcd18a9f902fcca1447be8ab4002"
+        },
+        {
+          "path": "QED/Frozen/Graded/OnePIPart.lean",
+          "sha256": "eac69d0adc91737c7beb4edb66ebac3af01554e0ba0b3eb346b5eedfed832079"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelfEnergyPart.lean",
+          "sha256": "b1ffc448fd90472fd1c89ccdc494db3b5f74bb92db929de7661c8730676657bb"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsOnShellAt.lean",
+          "sha256": "a75b9addc7686f1654afa54e6373985fe6271de24ba0afcd52f12b2406522967"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsChargeNormalizedAt.lean",
+          "sha256": "6181452359377b873d01153dcf79b9b0a1279768756e11f67e9e3de97f46b346"
+        },
+        {
+          "path": "QED/Frozen/Graded/VertexPart.lean",
+          "sha256": "066ba6b8ed69d35b08edad79055f3103466cedfbcf6f266321a54f3c88c04ae7"
+        },
+        {
+          "path": "QED/Frozen/Graded/VacuumPolarizationPart.lean",
+          "sha256": "f1845cbe9c9b8fe3dfc2efb29ab4692cdfda0887dbfdb3d5f2484a5245d19b44"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsPhotonOnShellAt.lean",
+          "sha256": "cd2576b4b72beef6b966d907cb489ce5bf5e1a0dc29ebe92a88e4901bd135103"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsRenormalizedThrough.lean",
+          "sha256": "470ac91343e46f3db894e97fa22bce5da17a392cc970326641223d3e1bb21e28"
+        },
+        {
+          "path": "QED/Frozen/Lepton/HeavyLepton.lean",
+          "sha256": "bb543ddfe5374b7028cb59af670399a4185d1f53cdea0af99f6c0390e54fad53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsMass.lean",
+          "sha256": "4fbb3fa28ac47219e73cdc1acb30e4f533ddbcf1fa7424ac4e76a40cb74c12c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsLoopCoeff.lean",
+          "sha256": "1f422a4c65084cdaa346066d9f8cea04271bad8cdbac16f064ba1abab63e8bf7"
+        },
+        {
+          "path": "QED/Frozen/Lepton/LeptonFlavors.lean",
+          "sha256": "049c426e584671cd5d973a5eff9030d15df52ae0045c8749cb83f783e9d15287"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/ElectronFlavors.lean",
+          "sha256": "d6e6ff80d7182670193feb479216158db18f6318780a7494f85cef0de3855d01"
+        },
+        {
+          "path": "QED/Frozen/Graded/LeptonRep.lean",
+          "sha256": "81b0a54f85c8bf7c3b9392378f573d2be184418fac9502146eec185ade05783e"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsOrderNineLimit.lean",
+          "sha256": "c3a0b037faf1f43202ee5f9987854b500e6530613c6b01250586a3bef7e47426"
+        },
+        {
+          "path": "QED/Frozen/Graded/FamilyVertex.lean",
+          "sha256": "100056b3a4bc3adeb83eb7b62c74494d4bf09514de340062efc69674ff4a8c5b"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsFamilyVertexLimit.lean",
+          "sha256": "2323fbb8078c4094c180eb454759e3237b4902a16a3200527e63ed483be7bdfe"
+        },
+        {
+          "path": "QED/Frozen/Algebra/LorentzGen.lean",
+          "sha256": "39598d4ab4273e5e449fe524b2513bb80683885ac011255c66b8bdf351849b49"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/IsFormFactorPair.lean",
+          "sha256": "6ee27d4525ed478a020c9c0b53d21c4daac42b2cd0245dd86d7e098c9ec6520c"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/OnOpenLine.lean",
+          "sha256": "2013f6b9a17592a0aa7437836c451c894804574152bec4bf219929e2645980c8"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/SameElement.lean",
+          "sha256": "7b73c9d70b8a7936ccce6c53f83a5227ad970555b60491c785151dba28344f6d"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/VertexOrder.lean",
+          "sha256": "4fad0fce5ca459587d02b230720040a3d11afaa4b3864e0c508f655611d1b912"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsVPElement.lean",
+          "sha256": "febda5b341216f5fb9b81f8febeca44640d312ca4601acc5625aaa857822e265"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsSetIb.lean",
+          "sha256": "377adeda8135d0a6814cee05e0316c30d149754ece6b733f150363b36fc37005"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/A1EightSetIb.lean",
+          "sha256": "012a71baa6dea9fe1e7feddae7d727eab23d68a6592a7a97fb0f6d7aa28f7603"
+        }
+      ],
+      "implementation": {
+        "module": "QED.Provider.FourLoop.IsOrderNineLimitIb",
+        "export": "QED.Provider.FourLoop.isOrderNineLimit_Ib"
+      },
+      "state": "SEALED",
+      "prefix_sha256": "e1af296ce42065dd111ba082dc8af050594ade1a4ead8bad81626a0a7cd2020a",
+      "suffix_sha256": "fa00593dfe7bbc3a9e24c9c8d57e729dcfcb5b30fbdfa40d5367608164f9e44c",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "fourloop.is_order_nine_share_limit_iia_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group II(a); counterterm part as in Kinoshita-Nio (2006) eq. (33); D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_order_nine_share_limit_iia",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsOrderNineShareLimitIIa.lean",
+      "export": "QED.FourLoop.isOrderNineShareLimit_IIa",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_order_nine_share_limit_iia",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "f05b4e94819a1501a9524b1cc088d658f5b732f3eb71087efaca8571345afff5",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Params.lean",
+          "sha256": "7ccc466513e0c9b77e165c331cd80119b2cfd3aa58389634b7553dff9db71a7d"
+        },
+        {
+          "path": "QED/Frozen/Graded/Counterterms.lean",
+          "sha256": "e2a041541f8fda9dd4b8a292bed6cac63cf469e489c4b86250d7c400c4a7033a"
+        },
+        {
+          "path": "QED/Frozen/Lepton/Flavors.lean",
+          "sha256": "f63ee0b1ac08a9efa8d4190c6b43ded2716376112b7f9da2df26d410768763b8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Metric.lean",
+          "sha256": "200d7b9d255ce2dc5e936ecdeebcec40bcac0cbb42c78cb2e0d782c8b22c6a64"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Dot.lean",
+          "sha256": "9342fb96c1584ed7461544f18f20680f98e081829e040c38ef37dc18e68d46a3"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindFintype.lean",
+          "sha256": "6305aab0522d513a0b3f6abf1e11ab160e9673baabdb19389dbc9cf25ad5dbab"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/Graded/GradedOrder.lean",
+          "sha256": "f08615a2d58f5acc05a66801c58a0f8427473222fdb21187cae6fe6b3e7be3c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionSign.lean",
+          "sha256": "aac966cd1dc7dd5f56c3cad02aad576bd64fe0033ca6c64c2a922ed8e3d29efb"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/JointEnergyFirstIntegral.lean",
+          "sha256": "396a299022fb8c9f9ae33a3b9ab122291ca4a03a31c96e8efe9be8bf8d3e1c89"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLine.lean",
+          "sha256": "8671cfd639c69c7b4b57a84f11ffa388059cbac0706c2e7f5efc8a6c66090623"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonKey.lean",
+          "sha256": "3f04d9f48b4458414b0a78d7e173b879574241649fe099991ccc5e7b49a367f4"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLine.lean",
+          "sha256": "720e2d5f646c0d3e98cad64bd3cae326b19863b215ebcb8bd52ac78cb969987e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Line.lean",
+          "sha256": "ab97843c944e8d3d397452839a28f0a1b7e0f47162b990743acad02fd88e3a53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineEnds.lean",
+          "sha256": "23a4f47822cccf184c51590a932359f88a9e57317514927b952cf400be08038a"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLineTail.lean",
+          "sha256": "a9b0bf9620029f5a7c5c979c9ad9b17cd3cab63ed36bc47ce7730807e65ae234"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLineHead.lean",
+          "sha256": "2e56aa11888e33d51020a4a313800d3d059a14952233c67c07ea666d67a1fe24"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Joined.lean",
+          "sha256": "ba9fdb5f3027e2c01c9ee7dfcdfb5035dbe1fbd9b883ba15eaf895ab7cf6e62b"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineLabel.lean",
+          "sha256": "7cd715e9250c213d2c7372619eaf59599381b12aafc9a4995677c9a87d139721"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/IsChord.lean",
+          "sha256": "c5e446872bfbc87175456e7f0e819c35de00489d41821bae1d3de4b8ae9568d4"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LoopCount.lean",
+          "sha256": "f6bd4aa6ebe9b95d22fc7aae9331e5deee40ad3e8b50547d12ee2d7dbbde5b12"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionValue.lean",
+          "sha256": "4d95127c2623573830adc260713276ed182fcd12dbea48397e569065075fbb6b"
+        },
+        {
+          "path": "QED/Frozen/Graded/Flavoring.lean",
+          "sha256": "c567618ec40f575099081e6718abf78f4c8f8800949b08efc2a3422d875dd052"
+        },
+        {
+          "path": "QED/Frozen/Graded/FermionFlavor.lean",
+          "sha256": "9e4f1f4481c384807e84ea618b3bd5effdce6cd02fc746ee1d7e2825b3fa50d5"
+        },
+        {
+          "path": "QED/Frozen/Graded/Preserves.lean",
+          "sha256": "f0bdc4688f7a9bab8188f1744ea0cd46971b71b57e9a61de541051f80e41e5c8"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ClosedLoop.lean",
+          "sha256": "fae7c6695f07de7d1ac53871ac52cce49b1118ed0892894521d512801b21a12f"
+        },
+        {
+          "path": "QED/Frozen/Graded/LoopWeight.lean",
+          "sha256": "7bbddd925532c20115c9f2de880192ac2bb9a2cfe7002a4c82d44c0a22f7192a"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexFactor.lean",
+          "sha256": "11cc4a1bd4b4557194e60eba9b8ed1ce22f53c06c9897e388a9e27f9fbce498e"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Gamma.lean",
+          "sha256": "b3f35f90f3108b6d7f065194ee3388b2fce773f00f1e07ce05f5ef1c658fc9f8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Lower.lean",
+          "sha256": "fbef13d182bd38c9bd39cdc4e13738800fb25feb443a6726963d1c42c21a8e0c"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Slash.lean",
+          "sha256": "4f3b64e27e7ff4d3b0ea9b69916c136099d045cc615dc402fd9fc98f53016676"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PsiMomentum.lean",
+          "sha256": "50d02f02cf344783ada58f444ff592c0214e9741a850bcbdb281f5bb15ac9c14"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PhotonMomentum.lean",
+          "sha256": "d84f0c309287c466649dc110d8a4aefd29fec5d2324d894f32a3479cb8c3562c"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/ElectronPropagator.lean",
+          "sha256": "3795db2b6a768cad363c54e526e879e4579f3f369bdc1bc620d703d34475ee58"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/PhotonPropagator.lean",
+          "sha256": "30ef99bc24e236e4a59ad6dc39fa97a7d71adf997ebb7fee6c7ba4a981c154fb"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionAmplitude.lean",
+          "sha256": "8191e479acdb67b34acafb531d290f43fcb5176e123c21c385b5b6dfeee0d73c"
+        },
+        {
+          "path": "QED/Frozen/Graded/RegulatedAmplitude.lean",
+          "sha256": "3fffdced861ac23ba08e43c42269e4b5fb182e11bd45ba7f3a1351cfe589f758"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/ChordMomentum.lean",
+          "sha256": "7d4d372d59b8120a9fa213370d8564fe846733d1c599846f74376f143528a87e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalMomentum.lean",
+          "sha256": "444be78b3c79fdc832fb8e7dbbbcd038abeccb1b3f236a84589164b7b9dba99b"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LineMomentum.lean",
+          "sha256": "ea93293ab66f8a3baa07709143d5d804ec839e1a03777dbba2b4d0d863907645"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelectedPart.lean",
+          "sha256": "1852edd719cc1d81597c26af7cf9f87d931a84dbe19e9de345ae1af58093fc31"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalsAttached.lean",
+          "sha256": "5ed9a270cba470ee016b75483d817e7a489de233f21d3319e1078a93d8548a4f"
+        },
+        {
+          "path": "QED/Frozen/WickModel/VerticesConnected.lean",
+          "sha256": "13511ae7fe92466c0a92d6f3cad77e46e337dd4bdedcb71575ecc34a56032c9d"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsBridge.lean",
+          "sha256": "e3e345d60564722dd3508445e0b5e944fa3185f85ca2fdd4e4eeac94fd735f6c"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsOnePI.lean",
+          "sha256": "8d22227e74b6b1de6e3e7b8161029c6535b7fcd18a9f902fcca1447be8ab4002"
+        },
+        {
+          "path": "QED/Frozen/Graded/OnePIPart.lean",
+          "sha256": "eac69d0adc91737c7beb4edb66ebac3af01554e0ba0b3eb346b5eedfed832079"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelfEnergyPart.lean",
+          "sha256": "b1ffc448fd90472fd1c89ccdc494db3b5f74bb92db929de7661c8730676657bb"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsOnShellAt.lean",
+          "sha256": "a75b9addc7686f1654afa54e6373985fe6271de24ba0afcd52f12b2406522967"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsChargeNormalizedAt.lean",
+          "sha256": "6181452359377b873d01153dcf79b9b0a1279768756e11f67e9e3de97f46b346"
+        },
+        {
+          "path": "QED/Frozen/Graded/VertexPart.lean",
+          "sha256": "066ba6b8ed69d35b08edad79055f3103466cedfbcf6f266321a54f3c88c04ae7"
+        },
+        {
+          "path": "QED/Frozen/Graded/VacuumPolarizationPart.lean",
+          "sha256": "f1845cbe9c9b8fe3dfc2efb29ab4692cdfda0887dbfdb3d5f2484a5245d19b44"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsPhotonOnShellAt.lean",
+          "sha256": "cd2576b4b72beef6b966d907cb489ce5bf5e1a0dc29ebe92a88e4901bd135103"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsRenormalizedThrough.lean",
+          "sha256": "470ac91343e46f3db894e97fa22bce5da17a392cc970326641223d3e1bb21e28"
+        },
+        {
+          "path": "QED/Frozen/Lepton/HeavyLepton.lean",
+          "sha256": "bb543ddfe5374b7028cb59af670399a4185d1f53cdea0af99f6c0390e54fad53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsMass.lean",
+          "sha256": "4fbb3fa28ac47219e73cdc1acb30e4f533ddbcf1fa7424ac4e76a40cb74c12c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsLoopCoeff.lean",
+          "sha256": "1f422a4c65084cdaa346066d9f8cea04271bad8cdbac16f064ba1abab63e8bf7"
+        },
+        {
+          "path": "QED/Frozen/Lepton/LeptonFlavors.lean",
+          "sha256": "049c426e584671cd5d973a5eff9030d15df52ae0045c8749cb83f783e9d15287"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/ElectronFlavors.lean",
+          "sha256": "d6e6ff80d7182670193feb479216158db18f6318780a7494f85cef0de3855d01"
+        },
+        {
+          "path": "QED/Frozen/Graded/LeptonRep.lean",
+          "sha256": "81b0a54f85c8bf7c3b9392378f573d2be184418fac9502146eec185ade05783e"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsOrderNineShareLimit.lean",
+          "sha256": "821dcb59945e9ca9ec861d8ac844ee81809aa399f1adf0eb6af61ae254e06481"
+        },
+        {
+          "path": "QED/Frozen/Graded/FamilyVertex.lean",
+          "sha256": "100056b3a4bc3adeb83eb7b62c74494d4bf09514de340062efc69674ff4a8c5b"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsFamilyVertexLimit.lean",
+          "sha256": "2323fbb8078c4094c180eb454759e3237b4902a16a3200527e63ed483be7bdfe"
+        },
+        {
+          "path": "QED/Frozen/Graded/CountertermsWithLevel.lean",
+          "sha256": "d75a1306160c7d4b870b9c0f1b254651c62a96a7968bd716fbae1567418d86c8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/LorentzGen.lean",
+          "sha256": "39598d4ab4273e5e449fe524b2513bb80683885ac011255c66b8bdf351849b49"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/IsFormFactorPair.lean",
+          "sha256": "6ee27d4525ed478a020c9c0b53d21c4daac42b2cd0245dd86d7e098c9ec6520c"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/OnOpenLine.lean",
+          "sha256": "2013f6b9a17592a0aa7437836c451c894804574152bec4bf219929e2645980c8"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/SameElement.lean",
+          "sha256": "7b73c9d70b8a7936ccce6c53f83a5227ad970555b60491c785151dba28344f6d"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/VertexOrder.lean",
+          "sha256": "4fad0fce5ca459587d02b230720040a3d11afaa4b3864e0c508f655611d1b912"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsVPElement.lean",
+          "sha256": "febda5b341216f5fb9b81f8febeca44640d312ca4601acc5625aaa857822e265"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsSetIIa.lean",
+          "sha256": "5d54d5530c9587bb865e645cd1bc527fd4ae4dc9229d7a3445bb5b9d7acfc4d2"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/IsOpenLineOnly.lean",
+          "sha256": "2ee89a04f764773afbf5849cac63ba8dc2d6d644ef666820cfee3c2325898b3f"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsLevelTwoInsertion.lean",
+          "sha256": "1a4be10231e7f5455443e7ee7aab1168c5f30ce574883150b1e764b80fb97e81"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelfEnergySelPart.lean",
+          "sha256": "6bb4f9633236f741509f47e8911aa0197be0a564c1a39944ea664a61e1186159"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsOnShellSelAt.lean",
+          "sha256": "3f2887273257f232a7f6ca57bc0e018b7a2a6aceca8eb4f3eb3e5a8380cfdd45"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsTwoLoopVPSelfEnergy.lean",
+          "sha256": "5c80535b502626c5a916a99acb3bfa82c7fedd88bbf73f73cd84f5a2dfca9a79"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsChargeNormalizedSelAt.lean",
+          "sha256": "707b1c43593581b824f7ac2c3629d0b9aa95ff97ab60aec4e532069c6a32c599"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/IsSetA.lean",
+          "sha256": "4decfdc7f81403c9711987ac9df40c40315247c235eedbc1b715e3c29adab24f"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsTwoLoopVPShareOnShell.lean",
+          "sha256": "6babe0908c0846bfa77672495cb82983e42ec7dd47243758055db67a161e1010"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/KappaFour.lean",
+          "sha256": "ef5cdd917b3c752baf0174878a641465141331b2e1edfed9f6164aa06bca2443"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/FFour.lean",
+          "sha256": "446c318a1753b109ecfc578e29202d6da9f191115280dcb107717722c3a57ebf"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/A1EightSetIIa.lean",
+          "sha256": "356fa3bcdeeb079f30f00df05d7b5a9b813d7fbbf68680a89f2b96fa2987e5df"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/PiHatTwo.lean",
+          "sha256": "25defde07e2980e30d0c64a28592ae923891f9ecd52572af4d4bf1cf56479eea"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/PiHatFour.lean",
+          "sha256": "328b34d4f24051387442d9ff4c0c8a2f0227275b79c4fa8de7259cc61947a86b"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/KsRhoFour.lean",
+          "sha256": "2bc50046e83dad6270036003e462469665edc765e14f540aebb18ce391a91987"
+        }
+      ],
+      "implementation": {
+        "module": "QED.Provider.FourLoop.IsOrderNineShareLimitIIa",
+        "export": "QED.Provider.FourLoop.isOrderNineShareLimit_IIa"
+      },
+      "state": "SEALED",
+      "prefix_sha256": "18587b37506799a6f980b235716c2e82b86dd78d6d7aff87cb806ab0ea7d2b57",
+      "suffix_sha256": "fa00593dfe7bbc3a9e24c9c8d57e729dcfcb5b30fbdfa40d5367608164f9e44c",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "fourloop.is_order_nine_share_limit_iic_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group II(c); counterterm part as in Kinoshita-Nio (2006) eq. (35); D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.is_order_nine_share_limit_iic",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/IsOrderNineShareLimitIIc.lean",
+      "export": "QED.FourLoop.isOrderNineShareLimit_IIc",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.is_order_nine_share_limit_iic",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "82707fd565a4218d55db21dc69300a419101280ac655681289b5ebb529695b31",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/Wick/VertexKind.lean",
+          "sha256": "ee786e1116b55101396877eddf7aa83a257aac6ff8bff0beecfd314ca4e07033"
+        },
+        {
+          "path": "QED/Frozen/Wick/FermionVertex.lean",
+          "sha256": "c720367450a8e8556e4e9ccf38c237cfea9527235e2a30627e31dd94a43090c0"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+          "sha256": "a0c8fe006f408938af3d54e3b9b476a51b10f758c69077579bdc8708e492f8d9"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonSlot.lean",
+          "sha256": "8382c7d4765e53caf44f3124a9d4fb9b4c8716b8a02bb087263e45822245da21"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Contraction.lean",
+          "sha256": "f6d589bdb20dad502db2ee4e956fc07e0b7773d50f94e4f21a82a6a8af71c4fd"
+        },
+        {
+          "path": "QED/Frozen/Graded/CtVertex.lean",
+          "sha256": "0ee0d168b3bbb5de9ededf72c0456630b8654a0a7db8328c4e93e2696c110483"
+        },
+        {
+          "path": "QED/Frozen/Graded/Grading.lean",
+          "sha256": "cc507b8f76eb42be41bd63352455808bf82deb67ce7a430f1f4734f1a1748460"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Params.lean",
+          "sha256": "7ccc466513e0c9b77e165c331cd80119b2cfd3aa58389634b7553dff9db71a7d"
+        },
+        {
+          "path": "QED/Frozen/Graded/Counterterms.lean",
+          "sha256": "e2a041541f8fda9dd4b8a292bed6cac63cf469e489c4b86250d7c400c4a7033a"
+        },
+        {
+          "path": "QED/Frozen/Lepton/Flavors.lean",
+          "sha256": "f63ee0b1ac08a9efa8d4190c6b43ded2716376112b7f9da2df26d410768763b8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Metric.lean",
+          "sha256": "200d7b9d255ce2dc5e936ecdeebcec40bcac0cbb42c78cb2e0d782c8b22c6a64"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Dot.lean",
+          "sha256": "9342fb96c1584ed7461544f18f20680f98e081829e040c38ef37dc18e68d46a3"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindFintype.lean",
+          "sha256": "6305aab0522d513a0b3f6abf1e11ab160e9673baabdb19389dbc9cf25ad5dbab"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+          "sha256": "f602d0596cc6af8c1ec435704c01da0f813cb3772f7da8a7f9a4c055ab1d4641"
+        },
+        {
+          "path": "QED/Frozen/Graded/GradedOrder.lean",
+          "sha256": "f08615a2d58f5acc05a66801c58a0f8427473222fdb21187cae6fe6b3e7be3c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionSign.lean",
+          "sha256": "aac966cd1dc7dd5f56c3cad02aad576bd64fe0033ca6c64c2a922ed8e3d29efb"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/JointEnergyFirstIntegral.lean",
+          "sha256": "396a299022fb8c9f9ae33a3b9ab122291ca4a03a31c96e8efe9be8bf8d3e1c89"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLine.lean",
+          "sha256": "8671cfd639c69c7b4b57a84f11ffa388059cbac0706c2e7f5efc8a6c66090623"
+        },
+        {
+          "path": "QED/Frozen/Wick/PhotonKey.lean",
+          "sha256": "3f04d9f48b4458414b0a78d7e173b879574241649fe099991ccc5e7b49a367f4"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLine.lean",
+          "sha256": "720e2d5f646c0d3e98cad64bd3cae326b19863b215ebcb8bd52ac78cb969987e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Line.lean",
+          "sha256": "ab97843c944e8d3d397452839a28f0a1b7e0f47162b990743acad02fd88e3a53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineEnds.lean",
+          "sha256": "23a4f47822cccf184c51590a932359f88a9e57317514927b952cf400be08038a"
+        },
+        {
+          "path": "QED/Frozen/WickModel/FermionLineTail.lean",
+          "sha256": "a9b0bf9620029f5a7c5c979c9ad9b17cd3cab63ed36bc47ce7730807e65ae234"
+        },
+        {
+          "path": "QED/Frozen/WickModel/PhotonLineHead.lean",
+          "sha256": "2e56aa11888e33d51020a4a313800d3d059a14952233c67c07ea666d67a1fe24"
+        },
+        {
+          "path": "QED/Frozen/WickModel/Joined.lean",
+          "sha256": "ba9fdb5f3027e2c01c9ee7dfcdfb5035dbe1fbd9b883ba15eaf895ab7cf6e62b"
+        },
+        {
+          "path": "QED/Frozen/WickModel/LineLabel.lean",
+          "sha256": "7cd715e9250c213d2c7372619eaf59599381b12aafc9a4995677c9a87d139721"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/IsChord.lean",
+          "sha256": "c5e446872bfbc87175456e7f0e819c35de00489d41821bae1d3de4b8ae9568d4"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LoopCount.lean",
+          "sha256": "f6bd4aa6ebe9b95d22fc7aae9331e5deee40ad3e8b50547d12ee2d7dbbde5b12"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionValue.lean",
+          "sha256": "4d95127c2623573830adc260713276ed182fcd12dbea48397e569065075fbb6b"
+        },
+        {
+          "path": "QED/Frozen/Graded/Flavoring.lean",
+          "sha256": "c567618ec40f575099081e6718abf78f4c8f8800949b08efc2a3422d875dd052"
+        },
+        {
+          "path": "QED/Frozen/Graded/FermionFlavor.lean",
+          "sha256": "9e4f1f4481c384807e84ea618b3bd5effdce6cd02fc746ee1d7e2825b3fa50d5"
+        },
+        {
+          "path": "QED/Frozen/Graded/Preserves.lean",
+          "sha256": "f0bdc4688f7a9bab8188f1744ea0cd46971b71b57e9a61de541051f80e41e5c8"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ClosedLoop.lean",
+          "sha256": "fae7c6695f07de7d1ac53871ac52cce49b1118ed0892894521d512801b21a12f"
+        },
+        {
+          "path": "QED/Frozen/Graded/LoopWeight.lean",
+          "sha256": "7bbddd925532c20115c9f2de880192ac2bb9a2cfe7002a4c82d44c0a22f7192a"
+        },
+        {
+          "path": "QED/Frozen/Wick/VertexFactor.lean",
+          "sha256": "11cc4a1bd4b4557194e60eba9b8ed1ce22f53c06c9897e388a9e27f9fbce498e"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Gamma.lean",
+          "sha256": "b3f35f90f3108b6d7f065194ee3388b2fce773f00f1e07ce05f5ef1c658fc9f8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Lower.lean",
+          "sha256": "fbef13d182bd38c9bd39cdc4e13738800fb25feb443a6726963d1c42c21a8e0c"
+        },
+        {
+          "path": "QED/Frozen/Algebra/Slash.lean",
+          "sha256": "4f3b64e27e7ff4d3b0ea9b69916c136099d045cc615dc402fd9fc98f53016676"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PsiMomentum.lean",
+          "sha256": "50d02f02cf344783ada58f444ff592c0214e9741a850bcbdb281f5bb15ac9c14"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/PhotonMomentum.lean",
+          "sha256": "d84f0c309287c466649dc110d8a4aefd29fec5d2324d894f32a3479cb8c3562c"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/ElectronPropagator.lean",
+          "sha256": "3795db2b6a768cad363c54e526e879e4579f3f369bdc1bc620d703d34475ee58"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/PhotonPropagator.lean",
+          "sha256": "30ef99bc24e236e4a59ad6dc39fa97a7d71adf997ebb7fee6c7ba4a981c154fb"
+        },
+        {
+          "path": "QED/Frozen/Graded/ContractionAmplitude.lean",
+          "sha256": "8191e479acdb67b34acafb531d290f43fcb5176e123c21c385b5b6dfeee0d73c"
+        },
+        {
+          "path": "QED/Frozen/Graded/RegulatedAmplitude.lean",
+          "sha256": "3fffdced861ac23ba08e43c42269e4b5fb182e11bd45ba7f3a1351cfe589f758"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/ChordMomentum.lean",
+          "sha256": "7d4d372d59b8120a9fa213370d8564fe846733d1c599846f74376f143528a87e"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalMomentum.lean",
+          "sha256": "444be78b3c79fdc832fb8e7dbbbcd038abeccb1b3f236a84589164b7b9dba99b"
+        },
+        {
+          "path": "QED/Frozen/TwoLoop/LineMomentum.lean",
+          "sha256": "ea93293ab66f8a3baa07709143d5d804ec839e1a03777dbba2b4d0d863907645"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelectedPart.lean",
+          "sha256": "1852edd719cc1d81597c26af7cf9f87d931a84dbe19e9de345ae1af58093fc31"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ExternalsAttached.lean",
+          "sha256": "5ed9a270cba470ee016b75483d817e7a489de233f21d3319e1078a93d8548a4f"
+        },
+        {
+          "path": "QED/Frozen/WickModel/VerticesConnected.lean",
+          "sha256": "13511ae7fe92466c0a92d6f3cad77e46e337dd4bdedcb71575ecc34a56032c9d"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsBridge.lean",
+          "sha256": "e3e345d60564722dd3508445e0b5e944fa3185f85ca2fdd4e4eeac94fd735f6c"
+        },
+        {
+          "path": "QED/Frozen/WickModel/IsOnePI.lean",
+          "sha256": "8d22227e74b6b1de6e3e7b8161029c6535b7fcd18a9f902fcca1447be8ab4002"
+        },
+        {
+          "path": "QED/Frozen/Graded/OnePIPart.lean",
+          "sha256": "eac69d0adc91737c7beb4edb66ebac3af01554e0ba0b3eb346b5eedfed832079"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelfEnergyPart.lean",
+          "sha256": "b1ffc448fd90472fd1c89ccdc494db3b5f74bb92db929de7661c8730676657bb"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsOnShellAt.lean",
+          "sha256": "a75b9addc7686f1654afa54e6373985fe6271de24ba0afcd52f12b2406522967"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsChargeNormalizedAt.lean",
+          "sha256": "6181452359377b873d01153dcf79b9b0a1279768756e11f67e9e3de97f46b346"
+        },
+        {
+          "path": "QED/Frozen/Graded/VertexPart.lean",
+          "sha256": "066ba6b8ed69d35b08edad79055f3103466cedfbcf6f266321a54f3c88c04ae7"
+        },
+        {
+          "path": "QED/Frozen/Graded/VacuumPolarizationPart.lean",
+          "sha256": "f1845cbe9c9b8fe3dfc2efb29ab4692cdfda0887dbfdb3d5f2484a5245d19b44"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsPhotonOnShellAt.lean",
+          "sha256": "cd2576b4b72beef6b966d907cb489ce5bf5e1a0dc29ebe92a88e4901bd135103"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsRenormalizedThrough.lean",
+          "sha256": "470ac91343e46f3db894e97fa22bce5da17a392cc970326641223d3e1bb21e28"
+        },
+        {
+          "path": "QED/Frozen/Lepton/HeavyLepton.lean",
+          "sha256": "bb543ddfe5374b7028cb59af670399a4185d1f53cdea0af99f6c0390e54fad53"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsMass.lean",
+          "sha256": "4fbb3fa28ac47219e73cdc1acb30e4f533ddbcf1fa7424ac4e76a40cb74c12c3"
+        },
+        {
+          "path": "QED/Frozen/WickModel/ParamsLoopCoeff.lean",
+          "sha256": "1f422a4c65084cdaa346066d9f8cea04271bad8cdbac16f064ba1abab63e8bf7"
+        },
+        {
+          "path": "QED/Frozen/Lepton/LeptonFlavors.lean",
+          "sha256": "049c426e584671cd5d973a5eff9030d15df52ae0045c8749cb83f783e9d15287"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/ElectronFlavors.lean",
+          "sha256": "d6e6ff80d7182670193feb479216158db18f6318780a7494f85cef0de3855d01"
+        },
+        {
+          "path": "QED/Frozen/Graded/LeptonRep.lean",
+          "sha256": "81b0a54f85c8bf7c3b9392378f573d2be184418fac9502146eec185ade05783e"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsOrderNineShareLimit.lean",
+          "sha256": "821dcb59945e9ca9ec861d8ac844ee81809aa399f1adf0eb6af61ae254e06481"
+        },
+        {
+          "path": "QED/Frozen/Graded/FamilyVertex.lean",
+          "sha256": "100056b3a4bc3adeb83eb7b62c74494d4bf09514de340062efc69674ff4a8c5b"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsFamilyVertexLimit.lean",
+          "sha256": "2323fbb8078c4094c180eb454759e3237b4902a16a3200527e63ed483be7bdfe"
+        },
+        {
+          "path": "QED/Frozen/Graded/CountertermsWithLevel.lean",
+          "sha256": "d75a1306160c7d4b870b9c0f1b254651c62a96a7968bd716fbae1567418d86c8"
+        },
+        {
+          "path": "QED/Frozen/Algebra/LorentzGen.lean",
+          "sha256": "39598d4ab4273e5e449fe524b2513bb80683885ac011255c66b8bdf351849b49"
+        },
+        {
+          "path": "QED/Frozen/OneLoop/IsFormFactorPair.lean",
+          "sha256": "6ee27d4525ed478a020c9c0b53d21c4daac42b2cd0245dd86d7e098c9ec6520c"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/OnOpenLine.lean",
+          "sha256": "2013f6b9a17592a0aa7437836c451c894804574152bec4bf219929e2645980c8"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/SameElement.lean",
+          "sha256": "7b73c9d70b8a7936ccce6c53f83a5227ad970555b60491c785151dba28344f6d"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/VertexOrder.lean",
+          "sha256": "4fad0fce5ca459587d02b230720040a3d11afaa4b3864e0c508f655611d1b912"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsVPElement.lean",
+          "sha256": "febda5b341216f5fb9b81f8febeca44640d312ca4601acc5625aaa857822e265"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsSetIIc.lean",
+          "sha256": "1b29dc8a45bf574f0d348e8b6d19c45d5f2115f4504449df502d8f148850126b"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/IsOpenLineOnly.lean",
+          "sha256": "2ee89a04f764773afbf5849cac63ba8dc2d6d644ef666820cfee3c2325898b3f"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsLevelTwoInsertion.lean",
+          "sha256": "1a4be10231e7f5455443e7ee7aab1168c5f30ce574883150b1e764b80fb97e81"
+        },
+        {
+          "path": "QED/Frozen/Graded/SelfEnergySelPart.lean",
+          "sha256": "6bb4f9633236f741509f47e8911aa0197be0a564c1a39944ea664a61e1186159"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsOnShellSelAt.lean",
+          "sha256": "3f2887273257f232a7f6ca57bc0e018b7a2a6aceca8eb4f3eb3e5a8380cfdd45"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsVPChainSelfEnergy.lean",
+          "sha256": "29bf833d71999bb83bc3bfb876a22e612ff27439557594d8c338bfb9e14cfb3e"
+        },
+        {
+          "path": "QED/Frozen/Graded/IsChargeNormalizedSelAt.lean",
+          "sha256": "707b1c43593581b824f7ac2c3629d0b9aa95ff97ab60aec4e532069c6a32c599"
+        },
+        {
+          "path": "QED/Frozen/VPChain/IsVPChain.lean",
+          "sha256": "e3458240335ba011ccd1649e6252aa7d74cd73ea0c4114bc0e92dd99eed94910"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/IsVPChainTwoShareOnShell.lean",
+          "sha256": "cee06b58b11ff551d115d73d7ca6c13d423ab8ccd2f05ed8bf4aa9593cfcc74a"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/A1EightSetIIc.lean",
+          "sha256": "27943b4a26839881c85bde642f4490edbbea196a77f328965c0402c4132a2f48"
+        }
+      ],
+      "implementation": {
+        "module": "QED.Provider.FourLoop.IsOrderNineShareLimitIIc",
+        "export": "QED.Provider.FourLoop.isOrderNineShareLimit_IIc"
+      },
+      "state": "SEALED",
+      "prefix_sha256": "79aea1b799957979692473caac378bdf1e09a81060ce1d517bd0fb42e02161aa",
+      "suffix_sha256": "fa00593dfe7bbc3a9e24c9c8d57e729dcfcb5b30fbdfa40d5367608164f9e44c",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "fourloop.a1_eight_set_ia_bounds_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group I(a): proved rational bounds; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.a1_eight_set_ia_bounds",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/A1EightSetIaBounds.lean",
+      "export": "QED.FourLoop.a1EightSetIa_bounds",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.a1_eight_set_ia_bounds",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "0034322b4206fb55be7cdd103e2e70506d4fe372ae2c37839d5d47d632c56dca",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/FourLoop/A1EightSetIa.lean",
+          "sha256": "e86588e9ebb981e99dddfa9277d3b4e92520ed28de3d8206590e7e50c5311d90"
+        }
+      ],
+      "implementation": {
+        "module": "QED.Provider.FourLoop.A1EightSetIaBounds",
+        "export": "QED.Provider.FourLoop.a1EightSetIa_bounds"
+      },
+      "state": "SEALED",
+      "prefix_sha256": "5faa3e86b4ca921d76cb5eb7d03e4671902329016031abfba6da80f4f52bd0b3",
+      "suffix_sha256": "fa00593dfe7bbc3a9e24c9c8d57e729dcfcb5b30fbdfa40d5367608164f9e44c",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "fourloop.a1_eight_set_ib_bounds_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group I(b): proved rational bounds; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.a1_eight_set_ib_bounds",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/A1EightSetIbBounds.lean",
+      "export": "QED.FourLoop.a1EightSetIb_bounds",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.a1_eight_set_ib_bounds",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "b742a574b2a067b6b1a9f405a8cef7839c839ada65991146273aa78d8fdb13d3",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/FourLoop/A1EightSetIb.lean",
+          "sha256": "012a71baa6dea9fe1e7feddae7d727eab23d68a6592a7a97fb0f6d7aa28f7603"
+        }
+      ],
+      "implementation": {
+        "module": "QED.Provider.FourLoop.A1EightSetIbBounds",
+        "export": "QED.Provider.FourLoop.a1EightSetIb_bounds"
+      },
+      "state": "SEALED",
+      "prefix_sha256": "444573a4f643d83c75307852f42ea41b617e11addd098d1abee6273eb5cfad3a",
+      "suffix_sha256": "fa00593dfe7bbc3a9e24c9c8d57e729dcfcb5b30fbdfa40d5367608164f9e44c",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "fourloop.a1_eight_set_iia_bounds_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group II(a): proved rational bounds; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.a1_eight_set_iia_bounds",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/A1EightSetIIaBounds.lean",
+      "export": "QED.FourLoop.a1EightSetIIa_bounds",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.a1_eight_set_iia_bounds",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "b338fba134943d21ee125c1a27c2540fa8a1e98071416698d9f51b589d82e56e",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/ThreeLoop/KappaFour.lean",
+          "sha256": "ef5cdd917b3c752baf0174878a641465141331b2e1edfed9f6164aa06bca2443"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/FFour.lean",
+          "sha256": "446c318a1753b109ecfc578e29202d6da9f191115280dcb107717722c3a57ebf"
+        },
+        {
+          "path": "QED/Frozen/FourLoop/A1EightSetIIa.lean",
+          "sha256": "356fa3bcdeeb079f30f00df05d7b5a9b813d7fbbf68680a89f2b96fa2987e5df"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/PiHatTwo.lean",
+          "sha256": "25defde07e2980e30d0c64a28592ae923891f9ecd52572af4d4bf1cf56479eea"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/PiHatFour.lean",
+          "sha256": "328b34d4f24051387442d9ff4c0c8a2f0227275b79c4fa8de7259cc61947a86b"
+        },
+        {
+          "path": "QED/Frozen/ThreeLoop/KsRhoFour.lean",
+          "sha256": "2bc50046e83dad6270036003e462469665edc765e14f540aebb18ce391a91987"
+        }
+      ],
+      "implementation": {
+        "module": "QED.Provider.FourLoop.A1EightSetIIaBounds",
+        "export": "QED.Provider.FourLoop.a1EightSetIIa_bounds"
+      },
+      "state": "SEALED",
+      "prefix_sha256": "6e775051916883668cfa9864d2385b0c5492b78da39435f94eb901a641167bd7",
+      "suffix_sha256": "fa00593dfe7bbc3a9e24c9c8d57e729dcfcb5b30fbdfa40d5367608164f9e44c",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "fourloop.a1_eight_set_iic_bounds_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "user of the he6 session",
+        "approved_at": "2026-12-26",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ahkn-2012-tenth sha256:c1ce4971f5525832f268a74d683eed01c832c5c199adb6eb11da272c3dd5ab07",
+        "range": "Table I, group II(c): proved rational bounds; D-77"
+      },
+      "contract": {
+        "id": "qed_dev.packetFour1.a1_eight_set_iic_bounds",
+        "version": "1"
+      },
+      "path": "QED/Frozen/FourLoop/A1EightSetIIcBounds.lean",
+      "export": "QED.FourLoop.a1EightSetIIc_bounds",
+      "split_policy": {
+        "source_group": "qed_dev.packetFour1.a1_eight_set_iic_bounds",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/campaign/DECISIONS.md#d-77-rulings-of-2026-12-26-four-loop-statement-packet-approved-and-frozen"
+      },
+      "abi_sha256": "e4d8d267cf242cda437c03aa4b6dec7237a03eb1fcfed5fb5ad12e50d185ee8a",
+      "definition_closure": [
+        {
+          "path": "QED/Frozen/FourLoop/A1EightSetIIc.lean",
+          "sha256": "27943b4a26839881c85bde642f4490edbbea196a77f328965c0402c4132a2f48"
+        }
+      ],
+      "implementation": {
+        "module": "QED.Provider.FourLoop.A1EightSetIIcBounds",
+        "export": "QED.Provider.FourLoop.a1EightSetIIc_bounds"
+      },
+      "state": "SEALED",
+      "prefix_sha256": "b0b6bb29910ebe9e35de2203cdbba90aed11f1f7e98487f3d107733e9538d277",
+      "suffix_sha256": "fa00593dfe7bbc3a9e24c9c8d57e729dcfcb5b30fbdfa40d5367608164f9e44c",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
     }
   ]
 }

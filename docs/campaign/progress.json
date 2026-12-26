@@ -836,7 +836,8 @@
     },
     {"date": "2026-12-26", "change": "The contribution of the first 55 four-loop diagrams (groups I(a), I(b), II(a), II(c)) is merged after a rebuild and an independent audit (D-75, FOUR55-AUDIT.md). HIGH.PILOT stays in progress until the two open points of the audit, group labels and counterterm shares, are Lean theorems."},
     {"date": "2026-12-26", "change": "HQ shows a four-loop row, counted in diagrams from four-loops.json, in place of the track HIGH (higher loops toward five-loop QED). The milestones of HIGH stay in this ledger."},
-    {"date": "2026-12-26", "change": "The two open points of the 55-diagram audit are Lean theorems, and each of the groups I(a), I(b), II(a), II(c) has its own limit theorem and coefficient (D-76). HIGH.PILOT is done."}
+    {"date": "2026-12-26", "change": "The two open points of the 55-diagram audit are Lean theorems, and each of the groups I(a), I(b), II(a), II(c) has its own limit theorem and coefficient (D-76). HIGH.PILOT is done."},
+    {"date": "2026-12-26", "change": "The four-loop statements are approved and frozen (D-77): 20 definitions, among them the complete four-loop goal, and 8 proved theorems for the groups I(a), I(b), II(a), II(c)."}
   ],
   "tracks": [
     {
