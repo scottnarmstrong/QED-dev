@@ -157,7 +157,7 @@ own difficulty and its own meter.
 | **IV(b)** | Light-by-light; an extra photon inside the closed loop | 0.8224 | Hard | 0/60 | `░░░░░░░░░░` | Not started |
 | **IV(c)** | Light-by-light; an extra photon on the electron's own line | −1.1385 | Hard | 0/48 | `░░░░░░░░░░` | Not started |
 | **IV(d)** | Light-by-light, with the external field on the electron's own line instead of on the closed loop | −0.9907 | Hard | 0/18 | `░░░░░░░░░░` | Not started |
-| **V** | No electron loops at all: four photons on one electron line | −2.1755 | Hardest | 0/518 | `░░░░░░░░░░` | First experiments in the study |
+| **V** | No electron loops at all: four photons on one electron line | −2.1755 | Hardest | 0/518 | `░░░░░░░░░░` | Limits of 63 diagrams proved in the study; numbers still missing |
 
 `█` checked and merged here · `▒` proved in the working study, not yet checked here · `░` open
 <!-- HQ:fourloops:end -->
