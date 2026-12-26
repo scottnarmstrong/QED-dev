@@ -196,14 +196,15 @@ the described shape, and that the counterterm parts assigned to II(a) and II(c) 
 
 ## Progress
 
-The meters count completed, explicitly listed milestones. They measure neither
-effort nor experimental precision, and they are not an estimate of how much of
-QED has been formalized. Campaign setup is kept separate from mathematical work.
+The meters count completed, explicitly listed milestones, and for four loops completed
+diagrams. They measure neither effort nor experimental precision, and they are not an
+estimate of how much of QED has been formalized. Campaign setup is kept separate from
+mathematical work.
 The longer-term milestone lists will be refined as their sources and statements
 become precise; changes to their scope must be recorded.
 
 <!-- HQ:progress:start -->
-**Ledger updated:** 2026-12-26. Only milestones marked `done` contribute to the meters.
+**Ledger updated:** 2026-12-26. Only milestones marked `done` contribute to the meters; the four-loop row counts diagrams.
 
 | Workstream | Complete | Milestone meter | State |
 | --- | ---: | --- | --- |
@@ -214,7 +215,7 @@ become precise; changes to their scope must be recorded.
 | Complete two-loop calculation | 4/4 | `██████████` 100% | Complete |
 | Complete three-loop calculation | 8/8 | `██████████` 100% | Complete |
 | Muon and tau terms at three loops | 4/4 | `██████████` 100% | Complete |
-| Higher loops toward five-loop QED | 0/5 | `░░░░░░░░░░` 0% | In progress |
+| [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 55/891 | `█░░░░░░░░░` 6% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
 **Tracked Lean source files:** 8192. **Total lines of Lean code:** 2,127,793.

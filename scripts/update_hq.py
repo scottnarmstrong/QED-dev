@@ -68,15 +68,24 @@ def validate(data: dict) -> None:
                 evidence_path(item["validation"])
 
 
-def render(data: dict) -> str:
+def render(data: dict, four: dict) -> str:
     lines = [
         f"**Ledger updated:** {data['updated']}. "
-        "Only milestones marked `done` contribute to the meters.",
+        "Only milestones marked `done` contribute to the meters; "
+        "the four-loop row counts diagrams.",
         "",
         "| Workstream | Complete | Milestone meter | State |",
         "| --- | ---: | --- | --- |",
     ]
+    here = sum(group["here"] for group in four["groups"])
     for track in data["tracks"]:
+        if track["id"] == "HIGH":  # shown as four-loop diagrams, from four-loops.json
+            total = four["total"]
+            state = "Complete" if here == total else "In progress" if here else "Planned"
+            lines.append(
+                f"| [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | "
+                f"{here}/{total} | `{split_meter(here, here, total)}` {100 * here / total:.0f}% | {state} |")
+            continue
         items = track["items"]
         done = sum(item["status"] == "done" for item in items)
         total = len(items)
@@ -171,7 +180,7 @@ def main() -> int:
         four = json.loads(FOUR.read_text(encoding="utf-8"))
         validate_four(four)
         current = README.read_text(encoding="utf-8")
-        expected = splice(current, START, END, render(data))
+        expected = splice(current, START, END, render(data, four))
         expected = splice(expected, FOUR_START, FOUR_END, render_four(four))
         if args.check:
             require(current == expected,
