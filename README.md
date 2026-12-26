@@ -33,10 +33,12 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   vacuum-polarization insertion (3 diagrams), the chain of two one-loop bubbles (1 diagram), the
   vacuum-polarization insertion in the two-loop vertex (12 diagrams), the light-by-light diagrams
   (6 diagrams) and the diagrams without fermion loops (50 diagrams).
-- **Four loops: next.** This is the phase we are starting now: 891 Feynman diagrams, computed by
-  Laporta in 2017 after twenty years of work. We are trying to prove the four-loop coefficient in
-  Lean. Nothing at four loops is proved in this repository yet
-  ([what this involves](#the-next-phase-four-loops)).
+- **Four loops: started.** This is a sum of 891 Feynman diagrams, computed by Laporta in 2017 after
+  twenty years of work. We are trying to prove the four-loop coefficient in Lean. A separate working
+  study has proved numbers for the first 55 diagrams, which are among the easier ones; we are now rebuilding and
+  auditing them for this repository. Nothing at four loops is merged here yet
+  ([what this involves](#the-next-phase-four-loops) ·
+  [progress by group](#four-loop-progress-the-891-diagrams-by-group)).
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
 The one- and two-loop main results were also re-checked by two independent
@@ -115,6 +117,10 @@ supercomputer in Zurich.
    numbers. Such formulas are extremely well tested, but they are fits, not proofs. Six constants had no
    known formula when the paper appeared.
 
+For the story behind the method, see Charlie Wood's article in Quanta Magazine,
+[The Algorithm That Lets Particle Physicists Count Higher Than Two](https://www.quantamagazine.org/the-algorithm-that-lets-particle-physicists-count-higher-than-two-20211122/)
+(2021).
+
 **What we are trying to do.** We want to formalize the four-loop calculation in Lean: to prove, starting from
 the rules of QED as at one, two and three loops, that the coefficient exists and lies in an explicit interval.
 Laporta's result is our guide and our comparison, not an assumption. A promising route follows his steps:
@@ -126,8 +132,61 @@ Laporta's result is our guide and our comparison, not an assumption. A promising
 - **Connect it to our model.** Calculations of this kind use dimensional regularization. Our Lean model uses
   heavy regulator particles instead, so we must prove that both give the same coefficient.
 
-This phase is at the planning stage. It is much harder than three loops, where 72 diagrams had to be summed, and
-we do not know yet whether the complete coefficient is within reach.
+This is much harder than three loops, where 72 diagrams had to be summed, and we do not know yet whether the
+complete coefficient is within reach.
+
+### Four-loop progress: the 891 diagrams by group
+
+The diagrams fall into 13 groups, according to where closed electron loops appear in them. Each group has its
+own difficulty and its own meter.
+
+<!-- HQ:fourloops:start -->
+**Updated:** 2026-12-26. **All groups:** `▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░` 55 of 891 diagrams (6%) have a proved number in the working study; 0 of them are checked and merged here.
+
+| Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |
+| --- | --- | ---: | --- | ---: | --- | --- |
+| **I(a)** | One-loop vertex; three separate electron loops on its photon | 0.0009 | Easy | 1/1 | `▒▒▒▒▒▒▒▒▒▒` | Number proved in the study; being checked here |
+| **I(b)** | One-loop vertex; on its photon a plain electron loop and one with a photon inside it | 0.0153 | Easy | 6/6 | `▒▒▒▒▒▒▒▒▒▒` | Number proved in the study; being checked here |
+| **I(c)** | One-loop vertex; an electron loop whose inner photon carries another loop | 0.0111 | Medium | 0/3 | `░░░░░░░░░░` | Not started |
+| **I(d)** | One-loop vertex; one electron loop with two photons inside it | 0.0495 | Hard | 0/15 | `░░░░░░░░░░` | Not started |
+| **II(a)** | Two-loop vertex; on one photon an electron loop with a photon inside it | −0.4205 | Medium | 36/36 | `▒▒▒▒▒▒▒▒▒▒` | Number proved in the study; being checked here |
+| **II(b)** | Two-loop vertex; one electron loop on each of its two photons | −0.0277 | Medium | 0/6 | `░░░░░░░░░░` | Limit proved in the study; number still missing |
+| **II(c)** | Two-loop vertex; two electron loops on the same photon | −0.0734 | Medium | 12/12 | `▒▒▒▒▒▒▒▒▒▒` | Number proved in the study; being checked here |
+| **III** | Three-loop vertex without electron loops; one electron loop on one photon | 1.4176 | Hard | 0/150 | `░░░░░░░░░░` | Not started |
+| **IV(a)** | Light-by-light; an electron loop on one of the photons | 0.5988 | Hard | 0/18 | `░░░░░░░░░░` | Not started |
+| **IV(b)** | Light-by-light; an extra photon inside the closed loop | 0.8224 | Hard | 0/60 | `░░░░░░░░░░` | Not started |
+| **IV(c)** | Light-by-light; an extra photon on the electron's own line | −1.1385 | Hard | 0/48 | `░░░░░░░░░░` | Not started |
+| **IV(d)** | Light-by-light, with the external field on the electron's own line instead of on the closed loop | −0.9907 | Hard | 0/18 | `░░░░░░░░░░` | Not started |
+| **V** | No electron loops at all: four photons on one electron line | −2.1755 | Hardest | 0/518 | `░░░░░░░░░░` | First experiments in the study |
+
+`█` checked and merged here · `▒` proved in the working study, not yet checked here · `░` open
+<!-- HQ:fourloops:end -->
+
+A diagram counts as done when Lean proves an interval for the number that its group contributes, including the
+counterterms and the removal of all regulators. The meters count diagrams, not effort: the 55 diagrams that come
+first are much easier than most of the rest. The contributions are published numerical values
+([Aoyama, Hayakawa, Kinoshita and Nio, 2012](https://arxiv.org/abs/1205.5368), Table I), given for orientation;
+no proof uses them. The difficulty column is our own judgment.
+
+**What makes a group easy or hard**
+
+- **Groups I and II: electron loops on a one- or two-loop vertex (79 diagrams).** An electron loop on a photon
+  line acts like giving that photon a mass and then averaging over the mass. This turns a four-loop diagram into a
+  one- or two-loop diagram with a massive photon, which we know how to handle from three loops. The exception is
+  I(d), with I(c) close behind: they need the three-loop correction to the photon itself, as a function of energy,
+  which we do not have yet.
+- **Group III: one electron loop on a three-loop vertex (150 diagrams).** The same idea works, but the vertex is now the
+  hardest part of the three-loop calculation, the 50 diagrams without electron loops. We need it for every
+  photon mass, not only for mass zero.
+- **Group IV: light-by-light scattering (144 diagrams).** Here photons are joined through a closed electron loop with four or
+  more photons attached. At three loops there were 6 such diagrams, and most of these are the same diagrams with one more loop. Single
+  diagrams have infinities that cancel only in the right sums, so the diagrams must be grouped before they are
+  estimated.
+- **Group V: no electron loops (518 diagrams).** This is the real obstacle. No electron loop means that the massive-photon
+  idea does not apply. All four photons are attached to one electron line, in 74 basic
+  patterns (47 up to mirror image), with overlapping infinities. This is where Laporta's reduction is needed, and
+  this group has the largest contribution. **Whether four loops can be completed depends on this group.** The first
+  test is to carry one hard family of these diagrams all the way to a proved number.
 
 ## Progress
 
@@ -138,7 +197,7 @@ The longer-term milestone lists will be refined as their sources and statements
 become precise; changes to their scope must be recorded.
 
 <!-- HQ:progress:start -->
-**Ledger updated:** 2026-12-25. Only milestones marked `done` contribute to the meters.
+**Ledger updated:** 2026-12-26. Only milestones marked `done` contribute to the meters.
 
 | Workstream | Complete | Milestone meter | State |
 | --- | ---: | --- | --- |
@@ -149,13 +208,14 @@ become precise; changes to their scope must be recorded.
 | Complete two-loop calculation | 4/4 | `██████████` 100% | Complete |
 | Complete three-loop calculation | 8/8 | `██████████` 100% | Complete |
 | Muon and tau terms at three loops | 4/4 | `██████████` 100% | Complete |
-| Higher loops toward five-loop QED | 0/5 | `░░░░░░░░░░` 0% | Planned |
+| Higher loops toward five-loop QED | 0/5 | `░░░░░░░░░░` 0% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
 **Tracked Lean source files:** 6604. **Total lines of Lean code:** 1,852,950.
 <!-- HQ:progress:end -->
 
-The [progress ledger](docs/campaign/progress.json) is the source of these meters.
+The [progress ledger](docs/campaign/progress.json) is the source of these meters, and
+[four-loops.json](docs/campaign/four-loops.json) of the [four-loop table](#four-loop-progress-the-891-diagrams-by-group).
 Update an item's status and evidence, then run:
 
 ```bash
@@ -193,7 +253,7 @@ the limits stated [below](#scientific-targets); the experimental comparison has 
    cancellations, and the muon and tau terms.
 3. **Three loops (done):** prove the complete electron coefficient exactly, and bounds
    for the total with the muon and tau.
-4. **Four loops (next), then five:** prove an explicit interval for each coefficient,
+4. **Four loops (started), then five:** prove an explicit interval for each coefficient,
    including lepton-mass dependence.
 5. **Prediction (planned):** assemble certified coefficient bounds with independent physical
    inputs and the required non-QED contributions to support an experimental test.
@@ -251,8 +311,9 @@ documented with its evidence in
 
 ## Next steps
 
-- **Four loops.** The next phase, described [above](#the-next-phase-four-loops): first a complete small group of
-  diagrams, then one hard group, to measure what the full calculation would cost.
+- **Four loops.** Described [above](#the-next-phase-four-loops). First, rebuild and audit the 55-diagram result of the
+  working study, fix the four-loop statement, and merge both here. Then finish group II, and carry one hard
+  family of group V to a proved number, to measure what the full calculation would cost.
 - **Later.** Five loops and a comparison with the measured value of $a_e$; see the
   [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases).
 
@@ -279,6 +340,7 @@ documented with its evidence in
 | [docs/ERRATA-AND-DEVIATIONS.md](docs/ERRATA-AND-DEVIATIONS.md) | Errors found in the sources and how the formal route departs from them |
 | [docs/campaign/FINDINGS.md](docs/campaign/FINDINGS.md) | Source errata, gaps, and deviations with evidence |
 | [docs/campaign/progress.json](docs/campaign/progress.json) | Milestones, statuses, and completion evidence |
+| [docs/campaign/four-loops.json](docs/campaign/four-loops.json) | The 13 groups of four-loop diagrams and their progress |
 | [sources/manifest.json](sources/manifest.json) | URLs, sizes, SHA-256 hashes, and licenses of pinned sources (bytes not committed) |
 | [lakefile.lean](lakefile.lean), [lean-toolchain](lean-toolchain), [QED.lean](QED.lean) | Lean package `qed`, pinned to Lean and Mathlib `v4.35.0` |
 | [QED/Frozen/](QED/Frozen) | Author-approved frozen declarations and their [manifest](QED/Frozen/manifest.json); immutable, checked by the frozen-anchor guard |

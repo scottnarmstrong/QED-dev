@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "history": [
     {
       "date": "2026-11-07",
@@ -829,6 +829,10 @@
     {
       "date": "2026-12-25",
       "change": "MASS3.LIGHT and MASS3.TOTAL are done: the light-by-light term of a heavy lepton is bounded at small mass ratio, and the numerical total with muon and tau (HMmutau), 1.181233 < C < 1.181235, is sealed after an independent audit (D-74). The interval sees the muon terms, not the tau terms. No draft anchor remains."
+    },
+    {
+      "date": "2026-12-26",
+      "change": "Four loops started. HIGH.PILOT is in progress: a separate working study has proved the limits of 61 of the 891 four-loop diagrams, and numbers for 55 of them; the 55-diagram part is being rebuilt and audited for this repository. HQ has a table of the 13 groups with one meter each (four-loops.json). Nothing at four loops is merged yet, so no milestone is marked done."
     }
   ],
   "tracks": [
@@ -1020,7 +1024,7 @@
       "title": "Higher loops toward five-loop QED",
       "kind": "formal",
       "items": [
-        {"id": "HIGH.PILOT", "title": "First published higher-loop family certified", "status": "planned", "evidence": []},
+        {"id": "HIGH.PILOT", "title": "First published higher-loop family certified", "status": "in_progress", "evidence": []},
         {"id": "HIGH.QUAD", "title": "Certified integration in three or more dimensions", "status": "planned", "evidence": []},
         {"id": "HIGH.SYMBOLIC", "title": "Reusable higher-loop symbolic and renormalization checks", "status": "planned", "evidence": []},
         {"id": "HIGH.NUMERICAL", "title": "Certified higher-dimensional integration for selected families", "status": "planned", "evidence": []},

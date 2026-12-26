@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-26",
+  "total": 891,
+  "note": "here = diagrams whose proved number is merged into this repository, rebuilt and audited; study = diagrams whose number is proved in the separate working study (includes here). Values: Aoyama, Hayakawa, Kinoshita, Nio, arXiv:1205.5368, Table I.",
+  "groups": [
+    {"id": "I(a)", "what": "One-loop vertex; three separate electron loops on its photon", "diagrams": 1, "value": "0.0009", "difficulty": "Easy", "study": 1, "here": 0, "state": "Number proved in the study; being checked here"},
+    {"id": "I(b)", "what": "One-loop vertex; on its photon a plain electron loop and one with a photon inside it", "diagrams": 6, "value": "0.0153", "difficulty": "Easy", "study": 6, "here": 0, "state": "Number proved in the study; being checked here"},
+    {"id": "I(c)", "what": "One-loop vertex; an electron loop whose inner photon carries another loop", "diagrams": 3, "value": "0.0111", "difficulty": "Medium", "study": 0, "here": 0, "state": "Not started"},
+    {"id": "I(d)", "what": "One-loop vertex; one electron loop with two photons inside it", "diagrams": 15, "value": "0.0495", "difficulty": "Hard", "study": 0, "here": 0, "state": "Not started"},
+    {"id": "II(a)", "what": "Two-loop vertex; on one photon an electron loop with a photon inside it", "diagrams": 36, "value": "−0.4205", "difficulty": "Medium", "study": 36, "here": 0, "state": "Number proved in the study; being checked here"},
+    {"id": "II(b)", "what": "Two-loop vertex; one electron loop on each of its two photons", "diagrams": 6, "value": "−0.0277", "difficulty": "Medium", "study": 0, "here": 0, "state": "Limit proved in the study; number still missing"},
+    {"id": "II(c)", "what": "Two-loop vertex; two electron loops on the same photon", "diagrams": 12, "value": "−0.0734", "difficulty": "Medium", "study": 12, "here": 0, "state": "Number proved in the study; being checked here"},
+    {"id": "III", "what": "Three-loop vertex without electron loops; one electron loop on one photon", "diagrams": 150, "value": "1.4176", "difficulty": "Hard", "study": 0, "here": 0, "state": "Not started"},
+    {"id": "IV(a)", "what": "Light-by-light; an electron loop on one of the photons", "diagrams": 18, "value": "0.5988", "difficulty": "Hard", "study": 0, "here": 0, "state": "Not started"},
+    {"id": "IV(b)", "what": "Light-by-light; an extra photon inside the closed loop", "diagrams": 60, "value": "0.8224", "difficulty": "Hard", "study": 0, "here": 0, "state": "Not started"},
+    {"id": "IV(c)", "what": "Light-by-light; an extra photon on the electron's own line", "diagrams": 48, "value": "−1.1385", "difficulty": "Hard", "study": 0, "here": 0, "state": "Not started"},
+    {"id": "IV(d)", "what": "Light-by-light, with the external field on the electron's own line instead of on the closed loop", "diagrams": 18, "value": "−0.9907", "difficulty": "Hard", "study": 0, "here": 0, "state": "Not started"},
+    {"id": "V", "what": "No electron loops at all: four photons on one electron line", "diagrams": 518, "value": "−2.1755", "difficulty": "Hardest", "study": 0, "here": 0, "state": "First experiments in the study"}
+  ],
+  "evidence": []
+}

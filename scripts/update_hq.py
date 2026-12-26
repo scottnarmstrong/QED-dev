@@ -16,6 +16,9 @@ README = ROOT / "README.md"
 START = "<!-- HQ:progress:start -->"
 END = "<!-- HQ:progress:end -->"
 STATUSES = {"planned", "in_progress", "done"}
+FOUR = ROOT / "docs/campaign/four-loops.json"
+FOUR_START = "<!-- HQ:fourloops:start -->"
+FOUR_END = "<!-- HQ:fourloops:end -->"
 KINDS = {"setup", "preparation", "formal", "comparison"}
 
 
@@ -98,6 +101,65 @@ def render(data: dict) -> str:
     return "\n".join(lines)
 
 
+def validate_four(data: dict) -> None:
+    require(data.get("schema_version") == 1, "Unsupported four-loop schema")
+    date.fromisoformat(data["updated"])
+    names = [group["id"] for group in data["groups"]]
+    require(len(set(names)) == len(names), "Duplicate four-loop group")
+    require(sum(group["diagrams"] for group in data["groups"]) == data["total"],
+            "Four-loop groups do not add up to the total")
+    for group in data["groups"]:
+        require(0 <= group["here"] <= group["study"] <= group["diagrams"],
+                f"Invalid four-loop counts: {group['id']}")
+        require(not any("|" in str(value) for value in group.values()),
+                f"Invalid four-loop text: {group['id']}")
+    if any(group["here"] for group in data["groups"]):
+        paths = [evidence_path(value) for value in data["evidence"]]
+        require(any(path.suffix == ".lean" for path in paths)
+                and any(path.suffix == ".md" for path in paths),
+                "Merged four-loop results need Lean evidence and an audit record")
+
+
+def split_meter(here: int, study: int, total: int, width: int = 10) -> str:
+    """Solid: merged and audited here. Shaded: proved in the study only. Any progress shows."""
+    def cells(count: int) -> int:
+        if not count:
+            return 0
+        return width if count == total else min(width - 1, max(1, round(width * count / total)))
+    solid, reached = cells(here), cells(study)
+    return "█" * solid + "▒" * (reached - solid) + "░" * (width - reached)
+
+
+def render_four(data: dict) -> str:
+    groups = data["groups"]
+    here, study = (sum(group[key] for group in groups) for key in ("here", "study"))
+    total = data["total"]
+    lines = [
+        f"**Updated:** {data['updated']}. **All groups:** `{split_meter(here, study, total, 30)}` "
+        f"{study} of {total} diagrams ({100 * study / total:.0f}%) have a proved number in the "
+        f"working study; {here} of them are checked and merged here.",
+        "",
+        "| Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |",
+        "| --- | --- | ---: | --- | ---: | --- | --- |",
+    ]
+    for group in groups:
+        count = group["diagrams"]
+        lines.append(
+            f"| **{group['id']}** | {group['what']} | {group['value']} | {group['difficulty']} | "
+            f"{group['study']}/{count} | `{split_meter(group['here'], group['study'], count)}` | "
+            f"{group['state']} |")
+    lines.extend(["", "`█` checked and merged here · `▒` proved in the working study, not yet "
+                  "checked here · `░` open"])
+    return "\n".join(lines)
+
+
+def splice(text: str, start: str, end: str, body: str) -> str:
+    require(text.count(start) == text.count(end) == 1, f"Expected one pair of markers: {start}")
+    before, rest = text.split(start, 1)
+    _, after = rest.split(end, 1)
+    return before + start + "\n" + body + "\n" + end + after
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true",
@@ -106,12 +168,11 @@ def main() -> int:
     try:
         data = json.loads(LEDGER.read_text(encoding="utf-8"))
         validate(data)
+        four = json.loads(FOUR.read_text(encoding="utf-8"))
+        validate_four(four)
         current = README.read_text(encoding="utf-8")
-        require(current.count(START) == current.count(END) == 1,
-                "Expected one pair of HQ progress markers")
-        before, rest = current.split(START, 1)
-        _, after = rest.split(END, 1)
-        expected = before + START + "\n" + render(data) + "\n" + END + after
+        expected = splice(current, START, END, render(data))
+        expected = splice(expected, FOUR_START, FOUR_END, render_four(four))
         if args.check:
             require(current == expected,
                     "HQ is stale; run python3 scripts/update_hq.py")

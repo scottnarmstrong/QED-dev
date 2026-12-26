@@ -365,7 +365,7 @@ general formal treatment of nested and overlapping divergences and certified num
 many dimensions, both substantial research problems for formal mathematics.
 
 **Not done.** Neither the four-loop nor the five-loop coefficient has yet been formally verified. Four loops is
-the next phase; [HQ](../README.md#the-next-phase-four-loops) explains what it involves.
+the current phase; [HQ](../README.md#the-next-phase-four-loops) explains what it involves and shows the progress.
 
 ## 7. References
 

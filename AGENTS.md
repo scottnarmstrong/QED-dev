@@ -13,7 +13,7 @@ and Mathlib revision in `lean-toolchain` and `lake-manifest.json`), the frozen
 statement anchors (`QED/Frozen/`, bound by `QED/Frozen/manifest.json`), the
 derivation and campaign documents (`docs/`), and the HQ and guard tooling
 (`scripts/`). One, two and three loops are complete, including the muon and tau
-terms; four loops is next and at the planning stage. [STATUS.md](docs/campaign/STATUS.md) has the current
+terms; four loops has started, and nothing of it is merged yet. [STATUS.md](docs/campaign/STATUS.md) has the current
 state; describe a result as proved only when its build, guard and axiom checks
 pass and its audit is recorded.
 
