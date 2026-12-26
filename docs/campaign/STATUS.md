@@ -3,7 +3,7 @@
 [Campaign HQ](../../README.md) · [Decisions](DECISIONS.md) · [Findings](FINDINGS.md) ·
 [Progress ledger](progress.json)
 
-**As of 2026-12-26.** One, two and three loops are complete, including the muon and tau terms at two and three loops. Four loops has started: the first 55 of 891 diagrams, proved in a separate working study, are being rebuilt and audited for this repository ([progress by group](../../README.md#four-loop-progress-the-891-diagrams-by-group)). Nothing at four loops is merged yet.
+**As of 2026-12-26.** One, two and three loops are complete, including the muon and tau terms at two and three loops. Four loops has started: the contribution of the first 55 of 891 diagrams is proved and merged (D-75, [audit](FOUR55-AUDIT.md), [progress by group](../../README.md#four-loop-progress-the-891-diagrams-by-group)).
 
 - **One loop: complete.** The headline (H) proves F₂ → α/2π and g → 2(1 + α/2π) from the general Wick model with its own LSZ amplitude (D-21). The one-loop numerical pilot (Phase 3) is complete (D-34, D-35).
 - **Two loops: complete** in its stated scope (D-44): the headline (HV₃), 16π⁴F₂/e⁴ → A₁⁽⁴⁾ = 197/144 + π²/12 − (π²/2) ln 2 + (3/4)ζ(3) (D-46 to D-48), and with heavy leptons (HM₂) (D-51).
@@ -255,8 +255,8 @@ proof.
 No obligation of the one-, two- and three-loop results is open in their stated scope. The earlier list of
 two-loop obligations is in the history of this file.
 
-1. **Four loops (started).** Now: rebuild and audit the 55-diagram result of the working study, and draft the
-   four-loop statement for approval. No four-loop statement is approved yet. See
+1. **Four loops (started).** Now: prove the two open points of the [55-diagram audit](FOUR55-AUDIT.md) (group labels, counterterm
+   shares), and draft the four-loop statement for approval. No four-loop statement is approved yet. See
    [HQ](../../README.md#four-loop-progress-the-891-diagrams-by-group).
 2. **Optional extensions of finished results.**
    - Two loops: restate the limit for the LSZ amplitude (D-57) as a value of $g$.

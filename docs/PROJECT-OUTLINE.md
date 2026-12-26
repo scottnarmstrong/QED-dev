@@ -15,7 +15,7 @@ the current state.
 | 2. Complete one loop | complete, including the $g$-factor |
 | 3. Certify numerical evaluation | complete for the one-loop pilot |
 | 4. Complete two loops | complete, with the muon and tau terms |
-| 5. Certify higher-loop families | three loops complete: all 72 diagrams exactly, and bounds with the muon and tau. Four loops has [started](../README.md#four-loop-progress-the-891-diagrams-by-group); five loops later |
+| 5. Certify higher-loop families | three loops complete: all 72 diagrams exactly, and bounds with the muon and tau. Four loops has [started](../README.md#four-loop-progress-the-891-diagrams-by-group), with 55 of 891 diagrams proved; five loops later |
 | 6. Assemble an experimental comparison | planned; a [comparison by ordinary arithmetic](THE-COMPUTATION.md#three-loops-against-75-years-of-experiments) is published, not a Lean theorem |
 
 ## 1. Purpose and first target

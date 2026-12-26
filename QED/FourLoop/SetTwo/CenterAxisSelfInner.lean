@@ -1,0 +1,397 @@
+/-
+Portions adapted for a signed insertion from QED/ChainProof/
+SetCRegBndSelfInner.lean.
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0.
+-/
+module
+
+public import QED.FourLoop.SetTwo.CenterAxisAffine
+public import QED.FourLoop.SetTwo.CenterAxisEnds
+public import QED.FourLoop.SetOne.CubicSelfInner
+import all QED.ChainProof.SetCRegBndSelfInner
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FinCases
+
+/-!
+# The inner self-energy with a signed insertion
+-/
+
+@[expose] public section
+
+open Real Set MeasureTheory Filter Topology
+open QED.ChainProof.SetCK QED.ChainProof.SetCRegDisp
+open QED.WickModel (Params)
+open QED.TwoLoop.UnitVPLink (photonD photonVar)
+open QED.ChainPilot.Marked.Coil.Panel.Ports.Single.TraceLine
+open QED.ChainPilot.Marked.Coil.Panel.Ports.Single.TraceLine.SpectralLift.Damped.Ray (Ready)
+namespace QED.ChainPilot.Centered
+noncomputable section
+
+variable {a b C T s t p q x y : ℝ} {R : ℝ → ℝ} {P : Params}
+
+variable {ψ : ℝ → ℝ}
+open QED.TwoLoop.UnitLLink
+
+open QED.TwoLoop.UnitSCLimit QED.TwoLoop.UnitSCClose
+
+private theorem selfInner_correction_slice {T : ℝ} (la : ℝ)
+    (hrd : Ready T ψ)
+    {Y x : ℝ} (hY : Y ∈ Ioo 0 1) (hx : x ∈ Ioo 0 1) :
+    let f := selfInnerRadialCorrection ψ la Y x
+    IntegrableOn f (Ioi 0) ∧ |∫ z in Ioi (0 : ℝ), f z| ≤ 10 / √T := by
+  intro f
+  have hT := hrd.pos
+  let d := 1 - Y
+  let c := Y * d
+  let h := ladderInnerMass 1 la x / x
+  let A := selfInnerTailShift la Y x
+  let R := ψ
+  have hd : 0 < d := sub_pos.mpr hY.2
+  have hc : 0 < c := mul_pos hY.1 hd
+  have hhx : x ≤ h := selfInner_width_le la hx
+  have hh := hx.1.trans_le hhx
+  have hA : 0 < A := div_pos (by positivity) hd
+  have hR : Measurable R := hrd.meas
+  have hD := measurable_deriv R
+  have hf : Measurable f := by
+    unfold f selfInnerRadialCorrection selfInnerRadialHead
+    change Measurable (fun z : ℝ =>
+      ((1 - c / (z + c)) ^ 2 - 1) *
+        (selfK1 Y x / d * R (A + h / d * z) -
+          selfK2 Y x / d ^ 2 * ((z + c) * deriv R (A + h / d * z))))
+    fun_prop
+  let C := 5 * x * c / (√d * √h * √T)
+  let g := fun t : ℝ => C * t ^ (-(3 / 2) : ℝ)
+  let g₀ := fun z : ℝ => g (c + z)
+  have hg : IntegrableOn g (Ioi c) :=
+    (integrableOn_Ioi_rpow_of_lt (by norm_num) hc).const_mul C
+  have hg₀ : IntegrableOn g₀ (Ioi 0) := by
+    have H := (measurePreserving_add_left volume c).integrableOn_comp_preimage
+      (measurableEmbedding_addLeft c) (s := Ioi c) (f := g)
+    rw [show (fun z => c + z) ⁻¹' Ioi c = Ioi 0 by ext z; simp] at H
+    exact H.mpr hg
+  have hB : ∀ᵐ z ∂volume.restrict (Ioi (0 : ℝ)), ‖f z‖ ≤ g₀ z := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with z hz
+    let a := z + c
+    let s := A + h / d * z
+    have ha : 0 < a := add_pos hz hc
+    have hs : 0 < s :=
+      add_pos_of_pos_of_nonneg hA (mul_nonneg (div_nonneg hh.le hd.le) (le_of_lt hz))
+    have hlow : a * h / d ≤ s := by
+      have es : s = (Y ^ 2 + a * h) / d := by
+        dsimp only [s, A, selfInnerTailShift, a, c, d, h]
+        ring
+      rw [es]
+      exact div_le_div_of_nonneg_right (le_add_of_nonneg_left (sq_nonneg _)) hd.le
+    have hroot : √a * √h / √d ≤ √s := by
+      simpa only [Real.sqrt_div (mul_nonneg ha.le hh.le), Real.sqrt_mul ha.le] using
+        Real.sqrt_le_sqrt hlow
+    have hcA : c / a ≤ 1 := (div_le_one ha).2 (le_add_of_nonneg_left hz.le)
+    have hcA₀ : 0 ≤ c / a := div_nonneg hc.le ha.le
+    have hratio : |(1 - c / a) ^ 2 - 1| ≤ 2 * (c / a) := by
+      refine abs_le.2 ⟨by nlinarith only [sq_nonneg (c / a)], ?_⟩
+      nlinarith only [mul_le_mul_of_nonneg_left hcA hcA₀, hcA₀]
+    have hR₁ := geom hrd hs
+    have hD₁ : a * h / d * |deriv R s| ≤ 3 / (2 * √s * √T) := by
+      refine (mul_le_mul_of_nonneg_right hlow (abs_nonneg _)).trans ?_
+      exact geom_slope hrd hs
+    obtain ⟨h₁, h₂⟩ := selfInner_coeff_le hY hx
+    have h₂' : |selfK2 Y x| / h ≤ x :=
+      (div_le_iff₀ hh).2 (h₂.trans (by
+        simpa only [sq] using mul_le_mul_of_nonneg_left hhx hx.1.le))
+    have hx₀ := hx.1.le
+    have hhead : |selfInnerRadialHead R la Y x z| ≤ 5 * x / d * (1 / (2 * √s * √T)) := by
+      have e : |selfK2 Y x| / d ^ 2 * (a * |deriv R s|) =
+          |selfK2 Y x| / h / d * (a * h / d * |deriv R s|) := by
+        field_simp [hh.ne', hd.ne']
+      change |selfK1 Y x / d * R s - selfK2 Y x / d ^ 2 * (a * deriv R s)| ≤ _
+      rw [sub_eq_add_neg]
+      refine (abs_add_le _ _).trans ?_
+      rw [abs_neg]
+      rw [abs_mul, abs_div, abs_of_pos hd, abs_mul, abs_div,
+        abs_of_pos (pow_pos hd 2), abs_mul, abs_of_pos ha, e]
+      calc
+        _ ≤ ((2 * x) / d * (1 / (2 * √s * √T))) + (x / d * (3 / (2 * √s * √T))) :=
+          add_le_add
+            (mul_le_mul (div_le_div_of_nonneg_right h₁ hd.le) hR₁ (abs_nonneg _) (by positivity))
+            (mul_le_mul (div_le_div_of_nonneg_right h₂' hd.le) hD₁ (by positivity)
+              (by positivity))
+        _ = _ := by ring
+    rw [Real.norm_eq_abs]
+    change |((1 - c / a) ^ 2 - 1) * selfInnerRadialHead R la Y x z| ≤ g₀ z
+    rw [abs_mul]
+    calc
+      _ ≤ 2 * (c / a) * (5 * x / d * (1 / (2 * √s * √T))) :=
+        mul_le_mul hratio hhead (abs_nonneg _) (by positivity)
+      _ ≤ 2 * (c / a) * (5 * x / d * (1 / (2 * (√a * √h / √d) * √T))) := by
+        gcongr
+      _ = g₀ z := by
+        change _ = C * (c + z) ^ (-(3 / 2) : ℝ)
+        rw [add_comm c z, show -(3 / 2 : ℝ) = -(1 + 1 / 2) by norm_num,
+          Real.rpow_neg ha.le, Real.rpow_add ha, Real.rpow_one, ← Real.sqrt_eq_rpow]
+        dsimp only [C]
+        field_simp [ha.ne', hd.ne', (Real.sqrt_pos.2 ha).ne', (Real.sqrt_pos.2 hd).ne',
+          (Real.sqrt_pos.2 hh).ne', (Real.sqrt_pos.2 hT).ne']
+        rw [Real.sq_sqrt hd.le]
+  refine ⟨hg₀.mono' hf.aestronglyMeasurable hB, ?_⟩
+  rw [← Real.norm_eq_abs]
+  refine (norm_integral_le_of_norm_le hg₀ hB).trans ?_
+  change (photonTail g c) ≤ _
+  rw [photonTail_eq_Ioi, show g = fun u => C * u ^ (-(3 / 2) : ℝ) by rfl, integral_const_mul,
+    integral_Ioi_rpow_of_lt (by norm_num : -(3 / 2 : ℝ) < -1) hc,
+    show -(3 / 2 : ℝ) + 1 = -(1 / 2) by norm_num, Real.rpow_neg hc.le, ← Real.sqrt_eq_rpow]
+  have hxroot : x ≤ √h :=
+    (Real.le_sqrt_of_sq_le (by nlinarith only [mul_le_mul_of_nonneg_left hx.2.le hx.1.le])).trans
+      (Real.sqrt_le_sqrt hhx)
+  have hyroot : √Y ≤ 1 := by simpa using Real.sqrt_le_sqrt hY.2.le
+  have ec : √c = √Y * √d := Real.sqrt_mul hY.1.le _
+  have ep : x * √c ≤ √h * √d := by
+    rw [ec, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right
+      ((mul_le_of_le_one_right hx.1.le hyroot).trans hxroot) (Real.sqrt_nonneg _)
+  have hec : c / √c = √c := (div_eq_iff (Real.sqrt_pos.2 hc).ne').2
+    (by rw [← sq, Real.sq_sqrt hc.le])
+  have e : C * -(√c)⁻¹ / -(1 / 2 : ℝ) =
+      10 * (x * √c) / (√d * √h * √T) := by
+    calc
+      _ = 10 * (x * (c / √c)) / (√d * √h * √T) := by dsimp only [C]; ring
+      _ = _ := by rw [hec]
+  rw [← mul_div_assoc, e]
+  refine (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left ep (by norm_num))
+    (by positivity)).trans_eq ?_
+  field_simp [(Real.sqrt_pos.2 hd).ne', (Real.sqrt_pos.2 hh).ne', (Real.sqrt_pos.2 hT).ne']
+
+/-- The inner self-energy splits into the endpoint and an integrable correction. -/
+theorem integral_selfInner_radial_eq {T : ℝ} (la : ℝ)
+    (hrd : Ready T ψ)
+    {Y x : ℝ} (hY : Y ∈ Ioo 0 1) (hx : x ∈ Ioo 0 1) :
+    let R := ψ
+    let f := selfDressedRadial R false (la ^ 2) Y x
+    IntegrableOn f (Ioi 0) ∧
+      (∫ z in Ioi (0 : ℝ), f z) =
+        selfInnerTailWeight la Y x * photonTail R (selfInnerTailShift la Y x) +
+        selfInnerEndpoint R la Y x + ∫ z in Ioi (0 : ℝ), selfInnerRadialCorrection R la Y x z := by
+  intro R f
+  let d := 1 - Y
+  let c := Y * d
+  let h := ladderInnerMass 1 la x / x
+  let A := selfInnerTailShift la Y x
+  let k := h / d
+  let L := selfInnerRadialHead R la Y x
+  let C := selfInnerRadialCorrection R la Y x
+  have hd : 0 < d := sub_pos.mpr hY.2
+  have hc : 0 < c := mul_pos hY.1 hd
+  have hh : 0 < h := hx.1.trans_le (selfInner_width_le la hx)
+  have hk : 0 < k := div_pos hh hd
+  have hA : 0 < A := div_pos (by positivity) hd
+  have hI : IntegrableOn (fun z => R (A + k * z)) (Ioi 0) :=
+    affine_int hrd hA hk
+  obtain ⟨hD, eD⟩ := shifted_primitive c hrd hA hk
+  have hL : IntegrableOn L (Ioi 0) :=
+    (hI.const_mul (selfK1 Y x / d)).sub (hD.const_mul (selfK2 Y x / d ^ 2))
+  have hC : IntegrableOn C (Ioi 0) := (selfInner_correction_slice la hrd hY hx).1
+  have eL₁ : (∫ z in Ioi (0 : ℝ), selfK1 Y x / d * R (A + k * z)) =
+      selfK1 Y x / h * photonTail R A := by
+    have H := integral_affine_photon_tail R (selfK1 Y x) (Y ^ 2) c hh hd
+    refine Eq.trans ?_ H
+    refine setIntegral_congr_fun measurableSet_Ioi fun z _ => ?_
+    have e : A + k * z = (Y ^ 2 + (z + c) * h) / d := by
+      change (Y ^ 2 + c * h) / d + h / d * z = _
+      ring
+    rw [e]
+  have e : f =ᵐ[volume.restrict (Ioi 0)] fun z => L z + C z := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with z hz
+    exact selfInnerRadial_split R la hY hx hz
+  refine ⟨(hL.add hC).congr e.symm, ?_⟩
+  rw [integral_congr_ae e, integral_add hL hC]
+  change ((∫ z in Ioi (0 : ℝ), selfK1 Y x / d * R (A + k * z) -
+     selfK2 Y x / d ^ 2 * ((z+c) * deriv R (A+k*z))) + ∫ z in Ioi (0 : ℝ), C z) = _
+  rw [integral_sub (hI.const_mul _) (hD.const_mul _), eL₁, integral_const_mul, eD]
+  change selfK1 Y x / h * photonTail R A -
+      selfK2 Y x / d ^ 2 * (-photonTail R A / k ^ 2 - c * R A / k) + _ =
+    (selfK1 Y x + selfK2 Y x / h) / h * photonTail R A +
+      selfK2 Y x / h * Y * R A + (∫ z in Ioi (0 : ℝ), C z)
+  dsimp only [k, c]
+  field_simp [hd.ne', hh.ne']
+  ring
+
+private theorem abs_selfInner_endpoint_le {T : ℝ} (la : ℝ)
+    (hrd : Ready T ψ)
+    {Y x : ℝ} (hY : Y ∈ Ioo 0 1) (hx : x ∈ Ioo 0 1) :
+    |selfInnerEndpoint ψ la Y x| ≤ 1 / T := by
+  let d := 1 - Y
+  let c := Y * d
+  let h := ladderInnerMass 1 la x / x
+  let A := selfInnerTailShift la Y x
+  have hd : 0 < d := sub_pos.mpr hY.2
+  have hc : 0 < c := mul_pos hY.1 hd
+  have hhx : x ≤ h := selfInner_width_le la hx
+  have hh := hx.1.trans_le hhx
+  have hA : 0 < A := div_pos (by positivity) hd
+  have hR₁ := flat hrd hA.le
+  have h₂ : |selfK2 Y x| / h ≤ x :=
+    (div_le_iff₀ hh).2 ((selfInner_coeff_le hY hx).2.trans (by
+      simpa only [sq] using mul_le_mul_of_nonneg_left hhx hx.1.le))
+  change |selfK2 Y x / h * Y * ψ A| ≤ _
+  rw [abs_mul, abs_mul, abs_div, abs_of_pos hh, abs_of_pos hY.1]
+  exact (mul_le_of_le_one_left (abs_nonneg _)
+    ((mul_le_mul_of_nonneg_right (h₂.trans hx.2.le) hY.1.le).trans
+      (by simpa using hY.2.le))).trans hR₁
+
+
+private theorem selfInner_integral_centered {T : ℝ} {la : ℝ}
+    (hla : 0 < la) (hrd : Ready T ψ) (hT : 1 ≤ T) :
+    let R := ψ
+    let ν := volume.restrict (Ioo (0 : ℝ) 1)
+    let J := fun yx : ℝ × ℝ => ∫ z in Ioi (0 : ℝ),
+      selfDressedRadial R false (la ^ 2) yx.1 yx.2 z
+    Integrable J (ν.prod ν) ∧
+      |(∫ yx, J yx ∂ν.prod ν) -
+        (-oneLoopF2 1 la / 2 + 3 * selfVm la / 2) / 2 * photonTail R 0| ≤ 39 / √T := by
+  intro R ν J
+  let W := fun yx : ℝ × ℝ => selfInnerTailWeight la yx.1 yx.2
+  let E := fun yx => J yx - W yx * photonTail R 0
+  let G := fun Y : ℝ => (11 + 14 * (1 - Y) ^ (-(1 / 2) : ℝ)) / √T
+  have ht := zero_lt_one.trans_le hT
+  have ht' := Real.sqrt_pos.2 ht
+  have hRT : 1 / T ≤ 1 / √T :=
+    one_div_le_one_div_of_le ht' (Real.sqrt_le_self_iff.2 (Or.inr hT))
+  have hR : Measurable R := hrd.meas
+  have hD := measurable_deriv R
+  have hrad : Measurable fun u : (ℝ × ℝ) × ℝ =>
+      selfDressedRadial R false (la ^ 2) u.1.1 u.1.2 u.2 := by
+    unfold selfDressedRadial selfDocDressed selfDocA1 selfDocA2
+    simp only [Bool.false_eq_true, ite_false]
+    fun_prop
+  have hJ : Measurable J :=
+    (hrad.stronglyMeasurable.integral_prod_right' (ν := volume.restrict (Ioi 0))).measurable
+  have hW : Measurable W := by
+    unfold W selfInnerTailWeight ladderInnerMass selfK1 selfK2
+    fun_prop
+  have hE : Measurable E := hJ.sub (hW.mul_const _)
+  have huv : ∀ᵐ u ∂ν.prod ν, u.1 ∈ Ioo (0 : ℝ) 1 ∧ u.2 ∈ Ioo (0 : ℝ) 1 := by
+    dsimp only [ν]
+    rw [Measure.prod_restrict]
+    exact ae_restrict_mem (measurableSet_Ioo.prod measurableSet_Ioo)
+  have hw : Integrable W (ν.prod ν) := by
+    rw [← Measure.restrict_univ (μ := ν.prod ν)]
+    refine Measure.integrableOn_of_bounded (s := univ) (M := 3) (by simp [ν])
+      hW.aestronglyMeasurable ?_
+    simpa only [Measure.restrict_univ] using huv.mono fun u hu => by
+      rw [Real.norm_eq_abs]
+      exact selfInner_weight_le la hu.1 hu.2
+  have hGp : IntervalIntegrable (fun Y : ℝ => (1 - Y) ^ (-(1 / 2) : ℝ)) volume 0 1 := by
+    have H := intervalIntegral.intervalIntegrable_rpow' (a := 1) (b := 0)
+      (r := -(1 / 2 : ℝ)) (by norm_num)
+    simpa only [sub_self, sub_zero] using H.comp_sub_left 1
+  have hG : Integrable G ν :=
+    (intervalIntegrable_iff_integrableOn_Ioo_of_le zero_le_one).1
+      ((intervalIntegrable_const.add (hGp.const_mul _)).div_const _)
+  have eG : (∫ y, G y ∂ν) = 39 / √T := by
+    change (∫ y in Ioo (0 : ℝ) 1, G y) = _
+    rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le zero_le_one]
+    dsimp only [G]
+    rw [intervalIntegral.integral_div, intervalIntegral.integral_add intervalIntegrable_const
+      (hGp.const_mul _), intervalIntegral.integral_const_mul,
+      intervalIntegral.integral_comp_sub_left (fun x : ℝ => x ^ (-(1 / 2) : ℝ))]
+    norm_num [integral_rpow (Or.inl (by norm_num : -1 < -(1 / 2 : ℝ)))]
+  have he : ∀ᵐ u ∂ν.prod ν, ‖E u‖ ≤ G u.1 := by
+    filter_upwards [huv] with u hu
+    have h := (integral_selfInner_radial_eq la hrd hu.1 hu.2).2
+    change J u = _ at h
+    change ‖J u - W u * photonTail R 0‖ ≤ _
+    rw [Real.norm_eq_abs, h]
+    let t := photonTail R (selfInnerTailShift la u.1 u.2)
+    let b := selfInnerEndpoint R la u.1 u.2
+    let c := ∫ z in Ioi (0 : ℝ), selfInnerRadialCorrection R la u.1 u.2 z
+    rw [show W u * t + b + c - W u * photonTail R 0 =
+      W u * (t - photonTail R 0) + b + c by ring]
+    have h₁ : |W u * (t - photonTail R 0)| ≤ 14 / (√(1 - u.1) * √T) :=
+      abs_self_radial_tail_sub_le la hrd hu.1 hu.2
+    have h₂ : |b| ≤ 1 / T := abs_selfInner_endpoint_le la hrd hu.1 hu.2
+    have h₃ : |c| ≤ 10 / √T := (selfInner_correction_slice la hrd hu.1 hu.2).2
+    have hd := sub_nonneg.mpr hu.1.2.le
+    calc
+      _ ≤ |W u * (t - photonTail R 0)| + |b| + |c| :=
+        (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
+      _ ≤ _ := add_le_add (add_le_add h₁ (h₂.trans hRT)) h₃
+      _ = G u.1 := by
+        dsimp only [G]
+        rw [Real.rpow_neg hd, ← Real.sqrt_eq_rpow]
+        ring
+  have hg : Integrable (fun u : ℝ × ℝ => G u.1) (ν.prod ν) := hG.comp_fst ν
+  have hei : Integrable E (ν.prod ν) := hg.mono' hE.aestronglyMeasurable he
+  have hji : Integrable J (ν.prod ν) := by
+    have H := hei.add (hw.mul_const (photonTail R 0))
+    refine H.congr (ae_of_all _ fun u => ?_)
+    change J u - W u * photonTail R 0 + W u * photonTail R 0 = J u
+    exact sub_add_cancel _ _
+  have ew : (∫ u, W u ∂ν.prod ν) = (-oneLoopF2 1 la / 2 + 3 * selfVm la / 2) / 2 := by
+    rw [← integral_prod_swap W, integral_prod (fun u => W u.swap) hw.swap]
+    have eh : (fun x Y => W (Y, x)) = fun x Y =>
+        selfK1 Y x * (x / ladderInnerMass 1 la x) +
+          selfK2 Y x * (x / ladderInnerMass 1 la x) ^ 2 := by
+      funext x Y
+      simp only [W, selfInnerTailWeight, div_eq_mul_inv, mul_inv, inv_inv]
+      ring
+    simp only [Prod.swap_prod_mk, ν, show ∀ x Y : ℝ, W (Y, x) = _ from fun x Y =>
+      congrFun (congrFun eh x) Y]
+    have em := integral_selfTail_weight hla
+    simp only [intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo] at em
+    simp_rw [integral_const_mul] at em
+    linarith only [em]
+  refine ⟨hji, ?_⟩
+  rw [← ew, ← integral_mul_const, ← integral_sub hji (hw.mul_const _), ← Real.norm_eq_abs]
+  refine (norm_integral_le_of_norm_le hg he).trans_eq ?_
+  rw [integral_prod _ hg]
+  simp [ν, eG]
+
+/-- The two mirror self-energy insertions with the inner photon dressed. -/
+theorem self_inner (hrd : Ready T R) (hT : 1 ≤ T) (ha : 0 < a) (hb : 0 < b) :
+    |2 * Cubic.self R a b false -
+      ((-(oneLoopF2 1 a - oneLoopF2 1 b) / 2 + 3 * (selfVm a - selfVm b) / 2) *
+        photonTail R 0)| ≤ 200 / √T := by
+  let ν := volume.restrict (Ioo (0 : ℝ) 1)
+  let J := fun la (u : ℝ × ℝ) => ∫ z in Ioi (0 : ℝ),
+    selfDressedRadial R false (la ^ 2) u.1 u.2 z
+  let F := fun la => (-oneLoopF2 1 la / 2 + 3 * selfVm la / 2) / 2 * photonTail R 0
+  have ht := hrd.pos
+  obtain ⟨hia, ba⟩ := selfInner_integral_centered ha hrd hT
+  obtain ⟨hib, bb⟩ := selfInner_integral_centered hb hrd hT
+  change Integrable (J a) (ν.prod ν) at hia
+  change Integrable (J b) (ν.prod ν) at hib
+  have e : (∫ Y in Ioo (0 : ℝ) 1, ∫ x in Ioo (0 : ℝ) 1, ∫ z in Ioi (0 : ℝ),
+      selfDressedRadial R false (a ^ 2) Y x z - selfDressedRadial R false (b ^ 2) Y x z) =
+      (∫ u, J a u ∂ν.prod ν) - ∫ u, J b u ∂ν.prod ν := by
+    rw [← integral_sub hia hib]
+    rw [integral_prod (fun u => J a u - J b u) (hia.sub hib)]
+    refine setIntegral_congr_fun measurableSet_Ioo fun Y hY => ?_
+    refine setIntegral_congr_fun measurableSet_Ioo fun x hx => ?_
+    exact integral_sub (integral_selfInner_radial_eq a hrd hY hx).1
+      (integral_selfInner_radial_eq b hrd hY hx).1
+  unfold Cubic.self
+  rw [e, two_mul]
+  change |((∫ u, J a u ∂ν.prod ν) - ∫ u, J b u ∂ν.prod ν) +
+      ((∫ u, J a u ∂ν.prod ν) - ∫ u, J b u ∂ν.prod ν) -
+    ((-(oneLoopF2 1 a - oneLoopF2 1 b) / 2 + 3 * (selfVm a - selfVm b) / 2) *
+      photonTail R 0)| ≤ _
+  rw [show (-(oneLoopF2 1 a - oneLoopF2 1 b) / 2 + 3 * (selfVm a - selfVm b) / 2) *
+    photonTail R 0 = 2 * (F a - F b) by dsimp only [F]; ring]
+  have e' (A B C D : ℝ) : (A - B) + (A - B) - 2 * (C - D) =
+      2 * ((A - C) - (B - D)) := by ring
+  rw [e', abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+  have ba' : |(∫ u, J a u ∂ν.prod ν) - F a| ≤ 39 / √T := ba
+  have bb' : |(∫ u, J b u ∂ν.prod ν) - F b| ≤ 39 / √T := bb
+  refine (mul_le_mul_of_nonneg_left ((abs_sub _ _).trans (add_le_add ba' bb'))
+    (by norm_num)).trans ?_
+  have hroot := Real.sqrt_pos.2 ht
+  rw [← add_div, ← mul_div_assoc]
+  exact div_le_div_of_nonneg_right (by norm_num) hroot.le
+end
+end QED.ChainPilot.Centered
+end

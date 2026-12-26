@@ -3523,3 +3523,15 @@ only when its theorems are proved and the user approves the merge.
 5. **Scope.** An interval, not a closed form: 1.181233 < C < 1.181235 for the mass ratios in the statement. It is narrow enough to see the muon terms (−7.4 × 10⁻⁶), but not the tau
    terms (−6.6 × 10⁻⁸) or (Mu₅) (1.9 × 10⁻¹³). A sharper theorem may follow later.
 6. **State.** All milestones of the track MASS3 are done. No draft anchor remains; `main` and `he6` agree again.
+
+## D-75. Record of 2026-12-26: the first 55 four-loop diagrams merged into `main` as a partial result
+
+1. **Approval.** On 2026-12-26 the user of the `he6` session approved the merge ("yes merge to main"), and then the proof of the two open points below.
+2. **Content.** `QED/FourLoop/`, 1,588 modules from a separate working study written by an AI agent, copied without change of content. Main theorems:
+   `QED.OrderNine.FiftyFive.fifty_five`, `value`, `unique`, `interval`, and the census `QED.OrderNine.Campaign.Ledger.four_loop_census`. The groups I(a), I(b),
+   II(a), II(c) contribute a number between −0.477732267266949 and −0.477732267266946 to the coefficient of (α/π)⁴.
+3. **Audit** ([FOUR55-AUDIT.md](FOUR55-AUDIT.md)). One independent agent reader: pass, with notes. The reader was an AI agent; this is not a refereed review by people.
+4. **Open points.** No Lean theorem yet ties the labels II(a), II(c) and part of I(b) to the shape of the diagrams, or identifies the counterterm parts assigned to
+   II(a) and II(c) as the on-shell ones. Both were checked outside Lean and are to be proved next.
+5. **Not frozen.** No four-loop statement is approved or frozen. The definition `QED.OrderNine.Target` is a proposal; Lean confirms that it is (H₆) one order up.
+6. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 836 diagrams is claimed.

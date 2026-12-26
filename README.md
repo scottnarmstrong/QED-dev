@@ -34,16 +34,16 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   vacuum-polarization insertion in the two-loop vertex (12 diagrams), the light-by-light diagrams
   (6 diagrams) and the diagrams without fermion loops (50 diagrams).
 - **Four loops: started.** This is a sum of 891 Feynman diagrams, computed by Laporta in 2017 after
-  twenty years of work. We are trying to prove the four-loop coefficient in Lean. A separate working
-  study has proved numbers for the first 55 diagrams, which are among the easier ones; we are now rebuilding and
-  auditing them for this repository. Nothing at four loops is merged here yet
+  twenty years of work. We are trying to prove the four-loop coefficient in Lean. The first 55 diagrams,
+  which are among the easier ones, are proved: together they contribute $-0.4777322672669\ldots$ to the
+  coefficient of $(\alpha/\pi)^4$. The other 836 are open, and with them the coefficient itself
   ([what this involves](#the-next-phase-four-loops) ·
   [progress by group](#four-loop-progress-the-891-diagrams-by-group)).
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
 The one- and two-loop main results were also re-checked by two independent
 proof checkers (con-ron and nanoda), and the three-loop results, with the muon and tau,
-by one (nanoda). AI agents audited the three-loop results
+and the four-loop result for 55 diagrams by one (nanoda). AI agents audited the three-loop results
 ([electron](docs/campaign/HE6-AUDIT.md),
 [muon and tau](docs/campaign/MASS3-TOTAL-AUDIT.md)); they have not been refereed by
 people. [The computation](docs/THE-COMPUTATION.md) explains these results in more detail; the
@@ -141,17 +141,17 @@ The diagrams fall into 13 groups, according to where closed electron loops appea
 own difficulty and its own meter.
 
 <!-- HQ:fourloops:start -->
-**Updated:** 2026-12-26. **All groups:** `▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░` 55 of 891 diagrams (6%) have a proved number in the working study; 0 of them are checked and merged here.
+**Updated:** 2026-12-26. **All groups:** `██░░░░░░░░░░░░░░░░░░░░░░░░░░░░` 55 of 891 diagrams (6%) have a proved number in the working study; 55 of them are checked and merged here.
 
 | Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |
 | --- | --- | ---: | --- | ---: | --- | --- |
-| **I(a)** | One-loop vertex; three separate electron loops on its photon | 0.0009 | Easy | 1/1 | `▒▒▒▒▒▒▒▒▒▒` | Number proved in the study; being checked here |
-| **I(b)** | One-loop vertex; on its photon a plain electron loop and one with a photon inside it | 0.0153 | Easy | 6/6 | `▒▒▒▒▒▒▒▒▒▒` | Number proved in the study; being checked here |
+| **I(a)** | One-loop vertex; three separate electron loops on its photon | 0.0009 | Easy | 1/1 | `██████████` | Number proved and merged |
+| **I(b)** | One-loop vertex; on its photon a plain electron loop and one with a photon inside it | 0.0153 | Easy | 6/6 | `██████████` | Number proved and merged |
 | **I(c)** | One-loop vertex; an electron loop whose inner photon carries another loop | 0.0111 | Medium | 0/3 | `░░░░░░░░░░` | Not started |
 | **I(d)** | One-loop vertex; one electron loop with two photons inside it | 0.0495 | Hard | 0/15 | `░░░░░░░░░░` | Not started |
-| **II(a)** | Two-loop vertex; on one photon an electron loop with a photon inside it | −0.4205 | Medium | 36/36 | `▒▒▒▒▒▒▒▒▒▒` | Number proved in the study; being checked here |
+| **II(a)** | Two-loop vertex; on one photon an electron loop with a photon inside it | −0.4205 | Medium | 36/36 | `██████████` | Number proved and merged |
 | **II(b)** | Two-loop vertex; one electron loop on each of its two photons | −0.0277 | Medium | 0/6 | `░░░░░░░░░░` | Limit proved in the study; number still missing |
-| **II(c)** | Two-loop vertex; two electron loops on the same photon | −0.0734 | Medium | 12/12 | `▒▒▒▒▒▒▒▒▒▒` | Number proved in the study; being checked here |
+| **II(c)** | Two-loop vertex; two electron loops on the same photon | −0.0734 | Medium | 12/12 | `██████████` | Number proved and merged |
 | **III** | Three-loop vertex without electron loops; one electron loop on one photon | 1.4176 | Hard | 0/150 | `░░░░░░░░░░` | Not started |
 | **IV(a)** | Light-by-light; an electron loop on one of the photons | 0.5988 | Hard | 0/18 | `░░░░░░░░░░` | Not started |
 | **IV(b)** | Light-by-light; an extra photon inside the closed loop | 0.8224 | Hard | 0/60 | `░░░░░░░░░░` | Not started |
@@ -167,6 +167,12 @@ counterterms and the removal of all regulators. The meters count diagrams, not e
 first are much easier than most of the rest. The contributions are published numerical values
 ([Aoyama, Hayakawa, Kinoshita and Nio, 2012](https://arxiv.org/abs/1205.5368), Table I), given for orientation;
 no proof uses them. The difficulty column is our own judgment.
+
+**What is proved so far.** With their counterterms, the groups I(a), I(b), II(a) and II(c) have a well-defined
+contribution when the regulators are removed, and it lies between $-0.477732267266949$ and $-0.477732267266946$
+([theorems](QED/FourLoop/Results/FiftyFiveBase.lean), [audit](docs/campaign/FOUR55-AUDIT.md)). Two points have so far been
+checked outside Lean only, and are to be proved next: that the diagrams labelled II(a), II(c) and part of I(b) are exactly those of
+the described shape, and that the counterterm parts assigned to II(a) and II(c) are the standard on-shell ones.
 
 **What makes a group easy or hard**
 
@@ -211,7 +217,7 @@ become precise; changes to their scope must be recorded.
 | Higher loops toward five-loop QED | 0/5 | `░░░░░░░░░░` 0% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 6604. **Total lines of Lean code:** 1,852,950.
+**Tracked Lean source files:** 8192. **Total lines of Lean code:** 2,127,793.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and
@@ -311,8 +317,8 @@ documented with its evidence in
 
 ## Next steps
 
-- **Four loops.** Described [above](#the-next-phase-four-loops). First, rebuild and audit the 55-diagram result of the
-  working study, fix the four-loop statement, and merge both here. Then finish group II, and carry one hard
+- **Four loops.** Described [above](#the-next-phase-four-loops). First, prove the two open points of the
+  [55-diagram audit](docs/campaign/FOUR55-AUDIT.md) and fix the four-loop statement. Then finish group II, and carry one hard
   family of group V to a proved number, to measure what the full calculation would cost.
 - **Later.** Five loops and a comparison with the measured value of $a_e$; see the
   [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases).
@@ -336,6 +342,7 @@ documented with its evidence in
 | [docs/MATHLIB-INVENTORY.md](docs/MATHLIB-INVENTORY.md) | What Mathlib `v4.35.0` provides and what the pilot must build |
 | [docs/campaign/STATUS.md](docs/campaign/STATUS.md) | Current state, validation, and next work |
 | [HD6-AUDIT.md](docs/campaign/HD6-AUDIT.md), [HE6-AUDIT.md](docs/campaign/HE6-AUDIT.md), [MASS3-AUDIT.md](docs/campaign/MASS3-AUDIT.md), [MASS3-TOTAL-AUDIT.md](docs/campaign/MASS3-TOTAL-AUDIT.md) | Audits of the three-loop results: light-by-light set, set without fermion loops and electron total, muon and tau limit theorem, muon and tau numerical total |
+| [FOUR55-AUDIT.md](docs/campaign/FOUR55-AUDIT.md) | Audit and checks of the first 55 four-loop diagrams |
 | [docs/campaign/DECISIONS.md](docs/campaign/DECISIONS.md) | Decisions, author rulings, and pending questions |
 | [docs/ERRATA-AND-DEVIATIONS.md](docs/ERRATA-AND-DEVIATIONS.md) | Errors found in the sources and how the formal route departs from them |
 | [docs/campaign/FINDINGS.md](docs/campaign/FINDINGS.md) | Source errata, gaps, and deviations with evidence |
@@ -350,6 +357,7 @@ documented with its evidence in
 | [QED/GradedProof/](QED/GradedProof) | The model with counterterms graded by order, used from the two-loop LSZ amplitude on |
 | [QED/Chain/](QED/Chain), [QED/ThreeLoopD/](QED/ThreeLoopD), [QED/ThreeLoopE/](QED/ThreeLoopE) | Three loops: values of the vacuum-polarization sets, and the reductions and master integrals of the light-by-light set (d) and of the set without fermion loops (e) |
 | [QED/ChainProof/](QED/ChainProof), [QED/TotalProof/](QED/TotalProof) | Three loops: the links from the model to these values, set by set, and the assembly of the total |
+| [QED/FourLoop/](QED/FourLoop) | Four loops: the list of all diagrams, the regulated limits and the numbers of the groups I(a), I(b), II(a), II(c); generated tables come from [scripts/numerics/four_loop/](scripts/numerics/four_loop) |
 | [QED/DimReg/](QED/DimReg), [QED/Polylog/](QED/Polylog) | Tools: parametric integrals in $d$ dimensions, and polylogarithms with certified enclosures |
 | [QED/Numerics/](QED/Numerics), [certificates/](certificates) | Certified numerics: integer interval arithmetic, the box-partition quadrature checker with its soundness theorem, the Pauli form-factor certificates, and their provenance and replay |
 | [QEDChallenge.lean](QEDChallenge.lean), [QEDSolution.lean](QEDSolution.lean), [comparator.json](comparator.json) | Comparator challenge: a Mathlib-only statement of the headline theorem and its proof from the library |
