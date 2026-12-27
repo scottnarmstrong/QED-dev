@@ -3640,3 +3640,17 @@ only when its theorems are proved and the user approves the merge.
    constants use only the three standard axioms ([FOUR-IVD-AUDIT.md](FOUR-IVD-AUDIT.md)). The readers were AI agents; this is not a refereed review by people.
 6. **Not frozen.** No statement of IV(d) is frozen; that needs a separate approval.
 7. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 644 diagrams is claimed.
+
+## D-84. Record of 2026-12-27: the exact formulas of the groups IV(b) and IV(c) merged into `main`
+
+1. **Approval.** The user of the he6 session, on 2026-12-27, answered "yes - I approve" to the question whether the exact formulas of IV(b) and IV(c) may be merged
+   once their audits pass, on the same terms as IV(d) (D-83): the meters do not move until decimals are proved. The merge was made after the audits.
+2. **Content.** `coefficient_IVb_iff` (60 diagrams, light-by-light with one more photon inside the closed loop) and `coefficient_IVc_iff` (48 diagrams, light-by-light
+   with one more photon on the open electron line): each group, with its counterterm diagrams, has exactly one coefficient, the integrals `a1EightSetIVb` and
+   `a1EightSetIVc`. The theorems have no hypotheses, and the integrals converge absolutely (`integrable_integrandIVb`, `integrable_a1EightSetIVc`).
+3. **Count.** Unchanged: 247 of 891 diagrams have proved decimals. Every group except V (373 diagrams together) now has an exact formula.
+4. **Audit.** Three independent readers: one for the statement of each group, one for the build. Both statements passed on all four points that concern the theorem; the readers' own
+   numerical evaluation of the two integrals is not finished. In the build audit all 127 files were compiled from source without a message, and all new constants use only the
+   three standard axioms ([FOUR-IVBC-AUDIT.md](FOUR-IVBC-AUDIT.md)). The readers were AI agents; this is not a refereed review by people.
+5. **Not frozen.** No statement of IV(b) or IV(c) is frozen; that needs a separate approval.
+6. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 644 diagrams is claimed.

@@ -150,8 +150,8 @@ own difficulty and its own meter. The open groups come first, the finished ones 
 
 | Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |
 | --- | --- | ---: | --- | ---: | --- | --- |
-| **IV(b)** | Light-by-light; an extra photon inside the closed loop | 0.8223 | Hard | 0/60 | `░░░░░░░░░░` | Exact formula in audit; the meter waits for proved decimals |
-| **IV(c)** | Light-by-light; an extra photon on the electron's own line | −1.1388 | Hard | 0/48 | `░░░░░░░░░░` | Exact formula in audit; the meter waits for proved decimals |
+| **IV(b)** | Light-by-light; an extra photon inside the closed loop | 0.8223 | Hard | 0/60 | `░░░░░░░░░░` | Exact formula proved and merged; the meter waits for proved decimals |
+| **IV(c)** | Light-by-light; an extra photon on the electron's own line | −1.1388 | Hard | 0/48 | `░░░░░░░░░░` | Exact formula proved and merged; the meter waits for proved decimals |
 | **IV(d)** | Light-by-light, with the external field on the electron's own line instead of on the closed loop | −0.9906 | Hard | 0/18 | `░░░░░░░░░░` | Exact formula proved and merged; the meter waits for proved decimals |
 | **V** | No electron loops at all: four photons on one electron line | −2.1769 | Hardest | 0/518 | `░░░░░░░░░░` | Limits of 63 diagrams proved in the study; numbers still missing |
 
@@ -207,11 +207,12 @@ Group III, 150 diagrams, contributes $1.4176872207118167212896498494741339359777
 massive photon in terms of 91 basic integrals, proves the differential equations for them in Lean and follows the solution
 through all photon masses with exact integer arithmetic.
 
-Group IV(d), 18 diagrams, has an exact formula: its contribution is an explicit, absolutely convergent integral over
-12 variables ([theorem](QED/FourLoop/SetFour/InnerGroup.lean), [audit](docs/campaign/FOUR-IVD-AUDIT.md)). No decimals are proved for it yet, so
-it does not count in the meters.
+The groups IV(b), IV(c) and IV(d), 126 diagrams, have exact formulas: the contribution of each group is an explicit, absolutely convergent
+integral, proved from the Feynman rules ([IV(b)](QED/FourLoop/SetFour/LoopGroupB.lean), [IV(c)](QED/FourLoop/SetFour/OpenGroup.lean),
+[IV(d)](QED/FourLoop/SetFour/InnerGroup.lean); audits [IV(b), IV(c)](docs/campaign/FOUR-IVBC-AUDIT.md), [IV(d)](docs/campaign/FOUR-IVD-AUDIT.md)).
+No decimals are proved for them yet, so they do not count in the meters. With them, every group except V has an exact formula.
 
-The statements for the groups I(c), I(d), II(b), III, IV(a) and IV(d) are not frozen yet.
+The statements for the groups I(c), I(d), II(b), III and IV are not frozen yet.
 Together, 247 of the 891 diagrams are done.
 
 **What makes a group easy or hard**
@@ -258,7 +259,7 @@ become precise; changes to their scope must be recorded.
 | [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 247/891 | `███░░░░░░░` 28% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 11924. **Total lines of Lean code:** 3,427,189.
+**Tracked Lean source files:** 12051. **Total lines of Lean code:** 3,463,260.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and
@@ -390,6 +391,7 @@ documented with its evidence in
 | [FOUR-IVA-DECIMALS-AUDIT.md](docs/campaign/FOUR-IVA-DECIMALS-AUDIT.md) | Audit and checks of the decimals of the four-loop group IV(a) |
 | [FOUR-III-DECIMALS-AUDIT.md](docs/campaign/FOUR-III-DECIMALS-AUDIT.md) | Audit and checks of the decimals of the four-loop group III (150 diagrams) |
 | [FOUR-IVD-AUDIT.md](docs/campaign/FOUR-IVD-AUDIT.md) | Audit and checks of the exact formula of the four-loop group IV(d) (18 diagrams) |
+| [FOUR-IVBC-AUDIT.md](docs/campaign/FOUR-IVBC-AUDIT.md) | Audit and checks of the exact formulas of the four-loop groups IV(b) and IV(c) (108 diagrams) |
 | [docs/campaign/DECISIONS.md](docs/campaign/DECISIONS.md) | Decisions, author rulings, and pending questions |
 | [docs/ERRATA-AND-DEVIATIONS.md](docs/ERRATA-AND-DEVIATIONS.md) | Errors found in the sources and how the formal route departs from them |
 | [docs/campaign/FINDINGS.md](docs/campaign/FINDINGS.md) | Source errata, gaps, and deviations with evidence |
@@ -404,7 +406,7 @@ documented with its evidence in
 | [QED/GradedProof/](QED/GradedProof) | The model with counterterms graded by order, used from the two-loop LSZ amplitude on |
 | [QED/Chain/](QED/Chain), [QED/ThreeLoopD/](QED/ThreeLoopD), [QED/ThreeLoopE/](QED/ThreeLoopE) | Three loops: values of the vacuum-polarization sets, and the reductions and master integrals of the light-by-light set (d) and of the set without fermion loops (e) |
 | [QED/ChainProof/](QED/ChainProof), [QED/TotalProof/](QED/TotalProof) | Three loops: the links from the model to these values, set by set, and the assembly of the total |
-| [QED/FourLoop/](QED/FourLoop) | Four loops: the list of all diagrams, the regulated limits and the numbers of the groups I, II, III and IV(a), the exact formula of IV(d); the generated tables of the first 55 diagrams come from [scripts/numerics/four_loop/](scripts/numerics/four_loop), and generators for the data of I(c), I(d), II(b), III and IV(a) are in [scripts/numerics/four_loop_decimals/](scripts/numerics/four_loop_decimals) |
+| [QED/FourLoop/](QED/FourLoop) | Four loops: the list of all diagrams, the regulated limits and the numbers of the groups I, II, III and IV(a), the exact formulas of IV(b), IV(c) and IV(d); the generated tables of the first 55 diagrams come from [scripts/numerics/four_loop/](scripts/numerics/four_loop), and generators for the data of I(c), I(d), II(b), III and IV(a) are in [scripts/numerics/four_loop_decimals/](scripts/numerics/four_loop_decimals) |
 | [QED/DimReg/](QED/DimReg), [QED/Polylog/](QED/Polylog) | Tools: parametric integrals in $d$ dimensions, and polylogarithms with certified enclosures |
 | [QED/Numerics/](QED/Numerics), [certificates/](certificates) | Certified numerics: integer interval arithmetic, the box-partition quadrature checker with its soundness theorem, the Pauli form-factor certificates, and their provenance and replay |
 | [QEDChallenge.lean](QEDChallenge.lean), [QEDSolution.lean](QEDSolution.lean), [comparator.json](comparator.json) | Comparator challenge: a Mathlib-only statement of the headline theorem and its proof from the library |

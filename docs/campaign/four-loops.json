@@ -13,8 +13,8 @@
     {"id": "II(c)", "what": "Two-loop vertex; two electron loops on the same photon", "diagrams": 12, "value": "−0.0735", "difficulty": "Medium", "study": 12, "here": 12, "state": "Number proved and merged"},
     {"id": "III", "what": "Three-loop vertex without electron loops; one electron loop on one photon", "diagrams": 150, "value": "1.4177", "difficulty": "Hard", "study": 150, "here": 150, "state": "Number proved to 50 decimals and merged"},
     {"id": "IV(a)", "what": "Light-by-light; an electron loop on one of the photons", "diagrams": 18, "value": "0.5988", "difficulty": "Hard", "study": 18, "here": 18, "state": "Number proved to 20 decimals and merged"},
-    {"id": "IV(b)", "what": "Light-by-light; an extra photon inside the closed loop", "diagrams": 60, "value": "0.8223", "difficulty": "Hard", "study": 0, "here": 0, "state": "Exact formula in audit; the meter waits for proved decimals"},
-    {"id": "IV(c)", "what": "Light-by-light; an extra photon on the electron's own line", "diagrams": 48, "value": "−1.1388", "difficulty": "Hard", "study": 0, "here": 0, "state": "Exact formula in audit; the meter waits for proved decimals"},
+    {"id": "IV(b)", "what": "Light-by-light; an extra photon inside the closed loop", "diagrams": 60, "value": "0.8223", "difficulty": "Hard", "study": 0, "here": 0, "state": "Exact formula proved and merged; the meter waits for proved decimals"},
+    {"id": "IV(c)", "what": "Light-by-light; an extra photon on the electron's own line", "diagrams": 48, "value": "−1.1388", "difficulty": "Hard", "study": 0, "here": 0, "state": "Exact formula proved and merged; the meter waits for proved decimals"},
     {"id": "IV(d)", "what": "Light-by-light, with the external field on the electron's own line instead of on the closed loop", "diagrams": 18, "value": "−0.9906", "difficulty": "Hard", "study": 0, "here": 0, "state": "Exact formula proved and merged; the meter waits for proved decimals"},
     {"id": "V", "what": "No electron loops at all: four photons on one electron line", "diagrams": 518, "value": "−2.1769", "difficulty": "Hardest", "study": 0, "here": 0, "state": "Limits of 63 diagrams proved in the study; numbers still missing"}
   ],
@@ -24,5 +24,6 @@
                "QED/FourLoop/SetOneD/Decimals.lean", "docs/campaign/FOUR-ID-DECIMALS-AUDIT.md",
                "QED/FourLoop/SetFourA/Num/Grid/Final.lean", "docs/campaign/FOUR-IVA-DECIMALS-AUDIT.md",
                "QED/FourLoop/SetThree/Decimals.lean", "docs/campaign/FOUR-III-DECIMALS-AUDIT.md",
-               "QED/FourLoop/SetFour/InnerGroup.lean", "docs/campaign/FOUR-IVD-AUDIT.md"]
+               "QED/FourLoop/SetFour/InnerGroup.lean", "docs/campaign/FOUR-IVD-AUDIT.md",
+               "QED/FourLoop/SetFour/LoopGroupB.lean", "QED/FourLoop/SetFour/OpenGroup.lean", "docs/campaign/FOUR-IVBC-AUDIT.md"]
 }
