@@ -1,0 +1,288 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.SetFourA.Num.Grid.Cells
+public import QED.FourLoop.SetFourA.Num.Grid.Constants1
+
+/-!
+# Group IV(a), the sum over the grid: rows of the piece 34, part 91
+
+The numbers are written by a script. The kernel tests all of them.
+-/
+
+@[expose] public section
+
+set_option Elab.async false
+
+open QED.FourLoop.SetFourA.Num.Eval QED.FourLoop.SetFourA.Num.NodeRule
+open QED.FourLoop.SetFourA.Num.NodeRow QED.FourLoop.SetFourA.Num.NodeGrid
+open QED.FourLoop.SetFourA.Num.NodePiece QED.FourLoop.SetFourA.Num.NodeChunk
+open QED.Quadrature.Residual (join)
+
+namespace QED.FourLoop.SetFourA.Num.GridData
+
+theorem rowBound2223 : RowSum cellPiece34 0 35 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants192_valid (E := rowFormat 224 490 832 33)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c000400003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2224 : RowSum cellPiece34 35 70 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants224_valid (E := rowFormat 256 554 960 37)
+    (hints := (join 320
+        [0x570004c000590004c0005a0004c0005d0004c0005f0004c000630004c000680004c000720004b,
+        0x500004e000500004d000510004d000520004d000530004d000530004d000550004c000560004c,
+        0x4e0004f0004e])) (by decide +kernel)
+
+theorem rowBound2225 : RowSum cellPiece34 70 105 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants192_valid (E := rowFormat 224 490 832 33)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c000400003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2226 : RowSum cellPiece34 105 140 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x52000460005400046000560004600058000460005a000460005e0004600063000460006d00046,
+        0x4b000490004b000480004c000480004d000480004e000470004f0004700050000470005100047,
+        0x4a0004a00049])) (by decide +kernel)
+
+theorem rowBound2227 : RowSum cellPiece34 140 175 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants192_valid (E := rowFormat 224 490 832 33)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c000400003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2228 : RowSum cellPiece34 175 210 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x500004400051000440005300043000550004300058000430005b0004300061000430006a00043,
+        0x480004600049000460004a000450004a000450004b000450004c000440004d000440004e00044,
+        0x470004800047])) (by decide +kernel)
+
+theorem rowBound2229 : RowSum cellPiece34 210 245 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c000400003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2230 : RowSum cellPiece34 245 280 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x4e000420004f000420005100042000530004200056000420005a000410005f000410006800041,
+        0x460004400047000440004800044000490004300049000430004a000430004b000420004d00042,
+        0x450004600045])) (by decide +kernel)
+
+theorem rowBound2231 : RowSum cellPiece34 280 315 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c000400003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2232 : RowSum cellPiece34 315 350 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x4d000410004e0004100050000400005200040000550004000058000400005e000400006700040,
+        0x4500043000460004300046000420004700042000480004200049000410004a000410004b00041,
+        0x440004500044])) (by decide +kernel)
+
+theorem rowBound2233 : RowSum cellPiece34 350 385 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c000400003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2234 : RowSum cellPiece34 385 420 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x4c000400004d000400004f0003f000510003f000540003f000570003f0005c0003f000660003f,
+        0x44000420004500042000450004100046000410004700041000480004000049000400004a00040,
+        0x430004400043])) (by decide +kernel)
+
+theorem rowBound2235 : RowSum cellPiece34 420 455 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c000400003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2236 : RowSum cellPiece34 455 490 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x4b0003f0004c0003f0004e0003f000500003e000530003e000560003e0005c0003e000650003e,
+        0x430004100044000410004500040000450004000046000400004700040000480003f000490003f,
+        0x420004300042])) (by decide +kernel)
+
+theorem rowBound2237 : RowSum cellPiece34 490 525 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c000400003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2238 : RowSum cellPiece34 525 560 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x4a0003e0004c0003e0004d0003e000500003e000520003e000560003e0005b0003d000650003d,
+        0x430004000043000400004400040000450003f000460003f000460003f000470003f000490003e,
+        0x410004200041])) (by decide +kernel)
+
+theorem rowBound2239 : RowSum cellPiece34 560 595 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c000400003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2240 : RowSum cellPiece34 595 630 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x490003e0004b0003d0004d0003d0004f0003d000520003d000550003d0005a0003d000640003d,
+        0x4200040000430003f000430003f000440003f000450003e000460003e000470003e000480003e,
+        0x410004100040])) (by decide +kernel)
+
+theorem rowBound2241 : RowSum cellPiece34 630 665 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c000400003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2242 : RowSum cellPiece34 665 700 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x490003d0004a0003d0004c0003d0004e0003d000510003c000550003c0005a0003c000630003c,
+        0x410003f000420003f000430003f000440003e000440003e000450003e000460003d000480003d,
+        0x400004100040])) (by decide +kernel)
+
+theorem rowBound2243 : RowSum cellPiece34 700 735 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c000400003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2244 : RowSum cellPiece34 735 770 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x480003d0004a0003c0004c0003c0004e0003c000510003c000540003c000590003c000630003c,
+        0x410003f000420003f000420003e000430003e000440003d000450003d000460003d000470003d,
+        0x40000400003f])) (by decide +kernel)
+
+theorem rowBound2245 : RowSum cellPiece34 770 805 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c000400003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2246 : RowSum cellPiece34 805 840 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x480003c0004a0003c0004b0003c0004e0003c000500003c000540003c000590003b000630003b,
+        0x410003f000410003e000420003e000430003d000440003d000440003d000460003d000470003c,
+        0x3f000400003f])) (by decide +kernel)
+
+theorem rowBound2247 : RowSum cellPiece34 840 875 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c0003f0003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2248 : RowSum cellPiece34 875 910 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x480003c000490003c0004b0003b0004d0003b000500003b000530003b000590003b000620003b,
+        0x400003e000410003e000420003d000420003d000430003d000440003c000450003c000460003c,
+        0x3f000400003f])) (by decide +kernel)
+
+theorem rowBound2249 : RowSum cellPiece34 910 945 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c0003f0003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2250 : RowSum cellPiece34 945 980 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x470003c000490003b0004b0003b0004d0003b000500003b000530003b000580003b000620003b,
+        0x400003e000410003d000410003d000420003d000430003c000440003c000450003c000460003c,
+        0x3f0003f0003e])) (by decide +kernel)
+
+theorem rowBound2251 : RowSum cellPiece34 980 1015 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c0003f0003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem rowBound2252 : RowSum cellPiece34 1015 1050 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x470003b000490003b0004a0003b0004d0003b0004f0003b000530003b000580003b000620003b,
+        0x400003e000400003d000410003d000420003c000430003c000440003c000450003c000460003b,
+        0x3f0003f0003e])) (by decide +kernel)
+
+theorem rowBound2253 : RowSum cellPiece34 1050 1085 0x22fffffffffffffffffffffd38935
+    0x230000000000000000000002c76cc :=
+  rowCheck_sound constants208_valid (E := rowFormat 240 522 896 35)
+    (hints := (join 320
+        [0x460003a000470003a00049000390004b000390004e00039000510003900057000390006000039,
+        0x3e0003c0003f0003c0003f0003b000400003b000410003b000420003a000430003a000440003a,
+        0x3d0003e0003d])) (by decide +kernel)
+
+theorem fileBound91 : RowSum cellPiece34 0 1085 0x43cffffffffffffffffffffa9d9d6b
+    0x43d0000000000000000000056262b4 :=
+  ((((rowBound2223.join (rowBound2224.join rowBound2225)).join ((rowBound2226.join
+      rowBound2227).join (rowBound2228.join rowBound2229))).join (((rowBound2230.join
+      rowBound2231).join (rowBound2232.join rowBound2233)).join ((rowBound2234.join
+      rowBound2235).join (rowBound2236.join rowBound2237)))).join ((((rowBound2238.join
+      rowBound2239).join (rowBound2240.join rowBound2241)).join ((rowBound2242.join
+      rowBound2243).join (rowBound2244.join rowBound2245))).join (((rowBound2246.join
+      rowBound2247).join (rowBound2248.join rowBound2249)).join ((rowBound2250.join
+      rowBound2251).join (rowBound2252.join rowBound2253))))).round (by decide +kernel)
+      (by decide +kernel)
+
+end QED.FourLoop.SetFourA.Num.GridData

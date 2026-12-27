@@ -1,0 +1,197 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.SetFourA.Num.Grid.Cells
+public import QED.FourLoop.SetFourA.Num.Grid.Constants1
+
+/-!
+# Group IV(a), the sum over the grid: rows of the piece 68, part 308
+
+The numbers are written by a script. The kernel tests all of them.
+-/
+
+@[expose] public section
+
+set_option Elab.async false
+
+open QED.FourLoop.SetFourA.Num.Eval QED.FourLoop.SetFourA.Num.NodeRule
+open QED.FourLoop.SetFourA.Num.NodeRow QED.FourLoop.SetFourA.Num.NodeGrid
+open QED.FourLoop.SetFourA.Num.NodePiece QED.FourLoop.SetFourA.Num.NodeChunk
+open QED.Quadrature.Residual (join)
+
+namespace QED.FourLoop.SetFourA.Num.GridData
+
+theorem rowBound6660 : RowSum cellPiece68 6400 6432 0x1ffffffffffffffffffffffb48ec0
+    0x200000000000000000000004b8d5b :=
+  rowCheck_sound constants240_valid (E := rowFormat 408 858 1440 68)
+    (hints := (join 320
+        [0x94000940009400094000940009400094000940009400094000940009400094000940009400094,
+        0x9f0009a0009800096000950009500095000940009400094000940009400094000940009400094]))
+        (by decide +kernel)
+
+theorem rowBound6661 : RowSum cellPiece68 6432 6464 0x1ffffffffffffffffffffffb49767
+    0x200000000000000000000004b9602 :=
+  rowCheck_sound constants128_valid (E := rowFormat 184 410 614 38)
+    (hints := (join 320
+        [0x21000210002100021000210002100020000200002000020000200002000020000200002000020,
+        0x2c000270002500023000220002200022000210002100021000210002100021000210002100021]))
+        (by decide +kernel)
+
+theorem rowBound6662 : RowSum cellPiece68 6464 6496 0x1ffffffffffffffffffffffb48f29
+    0x200000000000000000000004b8dc4 :=
+  rowCheck_sound constants240_valid (E := rowFormat 408 858 1439 68)
+    (hints := (join 320
+        [0x94000940009300093000930009300093000930009300093000930009300093000930009300093,
+        0x9e0009a0009700096000950009500094000940009400094000940009400094000940009400094]))
+        (by decide +kernel)
+
+theorem rowBound6663 : RowSum cellPiece68 6496 6528 0x1ffffffffffffffffffffffb49793
+    0x200000000000000000000004b962e :=
+  rowCheck_sound constants144_valid (E := rowFormat 192 426 640 39)
+    (hints := (join 320
+        [0x21000210002100021000210002100021000210002100021000210002100021000210002100021,
+        0x2c000270002500023000230002200022000220002100021000210002100021000210002100021]))
+        (by decide +kernel)
+
+theorem rowBound6664 : RowSum cellPiece68 6528 6560 0x1ffffffffffffffffffffffb48f8d
+    0x200000000000000000000004b8e28 :=
+  rowCheck_sound constants240_valid (E := rowFormat 408 858 1439 68)
+    (hints := (join 320
+        [0x93000930009300093000930009300093000930009300093000930009300093000930009300093,
+        0x9e000990009700095000950009400094000940009300093000930009300093000930009300093]))
+        (by decide +kernel)
+
+theorem rowBound6665 : RowSum cellPiece68 6560 6592 0x1ffffffffffffffffffffffb497be
+    0x200000000000000000000004b9659 :=
+  rowCheck_sound constants144_valid (E := rowFormat 192 426 640 39)
+    (hints := (join 320
+        [0x22000220002100021000210002100021000210002100021000210002100021000210002100021,
+        0x2c000280002500024000230002300022000220002200022000220002200022000220002200022]))
+        (by decide +kernel)
+
+theorem rowBound6666 : RowSum cellPiece68 6592 6624 0x1ffffffffffffffffffffffb48feb
+    0x200000000000000000000004b8e86 :=
+  rowCheck_sound constants240_valid (E := rowFormat 408 858 1438 68)
+    (hints := (join 320
+        [0x93000930009300093000930009300093000920009200092000920009200092000920009200092,
+        0x9e000990009700095000940009400094000930009300093000930009300093000930009300093]))
+        (by decide +kernel)
+
+theorem rowBound6667 : RowSum cellPiece68 6624 6656 0x1ffffffffffffffffffffffb497e8
+    0x200000000000000000000004b9683 :=
+  rowCheck_sound constants144_valid (E := rowFormat 192 426 640 39)
+    (hints := (join 320
+        [0x22000220002200022000220002200022000220002200022000220002200022000220002200022,
+        0x2d000280002600024000230002300023000220002200022000220002200022000220002200022]))
+        (by decide +kernel)
+
+theorem rowBound6668 : RowSum cellPiece68 6656 6688 0x1ffffffffffffffffffffffb49043
+    0x200000000000000000000004b8ede :=
+  rowCheck_sound constants240_valid (E := rowFormat 408 858 1438 68)
+    (hints := (join 320
+        [0x92000920009200092000920009200092000920009200092000920009200092000920009200092,
+        0x9d000980009600095000940009300093000930009300093000930009300093000930009300092]))
+        (by decide +kernel)
+
+theorem rowBound6669 : RowSum cellPiece68 6688 6720 0x1ffffffffffffffffffffffb49812
+    0x200000000000000000000004b96ad :=
+  rowCheck_sound constants128_valid (E := rowFormat 184 410 616 38)
+    (hints := (join 320
+        [0x22000220002200022000220002200022000220002200022000220002200022000220002200022,
+        0x2d000280002600025000240002300023000230002300023000230002300023000230002200022]))
+        (by decide +kernel)
+
+theorem rowBound6670 : RowSum cellPiece68 6720 6752 0x1ffffffffffffffffffffffb49096
+    0x200000000000000000000004b8f31 :=
+  rowCheck_sound constants240_valid (E := rowFormat 408 858 1437 68)
+    (hints := (join 320
+        [0x92000920009200092000920009200092000920009200092000920009200092000920009200092,
+        0x9d000980009600094000930009300093000920009200092000920009200092000920009200092]))
+        (by decide +kernel)
+
+theorem rowBound6671 : RowSum cellPiece68 6752 6784 0x1ffffffffffffffffffffffb4983b
+    0x200000000000000000000004b96d6 :=
+  rowCheck_sound constants128_valid (E := rowFormat 184 410 617 38)
+    (hints := (join 320
+        [0x23000230002300023000230002200022000220002200022000220002200022000220002200022,
+        0x2e000290002700025000240002400023000230002300023000230002300023000230002300023]))
+        (by decide +kernel)
+
+theorem rowBound6672 : RowSum cellPiece68 6784 6816 0x1ffffffffffffffffffffffb490e4
+    0x200000000000000000000004b8f7f :=
+  rowCheck_sound constants240_valid (E := rowFormat 408 858 1437 68)
+    (hints := (join 320
+        [0x92000920009200091000910009100091000910009100091000910009100091000910009100091,
+        0x9c000980009500094000930009300092000920009200092000920009200092000920009200092]))
+        (by decide +kernel)
+
+theorem rowBound6673 : RowSum cellPiece68 6816 6848 0x1ffffffffffffffffffffffb49864
+    0x200000000000000000000004b96ff :=
+  rowCheck_sound constants128_valid (E := rowFormat 184 410 618 38)
+    (hints := (join 320
+        [0x23000230002300023000230002300023000230002300023000230002300023000230002300023,
+        0x2e000290002700025000250002400024000240002300023000230002300023000230002300023]))
+        (by decide +kernel)
+
+theorem rowBound6674 : RowSum cellPiece68 6848 6880 0x1ffffffffffffffffffffffb4912e
+    0x200000000000000000000004b8fc9 :=
+  rowCheck_sound constants240_valid (E := rowFormat 416 874 1460 69)
+    (hints := (join 320
+        [0x91000910009100091000910009100091000910009100091000910009100091000910009100091,
+        0x9c000970009500093000930009200092000920009100091000910009100091000910009100091]))
+        (by decide +kernel)
+
+theorem rowBound6675 : RowSum cellPiece68 6880 6912 0x1ffffffffffffffffffffffb4988c
+    0x200000000000000000000004b9727 :=
+  rowCheck_sound constants128_valid (E := rowFormat 184 410 618 38)
+    (hints := (join 320
+        [0x24000240002300023000230002300023000230002300023000230002300023000230002300023,
+        0x2e0002a0002700026000250002500024000240002400024000240002400024000240002400024]))
+        (by decide +kernel)
+
+theorem rowBound6676 : RowSum cellPiece68 6912 6944 0x1ffffffffffffffffffffffb49173
+    0x200000000000000000000004b900e :=
+  rowCheck_sound constants240_valid (E := rowFormat 416 874 1459 69)
+    (hints := (join 320
+        [0x91000910009100091000910009100091000900009000090000900009000090000900009000090,
+        0x9c000970009500093000920009200092000910009100091000910009100091000910009100091]))
+        (by decide +kernel)
+
+theorem rowBound6677 : RowSum cellPiece68 6944 6976 0x1ffffffffffffffffffffffb498b3
+    0x200000000000000000000004b974e :=
+  rowCheck_sound constants128_valid (E := rowFormat 184 410 618 38)
+    (hints := (join 320
+        [0x24000240002400024000240002400024000240002400024000240002400024000240002400024,
+        0x2f0002a0002800026000250002500025000240002400024000240002400024000240002400024]))
+        (by decide +kernel)
+
+theorem rowBound6678 : RowSum cellPiece68 6976 7008 0x1ffffffffffffffffffffffb491b5
+    0x200000000000000000000004b9050 :=
+  rowCheck_sound constants240_valid (E := rowFormat 416 874 1459 69)
+    (hints := (join 320
+        [0x90000900009000090000900009000090000900009000090000900009000090000900009000090,
+        0x9b000960009400093000920009100091000910009100091000910009100091000910009100090]))
+        (by decide +kernel)
+
+theorem rowBound6679 : RowSum cellPiece68 7008 7040 0x1ffffffffffffffffffffffb498da
+    0x200000000000000000000004b9775 :=
+  rowCheck_sound constants128_valid (E := rowFormat 184 410 619 38)
+    (hints := (join 320
+        [0x24000240002400024000240002400024000240002400024000240002400024000240002400024,
+        0x2f0002a0002800027000260002500025000250002500025000250002500025000250002400024]))
+        (by decide +kernel)
+
+theorem fileBound308 : RowSum cellPiece68 6400 7040 0x27fffffffffffffffffffffa1b94de
+    0x280000000000000000000005e778fa :=
+  ((((rowBound6660.join rowBound6661).join (rowBound6662.join (rowBound6663.join
+      rowBound6664))).join ((rowBound6665.join rowBound6666).join (rowBound6667.join
+      (rowBound6668.join rowBound6669)))).join (((rowBound6670.join rowBound6671).join
+      (rowBound6672.join (rowBound6673.join rowBound6674))).join ((rowBound6675.join
+      rowBound6676).join (rowBound6677.join (rowBound6678.join rowBound6679))))).round
+      (by decide +kernel) (by decide +kernel)
+
+end QED.FourLoop.SetFourA.Num.GridData
