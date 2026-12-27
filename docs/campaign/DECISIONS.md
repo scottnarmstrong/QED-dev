@@ -3593,3 +3593,13 @@ only when its theorems are proved and the user approves the merge.
 4. **Audit.** Independent agent readers, one or more for each group ([FOUR-GROUPS-AUDIT.md](FOUR-GROUPS-AUDIT.md)). The readers were AI agents; this is not a refereed review by people.
 5. **Not frozen.** No statement of these groups is frozen; that needs a separate approval. The definition `IsGroupIIIData` must then be frozen with the theorem of III.
 6. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 827 diagrams is claimed.
+
+## D-80. Record of 2026-12-27: the decimals of group I(d) merged into `main`
+
+1. **Approval.** The user of the he6 session, on 2026-12-27: "keep going, and merge I(d) when the audit passes. Let's get the 183 with proved decimals!!" The merge was made after the audit had passed.
+2. **Content.** `coefficient_Id_near`: every coefficient of the group I(d) (15 diagrams with their counterterms, in the sense of `coefficient_Id_iff`, D-79) is within 2·10⁻⁶⁰ of
+   0.049513202559526235110472234651204851710453970905483753987023. The theorem has no hypotheses.
+3. **Count.** 79 of 891 diagrams have proved decimals. The 168 diagrams of III and IV(a) have an exact formula and no proved decimals; they do not count.
+4. **Audit.** One independent agent reader ([FOUR-ID-DECIMALS-AUDIT.md](FOUR-ID-DECIMALS-AUDIT.md)). The reader was an AI agent; this is not a refereed review by people.
+5. **Not frozen.** No statement of I(d) is frozen; that needs a separate approval.
+6. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 812 diagrams is claimed.

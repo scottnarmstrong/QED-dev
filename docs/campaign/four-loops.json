@@ -7,7 +7,7 @@
     {"id": "I(a)", "what": "One-loop vertex; three separate electron loops on its photon", "diagrams": 1, "value": "0.0009", "difficulty": "Easy", "study": 1, "here": 1, "state": "Number proved and merged"},
     {"id": "I(b)", "what": "One-loop vertex; on its photon a plain electron loop and one with a photon inside it", "diagrams": 6, "value": "0.0153", "difficulty": "Easy", "study": 6, "here": 6, "state": "Number proved and merged"},
     {"id": "I(c)", "what": "One-loop vertex; an electron loop whose inner photon carries another loop", "diagrams": 3, "value": "0.0111", "difficulty": "Medium", "study": 3, "here": 3, "state": "Number proved to 51 decimals and merged"},
-    {"id": "I(d)", "what": "One-loop vertex; one electron loop with two photons inside it", "diagrams": 15, "value": "0.0495", "difficulty": "Hard", "study": 0, "here": 0, "state": "Exact formula proved and merged; decimals in work"},
+    {"id": "I(d)", "what": "One-loop vertex; one electron loop with two photons inside it", "diagrams": 15, "value": "0.0495", "difficulty": "Hard", "study": 15, "here": 15, "state": "Number proved to 59 decimals and merged"},
     {"id": "II(a)", "what": "Two-loop vertex; on one photon an electron loop with a photon inside it", "diagrams": 36, "value": "−0.4205", "difficulty": "Medium", "study": 36, "here": 36, "state": "Number proved and merged"},
     {"id": "II(b)", "what": "Two-loop vertex; one electron loop on each of its two photons", "diagrams": 6, "value": "−0.0277", "difficulty": "Medium", "study": 6, "here": 6, "state": "Number proved to 44 decimals and merged"},
     {"id": "II(c)", "what": "Two-loop vertex; two electron loops on the same photon", "diagrams": 12, "value": "−0.0734", "difficulty": "Medium", "study": 12, "here": 12, "state": "Number proved and merged"},
@@ -20,5 +20,6 @@
   ],
   "evidence": ["QED/FourLoop/Results/GroupCoefficients.lean", "QED/FourLoop/Results/FiftyFiveResidual.lean", "docs/campaign/FOUR55-AUDIT.md",
                "QED/FourLoop/SetTwoB/TwinDecimals.lean", "docs/campaign/FOUR-IIB-AUDIT.md",
-               "docs/campaign/FOUR-GROUPS-AUDIT.md"]
+               "docs/campaign/FOUR-GROUPS-AUDIT.md",
+               "QED/FourLoop/SetOneD/Decimals.lean", "docs/campaign/FOUR-ID-DECIMALS-AUDIT.md"]
 }
