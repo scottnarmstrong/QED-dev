@@ -3650,7 +3650,7 @@ only when its theorems are proved and the user approves the merge.
    `a1EightSetIVc`. The theorems have no hypotheses, and the integrals converge absolutely (`integrable_integrandIVb`, `integrable_a1EightSetIVc`).
 3. **Count.** Unchanged: 247 of 891 diagrams have proved decimals. Every group except V (373 diagrams together) now has an exact formula.
 4. **Audit.** Three independent readers: one for the statement of each group, one for the build. Both statements passed on all four points that concern the theorem; the readers' own
-   numerical evaluation of the two integrals is not finished. In the build audit all 127 files were compiled from source without a message, and all new constants use only the
+   numerical evaluation of the two integrals, finished after the merge, agrees with the published values within its errors. In the build audit all 127 files were compiled from source without a message, and all new constants use only the
    three standard axioms ([FOUR-IVBC-AUDIT.md](FOUR-IVBC-AUDIT.md)). The readers were AI agents; this is not a refereed review by people.
 5. **Not frozen.** No statement of IV(b) or IV(c) is frozen; that needs a separate approval.
 6. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 644 diagrams is claimed.

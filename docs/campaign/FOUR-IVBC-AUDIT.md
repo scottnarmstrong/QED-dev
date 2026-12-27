@@ -46,10 +46,14 @@ coefficient. No statement of IV(b) or IV(c) is frozen.
 
 | | IV(b) | IV(c) |
 | --- | --- | --- |
+| Reader's own program (Monte Carlo) | 0.806 ± 0.024 | −1.1416 ± 0.0027 |
+| Quadrature of the formula (not by a reader) | 0.8227 ± 0.0006 (statistical; grid error at most about 0.0034) | −1.1383, error about 0.0006 |
+| Reduction to master integrals, solved numerically (not by a reader) | 0.82228, stated error 0.0008 | |
 | Laporta (2017), [arXiv:1704.06996](https://arxiv.org/abs/1704.06996), Table 2 | 0.822284485811… | −1.138822876459… |
 
-At the time of the merge there is no confirmed numerical value of our own for either formula. Earlier Monte Carlo values for IV(b) were withdrawn because of a rounding error in the
-program; new runs are in progress, and an earlier value for IV(c) is being checked for the same error. The published values are a comparison only. They are not used in any proof.
+These values were computed after the merge. They are floating-point evaluations of the formulas, not proofs, and their errors are estimates, not bounds. For each program the rules of the run were
+fixed in writing before its first total. The published values were known to the authors of the programs; they are a comparison only and are not used in any proof. Earlier Monte Carlo values for IV(b)
+were withdrawn because of a rounding error in the program.
 
 ## Build checks before the merge
 
