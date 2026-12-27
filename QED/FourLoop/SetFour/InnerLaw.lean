@@ -12,7 +12,7 @@ public import QED.FourLoop.SetFour.LinkValue
 # Group IV(d): covariance, mirror symmetry and reality
 
 `amplitudeIVd_law`: the limit of the 18 graphs at fixed regulators has the three symmetries which
-the Pauli form factor needs. They hold for every group of the table of the graphs of order nine.
+the Pauli form factor needs.
 -/
 
 @[expose] public section

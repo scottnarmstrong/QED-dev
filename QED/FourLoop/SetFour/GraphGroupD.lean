@@ -21,7 +21,7 @@ public import QED.FourLoop.Results.GroupLimits
   counterterms, so no share of them enters.
 * `routed_IVd`: the only thing that a `Scheme` of shares can add to the group is a part of V.
 
-That the limit exists is not proved here.
+That the limit exists is proved in `InnerGroup.lean`, `isOrderNineLimit_IVd`.
 -/
 
 @[expose] public section

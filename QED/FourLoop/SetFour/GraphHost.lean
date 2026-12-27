@@ -21,7 +21,8 @@ momenta of its electron lines are computed from momentum conservation.
 * `raw_wordHost`: the integrand of such a graph in matrix form, a matrix product for the open line
   times the traces of the loop times the photon propagators.
 
-That the groups are these sums is not proved here.
+That the group IV(d) is this sum is proved in `GraphGroupD.lean`, `shapeAmplitude_IVd`. For IV(b) and
+IV(c) this file has the definitions only.
 -/
 
 @[expose] public section

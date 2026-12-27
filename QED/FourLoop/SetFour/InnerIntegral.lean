@@ -15,8 +15,9 @@ energies are moved to `a₀ - i r / (2 (1 + r))`, where `r` is the length of the
 that the electron denominators vanish only at zero momentum and no photon pole is met. The mean over
 the four cyclic permutations of the axes removes the logarithmic part at large momenta.
 
-These are definitions only. That the integral converges absolutely and that it is the coefficient
-of the group is not proved here.
+These are definitions only. `integrable_a1EightSetIVd` in `InnerConverge.lean` proves that the
+integral converges absolutely, `isOrderNineLimit_IVd` in `InnerGroup.lean` that it is the
+coefficient of the group.
 -/
 
 @[expose] public section

@@ -99,9 +99,9 @@ noncomputable def box (k : Fin 4 → Fin 4 → ℂ) (ν : Fin 4 → Fin 4) : ℂ
 /-! ### The admissible complex momenta -/
 
 /-- The momenta sum to zero and only their energies are complex. The imaginary part of one energy
-is at most half of the spatial part, and that of the sum of two energies at most `1`. For photons
-`0` and `2` on the shifted path of the integral the imaginary part need not be smaller than the
-spatial part, and the mass of the loop is needed. -/
+is at most half of the spatial part, and that of the sum of two energies at most `1`. For the sum of
+the photons `0` and `2` on the shifted path of the integral the imaginary part need not be smaller
+than the spatial part, and the mass of the loop is needed. -/
 def Tame (k : Fin 4 → Fin 4 → ℂ) : Prop :=
   ∑ j, k j = 0 ∧ (∀ j, ∀ l : Fin 3, (k j l.succ).im = 0) ∧
     (∀ j, |(k j 0).im| ≤ 1 / 2 * √(∑ l : Fin 3, (k j l.succ).re ^ 2)) ∧

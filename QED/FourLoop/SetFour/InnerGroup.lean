@@ -18,8 +18,9 @@ public import QED.FourLoop.SetFour.InnerOuter
 # Group IV(d): the coefficient
 
 The 18 diagrams with a light-by-light loop inside the open line and the external photon on that
-line. The amplitude at fixed regulators exists near rest and has the Pauli form factor
-`setIVdValue`; removing the regulators gives `a1EightSetIVd`.
+line. The amplitude at fixed regulators exists near rest, and its Pauli form factor is as close to
+`setIVdValue` as one likes at small momentum transfer. Removing the regulators gives
+`a1EightSetIVd`.
 -/
 
 @[expose] public section
