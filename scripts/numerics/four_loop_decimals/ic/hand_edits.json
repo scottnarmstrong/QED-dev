@@ -1,0 +1,46 @@
+{
+ "NumSystem.lean": [
+  [
+   "The statements are not proved here.\n",
+   "The statements are proved in other files: `SystemStatement` as `Outer.systemStatement` in\nNumOuterSystem.lean, `PolarizationStatement` as `polarizationStatement` in NumMain.lean, and\n`StartStatement` as `startStatement` in NumStartStatement.lean.\n"
+  ],
+  [
+   "/-- **The first-order system** (scaffolding, not proved here). -/\n",
+   "/-- **The first-order system**, as a statement. It is proved as `Outer.systemStatement` in\nNumOuterSystem.lean. -/\n"
+  ],
+  [
+   "/-- **The dressed polarization in terms of the system** (scaffolding, not proved here). -/\n",
+   "/-- **The dressed polarization in terms of the system**, as a statement. It is proved as\n`polarizationStatement` in NumMain.lean. -/\n"
+  ],
+  [
+   "/-- **The start values** (scaffolding, not proved here): the scaled functions are bounded near\n`K = 0`, and `u0` has the limit `7 ζ(3) / 2`. The system determines all other limits. -/\n",
+   "/-- **The start values**, as a statement: the scaled functions are bounded near `K = 0`, and `u0`\nhas the limit `7 ζ(3) / 2`. The system determines all other limits. It is proved as\n`startStatement` in NumStartStatement.lean. -/\n"
+  ]
+ ],
+ "BridgeFlux.lean": [
+  [
+   "def cofactor04 (a d q : ℝ) : ℝ :=\n",
+   "def cofactor04 (a _d q : ℝ) : ℝ :=\n"
+  ],
+  [
+   "/-- The numerator of the polynomial part of the vertex class on the triangle, divided by `32 / 3`. -/\n",
+   "/-- The numerator of the polynomial part of the vertex class on the triangle, over `32 / 3`. -/\n"
+  ],
+  [
+   "      96 * K * q * (4 - (K + L) ^ 2) * (a * d * q) - fluxP1x K L a d q - fluxQ1x K L a d q) * (m * p) -\n",
+   "      96 * K * q * (4 - (K + L) ^ 2) * (a * d * q) - fluxP1x K L a d q -\n      fluxQ1x K L a d q) * (m * p) -\n"
+  ],
+  [
+   "  simp only [vertexNum, fluxP0x, fluxP0q, fluxP1, fluxP1x, fluxP1q, fluxQ0x, fluxQ0q, fluxQ1, fluxQ1x,\n",
+   "  simp only [vertexNum, fluxP0x, fluxP0q, fluxP1, fluxP1x, fluxP1q, fluxQ0x, fluxQ0q, fluxQ1,\n    fluxQ1x,\n"
+  ],
+  [
+   "    fluxP0 K L 0 x q + fluxP1 K L 0 x q / L + (fluxP0 K L 0 (1 - x) q + fluxP1 K L 0 (1 - x) q / L) =\n",
+   "    fluxP0 K L 0 x q + fluxP1 K L 0 x q / L +\n      (fluxP0 K L 0 (1 - x) q + fluxP1 K L 0 (1 - x) q / L) =\n"
+  ],
+  [
+   "    fluxQ0 K L x 0 q + fluxQ1 K L x 0 q / L + (fluxQ0 K L (1 - x) 0 q + fluxQ1 K L (1 - x) 0 q / L) =\n",
+   "    fluxQ0 K L x 0 q + fluxQ1 K L x 0 q / L +\n      (fluxQ0 K L (1 - x) 0 q + fluxQ1 K L (1 - x) 0 q / L) =\n"
+  ]
+ ]
+}
