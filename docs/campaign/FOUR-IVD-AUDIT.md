@@ -31,9 +31,8 @@ coefficient. No statement of IV(d) is frozen.
   warning. The 3,359 constants agree with those of the shared build in name, type and value. The axioms of all of them, read from the compiled files as data, are
   `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `native_decide` or raised limits; no notation, global instance or simp lemma that could change
   the meaning of the statement; nothing in `main` is changed. The script that writes the tables reproduces them byte for byte.
-- **Kernel replay (additional).** Every proof passed Lean's kernel when its file was compiled. As an extra check the reader replays the
-  compiled files in the kernel, each on its own: 23 of 62 passed, none was rejected. The run then stopped at its memory limit, so the other 39 files were not
-  yet replayed at the merge.
+- **Kernel replay (additional).** Every proof passed Lean's kernel when its file was compiled. As an extra check the reader replayed the
+  compiled files in the kernel, each on its own: all 62 files with their 3,359 constants were accepted. It is the same kernel, not a second implementation.
 
 **Not checked.** The readers read the definitions and statements, and the proofs only in places; the proofs rest on Lean's kernel. The value of the 12-dimensional integral was not computed by the readers.
 The files of `main` below the 62 new ones were not compiled again. No second proof checker was used.
