@@ -42,6 +42,22 @@ theorem Prob.FamsOn.fams (h : P.FamsOn k E U) : P.Fams k := by
   exact ⟨h1, A, fun t ht t' ht' => (hA t ht).1.trans (hA t' ht').1.symm⟩
 
 /-- The families from the table, the rows and the finite checks. -/
+theorem Prob.famsOn_of_check {τ : Tab} {w : List ℕ} {h : ℕ}
+    {C : List (List ℤ × List (List ℤ))} {D : ℤ} {A : List (List ℤ)}
+    (h₀ : (P.sec k).ok P.L D A = true)
+    (h₁ : FacetFamily.Ok (P.sec k).N (τ.polyU ++ τ.polyΦ) U (wOf _ w) h (P.L + 1) C)
+    (h₂ : τ.polyU ≠ [] ∧ (∀ t ∈ τ.polyU, ∑ i : Fin (P.sec k).N, t.1.getD i 0 = P.L) ∧
+      (∀ t ∈ τ.polyΦ, ∑ i : Fin (P.sec k).N, t.1.getD i 0 = P.L + 1) ∧
+      rowOf (P.sec k).N (fun j => bif Nat.beq j (P.sec k).N then ((P.L + 1 : ℕ) : ℤ) else -1) ∈ U)
+    (h₃ : τ.ok P k = true) :
+    P.FamsOn k ((τ.polyU ++ τ.polyΦ).map Prod.fst) U := by
+  have hl (t : ℝ) (ht : 0 < t) := Sec.lines_of_check (s := P.sq t) h₀ ht.le
+  simp only [Sec.ok, Bool.and_eq_true, List.all_eq_true, List.mem_range] at h₀
+  exact ⟨hl, FacetFamily.ofCheck (τ.polyU ++ τ.polyΦ) U (wOf _ w) h (P.L + 1) C h₁,
+    fun e => (look τ.all e).1, fun e => (look τ.all e).2, ⟨rfl, rfl, rfl⟩,
+    fun t ht => Sec.family h₁ h₂ h₃ (hl t ht) h₀.1 ht, fun _ _ => ⟨rfl, rfl⟩⟩
+
+/-- The case of an external square that is not negative. -/
 theorem Prob.famsOn_of_ok {τ : Tab} {w : List ℕ} {h : ℕ}
     {C : List (List ℤ × List (List ℤ))} {D : ℤ} {A : List (List ℤ)}
     (h₀ : (P.sec k).ok P.L D A = true)
@@ -49,13 +65,9 @@ theorem Prob.famsOn_of_ok {τ : Tab} {w : List ℕ} {h : ℕ}
     (h₂ : τ.polyU ≠ [] ∧ (∀ t ∈ τ.polyU, ∑ i : Fin (P.sec k).N, t.1.getD i 0 = P.L) ∧
       (∀ t ∈ τ.polyΦ, ∑ i : Fin (P.sec k).N, t.1.getD i 0 = P.L + 1) ∧
       rowOf (P.sec k).N (fun j => bif Nat.beq j (P.sec k).N then ((P.L + 1 : ℕ) : ℤ) else -1) ∈ U)
-    (h₃ : τ.ok P k = true) (hs : ∀ t, 0 < t → 0 ≤ P.sq t) :
-    P.FamsOn k ((τ.polyU ++ τ.polyΦ).map Prod.fst) U := by
-  have hl (t : ℝ) (ht : 0 < t) := Sec.lines_of_ok h₀ ht.le (hs t ht)
-  simp only [Sec.ok, Bool.and_eq_true, List.all_eq_true, List.mem_range] at h₀
-  exact ⟨hl, FacetFamily.ofCheck (τ.polyU ++ τ.polyΦ) U (wOf _ w) h (P.L + 1) C h₁,
-    fun e => (look τ.all e).1, fun e => (look τ.all e).2, ⟨rfl, rfl, rfl⟩,
-    fun t ht => Sec.family h₁ h₂ h₃ (hl t ht) h₀.1 ht, fun _ _ => ⟨rfl, rfl⟩⟩
+    (h₃ : τ.ok P k = true) (_ : ∀ t, 0 < t → 0 ≤ P.sq t) :
+    P.FamsOn k ((τ.polyU ++ τ.polyΦ).map Prod.fst) U :=
+  Prob.famsOn_of_check h₀ h₁ h₂ h₃
 
 /-! ### The check -/
 

@@ -304,13 +304,13 @@ theorem Label.val_tadpole {l l₁ : Label} (hl : l.Proper) (hl₁ : l₁.Proper)
       simp
   have h1 := v.isVal l₁.off_pow
   have h2 := GaussForm.isVal_tadpole (d := d) (s := s) (n := fun h => l.pow (T.emb (.inr h))) hd
-    o.sq (by
+    (by
       rw [T.emb_tad, hk]
       exact_mod_cast hl.1 k₀ k₀.2)
   have h3 := T.splits.isVal (c := T.lineEquiv) (g := lineEmb l.sector)
     (g₁ := lineEmb l₁.sector) (g₂ := Function.Embedding.refl _)
     (fun i => (T.emb_line i).symm) (fun i => (T.emb_tad i).symm) o
-    (GaussForm.lines_tadForm o.sq) h0 (by simpa only [p₁] using h1) h2
+    GaussForm.lines_tadForm h0 (by simpa only [p₁] using h1) h2
   have h4 := val_of_isVal hl h3
   rw [← val_of_isVal hl₁ h1, T.emb_tad, hk, Int.cast_natCast] at h4
   rw [mul_comm]

@@ -1,0 +1,39 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.SetThree.Num.Disc.D1.Data4
+public import QED.FourLoop.SetThree.Num.Disc.D1.Data5
+public import QED.FourLoop.SetThree.Num.Disc.D1.Data6
+public import QED.FourLoop.SetThree.Num.Disc.D1.Path
+public import QED.FourLoop.SetThree.Num.CentreRows
+
+/-!
+# Tests of the columns on the disc around `T = 1`, part 4
+-/
+
+@[expose] public section
+
+open QED.Quadrature QED.Quadrature.ComplexPanel
+
+namespace QED.FourLoop.SetThree.Num.Final
+
+theorem passed1c15 : disc1c15.Passed base1 sysRows 50 path1 :=
+  ComplexPanel.Column.passed (by decide +kernel)
+
+theorem passed1c16 : disc1c16.Passed base1 sysRows 50 path1 :=
+  ComplexPanel.Column.passed (by decide +kernel)
+
+theorem passed1c17 : disc1c17.Passed base1 sysRows 50 path1 :=
+  ComplexPanel.Column.passed (by decide +kernel)
+
+theorem passed1c18 : disc1c18.Passed base1 sysRows 50 path1 :=
+  ComplexPanel.Column.passed (by decide +kernel)
+
+theorem passed1c19 : disc1c19.Passed base1 sysRows 50 path1 :=
+  ComplexPanel.Column.passed (by decide +kernel)
+
+end QED.FourLoop.SetThree.Num.Final

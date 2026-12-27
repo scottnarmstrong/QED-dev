@@ -62,12 +62,13 @@ noncomputable def gauss (y : Fin K → ℝ) : ℝ :=
 
 /-- **The conditions on the lines `g`**: each line has the square of one combination of the momenta,
 with a loop momentum in it, and a constant that is not negative; without numerators the determinant
-is not identically `0`. -/
-structure Lines : Prop where
+is not identically `0`. There is no condition on the external square, which is an argument only so
+that the statements name it. That the integrals can be continued at a given external square is the
+subject of `Family`, whose coefficients are positive. -/
+structure Lines (_s : ℝ) : Prop where
   symm : ∀ h, (E.B h).IsSymm
   line : ∀ i, ∃ u : Fin (L + 1) → ℝ, E.B (g i) = vecMulVec u u ∧ ∃ j : Fin L, u j.castSucc ≠ 0
   mass : ∀ i, 0 ≤ E.m (g i)
-  sq : 0 ≤ s
   det : ∃ x : Fin N → ℝ, (∀ i, 0 < x i) ∧ (loopBlock (E.Q (mellinZeroExtend g x))).det ≠ 0
 
 /-- The powers are at most `0` off the lines. -/

@@ -417,7 +417,7 @@ theorem Zer.relation {z : Zer} (h : z.ok P = true) (hd : 0 < d) (hd' : Irr d) (h
       fun x y hxy => hnd.injective_get (congrArg Fin.val hxy)⟩
   have hg (x) : ((g x : Fin _) : ℕ) = (z.i :: z.J).get x := rfl
   have hl : (S.form P.L t).Lines g (P.sq t) := by
-    refine Sec.lines_of_span hs (fun u hu => ?_) (fun x => ?_) ht hF.1.sq
+    refine Sec.lines_of_span hs (fun u hu => ?_) (fun x => ?_) ht
     · obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hu
       obtain ⟨x, rfl⟩ := List.get_of_mem hj
       exact ⟨x, rfl⟩

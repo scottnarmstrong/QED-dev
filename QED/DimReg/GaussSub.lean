@@ -82,12 +82,11 @@ theorem Lines.eq_zero (h : E.Lines g s) {v : Fin L → ℝ}
 /-- The conditions on the lines, with the determinant replaced by the span. -/
 theorem lines_of_span (h1 : ∀ h, (E.B h).IsSymm)
     (h2 : ∀ i, ∃ u : Fin (L + 1) → ℝ, E.B (g i) = vecMulVec u u ∧ ∃ j : Fin L, u j.castSucc ≠ 0)
-    (h3 : ∀ i, 0 ≤ E.m (g i)) (h4 : 0 ≤ s)
+    (h3 : ∀ i, 0 ≤ E.m (g i))
     (h5 : ∀ v : Fin L → ℝ, (∀ i, (E.B (g i)).mulVec (loopVec v) = 0) → v = 0) : E.Lines g s where
   symm := h1
   line := h2
   mass := h3
-  sq := h4
   det := by
     choose u hu using fun i => (h2 i).imp fun _ => And.left
     refine ⟨fun _ => 1, fun _ => one_pos, fun h => ?_⟩
@@ -104,7 +103,7 @@ theorem lines_of_span (h1 : ∀ h, (E.B h).IsSymm)
 /-- The conditions pass to a set of lines between two sets for which they hold. -/
 theorem Lines.mono (h : E.Lines g s) (h' : E.Lines g' s) {M' : ℕ} {f : Fin M' ↪ Fin K}
     (h1 : range f ⊆ range g) (h2 : range g' ⊆ range f) : E.Lines f s := by
-  refine lines_of_span h.symm (fun i => ?_) (fun i => ?_) h.sq fun v hv => h'.eq_zero fun i => ?_
+  refine lines_of_span h.symm (fun i => ?_) (fun i => ?_) fun v hv => h'.eq_zero fun i => ?_
   · obtain ⟨j, hj⟩ := h1 ⟨i, rfl⟩
     rw [← hj]
     exact h.line j
@@ -124,7 +123,7 @@ theorem Change.lines {K' : ℕ} {E' : GaussForm L K'} {f : Fin N ↪ Fin K'}
   have hB (i : Fin N) : E.B (g i) = Aᵀ * E'.B (f i) * A := by
     rw [C.form, C.faceE, zero_smul, add_zero]
     simp only [C.face, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-  refine lines_of_span h1 h2 (fun i => ?_) h'.sq fun v hv => ?_
+  refine lines_of_span h1 h2 (fun i => ?_) fun v hv => ?_
   · rw [C.mass, C.faceM, add_zero]
     simp only [C.face, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     exact h'.mass i

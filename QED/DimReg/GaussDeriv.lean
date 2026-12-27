@@ -111,7 +111,7 @@ theorem hasDerivAt_val_ext {E : GaussForm L K} {c : Fin K → Fin K → ℝ} {e 
   obtain ⟨A₀, h₀⟩ := (A s hs).exists_of_eq (hE s) (ht s)
   obtain ⟨A₁, h₁⟩ := (A (s + 1) (by linarith)).exists_of_eq (hE (s + 1)) (ht (s + 1))
   have hpos : ∀ᶠ t in 𝓝 s, 0 < t := lt_mem_nhds hs
-  have hl' (t : ℝ) (h : 0 < t) : E.Lines g t := { hl with sq := h.le }
+  have hl' (t : ℝ) (_ : 0 < t) : E.Lines g t := ⟨hl.symm, hl.line, hl.mass, hl.det⟩
   have hv (t : ℝ) (h : 0 < t) : E.Valued g d t := (A t h).valued (hl' t h) hd
   have hsm := E.smooth_gauss d s
   have hs0 : (s : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hs.ne'

@@ -105,7 +105,7 @@ theorem toForm_symm (S : Sector) (h) : ((toForm S).B h).IsSymm := by
     ring
 
 /-- **All labels of a sector with rows have values.** -/
-theorem valued_of_rows {S : Sector} {d s : ℝ} (hs : 0 ≤ s) (hS : S.loopy = true) (hd : Irr d)
+theorem valued_of_rows {S : Sector} {d s : ℝ} (_hs : 0 ≤ s) (hS : S.loopy = true) (hd : Irr d)
     (h : Rows S.loops S.lines.length S.detAt (S.phiAt s)) :
     (toForm S).Valued (lineEmb S) d s := by
   obtain ⟨W, P, hl, hx⟩ := h
@@ -126,7 +126,7 @@ theorem valued_of_rows {S : Sector} {d s : ℝ} (hs : 0 ≤ s) (hS : S.loopy = t
         congr 2
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [pad, dite_eq_left i.2, mul_comm, hm] }
-  refine A.valued ⟨S.toForm_symm, fun i => ?_, fun i => ?_, hs, ?_⟩ hd
+  refine A.valued ⟨S.toForm_symm, fun i => ?_, fun i => ?_, ?_⟩ hd
   · refine ⟨fun a => ((S.lines.getD i (0, [])).2.getD a 0 : ℝ), ?_, ?_⟩
     · ext a b
       exact hB i a b

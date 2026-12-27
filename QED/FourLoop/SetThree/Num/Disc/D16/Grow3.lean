@@ -1,0 +1,24 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.SetThree.Num.Disc.D16.Path
+public import QED.FourLoop.SetThree.Num.CentreRows
+
+/-!
+# The growth on the segment 3 of the path around `T = 16`
+-/
+
+@[expose] public section
+
+open QED.Quadrature QED.Quadrature.ComplexPanel
+
+namespace QED.FourLoop.SetThree.Num.Final
+
+theorem grow16s3 : (path16s3.side &&
+    growTest base16 sysRows 51 1000 path16s3) = true := by decide +kernel
+
+end QED.FourLoop.SetThree.Num.Final

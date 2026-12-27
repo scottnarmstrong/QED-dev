@@ -40,6 +40,19 @@ def Prob.Fams (P : Prob) (k : ℕ) : Prop :=
   ∃ A : ∀ t, 0 < t → ((P.sec k).form P.L t).Family (P.sec k).lines (P.sq t),
     ∀ t ht t' ht', (A t ht).W.F = (A t' ht').W.F
 
+theorem Prob.fams_of_check {τ : Tab} {U : List (List ℤ)} {w : List ℕ} {h : ℕ}
+    {C : List (List ℤ × List (List ℤ))} {D : ℤ} {A : List (List ℤ)}
+    (h₀ : (P.sec k).ok P.L D A = true)
+    (h₁ : FacetFamily.Ok (P.sec k).N (τ.polyU ++ τ.polyΦ) U (wOf _ w) h (P.L + 1) C)
+    (h₂ : τ.polyU ≠ [] ∧ (∀ t ∈ τ.polyU, ∑ i : Fin (P.sec k).N, t.1.getD i 0 = P.L) ∧
+      (∀ t ∈ τ.polyΦ, ∑ i : Fin (P.sec k).N, t.1.getD i 0 = P.L + 1) ∧
+      rowOf (P.sec k).N (fun j => bif Nat.beq j (P.sec k).N then ((P.L + 1 : ℕ) : ℤ) else -1) ∈ U)
+    (h₃ : τ.ok P k = true) : P.Fams k := by
+  have hl (t : ℝ) (ht : 0 < t) := Sec.lines_of_check (s := P.sq t) h₀ ht.le
+  simp only [Sec.ok, Bool.and_eq_true, List.all_eq_true, List.mem_range] at h₀
+  exact ⟨hl, fun t ht => Sec.family h₁ h₂ h₃ (hl t ht) h₀.1 ht, fun _ _ _ _ => rfl⟩
+
+/-- The case of an external square that is not negative. -/
 theorem Prob.fams_of_ok {τ : Tab} {U : List (List ℤ)} {w : List ℕ} {h : ℕ}
     {C : List (List ℤ × List (List ℤ))} {D : ℤ} {A : List (List ℤ)}
     (h₀ : (P.sec k).ok P.L D A = true)
@@ -47,10 +60,8 @@ theorem Prob.fams_of_ok {τ : Tab} {U : List (List ℤ)} {w : List ℕ} {h : ℕ
     (h₂ : τ.polyU ≠ [] ∧ (∀ t ∈ τ.polyU, ∑ i : Fin (P.sec k).N, t.1.getD i 0 = P.L) ∧
       (∀ t ∈ τ.polyΦ, ∑ i : Fin (P.sec k).N, t.1.getD i 0 = P.L + 1) ∧
       rowOf (P.sec k).N (fun j => bif Nat.beq j (P.sec k).N then ((P.L + 1 : ℕ) : ℤ) else -1) ∈ U)
-    (h₃ : τ.ok P k = true) (hs : ∀ t, 0 < t → 0 ≤ P.sq t) : P.Fams k := by
-  have hl (t : ℝ) (ht : 0 < t) := Sec.lines_of_ok h₀ ht.le (hs t ht)
-  simp only [Sec.ok, Bool.and_eq_true, List.all_eq_true, List.mem_range] at h₀
-  exact ⟨hl, fun t ht => Sec.family h₁ h₂ h₃ (hl t ht) h₀.1 ht, fun _ _ _ _ => rfl⟩
+    (h₃ : τ.ok P k = true) (_ : ∀ t, 0 < t → 0 ≤ P.sq t) : P.Fams k :=
+  Prob.fams_of_check h₀ h₁ h₂ h₃
 
 /-- Families for all `t > 0` give values for all labels. -/
 theorem Prob.Fams.fine (h : P.Fams k) (hd : Irr d) (ht : 0 < t) : P.Fine d t k :=

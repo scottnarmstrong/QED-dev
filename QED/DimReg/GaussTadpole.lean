@@ -113,18 +113,17 @@ theorem tadSpan_insPow (d s : ℝ) (k : Fin 1 → ℕ) : ∃ f ∈ tadSpan d, �
     rw [h2.deriv_eq, (h1 y hy).deriv, neg_neg]
   · exact ⟨powExp (-d / 2), Submodule.subset_span ⟨0, by simp⟩, fun y _ => gauss_tadForm d s y⟩
 
-theorem lines_tadForm {s : ℝ} (hs : 0 ≤ s) : tadForm.Lines (Function.Embedding.refl _) s where
+theorem lines_tadForm {s : ℝ} : tadForm.Lines (Function.Embedding.refl _) s where
   symm _ := by ext i j; fin_cases i <;> fin_cases j <;> simp [tadForm, single]
   line _ := ⟨![1, 0], by
     ext i j; fin_cases i <;> fin_cases j <;> simp [tadForm, single, vecMulVec_apply], 0, by simp⟩
   mass _ := zero_le_one
-  sq := hs
   det := ⟨fun _ => 1, fun _ => one_pos, by
     rw [det_fin_one]
     simp [loopBlock, Q_extend, tadForm, single]⟩
 
 /-- **The value of the tadpole** with the power `n ≥ 1`. It does not depend on `s`. -/
-theorem isVal_tadpole {d s : ℝ} (hd : Irr d) (hs : 0 ≤ s) {n : Fin 1 → ℤ} (hn : 1 ≤ n 0) :
+theorem isVal_tadpole {d s : ℝ} (hd : Irr d) {n : Fin 1 → ℤ} (hn : 1 ≤ n 0) :
     tadForm.IsVal (Function.Embedding.refl _) d s n
       ((Real.Gamma (n 0 - d / 2) / Real.Gamma (n 0) : ℝ) : ℂ) := by
   have hL (j : ℕ) : Lift (Function.Embedding.refl _) n fun _ : Fin 1 => j :=
@@ -169,7 +168,7 @@ theorem isVal_tadpole {d s : ℝ} (hd : Irr d) (hs : 0 ≤ s) {n : Fin 1 → ℤ
         simp only [Finset.univ_unique, Fin.default_eq_zero, Finset.prod_singleton,
           Function.Embedding.refl_apply]
         ring
-      rwa [hasVal_dens_succ (lines_tadForm hs) (hL j) 0 ih (h0 ▸ h1)]
+      rwa [hasVal_dens_succ lines_tadForm (hL j) 0 ih (h0 ▸ h1)]
   intro k _
   have h1 : (fun _ => k 0) = k := funext fun i => congrArg k (Subsingleton.elim _ _)
   exact h1 ▸ key (k 0)
@@ -186,9 +185,9 @@ theorem val_tadpole (S : Splits E E₁ tadForm a b) (hL : ∀ i, g (c (.inl i)) 
     (v₁ : E₁.Valued g₁ d s) {n : Fin K → ℤ} (hn : Off g n) (h0 : ∀ h ∉ range b, n h = 0)
     (h1 : 1 ≤ n (b (.inr 0))) : E.val g d s n = E₁.val g₁ d s (fun h => n (b (.inl h))) *
       (Real.Gamma (n (b (.inr 0)) - d / 2) / Real.Gamma (n (b (.inr 0))) : ℝ) :=
-  (S.isVal (g₂ := Function.Embedding.refl _) hL hR l₁ (lines_tadForm l₁.sq) h0
+  (S.isVal (g₂ := Function.Embedding.refl _) hL hR l₁ lines_tadForm h0
     (v₁.isVal (off_left (g₂ := Function.Embedding.refl _) hR hL hn))
-    (isVal_tadpole hd l₁.sq h1)).val_eq hn
+    (isVal_tadpole hd h1)).val_eq hn
 
 end Splits
 

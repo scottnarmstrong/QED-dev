@@ -30,13 +30,13 @@ namespace QED.FourLoop.QuenchedLoop.Num.OneLoop
 noncomputable section
 
 /-- **The conditions on the lines** of a sector with rows. -/
-theorem lines_of_rows {S : Sector} {s : ℝ} (hs : 0 ≤ s) (hS : S.loopy = true)
+theorem lines_of_rows {S : Sector} {s : ℝ} (_hs : 0 ≤ s) (hS : S.loopy = true)
     (h : Sector.Rows S.loops S.lines.length S.detAt (S.phiAt s)) :
     (toForm S).Lines (lineEmb S) s := by
   have hB (i : Fin S.lines.length) (a b : Fin (S.loops + 1)) : (toForm S).B (lineEmb S i) a b =
       ((S.lines.getD i (0, [])).2.getD a 0 : ℝ) * (S.lines.getD i (0, [])).2.getD b 0 := by
     simp only [lineEmb, Fin.castAddEmb_apply, toForm, Fin.addCases_left, Matrix.of_apply]
-  refine ⟨S.toForm_symm, fun i => ?_, fun i => ?_, hs, fun _ => 1, fun _ => one_pos, ?_⟩
+  refine ⟨S.toForm_symm, fun i => ?_, fun i => ?_, fun _ => 1, fun _ => one_pos, ?_⟩
   · refine ⟨fun a => ((S.lines.getD i (0, [])).2.getD a 0 : ℝ), ?_, ?_⟩
     · ext a b
       exact hB i a b

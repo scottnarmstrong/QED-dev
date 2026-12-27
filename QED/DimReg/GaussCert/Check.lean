@@ -160,9 +160,9 @@ theorem Sec.dot_eq_zero {h : Fin (S.N + S.M)} (hl : (S.var h).isLine L = true) {
 /-- The conditions on the lines `f` of a sector. -/
 theorem Sec.lines_of_span {n : ℕ} {f : Fin n ↪ Fin (S.N + S.M)} {us : List (List ℤ)} {D : ℤ}
     {C : List (List ℤ)} (h : spanOk L us D C = true) (hus : ∀ u ∈ us, ∃ i, u = (S.var (f i)).u)
-    (hf : ∀ i, (S.var (f i)).isLine L = true) (ht : 0 ≤ t) (hs : 0 ≤ s) :
+    (hf : ∀ i, (S.var (f i)).isLine L = true) (ht : 0 ≤ t) :
     (S.form L t).Lines f s := by
-  refine GaussForm.lines_of_span (S.form_symm L t) (fun i => ?_) (fun i => ?_) hs fun v hv => ?_
+  refine GaussForm.lines_of_span (S.form_symm L t) (fun i => ?_) (fun i => ?_) fun v hv => ?_
   · refine ⟨_, Sec.form_line (hf i), ?_⟩
     have h1 := hf i
     simp only [Var.isLine, Bool.and_eq_true, List.any_eq_true, List.mem_range,
@@ -185,12 +185,17 @@ def Sec.ok (S : Sec) (L : ℕ) (D : ℤ) (C : List (List ℤ)) : Bool :=
     spanOk L ((List.range S.N).map fun h => (S.var h).u) D C
 
 /-- **The conditions on the lines of a sector.** -/
-theorem Sec.lines_of_ok {D : ℤ} {C : List (List ℤ)} (h : S.ok L D C = true) (ht : 0 ≤ t)
-    (hs : 0 ≤ s) : (S.form L t).Lines S.lines s := by
+theorem Sec.lines_of_check {D : ℤ} {C : List (List ℤ)} (h : S.ok L D C = true) (ht : 0 ≤ t) :
+    (S.form L t).Lines S.lines s := by
   simp only [Sec.ok, Bool.and_eq_true, List.all_eq_true, List.mem_range] at h
-  refine Sec.lines_of_span h.2 (fun u hu => ?_) (fun i => h.1 i i.2) ht hs
+  refine Sec.lines_of_span h.2 (fun u hu => ?_) (fun i => h.1 i i.2) ht
   obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hu
   exact ⟨⟨i, List.mem_range.1 hi⟩, rfl⟩
+
+/-- The case `0 ≤ s` of `Sec.lines_of_check`. -/
+theorem Sec.lines_of_ok {D : ℤ} {C : List (List ℤ)} (h : S.ok L D C = true) (ht : 0 ≤ t)
+    (_ : 0 ≤ s) : (S.form L t).Lines S.lines s :=
+  Sec.lines_of_check h ht
 
 end Lines
 
