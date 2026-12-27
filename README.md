@@ -34,16 +34,17 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   vacuum-polarization insertion in the two-loop vertex (12 diagrams), the light-by-light diagrams
   (6 diagrams) and the diagrams without fermion loops (50 diagrams).
 - **Four loops: started.** This is a sum of 891 Feynman diagrams, computed by Laporta in 2017 after
-  twenty years of work. We are trying to prove the four-loop coefficient in Lean. The first 55 diagrams,
-  which are among the easier ones, are proved: together they contribute $-0.4777322672669\ldots$ to the
-  coefficient of $(\alpha/\pi)^4$. The other 836 are open, and with them the coefficient itself
+  twenty years of work. We are trying to prove the four-loop coefficient in Lean. The first 61 diagrams,
+  which are among the easier ones, are proved: 55 of them contribute $-0.4777322672669\ldots$ to the
+  coefficient of $(\alpha/\pi)^4$, and the 6 of group II(b) contribute $-0.0276752276967\ldots$, proved to 44 decimals.
+  The other 830 are open, and with them the coefficient itself
   ([what this involves](#the-next-phase-four-loops) ·
   [progress by group](#four-loop-progress-the-891-diagrams-by-group)).
 
 Every theorem is checked by Lean's kernel using only Lean's standard axioms.
 The one- and two-loop main results were also re-checked by two independent
 proof checkers (con-ron and nanoda), and the three-loop results, with the muon and tau,
-and the four-loop result for 55 diagrams by one (nanoda). AI agents audited the three-loop results
+and the four-loop result for the first 55 diagrams by one (nanoda; not yet for group II(b)). AI agents audited the three-loop results
 ([electron](docs/campaign/HE6-AUDIT.md),
 [muon and tau](docs/campaign/MASS3-TOTAL-AUDIT.md)); they have not been refereed by
 people. [The computation](docs/THE-COMPUTATION.md) explains these results in more detail; the
@@ -141,7 +142,7 @@ The diagrams fall into 13 groups, according to where closed electron loops appea
 own difficulty and its own meter.
 
 <!-- HQ:fourloops:start -->
-**Updated:** 2026-12-26. **All groups:** `██░░░░░░░░░░░░░░░░░░░░░░░░░░░░` 55 of 891 diagrams (6%) have a proved number in the working study; 55 of them are checked and merged here.
+**Updated:** 2026-12-26. **All groups:** `██░░░░░░░░░░░░░░░░░░░░░░░░░░░░` 61 of 891 diagrams (7%) have a proved number in the working study; 61 of them are checked and merged here.
 
 | Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |
 | --- | --- | ---: | --- | ---: | --- | --- |
@@ -150,7 +151,7 @@ own difficulty and its own meter.
 | **I(c)** | One-loop vertex; an electron loop whose inner photon carries another loop | 0.0111 | Medium | 0/3 | `░░░░░░░░░░` | Not started |
 | **I(d)** | One-loop vertex; one electron loop with two photons inside it | 0.0495 | Hard | 0/15 | `░░░░░░░░░░` | Not started |
 | **II(a)** | Two-loop vertex; on one photon an electron loop with a photon inside it | −0.4205 | Medium | 36/36 | `██████████` | Number proved and merged |
-| **II(b)** | Two-loop vertex; one electron loop on each of its two photons | −0.0277 | Medium | 0/6 | `░░░░░░░░░░` | Limit proved in the study; number still missing |
+| **II(b)** | Two-loop vertex; one electron loop on each of its two photons | −0.0277 | Medium | 6/6 | `██████████` | Number proved to 44 decimals and merged |
 | **II(c)** | Two-loop vertex; two electron loops on the same photon | −0.0734 | Medium | 12/12 | `██████████` | Number proved and merged |
 | **III** | Three-loop vertex without electron loops; one electron loop on one photon | 1.4176 | Hard | 0/150 | `░░░░░░░░░░` | Not started |
 | **IV(a)** | Light-by-light; an electron loop on one of the photons | 0.5988 | Hard | 0/18 | `░░░░░░░░░░` | Not started |
@@ -163,7 +164,7 @@ own difficulty and its own meter.
 <!-- HQ:fourloops:end -->
 
 A diagram counts as done when Lean proves an interval for the number that its group contributes, including the
-counterterms and the removal of all regulators. The meters count diagrams, not effort: the 55 diagrams that come
+counterterms and the removal of all regulators. The meters count diagrams, not effort: the 61 diagrams that come
 first are much easier than most of the rest. The contributions are published numerical values
 ([Aoyama, Hayakawa, Kinoshita and Nio, 2012](https://arxiv.org/abs/1205.5368), Table I), given for orientation;
 no proof uses them. The difficulty column is our own judgment.
@@ -173,7 +174,13 @@ contribution when the regulators are removed, and it lies between $-0.4777322672
 ([theorems](QED/FourLoop/Results/GroupCoefficients.lean), [audit](docs/campaign/FOUR55-AUDIT.md)). Each of the four groups has
 its own theorem and its own coefficient, and these [statements are frozen](QED/Frozen/FourLoop). The groups are defined by the shape of their diagrams, and the counterterm parts that
 belong to II(a) and II(c) are defined by the on-shell conditions, as at three loops. The coefficients of I(a), I(b) and II(c) are
-exact formulas; that of II(a) is a one-dimensional integral. Together, 55 of the 891 diagrams are done.
+exact formulas; that of II(a) is a one-dimensional integral.
+
+Group II(b), with its counterterms, also has a well-defined contribution. It is
+$-0.027675227696748088219826119099300416292261147$ with an error of at most $10^{-44}$
+([theorem](QED/FourLoop/SetTwoB/TwinDecimals.lean), [audit](docs/campaign/FOUR-IIB-AUDIT.md)). The proof reduces the diagrams to
+a system of linear differential equations and checks approximate solutions of it with exact integer arithmetic in Lean's
+kernel. The statement for II(b) is not frozen yet. Together, 61 of the 891 diagrams are done.
 
 **What makes a group easy or hard**
 
@@ -216,10 +223,10 @@ become precise; changes to their scope must be recorded.
 | Complete two-loop calculation | 4/4 | `██████████` 100% | Complete |
 | Complete three-loop calculation | 8/8 | `██████████` 100% | Complete |
 | Muon and tau terms at three loops | 4/4 | `██████████` 100% | Complete |
-| [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 55/891 | `█░░░░░░░░░` 6% | In progress |
+| [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 61/891 | `█░░░░░░░░░` 7% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 8287. **Total lines of Lean code:** 2,139,129.
+**Tracked Lean source files:** 8968. **Total lines of Lean code:** 2,407,082.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and
@@ -345,6 +352,7 @@ documented with its evidence in
 | [docs/campaign/STATUS.md](docs/campaign/STATUS.md) | Current state, validation, and next work |
 | [HD6-AUDIT.md](docs/campaign/HD6-AUDIT.md), [HE6-AUDIT.md](docs/campaign/HE6-AUDIT.md), [MASS3-AUDIT.md](docs/campaign/MASS3-AUDIT.md), [MASS3-TOTAL-AUDIT.md](docs/campaign/MASS3-TOTAL-AUDIT.md) | Audits of the three-loop results: light-by-light set, set without fermion loops and electron total, muon and tau limit theorem, muon and tau numerical total |
 | [FOUR55-AUDIT.md](docs/campaign/FOUR55-AUDIT.md) | Audit and checks of the first 55 four-loop diagrams |
+| [FOUR-IIB-AUDIT.md](docs/campaign/FOUR-IIB-AUDIT.md) | Audit and checks of the four-loop group II(b) (6 diagrams) |
 | [docs/campaign/DECISIONS.md](docs/campaign/DECISIONS.md) | Decisions, author rulings, and pending questions |
 | [docs/ERRATA-AND-DEVIATIONS.md](docs/ERRATA-AND-DEVIATIONS.md) | Errors found in the sources and how the formal route departs from them |
 | [docs/campaign/FINDINGS.md](docs/campaign/FINDINGS.md) | Source errata, gaps, and deviations with evidence |

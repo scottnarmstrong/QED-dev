@@ -3571,3 +3571,14 @@ only when its theorems are proved and the user approves the merge.
 5. **Tree clause.** The user was told of the one deliberate difference from the three-loop share definition (`N = 1` in place of "no `gauge` vertex", D-76.4) before the approval.
 6. **Audit.** An independent agent reader compared the frozen texts with the merged ones and the goal with (H₆), and checked the manifest: pass, with notes on wording, which are
    repaired. The reader was an AI agent; this is not a refereed review by people.
+
+## D-78. Record of 2026-12-26: group II(b) (6 diagrams) merged into `main` with its number to 44 decimals
+
+1. **Approval.** On 2026-12-26 the user of the `he6` session approved the merge of II(b) once its number is proved and audited ("yes and yes"), and asked for as many decimals as
+   possible.
+2. **Content.** 681 new files, no existing file changed. Main theorems: `QED.ChainPilot.Twin.Space.group_value` and `coefficient_IIb_near`
+   (`QED/FourLoop/SetTwoB/TwinDecimals.lean`): the group has a coefficient, and every coefficient of the group is within 10⁻⁴⁴ of
+   −0.027675227696748088219826119099300416292261147.
+3. **Audit.** One independent agent reader ([FOUR-IIB-AUDIT.md](FOUR-IIB-AUDIT.md)). The reader was an AI agent; this is not a refereed review by people.
+4. **Not frozen.** No statement of II(b) is frozen; that needs a separate approval.
+5. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 830 diagrams is claimed.
