@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.TotalProof.LblRedEval
+public import QED.TotalProof.LblPhoton
 
 /-!
 # The Euclidean integrand as a function of the five invariants
@@ -161,12 +162,16 @@ noncomputable def invInt (m : ℝ) (c : ℝ × ℝ × ℝ × ℝ × ℝ) (p : �
 noncomputable def invPhoton (μ Λ : ℝ) (c : ℝ × ℝ × ℝ × ℝ × ℝ) : ℝ :=
   photonE μ Λ c.1 * photonE μ Λ (invThird c) * photonE μ Λ c.2.1
 
+/-- The Euclidean integrand with the photon function `G` as a function of the invariants. -/
+noncomputable def redWith (G : ℝ → ℝ → ℝ → ℝ) (m : ℝ) (c : ℝ × ℝ × ℝ × ℝ × ℝ) : ℝ :=
+  G c.1 (invThird c) c.2.1 * (-(m : ℂ) * ∫ p in redTri, invInt m c p).re
+
 /-- The Euclidean integrand as a function of the invariants. -/
 noncomputable def redFun (m μ Λ : ℝ) (c : ℝ × ℝ × ℝ × ℝ × ℝ) : ℝ :=
   invPhoton μ Λ c * (-(m : ℂ) * ∫ p in redTri, invInt m c p).re
 
-theorem euclidIntegrand_eq (hT : TraceForm) (m μ Λ : ℝ) (k : (Fin 4 → ℝ) × (Fin 4 → ℝ)) :
-    euclidIntegrand m μ Λ (k.1, -k.2) = redFun m μ Λ (pairInv k) := by
+theorem euclidWith_eq (hT : TraceForm) (G : ℝ → ℝ → ℝ → ℝ) (m : ℝ)
+    (k : (Fin 4 → ℝ) × (Fin 4 → ℝ)) : euclidWith G m (k.1, -k.2) = redWith G m (pairInv k) := by
   have e1 : sqE (-k.2) = sqE k.2 := by simp [sqE]
   have e2 : ∑ μ, k.1 μ * (-k.2) μ = -∑ μ, k.1 μ * k.2 μ := by simp
   have e3 : sqE (-k.2 - k.1) = invThird (pairInv k) := by
@@ -188,10 +193,14 @@ theorem euclidIntegrand_eq (hT : TraceForm) (m μ Λ : ℝ) (k : (Fin 4 → ℝ)
         -(m : ℂ) * invInt m (pairInv k) p := by
     rw [hT, e1, e2, e4, e5, loopDen, e1, e3, mul_div_assoc]
     rfl
-  rw [euclidIntegrand, euclidContraction_eq, e1, e3, redFun]
+  rw [euclidWith, euclidContraction_eq, e1, e3, redWith]
   simp only [h]
   rw [integral_const_mul]
   rfl
+
+theorem euclidIntegrand_eq (hT : TraceForm) (m μ Λ : ℝ) (k : (Fin 4 → ℝ) × (Fin 4 → ℝ)) :
+    euclidIntegrand m μ Λ (k.1, -k.2) = redFun m μ Λ (pairInv k) :=
+  euclidWith_eq hT (fun s₀ s₁ s₂ => photonE μ Λ s₀ * photonE μ Λ s₁ * photonE μ Λ s₂) m k
 
 /-! ### Measurability -/
 
@@ -228,12 +237,21 @@ private theorem measurable_invInt (m : ℝ) :
       ((continuous_invEval m _).measurable.div hD)).div
         ((continuous_invEl m).measurable.comp measurable_fst)
 
-theorem stronglyMeasurable_redFun (m μ Λ : ℝ) : StronglyMeasurable (redFun m μ Λ) := by
+theorem stronglyMeasurable_redWith {G : ℝ → ℝ → ℝ → ℝ}
+    (hG : Measurable fun s : ℝ × ℝ × ℝ => G s.1 s.2.1 s.2.2) (m : ℝ) :
+    StronglyMeasurable (redWith G m) := by
   have h1 : StronglyMeasurable fun c => ∫ p in redTri, invInt m c p :=
     (measurable_invInt m).stronglyMeasurable.integral_prod_right
-  have h2 : Measurable (invPhoton μ Λ) := by unfold invPhoton photonE invThird; fun_prop
+  have h3 : Measurable fun c : ℝ × ℝ × ℝ × ℝ × ℝ => (c.1, invThird c, c.2.1) := by
+    unfold invThird; fun_prop
+  have h2 : Measurable fun c : ℝ × ℝ × ℝ × ℝ × ℝ => G c.1 (invThird c) c.2.1 := hG.comp h3
   exact (h2.mul (Complex.measurable_re.comp
     (measurable_const.mul h1.measurable))).stronglyMeasurable
+
+theorem stronglyMeasurable_redFun (m μ Λ : ℝ) : StronglyMeasurable (redFun m μ Λ) :=
+  stronglyMeasurable_redWith
+    (G := fun s₀ s₁ s₂ => photonE μ Λ s₀ * photonE μ Λ s₁ * photonE μ Λ s₂)
+    (by unfold photonE; fun_prop) m
 
 /-- Joint continuity on a set where no denominator vanishes. -/
 theorem continuousOn_invInt (m : ℝ) {X : Type*} [TopologicalSpace X] {S : Set X}

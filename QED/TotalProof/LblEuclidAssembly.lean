@@ -6,6 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.TotalProof.LblEuclidProject
+public import QED.TotalProof.LblPhoton
 import QED.TotalProof.LblEuclidLoopSum
 import QED.TotalProof.LblLoop
 import QED.TotalProof.LblWord
@@ -18,6 +19,8 @@ import QED.TotalProof.LblWord
 The words are integrals over three momenta (`lbl_softTensor_eq`), their projected sums are the
 contraction of the electron line with the loop integrand (`partAlgebra`), and Fubini's theorem with
 the closed loop integral (`partLoop`) leaves the two photon momenta.
+
+`massEuclid` is the same formula with a separate mass on each of the three photons.
 -/
 
 public section
@@ -123,9 +126,10 @@ private theorem coords_two (o : Bool) (q) :
     coords o q 2 = if o then q.1.2 + q.2 else -q.2 := by
   cases o <;> simp [coords, coordMatrix, triple, matrixAct_apply, Fin.sum_univ_three]
 
-/-- The integrand of one order over the two photon momenta and the loop momentum. -/
-private noncomputable def orderInt (m μ Λ : ℝ) (σ : Fin 6) (q : (E4 × E4) × E4) : ℂ :=
-  1 / (48 * m) * (photons μ Λ q.1 : ℂ) * orderSum m σ q.1.1 q.1.2 q.2
+/-- The integrand of one order over the two photon momenta and the loop momentum, with the photon
+function `G`. -/
+private noncomputable def orderInt (m : ℝ) (G : E4 × E4 → ℝ) (σ : Fin 6) (q : (E4 × E4) × E4) : ℂ :=
+  1 / (48 * m) * (G q.1 : ℂ) * orderSum m σ q.1.1 q.1.2 q.2
 
 private theorem ae_nonzero : ∀ᵐ q : (E4 × E4) × E4, q.1.1 ≠ 0 ∧ q.1.2 ≠ 0 := by
   have h : ∀ᵐ k : E4, k ≠ 0 := compl_mem_ae_iff.mpr (measure_singleton 0)
@@ -133,24 +137,31 @@ private theorem ae_nonzero : ∀ᵐ q : (E4 × E4) × E4, q.1.1 ≠ 0 ∧ q.1.2 
     (Measure.quasiMeasurePreserving_fst.ae h).and (Measure.quasiMeasurePreserving_snd.ae h)
   exact Measure.quasiMeasurePreserving_fst.ae h1
 
-private theorem integral_orderWord {m μ Λ : ℝ} (hm : 0 < m) (hμ : 0 < μ) (hΛ : 0 < Λ) (o : Bool)
-    (g : Fin 3) (hI : Integrable (orderWord m μ Λ o g)) :
-    Integrable (orderInt m μ Λ (sigmaOf o g)) ∧
-      ∫ ℓ, orderWord m μ Λ o g ℓ = ∫ q, orderInt m μ Λ (sigmaOf o g) q := by
+private theorem integral_order {m : ℝ} {G : E4 × E4 → ℝ} {F : (Fin 3 → E4) → ℂ} (o : Bool)
+    (g : Fin 3) (hF : ∀ ℓ, ℓ 0 ≠ 0 → ℓ 0 + ℓ 1 ≠ 0 → F ℓ = 1 / (48 * m) *
+      (G (ℓ 0, ℓ 0 + ℓ 1) : ℂ) * orderSum m (sigmaOf o g) (ℓ 0) (ℓ 0 + ℓ 1)
+        (if o then ℓ 2 - ℓ 0 - ℓ 1 else -ℓ 2)) (hI : Integrable F) :
+    Integrable (orderInt m G (sigmaOf o g)) ∧
+      ∫ ℓ, F ℓ = ∫ q, orderInt m G (sigmaOf o g) q := by
   have hc := measurePreserving_coords' o
-  have he : (fun q => orderWord m μ Λ o g (coords o q)) =ᵐ[volume]
-      orderInt m μ Λ (sigmaOf o g) := by
+  have he : (fun q => F (coords o q)) =ᵐ[volume] orderInt m G (sigmaOf o g) := by
     filter_upwards [ae_nonzero] with q hq
     have h3 : coords o q 0 + coords o q 1 = q.1.2 := by rw [coords_zero, coords_one]; abel
     have h4 : (if o then coords o q 2 - coords o q 0 - coords o q 1 else -coords o q 2) = q.2 := by
       rw [sub_sub, h3, coords_two]
       cases o <;> simp
-    rw [orderWord_eq hm hμ hΛ o g _ (by rw [coords_zero]; exact hq.1) (by rw [h3]; exact hq.2),
+    rw [hF _ (by rw [coords_zero]; exact hq.1) (by rw [h3]; exact hq.2),
       h3, h4, coords_zero, orderInt]
   refine ⟨(hc.integrable_comp_of_integrable hI).congr he, ?_⟩
   rw [← integral_congr_ae he]
   conv_lhs => rw [← hc.map_eq]
   exact integral_map hc.measurable.aemeasurable (by rw [hc.map_eq]; exact hI.1)
+
+private theorem integral_orderWord {m μ Λ : ℝ} (hm : 0 < m) (hμ : 0 < μ) (hΛ : 0 < Λ) (o : Bool)
+    (g : Fin 3) (hI : Integrable (orderWord m μ Λ o g)) :
+    Integrable (orderInt m (photons μ Λ) (sigmaOf o g)) ∧
+      ∫ ℓ, orderWord m μ Λ o g ℓ = ∫ q, orderInt m (photons μ Λ) (sigmaOf o g) q :=
+  integral_order o g (orderWord_eq hm hμ hΛ o g) hI
 
 /-! ### The value as an integral over three momenta -/
 
@@ -161,9 +172,9 @@ private theorem sum_sigmaOf (f : Fin 6 → ℂ) :
   ring
 
 private theorem projected_value {m μ Λ : ℝ} (hm : 0 < m) (hμ : 0 < μ) (hΛ : 0 < Λ) :
-    Integrable (fun q => ∑ σ, orderInt m μ Λ σ q) ∧
+    Integrable (fun q => ∑ σ, orderInt m (photons μ Λ) σ q) ∧
       covariantPauliValue 1 m (sdSoftTensor 1 m μ Λ 1 (restMomentum m) (restMomentum m)) =
-        (sdSoftVertexNorm 1 * I ^ 3) * ∫ q, ∑ σ, orderInt m μ Λ σ q := by
+        (sdSoftVertexNorm 1 * I ^ 3) * ∫ q, ∑ σ, orderInt m (photons μ Λ) σ q := by
   have h := lbl_covariantPauli_integral (volume : Measure (Fin 3 → E4)) 1 m
     (sdSoftVertexNorm 1 * I ^ 3) (fun w : Bool × Fin 3 × (Fin 3 → Bool) => massSign w.2.2)
     (fun w ℓ => wordMatrix w.1 w.2.1 (sdParamPhotonMass μ Λ w.2.2) m ℓ)
@@ -172,7 +183,7 @@ private theorem projected_value {m μ Λ : ℝ} (hm : 0 < m) (hμ : 0 < μ) (hΛ
   have hI (o g) : Integrable (orderWord m μ Λ o g) :=
     integrable_finsetSum _ fun s _ => hw o g s
   have ho (o g) := integral_orderWord hm hμ hΛ o g (hI o g)
-  have hσ (σ : Fin 6) : Integrable (orderInt m μ Λ σ) := by
+  have hσ (σ : Fin 6) : Integrable (orderInt m (photons μ Λ) σ) := by
     have hs : ∃ o g, sigmaOf o g = σ := by revert σ; decide
     obtain ⟨o, g, rfl⟩ := hs
     exact (ho o g).1
@@ -235,30 +246,117 @@ private theorem norm_const :
   rw [h, h4]
   ring
 
-/-- **The light-by-light value at fixed photon regulators as a Euclidean integral.** -/
-theorem lblEuclidForm : LblEuclidForm := by
-  intro m μ Λ hm hμ hμΛ
-  obtain ⟨hI, hV⟩ := projected_value hm hμ (hμ.trans_le hμΛ)
-  let Ψ (k : E4 × E4) : ℂ := ∫ L, ∑ σ, orderInt m μ Λ σ (k, L)
+/-- From the integral over three momenta to the one over the two photon momenta. -/
+private theorem euclid_of_projected {m : ℝ} (hm : 0 < m) {G : E4 × E4 → ℝ} {V : ℂ}
+    (hI : Integrable fun q => ∑ σ, orderInt m G σ q)
+    (hV : V = (sdSoftVertexNorm 1 * I ^ 3) * ∫ q, ∑ σ, orderInt m G σ q) :
+    Integrable (fun k => G k * (euclidContraction m k.1 k.2).re) ∧
+      64 * Real.pi ^ 6 * V.re = -(1 / (3072 * Real.pi ^ 4 * m)) *
+        ∫ k, G k * (euclidContraction m k.1 k.2).re := by
+  let Ψ (k : E4 × E4) : ℂ := ∫ L, ∑ σ, orderInt m G σ (k, L)
   have hΨ : Integrable Ψ := hI.integral_prod_left
   let c : ℝ := Real.pi ^ 2 / (48 * m)
   have hc : c ≠ 0 := by have := Real.pi_pos; positivity
-  have hre (k : E4 × E4) : (Ψ k).re = c * euclidIntegrand m μ Λ k := by
-    have h : Ψ k = ((c * photons μ Λ k : ℝ) : ℂ) * euclidContraction m k.1 k.2 := by
+  have hre (k : E4 × E4) : (Ψ k).re = c * (G k * (euclidContraction m k.1 k.2).re) := by
+    have h : Ψ k = ((c * G k : ℝ) : ℂ) * euclidContraction m k.1 k.2 := by
       simp only [Ψ, orderInt, ← Finset.mul_sum]
       rw [integral_const_mul, integral_orders]
       simp only [c]
       push_cast
       ring
-    rw [h, re_ofReal_mul, euclidIntegrand, photons]
+    rw [h, re_ofReal_mul]
     ring
   have hreI : Integrable fun k => (Ψ k).re := hΨ.re
   have hint : ∫ k, (Ψ k).re = (∫ k, Ψ k).re := integral_re hΨ
   simp only [hre] at hreI hint
   refine ⟨(integrable_const_mul_iff hc.isUnit _).mp hreI, ?_⟩
   rw [integral_const_mul] at hint
-  have hF : ∫ q, ∑ σ, orderInt m μ Λ σ q = ∫ k, Ψ k := integral_prod _ hI
-  rw [sdPauliFlavour, hV, hF, norm_const, re_ofReal_mul, ← hint]
+  have hF : ∫ q, ∑ σ, orderInt m G σ q = ∫ k, Ψ k := integral_prod _ hI
+  rw [hV, hF, norm_const, re_ofReal_mul, ← hint]
+  have hpi := Real.pi_ne_zero
+  have hm' := hm.ne'
+  simp only [c]
+  field_simp
+  ring
+
+/-- **The light-by-light value at fixed photon regulators as a Euclidean integral.** -/
+theorem lblEuclidForm : LblEuclidForm := by
+  intro m μ Λ hm hμ hμΛ
+  obtain ⟨hI, hV⟩ := projected_value hm hμ (hμ.trans_le hμΛ)
+  have h := euclid_of_projected hm hI hV
+  refine ⟨h.1, Eq.trans ?_ h.2⟩
+  rw [sdPauliFlavour, one_pow, div_one]
+
+/-! ### Three separate photon masses -/
+
+/-- The projected words of one order at the photon masses `γ`. -/
+private theorem massWord_eq {m : ℝ} (hm : 0 < m) {γ : Fin 3 → ℝ} (hγ : ∀ i, 0 < γ i) (o : Bool)
+    (g : Fin 3) (ℓ : Fin 3 → E4) (h1 : ℓ 0 ≠ 0) (h2 : ℓ 0 + ℓ 1 ≠ 0) :
+    covariantPauliValue 1 m (wordMatrix o g γ m ℓ) = 1 / (48 * m) *
+      (poles γ (sqE (ℓ 0, ℓ 0 + ℓ 1).1) (sqE ((ℓ 0, ℓ 0 + ℓ 1).2 - (ℓ 0, ℓ 0 + ℓ 1).1))
+        (sqE (ℓ 0, ℓ 0 + ℓ 1).2) : ℂ) *
+      orderSum m (sigmaOf o g) (ℓ 0) (ℓ 0 + ℓ 1) (if o then ℓ 2 - ℓ 0 - ℓ 1 else -ℓ 2) := by
+  refine (partAlgebra o g γ m ℓ hm hγ h1 h2).trans ?_
+  simp only [add_sub_cancel_left, poles, orderSum]
+
+/-- The projected tensor with three separate photon masses as an integral over three momenta. -/
+private theorem mass_projected {m : ℝ} (hm : 0 < m) {γ : Fin 3 → ℝ} (hγ : ∀ i, 0 < γ i) :
+    Integrable (fun q => ∑ σ, orderInt m
+        (fun k => poles γ (sqE k.1) (sqE (k.2 - k.1)) (sqE k.2)) σ q) ∧
+      covariantPauliValue 1 m (sdPhysicalSoftTensor 1 m 1 γ) = (sdSoftVertexNorm 1 * I ^ 3) *
+        ∫ q, ∑ σ, orderInt m (fun k => poles γ (sqE k.1) (sqE (k.2 - k.1)) (sqE k.2)) σ q := by
+  have h := lbl_covariantPauli_integral (volume : Measure (Fin 3 → E4)) 1 m
+    (sdSoftVertexNorm 1 * I ^ 3) (fun _ : Bool × Fin 3 => (1 : ℂ))
+    (fun w ℓ => wordMatrix w.1 w.2 γ m ℓ) (fun w => lbl_integrable_wordMatrix m _ _ _ hγ)
+  let G (k : E4 × E4) : ℝ := poles γ (sqE k.1) (sqE (k.2 - k.1)) (sqE k.2)
+  have ho (o g) := integral_order (m := m) (G := G) o g (massWord_eq hm hγ o g) (h.1 (o, g))
+  have hσ (σ : Fin 6) : Integrable (orderInt m G σ) := by
+    have hs : ∃ o g, sigmaOf o g = σ := by revert σ; decide
+    obtain ⟨o, g, rfl⟩ := hs
+    exact (ho o g).1
+  refine ⟨integrable_finsetSum _ fun σ _ => hσ σ, ?_⟩
+  rw [lbl_physicalSoftTensor_eq m hγ, h.2, integral_finsetSum _ fun σ _ => hσ σ, ← sum_sigmaOf]
+  simp only [Fintype.sum_prod_type, one_mul]
+  exact congrArg _ (Finset.sum_congr rfl fun o _ => Finset.sum_congr rfl fun g _ => (ho o g).2)
+
+/-- **The light-by-light value with three separate photon masses as a Euclidean integral.** -/
+theorem massEuclid {m : ℝ} (hm : 0 < m) {γ : Fin 3 → ℝ} (hγ : ∀ i, 0 < γ i) :
+    Integrable (euclidWith (poles γ) m) ∧
+      lblMassValue m 1 γ = -(1 / (3072 * Real.pi ^ 4 * m)) * ∫ k, euclidWith (poles γ) m k :=
+  euclid_of_projected hm (mass_projected hm hγ).1 (mass_projected hm hγ).2
+
+/-- The complex form of `massEuclid`: the projected tensor itself, before the real part is taken. -/
+theorem massEuclid_complex {m : ℝ} (hm : 0 < m) {γ : Fin 3 → ℝ} (hγ : ∀ i, 0 < γ i) :
+    Integrable (fun k : (Fin 4 → ℝ) × (Fin 4 → ℝ) =>
+        (poles γ (sqE k.1) (sqE (k.2 - k.1)) (sqE k.2) : ℂ) *
+        euclidContraction m k.1 k.2) ∧
+      covariantPauliValue 1 m (sdPhysicalSoftTensor 1 m 1 γ) =
+        ((-(1 / (64 * Real.pi ^ 6 * (3072 * Real.pi ^ 4 * m))) : ℝ) : ℂ) *
+          ∫ k : (Fin 4 → ℝ) × (Fin 4 → ℝ),
+            (poles γ (sqE k.1) (sqE (k.2 - k.1)) (sqE k.2) : ℂ) * euclidContraction m k.1 k.2 := by
+  obtain ⟨hI, hV⟩ := mass_projected hm hγ
+  let G (k : E4 × E4) : ℝ := poles γ (sqE k.1) (sqE (k.2 - k.1)) (sqE k.2)
+  let c : ℝ := Real.pi ^ 2 / (48 * m)
+  have hc : (c : ℂ) ≠ 0 := by
+    have := Real.pi_pos
+    exact ofReal_ne_zero.mpr (by positivity)
+  have hΨ (k : E4 × E4) : ∫ L, ∑ σ, orderInt m G σ (k, L) =
+      (c : ℂ) * ((G k : ℂ) * euclidContraction m k.1 k.2) := by
+    simp only [orderInt, ← Finset.mul_sum]
+    rw [integral_const_mul, integral_orders]
+    simp only [c]
+    push_cast
+    ring
+  have h1 := hI.integral_prod_left
+  have h2 := integral_prod _ hI
+  change Integrable fun k => ∫ L, ∑ σ, orderInt m G σ (k, L) at h1
+  change _ = ∫ k, ∫ L, ∑ σ, orderInt m G σ (k, L) at h2
+  simp only [hΨ] at h1 h2
+  refine ⟨(integrable_const_mul_iff hc.isUnit _).mp h1, ?_⟩
+  refine hV.trans ?_
+  refine (congrArg _ h2).trans ?_
+  rw [integral_const_mul, norm_const, ← mul_assoc, ← ofReal_mul]
+  refine congrArg (fun r : ℝ => (r : ℂ) * _) ?_
   have hpi := Real.pi_ne_zero
   have hm' := hm.ne'
   simp only [c]

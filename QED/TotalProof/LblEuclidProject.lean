@@ -174,6 +174,33 @@ theorem lbl_softTensor_eq {μ₀ Λ : ℝ} (hμ : 0 < μ₀) (hΛ : 0 < Λ) :
   simp only [wordE_mul]
   rw [integral_const_mul]
 
+/-- The soft tensor with the photon masses `γ` as a combination of Euclidean integrals. -/
+theorem lbl_physicalSoftTensor_eq {γ : Fin 3 → ℝ} (hγ : ∀ i, 0 < γ i) :
+    sdPhysicalSoftTensor 1 m 1 γ = fun μ ρ => Matrix.of fun α β =>
+      (sdSoftVertexNorm 1 * I ^ 3) * ∑ w : Bool × Fin 3, 1 *
+        ∫ ℓ, wordMatrix w.1 w.2 γ m ℓ μ ρ α β := by
+  funext μ ρ
+  ext α β
+  have h1 (T : Fin 4 → Fin 4 → Fin 4 → Bool → Fin 3 → ℂ) :
+      ∑ u₁, ∑ u₀, ∑ u₂, ∑ o, ∑ g, T u₁ u₀ u₂ o g = ∑ o, ∑ g, ∑ u₁, ∑ u₀, ∑ u₂, T u₁ u₀ u₂ o g := by
+    have h := Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
+      (f := fun (u : Fin 4 × Fin 4 × Fin 4) (w : Bool × Fin 3) => T u.1 u.2.1 u.2.2 w.1 w.2)
+    simpa only [Fintype.sum_prod_type] using h
+  simp only [sdPhysicalSoftTensor, of_apply, one_mul]
+  rw [mul_assoc, h1, Fintype.sum_prod_type]
+  refine congrArg _ ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun o _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun g _ => ?_
+  rw [integral_wordMatrix m o g γ hγ]
+  simp only [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun u₁ _ => Finset.sum_congr rfl fun u₀ _ =>
+    Finset.sum_congr rfl fun u₂ _ => Finset.sum_congr rfl fun j _ =>
+    Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun a _ =>
+    Finset.sum_congr rfl fun c _ => ?_
+  rw [(lbl_wordValue _ _ _ m ρ j _ _ b hγ).2]
+
 end QED.TotalProof.Lbl
 
 end

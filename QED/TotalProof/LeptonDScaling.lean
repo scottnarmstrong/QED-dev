@@ -280,16 +280,17 @@ private theorem scale_wordValue {t : ℝ} (ht : 0 < t) (o : Bool) (g : Fin 3) (�
 private theorem scale_restMomentum (t m : ℝ) : restMomentum (t * m) = t • restMomentum m :=
   QED.TwoLoop.MassScaling.restMomentum_smul t m
 
-private theorem scale_softTensor {t : ℝ} (ht : 0 < t) (m M : ℝ) :
-    sdPhysicalSoftTensor 1 (t * m) (t * M) 0 = (t : ℂ)⁻¹ • sdPhysicalSoftTensor 1 m M 0 := by
+/-- The soft tensor with three photon masses is homogeneous of degree `-1` in all masses. -/
+theorem physicalSoftTensor_scale {t : ℝ} (ht : 0 < t) (m M : ℝ) (γ : Fin 3 → ℝ) :
+    sdPhysicalSoftTensor 1 (t * m) (t * M) (t • γ) = (t : ℂ)⁻¹ • sdPhysicalSoftTensor 1 m M γ := by
   have hw (o : Bool) (g : Fin 3) (ρ : Fin 4) (b : Bool) (j : Fin 4)
       (rs : Fin 9 → Fin 4 × Fin 4) (K : ℂ) :
-      sdParamWordValue o g 0 (t * m) (t * M) (restMomentum (t * m)) 0 (sdRaisedDirection ρ)
+      sdParamWordValue o g (t • γ) (t * m) (t * M) (restMomentum (t * m)) 0 (sdRaisedDirection ρ)
           false (some b) j rs K =
-        (t : ℂ)⁻¹ * sdParamWordValue o g 0 m M (restMomentum m) 0 (sdRaisedDirection ρ)
+        (t : ℂ)⁻¹ * sdParamWordValue o g γ m M (restMomentum m) 0 (sdRaisedDirection ρ)
           false (some b) j rs K := by
     simpa only [smul_zero, ← scale_restMomentum] using
-      scale_wordValue ht o g 0 m M (restMomentum m) 0 (sdRaisedDirection ρ) b j rs K
+      scale_wordValue ht o g γ m M (restMomentum m) 0 (sdRaisedDirection ρ) b j rs K
   funext μ ρ
   ext α β
   simp only [sdPhysicalSoftTensor, Pi.smul_apply, Matrix.smul_apply, Matrix.of_apply,
@@ -344,7 +345,8 @@ private theorem scale_projectionDir {t m : ℝ} (ht : t ≠ 0) (hm : m ≠ 0) (u
   push_cast
   field_simp
 
-private theorem scale_projection {t m : ℝ} (ht : t ≠ 0) (hm : m ≠ 0)
+/-- The Pauli projection is homogeneous of degree `1` in the external mass. -/
+theorem covariantPauliValue_scale {t m : ℝ} (ht : t ≠ 0) (hm : m ≠ 0)
     (W : Fin 4 → Fin 4 → Matrix (Fin 4) (Fin 4) ℂ) :
     covariantPauliValue 1 (t * m) W = (t : ℂ) * covariantPauliValue 1 m W := by
   simp only [covariantPauliValue, scale_projectionDir ht hm]
@@ -355,7 +357,9 @@ theorem Ainf_scale {t m : ℝ} (ht : 0 < t) (hm : m ≠ 0) (M : ℝ) :
     Ainf (m := t * m) (t * M) = Ainf (m := m) M := by
   have htC : (t : ℂ) ≠ 0 := ofReal_ne_zero.mpr ht.ne'
   unfold Ainf
-  rw [scale_softTensor ht, scale_projection ht.ne' hm, covariantPauliValue_smul,
+  have h := physicalSoftTensor_scale ht m M 0
+  rw [smul_zero] at h
+  rw [h, covariantPauliValue_scale ht.ne' hm, covariantPauliValue_smul,
     mul_inv_cancel_left₀ htC]
 
 /-- The value is a function of the mass ratio. -/

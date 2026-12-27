@@ -7,6 +7,7 @@ module
 
 public import QED.TotalProof.LblRedStatements
 public import QED.TotalProof.LblAvgLimit
+public import QED.TotalProof.LblPhoton
 import QED.TotalProof.LblRedPoint
 
 /-!
@@ -20,7 +21,8 @@ certificate this is the regulated 12-term integral:
   which the exchange of the two photons needs. The certificate holds only after the
   symmetrization in the two lengths;
 * `lblLepton_eq_lblMaster_of_forms`: the light-by-light coefficient is the 12-term integral, from
-  the same inputs.
+  the same inputs;
+* `integral_euclidWith`, `euclidWith_eq_lblWith`: the same steps with an arbitrary photon function.
 -/
 
 @[expose] public section
@@ -70,10 +72,11 @@ private theorem disc_subset : disc ⊆ Icc (-1 : ℝ) 1 ×ˢ Icc (-1 : ℝ) 1 :=
     abs_le.1 ((sq_le_one_iff_abs_le_one _).1 (by nlinarith [sq_nonneg p.1]))⟩
 
 /-- The integral over the direction of the axis gives the average, integrated over the triangle. -/
-private theorem setIntegral_redFun {m : ℝ} (hm : 0 < m) (μ Λ : ℝ) {q : ℝ × ℝ × ℝ}
+private theorem setIntegral_redWith {m : ℝ} (hm : 0 < m) (G : ℝ → ℝ → ℝ → ℝ) {q : ℝ × ℝ × ℝ}
     (hq : q ∈ domain) :
-    ∫ d in disc, redFun m μ Λ (pairRef q d) =
-      -(Real.pi * m) * (photon₃ μ Λ q * startLoop q.1 q.2.1 q.2.2 m) := by
+    ∫ d in disc, redWith G m (pairRef q d) =
+      -(Real.pi * m) * (G (q.1 ^ 2) (thirdSq q.1 q.2.1 q.2.2) (q.2.1 ^ 2) *
+        startLoop q.1 q.2.1 q.2.2 m) := by
   obtain ⟨h1, h2, ht⟩ := hq
   have h1 : 0 < q.1 := h1
   have h2 : 0 < q.2.1 := h2
@@ -98,8 +101,9 @@ private theorem setIntegral_redFun {m : ℝ} (hm : 0 < m) (μ Λ : ℝ) {q : ℝ
       isCompact_redTri)).mono_set (prod_mono disc_subset Subset.rfl)
   have hin : Integrable (fun d => -(m : ℂ) * ∫ p in redTri, invInt m (pairRef q d) p)
       (volume.restrict disc) := hJ.integral_prod_left.const_mul _
-  have hph (d : ℝ × ℝ) : invPhoton μ Λ (pairRef q d) = photon₃ μ Λ q := by
-    rw [invPhoton, invThird_ref]; rfl
+  have hph (d : ℝ × ℝ) : G (pairRef q d).1 (invThird (pairRef q d)) (pairRef q d).2.1 =
+      G (q.1 ^ 2) (thirdSq q.1 q.2.1 q.2.2) (q.2.1 ^ 2) := by
+    rw [invThird_ref]; rfl
   have hav (p : ℝ × ℝ) : ∫ d in disc, invInt m (pairRef q d) p =
       ((Real.pi * startAvg q.1 q.2.1 q.2.2 m p.1 p.2 : ℝ) : ℂ) := by
     have h := dirAvg_startSum h1 h2 ht hm
@@ -129,7 +133,7 @@ private theorem setIntegral_redFun {m : ℝ} (hm : 0 < m) (μ Λ : ℝ) {q : ℝ
   have hre : ∫ d in disc, (-(m : ℂ) * ∫ p in redTri, invInt m (pairRef q d) p).re =
       (∫ d in disc, -(m : ℂ) * ∫ p in redTri, invInt m (pairRef q d) p).re :=
     Complex.reCLM.integral_comp_comm hin
-  simp only [redFun, hph]
+  simp only [redWith, hph]
   rw [integral_const_mul, hre, integral_const_mul, integral_integral_swap hJ]
   simp only [hav]
   rw [integral_complex_ofReal, integral_const_mul, hL, ← ofReal_neg, ← ofReal_mul, ofReal_re]
@@ -146,30 +150,33 @@ private theorem weight_nonneg {q : ℝ × ℝ × ℝ} (hq : q ∈ domain) : 0 �
   have h2 : 0 < q.2.1 := hq.2.1
   unfold weight; positivity
 
-/-- The value at fixed regulators as an integral of the averaged polynomial. -/
-theorem sdPauliFlavour_eq_startLoop (hE : LblEuclidForm) (hT : TraceForm) {m μ Λ : ℝ}
-    (hm : 0 < m) (hμ : 0 < μ) (hΛ : μ ≤ Λ) :
-    IntegrableOn (startIntegrand m μ Λ) domain ∧
-      sdPauliFlavour 1 m μ Λ 1 =
-        1 / (384 * Real.pi) * ∫ q in domain, startIntegrand m μ Λ q := by
-  obtain ⟨hI, hval⟩ := hE m μ Λ hm hμ hΛ
+/-- The integrand after the average over the directions, with the photon function `G`. -/
+noncomputable def startWith (G : ℝ → ℝ → ℝ → ℝ) (m : ℝ) (q : ℝ × ℝ × ℝ) : ℝ :=
+  weight q.1 q.2.1 q.2.2 *
+    (G (q.1 ^ 2) (thirdSq q.1 q.2.1 q.2.2) (q.2.1 ^ 2) * startLoop q.1 q.2.1 q.2.2 m)
+
+/-- The Euclidean integral with a photon function as an integral of the averaged polynomial. -/
+theorem integral_euclidWith (hT : TraceForm) {m : ℝ} (hm : 0 < m) {G : ℝ → ℝ → ℝ → ℝ}
+    (hGm : Measurable fun s : ℝ × ℝ × ℝ => G s.1 s.2.1 s.2.2) (hI : Integrable (euclidWith G m)) :
+    IntegrableOn (startWith G m) domain ∧
+      ∫ k, euclidWith G m k = -(8 * Real.pi ^ 3 * m) * ∫ q in domain, startWith G m q := by
   have hπ := Real.pi_ne_zero
   have hneg : MeasurePreserving (fun k : (Fin 4 → ℝ) × (Fin 4 → ℝ) => (k.1, -k.2)) :=
     (MeasurePreserving.id volume).prod (Measure.measurePreserving_neg volume)
   have hemb : MeasurableEmbedding (fun k : (Fin 4 → ℝ) × (Fin 4 → ℝ) => (k.1, -k.2)) :=
     ((MeasurableEquiv.refl _).prodCongr (MeasurableEquiv.neg (Fin 4 → ℝ))).measurableEmbedding
-  have hG := stronglyMeasurable_redFun m μ Λ
-  have hI' : Integrable fun k => redFun m μ Λ (pairInv k) := by
+  have hG := stronglyMeasurable_redWith hGm m
+  have hI' : Integrable fun k => redWith G m (pairInv k) := by
     have h := (hneg.integrable_comp_emb hemb).2 hI
-    exact h.congr (Eventually.of_forall fun k => euclidIntegrand_eq hT m μ Λ k)
-  have hval' : ∫ k, euclidIntegrand m μ Λ k = ∫ k, redFun m μ Λ (pairInv k) := by
+    exact h.congr (Eventually.of_forall fun k => euclidWith_eq hT G m k)
+  have hval' : ∫ k, euclidWith G m k = ∫ k, redWith G m (pairInv k) := by
     rw [← hneg.integral_comp hemb]
-    exact integral_congr_ae (Eventually.of_forall fun k => euclidIntegrand_eq hT m μ Λ k)
+    exact integral_congr_ae (Eventually.of_forall fun k => euclidWith_eq hT G m k)
   -- the integrand after the integral over the disc
   have he (q : ℝ × ℝ × ℝ) (hq : q ∈ domain) :
-      (8 * Real.pi ^ 2 * weight q.1 q.2.1 q.2.2) • ∫ d in disc, redFun m μ Λ (pairRef q d) =
-        -(8 * Real.pi ^ 3 * m) * startIntegrand m μ Λ q := by
-    rw [setIntegral_redFun hm μ Λ hq, startIntegrand, smul_eq_mul]
+      (8 * Real.pi ^ 2 * weight q.1 q.2.1 q.2.2) • ∫ d in disc, redWith G m (pairRef q d) =
+        -(8 * Real.pi ^ 3 * m) * startWith G m q := by
+    rw [setIntegral_redWith hm G hq, startWith, smul_eq_mul]
     ring
   constructor
   · have h := ((integrable_pairInv_iff hG).1 hI').integral_prod_left
@@ -178,7 +185,7 @@ theorem sdPauliFlavour_eq_startLoop (hE : LblEuclidForm) (hT : TraceForm) {m μ 
     rw [pairMeasure] at h
     simp only [ENNReal.ofReal] at h
     rw [integrable_withDensity_iff_integrable_smul hw.real_toNNReal] at h
-    have h' : IntegrableOn (fun q => -(8 * Real.pi ^ 3 * m) * startIntegrand m μ Λ q) domain := by
+    have h' : IntegrableOn (fun q => -(8 * Real.pi ^ 3 * m) * startWith G m q) domain := by
       refine h.congr ?_
       filter_upwards [ae_restrict_mem domain_measurableSet] with q hq
       have : 0 ≤ 8 * Real.pi ^ 2 * weight q.1 q.2.1 q.2.2 := by
@@ -188,10 +195,27 @@ theorem sdPauliFlavour_eq_startLoop (hE : LblEuclidForm) (hT : TraceForm) {m μ 
     have hne : -(8 * Real.pi ^ 3 * m) ≠ 0 := neg_ne_zero.2 (by positivity)
     exact (h'.const_mul (-(8 * Real.pi ^ 3 * m))⁻¹).congr
       (Eventually.of_forall fun q => inv_mul_cancel_left₀ hne _)
-  · rw [hval, hval', integral_pairInv hG hI', setIntegral_congr_fun domain_measurableSet he,
+  · rw [hval', integral_pairInv hG hI', setIntegral_congr_fun domain_measurableSet he,
       integral_const_mul]
-    field_simp
-    ring
+
+/-- The value at fixed regulators as an integral of the averaged polynomial. -/
+theorem sdPauliFlavour_eq_startLoop (hE : LblEuclidForm) (hT : TraceForm) {m μ Λ : ℝ}
+    (hm : 0 < m) (hμ : 0 < μ) (hΛ : μ ≤ Λ) :
+    IntegrableOn (startIntegrand m μ Λ) domain ∧
+      sdPauliFlavour 1 m μ Λ 1 =
+        1 / (384 * Real.pi) * ∫ q in domain, startIntegrand m μ Λ q := by
+  obtain ⟨hI, hval⟩ := hE m μ Λ hm hμ hΛ
+  obtain ⟨h1, h2⟩ := integral_euclidWith hT hm
+    (G := fun s₀ s₁ s₂ => photonE μ Λ s₀ * photonE μ Λ s₁ * photonE μ Λ s₂)
+    (by unfold photonE; fun_prop) hI
+  refine ⟨h1, ?_⟩
+  rw [euclidWith_photonE] at h2
+  have hπ := Real.pi_ne_zero
+  have e : startIntegrand m μ Λ =
+      startWith (fun s₀ s₁ s₂ => photonE μ Λ s₀ * photonE μ Λ s₁ * photonE μ Λ s₂) m := rfl
+  rw [hval, h2, e]
+  field_simp
+  ring
 
 /-! ### The exchange of the two lengths -/
 
@@ -280,6 +304,26 @@ theorem sdPauliFlavour_eq_reg (hE : LblEuclidForm) (hT : TraceForm) (hC : CertFo
     simp only [startIntegrand, integrand_eq, reg₃_eq, photon₃, weight, swapQ, hT3]
     linear_combination (√(1 - q.2.2 ^ 2) * q.1 ^ 3 * q.2.1 ^ 3 * (photonE μ Λ (q.1 ^ 2) *
       photonE μ Λ (thirdSq q.1 q.2.1 q.2.2) * photonE μ Λ (q.2.1 ^ 2))) * h
+
+/-- **The 12-term integral with a photon function.** For a photon function that is symmetric in the
+two outer photons, the Euclidean integral is `lblWith`. The certificate holds only after the
+exchange of the two lengths, and so the symmetry is needed. -/
+theorem euclidWith_eq_lblWith (hT : TraceForm) (hC : CertForm) {m : ℝ} (hm : 0 < m)
+    {G : ℝ → ℝ → ℝ → ℝ} (hGm : Measurable fun s : ℝ × ℝ × ℝ => G s.1 s.2.1 s.2.2)
+    (hsymm : ∀ a b c, G a b c = G c b a) (hI : Integrable (euclidWith G m))
+    (hint : IntegrableOn (fun q => photonFactor G q * integrand m q) domain) :
+    -(1 / (3072 * Real.pi ^ 4 * m)) * ∫ k, euclidWith G m k = lblWith G m := by
+  obtain ⟨h1, h2⟩ := integral_euclidWith hT hm hGm hI
+  have hπ := Real.pi_ne_zero
+  rw [h2, integral_symm h1 (hint.const_mul 16) fun q hq => ?_, integral_const_mul, lblWith]
+  · field_simp
+    ring
+  · have h := hC q.1 q.2.1 q.2.2 m hq.1 hq.2.1 hq.2.2.1 hq.2.2.2 hm
+    have hT3 : thirdSq q.2.1 q.1 q.2.2 = thirdSq q.1 q.2.1 q.2.2 := by unfold thirdSq; ring
+    simp only [startWith, integrand_eq, photonFactor, weight, swapQ, hT3,
+      hsymm (q.2.1 ^ 2) _ (q.1 ^ 2)]
+    linear_combination (√(1 - q.2.2 ^ 2) * q.1 ^ 3 * q.2.1 ^ 3 *
+      G (q.1 ^ 2) (thirdSq q.1 q.2.1 q.2.2) (q.2.1 ^ 2)) * h
 
 private theorem eventually_reg : ∀ᶠ r : ℝ × ℝ in 𝓝[>] (0 : ℝ) ×ˢ atTop, 0 < r.1 ∧ r.1 ≤ r.2 := by
   have h1 : ∀ᶠ μ : ℝ in 𝓝[>] 0, 0 < μ ∧ μ ≤ 1 := Ioc_mem_nhdsGT one_pos

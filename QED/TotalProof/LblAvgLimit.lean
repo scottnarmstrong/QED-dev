@@ -71,32 +71,30 @@ theorem thirdSq_pos {Q₁ Q₂ t : ℝ} (h1 : 0 < Q₁) (h2 : 0 < Q₂) (ht : -1
   unfold thirdSq
   nlinarith [sq_nonneg (Q₁ - Q₂)]
 
-/-- **Removal of the photon regulators.** The massless light-by-light coefficient is the master
-integral, given the representation at fixed regulators and absolute convergence. -/
-theorem lblLepton_eq_lblMaster_of_reg
-    (hreg : ∀ y : ℝ, 0 < y → y ≤ 1 / 100 → ∀ᶠ r in 𝓝[>] (0 : ℝ) ×ˢ atTop,
+/-- **Removal of the photon regulators** at one mass ratio `y ≤ 1`. The massless light-by-light
+coefficient is the master integral, given the representation at fixed regulators and absolute
+convergence. -/
+theorem lblLepton_eq_lblMaster_of_reg_at {y : ℝ} (hy : 0 < y) (hy1 : y ≤ 1)
+    (hreg : ∀ᶠ r in 𝓝[>] (0 : ℝ) ×ˢ atTop,
       sdPauliFlavour 1 y r.1 r.2 1 = 1 / (24 * Real.pi) * ∫ q in domain,
         reg r.1 r.2 (q.1 ^ 2) * reg r.1 r.2 (q.2.1 ^ 2) *
           reg r.1 r.2 (thirdSq q.1 q.2.1 q.2.2) * integrand y q)
-    (hint : ∀ y : ℝ, 0 < y → y ≤ 1 / 100 → IntegrableOn (integrand y) domain) :
-    ∀ y : ℝ, 0 < y → y ≤ 1 / 100 → lblLepton y = lblMaster y := by
-  intro y hy hy1
+    (hint : IntegrableOn (integrand y) domain) : lblLepton y = lblMaster y := by
   have hval : lblLepton y = ChainProof.SetDPauli.Ainf (m := y) 1 :=
     (LeptonD.Ainf_eq_ratio hy 1).symm
-  have hlim := ChainProof.SetDPauli.tendsto_sdPauliFlavour (e := 1) hy
-    (by linarith : y ≤ 1) one_ne_zero
+  have hlim := ChainProof.SetDPauli.tendsto_sdPauliFlavour (e := 1) hy hy1 one_ne_zero
   rw [hval]
-  refine tendsto_nhds_unique (hlim.congr' (hreg y hy hy1)) (Tendsto.const_mul _ ?_)
+  refine tendsto_nhds_unique (hlim.congr' hreg) (Tendsto.const_mul _ ?_)
   have hr : ∀ᶠ r : ℝ × ℝ in 𝓝[>] (0 : ℝ) ×ˢ atTop, 0 < r.1 ∧ r.1 ≤ r.2 := by
     have h1 : ∀ᶠ μ : ℝ in 𝓝[>] 0, 0 < μ ∧ μ ≤ 1 :=
       Filter.Eventually.filter_mono le_rfl (Ioc_mem_nhdsGT one_pos)
     filter_upwards [h1.prod_mk (eventually_ge_atTop (1 : ℝ))] with r h
     exact ⟨h.1.1, h.1.2.trans h.2⟩
   refine tendsto_integral_filter_of_dominated_convergence (fun q => ‖integrand y q‖) ?_ ?_
-    (hint y hy hy1).norm ?_
+    hint.norm ?_
   · refine Eventually.of_forall fun r => ?_
     refine AEStronglyMeasurable.mul (Measurable.aestronglyMeasurable ?_)
-      (hint y hy hy1).aestronglyMeasurable
+      hint.aestronglyMeasurable
     have h3 : Measurable fun q : ℝ × ℝ × ℝ => thirdSq q.1 q.2.1 q.2.2 := by
       unfold thirdSq; fun_prop
     exact (((measurable_reg _ _).comp (by fun_prop)).mul
@@ -118,6 +116,17 @@ theorem lblLepton_eq_lblMaster_of_reg
       (tendsto_reg (thirdSq_pos h1 h2 h3))).mul_const (integrand y q)
     rw [one_mul, one_mul, one_mul] at h
     exact h
+
+/-- **Removal of the photon regulators.** The massless light-by-light coefficient is the master
+integral, given the representation at fixed regulators and absolute convergence. -/
+theorem lblLepton_eq_lblMaster_of_reg
+    (hreg : ∀ y : ℝ, 0 < y → y ≤ 1 / 100 → ∀ᶠ r in 𝓝[>] (0 : ℝ) ×ˢ atTop,
+      sdPauliFlavour 1 y r.1 r.2 1 = 1 / (24 * Real.pi) * ∫ q in domain,
+        reg r.1 r.2 (q.1 ^ 2) * reg r.1 r.2 (q.2.1 ^ 2) *
+          reg r.1 r.2 (thirdSq q.1 q.2.1 q.2.2) * integrand y q)
+    (hint : ∀ y : ℝ, 0 < y → y ≤ 1 / 100 → IntegrableOn (integrand y) domain) :
+    ∀ y : ℝ, 0 < y → y ≤ 1 / 100 → lblLepton y = lblMaster y := fun y hy hy1 =>
+  lblLepton_eq_lblMaster_of_reg_at hy (by linarith) (hreg y hy hy1) (hint y hy hy1)
 
 end QED.TotalProof.Lbl
 
