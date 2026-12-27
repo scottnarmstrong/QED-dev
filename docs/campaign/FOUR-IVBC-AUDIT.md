@@ -36,8 +36,9 @@ coefficient. No statement of IV(b) or IV(c) is frozen.
 - **Build.** All 127 files were compiled from source, one by one, into an empty folder: no error, no warning. The files of IV(b) also compile without those of IV(c). The constants agree with
   those of the versions whose statements were audited, in type and value; the only difference is that four local abbreviations were written out. All new constants use only `propext`,
   `Classical.choice` and `Quot.sound`. No `sorry`, `native_decide` or raised limits; nothing in `main` is changed. The script that writes the tables reproduces them byte for byte.
-- **Kernel replay (additional).** Every proof passed Lean's kernel when its file was compiled. As an extra check the reader replays the compiled files in the kernel, each on
-  its own. This run had started and was not finished at the merge.
+- **Kernel replay (additional).** Every proof passed Lean's kernel when its file was compiled. As an extra check the reader replayed the compiled files in the same kernel, each
+  on its own, after the merge: 127 of 127 files, 16,851 constants, none rejected. The other 5 of the 16,856 constants are helper definitions of the compiler, which no theorem uses and
+  which the replay leaves out by design.
 
 **Not checked.** The readers read the definitions and statements, and the proofs only in places; the proofs rest on Lean's kernel. No second proof checker was used.
 
