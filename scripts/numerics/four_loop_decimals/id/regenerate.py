@@ -57,11 +57,10 @@ def run_chain(selected):
         order = [n for n in stages if n in need]
         files = {n: sorted({f.relative_to(TARGET).as_posix() for p in stages[n][2] for f in TARGET.glob(p)})
                  for n in order}
+        env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONPATH': tmp, 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1'}
         for name in order:
             for f in files[name]:
                 (new_root / f).unlink()
-        env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONPATH': tmp}
-        for name in order:
             start, failed = time.time(), False
             for step in stages[name][1]:
                 cwd, command = step[0], step[1]() if callable(step[1]) else step[1]

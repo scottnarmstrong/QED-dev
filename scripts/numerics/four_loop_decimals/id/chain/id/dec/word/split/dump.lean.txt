@@ -1,0 +1,29 @@
+import QED.FourLoop.SetOneD.Num.WordFast
+import QED.FourLoop.SetOneD.Num.WordRest
+import QED.FourLoop.SetOneD.Num.WordData001212
+open QED.FourLoop.QuenchedLoop QED.FourLoop.QuenchedLoop.Num Sparse
+def show' : Tree → String | .leaf => "." | .node k c l r => s!"({k} {c} {show' l} {show' r})"
+/-- groups of at most G monomials, parts of at most P monomials -/
+def dump {A : Type} (h : IO.FS.Handle) (G P : Nat) (f : A → Sparse) (l : List A) : IO Unit := do
+  let mut t := Tree.leaf
+  let mut ns : Array Nat := #[]
+  let mut n := 0; let mut g := 0; let mut p := 0
+  for a in l do
+    let q := f a
+    if n > 0 ∧ g + q.length > G then ns := ns.push n; n := 0; g := 0
+    if p > 0 ∧ p + q.length > P then
+      if n > 0 then ns := ns.push n
+      h.putStrLn s!"{ns.toList} | {show' t}"
+      ns := #[]; n := 0; g := 0; p := 0
+    t := t.addAll 1 q
+    n := n + 1; g := g + q.length; p := p + q.length
+  h.putStrLn s!"{(ns.push n).toList} | end"
+def W := W001212.wordData
+def S := Electron.W001212.data
+#eval show IO Unit from do
+  let h ← IO.FS.Handle.mk "num.txt" .write
+  dump h 600 7600 (Sum.elim (fun m => Sparse.scale (-2) [] (W.numMon m)) fun t => WordData.slope (WordData.slope (W.labelPoly t))) ((S.tm 0).num.map Sum.inl ++ W.H.map Sum.inr)
+#eval show IO Unit from do
+  let h ← IO.FS.Handle.mk "slope.txt" .write
+  dump h 600 4000 (Sum.elim (fun t => Sparse.scale 2 [10] (Sparse.subst W.envR (atZero (WordData.slope (W.labelPoly t)))))
+      fun t => Sparse.scale (-1) [] (W.restMon t)) (W.H.map Sum.inl ++ W.H₁.map Sum.inr)

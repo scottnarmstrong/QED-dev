@@ -1,6 +1,6 @@
 """Stores the intermediate results of the chain as tagged JSON (tuples, sets, dictionaries, flint numbers
-and polynomials keep their types)."""
-import collections, json
+fractions, polynomials keep their types)."""
+import collections, fractions, json
 import flint as fl
 
 _POLY = {'fmpz_poly': fl.fmpz_poly, 'fmpq_poly': fl.fmpq_poly}
@@ -21,6 +21,8 @@ def _enc(x):
         kind = {dict: 'D', collections.defaultdict: 'DD', collections.Counter: 'C'}[type(x)]
         extra = [x.default_factory.__name__ if x.default_factory else None] if kind == 'DD' else []
         return {kind: [[_enc(k), _enc(v)] for k, v in x.items()] , **({'f': extra[0]} if extra else {})}
+    if isinstance(x, fractions.Fraction):
+        return {'R': [str(x.numerator), str(x.denominator)]}
     if isinstance(x, fl.fmpz):
         return {'Z': str(x)}
     if isinstance(x, fl.fmpq):
@@ -52,6 +54,8 @@ def _dec(x):
     if 'DD' in x:
         factory = {None: None, 'int': int, 'list': list, 'dict': dict, 'set': set}[x['f']]
         return collections.defaultdict(factory, {_dec(k): _dec(v) for k, v in x['DD']})
+    if 'R' in x:
+        return fractions.Fraction(int(x['R'][0]), int(x['R'][1]))
     if 'Z' in x:
         return fl.fmpz(int(x['Z']))
     if 'Q' in x:

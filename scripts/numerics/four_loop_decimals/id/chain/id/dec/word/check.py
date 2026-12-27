@@ -61,6 +61,7 @@ for (m,k),c in H.items():
         for a,x in c.items(): R1[z0,m][a]+=x
 cl=lambda R:{k:v for k,v in ((k,{a:x for a,x in v.items() if x}) for k,v in R.items()) if v}
 R0,R1=cl(R0),cl(R1)
+RING=1
 NE=4; N=(1<<NE)*3
 def rm(a,b):
     r=[Fr(0)]*N

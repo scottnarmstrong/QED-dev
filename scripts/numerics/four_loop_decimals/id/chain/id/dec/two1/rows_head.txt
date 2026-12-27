@@ -1,0 +1,30 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.SetOneD.Num.Rel.TwoCerts
+public import QED.FourLoop.SetOneD.Num.TwoProd
+public import QED.FourLoop.SetOneD.Num.WordNone
+
+/-!
+# The loops with at most one photon as combinations of master integrals
+
+`row_eq`: the sums of the loops with one photon and one mass insertion, with two mass insertions and
+with one mass insertion, times a polynomial `rowQ`, are combinations `rowE` of labels with three
+loop momenta at the momentum `s`. The labels are packed labels of `Rel.sectors`.
+-/
+
+@[expose] public section
+
+open QED.DimReg.GaussCert QED.FourLoop.QuenchedLoop.Electron
+
+namespace QED.FourLoop.QuenchedLoop.Num.TwoLoop
+
+open QED.FourLoop.QuenchedLoop.Num.OneLoop
+
+noncomputable section
+
+/-! ### The rows -/
