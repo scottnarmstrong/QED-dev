@@ -3626,3 +3626,17 @@ only when its theorems are proved and the user approves the merge.
 5. **Audit.** One independent agent reader ([FOUR-III-DECIMALS-AUDIT.md](FOUR-III-DECIMALS-AUDIT.md)). The reader was an AI agent; this is not a refereed review by people.
 6. **Not frozen.** No statement of III is frozen; that needs a separate approval.
 7. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 644 diagrams is claimed.
+
+## D-83. Record of 2026-12-27: the exact formula of group IV(d) merged into `main`
+
+1. **Approval.** The user of the he6 session, on 2026-12-27: "yes put the IV(d) into main as an exact formula, but it does not move the meters until we get
+   the proved decimals". The merge was made after the audit had passed.
+2. **Content.** `coefficient_IVd_iff`: the group IV(d) (18 diagrams with a light-by-light loop inside the open electron line and the external photon on that line) has
+   exactly one coefficient, the integral `a1EightSetIVd`. The theorem has no hypotheses. `integrable_a1EightSetIVd`: the integral converges absolutely.
+3. **Count.** Unchanged: 247 of 891 diagrams have proved decimals. IV(d) has none and does not count.
+4. **Reference values.** The column "Contribution" of the four-loop table now shows the values of Laporta (arXiv:1704.06996, Table 2, rounded) instead of the older
+   numerical values of arXiv:1205.5368. They are for orientation only; no proof uses them.
+5. **Audit.** Two independent readers. The statement passed on all four points; in the build audit all 62 files were compiled from source without a message, and all 3,359 new
+   constants use only the three standard axioms ([FOUR-IVD-AUDIT.md](FOUR-IVD-AUDIT.md)). The readers were AI agents; this is not a refereed review by people.
+6. **Not frozen.** No statement of IV(d) is frozen; that needs a separate approval.
+7. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 644 diagrams is claimed.
