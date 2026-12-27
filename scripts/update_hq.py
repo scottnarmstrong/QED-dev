@@ -147,16 +147,26 @@ def render_four(data: dict) -> str:
         f"**Updated:** {data['updated']}. **All groups:** `{split_meter(here, study, total, 30)}` "
         f"{study} of {total} diagrams ({100 * study / total:.0f}%) have a proved number in the "
         f"working study; {here} of them are checked and merged here.",
-        "",
-        "| Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |",
-        "| --- | --- | ---: | --- | ---: | --- | --- |",
     ]
-    for group in groups:
-        count = group["diagrams"]
-        lines.append(
-            f"| **{group['id']}** | {group['what']} | {group['value']} | {group['difficulty']} | "
-            f"{group['study']}/{count} | `{split_meter(group['here'], group['study'], count)}` | "
-            f"{group['state']} |")
+    # Open groups first, then the finished ones; each part keeps the order of the ledger.
+    for title, finished in (("Still open", False), ("Finished", True)):
+        part = [group for group in groups if (group["here"] == group["diagrams"]) == finished]
+        if not part:
+            continue
+        lines.extend([
+            "",
+            f"#### {title}: {sum(group['diagrams'] for group in part)} diagrams in {len(part)} "
+            f"group{'s' if len(part) > 1 else ''}",
+            "",
+            "| Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |",
+            "| --- | --- | ---: | --- | ---: | --- | --- |",
+        ])
+        for group in part:
+            count = group["diagrams"]
+            lines.append(
+                f"| **{group['id']}** | {group['what']} | {group['value']} | {group['difficulty']} | "
+                f"{group['study']}/{count} | `{split_meter(group['here'], group['study'], count)}` | "
+                f"{group['state']} |")
     lines.extend(["", "`█` checked and merged here · `▒` proved in the working study, not yet "
                   "checked here · `░` open"])
     return "\n".join(lines)

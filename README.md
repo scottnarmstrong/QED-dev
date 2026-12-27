@@ -141,10 +141,21 @@ complete coefficient is within reach.
 ### Four-loop progress: the 891 diagrams by group
 
 The diagrams fall into 13 groups, according to where closed electron loops appear in them. Each group has its
-own difficulty and its own meter.
+own difficulty and its own meter. The open groups come first, the finished ones below them.
 
 <!-- HQ:fourloops:start -->
 **Updated:** 2026-12-27. **All groups:** `████████░░░░░░░░░░░░░░░░░░░░░░` 247 of 891 diagrams (28%) have a proved number in the working study; 247 of them are checked and merged here.
+
+#### Still open: 644 diagrams in 4 groups
+
+| Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |
+| --- | --- | ---: | --- | ---: | --- | --- |
+| **IV(b)** | Light-by-light; an extra photon inside the closed loop | 0.8224 | Hard | 0/60 | `░░░░░░░░░░` | In preparation: numerical test of the method |
+| **IV(c)** | Light-by-light; an extra photon on the electron's own line | −1.1385 | Hard | 0/48 | `░░░░░░░░░░` | Not started |
+| **IV(d)** | Light-by-light, with the external field on the electron's own line instead of on the closed loop | −0.9907 | Hard | 0/18 | `░░░░░░░░░░` | Exact formula in work; the meter waits for proved decimals |
+| **V** | No electron loops at all: four photons on one electron line | −2.1755 | Hardest | 0/518 | `░░░░░░░░░░` | Limits of 63 diagrams proved in the study; numbers still missing |
+
+#### Finished: 247 diagrams in 9 groups
 
 | Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |
 | --- | --- | ---: | --- | ---: | --- | --- |
@@ -157,16 +168,12 @@ own difficulty and its own meter.
 | **II(c)** | Two-loop vertex; two electron loops on the same photon | −0.0734 | Medium | 12/12 | `██████████` | Number proved and merged |
 | **III** | Three-loop vertex without electron loops; one electron loop on one photon | 1.4176 | Hard | 150/150 | `██████████` | Number proved to 50 decimals and merged |
 | **IV(a)** | Light-by-light; an electron loop on one of the photons | 0.5988 | Hard | 18/18 | `██████████` | Number proved to 20 decimals and merged |
-| **IV(b)** | Light-by-light; an extra photon inside the closed loop | 0.8224 | Hard | 0/60 | `░░░░░░░░░░` | Not started |
-| **IV(c)** | Light-by-light; an extra photon on the electron's own line | −1.1385 | Hard | 0/48 | `░░░░░░░░░░` | Not started |
-| **IV(d)** | Light-by-light, with the external field on the electron's own line instead of on the closed loop | −0.9907 | Hard | 0/18 | `░░░░░░░░░░` | Not started |
-| **V** | No electron loops at all: four photons on one electron line | −2.1755 | Hardest | 0/518 | `░░░░░░░░░░` | Limits of 63 diagrams proved in the study; numbers still missing |
 
 `█` checked and merged here · `▒` proved in the working study, not yet checked here · `░` open
 <!-- HQ:fourloops:end -->
 
 A diagram counts as done when Lean proves an interval for the number that its group contributes, including the
-counterterms and the removal of all regulators. The meters count diagrams, not effort: the 247 diagrams that come
+counterterms and the removal of all regulators. An exact formula without a proved number does not count. The meters count diagrams, not effort: the 247 diagrams that come
 first are much easier than most of the rest. The contributions are published numerical values
 ([Aoyama, Hayakawa, Kinoshita and Nio, 2012](https://arxiv.org/abs/1205.5368), Table I), given for orientation;
 no proof uses them. The difficulty column is our own judgment.
