@@ -3582,3 +3582,14 @@ only when its theorems are proved and the user approves the merge.
 3. **Audit.** One independent agent reader ([FOUR-IIB-AUDIT.md](FOUR-IIB-AUDIT.md)). The reader was an AI agent; this is not a refereed review by people.
 4. **Not frozen.** No statement of II(b) is frozen; that needs a separate approval.
 5. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 830 diagrams is claimed.
+
+## D-79. Record of 2026-12-27: groups I(c), I(d), III and IV(a) merged into `main`
+
+1. **Approval.** The user of the he6 session, on 2026-12-27, after the audits had passed: "I approve and yes to merging". The question was whether these four groups may be merged into `main`.
+2. **Content.** The group theorems of I(c) (3 diagrams), I(d) (15), III (150) and IV(a) (18): in each case the group has a coefficient, it is given by an explicit
+   integral, and there is no other coefficient. For I(c) also the number: every coefficient of the group is within 10⁻⁵¹ of
+   0.0111309139875173888309565009205701481234460640064101 (`coefficient_Ic_near`).
+3. **Count.** 64 of 891 diagrams have proved decimals (I(c) added). The 183 diagrams of I(d), III and IV(a) have an exact formula and no proved decimals; they do not count.
+4. **Audit.** Independent agent readers, one or more for each group ([FOUR-GROUPS-AUDIT.md](FOUR-GROUPS-AUDIT.md)). The readers were AI agents; this is not a refereed review by people.
+5. **Not frozen.** No statement of these groups is frozen; that needs a separate approval. The definition `IsGroupIIIData` must then be frozen with the theorem of III.
+6. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 827 diagrams is claimed.
