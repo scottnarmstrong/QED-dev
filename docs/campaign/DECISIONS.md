@@ -3613,3 +3613,16 @@ only when its theorems are proved and the user approves the merge.
 4. **Audit.** One independent agent reader ([FOUR-IVA-DECIMALS-AUDIT.md](FOUR-IVA-DECIMALS-AUDIT.md)). The reader was an AI agent; this is not a refereed review by people.
 5. **Not frozen.** No statement of IV(a) is frozen; that needs a separate approval.
 6. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 794 diagrams is claimed.
+
+## D-82. Record of 2026-12-27: the decimals of group III merged into `main`
+
+1. **Approval.** The user of the he6 session, on 2026-12-27: "keep going, and push III to main when the audit passes". Before that the user had approved
+   that the data of about 100 MB go into this repository. The merge was made after the audit had passed.
+2. **Content.** `coefficient_III_near`: every coefficient of the group III (150 diagrams with their counterterms, in the sense of `coefficient_III_iff`, D-79) is
+   within 10⁻⁵⁰ of 1.4176872207118167212896498494741339359777867083841036. The theorem has no hypotheses about the numerical data.
+3. **Count.** 247 of 891 diagrams have proved decimals: the groups I, II, III and IV(a).
+4. **Changed files.** Twelve existing files changed. One auxiliary condition (`0 ≤ s`) was removed from an internal definition (`GaussForm.Lines`), and
+   the proofs that used it were adapted. No theorem was removed. The 306 modules that depend on these files, among them the decimals of group I(d), were compiled again from source.
+5. **Audit.** One independent agent reader ([FOUR-III-DECIMALS-AUDIT.md](FOUR-III-DECIMALS-AUDIT.md)). The reader was an AI agent; this is not a refereed review by people.
+6. **Not frozen.** No statement of III is frozen; that needs a separate approval.
+7. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 644 diagrams is claimed.
