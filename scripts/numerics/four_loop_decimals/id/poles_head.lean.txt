@@ -1,0 +1,87 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.SetOneD.Num.Rel.Good
+
+/-!
+# The orders of the poles of the masters of group I(d)
+
+`HasOrder κ rest p`: the value of the packed label `κ`, at `s` or at rest, is `O((4 - d) ^ (-p))`,
+uniformly for `s` close to each `s₀ > 0`. The orders of 38 labels follow from tables which the
+kernel checks (`GaussCert.poleOk`), with the rows of the sectors in `Rel/Exist*`. Of these labels
+33 converge at `d = 4`; for them the table has one entry.
+-/
+
+@[expose] public section
+
+open Filter Topology Asymptotics QED.DimReg QED.DimReg.GaussCert
+open QED.DimReg.LineCont.FacetPole (state)
+
+namespace QED.FourLoop.QuenchedLoop.Num.Rel
+
+/-- The sectors at external square `0`. -/
+def probRest : Prob := ⟨3, 0, 0, prob.secs⟩
+
+theorem probRest_sq {t : ℝ} : probRest.sq t = 0 := by simp [Prob.sq, probRest]
+
+theorem same_rest : Same probRest sectors := same_sectors
+
+/-- **The value of a packed label has a pole of order at most `p`**, uniformly near each
+`s₀ > 0`. -/
+def HasOrder (κ : ℕ) (rest : Bool) (p : ℕ) : Prop :=
+  ∀ s₀ : ℝ, 0 < s₀ → ∃ K, ∀ᶠ x : ℝ × ℝ in toFour ×ˢ 𝓝 s₀,
+    |(⟨unpack sectors κ, rest⟩ : Point).val x.1 x.2| ≤ K * ((4 - x.1) ^ p)⁻¹
+
+/-- The order from a table. -/
+theorem hasOrder {P : Prob} (hP : Same P sectors) {rest : Bool}
+    (hs : ∀ s, 0 < s → P.sq s = if rest then 0 else s) {k : ℕ} {E : List (List ℕ)}
+    {U : List (List ℤ)} (h : P.FamsOn k E U) {T : List (List ℤ × ℕ × ℕ)} {κ p : ℕ}
+    (hκ : Proper sectors κ) (hT : poleOk P k E U T κ p = true) : HasOrder κ rest p := by
+  intro s₀ hs₀
+  have hk : κ / 16 ^ 9 = k := by
+    simp only [poleOk, Bool.and_eq_true, decide_eq_true_eq] at hT
+    exact hT.1.1.1.1
+  have hi : ∀ᶠ d : ℝ in toFour, TwoLoopSESector.Irr d := toFour_dims.mono fun d hd => irr_of_mem hd
+  have h4 : toFour ≤ 𝓝 4 := nhdsWithin_le_nhds
+  obtain ⟨C, hC⟩ := (h.isBigO_value hT h4 hi hs₀).bound
+  have hg : ContinuousAt (fun d => (|loopGamma d ^ (unpack sectors κ).sector.loops|)⁻¹) 4 := by
+    have h1 : ContinuousAt loopGamma 4 :=
+      ContinuousAt.comp (f := fun d : ℝ => 3 - d / 2) (g := Real.Gamma)
+        (Real.differentiableAt_Gamma fun m => by
+          have : (0 : ℝ) ≤ m := m.cast_nonneg
+          linarith).continuousAt (by fun_prop)
+    refine (h1.pow _).abs.inv₀ (abs_ne_zero.2 (pow_ne_zero _ ?_))
+    exact (Real.Gamma_pos_of_pos (by norm_num)).ne'
+  obtain ⟨M, hM⟩ : ∃ M, ∀ᶠ d in 𝓝 (4 : ℝ),
+      (|loopGamma d ^ (unpack sectors κ).sector.loops|)⁻¹ < M :=
+    ⟨_, hg.eventually_lt_const (lt_add_one _)⟩
+  refine ⟨|C| * M, ?_⟩
+  filter_upwards [hC, tendsto_fst.eventually (h4 hM), tendsto_fst.eventually toFour_dims,
+    tendsto_snd.eventually (lt_mem_nhds hs₀)] with x h1 h2 h3 h5
+  have h6 : 0 < 4 - x.1 := sub_pos.2 h3.2.1
+  have h7 := value_eq hP hκ (t := x.2) (d := x.1) (by linarith [h3.1])
+    (hk ▸ h.fams.fine (irr_of_mem h3) h5)
+  have h8 : ‖(((x.1 : ℂ) - 4)⁻¹) ^ p‖ = ((4 - x.1) ^ p)⁻¹ := by
+    rw [norm_pow, norm_inv, inv_pow, ← Complex.ofReal_ofNat, ← Complex.ofReal_sub,
+      Complex.norm_real, Real.norm_eq_abs, abs_sub_comm, abs_of_pos h6]
+  rw [h7, Complex.norm_real, Real.norm_eq_abs, abs_mul, h8, hs _ h5] at h1
+  have h9 : (1 : ℝ) ≤ |2 ^ deg (unpack sectors κ)| := by
+    rw [abs_of_pos (by positivity)]
+    exact one_le_pow₀ one_le_two
+  have h10 : 0 ≤ ((4 - x.1) ^ p)⁻¹ := by positivity
+  have h11 := (le_mul_of_one_le_left (abs_nonneg _) h9).trans
+    (h1.trans (mul_le_mul_of_nonneg_right (le_abs_self C) h10))
+  rw [Point.val, abs_div, div_eq_mul_inv, mul_right_comm]
+  exact mul_le_mul h11 h2.le (by positivity) (by positivity)
+
+/-- **A label that converges at `d = 4`** is bounded. -/
+theorem hasOrder_zero {k : ℕ} {E : List (List ℕ)} {U : List (List ℤ)} (h : prob.FamsOn k E U)
+    {κ : ℕ} (hκ : Proper sectors κ)
+    (hT : poleOk prob k E U [(state U (linePow (prob.sec k).N κ) 0, 0, 0)] κ 0 = true) :
+    HasOrder κ false 0 :=
+  hasOrder same_sectors (fun _ _ => prob_sq) h hκ hT
+
