@@ -150,8 +150,8 @@ own difficulty and its own meter. The open groups come first, the finished ones 
 
 | Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |
 | --- | --- | ---: | --- | ---: | --- | --- |
-| **IV(b)** | Light-by-light; an extra photon inside the closed loop | 0.8223 | Hard | 0/60 | `░░░░░░░░░░` | Exact formula proved and merged; the meter waits for proved decimals |
-| **IV(c)** | Light-by-light; an extra photon on the electron's own line | −1.1388 | Hard | 0/48 | `░░░░░░░░░░` | Exact formula proved and merged; the meter waits for proved decimals |
+| **IV(b)** | Light-by-light; an extra photon inside the closed loop | 0.8223 | Hard | 0/60 | `░░░░░░░░░░` | Exact formula proved and merged, also as a limit of regularized integrals; the meter waits for proved decimals |
+| **IV(c)** | Light-by-light; an extra photon on the electron's own line | −1.1388 | Hard | 0/48 | `░░░░░░░░░░` | Exact formula proved and merged, also as a limit of regularized integrals; the meter waits for proved decimals |
 | **IV(d)** | Light-by-light, with the external field on the electron's own line instead of on the closed loop | −0.9906 | Hard | 0/18 | `░░░░░░░░░░` | Exact formula proved and merged; the meter waits for proved decimals |
 | **V** | No electron loops at all: four photons on one electron line | −2.1769 | Hardest | 0/518 | `░░░░░░░░░░` | Limits of 63 diagrams proved in the study; numbers still missing |
 
@@ -212,6 +212,10 @@ integral, proved from the Feynman rules ([IV(b)](QED/FourLoop/SetFour/LoopGroupB
 [IV(d)](QED/FourLoop/SetFour/InnerGroup.lean); audits [IV(b), IV(c)](docs/campaign/FOUR-IVBC-AUDIT.md), [IV(d)](docs/campaign/FOUR-IVD-AUDIT.md)).
 No decimals are proved for them yet, so they do not count in the meters. With them, every group except V has an exact formula.
 
+For IV(b) and IV(c), 108 diagrams, Lean also proves the step from which the decimals are being computed: a number is the contribution of the group exactly when
+an explicit finite sum of dimensionally regularized integrals tends to it as the dimension goes to four, through irrational values above four ([IV(b)](QED/FourLoop/LoopB/LinkGroup.lean),
+[IV(c)](QED/FourLoop/LoopC/LinkGroup.lean)). This gives no decimals by itself.
+
 The statements for the groups I(c), I(d), II(b), III and IV are not frozen yet.
 Together, 247 of the 891 diagrams are done.
 
@@ -259,7 +263,7 @@ become precise; changes to their scope must be recorded.
 | [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 247/891 | `███░░░░░░░` 28% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 12051. **Total lines of Lean code:** 3,463,260.
+**Tracked Lean source files:** 12214. **Total lines of Lean code:** 3,508,685.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and

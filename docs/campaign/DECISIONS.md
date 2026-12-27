@@ -3654,3 +3654,19 @@ only when its theorems are proved and the user approves the merge.
    three standard axioms ([FOUR-IVBC-AUDIT.md](FOUR-IVBC-AUDIT.md)). The readers were AI agents; this is not a refereed review by people.
 5. **Not frozen.** No statement of IV(b) or IV(c) is frozen; that needs a separate approval.
 6. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 644 diagrams is claimed.
+
+## D-85. Record of 2026-12-27: the coefficients of IV(b) and IV(c) as limits of dimensionally regularized integrals merged into `main`
+
+1. **Approval.** The user of the he6 session, on 2026-12-27: "yes, push both links to main now". The meters do not move, as in D-83 and D-84.
+2. **Content.** `coefficient_IVb_iff_limit` ([LinkGroup.lean](../../QED/FourLoop/LoopB/LinkGroup.lean)) and `coefficient_IVc_iff_limit`
+   ([LinkGroup.lean](../../QED/FourLoop/LoopC/LinkGroup.lean)): a real number is the coefficient of the group exactly when `bareAt d 1` tends to it as `d` tends to 4 through the
+   irrational dimensions above 4. `bareAt` is a finite sum, with explicit coefficients that are rational in `d`, of dimensionally regularized four-loop integrals with the external
+   momentum on the mass shell. The theorems have no hypotheses. `tendsto_bareAt`: the same limit for each mass `M > 1/2` of the closed loop, jointly in `d` and in the mass.
+3. **What it is not.** No value, no decimals, no error bound and no reduction to basic integrals. The single integrals may diverge at `d = 4`; only the limit of the whole sum is
+   claimed. The regularized value of a divergent integral is defined here by finitely many subtractions under dilations (`GaussForm.val`); it extends the convergent integrals.
+   That it agrees with the value of the textbooks for every divergent integral is not a theorem here, and the two statements do not need it.
+4. **Count.** Unchanged: 247 of 891 diagrams have proved decimals.
+5. **Checks.** 165 files. The whole library builds from an empty build folder, with stored results for files that had been compiled before; all theorems of the new files use only the three
+   standard axioms. One independent reader checked both statements, the definitions behind them and the hypotheses, and found no error; the proofs were not read in full. The
+   reader was an AI agent; this is not a refereed review by people.
+6. **Not frozen.** No statement of IV(b) or IV(c) is frozen; that needs a separate approval.

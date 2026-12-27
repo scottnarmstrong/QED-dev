@@ -190,7 +190,7 @@ theorem lineProp_sq {k : E4} (hk : k ≠ 0) :
 
 /-! ### The self-energy between two spin matrices -/
 
-private theorem trace_insert (k l : E4) (X Y : Mat) :
+theorem trace_insert (k l : E4) (X Y : Mat) :
     ∑ ν, trace (X * (gammaE ν * lineProp (k + l) * gammaE ν) * Y) =
       (-4 * trace (X * Y) - 2 * trace (X * slashE (electronMom k) * Y)) *
         (electronDen 1 (k + l))⁻¹ +

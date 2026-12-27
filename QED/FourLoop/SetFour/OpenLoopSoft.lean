@@ -28,6 +28,9 @@ over the four places of this vertex in a word of four propagators is therefore a
 and its integral is zero (`insertion`). For each of the three momenta the twelve words are a
 combination of such sums, after a translation of the loop momentum and, for one of the two
 directions of the loop, its reflection.
+
+`loopTensor_sub_swap_one`: only the part antisymmetric in the external photon and the derivative
+enters the magnetic moment. For this part four words are enough, `ringFour`.
 -/
 
 @[expose] public section
@@ -787,6 +790,160 @@ theorem loopTensor_zero_third (k : E4) (a : Fin 3 → Fin 4) (u ρ : Fin 4) :
   have h' : (Real.pi : ℂ) ^ 2 * loopTensor k 0 a u ρ = 0 := by
     linear_combination h + g0 - g1 - g2 - g3 - g4 + g5 - g6
   exact (mul_eq_zero.1 h').resolve_left (pow_ne_zero 2 (ofReal_ne_zero.mpr Real.pi_ne_zero))
+
+/-! ### The part antisymmetric in the external photon and the derivative -/
+
+/-- A matrix that commutes with `γ₀, γ₂` and anticommutes with `γ₁, γ₃`. -/
+private noncomputable def turnP : Mat :=
+  !![0, 1, 0, 0; -1, 0, 0, 0; 0, 0, 0, 1; 0, 0, -1, 0]
+
+private theorem turnP_mul_self : turnP * turnP = -1 := by
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp [turnP, Matrix.mul_apply, Fin.sum_univ_four]
+
+/-- Matrices that are fixed by the map which reverses products. -/
+private def Fixed (X : Mat) : Prop := turnP * Xᵀ = X * turnP
+
+private theorem fixed_gammaE (μ : Fin 4) : Fixed (gammaE μ) := by
+  unfold Fixed
+  ext a b
+  simp only [Matrix.mul_apply, transpose_apply, Fin.sum_univ_four]
+  fin_cases μ <;> fin_cases a <;> fin_cases b <;> simp [turnP, gammaE, Dirac.gamma]
+
+private theorem fixed_lineR (q w : E4) : Fixed (lineR 1 q w) := by
+  have h (μ : Fin 4) : turnP * (gammaE μ)ᵀ = gammaE μ * turnP := fixed_gammaE μ
+  simp only [Fixed, lineR, numE, slashE, transpose_smul, transpose_sub, transpose_one,
+    transpose_sum, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sub, Matrix.sub_mul,
+    Finset.mul_sum, Finset.sum_mul, h, Matrix.mul_one, Matrix.one_mul]
+
+/-- The trace of a product of ten fixed matrices, read backwards. -/
+private theorem five_rev {A B C D E : Mat} (hA : Fixed A) (hB : Fixed B) (hC : Fixed C)
+    (hD : Fixed D) (hE : Fixed E) (a b c d e q : E4) :
+    five A B C D E a b c d e q = five A E D C B e d c b a q := by
+  -- the matrix moves through a reversed product
+  have step {X Y Z : Mat} (h : turnP * Xᵀ = Y * turnP) (hZ : Fixed Z) :
+      turnP * (X * Z)ᵀ = Z * Y * turnP := by
+    rw [transpose_mul, ← Matrix.mul_assoc, hZ, Matrix.mul_assoc, h, Matrix.mul_assoc]
+  have l := fixed_lineR q
+  have h := step (step (step (step (step (step (step (step (step hA (l a)) hB) (l b)) hC) (l c)) hD)
+    (l d)) hE) (l e)
+  have t (X Y : Mat) (h : turnP * Xᵀ = Y * turnP) : trace X = trace Y := by
+    have h1 : trace (turnP * Xᵀ * turnP) = trace (Y * turnP * turnP) := by rw [h]
+    rw [trace_mul_comm, ← Matrix.mul_assoc, turnP_mul_self, Matrix.mul_assoc Y, turnP_mul_self,
+      Matrix.neg_mul, Matrix.one_mul, Matrix.mul_neg, Matrix.mul_one, trace_neg, trace_neg,
+      trace_transpose] at h1
+    exact neg_injective h1
+  rw [five, t _ _ h, five]
+  have h2 := trace_mul_comm (lineR 1 q e * (E * (lineR 1 q d * (D * (lineR 1 q c * (C *
+    (lineR 1 q b * (B * lineR 1 q a)))))))) A
+  simpa only [Matrix.mul_assoc] using h2
+
+private theorem loopJ_rev (α β γ δ ε : Fin 4) (a b c d e : E4) :
+    loopJ (gammaE α) (gammaE β) (gammaE γ) (gammaE δ) (gammaE ε) a b c d e =
+      loopJ (gammaE α) (gammaE ε) (gammaE δ) (gammaE γ) (gammaE β) e d c b a :=
+  integral_congr_ae (ae_of_all _ fun q => five_rev (fixed_gammaE α) (fixed_gammaE β)
+    (fixed_gammaE γ) (fixed_gammaE δ) (fixed_gammaE ε) a b c d e q)
+
+/-- The word of five vertices and five propagators of the loop. -/
+noncomputable def ringFive (i : Fin 5 → Fin 4) (w : Fin 5 → E4) (q : E4) : ℂ :=
+  trace (gammaE (i 0) * lineR 1 q (w 0) * gammaE (i 1) * lineR 1 q (w 1) * gammaE (i 2) *
+    lineR 1 q (w 2) * gammaE (i 3) * lineR 1 q (w 3) * gammaE (i 4) * lineR 1 q (w 4))
+
+/-- Four words of the loop with the external photon `u` and the derivative `ρ`. -/
+noncomputable def ringFour (k₁ k₃ : E4) (a : Fin 3 → Fin 4) (u ρ : Fin 4) (q : E4) : ℂ :=
+  ringFive ![a 0, a 1, a 2, u, ρ] ![k₁, k₃, 0, 0, 0] q -
+    ringFive ![a 0, ρ, u, a 1, a 2] ![k₁, k₁, k₁, k₃, 0] q -
+    ringFive ![a 0, a 1, ρ, u, a 2] ![k₁, k₃, k₃, k₃, 0] q -
+    ringFive ![a 0, ρ, a 1, u, a 2] ![k₁, k₁, k₃, k₃, 0] q
+
+theorem integrable_ringFive (i : Fin 5 → Fin 4) (w : Fin 5 → E4) : Integrable (ringFive i w) :=
+  five_integrable _ _ _ _ _ _ _ _ _ _
+
+theorem integrable_ringFour (k₁ k₃ : E4) (a : Fin 3 → Fin 4) (u ρ : Fin 4) :
+    Integrable (ringFour k₁ k₃ a u ρ) :=
+  (((integrable_ringFive _ _).sub (integrable_ringFive _ _)).sub (integrable_ringFive _ _)).sub
+    (integrable_ringFive _ _)
+
+theorem ringFive_neg (i : Fin 5 → Fin 4) (w : Fin 5 → E4) (q : E4) :
+    ringFive i (-w) (-q) = -ringFive i w q := by
+  have g (μ : Fin 4) : gammaE μ = -turnSign (gammaE μ) := by rw [turnSign_gammaE, neg_neg]
+  unfold ringFive
+  rw [← trace_turnSign (_ * lineR 1 q (w 4))]
+  simp only [Pi.neg_apply (f := w), turnSign_mul, line_turn, turnSign_gammaE, ← trace_neg]
+  congr 1
+  noncomm_ring
+
+/-- The four words are odd in the momenta. -/
+theorem ringFour_neg (k₁ k₃ : E4) (a : Fin 3 → Fin 4) (u ρ : Fin 4) (q : E4) :
+    ringFour (-k₁) (-k₃) a u ρ (-q) = -ringFour k₁ k₃ a u ρ q := by
+  have e (a b c d e : E4) : ![-a, -b, -c, -d, -e] = -![a, b, c, d, e] := by simp
+  have z : (0 : E4) = -0 := neg_zero.symm
+  rw [ringFour, z, e, e, e, e, ringFive_neg, ringFive_neg, ringFive_neg, ringFive_neg, ringFour]
+  ring
+
+private theorem integral_ringFour (k₁ k₃ : E4) (a : Fin 3 → Fin 4) (u ρ : Fin 4) :
+    ∫ q, ringFour k₁ k₃ a u ρ q =
+      loopJ (gammaE (a 0)) (gammaE (a 1)) (gammaE (a 2)) (gammaE u) (gammaE ρ) k₁ k₃ 0 0 0 -
+      loopJ (gammaE (a 0)) (gammaE ρ) (gammaE u) (gammaE (a 1)) (gammaE (a 2)) k₁ k₁ k₁ k₃ 0 -
+      loopJ (gammaE (a 0)) (gammaE (a 1)) (gammaE ρ) (gammaE u) (gammaE (a 2)) k₁ k₃ k₃ k₃ 0 -
+      loopJ (gammaE (a 0)) (gammaE ρ) (gammaE (a 1)) (gammaE u) (gammaE (a 2)) k₁ k₁ k₃ k₃ 0 := by
+  have i := integrable_ringFive
+  have h2 := (i ![a 0, a 1, a 2, u, ρ] ![k₁, k₃, 0, 0, 0]).sub
+    (i ![a 0, ρ, u, a 1, a 2] ![k₁, k₁, k₁, k₃, 0])
+  have h3 := h2.sub (i ![a 0, a 1, ρ, u, a 2] ![k₁, k₃, k₃, k₃, 0])
+  simp only [Pi.sub_def] at h2 h3
+  simp only [ringFour]
+  rw [integral_sub h3 (i _ _), integral_sub h2 (i _ _), integral_sub (i _ _) (i _ _)]
+  rfl
+
+/-- **The part of the loop that is antisymmetric in `u, ρ`** is twice that of four words. The other
+words are the same read backwards, or differ by total derivatives. -/
+theorem loopTensor_sub_swap_one (k₁ k₃ : E4) (a : Fin 3 → Fin 4) (u ρ : Fin 4) :
+    (Real.pi : ℂ) ^ 2 * (loopTensor k₁ k₃ a u ρ - loopTensor k₁ k₃ a ρ u) =
+      2 * ∫ q, (ringFour k₁ k₃ a u ρ q - ringFour k₁ k₃ a ρ u q) := by
+  rw [integral_sub (integrable_ringFour ..) (integrable_ringFour ..), integral_ringFour,
+    integral_ringFour, mul_sub, loop_words, loop_words]
+  -- the words of the other direction
+  have r (u ρ : Fin 4) := loopJ_rev u (a 2) ρ (a 1) (a 0) 0 k₃ k₃ k₁ 0
+  have r' (u ρ : Fin 4) := loopJ_rev u (a 2) (a 1) ρ (a 0) 0 k₃ k₁ k₁ 0
+  have r'' (u ρ : Fin 4) := loopJ_rev u (a 2) (a 1) (a 0) ρ 0 k₃ k₁ 0 0
+  have s (u ρ : Fin 4) := loopJ_rev u (a 0) (a 2) ρ (a 1) k₁ 0 k₃ k₃ k₁
+  have s' (u ρ : Fin 4) := loopJ_rev u (a 0) (a 2) (a 1) ρ k₁ 0 k₃ k₁ k₁
+  have t (u ρ : Fin 4) := loopJ_rev u (a 1) (a 0) (a 2) ρ k₃ k₁ 0 k₃ k₃
+  rw [r u ρ, r ρ u, r' u ρ, r' ρ u, r'' u ρ, r'' ρ u, s u ρ, s ρ u, s' u ρ, s' ρ u, t u ρ, t ρ u]
+  -- total derivatives
+  have d (u ρ : Fin 4) := insertion ρ (gammaE u) (gammaE (a 0)) (gammaE (a 1)) (gammaE (a 2))
+    0 k₁ k₃ 0
+  have d' (u ρ : Fin 4) := insertion ρ (gammaE u) (gammaE (a 1)) (gammaE (a 2)) (gammaE (a 0))
+    k₁ k₃ 0 k₁
+  have d'' (u ρ : Fin 4) := insertion ρ (gammaE u) (gammaE (a 2)) (gammaE (a 0)) (gammaE (a 1))
+    k₃ 0 k₁ k₃
+  -- the four words from other starting places
+  have two {A B C D E : Mat} {a b c d e : E4} :
+      loopJ A B C D E a b c d e = loopJ C D E A B c d e a b := by rw [loopJ_rot, loopJ_rot]
+  have three {A B C D E : Mat} {a b c d e : E4} :
+      loopJ A B C D E a b c d e = loopJ D E A B C d e a b c := by rw [two, loopJ_rot]
+  have four {A B C D E : Mat} {a b c d e : E4} :
+      loopJ A B C D E a b c d e = loopJ E A B C D e a b c d := by rw [three, loopJ_rot]
+  have e1 (u ρ : Fin 4) : loopJ (gammaE (a 0)) (gammaE (a 1)) (gammaE (a 2)) (gammaE u) (gammaE ρ)
+      k₁ k₃ 0 0 0 = loopJ (gammaE u) (gammaE ρ) (gammaE (a 0)) (gammaE (a 1)) (gammaE (a 2))
+        0 0 k₁ k₃ 0 := three
+  have e1' (u ρ : Fin 4) : loopJ (gammaE (a 0)) (gammaE (a 1)) (gammaE (a 2)) (gammaE u) (gammaE ρ)
+      k₁ k₃ 0 0 0 = loopJ (gammaE ρ) (gammaE (a 0)) (gammaE (a 1)) (gammaE (a 2)) (gammaE u)
+        0 k₁ k₃ 0 0 := four
+  have e2 (u ρ : Fin 4) : loopJ (gammaE (a 0)) (gammaE ρ) (gammaE u) (gammaE (a 1)) (gammaE (a 2))
+      k₁ k₁ k₁ k₃ 0 = loopJ (gammaE ρ) (gammaE u) (gammaE (a 1)) (gammaE (a 2)) (gammaE (a 0))
+        k₁ k₁ k₃ 0 k₁ := loopJ_rot ..
+  have e3 (u ρ : Fin 4) : loopJ (gammaE (a 0)) (gammaE (a 1)) (gammaE ρ) (gammaE u) (gammaE (a 2))
+      k₁ k₃ k₃ k₃ 0 = loopJ (gammaE ρ) (gammaE u) (gammaE (a 2)) (gammaE (a 0)) (gammaE (a 1))
+        k₃ k₃ 0 k₁ k₃ := two
+  have e4 (u ρ : Fin 4) : loopJ (gammaE (a 0)) (gammaE ρ) (gammaE (a 1)) (gammaE u) (gammaE (a 2))
+      k₁ k₁ k₃ k₃ 0 = loopJ (gammaE ρ) (gammaE (a 1)) (gammaE u) (gammaE (a 2)) (gammaE (a 0))
+        k₁ k₃ k₃ 0 k₁ := loopJ_rot ..
+  have x1 := (e1 u ρ).symm.trans (e1' u ρ)
+  have x2 := (e1 ρ u).symm.trans (e1' ρ u)
+  rw [e1 u ρ, e1 ρ u, e2, e2, e3, e3, e4, e4]
+  linear_combination d u ρ - d ρ u - d' u ρ + d' ρ u - d'' u ρ + d'' ρ u - 2 * x1 + 2 * x2
 
 end QED.FourLoop.OpenPhoton
 
