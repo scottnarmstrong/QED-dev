@@ -3603,3 +3603,13 @@ only when its theorems are proved and the user approves the merge.
 4. **Audit.** One independent agent reader ([FOUR-ID-DECIMALS-AUDIT.md](FOUR-ID-DECIMALS-AUDIT.md)). The reader was an AI agent; this is not a refereed review by people.
 5. **Not frozen.** No statement of I(d) is frozen; that needs a separate approval.
 6. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 812 diagrams is claimed.
+
+## D-81. Record of 2026-12-27: the decimals of group IV(a) merged into `main`
+
+1. **Approval.** The user of the he6 session, on 2026-12-27: "yes, merge IV(a) when the audit passes, keep going". The merge was made after the audit had passed.
+2. **Content.** `coefficient_decimals`: every coefficient of the group IV(a) (18 diagrams with their counterterms, in the sense of `coefficient_IVa_iff`, D-79) is within 10⁻²⁰ of
+   0.5988420720314218204646. The theorem has no hypotheses.
+3. **Count.** 97 of 891 diagrams have proved decimals. The 150 diagrams of III have an exact formula and no proved decimals; they do not count.
+4. **Audit.** One independent agent reader ([FOUR-IVA-DECIMALS-AUDIT.md](FOUR-IVA-DECIMALS-AUDIT.md)). The reader was an AI agent; this is not a refereed review by people.
+5. **Not frozen.** No statement of IV(a) is frozen; that needs a separate approval.
+6. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 794 diagrams is claimed.
