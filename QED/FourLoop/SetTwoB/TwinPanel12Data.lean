@@ -1,0 +1,63 @@
+/-
+Released under Apache 2.0.
+-/
+module
+
+public import QED.FourLoop.SetTwoB.TwinPanel12Sol1
+public import QED.FourLoop.SetTwoB.TwinPanel12Sol2
+public import QED.FourLoop.SetTwoB.TwinPanel12Sol3
+public import QED.FourLoop.SetTwoB.TwinPanel12Sol4
+public import QED.FourLoop.SetTwoB.TwinPanel12Sol5
+public import QED.FourLoop.SetTwoB.TwinPanel12Sol6
+public import QED.Quadrature.ResidualMatch
+public import QED.FourLoop.SetTwoB.TwinSpacePathData
+
+/-!
+# The system in `u`: the equations on `[15/16, 31/32]`
+
+The approximate solution, the packed equations and the weights of the functions. The numbers are
+written by a script.
+-/
+
+@[expose] public section
+
+open QED.Quadrature.Residual
+
+namespace QED.ChainPilot.Twin.Space.Path.Panel12
+
+/-- The approximate solution. -/
+noncomputable def sol : List Code :=
+  [sol0, sol1, sol2, sol3, sol4, sol5, sol6, sol7, sol8, sol9, sol10, sol11, sol12, sol13, sol14,
+    sol15, sol16, sol17, sol18, sol19, sol20, sol21, sol22, sol23, sol24, sol25, sol26, sol27,
+    sol28, sol29, sol30, sol31, sol32, sol33, sol34, sol35, sol36, sol37, sol38, sol39, sol40,
+    sol41, sol42, sol43, sol44, sol45, sol46, sol47, sol48, sol49, sol50, sol51, sol52, sol53]
+
+/-- The weights of the functions. -/
+def wt : List ℕ :=
+  [1024, 268435687, 1099511629104, 1099511627878, 1099511627935, 1099511627776, 2327779720325,
+    1099859655596, 1099538296865, 1656143916445, 1099834954304, 4659093841479, 4658884011339,
+    26154260011366526976, 17822590273979138048, 17821338685502234624, 21151118752605659136,
+    8073741622788922368, 9237785732468453376, 37648100720409845760, 109137962613733440,
+    152533679412891968, 21156019790499250176, 13072583811089160192, 17093895416026251264,
+    11646622738372179968, 385758553273064685568, 235895729736402436096, 402698126471777615872,
+    475113860305626923008, 198217289069665353728, 165810501216135404322816, 176718381973568323584,
+    681034691929542885376, 166116062305444823040, 204083759826710888448, 178165329929925015109632,
+    24804682822520183717888, 204083766510657568768, 178165329930055642513408,
+    24804725909536408338432, 151936658650685260169216, 230518748663186, 251931248692047,
+    427038867743039, 427038867743039, 419445825317774464, 204311324896182435840, 524156871940644,
+    572883897572348, 972573346940008, 972573346940008, 959167888009874048, 467271923498560913408]
+
+/-- The denominator of the system on the panel. -/
+noncomputable def den : Code :=
+  fastCode 199 0x100000000000000000000000000000000 976 16 1024 pathDen
+
+/-- The equations. -/
+noncomputable def eqs : List Row :=
+  fastRows 199 0x100000000000000000000000000000000 31 976 16 1024 pathNum
+    [1, 181, 183, 182, 181, 1, 181, 181, 181, 181, 181, 181, 181, 207, 191, 191, 192, 204, 203,
+      207, 183, 196, 206, 206, 205, 205, 207, 208, 207, 198, 208, 214, 208, 202, 205, 204, 214,
+      208, 204, 214, 208, 213, 195, 181, 195, 195, 206, 229, 183, 181, 183, 183, 195, 219]
+
+end QED.ChainPilot.Twin.Space.Path.Panel12
+
+end
