@@ -71,7 +71,7 @@ def twice (P : Params) (T U : ℝ) (p' p : Vec) (x : E 2) :=
 
 theorem subtract (P : Params) (T U : ℝ) (p' p : Vec) (x : E 2) :
     fewer P T U p' p x = constant P * twice P T U p' p x -
-      constant P * mixed P T U p' p x - constant P * mixed P U T p' p (perm x) := by
+      (constant P) * mixed P T U p' p x - constant P * mixed P U T p' p (perm x) := by
   dsimp only [fewer,twice,mixed]
   rw [(perm_at P x).1,(perm_at P x).2]
   unfold keep
@@ -102,7 +102,7 @@ theorem same (hp : Regulated P) (ht : 4 ≤ T) (hu : 4 ≤ U) (hb : band P p' p)
   have ha := (mixed_mean hp ht hu hb h).left (constant P)
   have hh := (swap_mean hp ht hu hb h).left (constant P)
   have he : (fun x => constant P * twice P T U p' p x) = fun x => fewer P T U p' p x +
-      constant P * mixed P U T p' p (perm x) + constant P * mixed P T U p' p x := by
+      (constant P) * mixed P U T p' p (perm x) + constant P * mixed P T U p' p x := by
     funext x
     rw [subtract]
     ring

@@ -95,7 +95,7 @@ theorem eligible_cut (hp : Regulated P) (hb : 2*P.m ≤ b) :
 
 def density (P : Params) (T : ℝ) (F : CVec → ℂ) (p' p : Vec) (x : E 2) :=
   let w := mainLine P 2 x
-  constant P * (metric P T (w 0) * F (w 1) * pauliNum P.m p' p (Axial.pair P.m p' p (w 0) (w 1)))
+  (constant P) * (metric P T (w 0) * F (w 1) * pauliNum P.m p' p (Axial.pair P.m p' p (w 0) (w 1)))
 
 def compensate (P : Params) (d T : ℝ) := adjust (high P d) P.Λ T
 

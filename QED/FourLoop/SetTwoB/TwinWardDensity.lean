@@ -65,7 +65,7 @@ def constant (P : Params) := (1/I) * zeta^2 * currentFactor P
 def raw (P : Params) (T U : ℝ) (p' p : Vec) (t : Ends) (x : E 2) :=
   let k := mainLine P 2 x 0
   let l := mainLine P 2 x 1
-  constant P * (radial P T k * radial P U l) *
+  (constant P) * (radial P T k * radial P U l) *
     series P.m p' p k l (transverse k) (transverse l) t.2.2 t.1 t.2.1
 
 theorem original (hp : Regulated P) (ht : 4 ≤ T) (hu : 4 ≤ U) (hb : band P p' p)

@@ -58,7 +58,7 @@ theorem paired (m : ℝ) (p' p : Vec) (k l : CVec) :
 def fewer (P : Params) (T U : ℝ) (p' p : Vec) (x : E 2) :=
   let k := mainLine P 2 x 0
   let l := mainLine P 2 x 1
-  constant P * (radial P T k * radial P U l) * pauliNum P.m p' p (keep P.m p' p k l)
+  (constant P) * (radial P T k * radial P U l) * pauliNum P.m p' p (keep P.m p' p k l)
 
 theorem separate (P : Params) (T U : ℝ) (p' p : Vec) :
     fewer P T U p' p = fun x => bothAt P T U p' p x - constant P * doubleAt P T U p' p x := by

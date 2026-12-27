@@ -58,7 +58,7 @@ open QED.OrderNine.Campaign
 def credit (P : Params) (T U : ℝ) := factor P T * (Unity.divisor P * Local.cg P U)
 
 def negative (P : Params) (T U u : ℝ) :=
-  constant P * (Axial.tail P T * simple P U u)
+  (constant P) * (Axial.tail P T * simple P U u)
 
 theorem credit_limit (hp : Regulated P) (hlt : P.mγ < P.Λ) (ht : 4 ≤ T) (hu : 4 ≤ U) :
     Tendsto (evenQuot (negative P T U)) (𝓝[≠] 0) (𝓝 (credit P T U)) := by

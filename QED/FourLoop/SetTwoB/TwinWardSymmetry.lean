@@ -47,7 +47,7 @@ variable {u : ℝ}
 def chosen (P : Params) (T U : ℝ) (p' p : Vec) (x : E 2) :=
   let k := mainLine P 2 x 0
   let l := mainLine P 2 x 1
-  constant P * (radial P T k * radial P U l) *
+  (constant P) * (radial P T k * radial P U l) *
     pauliNum P.m p' p (series P.m p' p k l (transverse k) (transverse l))
 
 theorem original_pauli (hp : Regulated P) (ht : 4 ≤ T) (hu : 4 ≤ U) (hb : band P p' p)
@@ -85,7 +85,7 @@ theorem perm_at (P : Params) (x : E 2) :
 def bothAt (P : Params) (T U : ℝ) (p' p : Vec) (x : E 2) :=
   let k := mainLine P 2 x 0
   let l := mainLine P 2 x 1
-  constant P * (radial P T k * radial P U l) *
+  (constant P) * (radial P T k * radial P U l) *
     pauliNum P.m p' p (coupled P.m p' p k l (transverse k) (transverse l))
 
 theorem add_chosen (P : Params) (T U : ℝ) (p' p : Vec) :

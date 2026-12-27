@@ -70,7 +70,7 @@ theorem constants (P : Params) :
   ring
 
 theorem overall (hp : Regulated P) (hlt : P.mγ < P.Λ) (ht : 4 ≤ T) :
-    constant P * Axial.tail P T = factor P T * (zeta * coupling P) := by
+    (constant P) * Axial.tail P T = factor P T * (zeta * coupling P) := by
   calc
     _ = zeta * ((1/I) * currentFactor P * (zeta * Axial.tail P T)) := by rw [constant];ring
     _ = _ := by rw [tail_eq hp hlt ht,← mul_assoc _ (I * _),constants,factor];ring
