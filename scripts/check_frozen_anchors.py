@@ -21,13 +21,10 @@ that directly follow an unknown command at the start of a line. It cannot see
 * a name that an attribute, a structure field or a constructor produces, or a definition inside another one
   (`let rec`, or after `where`);
 * a name that comes later in an unknown command, or an unknown command that is not at the start of a line;
-* a name after an interpolated string whose inner strings contain an escaped quotation mark;
 * a shorter form of a name made by `export`, or a namespace that a macro opens.
 
-Known limit of the older rules: they read the text through `code_mask`, which takes every `'` that does not
-follow a letter, a digit, `_` or `'` for the start of a character. After `∑'` it therefore blanks the text up to the
-next `'` or the end of the file, and a `sorry`, an axiom or a declaration in that part is not seen. Raw strings
-and names in `«»` that contain `"` can have the same effect. The rule on frozen names uses `lean_mask` instead.
+Limit of all rules that read the text: an interpolated string is read as an ordinary string. If a string inside
+its braces contains an escaped quotation mark, the text after it can be taken for a string.
 
 This script does not look for `native_decide`. The axiom checks catch it, because it adds an axiom of its own
 (`….native_decide.ax_…`) that is not among the allowed ones.
@@ -157,67 +154,32 @@ class Guard:
 
     @staticmethod
     def code_mask(text: str) -> str:
-        """Blank comments and strings while retaining offsets/newlines.
+        """Blank comments, strings and characters while retaining offsets/newlines.
 
-        This is deliberately a lexer-sized defense, not a Lean parser.  It
-        handles nested block comments, line comments, ordinary/triple strings,
-        escapes, and ordinary character literals well enough for quarantine
-        token checks without treating prose as executable Lean.
+        This is a lexer-sized defense, not a Lean parser. It knows nested block comments, line comments,
+        strings, raw strings and names in `«»`. The sign `'` begins a character only if a complete character
+        follows (`'a'`, `'\\n'`), and never inside or directly after an identifier. So a sign as `∑'` hides no text;
+        only in `∑'x'` the single letter is blanked.
         """
-        out = list(text)
-
-        def blank(start: int, end: int) -> None:
-            for index in range(start, end):
-                if out[index] != "\n":
-                    out[index] = " "
-
-        index, size = 0, len(text)
-        while index < size:
-            if text.startswith("--", index):
-                end = text.find("\n", index)
-                end = size if end == -1 else end
-                blank(index, end)
-                index = end
-            elif text.startswith("/-", index):
-                start, depth = index, 1
-                index += 2
-                while index < size and depth:
-                    if text.startswith("/-", index):
-                        depth, index = depth + 1, index + 2
-                    elif text.startswith("-/", index):
-                        depth, index = depth - 1, index + 2
-                    else:
-                        index += 1
-                blank(start, index)
-            elif text.startswith('"""', index):
-                start = index
-                end = text.find('"""', index + 3)
-                index = size if end == -1 else end + 3
-                blank(start, index)
-            elif text[index] == '"':
-                start, index = index, index + 1
-                while index < size:
-                    if text[index] == "\\":
-                        index += 2
-                    elif text[index] == '"':
-                        index += 1
-                        break
-                    else:
-                        index += 1
-                blank(start, min(index, size))
-            elif text[index] == "'" and (index == 0 or not (text[index - 1].isalnum() or text[index - 1] in "_'")):
-                start, index = index, index + 1
-                while index < size:
-                    if text[index] == "\\":
-                        index += 2
-                    elif text[index] == "'":
-                        index += 1
-                        break
-                    else:
-                        index += 1
-                blank(start, min(index, size))
+        out: list[str] = []
+        done = 0
+        while token := LEXEME.search(text, done):
+            start, end = token.span()
+            out.append(text[done:start])
+            if token.lastgroup == "keep":
+                out.append(token.group())
             else:
-                index += 1
+                if token.lastgroup == "block":
+                    depth = 1
+                    while depth:
+                        mark = COMMENT_MARK.search(text, end)
+                        if mark is None:
+                            end = len(text)
+                            break
+                        depth, end = depth + (1 if mark.group() == "/-" else -1), mark.end()
+                out.append(NOT_NEWLINE.sub(" ", text[start:end]))
+            done = end
+        out.append(text[done:])
         return "".join(out)
 
     def project_files(self) -> list[Path]:
@@ -349,34 +311,6 @@ class Guard:
                 self.fail(f"Lean file under QED/Frozen is not in the manifest: {name}")
 
     @staticmethod
-    def lean_mask(text: str) -> str:
-        """Blank comments, strings and characters, with the same offsets and lines, for the rule on names.
-
-        Unlike `code_mask` it knows that the sign `'` begins a character only if one character and a second
-        `'` follow (`∑' n, f n` has none), and it knows raw strings and names in `«»`.
-        """
-        out: list[str] = []
-        done = 0
-        while token := LEXEME.search(text, done):
-            start, end = token.span()
-            out.append(text[done:start])
-            if token.lastgroup == "keep":
-                out.append(token.group())
-            else:
-                if token.lastgroup == "block":
-                    depth = 1
-                    while depth:
-                        mark = COMMENT_MARK.search(text, end)
-                        if mark is None:
-                            end = len(text)
-                            break
-                        depth, end = depth + (1 if mark.group() == "/-" else -1), mark.end()
-                out.append(NOT_NEWLINE.sub(" ", text[start:end]))
-            done = end
-        out.append(text[done:])
-        return "".join(out)
-
-    @staticmethod
     def names_declared(code: str) -> set[str]:
         """Full names that a text without comments and strings declares, as far as the text shows it.
 
@@ -454,7 +388,7 @@ class Guard:
                        if owners[export] != path and words.issuperset(parts[export])]
             if not exports:
                 continue
-            declared = self.names_declared(self.lean_mask(text))
+            declared = self.names_declared(self.code_mask(text))
             for export in exports:
                 if export in declared:
                     self.fail(f"frozen name {export} is declared again outside its frozen file: "

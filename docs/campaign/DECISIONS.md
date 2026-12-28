@@ -3690,6 +3690,10 @@ only when its theorems are proved and the user approves the merge.
 3. **New rules.** Every Lean file under `QED/Frozen` must be the file of an anchor in the manifest. No other project file may declare the exported name of an anchor; only the Comparator Challenges
    may, since they restate the frozen statements by design. These are the two approved rules. One detail inside the first rule was added without a separate
    question to the user: a symbolic link under `QED/Frozen` is an error, since the check would not see files behind it.
-4. **Limits.** The second rule reads the text only. The head of the script says which declarations it cannot see. It also names an older limit, which is not changed here: the older
-   rules do not see text that stands after the sign `'` in `∑'`, up to the next `'` or the end of the file.
+4. **Limits.** The second rule reads the text only. The head of the script says which declarations it cannot see.
 5. **Unchanged.** The other rules, the options, the output on success and the exit codes. The manifest and the files under `QED/Frozen` are not touched.
+6. **Repair of an older gap (2026-12-28).** The independent review of the two rules found that the script took the sign `'` in `∑'` for the start of a character. It skipped the text up to the
+   next `'` or the end of the file, so a `sorry` in that part passed. The script now reads characters, raw strings and names in `«»` correctly; its head names
+   the limit that remains, for strings with `{}`. Before the repair, three programs with a
+   correct reader read all Lean files of `main`: nothing forbidden was hidden there. The user of the he6 session approved the repair with "yes", in answer to the question whether it may go to
+   `main` after its review.
