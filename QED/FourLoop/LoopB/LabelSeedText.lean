@@ -55,25 +55,23 @@ def fullSeeds (ws : List String) : Except String (List String) := do
     else out := out.push w
   return out.toList
 
-/-- The text with the seeds in full. -/
-def fullText (s : TSyntax `str) : CommandElabM (TSyntax `str) := do
+/-- The words of the text with the seeds in full. -/
+def fullWords (s : TSyntax `str) : CoreM (List String) := do
   match fullSeeds (words s.getString) with
-  | .ok ws => return Syntax.mkStrLit (" ".intercalate ws)
+  | .ok ws => return ws
   | .error e => throwErrorAt s e
 
 /-- See the head of the file. -/
-elab "system_rows_diff " v:ident s:str : command => do
-  let t ← fullText s
-  elabCommand (← `(system_rows $v $t))
+elab "system_rows_diff " v:ident s:str : command => liftCoreM do
+  certOf v (← fullWords s) fun w p => packPol w (polyOf p)
 
 /-- See the head of the file. -/
-elab "system_rows_short_diff " v:ident s:str : command => do
-  let t ← fullText s
-  elabCommand (← `(system_rows_short $v $t))
+elab "system_rows_short_diff " v:ident s:str : command => liftCoreM do
+  shortCert v s (← fullWords s)
 
 /-- See the head of the file. -/
 elab "system_rows_orders_diff " v:ident n:num k:num s:str : command => do
-  let t ← fullText s
+  let t := Syntax.mkStrLit (" ".intercalate (← liftCoreM (fullWords s)))
   elabCommand (← `(system_rows_orders $v $n $k $t))
 
 end QED.FourLoop.LoopB.NumberB.Text

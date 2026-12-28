@@ -20,7 +20,7 @@ open QED.FourLoop.LoopB.NumberB
 namespace QED.FourLoop.LoopB.NumB.Target
 
 theorem piece2 : PartL one.B2 one.B3 one.W3 :=
-  labelPiece_of_packs one.ls2 (by decide +kernel)
+  ⟨one.ls2, by decide +kernel⟩
 
 end QED.FourLoop.LoopB.NumB.Target
 

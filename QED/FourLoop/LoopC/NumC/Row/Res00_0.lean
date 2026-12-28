@@ -5,6 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
+public import QED.FourLoop.Passage.RowTableTag
 public import QED.FourLoop.LoopC.NumC.Row.Matrix
 public import QED.FourLoop.LoopC.NumC.Row.Leg00
 
@@ -20,8 +21,11 @@ open QED.FourLoop.Passage QED.FourLoop.Passage.Leg
 
 noncomputable section
 
-theorem res0_0 : withCols 1 cs (fun S => b0_0.finCheck N [] S 256 31395) = true := by
+theorem res0_0_tag : withColsT 1 cs (fun S => b0_0.finCheckT N [] S 256 31395) = true := by
   decide +kernel
+
+theorem res0_0 : withCols 1 cs (fun S => b0_0.finCheck N [] S 256 31395) = true :=
+  finCheck_of_tag (B := b0_0) (cs := cs) (N := N) (os := []) (m₁ := 256) (m₂ := 31395) res0_0_tag
 
 end
 

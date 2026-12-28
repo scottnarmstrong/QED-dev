@@ -5,7 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.FourLoop.Passage.RowLegKnown
+public import QED.FourLoop.Passage.RowLegKnownTag
 public import QED.FourLoop.LoopD.NumD.Row.Matrix
 public import QED.FourLoop.LoopD.NumD.Row.Leg05
 public import QED.FourLoop.LoopD.NumD.Row.Decay
@@ -23,10 +23,17 @@ open QED.FourLoop.Passage QED.FourLoop.Passage.Leg
 
 noncomputable section
 
-theorem start0 : withCols 1 cs (fun S =>
-    Block.knownTest b5_0 lab0 N S 222953472 51651889717818 (Stored.decOf decay) 0 1 first0
+theorem start0_tag : withColsT 1 cs (fun S =>
+    Block.knownTestT b5_0 lab0 N S 222953472 51651889717818 (Stored.decOf decay) 0 1 first0
       known vs0 labels) = true := by
   decide +kernel
+
+theorem start0 : withCols 1 cs (fun S =>
+    Block.knownTest b5_0 lab0 N S 222953472 51651889717818 (Stored.decOf decay) 0 1 first0
+      known vs0 labels) = true :=
+  knownTest_of_tag (B := b5_0) (F := lab0) (N := N) (cs := cs) (m₁ := 222953472)
+    (m₂ := 51651889717818) (dec := Stored.decOf decay) (j₀ := 0) (m := 1) (v := first0)
+    (ks := known) (vs := vs0) (ls := labels) start0_tag
 
 end
 

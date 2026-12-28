@@ -5,6 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
+public import QED.FourLoop.Passage.RowTableTag
 public import QED.FourLoop.LoopB.NumB.Row.Matrix
 public import QED.FourLoop.LoopB.NumB.Row.Leg05
 
@@ -20,8 +21,12 @@ open QED.FourLoop.Passage QED.FourLoop.Passage.Leg
 
 noncomputable section
 
-theorem res5_1 : withCols 1 cs (fun S => b5_1.farCheck 4 N [] S 512 73768) = true := by
+theorem res5_1_tag : withColsT 1 cs (fun S => b5_1.farCheckT 4 N [] S 512 73768) = true := by
   decide +kernel
+
+theorem res5_1 : withCols 1 cs (fun S => b5_1.farCheck 4 N [] S 512 73768) = true :=
+  farCheck_of_tag (B := b5_1) (cs := cs) (A := 4) (N := N) (os := []) (m₁ := 512) (m₂ := 73768)
+    res5_1_tag
 
 end
 

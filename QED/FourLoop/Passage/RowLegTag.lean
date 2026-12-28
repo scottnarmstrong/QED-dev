@@ -23,7 +23,7 @@ over the numeral itself and not a successor; the kernel stores nothing for a num
 the new program has the same value as the old part, therefore the new tests `Block.finCheckT` and
 `Block.farCheckT` are equal to the old ones.
 
-* `finCheck_of_tag`, `farCheck_of_tag`: the old test is true if the new one is.
+* `Block.finCheckT_eq`, `Block.farCheckT_eq`: the new tests are equal to the old ones.
 -/
 
 @[expose] public section
@@ -57,6 +57,20 @@ def bindZT (τ : ℕ) (z : ℤ) (f : ℤ → β) : β :=
 theorem bindZT_eq (τ : ℕ) (f : ℤ → β) : ∀ z : ℤ, bindZT τ z f = f z
   | .ofNat k => bindT_eq τ k fun k => f (Int.ofNat k)
   | .negSucc k => bindT_eq τ k fun k => f (Int.negSucc k)
+
+/-- The value of `f` at the integer `p - n`, whose absolute value is computed with the addend `τ`.
+(The kernel would meet the numeral without an addend if it computed the integer first.) -/
+def bindDT (τ p n : ℕ) (f : ℤ → β) : β :=
+  Bool.rec (bindT τ (Nat.sub (Nat.sub n p) 1) fun k => f (Int.negSucc k))
+    (bindT τ (Nat.sub p n) fun k => f (Int.ofNat k)) (Nat.ble n p)
+
+theorem bindDT_eq (τ p n : ℕ) (f : ℤ → β) : bindDT τ p n f = f (Int.subNatNat p n) := by
+  unfold bindDT
+  rcases Nat.lt_or_ge p n with h | h
+  · rw [Bool.eq_false_iff.2 fun e => absurd (Nat.le_of_ble_eq_true e) (Nat.not_le.2 h)]
+    exact (bindT_eq _ _ _).trans (congrArg f (Int.subNatNat_of_lt h).symm)
+  · rw [Nat.ble_eq_true_of_le h]
+    exact (bindT_eq _ _ _).trans (congrArg f (Int.subNatNat_of_le h).symm)
 
 /-! ### Reading the polynomials -/
 
@@ -165,7 +179,7 @@ theorem withWideT_eq (ps : List Piece) (T : ℕ) : ∀ (U : ITree (Fn ℕ))
 /-- `evK`, where the result is computed with the addend `τ`. -/
 def evT (τ : ℕ) (l : List ℤ) : List ℕ → ℕ → ℕ → (ℤ → Bool) → Bool :=
   List.rec (motive := fun _ => List ℕ → ℕ → ℕ → (ℤ → Bool) → Bool)
-    (fun _ p n c => bindZT τ (Int.subNatNat p n) c)
+    (fun _ p n c => bindDT τ p n c)
     (fun a _ ih Y p n c => List.rec (motive := fun _ => Bool) false (fun y Y' _ =>
       Int.rec (motive := fun _ => Bool)
         (fun k => bindN (Nat.add p (Nat.mul k y)) fun p => ih Y' p n c)
@@ -180,9 +194,9 @@ theorem evT_eq (τ : ℕ) (c : ℤ → Bool) : ∀ (l : List ℤ) (Y : List ℕ)
       push_cast
       omega
     have h1 : evT τ [] ‹List ℕ› (p + τ) (n + τ) c =
-        bindZT τ (Int.subNatNat (p + τ) (n + τ)) c := rfl
+        bindDT τ (p + τ) (n + τ) c := rfl
     have h2 : evK [] ‹List ℕ› p n c = bindZ (Int.subNatNat p n) c := rfl
-    rw [h1, h2, h, bindZT_eq, bindZ_eq]
+    rw [h1, h2, bindDT_eq, h, bindZ_eq]
   | _ :: _, [], _, _ => rfl
   | .ofNat k :: l, y :: Y, p, n => by
     have h1 : evT τ (.ofNat k :: l) (y :: Y) (p + τ) (n + τ) c =
@@ -406,20 +420,6 @@ theorem Block.farCheckT_eq (B : Block) (A N : ℕ) (os : List ℕ) (S : List Col
     B.farCheckT A N os S m₁ m₂ = B.farCheck A N os S m₁ m₂ := by
   unfold Block.farCheckT Block.farCheck farTestT farTest
   simp only [legTestT_eq]
-
-/-- **The checks of a block at finite `x`** follow from the new test. -/
-theorem finCheck_of_tag {B : Block} {N : ℕ} {os cs : List ℕ} {m₁ m₂ : ℕ}
-    (h : withCols 1 cs (fun S => B.finCheckT N os S m₁ m₂) = true) :
-    withCols 1 cs (fun S => B.finCheck N os S m₁ m₂) = true := by
-  rw [withCols_eq] at h ⊢
-  rwa [Block.finCheckT_eq] at h
-
-/-- **The checks of a block on the last leg** follow from the new test. -/
-theorem farCheck_of_tag {B : Block} {A N : ℕ} {os cs : List ℕ} {m₁ m₂ : ℕ}
-    (h : withCols 1 cs (fun S => B.farCheckT A N os S m₁ m₂) = true) :
-    withCols 1 cs (fun S => B.farCheck A N os S m₁ m₂) = true := by
-  rw [withCols_eq] at h ⊢
-  rwa [Block.farCheckT_eq] at h
 
 end
 

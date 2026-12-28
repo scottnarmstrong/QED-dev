@@ -5,6 +5,8 @@ Authors: Scott Armstrong
 -/
 module
 
+public import QED.FourLoop.Passage.RowTableTag
+public import QED.FourLoop.Passage.RowLegLowTag
 public import QED.FourLoop.Passage.RowLegCheck
 public import QED.FourLoop.LoopB.NumB.Functions
 public import QED.FourLoop.Passage.RowStored
@@ -41,15 +43,25 @@ abbrev decay : List (ℕ × ℕ) := QED.FourLoop.LoopB.NumB.decay
 
 /-! ### The first coefficients of a block of the last leg -/
 
-theorem start0 : withCols 1 cs (fun S =>
-    Block.startTest b5_0 S 512 (Stored.decOf decay) 154 4 first0) = true := by
+theorem start0_tag : withColsT 1 cs (fun S =>
+    Block.startTestT b5_0 S 512 (Stored.decOf decay) 154 4 first0) = true := by
   decide +kernel
+
+theorem start0 : withCols 1 cs (fun S =>
+    Block.startTest b5_0 S 512 (Stored.decOf decay) 154 4 first0) = true :=
+  startTest_of_tag (B := b5_0) (cs := cs) (m₁ := 512) (dec := Stored.decOf decay) (j₀ := 154)
+    (m := 4) (v := first0) start0_tag
 
 /-! ### The first coefficients of a block of the last leg -/
 
-theorem start1 : withCols 1 cs (fun S =>
-    Block.startTest b5_1 S 512 (Stored.decOf decay) 154 4 first1) = true := by
+theorem start1_tag : withColsT 1 cs (fun S =>
+    Block.startTestT b5_1 S 512 (Stored.decOf decay) 154 4 first1) = true := by
   decide +kernel
+
+theorem start1 : withCols 1 cs (fun S =>
+    Block.startTest b5_1 S 512 (Stored.decOf decay) 154 4 first1) = true :=
+  startTest_of_tag (B := b5_1) (cs := cs) (m₁ := 512) (dec := Stored.decOf decay) (j₀ := 154)
+    (m := 4) (v := first1) start1_tag
 
 /-! ### The leg 0 -/
 
@@ -59,8 +71,11 @@ theorem res0 : Stored.FinChecks N cs leg0 :=
 
 /-! ### The test of a block of the leg 1 -/
 
-theorem res1_0 : withCols 1 cs (fun S => b1_0.finCheck N [] S 512 73768) = true := by
+theorem res1_0_tag : withColsT 1 cs (fun S => b1_0.finCheckT N [] S 512 73768) = true := by
   decide +kernel
+
+theorem res1_0 : withCols 1 cs (fun S => b1_0.finCheck N [] S 512 73768) = true :=
+  finCheck_of_tag (B := b1_0) (cs := cs) (N := N) (os := []) (m₁ := 512) (m₂ := 73768) res1_0_tag
 
 /-! ### The leg 1 -/
 
@@ -70,13 +85,19 @@ theorem res1 : Stored.FinChecks N cs leg1 :=
 
 /-! ### The test of a block of the leg 2 -/
 
-theorem res2_0 : withCols 1 cs (fun S => b2_0.finCheck N [] S 512 73768) = true := by
+theorem res2_0_tag : withColsT 1 cs (fun S => b2_0.finCheckT N [] S 512 73768) = true := by
   decide +kernel
+
+theorem res2_0 : withCols 1 cs (fun S => b2_0.finCheck N [] S 512 73768) = true :=
+  finCheck_of_tag (B := b2_0) (cs := cs) (N := N) (os := []) (m₁ := 512) (m₂ := 73768) res2_0_tag
 
 /-! ### The test of a block of the leg 2 -/
 
-theorem res2_1 : withCols 1 cs (fun S => b2_1.finCheck N [] S 512 73768) = true := by
+theorem res2_1_tag : withColsT 1 cs (fun S => b2_1.finCheckT N [] S 512 73768) = true := by
   decide +kernel
+
+theorem res2_1 : withCols 1 cs (fun S => b2_1.finCheck N [] S 512 73768) = true :=
+  finCheck_of_tag (B := b2_1) (cs := cs) (N := N) (os := []) (m₁ := 512) (m₂ := 73768) res2_1_tag
 
 /-! ### The leg 2 -/
 
@@ -86,13 +107,19 @@ theorem res2 : Stored.FinChecks N cs leg2 :=
 
 /-! ### The test of a block of the leg 3 -/
 
-theorem res3_0 : withCols 1 cs (fun S => b3_0.finCheck N [] S 512 73768) = true := by
+theorem res3_0_tag : withColsT 1 cs (fun S => b3_0.finCheckT N [] S 512 73768) = true := by
   decide +kernel
+
+theorem res3_0 : withCols 1 cs (fun S => b3_0.finCheck N [] S 512 73768) = true :=
+  finCheck_of_tag (B := b3_0) (cs := cs) (N := N) (os := []) (m₁ := 512) (m₂ := 73768) res3_0_tag
 
 /-! ### The test of a block of the leg 3 -/
 
-theorem res3_1 : withCols 1 cs (fun S => b3_1.finCheck N [] S 512 73768) = true := by
+theorem res3_1_tag : withColsT 1 cs (fun S => b3_1.finCheckT N [] S 512 73768) = true := by
   decide +kernel
+
+theorem res3_1 : withCols 1 cs (fun S => b3_1.finCheck N [] S 512 73768) = true :=
+  finCheck_of_tag (B := b3_1) (cs := cs) (N := N) (os := []) (m₁ := 512) (m₂ := 73768) res3_1_tag
 
 /-! ### The leg 3 -/
 
@@ -102,8 +129,11 @@ theorem res3 : Stored.FinChecks N cs leg3 :=
 
 /-! ### The test of a block of the leg 4 -/
 
-theorem res4_0 : withCols 1 cs (fun S => b4_0.finCheck N [] S 512 73768) = true := by
+theorem res4_0_tag : withColsT 1 cs (fun S => b4_0.finCheckT N [] S 512 73768) = true := by
   decide +kernel
+
+theorem res4_0 : withCols 1 cs (fun S => b4_0.finCheck N [] S 512 73768) = true :=
+  finCheck_of_tag (B := b4_0) (cs := cs) (N := N) (os := []) (m₁ := 512) (m₂ := 73768) res4_0_tag
 
 /-! ### The leg 4 -/
 

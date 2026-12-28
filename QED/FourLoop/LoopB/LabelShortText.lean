@@ -48,47 +48,38 @@ def numOf (w : String) : ℤ :=
   | '-' :: l => -v l
   | l => v l
 
-/-- A polynomial from the text of its coefficients, with the base 64. -/
-def polyShort (w : String) : Pol := ((w.splitOn ",").map numOf).toArray
-
-/-- The product of two polynomials. -/
-def mulPol (p q : Pol) : Pol := Id.run do
-  let mut r : Pol := .replicate (p.size + q.size - 1) 0
-  for i in [0:p.size] do
-    for j in [0:q.size] do
-      r := r.modify (i + j) (· + p[i]! * q[j]!)
-  return r
-
-/-- The words for `system_rows` from the words of a short text. -/
-def longWords (ws : List String) : Except String (Array String) := do
-  let mut fs : Array Pol := #[]
-  let mut gs : Array Pol := #[]
+/-- The words without the factors and polynomials, and the function which gives the value at
+`2 ^ w` of a multiplier. The value of a product is the product of the values. -/
+def shortWords (w : ℕ) (ws : List String) : Except String (List String × (String → ℤ)) := do
+  let val (p : String) : ℤ := packPol w ((p.splitOn ",").map numOf).toArray
+  let mut fs : Array ℤ := #[]
+  let mut gs : Array ℤ := #[]
   let mut out : Array String := #[]
-  for w in ws do
-    if w.startsWith "*" then fs := fs.push (polyShort (w.drop 1).toString)
-    else if w.startsWith "@" then
-      let [e, p] := (w.drop 1).toString.splitOn ":" | throw s!"wrong word {w}"
-      if e.length ≠ fs.size then throw s!"wrong number of factors in {w}"
-      let mut q := polyShort p
-      for (c, f) in e.toList.zip fs.toList do
-        for _ in [0:digitOf c] do q := mulPol q f
+  for u in ws do
+    if u.startsWith "*" then fs := fs.push (val (u.drop 1).toString)
+    else if u.startsWith "@" then
+      let [e, p] := (u.drop 1).toString.splitOn ":" | throw s!"wrong word {u}"
+      if e.length ≠ fs.size then throw s!"wrong number of factors in {u}"
+      let mut q := val p
+      for (c, f) in e.toList.zip fs.toList do q := q * f ^ digitOf c
       gs := gs.push q
-    else match w.splitOn "@" with
-      | [_] => out := out.push w
-      | [a, n] =>
-        let [r, u] := a.splitOn "=" | throw s!"wrong word {w}"
-        let k :: c := u.toList | throw s!"wrong word {w}"
-        let some g := gs[(numOf n).toNat]? | throw s!"no polynomial for {w}"
-        let c := numOf (String.ofList c)
-        let p := List.replicate (digitOf k) "" ++ g.toList.map fun a => toString (c * a)
-        out := out.push (r ++ "=" ++ ",".intercalate p)
-      | _ => throw s!"wrong word {w}"
-  return out
+    else out := out.push u
+  let gs' := gs
+  return (out.toList, fun p => match p.splitOn "@" with
+    | [a, n] => match a.toList with
+      | k :: c => numOf (String.ofList c) * 2 ^ (w * digitOf k) * gs'[(numOf n).toNat]!
+      | [] => 0
+    | _ => packPol w (polyOf p))
+
+/-- The certificate from the words of a short text. -/
+def shortCert (v : Ident) (s : TSyntax `str) (ws : List String) : CoreM Unit := do
+  let C ← tabOf (← realizeGlobalConstNoOverload v)
+  match shortWords C.w ws with
+  | .ok (ws, val) => certOf v ws fun _ => val
+  | .error e => throwErrorAt s e
 
 /-- See the head of the file. -/
-elab "system_rows_short " v:ident s:str : command => do
-  match longWords (words s.getString) with
-  | .ok ws => elabCommand (← `(system_rows $v $(Syntax.mkStrLit (" ".intercalate ws.toList))))
-  | .error e => throwErrorAt s e
+elab "system_rows_short " v:ident s:str : command =>
+  liftCoreM <| shortCert v s (words s.getString)
 
 end QED.FourLoop.LoopB.NumberB.Text

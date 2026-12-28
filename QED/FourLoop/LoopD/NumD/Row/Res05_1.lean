@@ -6,7 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import QED.FourLoop.LoopD.NumD.Row.Matrix
-public import QED.FourLoop.Passage.RowLegTag
+public import QED.FourLoop.Passage.RowTableTag
 public import QED.FourLoop.LoopD.NumD.Row.Leg05_1
 
 /-!
@@ -22,7 +22,7 @@ open QED.FourLoop.Passage QED.FourLoop.Passage.Leg
 noncomputable section
 
 theorem res5_1_tag :
-    withCols 1 cs (fun S => b5_1.farCheckT 2 N [] S 222953472 51651889717818) = true := by
+    withColsT 1 cs (fun S => b5_1.farCheckT 2 N [] S 222953472 51651889717818) = true := by
   decide +kernel
 
 theorem res5_1 :

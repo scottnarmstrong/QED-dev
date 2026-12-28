@@ -5,6 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
+public import QED.FourLoop.Passage.RowLegLowTag
 public import QED.FourLoop.Passage.RowStored
 public import QED.FourLoop.LoopB.NumB.Row.Matrix
 public import QED.FourLoop.LoopB.NumB.Row.Sing02
@@ -30,11 +31,19 @@ def rowsOfSing02 : List (ℕ × ℕ) := Sing02.blocks.flatMap (·.2.2)
 theorem colsSing02 : Sing02.blocks.flatMap (·.2.1) = cs := by
   decide +kernel
 
-theorem headSing02L : headCode 1 cs 264 5 rowsOfSing02 N 512 Sing02.data.n leg2 1 = true := by
+theorem headSing02L_tag : headCodeT 1 cs 264 5 rowsOfSing02 N 512 Sing02.data.n leg2 1 = true := by
   decide +kernel
 
-theorem headSing02R : headCode 1 cs 264 5 rowsOfSing02 N 512 Sing02.data.n leg3 3 = true := by
+theorem headSing02L : headCode 1 cs 264 5 rowsOfSing02 N 512 Sing02.data.n leg2 1 = true :=
+  headCode_of_tag (O := 1) (X := cs) (v := 264) (k := 5) (Y := rowsOfSing02) (N := N) (m₁ := 512)
+    (n := Sing02.data.n) (Bs := leg2) (r := 1) headSing02L_tag
+
+theorem headSing02R_tag : headCodeT 1 cs 264 5 rowsOfSing02 N 512 Sing02.data.n leg3 3 = true := by
   decide +kernel
+
+theorem headSing02R : headCode 1 cs 264 5 rowsOfSing02 N 512 Sing02.data.n leg3 3 = true :=
+  headCode_of_tag (O := 1) (X := cs) (v := 264) (k := 5) (Y := rowsOfSing02) (N := N) (m₁ := 512)
+    (n := Sing02.data.n) (Bs := leg3) (r := 3) headSing02R_tag
 
 end
 

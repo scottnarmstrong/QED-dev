@@ -5,6 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
+public import QED.FourLoop.Passage.RowLegLowTag
 public import QED.FourLoop.Passage.RowStored
 public import QED.FourLoop.LoopB.NumB.Row.Matrix
 public import QED.FourLoop.LoopB.NumB.Row.End
@@ -29,8 +30,12 @@ def rowsOfEnd : List (ℕ × ℕ) := End.blocks.flatMap (·.2.2)
 theorem colsEnd : End.blocks.flatMap (·.2.1) = cs := by
   decide +kernel
 
-theorem headEnd : headCode 1 cs 526 8 rowsOfEnd N 512 End.data.n leg0 1 = true := by
+theorem headEnd_tag : headCodeT 1 cs 526 8 rowsOfEnd N 512 End.data.n leg0 1 = true := by
   decide +kernel
+
+theorem headEnd : headCode 1 cs 526 8 rowsOfEnd N 512 End.data.n leg0 1 = true :=
+  headCode_of_tag (O := 1) (X := cs) (v := 526) (k := 8) (Y := rowsOfEnd) (N := N) (m₁ := 512)
+    (n := End.data.n) (Bs := leg0) (r := 1) headEnd_tag
 
 end
 

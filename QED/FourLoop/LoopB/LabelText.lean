@@ -318,8 +318,7 @@ def blockE (B : Dims) (L : ℕ) (p p' : Pol) (o tag : ℕ) : Expr × ℕ :=
 /-! ### The shared tables -/
 
 /-- The words of a text. -/
-def words (s : String) : List String :=
-  ((s.map fun c => if c = '\n' then ' ' else c).splitOn " ").filter (· != "")
+def words (s : String) : List String := (s.splitToList Char.isWhitespace).filter (· != "")
 
 /-- A number in hexadecimal digits. -/
 def hexOf (w : String) : ℕ := w.toList.foldl (fun n c => 16 * n +
@@ -353,34 +352,40 @@ structure RowT where
   /-- The image of the seed. -/
   im : ℕ := 0
   /-- The multiplier. -/
-  p : Pol
+  p : Pol := #[]
+  /-- The value of the multiplier at a power of two, if this is used instead of `p`. -/
+  v : ℤ := 0
   /-- The multiplier is written in the text. -/
   given : Bool := true
   deriving Inhabited
 
-/-- The rows of a list of words. -/
-def rowsOf (mv : Std.HashMap ℕ Lf) (ws : List String) : CoreM (Array RowT) := do
+/-- The rows of a list of words. The function `val` gives the value of a multiplier from its text;
+without it the coefficients are read. -/
+def rowsOf (mv : Std.HashMap ℕ Lf) (ws : List String) (val : Option (String → ℤ) := none) :
+    CoreM (Array RowT) := do
   let mut rows := #[]
   let mut seed := 0
   for w in ws do
     if w.endsWith ":" then seed := hexOf (w.dropEnd 1).toString else
-      let (r, p, given) ← match w.splitOn "=" with
-        | [r, p] => pure (r, polyOf p, true)
-        | [r] => pure (r, #[], false)
+      let (r, p, v, given) ← match w.splitOn "=" with
+        | [r, p] => match val with
+          | some f => pure (r, #[], f p, true)
+          | none => pure (r, polyOf p, 0, true)
+        | [r] => pure (r, #[], 0, false)
         | _ => throwError "wrong word {w}"
       if r.startsWith "n" then
         if !given then throwError "the combination {w} has no multiplier"
-        rows := rows.push { key := ((r.drop 1).toString.toNat!, true), p }
+        rows := rows.push { key := ((r.drop 1).toString.toNat!, true), p, v }
       else if r.startsWith "m" then
         let r := (r.drop 1).toString.toNat!
         let some u := mv[r]? | throwError "no move {r}"
         let κ := seed % 16 ^ 14
         let im := u.G.foldl (fun n g => n + (((κ &&& g.1) <<< g.2.1) >>> g.2.2)) u.C - 16 ^ 14
-        rows := rows.push { key := (2 * r + 1, false), κ, im, p, given }
+        rows := rows.push { key := (2 * r + 1, false), κ, im, p, v, given }
       else
         let r := r.toNat!
         rows := rows.push { key := (2 * (8 * (5 * (r / 10) + r % 10) + seed / 16 ^ 14), false),
-                            κ := seed, im := seed, p, given }
+                            κ := seed, im := seed, p, v, given }
   return rows
 
 /-- The parts of a text of null combinations: the number after the semicolon, and the words. -/
@@ -528,16 +533,15 @@ elab "system_tables " v:ident N:num W:num H:num D:num S:num c:num mv:ident ls:id
 
 /-! ### The rows -/
 
-/-- The number for a polynomial and a tag, in a box with the dimensions `W`, `H`, `D`. -/
-def multN (W H D : ℕ) (p : Pol) (tag : ℕ) : ℕ := Id.run do
-  let mut a : ℤ := 0
-  for i in [0:D] do a := a + (p.getD i 0 + 2 ^ (H - 1)) * 2 ^ (W * i)
-  return (a * 2 ^ 64).toNat + tag % 2 ^ 24
+/-- The number for the polynomial with the value `v` at `2 ^ W`, for the tag zero. -/
+def valN (B : Dims) (v : ℤ) : ℕ :=
+  let half : ℕ := ((List.range B.D).map fun i => 2 ^ (B.H - 1) * 2 ^ (B.W * i)).sum
+  (v + (half : ℤ)).toNat <<< 64
 
-/-- The numbers of blocks with their multipliers, as a term. -/
-def numsE (B : Dims) (l : List (ℕ × Pol)) : Expr :=
+/-- The numbers of blocks with their multipliers, given by their values at `2 ^ W`, as a term. -/
+def valsE (B : Dims) (l : List (ℕ × ℤ)) : Expr :=
   let n := mkConst ``Nat
-  listE (prodE n n) (l.map fun u => pairE n n (natE u.1) (natE (multN B.W B.H B.D u.2 0)))
+  listE (prodE n n) (l.map fun u => pairE n n (natE u.1) (natE (valN B u.2)))
 
 /-- The entry of the table of terms: is the label an image, the shift, the digit and the weight. -/
 def readTerm (e : Expr) : CoreM (Bool × ℕ × Option ℕ × ℕ) := do
@@ -672,7 +676,7 @@ def readTab (V : Name) : CoreM Ctx := do
   let [K, N, _] ← (← listOf (mkConst (V ++ `sizes))).mapM fun e => natOf e
     | throwError "the table {V} has no sizes"
   let B : Dims := ⟨b[0]!, b[1]!, b[2]!, b[3]!⟩
-  let w := B.H + 48
+  let w := B.W
   let tc := ts.zipIdx.map fun ((q, k), o) => Thunk.mk fun _ =>
     (Array.range k).map fun m => termC B w o (q + m) E[q + m]! T[q + m]!
   return { B, T, E, ts, key, mv := ← moveMap tab[3]!.constName!, nR := ← natOf tab[10]!, K, N, w,
@@ -690,13 +694,6 @@ def tabOf (V : Name) : CoreM Ctx := do
   return C
 
 /-! ### The certificates -/
-
-/-- The polynomial with the value `v` at `2 ^ w`, for coefficients below `2 ^ (w - 1)`. -/
-partial def unpackPol (w : ℕ) (v : ℤ) (p : Pol := #[]) : Pol :=
-  if v = 0 then p else
-    let r := v % 2 ^ w
-    let r := if 2 ^ (w - 1) ≤ r then r - 2 ^ w else r
-    unpackPol w ((v - r) >>> w) (p.push r)
 
 /-- The labels of a certificate, with the places of their terms, and the equations for the
 multipliers which are missing in the text. The label with the number `i` has the equation `2 i` at
@@ -739,7 +736,7 @@ def placesOf (C : Ctx) (rows : Array (ℕ × RowT)) (solve : Bool) (free : ℕ �
   let mut j := 0
   for (o, u) in rows do
     let κ := u.κ
-    let v := if solve && u.given then packPol C.w u.p else 0
+    let v := u.v
     let mut e : Array (ℕ × ℤ) := #[]
     j := j + 1
     for t in C.tc[o]!.get do
@@ -788,8 +785,7 @@ def placesOf (C : Ctx) (rows : Array (ℕ × RowT)) (solve : Bool) (free : ℕ �
 there is the equation at `d = 4`, and perhaps also the one of the first order in `d - 4`. An
 equation with one unknown multiplier gives this multiplier. In the end all equations are checked.
 Nothing is trusted here, see the head of the file. -/
-def solveRows (C : Ctx) (P : Places) (rows : Array (ℕ × RowT)) : CoreM (Array (ℕ × RowT)) := do
-  let w := C.w
+def solveRows (P : Places) (rows : Array (ℕ × RowT)) : CoreM (Array (ℕ × RowT)) := do
   let name (k : ℕ) := String.ofList (Nat.toDigits 16 (P.labs[k / 2]! - 2 ^ 62))
   let mut us := rows
   let mut known := rows.map (·.2.given)
@@ -806,10 +802,7 @@ def solveRows (C : Ctx) (P : Places) (rows : Array (ℕ × RowT)) : CoreM (Array
     if v % a != 0 then
       throwError "row {j}: the multiplier from the label {name k} is not a polynomial"
     let v := v / a
-    let p := unpackPol w v
-    if C.B.D < p.size || p.any fun a => 2 ^ (C.B.H - 1) ≤ a.natAbs then
-      throwError "row {j}: the computed multiplier {p} does not fit into the box"
-    us := us.modify j fun (o, u) => (o, { u with p, given := true })
+    us := us.modify j fun (o, u) => (o, { u with v, given := true })
     known := known.set! j true
     open_ := open_ - 1
     for (i, b) in P.eqs[j]! do
@@ -829,40 +822,46 @@ the name `F`. The own blocks have the numbers and multipliers `own`, the first w
 `g₀`, and `us` has the other rows. Missing multipliers are computed. Here `rest` has the labels with
 a remainder of the first order in `d - 4`; if it is not given, then the equations of the first order
 are not used. The second result has the numbers of rows, places, labels and computed multipliers. -/
-def rowsE (C : Ctx) (F : Name) (own : List (ℕ × Pol)) (us : Array RowT) (rnd : ℕ)
+def rowsE (C : Ctx) (F : Name) (own : List (ℕ × ℤ)) (us : Array RowT) (rnd : ℕ)
     (rest : Option (List ℕ) := none) : CoreM (Expr × ℕ × ℕ × ℕ × ℕ) := do
   let B := C.B
   let f₀ := C.K + C.N + 1
   let mut rows : Array (ℕ × RowT) := #[]
-  let mut w : List (ℕ × Pol) := []
+  let mut w : List (ℕ × ℤ) := []
   for u in us do
     if u.key.2 then
       if !u.given then throwError "a combination has no multiplier"
-      w := (f₀ + u.key.1, u.p) :: w
+      w := (f₀ + u.key.1, u.v) :: w
     else
       let some o := C.key[u.key.1]? | throwError "a relation has no template"
       rows := rows.push (o, u)
   w := w.reverse
   let n := rows.size
   let m := (us.filter (!·.given)).size
-  for (k, p) in own ++ w do rows := rows.push (C.nR + k, { key := (0, true), p })
+  for (k, v) in own ++ w do
+    rows := rows.push (C.nR + k, { key := (0, true), v })
   let N := rows.size
   let rs : Std.HashSet ℕ := (rest.getD []).foldl (fun h L => h.insert L) {}
   let P := placesOf C rows (m != 0) fun L => rest.isNone || rs.contains L
-  if m != 0 then rows ← solveRows C P rows
-  let comp := 2 ^ 64 * (2 ^ (2 * B.W * B.S) -
-    ((List.range B.D).map fun i => 2 ^ (B.H - 1) * 2 ^ (B.W * i)).sum) + 2 ^ 25
+  if m != 0 then rows ← solveRows P rows
+  -- a multiplier with the value `v` has the number `v + half`, whose digits are below `2 ^ H`
+  let ones : ℕ := ((List.range B.D).map fun i => 2 ^ (B.W * i)).sum
+  let half : ℕ := 2 ^ (B.H - 1) * ones
+  let full : ℕ := (2 ^ B.H - 1) * ones
+  let comp := 2 ^ 64 * (2 ^ (2 * B.W * B.S) - half) + 2 ^ 25
   -- the table of rows
   let mut rnd := rnd
   let mut R : Array Expr := #[]
   let rw := mkConst ``ByLabel.Row
   for (o, u) in rows do
-    if B.D < u.p.size || u.p.any fun a => 2 ^ (B.H - 1) ≤ a.natAbs then
-      throwError "the multiplier {u.p} does not fit into the box"
+    let x : ℤ := u.v + (half : ℤ)
+    if x < 0 || x.toNat &&& full != x.toNat then
+      throwError "the multiplier with the value {u.v} does not fit into the box"
     rnd := next rnd
     let K := natE (u.κ + o * rn)
     R := R.push (mkApp4 (mkConst ``ByLabel.Row.mk) (natE u.κ) K
-      (if u.im = u.κ then K else natE (u.im + o * rn)) (natE (multN B.W B.H B.D u.p rnd + comp)))
+      (if u.im = u.κ then K else natE (u.im + o * rn))
+      (natE (x.toNat <<< 64 + rnd % 2 ^ 24 + comp)))
   let z := natE 0
   let (R', dR, d) := tableE rw (mkApp4 (mkConst ``ByLabel.Row.mk) z z z z) R
   let (tR, tB) := tableT rw
@@ -886,8 +885,8 @@ def rowsE (C : Ctx) (F : Name) (own : List (ℕ × Pol)) (us : Array RowT) (rnd 
   for k in [0:(nd.size + 63) / 64] do
     let l := (nd.extract (64 * k) (64 * k + 64)).foldr (fun f r => mkApp f r) (mkConst ``Labs.nil)
     ls := (← defE (F ++ .mkSimple s!"l{k}") tL l) :: ls
-  let g₀ := (own.head?.map (·.2)).getD #[]
-  let r := mkAppN (mkConst ``SysRows.mk) #[natE (multN B.W B.H B.D g₀ 0), numsE B w,
+  let g₀ := (own.head?.map (·.2)).getD 0
+  let r := mkAppN (mkConst ``SysRows.mk) #[natE (valN B g₀), valsE B w,
     ← defE (F ++ `R) tR R', ← defE (F ++ `dR) tB dR, natE d, natE n, natE N, natE P.W,
     natE (2 ^ 20 * rn - 1), natE (P.labs[la.back!]! + 2 ^ 20 * rn - 2 ^ 62),
     ← defE (F ++ `ls) (mkApp (mkConst ``List [.zero]) tL) (listE tL ls.reverse)]
@@ -904,40 +903,45 @@ elab "system_nulls " v:ident n:num t:ident : command => liftCoreM do
   let ps := parts (words (← textOf (← realizeGlobalConstNoOverload t)))
   for ((_, ws), i) in ps.zipIdx n.getNat do
     let F := V ++ .mkSimple s!"n{i}"
-    let us ← rowsOf C.mv ws
+    let us ← rowsOf C.mv ws (some fun p => packPol C.w (polyOf p))
     if us.any (!·.given) then throwErrorAt n "a relation has no multiplier"
     -- the multiplier of the combination is the common integer factor of the sum of the rows
     let some g := gs[i]? | throwErrorAt n "there is no combination {i}"
     let g : ℤ := ← natOf g
-    let (r, a, b, _, _) ← rowsE C F [(f₀ + i, #[g])] us (99991 * (f₀ + i + 1))
+    let (r, a, b, _, _) ← rowsE C F [(f₀ + i, g)] us (99991 * (f₀ + i + 1))
     s := (s.1 + a, s.2 + b)
     ns := (← defE F (mkConst ``SysRows) r) :: ns
   let tr := mkConst ``SysRows
   addDef (V ++ .mkSimple s!"ns{n.getNat}") (mkApp (mkConst ``List [.zero]) tr) (listE tr ns.reverse)
   logInfo m!"{ns.length} null combinations, {s.1} rows, {s.2} places"
 
-/-- See the head of the file. -/
-elab "system_rows " v:ident s:(ppSpace str)? ns:(ppSpace ident)* : command => liftCoreM do
+/-- **The certificate** from the words of its text, see the head of the file. The function `val`
+gives the value at `2 ^ w` of a multiplier from its text. -/
+def certOf (v : Ident) (ws : List String) (val : ℕ → String → ℤ) : CoreM Unit := do
   let V ← realizeGlobalConstNoOverload v
   let C ← tabOf V
-  let ts ← ns.toList.mapM fun n => do textOf (← realizeGlobalConstNoOverload n)
-  let ws := ((s.elim [] fun s => [s.getString]) ++ ts).flatMap words
   let (h, t) := (ws.takeWhile (· != ";"), (ws.dropWhile (· != ";")).drop 1)
   let b :: q :: fs := h | throwErrorAt v "no own block"
   let i := (b.drop 1).toString.toNat!
   let k := if b.startsWith "d" then C.K + i else if b.startsWith "f" then i else C.K + C.N
   let fs ← fs.mapM fun w => do
     let [j, p] := w.splitOn "=" | throwErrorAt v "wrong word {w}"
-    return (j.toNat!, polyOf p)
+    return (j.toNat!, val C.w p)
   let F := V ++ .mkSimple b
-  let own := (k, polyOf q) :: fs
+  let own := (k, val C.w q) :: fs
   let rest := (t.dropWhile (· != ";")).drop 1
-  let us ← rowsOf C.mv (t.takeWhile (· != ";"))
+  let us ← rowsOf C.mv (t.takeWhile (· != ";")) (some (val C.w))
   let (r, n, places, l, m) ← rowsE C F own us (7919 * (k + 1))
     (if t.contains ";" then some (rest.map hexOf) else none)
-  addDef F (mkConst ``SysCert) (mkApp3 (mkConst ``SysCert.mk) (natE k) (numsE C.B fs) r)
+  addDef F (mkConst ``SysCert) (mkApp3 (mkConst ``SysCert.mk) (natE k) (valsE C.B fs) r)
   logInfo m!"{b}: {n} rows, {fs.length} functions, {places} places, {l} labels\
     {if m = 0 then "" else s!", {m} multipliers computed"}"
+
+/-- See the head of the file. -/
+elab "system_rows " v:ident s:(ppSpace str)? ns:(ppSpace ident)* : command => liftCoreM do
+  let ts ← ns.toList.mapM fun n => do textOf (← realizeGlobalConstNoOverload n)
+  certOf v (((s.elim [] fun s => [s.getString]) ++ ts).flatMap words) fun w p =>
+    packPol w (polyOf p)
 
 /-- See the head of the file. -/
 elab "label_set " s:ident l:str : command => liftCoreM do

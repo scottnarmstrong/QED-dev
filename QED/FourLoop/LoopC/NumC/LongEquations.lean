@@ -5,7 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.FourLoop.LoopC.NumC.Solution.SolStored
+public import QED.FourLoop.LoopC.NumC.Solved.All
 public import QED.FourLoop.LoopC.NumC.Long.Labels
 
 /-!
