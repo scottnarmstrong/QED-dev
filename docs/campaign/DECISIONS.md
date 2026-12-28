@@ -3681,3 +3681,15 @@ only when its theorems are proved and the user approves the merge.
 5. **Audit.** One independent reader ([FOUR-IVB-DECIMALS-AUDIT.md](FOUR-IVB-DECIMALS-AUDIT.md)). The reader was an AI agent; this is not a refereed review by people.
 6. **Not frozen.** No statement of IV(b) is frozen; that needs a separate approval.
 7. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 584 diagrams is claimed.
+
+## D-87. Decision of 2026-12-28: two more rules in the frozen-anchor guard
+
+1. **Approval.** The user of the he6 session: "yes, add the two rules, and push IV(c) when the audit passes".
+2. **Reason.** A test of `scripts/check_frozen_anchors.py` in a scratch copy showed that it accepted two changes: a new Lean file under `QED/Frozen` that is not in the manifest, and a second
+   declaration of a frozen name in another file. On `main` neither had happened.
+3. **New rules.** Every Lean file under `QED/Frozen` must be the file of an anchor in the manifest. No other project file may declare the exported name of an anchor; only the Comparator Challenges
+   may, since they restate the frozen statements by design. These are the two approved rules. One detail inside the first rule was added without a separate
+   question to the user: a symbolic link under `QED/Frozen` is an error, since the check would not see files behind it.
+4. **Limits.** The second rule reads the text only. The head of the script says which declarations it cannot see. It also names an older limit, which is not changed here: the older
+   rules do not see text that stands after the sign `'` in `∑'`, up to the next `'` or the end of the file.
+5. **Unchanged.** The other rules, the options, the output on success and the exit codes. The manifest and the files under `QED/Frozen` are not touched.

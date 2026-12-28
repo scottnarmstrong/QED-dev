@@ -426,7 +426,7 @@ documented with its evidence in
 | [QED/Algebra/](QED/Algebra) | Proved infrastructure: the mostly-plus Minkowski form (`Minkowski.lean`), the Weyl Dirac matrices (`Dirac.lean`), gamma-matrix products and the Gordon identity (`Gordon.lean`), the contraction identities (`Contraction.lean`), and on-shell spinors (`Spinor.lean`) |
 | [scripts/update_hq.py](scripts/update_hq.py) | Render or check the progress meters |
 | [scripts/fetch_sources.py](scripts/fetch_sources.py) | Fetch and verify the pinned source bytes |
-| [scripts/check_frozen_anchors.py](scripts/check_frozen_anchors.py) | Frozen-anchor guard (from the lean-orchestrator skill; accepts `sorry` only in the Comparator Challenge) |
+| [scripts/check_frozen_anchors.py](scripts/check_frozen_anchors.py) | Frozen-anchor guard (from the lean-orchestrator skill; accepts `sorry` only in the Comparator Challenge; every Lean file under `QED/Frozen` must be in the manifest, and no other file may declare a frozen name) |
 | [scripts/frozen_abi.py](scripts/frozen_abi.py) | Recompute and check elaborated ABI hashes of frozen exports |
 | [scripts/numerics/](scripts/numerics) | Numerical checks (not proofs) and the generators of some Lean files and certificates, with a README in most folders |
 | [AGENTS.md](AGENTS.md) | Scope, integrity rules, and shared-machine conventions |

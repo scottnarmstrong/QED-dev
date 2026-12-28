@@ -9,6 +9,28 @@ Comparator Challenges: the `challenge_module` named by a `comparator.json` (at t
 checks it against its Solution.  This guard therefore accepts the word `sorry` in those files and
 nowhere else outside DRAFT proof regions; every other check (`admit`, axioms, module form) still applies to
 it, and no other project file may import it.
+
+Frozen folder and frozen names: every Lean file under `QED/Frozen` must be the file of an anchor in the
+manifest, no path there may be a symbolic link, and no other project file may declare the exported name of
+an anchor, not even as `private`.
+Only the Comparator Challenges may repeat these names, since they restate the frozen statements by design.
+The second rule reads the text only. It follows `namespace`, `section`, `mutual` and `end`. It sees the
+usual declaration keywords with any modifier, also inside a quotation of a macro, `alias`, and the names
+that directly follow an unknown command at the start of a line. It cannot see
+* a name that a program puts together or reads from a string or a number;
+* a name that an attribute, a structure field or a constructor produces, or a definition inside another one
+  (`let rec`, or after `where`);
+* a name that comes later in an unknown command, or an unknown command that is not at the start of a line;
+* a name after an interpolated string whose inner strings contain an escaped quotation mark;
+* a shorter form of a name made by `export`, or a namespace that a macro opens.
+
+Known limit of the older rules: they read the text through `code_mask`, which takes every `'` that does not
+follow a letter, a digit, `_` or `'` for the start of a character. After `∑'` it therefore blanks the text up to the
+next `'` or the end of the file, and a `sorry`, an axiom or a declaration in that part is not seen. Raw strings
+and names in `«»` that contain `"` can have the same effect. The rule on frozen names uses `lean_mask` instead.
+
+This script does not look for `native_decide`. The axiom checks catch it, because it adds an axiom of its own
+(`….native_decide.ax_…`) that is not among the allowed ones.
 """
 from __future__ import annotations
 
@@ -43,6 +65,26 @@ SECTION = re.compile(
     r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*((?:(?:public|private|noncomputable)\s+)*)"
     r"section(?:\s+[A-Za-z_\u03b1-\u03ba\u03bc-\u03c9\u0391-\u03a0\u03a2-\u03a9\u03ca-\u03fb\u1f00-\u1ffe\u2100-\u214f\U0001d49c-\U0001d59f][A-Za-z0-9_'\u2080-\u209c\u1d62-\u1d6a\u03b1-\u03ba\u03bc-\u03c9\u0391-\u03a0\u03a2-\u03a9\u03ca-\u03fb\u1f00-\u1ffe\u2100-\u214f\U0001d49c-\U0001d59f]*(?:\.[A-Za-z_\u03b1-\u03ba\u03bc-\u03c9\u0391-\u03a0\u03a2-\u03a9\u03ca-\u03fb\u1f00-\u1ffe\u2100-\u214f\U0001d49c-\U0001d59f][A-Za-z0-9_'\u2080-\u209c\u1d62-\u1d6a\u03b1-\u03ba\u03bc-\u03c9\u0391-\u03a0\u03a2-\u03a9\u03ca-\u03fb\u1f00-\u1ffe\u2100-\u214f\U0001d49c-\U0001d59f]*)*)?[ \t]*$")
 END = re.compile(r"^[ \t]*end(?:\s+[A-Za-z_\u03b1-\u03ba\u03bc-\u03c9\u0391-\u03a0\u03a2-\u03a9\u03ca-\u03fb\u1f00-\u1ffe\u2100-\u214f\U0001d49c-\U0001d59f][A-Za-z0-9_'\u2080-\u209c\u1d62-\u1d6a\u03b1-\u03ba\u03bc-\u03c9\u0391-\u03a0\u03a2-\u03a9\u03ca-\u03fb\u1f00-\u1ffe\u2100-\u214f\U0001d49c-\U0001d59f]*(?:\.[A-Za-z_\u03b1-\u03ba\u03bc-\u03c9\u0391-\u03a0\u03a2-\u03a9\u03ca-\u03fb\u1f00-\u1ffe\u2100-\u214f\U0001d49c-\U0001d59f][A-Za-z0-9_'\u2080-\u209c\u1d62-\u1d6a\u03b1-\u03ba\u03bc-\u03c9\u0391-\u03a0\u03a2-\u03a9\u03ca-\u03fb\u1f00-\u1ffe\u2100-\u214f\U0001d49c-\U0001d59f]*)*)?[ \t]*$")
+# Tokens for the rule on frozen names. An identifier may have parts in `«»`.
+PART = r"(?:«[^»\n]*»|[^\W\d][\w'!?]*)"
+IDENT = rf"{PART}(?:\.{PART})*"
+DECLARING = ("theorem", "lemma", "def", "abbrev", "opaque", "structure", "class", "inductive",
+             "coinductive", "axiom", "constant", "instance", "alias")
+SCOPE_OR_DECLARATION = re.compile(
+    rf"(?<![\w.'«`])(namespace|section|mutual|end|{'|'.join(DECLARING)})(?![\w'!?])")
+LEXEME = re.compile(r"""(?P<keep>«[^»\n]*»|[^\W\d][\w'!?]*(?<!^r)(?<!\Wr)|\Br(?=\#*"))"""
+                    r"""|(?P<line>--[^\n]*)|(?P<block>/-)|(?P<raw>\br(?P<hashes>\#*)"[\s\S]*?"(?P=hashes))"""
+                    r"""|(?P<string>"(?:[^"\\]|\\[\s\S])*"?)"""
+                    r"""|(?P<char>'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)|[^\\'\n])')""")
+COMMENT_MARK, NOT_NEWLINE = re.compile(r"/-|-/"), re.compile(r"[^\n]")
+# A command that this text check does not know may declare the names that follow it.
+COMMAND = re.compile(rf"(?m)^([a-z]\w*)((?:[ \t]+{IDENT})+)")
+NO_DECLARATION = frozenset((*DECLARING, "namespace", "section", "mutual", "end", "module", "import",
+    "open", "export", "attribute", "variable", "universe", "set_option", "include", "omit", "deriving",
+    "add_decl_doc", "public", "private", "protected", "noncomputable", "unsafe", "partial", "nonrec",
+    "meta", "local", "scoped", "example", "exact", "apply", "refine", "simp", "simpa", "rw", "have",
+    "seal", "unseal", "assert_exists", "assert_not_exists", "termination_by", "decreasing_by", "unfold",
+    "initialize_simps_projections", "grind_pattern", "show", "from", "by", "fun", "using", "where", "with", "then", "else", "in", "at", "calc"))
 PLACEHOLDER = re.compile(r"\b(?:sorry|admit)\b")
 MODULE_KEYWORD = re.compile(r"module(?![\w'.!?])")
 
@@ -293,6 +335,130 @@ class Guard:
         self.check_all_sorries()
         self.check_forbidden_axioms_constants()
         self.check_challenge_quarantine()
+        self.check_frozen_folder(paths)
+        self.check_frozen_names(parsed)
+
+    def check_frozen_folder(self, paths: set[str]) -> None:
+        """Every Lean file under `QED/Frozen` is the file of an anchor, and no path there is a symbolic link."""
+        folder = self.root / "QED" / "Frozen"
+        for path in [folder, *sorted(folder.rglob("*"))]:
+            name = path.relative_to(self.root).as_posix()
+            if path.is_symlink():
+                self.fail(f"symbolic link under QED/Frozen: {name}")
+            elif path.name.endswith(".lean") and name not in paths:
+                self.fail(f"Lean file under QED/Frozen is not in the manifest: {name}")
+
+    @staticmethod
+    def lean_mask(text: str) -> str:
+        """Blank comments, strings and characters, with the same offsets and lines, for the rule on names.
+
+        Unlike `code_mask` it knows that the sign `'` begins a character only if one character and a second
+        `'` follow (`∑' n, f n` has none), and it knows raw strings and names in `«»`.
+        """
+        out: list[str] = []
+        done = 0
+        while token := LEXEME.search(text, done):
+            start, end = token.span()
+            out.append(text[done:start])
+            if token.lastgroup == "keep":
+                out.append(token.group())
+            else:
+                if token.lastgroup == "block":
+                    depth = 1
+                    while depth:
+                        mark = COMMENT_MARK.search(text, end)
+                        if mark is None:
+                            end = len(text)
+                            break
+                        depth, end = depth + (1 if mark.group() == "/-" else -1), mark.end()
+                out.append(NOT_NEWLINE.sub(" ", text[start:end]))
+            done = end
+        out.append(text[done:])
+        return "".join(out)
+
+    @staticmethod
+    def names_declared(code: str) -> set[str]:
+        """Full names that a text without comments and strings declares, as far as the text shows it.
+
+        Each part of `namespace A.B` is a scope of its own, as in Lean, so `end A.B` and `end B` both close
+        what they name. A name in `«»` counts as the same name without them. Scopes that are opened or closed
+        in a quotation of a macro count only there.
+        """
+        scopes: list[str | None] = []
+        quotations: list[tuple[int, list[str | None]]] = []
+        found: set[str] = set()
+
+        def add(name: str) -> None:
+            name = name.replace("«", "").replace("»", "")
+            found.add(name[len("_root_."):] if name.startswith("_root_.")
+                      else ".".join([*(scope for scope in scopes if scope), name]))
+
+        tokens = [(match.start(), 0, match) for match in SCOPE_OR_DECLARATION.finditer(code)]
+        tokens += [(match.start(), 2, match) for match in re.finditer(r"`\(", code)]
+        tokens += [(match.start(), 1, match) for match in COMMAND.finditer(code)
+                   if match.group(1) not in NO_DECLARATION]
+        for start, sort, match in sorted(tokens, key=lambda token: token[:2]):
+            while quotations and start >= quotations[-1][0]:
+                scopes = quotations.pop()[1]
+            if sort == 2:
+                depth, close = 1, match.end()
+                while depth and (bracket := re.compile(r"[()]").search(code, close)):
+                    depth, close = depth + (1 if bracket.group() == "(" else -1), bracket.end()
+                quotations.append((len(code) if depth else close, list(scopes)))
+                continue
+            if sort == 1:
+                for name in re.findall(IDENT, match.group(2)):
+                    if name in NO_DECLARATION:
+                        break
+                    add(name)
+                continue
+            word, rest = match.group(1), match.end()
+            if word == "mutual":
+                scopes.append(None)
+            elif word in ("namespace", "section", "end"):
+                named = re.compile(rf"\s+({IDENT})").match(code, rest)
+                parts = ([part.strip("«»") for part in re.findall(PART, named.group(1))]
+                         if named and (word == "namespace" or named.group(1) not in NO_DECLARATION) else [])
+                if word == "namespace":
+                    scopes.extend(parts)
+                elif word == "section":
+                    scopes.extend([None] * max(1, len(parts)))
+                else:
+                    del scopes[max(0, len(scopes) - max(1, len(parts))):]
+            else:
+                # `instance (priority := low) name` and `alias ⟨name, name⟩`.
+                several = re.compile(r"\s*⟨([^⟩]*)⟩").match(code, rest) if word == "alias" else None
+                if several:
+                    for name in re.findall(IDENT, several.group(1)):
+                        add(name)
+                    continue
+                named = re.compile(rf"(?:\s*\((?:[^()]|\([^()]*\))*\))?\s*({IDENT})").match(code, rest)
+                if named and named.group(1) not in NO_DECLARATION:
+                    add(named.group(1))
+        return found
+
+    def check_frozen_names(self, parsed: list[tuple[dict[str, Any], Path, Path | None]]) -> None:
+        """No project file declares the exported name of an anchor, except the file of this anchor.
+
+        A file is examined only if all parts of a frozen name occur in it as words. Otherwise it cannot
+        declare the name.
+        """
+        owners = {anchor["export"]: path for anchor, path, _ in parsed if isinstance(anchor.get("export"), str)}
+        parts = {export: export.split(".") for export in owners}
+        for path in self.project_files():
+            if path.resolve() in self.challenge_modules:
+                continue
+            text = self.read_utf8(path)
+            words = set(re.findall(r"\w+", text))
+            exports = [export for export in owners
+                       if owners[export] != path and words.issuperset(parts[export])]
+            if not exports:
+                continue
+            declared = self.names_declared(self.lean_mask(text))
+            for export in exports:
+                if export in declared:
+                    self.fail(f"frozen name {export} is declared again outside its frozen file: "
+                              f"{path.relative_to(self.root)}")
 
     def check_challenge_quarantine(self) -> None:
         """No project file other than a Comparator Challenge itself may import it."""
