@@ -283,7 +283,7 @@ become precise; changes to their scope must be recorded.
 | [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 355/891 | `████░░░░░░` 40% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 14186. **Total lines of Lean code:** 4,149,010.
+**Tracked Lean source files:** 14196. **Total lines of Lean code:** 4,142,070.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and

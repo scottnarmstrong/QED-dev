@@ -3743,3 +3743,14 @@ only when its theorems are proved and the user approves the merge.
    exist, that there is a moment through four loops, and its value are not proved here. No frozen companion states the integrability of the connected graphs of order e⁷; at ε > 0 it
    follows from `QED.GradedProof.Lande.integrable_of_uniform`.
 7. **Audit.** Independent statement audit: [LANDE3-AUDIT.md](LANDE3-AUDIT.md).
+
+## D-92. Record of 2026-12-28: shorter proofs of the decimals of groups IV(b) and IV(c) merged into `main`
+
+1. **Approval.** The user of the he6 session: "Let's land the faster IV(b) now!! And yes, let's land IV(c) and IV(d) faster versions as well, as well as we can do" (2026-12-28). The merge was made after the audit of the replaced files had passed.
+2. **Content.** The final theorems of IV(b) ([file](../../QED/FourLoop/LoopB/NumB/Decimals.lean), D-86) and IV(c) ([file](../../QED/FourLoop/LoopC/NumC/Decimals.lean), D-89) are the same as before, word for word, with the same meaning of
+   every definition that they use. Only parts of the proofs are replaced: in IV(b) the tables of the certificate of the target and the stored row, in IV(c) the stored row.
+3. **Files.** 12 new files, 48 changed and 2 deleted ones. The text of the folders `NumB` and `NumC` together goes from 147.86 MB to 105.80 MB; the saving comes from the two stored rows. Five of the new files belong to the library (`BoxSize.lean` and `LabelPacks.lean` in `QED/Algebra/RowCert`, `Boxes.lean` and `Slots.lean` in `QED/FourLoop/LoopB/Gen`, `RowLegText.lean` in `QED/FourLoop/Passage`).
+4. **Time.** **Target of IV(b).** First pass of a comparison, each version of the whole folder of the target compiled from source with three files at a time: processor time 2,258 s before and 2,005 s now, on the clock 1,214 s and 842 s, largest process 8.2 GB and 5.9 GB, compiled files 1.10 GB and 0.80 GB, the largest compiled file 1,091 MB and 181 MB. The load of the machine was not equal: it fell during the comparison, which favours the new version. The gain is mostly in memory and in the size of the compiled files. A second pass follows with the next landing. **Rows.** About the same time as before, with much less text: in the first pass the files of the legs of IV(b) took 97 s before and 123 s now, the legs 0 to 4 of IV(c) 86 s and 73 s, the joints of IV(c) 29 s and 30 s.
+5. **Audit.** One independent AI agent reader, the one of IV(c), who had no part in the proofs. The reader audited the commit `a9a1d998`, which has the same files; passed, without an objection. This is not a refereed review by people (records: [IV(b)](FOUR-IVB-DECIMALS-AUDIT.md), [IV(c)](FOUR-IVC-DECIMALS-AUDIT.md)).
+6. **Count.** Unchanged: 355 of 891 diagrams have proved decimals. No new number is claimed.
+7. **Not frozen.** No statement of IV(b) or IV(c) is frozen; that needs a separate approval.

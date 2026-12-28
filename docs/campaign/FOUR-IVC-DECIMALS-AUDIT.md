@@ -52,8 +52,8 @@ These runs were made for the landing by the agents that prepared it, not by the 
   other 1,001 files from a shared build and compiled none of them; Lake found that build up to date with the text by checksums.
 - **Axioms.** In the files of this second agent the final theorem uses only `propext`, `Classical.choice` and `Quot.sound`. The same holds for all constants that the 1,944 modules of the groups IV(b) and IV(c) declare.
 - **Sealed statements.** The parallel version of the check of the frozen statements passed on the commit with the Lean files, `62504fe3`, with 319 names. The original version
-  (`scripts/check_frozen_anchors.py`), which makes the same checks one after the other, was started on the same commit. It was still running when the group was landed on `main`,
-  and it prints its result only at the end. The result is added here when it is there.
+  (`scripts/check_frozen_anchors.py`), which makes the same checks one after the other, was started on the same commit. It passed there as well, in 1 hour and 47 minutes with one process;
+  it ended after the group had been landed on `main`.
 
 ## Files that define their own commands
 
@@ -66,6 +66,20 @@ Five of the new files define their own syntax. The reasons to accept this are th
 ## Comparison with the literature
 
 S. Laporta, [arXiv:1704.06996](https://arxiv.org/abs/1704.06996) (version 2), Table 2, set 21: −1.138822876459974505563154431181111707424, truncated there. All 39 printed decimals agree with the theorem. The reader read the table, and Figure 2, which shows set 21 as the light-by-light diagrams with one more photon on the line of the electron. The published value is a comparison only. It is not used in any proof.
+
+## The new version of the proof (2026-12-28, D-92)
+
+The sections above describe the first version, the files of the first merge (D-89, Lean commit `62504fe3`). On 2026-12-28 a part of these files was replaced. What the reader above
+checked on the replaced files does not carry over to the new ones; the checks of the new files are listed here.
+
+- **The theorems are the same.** `coefficientIVc_decimals` and `coefficient_IVc_near` have the same text, word for word. The type of each theorem and all 6,147 constants that the two statements use, directly or through types and definitions, were compared between the compiled files of the old and the new version: the same names and types, and the same values of the definitions, by the checksums of Lean. None of them is defined in a new, changed or deleted file.
+- **What was replaced.** Only files of the row: 12 changed and 2 deleted (`Leg00A.lean`, `Leg05A.lean`). Its folder goes from 25.04 MB to 0.81 MB of text. The library file `RowLegText.lean` is new.
+- **How the new proof differs.** The polynomials of the stored row are no longer written out in the files. A command (`leg_polys`, [RowLegText.lean](../../QED/FourLoop/Passage/RowLegText.lean)) computes them from the stored system and the first coefficients, by the recurrence of the differential equation, and writes their definitions. No theorem depends on this computation: Lean's kernel tests the finished numbers as before.
+- **What the reader checked.** One independent AI agent reader, who had no part in the proofs, audited the new version. Verdict: passed. The matrix of the row is unchanged, and it is still proved to be the one of the derived system (`Long.rows_of_long`). The 80 theorems of the folder of the row have the same text as before; only data changed. The reader listed the constants of both builds: 28,572 theorems of these folders and of the library below them occur in the old and in the new build, each with the same statement, and no old theorem is missing (helper lemmas that Lean makes itself are not counted). The statements of the four final theorems of IV(b) and IV(c) use no constant of the folders `NumB` and `NumC`. The reader compiled 43 files for this row from source. The tests with false inputs were made on the row of IV(b), which has the same form and the same command; they were not repeated on this row.
+- **Compilation from source.** The same runs as for IV(b), see the [record of IV(b)](FOUR-IVB-DECIMALS-AUDIT.md): the 12 changed files of the row and all files that import them were compiled from source, without an error. The only warnings are 21 about an unused name in three files of the solution of IV(c), which `main` had already and which are not changed.
+- **Time before and after.** First pass of a comparison: the files of the legs 0 to 4 took 86 s before and 73 s now, the files of the joints 29 s and 30 s. This is about the same time as before, with much less text. A second pass follows with the next landing.
+- **Axioms.** The final theorems use only `propext`, `Classical.choice` and `Quot.sound`. The same holds for all 4,755 constants that the 134 new, changed and newly compiled files of both groups declare.
+- **Sealed statements.** The parallel version of the check of the frozen statements passed on the commit with the Lean files, `a9a1d998`, with 322 names, and on `69de47a0`, an earlier form of the commit with this record. The Lean commit on `main` is `6ab5413b`; it has the same files as `a9a1d998`, only its message differs. The commit with this record differs from `69de47a0` only in sentences about time, and in this paragraph, in three documents; the check does not read these documents, so it was not run a third time. The original version (`scripts/check_frozen_anchors.py`), which makes the same checks one after the other in one process, was started on `a9a1d998`. The landing does not wait for it; its result is added here with the next landing.
 
 ## Open remarks
 
