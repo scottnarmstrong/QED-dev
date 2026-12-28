@@ -1,0 +1,24 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.LoopB.NumB.System.Long42
+public import QED.FourLoop.LoopB.NumB.System.AddConv
+
+/-!
+# Test of the labels of the certificate wide.x249, part 4
+-/
+
+public section
+
+open QED.FourLoop.LoopB.NumberB
+
+namespace QED.FourLoop.LoopB.NumB.System
+
+theorem x249_l4 : wide.x249.r.LabelPart wide add_conv.has wide.x249.cuts 4 := by
+  decide +kernel
+
+end QED.FourLoop.LoopB.NumB.System
