@@ -838,7 +838,8 @@
     {"date": "2026-12-26", "change": "HQ shows a four-loop row, counted in diagrams from four-loops.json, in place of the track HIGH (higher loops toward five-loop QED). The milestones of HIGH stay in this ledger."},
     {"date": "2026-12-26", "change": "The two open points of the 55-diagram audit are Lean theorems, and each of the groups I(a), I(b), II(a), II(c) has its own limit theorem and coefficient (D-76). HIGH.PILOT is done."},
     {"date": "2026-12-26", "change": "The four-loop statements are approved and frozen (D-77): 20 definitions, among them the complete four-loop goal, and 8 proved theorems for the groups I(a), I(b), II(a), II(c)."},
-    {"date": "2026-12-28", "change": "L2.LANDE added and done: the electron g through two loops from the LSZ amplitude, with heavy leptons, is a frozen theorem (D-88). Before this, two loops had the limit of F2 for that amplitude (D-57)."}
+    {"date": "2026-12-28", "change": "L2.LANDE added and done: the electron g through two loops from the LSZ amplitude, with heavy leptons, is a frozen theorem (D-88). Before this, two loops had the limit of F2 for that amplitude (D-57)."},
+    {"date": "2026-12-28", "change": "L3.LANDE added and done: the electron g through three loops from the LSZ amplitude, without heavy leptons, is a frozen theorem (D-91). The LSZ amplitude and the 1PI vertex have the same magnetic moment through every L <= 4 loops. Before this, three loops had the limit of F2 of the 1PI vertex (H6)."}
   ],
   "tracks": [
     {
@@ -1011,6 +1012,20 @@
             "docs/campaign/DECISIONS.md"
           ],
           "validation": "docs/campaign/STATUS.md"
+        },
+        {
+          "id": "L3.LANDE",
+          "title": "Electron g through three loops from the LSZ amplitude",
+          "status": "done",
+          "evidence": [
+            "QED/Frozen/Graded/LandeFactorThroughThreeLoops.lean",
+            "QED/Frozen/Graded/IsLSZResponseMomentThroughIffVertex.lean",
+            "QED/Frozen/Graded/IsVertexResponseMomentThrough.lean",
+            "QED/Provider/Graded/LandeFactorThroughThreeLoops.lean",
+            "docs/campaign/LANDE3-AUDIT.md",
+            "docs/campaign/DECISIONS.md"
+          ],
+          "validation": "docs/campaign/LANDE3-AUDIT.md"
         }
       ]
     },

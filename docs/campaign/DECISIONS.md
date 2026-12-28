@@ -3721,3 +3721,25 @@ only when its theorems are proved and the user approves the merge.
 5. **Audit.** One independent reader ([FOUR-IVC-DECIMALS-AUDIT.md](FOUR-IVC-DECIMALS-AUDIT.md)). The reader was an AI agent; this is not a refereed review by people.
 6. **Not frozen.** No statement of IV(c) is frozen; that needs a separate approval.
 7. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 536 diagrams is claimed.
+
+## D-91. Ruling of 2026-12-28: the electron g through three loops from the LSZ amplitude approved and frozen (author ruling)
+
+1. **Approval.** On 2026-12-28 the author approved the freeze of (G-L₇): "go, freeze the three-loop statement and land the two-loop packet". After the audit the author was shown the exact Lean
+   text of (G-L₆) and a description of the definition (G-L₅) that it uses, and approved them and the landing: "go, approve the equivalence theorem and land three loops after IV(c)".
+2. **Frozen theorem** `QED.Graded.landeFactor_through_three_loops` ([file](../../QED/Frozen/Graded/LandeFactorThroughThreeLoops.lean)), (G-L₇), sealed at once, because the proof exists: for e ≠ 0
+   and m > 0, with the binders and the order of limits of (H₆) and counterterms renormalized through order e⁶, the moment of the LSZ amplitude through three loops exists and g = 4mμ/e tends to
+   2(1 + α/(2π) + (α/π)² A₁⁽⁴⁾ + (α/π)³ A₁⁽⁶⁾). (H₆) needs the counterterms through order e⁴ only, because it concerns F₂ alone. The moment reads F₁ + F₂, and the
+   charge condition of order e⁶ is what fixes F₁ at q = 0 in that order. The on-shell condition of order e⁶ is needed as well, because the amplitude of order e⁷ contains the self-energy of
+   order e⁶ on the external lines.
+3. **Frozen theorem** `QED.Graded.isLSZResponseMomentThrough_iff_vertex` ([file](../../QED/Frozen/Graded/IsLSZResponseMomentThroughIffVertex.lean)), (G-L₆), sealed at once: for every L ≤ 4, in the
+   electron theory of mass m > 0 renormalized through order e^(2L), the LSZ amplitude and the renormalized 1PI vertex have the same magnetic moment through L loops. A first version had the premises
+   e ≠ 0 and 2 ≤ b with L ≤ b; the audit showed that they are not needed, and they were removed.
+4. **Frozen definition** `QED.Graded.IsVertexResponseMomentThrough` ([file](../../QED/Frozen/Graded/IsVertexResponseMomentThrough.lean)), (G-L₅), which the statement of (G-L₆) needs: the response
+   definition of the magnetic moment (D-9, (R₀)) for the sum of the 1PI vertices of the orders e, e³, …, e^(2L+1). At most one μ satisfies it for m > 0
+   (`QED.GradedProof.Lande.eq_of_isVertexResponseMomentThrough`).
+5. **Reason.** Before this, three loops gave the limit of F₂ of the 1PI vertex only (H₆). (G-L₆) removes the insertions on the external lines, and (H₆) with the lower orders then gives g.
+6. **Scope.** The electron and its regulators; no heavy lepton. The amplitude is a sum of perturbative orders at fixed regulators, followed by the limits of (H₆). Convergence of the series is
+   not claimed. The wave-packet definition of the moment (D-9, (L₇)) is not treated. For L = 4, (G-L₆) says only that the two moments agree: that counterterms renormalized through order e⁸
+   exist, that there is a moment through four loops, and its value are not proved here. No frozen companion states the integrability of the connected graphs of order e⁷; at ε > 0 it
+   follows from `QED.GradedProof.Lande.integrable_of_uniform`.
+7. **Audit.** Independent statement audit: [LANDE3-AUDIT.md](LANDE3-AUDIT.md).
