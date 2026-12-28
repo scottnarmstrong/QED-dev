@@ -265,7 +265,7 @@ The longer-term milestone lists will be refined as their sources and statements
 become precise; changes to their scope must be recorded.
 
 <!-- HQ:progress:start -->
-**Ledger updated:** 2026-12-26. Only milestones marked `done` contribute to the meters; the four-loop row counts diagrams.
+**Ledger updated:** 2026-12-28. Only milestones marked `done` contribute to the meters; the four-loop row counts diagrams.
 
 | Workstream | Complete | Milestone meter | State |
 | --- | ---: | --- | --- |
@@ -273,13 +273,13 @@ become precise; changes to their scope must be recorded.
 | Sources and exact specification | 4/4 | `██████████` 100% | Complete |
 | Complete one-loop calculation | 8/8 | `██████████` 100% | Complete |
 | Numerical certification pilot | 4/4 | `██████████` 100% | Complete |
-| Complete two-loop calculation | 4/4 | `██████████` 100% | Complete |
+| Complete two-loop calculation | 5/5 | `██████████` 100% | Complete |
 | Complete three-loop calculation | 8/8 | `██████████` 100% | Complete |
 | Muon and tau terms at three loops | 4/4 | `██████████` 100% | Complete |
 | [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 307/891 | `███░░░░░░░` 34% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 13124. **Total lines of Lean code:** 3,806,739.
+**Tracked Lean source files:** 13136. **Total lines of Lean code:** 3,808,579.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and
@@ -334,7 +334,8 @@ target constant, the one-loop Ward identity and the headline statement are appro
 frozen (decisions D-39 to D-41, approved in D-43); for three loops, the graded counterterm model and
 the statements of all five groups, of the total, and of the muon and tau terms are approved and
 frozen (D-53, D-57, D-59, D-63, D-64, D-72); for four loops, the statements of the groups I(a), I(b),
-II(a) and II(c), and the definition of the complete goal (D-77). All frozen theorems are proved. The
+II(a) and II(c), and the definition of the complete goal (D-77); and the statement of $g$ through two
+loops from the LSZ amplitude (D-88). All frozen theorems are proved. The
 complete four-loop goal is a definition, not a theorem.
 
 **Scope of the two- and three-loop headlines.** These theorems are statements about the
@@ -342,9 +343,9 @@ one-particle-irreducible electron–photon vertex at orders $e^5$ and $e^7$, wit
 lower order fixed by the on-shell and charge conditions. Its magnetic form factor $F_2$ tends to
 $e^4A_1^{(4)}/(16\pi^4)$ and $e^6A_1^{(6)}/(64\pi^6)$, in the stated order of regulator limits. The
 electric form factor $F_1$ is not covered. At one loop the headline goes further, to the $g$-factor itself, through
-the model's own amplitude for an electron in an external field (the LSZ amplitude). At two loops the limit of
-$F_2$ is also proved for that amplitude (decision D-57), but it is not yet restated as a value of $g$. At
-three loops neither step is done.
+the model's own amplitude for an electron in an external field (the LSZ amplitude). At two loops $g$ is proved
+through order $e^4$ from the same amplitude, including heavy leptons (decisions D-57 and D-88). At three loops
+neither step is in this repository yet.
 
 ## What a result certifies
 

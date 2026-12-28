@@ -3697,3 +3697,16 @@ only when its theorems are proved and the user approves the merge.
    the limit that remains, for strings with `{}`. Before the repair, three programs with a
    correct reader read all Lean files of `main`: nothing forbidden was hidden there. The user of the he6 session approved the repair with "yes", in answer to the question whether it may go to
    `main` after its review.
+
+## D-88. Ruling of 2026-12-28: the electron g through two loops from the LSZ amplitude approved and frozen (author ruling)
+
+1. **Approval.** On 2026-12-28 the author approved the definition and the statement as proposed: "go, freeze the two-loop statement and start on three loops".
+2. **Frozen definition** `QED.Graded.IsLSZResponseMomentThrough` ([file](../../QED/Frozen/Graded/IsLSZResponseMomentThrough.lean)): the response definition of the magnetic moment
+   (D-9, (L₅)) for the sum of the LSZ amplitudes of the orders e, e³, …, e^(2L+1) of the graded model.
+3. **Frozen theorem** `QED.Graded.landeFactor_through_two_loops` ([file](../../QED/Frozen/Graded/LandeFactorThroughTwoLoops.lean)), sealed at once, because the proof exists: with the
+   binders and the order of limits of (X₂), the moment through two loops exists and g = 4mμ/e tends to 2(1 + α/(2π) + (α/π)²(A₁⁽⁴⁾ + Σ_ℓ A₂⁽⁴⁾(m/m_ℓ))).
+4. **Reason.** Before this, the chain from the LSZ amplitude to g was a theorem at one loop only; at two loops (X₂) gave the limit of F₂.
+5. **Uniqueness.** `QED.GradedProof.Lande.eq_of_isLSZResponseMomentThrough` proves that at most one μ satisfies the definition for m > 0. The theorem states existence, and the bound for every such μ.
+6. **Scope.** The amplitude is a sum of perturbative orders at fixed regulators, followed by the limits of (X₂). Convergence of the series is not claimed. The wave-packet definition of the
+   moment (D-9, (L₇)) is not treated at two loops. Three loops are not covered.
+7. **Audit.** Independent statement audit: [LANDE2-AUDIT.md](LANDE2-AUDIT.md), no premise beyond the source and the rulings.
