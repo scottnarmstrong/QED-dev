@@ -1,0 +1,33 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.Passage.RowLegKnown
+public import QED.FourLoop.LoopD.NumD.Row.Matrix
+public import QED.FourLoop.LoopD.NumD.Row.Leg05
+public import QED.FourLoop.LoopD.NumD.Row.Decay
+public import QED.FourLoop.LoopD.NumD.Row.Label0
+
+/-!
+# The first coefficients of a block of the last leg
+-/
+
+@[expose] public section
+
+namespace QED.FourLoop.LoopD.NumD.Row
+
+open QED.FourLoop.Passage QED.FourLoop.Passage.Leg
+
+noncomputable section
+
+theorem start0 : withCols 1 cs (fun S =>
+    Block.knownTest b5_0 lab0 N S 222953472 51651889717818 (Stored.decOf decay) 0 1 first0
+      known vs0 labels) = true := by
+  decide +kernel
+
+end
+
+end QED.FourLoop.LoopD.NumD.Row

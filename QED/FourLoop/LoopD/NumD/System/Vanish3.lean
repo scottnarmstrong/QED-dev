@@ -1,0 +1,42 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.LoopD.NumD.System.Ready
+public import QED.FourLoop.LoopB.LabelProved
+public meta import QED.FourLoop.LoopB.LabelProved
+public import QED.FourLoop.LoopD.NumD.System.Rows6
+public import QED.FourLoop.LoopD.NumD.System.Rows7
+
+/-!
+# The relations of the certificates at `d = 4`, part 3
+
+* `n_vanishes`: the form of the certificate `n` tends to zero for `d → 4`.
+-/
+
+public section
+
+open QED.FourLoop.LoopB.NumberB QED.FourLoop.LoopB.Passage
+
+namespace QED.FourLoop.LoopD.NumD.System
+
+system_vanishes tab "
+r1388 r1399 r1402 r1404 r1406-1407 r1412 r1414 r1417 r1419 r1423 r1425-1427 r1433 r1435-1437 r1440
+r1445 r1449 r1451-1453 r1461 r1474 r1477 r1479-1480 r1487 r1491-1493 r1498 r1503 r1509 r1511-1513
+r1516 r1519 r1525 r1527 r1533 r1540-1541 r1544-1545 r1547 r1552 r1559-1561 r1563 r1573 r1578 r1582
+r1586-1587 r1590 r1598 r1602 r1605 r1610 r1622-1623 r1635 r1644 r1650-1653 r1655-1657 r1660 r1664
+r1666 r1673 r1676-1677 r1679 r1689 r1698-1699 r1703 r1705 r1712 r1719-1720 r1722-1724 r1726-1727
+r1729 r1732-1733 r1741 r1743 r1750-1752 r1754-1755 r1759-1761 r1765 r1768 r1771 r1776 r1778 r1780
+r1791 r1793-1795 r1803 r1809 r1819-1820 r1825 r1827 r1829-1831 r1841 r1843 r1851 r1855-1857 r1861
+r1865 r1867 r1869-1872 r1887 r1890 r1899 r1912 r1915-1916 r1918 r1922 r1926 r1931 r1934 r1936
+r1939 r1943 r1945 r1949 r1956-1957 r1959 r1961-1962 r1966-1967 r1973 r1975 r1977-1978 r1980 r1983
+r1992-1993 r2006-2007 r2016 r2018 r2025 r2034 r2044 r2048-2049 r2052-2053 r2055 r2060-2061 r2063
+r2065 r2072 r2075 r2079 r2081-2082 r2097 r2099-2100 r2121 r2123 r2126 r2132 r2134 r2136 r2139-2140
+r2142-2144 r2146 r2149 r2151 r2153 r2156 r2158 r2165-2166 r2168 r2176 r2179-2180 r2182-2183
+r2186-2189 r2211 r2215-2216 r2220-2221 r2223-2225 r2231 r2235-2237 r2247 r2252 r2256-2258
+r2261-2262 r2265-2267 r2269-2270 r2274-2275"
+
+end QED.FourLoop.LoopD.NumD.System

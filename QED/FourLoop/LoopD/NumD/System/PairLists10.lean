@@ -1,0 +1,18 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.LoopB.ConvLists.F2
+public meta import QED.FourLoop.LoopB.ConvStored
+
+/-!
+# Stored lists of monomials with two numerators, part 10
+
+The lists for the labels with two numerators, or with one numerator of the power two. The kernel
+compares all of them with the computed ones.
+-/
+
+conv_list 2 12 13

@@ -1,0 +1,39 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.LoopD.NumD.System.Ready
+public import QED.FourLoop.LoopB.LabelProved
+public meta import QED.FourLoop.LoopB.LabelProved
+public import QED.FourLoop.LoopD.NumD.System.Rows19
+public import QED.FourLoop.LoopD.NumD.System.Rows20
+
+/-!
+# The relations of the certificates at `d = 4`, part 15
+
+* `n_vanishes`: the form of the certificate `n` tends to zero for `d → 4`.
+-/
+
+public section
+
+open QED.FourLoop.LoopB.NumberB QED.FourLoop.LoopB.Passage
+
+namespace QED.FourLoop.LoopD.NumD.System
+
+system_vanishes tab "
+r10422-10423 r10425-10427 r10430-10431 r10433-10436 r10440 r10442 r10444 r10446-10448 r10450
+r10453-10454 r10457-10458 r10461 r10463-10466 r10470-10471 r10473 r10475-10477 r10479-10481
+r10483-10489 r10495-10497 r10499 r10504-10511 r10518-10519 r10521 r10525 r10530 r10532 r10534
+r10536-10538 r10541-10545 r10550-10553 r10565-10566 r10570-10572 r10574-10577 r10580 r10582
+r10585-10590 r10593 r10595-10600 r10602-10603 r10605-10609 r10614 r10616-10617 r10619 r10621
+r10626 r10628-10629 r10631 r10637 r10639 r10641 r10649 r10651-10652 r10654 r10657 r10659-10661
+r10663-10671 r10676-10677 r10690 r10693 r10695 r10698 r10705 r10710 r10712 r10714-10715
+r10717-10722 r10724-10730 r10732-10733 r10735 r10741 r10744 r10750 r10752-10760 r10762-10767
+r10769-10770 r10773 r10775-10779 r10782 r10784-10786 r10790-10793 r10797-10799 r10801 r10803-10804
+r10806 r10811 r10813-10816 r10821-10823 r10825-10826 r10832-10834 r10836 r10839-10840 r10843-10844
+r10846-10847 r10856-10877 r10881-10882 r10885 r10887 r10889 r10892"
+
+end QED.FourLoop.LoopD.NumD.System
