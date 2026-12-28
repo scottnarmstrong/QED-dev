@@ -279,11 +279,11 @@ become precise; changes to their scope must be recorded.
 | Numerical certification pilot | 4/4 | `██████████` 100% | Complete |
 | Complete two-loop calculation | 5/5 | `██████████` 100% | Complete |
 | Complete three-loop calculation | 9/9 | `██████████` 100% | Complete |
-| Muon and tau terms at three loops | 4/4 | `██████████` 100% | Complete |
+| Muon and tau terms at three loops | 5/5 | `██████████` 100% | Complete |
 | [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 355/891 | `████░░░░░░` 40% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 14196. **Total lines of Lean code:** 4,142,070.
+**Tracked Lean source files:** 14233. **Total lines of Lean code:** 4,148,012.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and
@@ -339,7 +339,7 @@ frozen (decisions D-39 to D-41, approved in D-43); for three loops, the graded c
 the statements of all five groups, of the total, and of the muon and tau terms are approved and
 frozen (D-53, D-57, D-59, D-63, D-64, D-72); for four loops, the statements of the groups I(a), I(b),
 II(a) and II(c), and the definition of the complete goal (D-77); and the statement of $g$ through two
-loops (D-88) and through three loops (D-91) from the LSZ amplitude. All frozen theorems are proved. The
+loops (D-88) and through three loops (D-91, and D-93 with the muon and the tau) from the LSZ amplitude. All frozen theorems are proved. The
 complete four-loop goal is a definition, not a theorem.
 
 **Scope of the two- and three-loop headlines.** These theorems are statements about the
@@ -349,8 +349,8 @@ $e^4A_1^{(4)}/(16\pi^4)$ and $e^6A_1^{(6)}/(64\pi^6)$, in the stated order of re
 electric form factor $F_1$ is not covered. At one loop the headline goes further, to the $g$-factor itself, through
 the model's own amplitude for an electron in an external field (the LSZ amplitude). At two loops $g$ is proved
 through order $e^4$ from the same amplitude, including heavy leptons (decisions D-57 and D-88). At three loops
-$g$ is proved through order $e^6$ from the same amplitude for the electron alone, without the muon and the tau
-(decision D-91).
+$g$ is proved through order $e^6$ from the same amplitude, for the electron alone (decision D-91) and with the muon and
+the tau or any number of other heavier leptons (decision D-93).
 
 ## What a result certifies
 

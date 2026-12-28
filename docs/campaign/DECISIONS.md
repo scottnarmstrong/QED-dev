@@ -3754,3 +3754,25 @@ only when its theorems are proved and the user approves the merge.
 5. **Audit.** One independent AI agent reader, the one of IV(c), who had no part in the proofs. The reader audited the commit `a9a1d998`, which has the same files; passed, without an objection. This is not a refereed review by people (records: [IV(b)](FOUR-IVB-DECIMALS-AUDIT.md), [IV(c)](FOUR-IVC-DECIMALS-AUDIT.md)).
 6. **Count.** Unchanged: 355 of 891 diagrams have proved decimals. No new number is claimed.
 7. **Not frozen.** No statement of IV(b) or IV(c) is frozen; that needs a separate approval.
+
+## D-93. Ruling of 2026-12-28: the electron g through three loops with the muon and the tau, from the LSZ amplitude, approved and frozen (author ruling)
+
+1. **Approval.** On 2026-12-28 the author was shown the exact Lean text of four statements and was asked whether to freeze them and land them on `main`: "Yes". The audit then found stronger forms
+   of two of them, (G-L₉) and (G-L₁₁). The author was shown both, with the change to each premise, and was asked whether to freeze them in place of the first forms: "approve".
+2. **Frozen definition** `QED.Graded.IsLandeFactorThrough` ([file](../../QED/Frozen/Graded/IsLandeFactorThrough.lean)), (G-L₈): `g` is the g-factor of the electron through L loops, from the LSZ
+   amplitude, with heavier leptons of masses `mH`. It is the statement of (G-L₄) with L and `g` as variables. At most one `g` satisfies it (`QED.LeptonFamilies.isLandeFactorThrough_unique`).
+3. **Frozen theorem** `QED.Graded.exists_landeFactor_muon_tau` ([file](../../QED/Frozen/Graded/ExistsLandeFactorMuonTau.lean)), (G-L₉), sealed at once, because the proof exists: for mass ratios in
+   the intervals of (HMμτ) there is one number A between 1.181233 and 1.181235, the same for every charge e ≠ 0 and all positive masses with these ratios, that is the sixth-order coefficient of the 1PI
+   vertex, and g through three loops is 2(1 + α/(2π) + (α/π)² (A₁⁽⁴⁾ + A₂⁽⁴⁾(m/m_μ) + A₂⁽⁴⁾(m/m_τ)) + (α/π)³ A). In the first form A was chosen after the charge.
+4. **Frozen theorem** `QED.Graded.exists_landeFactor_lepton` ([file](../../QED/Frozen/Graded/ExistsLandeFactorLepton.lean)), (G-L₁₀), sealed at once: for any number of heavier leptons, g
+   through three loops with the coefficient of (HM₆); no number is stated.
+5. **Frozen theorem** `QED.Graded.isLSZResponseMomentThrough_iff_vertex_lepton` ([file](../../QED/Frozen/Graded/IsLSZResponseMomentThroughIffVertexLepton.lean)), (G-L₁₁), sealed at once: with any
+   number of other leptons, heavier or lighter, and for every L, the LSZ amplitude and the renormalized 1PI vertex have the same magnetic moment through L loops. The first form assumed that the
+   electron is lighter than every other fermion; positive masses are enough.
+6. **Reason.** (G-L₇) has the electron and its regulators only. With a muon or a tau there are insertions of their loops in the external lines, in the photon line of the external field and in the
+   counterterms. (G-L₁₁) removes them, and (HM₆) and (HMμτ) with the lower orders then give g.
+7. **Scope.** The amplitude is a sum of perturbative orders at fixed regulators, followed by the limits of (Mu₆). Convergence of the series is not claimed. (G-L₁₁) assumes counterterms renormalized
+   through order e^(2L) and does not assert that they exist; for heavier leptons and L ≤ 3 this is part of (G-L₈) in (G-L₉) and (G-L₁₀). The proof does not use the charge condition or the
+   mass-shell conditions of the other leptons; the statement keeps the complete renormalization (G₁₂), which is one natural condition. (G-L₉) and (G-L₁₀) are about the electron as the lightest
+   lepton. The numerical interval for A is the one of (HMμτ). The wave-packet definition of the moment (D-9, (L₇)) is not treated.
+8. **Audit.** Independent statement audit: [LANDE4-AUDIT.md](LANDE4-AUDIT.md).
