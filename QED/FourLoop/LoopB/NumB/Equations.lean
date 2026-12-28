@@ -5,14 +5,15 @@ Authors: Scott Armstrong
 -/
 module
 
-public import QED.FourLoop.LoopB.NumB.System.SolAll
-import all QED.FourLoop.LoopB.NumB.System.SolAll
+public import QED.FourLoop.LoopB.NumB.Solution.All
+import all QED.FourLoop.LoopB.NumB.Solution.All
 
 /-!
 # All equations of the system
 
 The certificates give the equations in the numbering of their functions, for the functions of a
-list, and outside the zeros of the denominators, determinants and factors of the solution.
+list, and outside the zeros of the denominators, of the determinant and of the factors of the
+solution.
 
 * `rows_full`: the list has an equation for each of the functions of the row;
 * `badPts`: the points `x` that are left out, a finite set;
@@ -42,9 +43,9 @@ theorem rowForm_vanishes_congr {N a b : ℕ} {V W : ℝ → ℝ → ℕ → ℝ}
 theorem rows_full : ∀ i : Fin N, (System.rows.any fun q => Nat.beq q.1 i) = true := by
   decide +kernel
 
-/-- The points that are left out: the zeros of the denominators and determinants of the solution and
-of the factors of the 155 rows. -/
-noncomputable def badPts : Finset ℝ := System.sol.badSet System.rowTab 155
+/-- The points that are left out: the zeros of the denominators and of the determinant of the
+solution, and of the factors of the 155 equations. -/
+noncomputable def badPts : Finset ℝ := Solution.points
 
 theorem side_eq (j : Fin N) : one (System.label (j.castLE System.le_K)) = one (label j) :=
   congrArg one (System.label_castLE j)
