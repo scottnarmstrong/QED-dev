@@ -3789,3 +3789,13 @@ only when its theorems are proved and the user approves the merge.
 6. **Not frozen.** No statement of IV(d) is frozen; the approval above does not cover that, it needs a separate one.
 7. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the 518 diagrams of group V is claimed.
 8. **Number of this record.** It was reserved before the later numbers in this file were given, so the records are not in the order of their numbers.
+
+## D-94. Record of 2026-12-28: a shorter solution of the equations for the decimals of group IV(b) merged into `main`
+
+1. **Approval.** The user of the he6 session: "Let's land the faster IV(b) now!! And yes, let's land IV(c) and IV(d) faster versions as well, as well as we can do" (2026-12-28). The merge was made after the audit of the new files had passed.
+2. **Content.** The final theorems of IV(b) ([file](../../QED/FourLoop/LoopB/NumB/Decimals.lean), D-86) are the same as before, word for word, with the same meaning of every definition that they use. Only one part of the proof is replaced: the solution of the relations for the functions of the group, which gives the 155 stored differential equations.
+3. **Files.** 34 new files with 1.18 MB take the place of 248 files with 8.11 MB, all of them in the folder `NumB/System`; one existing file, [Equations.lean](../../QED/FourLoop/LoopB/NumB/Equations.lean), is changed. Three of the new files belong to the library: `SolvedKeys.lean`, `SolvedTables.lean` and `SolvedTablesText.lean` in `QED/FourLoop/LoopB`.
+4. **Time.** The replaced files take about 77 % less processor time: 2,532 s before and 593 s now, in one pass of each version on a shared machine. For the whole of IV(b) the saving is estimated, not measured, at about 14 to 17 %. The largest process grew from 10.2 GiB to 11.5 GiB.
+5. **Audit.** One AI agent reader, who is not the author of the new files, audited the commit `270112c1` and passed it, with the limits named in the record. The Lean commit of this merge has the same 35 new and changed files, and its compiled files are identical, byte for byte, so the result carries over. This is not a refereed review by people ([record](FOUR-IVB-DECIMALS-AUDIT.md)).
+6. **Count.** Unchanged: 373 of 891 diagrams have proved decimals. No new number is claimed.
+7. **Not frozen.** No statement of IV(b) is frozen; that needs a separate approval.
