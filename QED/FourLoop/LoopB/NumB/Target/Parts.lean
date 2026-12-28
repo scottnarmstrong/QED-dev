@@ -5,6 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
+public import QED.Algebra.RowCert.LabelPacks
 public import QED.Algebra.RowCert.LabelTermParts
 public import QED.FourLoop.SetFour.TraceLists
 public import QED.FourLoop.LoopB.NumB.Target.Tables
@@ -32,9 +33,9 @@ open QED.FourLoop.TraceModel (packTarget)
 
 noncomputable section
 
-/-- The parameters of the numbers: fields of `416` bits for `14` powers of `d - 4`, with
-coefficients below `2 ^ 380`. -/
-def box : QED.Algebra.RowCert.Box := ⟨416, 380, 1, 1, 14⟩
+/-- The parameters of the numbers: fields of `one.boxW` bits for `14` powers of `d - 4`, with
+coefficients below `2 ^ (one.boxH - 1)`. -/
+noncomputable def box : QED.Algebra.RowCert.Box := ⟨one.boxW, one.boxH, 1, 1, 14⟩
 
 /-- The labels of the piece `i`. -/
 def goalOf (i : ℕ) : List (ℕ × QED.FourLoop.TraceKernel.Tab) :=
