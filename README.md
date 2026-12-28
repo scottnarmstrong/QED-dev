@@ -9,7 +9,7 @@ explicit uncertainty budget.
 **One, two and three loops are finished**: Lean proves the coefficients of
 $\alpha/\pi$, $(\alpha/\pi)^2$ and $(\alpha/\pi)^3$ from the rules of QED. Three loops fix the
 first 7 digits of $a_e$, or 10 digits of $g/2$
-([compared with experiment](#how-precise-are-three-loops)). The next phase is
+([what each loop adds](#how-much-precision-does-each-loop-add)). The next phase is
 [four loops](#the-next-phase-four-loops); the long-range goal is a verified five-loop prediction.
 
 [The computation](docs/THE-COMPUTATION.md) explains, for non-specialists, what
@@ -58,17 +58,27 @@ people. [The computation](docs/THE-COMPUTATION.md) explains these results in mor
 [Campaign status](docs/campaign/STATUS.md) · [Immediate next steps](#next-steps) ·
 [Progress data](docs/campaign/progress.json) · [Working rules](AGENTS.md)
 
-## How precise are three loops?
+## How much precision does each loop add?
 
-**Three loops give about 7 correct digits of $a_e$, which is about 10 correct digits of $g/2$.**
+**Each loop adds roughly two correct digits. Three loops give about 7 correct digits of $a_e$, which is about 10
+correct digits of $g/2$.** The digits in bold agree with the measurement.
 
-| | $a_e$ | $g/2$ |
-| --- | --- | --- |
-| Theory through three loops | **0.001159652**234 | **1.001159652**234 |
-| Measured (2023) | **0.001159652**18059(13) | **1.001159652**18059(13) |
+| Theory through | $a_e$ | $g/2$ | Distance from the measurement | Correct digits of $a_e$ |
+| --- | --- | --- | ---: | ---: |
+| 1 loop | **0.0011**6140973210 | **1.0011**6140973210 | 1.8 × 10⁻⁶ | 2.8 |
+| 2 loops | **0.0011596**3742985 | **1.0011596**3742985 | 1.5 × 10⁻⁸ | 4.9 |
+| 3 loops | **0.001159652**23396 | **1.001159652**23396 | 5.3 × 10⁻¹¹ | 7.3 |
+| 4 loops (Laporta's value) | **0.0011596521**7829 | **1.0011596521**7829 | 2.3 × 10⁻¹² | 8.7 |
+| **Measured (2023)** | **0.00115965218059**(13) | **1.00115965218059**(13) | | |
 
-The difference is $5.3\times10^{-11}$. Nearly all of it is the four-loop term that is still missing
-($-5.6\times10^{-11}$). The table shows how this compares with the experiments. The last column divides the
+The coefficients for one, two and three loops are proved in Lean. The four-loop row uses the value that
+Laporta published in 2017, for now: it is
+[not yet proved here](#the-next-phase-four-loops). After three loops nearly all of the distance is the four-loop term
+($-5.6\times10^{-11}$). After four loops most of it is the hadronic term ($1.7\times10^{-12}$, from quarks) and the
+five-loop term (about $0.4\times10^{-12}$). At that level the value of $\alpha$ matters too: the values of
+$a_e$ from the two best measurements of $\alpha$ differ by $1.4\times10^{-12}$.
+
+The next table compares three loops with the experiments. The last column divides the
 error of the three-loop theory by the uncertainty of the experiment: below 1, three loops are more precise than
 the measurement.
 

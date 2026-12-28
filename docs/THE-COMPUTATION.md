@@ -202,6 +202,18 @@ and tau terms of those orders; the error is the size of everything omitted, rela
 | 4 loops | 1.8 × 10⁻⁹ | ≈ 9 | ≈ 12 |
 | 5 loops, with hadronic and electroweak terms | ≈ 1 × 10⁻¹¹ (theory, excluding $\alpha$) | ≈ 10 (experiment) | ≈ 13 (experiment) |
 
+With the CODATA 2022 value of $\alpha$ the predictions themselves are as follows. The first three rows include the muon
+and tau terms; the four-loop row adds only Laporta's $A_1^{(8)}$ [8], which this project has not proved yet (the muon and
+tau terms of that order would add $2.7\times10^{-14}$). The digits in bold agree with the measurement.
+
+| Prediction through | $a_e$ | Minus the measured value |
+| --- | --- | ---: |
+| 1 loop | **0.0011**6140973210 | 1.76 × 10⁻⁶ |
+| 2 loops | **0.0011596**3742985 | −1.48 × 10⁻⁸ |
+| 3 loops | **0.001159652**23396 | 5.34 × 10⁻¹¹ |
+| 4 loops | **0.0011596521**7829 | −2.3 × 10⁻¹² |
+| measured (2023) | 0.00115965218059(13) | |
+
 The number of correct digits is about $-\log_{10}$ of the relative error. Because $a_e$ is about
 $10^{-3}$ of $g/2=1.001159\ldots$, each digit count for $g/2$ is about three more than for $a_e$. At
 three loops the error is dominated by the four-loop term; at four loops, by the hadronic and five-loop
