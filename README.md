@@ -34,11 +34,12 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   vacuum-polarization insertion in the two-loop vertex (12 diagrams), the light-by-light diagrams
   (6 diagrams) and the diagrams without fermion loops (50 diagrams).
 - **Four loops: started.** This is a sum of 891 Feynman diagrams, computed by Laporta in 2017 after
-  twenty years of work. We are trying to prove the four-loop coefficient in Lean. The first 247 diagrams
+  twenty years of work. We are trying to prove the four-loop coefficient in Lean. The first 307 diagrams
   are proved: 55 of them contribute $-0.4777322672669\ldots$ to the
   coefficient of $(\alpha/\pi)^4$, the 6 of group II(b) contribute $-0.0276752276967\ldots$ (44 decimals), the 3 of group I(c) contribute
   $0.0111309139875\ldots$ (51 decimals), the 15 of group I(d) contribute $0.0495132025595\ldots$ (59 decimals), the 18 of group IV(a) contribute
-  $0.5988420720314\ldots$ (20 decimals) and the 150 of group III contribute $1.4176872207118\ldots$ (50 decimals).
+  $0.5988420720314\ldots$ (20 decimals), the 150 of group III contribute $1.4176872207118\ldots$ (50 decimals)
+  and the 60 of group IV(b) contribute $0.8222844858110\ldots$ (50 decimals).
   The coefficient itself is open
   ([what this involves](#the-next-phase-four-loops) ·
   [progress by group](#four-loop-progress-the-891-diagrams-by-group)).
@@ -144,18 +145,17 @@ The diagrams fall into 13 groups, according to where closed electron loops appea
 own difficulty and its own meter. The open groups come first, the finished ones below them.
 
 <!-- HQ:fourloops:start -->
-**Updated:** 2026-12-27. **All groups:** `████████░░░░░░░░░░░░░░░░░░░░░░` 247 of 891 diagrams (28%) have a proved number in the working study; 247 of them are checked and merged here.
+**Updated:** 2026-12-28. **All groups:** `██████████░░░░░░░░░░░░░░░░░░░░` 307 of 891 diagrams (34%) have a proved number in the working study; 307 of them are checked and merged here.
 
-#### Still open: 644 diagrams in 4 groups
+#### Still open: 584 diagrams in 3 groups
 
 | Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |
 | --- | --- | ---: | --- | ---: | --- | --- |
-| **IV(b)** | Light-by-light; an extra photon inside the closed loop | 0.8223 | Hard | 0/60 | `░░░░░░░░░░` | Exact formula proved and merged, also as a limit of regularized integrals; the meter waits for proved decimals |
 | **IV(c)** | Light-by-light; an extra photon on the electron's own line | −1.1388 | Hard | 0/48 | `░░░░░░░░░░` | Exact formula proved and merged, also as a limit of regularized integrals; the meter waits for proved decimals |
 | **IV(d)** | Light-by-light, with the external field on the electron's own line instead of on the closed loop | −0.9906 | Hard | 0/18 | `░░░░░░░░░░` | Exact formula proved and merged; the meter waits for proved decimals |
 | **V** | No electron loops at all: four photons on one electron line | −2.1769 | Hardest | 0/518 | `░░░░░░░░░░` | Limits of 63 diagrams proved in the study; numbers still missing |
 
-#### Finished: 247 diagrams in 9 groups
+#### Finished: 307 diagrams in 10 groups
 
 | Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |
 | --- | --- | ---: | --- | ---: | --- | --- |
@@ -168,12 +168,13 @@ own difficulty and its own meter. The open groups come first, the finished ones 
 | **II(c)** | Two-loop vertex; two electron loops on the same photon | −0.0735 | Medium | 12/12 | `██████████` | Number proved and merged |
 | **III** | Three-loop vertex without electron loops; one electron loop on one photon | 1.4177 | Hard | 150/150 | `██████████` | Number proved to 50 decimals and merged |
 | **IV(a)** | Light-by-light; an electron loop on one of the photons | 0.5988 | Hard | 18/18 | `██████████` | Number proved to 20 decimals and merged |
+| **IV(b)** | Light-by-light; an extra photon inside the closed loop | 0.8223 | Hard | 60/60 | `██████████` | Number proved to 50 decimals and merged |
 
 `█` checked and merged here · `▒` proved in the working study, not yet checked here · `░` open
 <!-- HQ:fourloops:end -->
 
 A diagram counts as done when Lean proves an interval for the number that its group contributes, including the
-counterterms and the removal of all regulators. An exact formula without a proved number does not count. The meters count diagrams, not effort: the 247 diagrams that come
+counterterms and the removal of all regulators. An exact formula without a proved number does not count. The meters count diagrams, not effort: the 307 diagrams that come
 first are much easier than most of the rest. The contributions are published values
 ([Laporta, 2017](https://arxiv.org/abs/1704.06996), Table 2, rounded), given for orientation;
 no proof uses them. The difficulty column is our own judgment.
@@ -207,17 +208,22 @@ Group III, 150 diagrams, contributes $1.4176872207118167212896498494741339359777
 massive photon in terms of 91 basic integrals, proves the differential equations for them in Lean and follows the solution
 through all photon masses with exact integer arithmetic.
 
+Group IV(b), 60 diagrams, contributes $0.8222844858110343467198940487995984226061548580473461053$ with an error of at most $10^{-50}$
+([theorem](QED/FourLoop/LoopB/NumB/Decimals.lean), [audit](docs/campaign/FOUR-IVB-DECIMALS-AUDIT.md)). It is light-by-light scattering with one more photon inside the
+closed loop. Its proof writes the contribution as a limit of dimensionally regularized integrals, computes the traces in Lean, reduces them to
+basic integrals with stored certificates, and follows a system of differential equations in the mass of the closed loop from the electron mass to infinity.
+
 The groups IV(b), IV(c) and IV(d), 126 diagrams, have exact formulas: the contribution of each group is an explicit, absolutely convergent
 integral, proved from the Feynman rules ([IV(b)](QED/FourLoop/SetFour/LoopGroupB.lean), [IV(c)](QED/FourLoop/SetFour/OpenGroup.lean),
 [IV(d)](QED/FourLoop/SetFour/InnerGroup.lean); audits [IV(b), IV(c)](docs/campaign/FOUR-IVBC-AUDIT.md), [IV(d)](docs/campaign/FOUR-IVD-AUDIT.md)).
-No decimals are proved for them yet, so they do not count in the meters. With them, every group except V has an exact formula.
+Decimals are proved for IV(b); IV(c) and IV(d), 66 diagrams, have none yet and do not count in the meters. With them, every group except V has an exact formula.
 
-For IV(b) and IV(c), 108 diagrams, Lean also proves the step from which the decimals are being computed: a number is the contribution of the group exactly when
+For IV(b) and IV(c), 108 diagrams, Lean also proves the step from which the decimals are computed: a number is the contribution of the group exactly when
 an explicit finite sum of dimensionally regularized integrals tends to it as the dimension goes to four, through irrational values above four ([IV(b)](QED/FourLoop/LoopB/LinkGroup.lean),
 [IV(c)](QED/FourLoop/LoopC/LinkGroup.lean)). This gives no decimals by itself.
 
 The statements for the groups I(c), I(d), II(b), III and IV are not frozen yet.
-Together, 247 of the 891 diagrams are done.
+Together, 307 of the 891 diagrams are done.
 
 **What makes a group easy or hard**
 
@@ -260,10 +266,10 @@ become precise; changes to their scope must be recorded.
 | Complete two-loop calculation | 4/4 | `██████████` 100% | Complete |
 | Complete three-loop calculation | 8/8 | `██████████` 100% | Complete |
 | Muon and tau terms at three loops | 4/4 | `██████████` 100% | Complete |
-| [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 247/891 | `███░░░░░░░` 28% | In progress |
+| [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 307/891 | `███░░░░░░░` 34% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 12214. **Total lines of Lean code:** 3,508,685.
+**Tracked Lean source files:** 13124. **Total lines of Lean code:** 3,806,739.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and
@@ -396,6 +402,7 @@ documented with its evidence in
 | [FOUR-III-DECIMALS-AUDIT.md](docs/campaign/FOUR-III-DECIMALS-AUDIT.md) | Audit and checks of the decimals of the four-loop group III (150 diagrams) |
 | [FOUR-IVD-AUDIT.md](docs/campaign/FOUR-IVD-AUDIT.md) | Audit and checks of the exact formula of the four-loop group IV(d) (18 diagrams) |
 | [FOUR-IVBC-AUDIT.md](docs/campaign/FOUR-IVBC-AUDIT.md) | Audit and checks of the exact formulas of the four-loop groups IV(b) and IV(c) (108 diagrams) |
+| [FOUR-IVB-DECIMALS-AUDIT.md](docs/campaign/FOUR-IVB-DECIMALS-AUDIT.md) | Audit and checks of the decimals of the four-loop group IV(b) (60 diagrams) |
 | [docs/campaign/DECISIONS.md](docs/campaign/DECISIONS.md) | Decisions, author rulings, and pending questions |
 | [docs/ERRATA-AND-DEVIATIONS.md](docs/ERRATA-AND-DEVIATIONS.md) | Errors found in the sources and how the formal route departs from them |
 | [docs/campaign/FINDINGS.md](docs/campaign/FINDINGS.md) | Source errata, gaps, and deviations with evidence |
@@ -410,7 +417,7 @@ documented with its evidence in
 | [QED/GradedProof/](QED/GradedProof) | The model with counterterms graded by order, used from the two-loop LSZ amplitude on |
 | [QED/Chain/](QED/Chain), [QED/ThreeLoopD/](QED/ThreeLoopD), [QED/ThreeLoopE/](QED/ThreeLoopE) | Three loops: values of the vacuum-polarization sets, and the reductions and master integrals of the light-by-light set (d) and of the set without fermion loops (e) |
 | [QED/ChainProof/](QED/ChainProof), [QED/TotalProof/](QED/TotalProof) | Three loops: the links from the model to these values, set by set, and the assembly of the total |
-| [QED/FourLoop/](QED/FourLoop) | Four loops: the list of all diagrams, the regulated limits and the numbers of the groups I, II, III and IV(a), the exact formulas of IV(b), IV(c) and IV(d); the generated tables of the first 55 diagrams come from [scripts/numerics/four_loop/](scripts/numerics/four_loop), and generators for the data of I(c), I(d), II(b), III and IV(a) are in [scripts/numerics/four_loop_decimals/](scripts/numerics/four_loop_decimals) |
+| [QED/FourLoop/](QED/FourLoop) | Four loops: the list of all diagrams, the regulated limits and the numbers of the groups I, II, III, IV(a) and IV(b), the exact formulas of IV(b), IV(c) and IV(d); the generated tables of the first 55 diagrams come from [scripts/numerics/four_loop/](scripts/numerics/four_loop), and generators for the data of I(c), I(d), II(b), III and IV(a) are in [scripts/numerics/four_loop_decimals/](scripts/numerics/four_loop_decimals) |
 | [QED/DimReg/](QED/DimReg), [QED/Polylog/](QED/Polylog) | Tools: parametric integrals in $d$ dimensions, and polylogarithms with certified enclosures |
 | [QED/Numerics/](QED/Numerics), [certificates/](certificates) | Certified numerics: integer interval arithmetic, the box-partition quadrature checker with its soundness theorem, the Pauli form-factor certificates, and their provenance and replay |
 | [QEDChallenge.lean](QEDChallenge.lean), [QEDSolution.lean](QEDSolution.lean), [comparator.json](comparator.json) | Comparator challenge: a Mathlib-only statement of the headline theorem and its proof from the library |

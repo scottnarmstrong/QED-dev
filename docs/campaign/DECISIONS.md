@@ -3670,3 +3670,14 @@ only when its theorems are proved and the user approves the merge.
    standard axioms. One independent reader checked both statements, the definitions behind them and the hypotheses, and found no error; the proofs were not read in full. The
    reader was an AI agent; this is not a refereed review by people.
 6. **Not frozen.** No statement of IV(b) or IV(c) is frozen; that needs a separate approval.
+
+## D-86. Record of 2026-12-28: the decimals of group IV(b) merged into `main`
+
+1. **Approval.** The user of the he6 session: "keep going, and push IV(b) to main when the audit passes" and "push when you have digits". The merge was made after the audit had passed.
+2. **Content.** `coefficient_IVb_near` ([file](../../QED/FourLoop/LoopB/NumB/Decimals.lean)): every coefficient of the group IV(b) (60 diagrams with their counterterms, in the sense of `coefficient_IVb_iff`, D-84) is
+   within 10⁻⁵⁰ of 0.8222844858110343467198940487995984226061548580473461053. The theorem has no hypotheses about the numerical data.
+3. **Count.** 307 of 891 diagrams have proved decimals: the groups I, II, III, IV(a) and IV(b). IV(c) and IV(d) (66 diagrams) have exact formulas and no decimals.
+4. **Files.** 910 new files with 64.5 MB. No existing Lean file is changed.
+5. **Audit.** One independent reader ([FOUR-IVB-DECIMALS-AUDIT.md](FOUR-IVB-DECIMALS-AUDIT.md)). The reader was an AI agent; this is not a refereed review by people.
+6. **Not frozen.** No statement of IV(b) is frozen; that needs a separate approval.
+7. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 584 diagrams is claimed.
