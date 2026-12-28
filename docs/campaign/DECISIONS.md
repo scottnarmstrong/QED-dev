@@ -3710,3 +3710,14 @@ only when its theorems are proved and the user approves the merge.
 6. **Scope.** The amplitude is a sum of perturbative orders at fixed regulators, followed by the limits of (X₂). Convergence of the series is not claimed. The wave-packet definition of the
    moment (D-9, (L₇)) is not treated at two loops. Three loops are not covered.
 7. **Audit.** Independent statement audit: [LANDE2-AUDIT.md](LANDE2-AUDIT.md), no premise beyond the source and the rulings.
+
+## D-89. Record of 2026-12-28: the decimals of group IV(c) merged into `main`
+
+1. **Approval.** The user of the he6 session: "try to get these IV group diagrams done and uploaded" and "keep going, overnight mode now, defer approvals and push when you have digits" (2026-12-27); "yes, add the two rules, and push IV(c) when the audit passes" and "keep going, and push IV(c) as soon as it's ready" (2026-12-28). The merge was made after the audit had passed.
+2. **Content.** `coefficient_IVc_near` ([file](../../QED/FourLoop/LoopC/NumC/Decimals.lean)): every coefficient of the group IV(c) (48 diagrams with their counterterms, in the sense of `coefficient_IVc_iff`, D-84) is
+   within 10⁻⁵⁰ of -1.1388228764599745055631544311811117074240321807173871074. The theorem has no hypotheses about the numerical data.
+3. **Count.** 355 of 891 diagrams have proved decimals: the groups I, II, III, IV(a), IV(b) and IV(c). IV(d) (18 diagrams) has an exact formula and no decimals.
+4. **Files.** 1034 new files with 90.24 MB. No existing Lean file is changed.
+5. **Audit.** One independent reader ([FOUR-IVC-DECIMALS-AUDIT.md](FOUR-IVC-DECIMALS-AUDIT.md)). The reader was an AI agent; this is not a refereed review by people.
+6. **Not frozen.** No statement of IV(c) is frozen; that needs a separate approval.
+7. **Scope.** The full four-loop coefficient is open: neither its existence nor a value for the other 536 diagrams is claimed.
