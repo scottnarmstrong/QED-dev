@@ -40,7 +40,11 @@ lake build QED.FourLoop.GroupV.OtherFive.GroupV478 \
   QED.FourLoop.GroupV.SetThree.HostRelations{05,09,11,13,14,15,16}
 ```
 
-Use `lake build` to include every packed trace and factor module. On
-the shared machine run one command at a time through `lb` with
-`LB_MEM=14G` and `LB_THREADS=4`. These are build budgets. Peak memory on
-this base has not been measured. The build and axiom check on this base are pending.
+A plain `lake build` also builds every packed trace and factor module; several of these files need up to 9 GB of
+memory each. With 16 GB of memory, set `LEAN_NUM_THREADS=1`, so that only one file is compiled at a time. The
+modules were compiled in the working branches where they were written, on earlier versions of set 3. **They have not
+yet been built and checked for axioms together on this base.**
+
+The programs that compute the stored numbers are in
+[research/group-v-478/programs](../../research/group-v-478/programs/README.md). They are not part of any proof: Lean
+tests their output and assumes nothing about them. Their raw data files are not in the repository.
