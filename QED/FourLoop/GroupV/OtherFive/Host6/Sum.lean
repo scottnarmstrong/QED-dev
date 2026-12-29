@@ -1,0 +1,125 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.GroupV.TraceLabels.HostSources
+public import QED.FourLoop.GroupV.SetFive.Runs.Terms02
+public import QED.FourLoop.GroupV.SetFour.Runs.Terms02
+public import QED.FourLoop.GroupV.SetOne.Runs.Terms03
+public import QED.FourLoop.GroupV.SetTwo.Runs.Terms03
+public import QED.FourLoop.GroupV.OtherFive.Host6.Program
+public import QED.FourLoop.GroupV.OtherFiveSetsValue
+public import QED.FourLoop.GroupV.TraceLabels.Places
+public import QED.FourLoop.GroupV.OtherFive.Target
+
+/-!
+# The sum over the host 6
+
+`blocks_perm`: the words are the terms on the host; `source..`: what each source stands for;
+`sum_termLabels`: **the terms on the host 6 add up to the stored target**. Written by a program.
+-/
+
+@[expose] public section
+
+open QED.DimReg QED.DimReg.GaussCert
+open QED.FourLoop.LineTrace.PackedSound QED.FourLoop.LineTrace.PackedSound.Groups
+open QED.FourLoop.GroupV QED.FourLoop.GroupV.TraceLabels
+open QED.FourLoop.GroupV.Word hiding Point
+
+namespace QED.FourLoop.GroupV.OtherFive.Host6
+noncomputable section
+
+/-- The words, then the products, those with the same long factor together. -/
+noncomputable def blocks : List Block := [
+  .word (bare 2 [0, 1, 2, 0, 3, 2, 1, 3] 1),
+  .word (bare 2 [0, 1, 2, 0, 3, 2, 1, 3] 2),
+  .word (bare 1 [0, 1, 2, 0, 3, 2, 1, 3] 4),
+  .word (bare 2 [0, 1, 2, 0, 3, 2, 1, 3] 3)]
+
+/-- **These are the terms of the sets 1, 2, 4, 5 and 6 on the host 6.** -/
+theorem blocks_perm : ((otherFiveTerms.filter fun κ => κ.1 = 6).map Prod.snd).Perm (blocks.flatMap
+    Block.terms) := by
+  decide +kernel
+
+/-- The host has words only, no product. -/
+noncomputable def small : List SmallFactor := []
+theorem small_holds (d : ℝ) : ∀ s ∈ small, s.Holds (hostPhotons 6) (hostDots 6) d := holds_nil
+
+/-- The shift and the factor of the word with the run `run0489`. -/
+def note0489 : List (ℕ × List ℤ) := [(2742000650871781990664, [2])]
+/-- What this source stands for. -/
+theorem source0489 (d : ℝ) : factorOf d note0489 * labelValue d SetOne.Runs.run0489.r_10 = ((16 *
+    (4 : ℕ) : ℚ) : ℝ) •
+    ((nine⁻¹ : HostLabelsˣ) * termLabels (hostPhotons 6) (hostDots 6) d (bare 2 [0, 1, 2, 0, 3, 2,
+        1, 3] 1)) :=
+  word_source (SetOne.Runs.term0489 d) (by decide +kernel) (c := 2) (by norm_num)
+
+/-- The shift and the factor of the word with the run `run0524`. -/
+def note0524 : List (ℕ × List ℤ) := [(2742000650871781990664, [2])]
+/-- What this source stands for. -/
+theorem source0524 (d : ℝ) : factorOf d note0524 * labelValue d SetTwo.Runs.run0524.r_19 = ((16 *
+    (4 : ℕ) : ℚ) : ℝ) •
+    ((nine⁻¹ : HostLabelsˣ) * termLabels (hostPhotons 6) (hostDots 6) d (bare 2 [0, 1, 2, 0, 3, 2,
+        1, 3] 2)) :=
+  word_source (SetTwo.Runs.term0524 d) (by decide +kernel) (c := 2) (by norm_num)
+
+/-- The shift and the factor of the word with the run `run0464`. -/
+def note0464 : List (ℕ × List ℤ) := [(2742000650871781990664, [1])]
+/-- What this source stands for. -/
+theorem source0464 (d : ℝ) : factorOf d note0464 * labelValue d SetFour.Runs.run0464.r_19 = ((16 *
+    (4 : ℕ) : ℚ) : ℝ) •
+    ((nine⁻¹ : HostLabelsˣ) * termLabels (hostPhotons 6) (hostDots 6) d (bare 1 [0, 1, 2, 0, 3, 2,
+        1, 3] 4)) :=
+  word_source (SetFour.Runs.term0464 d) (by decide +kernel) (c := 1) (by norm_num)
+
+/-- The shift and the factor of the word with the run `run0530`. -/
+def note0530 : List (ℕ × List ℤ) := [(2742000650871781990664, [2])]
+/-- What this source stands for. -/
+theorem source0530 (d : ℝ) : factorOf d note0530 * labelValue d SetFive.Runs.run0530.r_19 = ((16 *
+    (4 : ℕ) : ℚ) : ℝ) •
+    ((nine⁻¹ : HostLabelsˣ) * termLabels (hostPhotons 6) (hostDots 6) d (bare 2 [0, 1, 2, 0, 3, 2,
+        1, 3] 3)) :=
+  word_source (SetFive.Runs.term0530 d) (by decide +kernel) (c := 2) (by norm_num)
+
+/-- The registers with their shifts and factors, in the order of the blocks. -/
+noncomputable def sources : Sources :=
+  (0, note0489) ::
+  (1, note0524) ::
+  (2, note0464) ::
+  (3, note0530) :: []
+/-- The claims of the registers hold. -/
+theorem registers_ok : ((List.range 4).all fun j => okReg 65536 (sum.table.reg j)) = true := by
+  decide +kernel
+/-- The stored target has the right form. -/
+theorem rows_ok : QED.FourLoop.LineTrace.PackedTest.okRows 17 93950 places targetChunks6 = true :=
+    by decide +kernel
+/-- The program adds the sources and subtracts the target. -/
+theorem sum_ok : okHost (4 :: List.range 4) sum.parts 5
+    (sources ++ [(4, [(0, [-((4 : ℕ) : ℤ)])])]) = true := by decide +kernel
+/-- The blocks pass their tests. -/
+theorem blocks_ok : blocks.all (Block.ok small) = true :=
+  ok_word <|
+  ok_word <|
+  ok_word <|
+  ok_word <| ok_nil
+/-- What the sources stand for: a word, or a line of a long factor with the small products. -/
+theorem sources_says (d : ℝ) : List.Forall₂ (Says d sum.table (16 * (4 : ℕ) : ℚ)) sources
+    (blocks.flatMap (Block.values (hostPhotons 6) (hostDots 6) d small)) :=
+  says_word (source0489 d) <|
+  says_word (source0524 d) <|
+  says_word (source0464 d) <|
+  says_word (source0530 d) <| says_nil
+/-- **The terms on the host 6 add up to the stored target.** -/
+theorem sum_termLabels (d : ℝ) :
+    ((otherFiveTerms.filter fun κ => κ.1 = 6).map fun κ => termLabels (hostPhotons κ.1)
+        (hostDots κ.1) d κ.2).sum =
+      targetOnHost hostLabels otherFiveTarget.coefficientsOf (fun _ => [1]) 6 d :=
+  host_sum_blocks (B := otherFiveTarget) registers_ok (by norm_num) (t := 4) rfl rows_ok (e := 5)
+      rfl
+    sum.tested (m := 4) (by norm_num) sum_ok blocks_ok blocks_perm (sources_says d)
+end
+
+end QED.FourLoop.GroupV.OtherFive.Host6
