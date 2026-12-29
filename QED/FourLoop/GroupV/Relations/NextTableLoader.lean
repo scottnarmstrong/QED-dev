@@ -39,7 +39,8 @@ The text: one item in each line, the first word says what it is.
   each row; `d` the denominators of the rows; `x` for each order
   the numerators of all rows, with the numbers of bits in `w` (0: no term of this order);
 * `M m a,b,… f n k g u w d x`: `n` rows for the change number `m` with the numerators `a,b,…`; the
-  digits of `u` are the powers plus 6.
+  digits of `u` are the powers plus 6. The expansion of the numerators may have more than 1,000
+  terms; the loader then takes the form of `LongMoveSegments`.
 Large numbers are written with the 64 characters from `0` to `o`, lowest digit first.
 -/
 public meta section
@@ -206,6 +207,8 @@ structure Tp where
   nums : Array Nat := #[]
   f : Nat := 0
   f0 : Nat := 0
+  /-- moves with more than 1000 terms: the number of blocks of segments after the first one -/
+  blocks : Option Nat := none
   deriving Inhabited
 /-- the numbers of a relation for all sectors, from the constant `RR` -/
 def readRel (r : Nat) : CoreM (Nat × Nat × Array (Nat × Nat × Nat × Array Nat)) := do
@@ -241,7 +244,8 @@ def merge (a b : Array (Nat × Int)) : Array (Nat × Int) := Id.run do
     else if i ≥ a.size || b[j]!.1 < a[i]!.1 then o := o.push b[j]!; j := j + 1
     else o := o.push (a[i]!.1, a[i]!.2 + b[j]!.2); i := i + 1; j := j + 1
   return o
-/-- the template of a move with the numerators `is`, as `movS` -/
+/-- the template of a move with the numerators `is`, as `movS`, or as `longSegments` if there are more
+than 1000 terms -/
 def tpMov (m : Mp) (ix : Nat) (is : Array Nat) : Tp := Id.run do
   let mut E : Array (Nat × Int) := #[(0, 1)]
   for a in is.reverse do
@@ -249,12 +253,15 @@ def tpMov (m : Mp) (ix : Nat) (is : Array Nat) : Tp := Id.run do
     for (k, z) in m.fs[a]! do r := merge r (E.map fun u => (u.1 + k, u.2 * z))
     E := r
   let b0 := two <<< 16; let mut sg := #[]; let mut K := b0 + 1; let mut O := 0; let mut w := 1; let mut t := 1; let mut g := 0; let mut st := 1
+  let long := E.size > 1000; let mut i := 0
   for (k, z) in E do
-    if t == 20 then sg := sg.push #[O, K, w]; g := g + 1; K := 0; O := 0; w := 0; t := 0
+    -- in the long form the numbers of the segments begin again after each 1240 terms
+    let new := long && i > 0 && i % 1240 == 0; i := i + 1
+    if t == 20 || new then sg := sg.push #[O, K, w]; g := if new then 1 else g + 1; K := 0; O := 0; w := 0; t := 0
     let ln := b0 + (32 * g + t) <<< 133 + (if z ≥ 0 then z.natAbs + 1 <<< 190 else z.natAbs) - k <<< 16
     K := K + ln <<< (192 * t); O := O + 1 <<< (192 * t); t := t + 1; st := max st t
   sg := sg.push #[O, K, w]
-  return { kind := 1, st := max 2 st, segs := sg, gb := m.gb, grp := m.grp, ix := ix, nums := is, f := m.f1, f0 := m.f0 }
+  return { kind := 1, st := max 2 st, segs := sg, gb := m.gb, grp := m.grp, ix := ix, nums := is, f := m.f1, f0 := m.f0, blocks := if long then some ((E.size - 1) / 1240) else none }
 /-- the template of closing rows -/
 def tpClose : Tp := { kind := 2, st := 2, segs := #[#[1, 1, 0, 0, 0]] }
 
@@ -352,6 +359,8 @@ def segsOf (t : Tp) (c : Nat) (k : Rec) : Array Sc := Id.run do
   return a
 
 /-! ### Places: which row contributes to which label -/
+/-- One number for the segment `g` of the record `c`. A record has less than 1024 segments. -/
+def segCode (c g : Nat) : Nat := 1024 * c + g
 structure Lab where
   hi : UInt64
   lo : UInt64
@@ -381,7 +390,7 @@ def Places.add (P : Places) (S : Array Sc) : Places := Id.run do
           let i ← match ix[L]? with
             | some i => pure i
             | none => do let i := keys.size; ix := ix.insert L i; keys := keys.push L; pure i
-          lid := lid.push i; code := code.push ((((64 * s.c + s.g) <<< 11) ||| (r <<< 6)) ||| t); co := co.push (c ||| ((q >>> 190) % 2) <<< 16)
+          lid := lid.push i; code := code.push (((segCode s.c s.g <<< 11) ||| (r <<< 6)) ||| t); co := co.push (c ||| ((q >>> 190) % 2) <<< 16)
         q := q >>> 192; t := t + 1
   return ⟨ix, keys, lid, code, co⟩
 
@@ -390,8 +399,8 @@ def Places.add (P : Places) (S : Array Sc) : Places := Id.run do
 def sums (T : Array Tp) (C : Array Rec) (P : Places) : Array Int := Id.run do
   let mut sum : Array Int := Array.replicate P.keys.size 0
   for i in [0:P.lid.size] do
-    let p := P.code[i]!; let k := C[p >>> 17]!; let c := P.co[i]!; let v : Int := (k.v[(p >>> 6) % 32]! : Nat); let t := T[k.tp]!
-    let v := if t.cE != 0 && (p >>> 11) % 64 == t.segs.size then -(v <<< W) else v
+    let p := P.code[i]!; let k := C[p >>> 21]!; let c := P.co[i]!; let v : Int := (k.v[(p >>> 6) % 32]! : Nat); let t := T[k.tp]!
+    let v := if t.cE != 0 && (p >>> 11) % 1024 == t.segs.size then -(v <<< W) else v
     let y := if c ≥ 65536 then ((65536 : Int) - c) * v else (c : Int) * v
     sum := sum.modify P.lid[i]! (· + y)
   return sum
@@ -447,16 +456,21 @@ def segments (t : Tp) : Expr :=
     else mkAppN (lS "Sg" "I") #[nl g[0]!, all g[1]!, nl g[2]!, nl g[3]!, all g[4]!]
   listE (lb "Sg") (if t.cE == 0 then l else l.push (mkApp (lS "Sg" "E") (all ((two <<< 16 + (16 * 63 * 4 + 2) <<< 133 + t.cE) <<< 192)))).toList
 /-- Adds for each template of relations or moves the list `SG` of its segments, and the theorem `SQ`
-that they are those of the definition. -/
+that they are those of the definition. For a move with more than 1000 terms the theorem `SQ` begins
+with the test of the template; in one theorem the kernel computes the expansion only once. -/
 def addSegments (T : Array Tp) : CoreM Unit := do
   let ty := mkApp (mkConst `List [0]) (lb "Sg")
   for i in [0:T.size] do
     let t := T[i]!; let o := mkApp (lS "StC" "o") (stC t); let sg := cn (tI "SG" i)
     if t.kind < 2 then
       df (tI "SG" i) ty (segments t)
-      let l := if t.kind == 0 then mkApp3 (lb "relS") o (ho s!"RR{t.ix / 20}_{t.ix % 20}") (nl t.s)
-        else mkApp4 (lb "movS") o (mkApp (lS "Mv" "fs") (cn (tI "M" t.ix))) (listE natE (t.nums.toList.map nl)) (nl 1)
-      thm (tI "SQ" i) (eqs ty l sg) (mkApp2 (mkConst `Eq.refl [1]) ty sg)
+      let M := cn (tI "M" t.ix); let fs := mkApp (lS "Mv" "fs") M; let is := listE natE (t.nums.toList.map nl)
+      let rf := mkApp2 (mkConst `Eq.refl [1]) ty sg
+      match t.blocks with
+        | none => thm (tI "SQ" i) (eqs ty (if t.kind == 0 then mkApp3 (lb "relS") o (ho s!"RR{t.ix / 20}_{t.ix % 20}") (nl t.s) else mkApp4 (lb "movS") o fs is (nl 1)) sg) rf
+        | some b =>
+          let x := isTrue (mkApp3 (lb "longTemplateTest") M (nl b) is); let y := eqs ty (mkApp3 (lb "longSegments") o (nl b) (mkApp2 (lb "expT") fs is)) sg
+          thm (tI "SQ" i) (mkApp2 (cn `And) x y) (mkApp4 (cn `And.intro) x y rfl1 rf)
 /-- the records, the tree, and the theorems `T.c`; the result has the nodes of the tree by their depth
 and their place -/
 def addTable (T : Array Tp) (C : Array Rec) : CoreM (Array (Array Expr)) := do
@@ -561,7 +575,7 @@ def addKinds (T : Array Tp) : CoreM Unit := do
 /-- Adds the definition `H` for the segment `s` of a record with the template number `tp`. -/
 def addSeg (T : Array Tp) (tp : Nat) (s : Sc) : CoreM Unit := do
   let y := nl (192 * T[tp]!.st)
-  df (tI "H" (64 * s.c + s.g)) (xE "HC") (mkAppN (xE (if s.isE then "hcS" else "hcR"))
+  df (tI "H" (segCode s.c s.g)) (xE "HC") (mkAppN (xE (if s.isE then "hcS" else "hcR"))
     #[nl s.c, nl s.g, y, cn (tI "D" s.c), cn (tI "T" s.c), cn (tP "TE" tp s.g), rfN y])
 /-- the functions for `n` negative and `m - n` positive places, and for blocks of places -/
 structure Fns where
@@ -655,8 +669,11 @@ def meaning (R : Array (Array Expr)) (T : Array Tp) (C : Array Rec) (a z : Nat) 
           (eqs natE (nl t.q1) (mkApp (lb "notS") (nl t.s))) (blt (t.s + 1) 2048) (rfN (nl t.q1)))
       KO := KO.push (mkAppN (lb "relationRecord_rowsOk") #[fam, S, ho ("RR" ++ nm), nl (t.ix / 20), nl (t.ix % 20 / 5), nl (t.ix % 5), nl t.f, nl t.s, nl t.q1, nl c,
         nl k.n, nl k.u, mulE k, cn (tI "SG" k.tp), cn (tI "SQ" k.tp), SO, ho ("RO" ++ nm), ho s!"FM{t.f}", cn sn, rfl1, rfl1, rfl1, rfl1])
-    | 1 => KO := KO.push (mkAppN (lb "moveRecord_rowsOk") #[fam, S, cn (tI "M" t.ix), nl t.f, nl t.f0, nl c, nl k.n, nl k.u,
-        listE natE (t.nums.toList.map nl), mulE k, cn (tI "SG" k.tp), cn (tI "SQ" k.tp), SO, cn (tI "MO" t.ix), rfl1, rfl1, rfl1])
+    | 1 =>
+      let x := #[fam, S, cn (tI "M" t.ix), nl t.f, nl t.f0, nl c, nl k.n, nl k.u]; let is := listE natE (t.nums.toList.map nl); let sg := cn (tI "SG" k.tp); let sq := cn (tI "SQ" k.tp); let mo := cn (tI "MO" t.ix)
+      KO := KO.push (match t.blocks with
+        | none => mkAppN (lb "moveRecord_rowsOk") (x ++ #[is, mulE k, sg, sq, SO, mo, rfl1, rfl1, rfl1])
+        | some b => mkAppN (lb "longMoveRecord_ok") (x ++ #[nl b, is, mulE k, sg, sq, SO, mo, rfl1, rfl1, rfl1, rfl1]))
     | _ =>
       let (u, v, cu) := closeN c k
       if k.src.isNone then thm (tI "CU" c) (isTrue (mkApp3 (lb "closeU") (nl nf) (nl k.n) u)) rfl1
@@ -670,7 +687,7 @@ def meaning (R : Array (Array Expr)) (T : Array Tp) (C : Array Rec) (a z : Nat) 
         let d := cn (tI "D" p); let ko := KO[p]!
         if T[C[p]!.tp]!.kind == 2 then
           let (u, _, _) := closeN p C[p]!; let x ← nodeD k kn kt (mkApp2 (ktC "close") (nl C[p]!.n) u) true; K' := K'.push x; A' := A'.push (← nodeT k (tP "AK" k p) (ty x) (mkAppN (ak "close") #[fam, nl p, nl C[p]!.n, u, d, ko]))
-        else let x ← nodeD k kn kt (ktC "rows") true; K' := K'.push x; A' := A'.push (← nodeT k (tP "AK" k p) (ty x) (mkAppN (ak "rows") #[fam, nl p, d, ko]))
+        else let x ← nodeD k kn kt (ktC "rows") true; K' := K'.push x; A' := A'.push (← nodeT k (tP "AK" k p) (ty x) (mkAppN (ak (if T[C[p]!.tp]!.blocks.isSome then "longRows" else "rows")) #[fam, nl p, d, ko]))
       else
         let q := 2 * p + 1; let has := q < m; let l := K[2 * p]!; let r := if has then K[q]! else ktC "no"
         let x ← nodeD k kn kt (mkApp2 (ktC "nd") l r) true; K' := K'.push x
@@ -766,6 +783,8 @@ def main (T : Array Tp) (C : Array Rec) (cuts : Array Nat) (check : Option (Nat 
     let y := size x
     for i in [0:(y.size + 31) / 32] do Q := Q.push (closeRec tc D lab (y.extract (32 * i) (32 * i + 32)))
   for k in Q do let s := segsOf tpClose C.size k; C := C.push k; S := S.push s; P := P.add s
+  if C.size > 2 ^ LV then
+    throwError "too many records for one table: {C.size}, the limit is {(2 ^ LV : Nat)}; {nS} from the text or the files, {C.size - nS} with new closing rows"
   if C.any (·.M == 0) then throwError "a numerator has too many bits"
   addSegments T
   let R ← addTable T C
@@ -803,6 +822,7 @@ def rowTable (txt : String) : CoreM Unit := do
           if !R.contains i then R := R.insert i (← readRel i)
           T := T.push (tpRel R[i]! i s.head! f)
         else T := T.push (tpMov Ms[i]! i s.toArray)
+      if T[ix[key]!]!.segs.size ≥ 1024 then throwError "too many terms: the move {i} with the numerators {s} needs {T[ix[key]!]!.segs.size} segments, the limit is 1023"
       let n := w[4]!.toNat!; let k0 := w[5]!.toNat!; let u := powers n f (numW mk w[7]!)
       let ds := ((w[9]!.splitOn ",").map (numW mk)).toArray; let dn := ds.foldl Nat.lcm 1; let y := rowsText n ((w[8]!.splitOn ",").map String.toNat!).toArray (ds.map (dn / ·)) (numW mk w[10]!)
       C := C.push (packedRec D ix[key]! n u k0 dn y (scaled y k0 (D / dn)))

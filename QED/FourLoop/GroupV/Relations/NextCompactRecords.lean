@@ -19,7 +19,7 @@ public import QED.FourLoop.GroupV.Relations.NextWeights
 /-!
 # Compact records, 2816 bits
 
-The rows of the segments from the records of a 22-order table.
+The rows of the segments from the records of a 24-order table.
 -/
 
 @[expose] public section

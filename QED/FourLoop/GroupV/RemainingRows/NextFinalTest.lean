@@ -9,13 +9,13 @@ public import QED.FourLoop.GroupV.RemainingRows.SortedItems
 public import QED.FourLoop.GroupV.Relations.NextUnpacking
 
 /-!
-# Comparison and final test for tables with the orders -17 to 4
+# Comparison and final test for tables with the orders -19 to 4
 
 `matchesRowNext` compares a multiplier of a table in the format `Relations.Next` with a row of the
 target. The common denominator `K` of the multipliers belongs to the table, and `nextConstant K` is
 the packed constant part of the comparison; `IsDenominatorNext` is what the kernel tests about `K`.
 
-As in `FinalTest.lean`, exceptions become items, here with the orders `-17` to `4`. If a list of
+As in `FinalTest.lean`, exceptions become items, here with the orders `-19` to `4`. If a list of
 items passes the test `sumsVanishNext`, the sum over the items is zero at each label outside the
 vanishing sectors.
 -/
@@ -46,32 +46,32 @@ theorem next_zd_eq_packedField (v k : ℕ) :
 /-- The packed constant part in the comparison of a table with the common denominator `K`. -/
 def nextConstant (K : ℕ) : ℕ :=
   Nat.add nextBias (Nat.mul (Nat.mul K (Nat.pow 2 23))
-    (Nat.mul (Nat.pow 2 (Nat.mul Relations.Next.coefficientBits 17))
+    (Nat.mul (Nat.pow 2 (Nat.mul Relations.Next.coefficientBits 19))
       (Nat.div (Nat.sub (Nat.pow 2 (Nat.mul Relations.Next.coefficientBits 5)) 1)
         (Nat.sub (Nat.pow 2 Relations.Next.coefficientBits) 1))))
 
 /-- The common denominator `K` fulfils the conditions of the comparison. -/
 abbrev IsDenominatorNext (K : ℕ) : Prop :=
   IsComparisonConstant Relations.Next.coefficientBits (Relations.Next.coefficientBits - 18)
-    Relations.Next.orderCount 17 nextBias K (nextConstant K)
+    Relations.Next.orderCount 19 nextBias K (nextConstant K)
 
 /-- The comparison of a multiplier with a row of the target. -/
 def matchesRowNext (K v t : ℕ) : Bool :=
-  matchesRow Relations.Next.coefficientBits Relations.Next.orderCount 17 nextBias K (nextConstant K)
+  matchesRow Relations.Next.coefficientBits Relations.Next.orderCount 19 nextBias K (nextConstant K)
     v t
 
 /-- **What this comparison says**: in each order the numerator belongs to the row. -/
 theorem zd_eq_of_matchesRowNext {K : ℕ} (hK : IsDenominatorNext K) (v t : ℕ)
     (h : matchesRowNext K v t = true) :
-    ∀ k < 22, Relations.Next.zd v k = scaledCoefficient 17 K k t := fun k hk => by
+    ∀ k < 24, Relations.Next.zd v k = scaledCoefficient 19 K k t := fun k hk => by
   rw [next_zd_eq_packedField]; exact packedField_eq_of_matchesRow hK h k hk
 
 /-! ### The final test -/
 
-/-- A group of items with the label `y` and the sum `a` is zero in the 22 orders, or its label
+/-- A group of items with the label `y` and the sum `a` is zero in the 24 orders, or its label
 belongs to a vanishing sector. -/
 def isZeroGroupNext (y : ℕ) (a : ℕ → ℚ) : Bool :=
-  (List.range 22).all (fun k => decide (a k = 0)) || isZeroLabel y
+  (List.range 24).all (fun k => decide (a k = 0)) || isZeroLabel y
 
 /-- **The final test**: the items with the same label have the sum zero, or their label belongs to a
 vanishing sector; `y` and `a` are the label and the sum of the present group. -/
@@ -82,7 +82,7 @@ def sumsVanishNext (l : List Item) : ℕ → (ℕ → ℚ) → Bool :=
 
 /-- A group that passes the test does not count outside the vanishing sectors. -/
 private theorem eq_zero_of_isZeroGroupNext {y y₀ : ℕ} {a : ℕ → ℚ} (h : isZeroGroupNext y a = true)
-    (hy : Relations.zeroLab y₀ = false) {k : ℕ} (hk : k < 22) :
+    (hy : Relations.zeroLab y₀ = false) {k : ℕ} (hk : k < 24) :
     (if y = y₀ then a k else 0) = 0 := by
   split_ifs with h1
   · rw [isZeroGroupNext, Bool.or_eq_true] at h
@@ -95,7 +95,7 @@ private theorem eq_zero_of_isZeroGroupNext {y y₀ : ℕ} {a : ℕ → ℚ} (h :
 /-- **What the final test says**: at each label outside the vanishing sectors, the items have the
 sum zero in each order. -/
 theorem itemSum_eq_zero_of_sumsVanishNext {y₀ : ℕ} (hy : Relations.zeroLab y₀ = false) {k : ℕ}
-    (hk : k < 22) :
+    (hk : k < 24) :
     ∀ (l : List Item) (y : ℕ) (a : ℕ → ℚ),
       sumsVanishNext l y a = true → (if y = y₀ then a k else 0) + itemSum y₀ k l = 0
   | [], y, a, h => by rw [itemSum_nil, add_zero]; exact eq_zero_of_isZeroGroupNext h hy hk
@@ -121,9 +121,10 @@ def nextItems (m : ℚ) (l : List Entry) : List Item :=
   l.map fun p => (p.1, fun k => m * packedField Relations.Next.coefficientBits
     (Relations.Next.coefficientBits - 18) nextBias p.2 k)
 
-/-- Rows of the target as items, times `m K`, in the orders from `-17` on. -/
+/-- Rows of the target as items, times `-(m K)`, in the orders from `-19` on; the sign is the one of
+`scaledCoefficient`. -/
 def targetItemsNext (K : ℕ) (m : ℚ) (l : List ℕ) : List Item :=
-  l.map fun t => (label t, fun k => bif Nat.beq t 0 then 0 else m * scaledCoefficient 17 K k t)
+  l.map fun t => (label t, fun k => bif Nat.beq t 0 then 0 else m * scaledCoefficient 19 K k t)
 
 /-- The sum of these items is the sum over the entries. -/
 theorem itemSum_nextItems (m : ℚ) (l : List Entry) (y k : ℕ) :
@@ -140,12 +141,12 @@ theorem itemSum_nextItems (m : ℚ) (l : List Entry) (y k : ℕ) :
 
 /-- The sum of these items is the sum over the rows. -/
 theorem itemSum_targetItemsNext (K : ℕ) (m : ℚ) (l : List ℕ) (y k : ℕ) :
-    itemSum y k (targetItemsNext K m l) = m * rowSum (scaledCoefficient 17 K k) y l := by
+    itemSum y k (targetItemsNext K m l) = m * rowSum (scaledCoefficient 19 K k) y l := by
   induction l with
   | nil => simp [targetItemsNext, itemSum, rowSum]
   | cons t l ih =>
     have e : targetItemsNext K m (t :: l) =
-      (label t, fun k => bif Nat.beq t 0 then 0 else m * (scaledCoefficient 17 K k t : ℚ)) ::
+      (label t, fun k => bif Nat.beq t 0 then 0 else m * (scaledCoefficient 19 K k t : ℚ)) ::
         targetItemsNext K m l := rfl
     rw [e, itemSum_cons, ih, rowSum_cons]
     cases h : Nat.beq t 0 with

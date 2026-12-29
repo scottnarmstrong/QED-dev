@@ -9,7 +9,7 @@ public import QED.FourLoop.GroupV.RemainingRows.RemainingRecords
 public import QED.FourLoop.GroupV.Relations.NextJoinedLists
 
 /-!
-# The remaining records of joined tables with the orders -17 to 4
+# The remaining records of joined tables with the orders -19 to 4
 
 The two statements of `RemainingRecords.lean` for tables in the format `Relations.Next`:
 `labOk_of_mem_remaining`, all labels of the remaining rows are in range, and `sum_remaining_eq`, the

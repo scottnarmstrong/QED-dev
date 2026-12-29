@@ -10,7 +10,7 @@ public import QED.FourLoop.GroupV.Relations.NextTableFunctions
 /-!
 # Unpacking of the multipliers, 2816 bits
 
-A record of a 22-order table stores the multipliers of its rows as one number `M`: the numerators
+A record of a 24-order table stores the multipliers of its rows as one number `M`: the numerators
 over the denominator `D` of the record, `g` rows side by side in each coefficient, beginning with
 the order number `k`. The functions of this file move the 32 multipliers to their places and bring
 them to the common denominator `N` of the table. That the results are multipliers of the right size
@@ -27,7 +27,7 @@ reads it. -/
 def coefficientBits : Nat := 2816
 
 /-- The number of orders of a multiplier in this library; the loader of the tables reads it. -/
-def orderCount : Nat := 22
+def orderCount : Nat := 24
 
 /-- The number whose lowest `q` bits are one. -/
 def lowBits (q : Nat) : Nat := Nat.sub (Nat.pow (nat_lit 2) q) (nat_lit 1)
@@ -139,7 +139,7 @@ noncomputable def unpack (n M g w b q S s : Nat) : VR :=
 first order `k`, denominator `D`, packed numerators `M`; `N` is the common denominator of the
 table. -/
 noncomputable def multipliers (N n g b k D M : Nat) : VR :=
-  unpack n M g (nat_lit 2816) b (Nat.mul (nat_lit 2816) (Nat.sub (nat_lit 22) k)) (Nat.div N D)
+  unpack n M g (nat_lit 2816) b (Nat.mul (nat_lit 2816) (Nat.sub (nat_lit 24) k)) (Nat.div N D)
     (Nat.add (nat_lit 64) (Nat.mul (nat_lit 2816) k))
 
 end QED.FourLoop.GroupV.Relations.Next

@@ -5,6 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
+public import QED.FourLoop.GroupV.Relations.LongMoveRows
 public import QED.FourLoop.GroupV.Relations.TargetLimit
 public import QED.FourLoop.GroupV.Relations.LaurentFrom
 
@@ -22,7 +23,7 @@ tables are stored:
 This file proves the limit for every `N` and every function `digit`. A format has to prove one fact,
 `Cancels N digit T`: for each label, the coefficients times the digits add up to zero in each of the
 `N + 5` orders. No size of the digits and no width of the storage occurs here. The other tests of a
-file (`ChunkOk`, `Same`) do not read the digits, so they are the same for every format.
+file (`RecordOk`, `Same`) do not read the digits, so they are the same for every format.
 
 The main theorem is `Joined.tendsto_laurentFrom`, and `Table.Good.limit` is the same for one table:
 the rows that remain after the joining of all files give a combination of labels that tends to zero.
@@ -58,7 +59,7 @@ structure FileGood (N : ℕ) (digit : ℕ → ℕ → ℤ) (F : File) : Prop whe
   cancels : Cancels N digit F.T
   fam_lt : ∀ k ∈ F.fam, k < 17
   chunk : ∀ c < NC, match F.info c with
-    | some x => ChunkOk F.fam c (dat F.T c) x
+    | some x => RecordOk F.fam c (dat F.T c) x
     | none => (dat F.T c).s = []
 
 /-- **What is checked for the closing rows of all files together**, as `Relations.Joined`, for the
@@ -276,11 +277,13 @@ private theorem labOk_of_fileGood {F : File} (h : FileGood N digit F) {p : Pl} (
     rw [he] at hk
     cases info with
     | rel k i j A B s cE f gs =>
-      obtain ⟨⟨_, _, hf⟩, h1, h3, h2⟩ := hk
-      exact rel_labOk hc hf h1 h3 h2 p hp rfl hp0
+      obtain ⟨⟨_, _, hf⟩, h1, h3, h2⟩ | hk := hk
+      · exact rel_labOk hc hf h1 h3 h2 p hp rfl hp0
+      · exact hk.labOk hc p hp rfl hp0
     | move m w A B f1 f0 gb grp gs =>
-      obtain ⟨⟨hmk, hmk', hm, hf, hf'⟩, him, h1, h2⟩ := hk
-      exact move_labOk hc hm hmk hmk' hf hf' him h1 h2 p hp rfl hp0
+      obtain ⟨⟨hmk, hmk', hm, hf, hf'⟩, him, h1, h2⟩ | hk := hk
+      · exact move_labOk hc hm hmk hmk' hf hf' him h1 h2 p hp rfl hp0
+      · exact hk.labOk hc p hp rfl hp0
     | close Ls => exact close_labOk hc h.fam_lt hk p hp rfl hp0
 
 /-- A row that is not a closing row has the value zero. -/
@@ -298,12 +301,14 @@ private theorem eventually_rowSum_eq_zero {F : File} (h : FileGood N digit F) {l
     rw [he] at hk
     cases info with
     | rel k i j A B s cE f gs =>
-      obtain ⟨⟨hki, hkj, hf⟩, h1, _, h2⟩ := hk
-      exact rel_row hc hr (scalOk k) (TermLimit.fine k hd) (sec_K k) hki hkj hf h1 h2
+      obtain ⟨⟨hki, hkj, hf⟩, h1, _, h2⟩ | hk := hk
+      · exact rel_row hc hr (scalOk k) (TermLimit.fine k hd) (sec_K k) hki hkj hf h1 h2
+      · exact hk.rowSum_eq_zero hc hr hdpos fun k => TermLimit.fine k hd
     | move m w A B f1 f0 gb grp gs =>
-      obtain ⟨⟨hmk, hmk', hm, hf, hf'⟩, him, h1, h2⟩ := hk
-      exact move_row hc hr hdpos hm (TermLimit.fine ⟨m.k, hmk⟩ hd) (TermLimit.fine ⟨m.k', hmk'⟩ hd)
-        (sec_K ⟨m.k, hmk⟩) (sec_K ⟨m.k', hmk'⟩) hf hf' him h1 h2
+      obtain ⟨⟨hmk, hmk', hm, hf, hf'⟩, him, h1, h2⟩ | hk := hk
+      · exact move_row hc hr hdpos hm (TermLimit.fine ⟨m.k, hmk⟩ hd)
+          (TermLimit.fine ⟨m.k', hmk'⟩ hd) (sec_K ⟨m.k, hmk⟩) (sec_K ⟨m.k', hmk'⟩) hf hf' him h1 h2
+      · exact hk.rowSum_eq_zero hc hr hdpos fun k => TermLimit.fine k hd
     | close Ls =>
       have hLs : Ls = [] := by
         simpa only [File.labs, he, Option.map_some, Info.labs, Option.getD_some] using hls

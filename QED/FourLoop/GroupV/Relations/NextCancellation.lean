@@ -9,7 +9,7 @@ public import QED.FourLoop.GroupV.Relations.NextLabels
 public import QED.FourLoop.GroupV.Relations.CoefficientCancellation
 
 /-!
-# Cancellation, 22 orders
+# Cancellation, 24 orders
 
 Tree coverage, digit bounds, and cancellation at each label and Laurent order.
 -/
@@ -27,7 +27,7 @@ noncomputable section
 /-- all labels up to `F` are done, `s` is the sum of the coefficients of the places used -/
 def Ch (T : Tr) (F s : Nat) : Prop := 2 ^ 175 ≤ F ∧ ∃ A : List Pl, A.Nodup ∧ (∀ p ∈ A, (p.c < 8192 ∧
     p.r < 32) ∧ p.lab T + 2 ^ 175 ≤ F) ∧ (A.map (Pl.co T)).sum = s ∧
-  ∀ L, (2 ^ 61952 : Int) ∣ ((A.filter fun p => p.lab T == L).map (Pl.val T)).sum ∧ ((A.filter fun p
+  ∀ L, (2 ^ 67584 : Int) ∣ ((A.filter fun p => p.lab T == L).map (Pl.val T)).sum ∧ ((A.filter fun p
       => p.lab T == L).map (Pl.co T)).sum < 2 ^ 17
 
 /-- Starts the coverage proof with the empty list of places. -/
@@ -100,11 +100,11 @@ theorem dig_sum (n x : Nat) : ∃ q, x = (∑ k ∈ range n, x / 2 ^ (2816 * k) 
   exact (Nat.mod_add_div' x _).symm
 
 /-- Recombines the signed digits modulo the packed coefficient radix. -/
-theorem zd_sum (v : Nat) : (2 ^ 61952 : Int) ∣ ((v / 2 ^ 64 : Nat) : Int) - ∑ k ∈ range 22, zd v k *
+theorem zd_sum (v : Nat) : (2 ^ 67584 : Int) ∣ ((v / 2 ^ 64 : Nat) : Int) - ∑ k ∈ range 24, zd v k *
     2 ^ (2816 * k) := by
-  obtain ⟨q, hq⟩ := dig_sum 22 (v / 2 ^ 64 + BI)
+  obtain ⟨q, hq⟩ := dig_sum 24 (v / 2 ^ 64 + BI)
   refine ⟨q, ?_⟩
-  have h1 : ∑ k ∈ range 22, zd v k * 2 ^ (2816 * k) = ((∑ k ∈ range 22, (v / 2 ^ 64 + BI) / 2 ^
+  have h1 : ∑ k ∈ range 24, zd v k * 2 ^ (2816 * k) = ((∑ k ∈ range 24, (v / 2 ^ 64 + BI) / 2 ^
     (2816
       * k) % 2 ^ 2816 * 2 ^ (2816 * k) : Nat) : Int) - (BI : Nat) := by
     unfold zd
@@ -114,12 +114,12 @@ theorem zd_sum (v : Nat) : (2 ^ 61952 : Int) ∣ ((v / 2 ^ 64 : Nat) : Int) - �
     rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_pow, Nat.cast_pow, Nat.cast_ofNat]
     exact sub_mul _ _ _
   rw [h1]
-  have h2 : ((v / 2 ^ 64 + BI : Nat) : Int) = ((∑ k ∈ range 22, (v / 2 ^ 64 + BI) / 2 ^ (2816 * k) %
-      2 ^ 2816 * 2 ^ (2816 * k) : Nat) : Int) + q * 2 ^ 61952 := by
+  have h2 : ((v / 2 ^ 64 + BI : Nat) : Int) = ((∑ k ∈ range 24, (v / 2 ^ 64 + BI) / 2 ^ (2816 * k) %
+      2 ^ 2816 * 2 ^ (2816 * k) : Nat) : Int) + q * 2 ^ 67584 := by
     conv_lhs => rw [hq]
     rw [Nat.cast_add, Nat.cast_mul q, Nat.cast_pow, Nat.cast_ofNat]
   rw [Nat.cast_add] at h2
-  generalize (2 : Int) ^ 61952 = m at h2 ⊢
+  generalize (2 : Int) ^ 67584 = m at h2 ⊢
   linear_combination h2
 
 /-- Asserts that every chunk at the specified depth satisfies the chunk bounds. -/
@@ -181,7 +181,7 @@ theorem sum_all (T : Tr) (w : Nat) (h : Tw lev T w) : ∑ p ∈ allPl T, p.co T 
 /-- **completeness**: a list of terms whose coefficients have the total weight as sum contains every
 term with a coefficient different from 0 -/
 theorem all_used {T : Tr} {F s : Nat} (h : Ch T F s) (hw : Tw lev T s) (L : Nat) :
-    (2 ^ 61952 : Int) ∣ ∑ p ∈ (allPl T).filter (fun p => p.lab T = L),
+    (2 ^ 67584 : Int) ∣ ∑ p ∈ (allPl T).filter (fun p => p.lab T = L),
         (QED.FourLoop.GroupV.Relations.Next.Pl.val T p)
         ∧ ∑ p ∈
       (allPl
@@ -252,7 +252,7 @@ theorem zE_s (v k : Nat) : zE true v (k+1) = - zd v k := by
   rw [Bool.cond_true, ite_eq_right (Nat.succ_ne_zero k), Nat.add_sub_cancel]
 
 /-- Bounds the coefficients with or without the extra segment factor. -/
-theorem zE_le (e : Bool) (v : Nat) (h1 : ∀ k, k < 22 → |zd v k| ≤ 2 ^ 2798) (k : Nat) (hk : k < 22)
+theorem zE_le (e : Bool) (v : Nat) (h1 : ∀ k, k < 24 → |zd v k| ≤ 2 ^ 2798) (k : Nat) (hk : k < 24)
   :
     |zE e v k| ≤ 2 ^ 2798 := by
   cases e
@@ -262,20 +262,20 @@ theorem zE_le (e : Bool) (v : Nat) (h1 : ∀ k, k < 22 → |zd v k| ≤ 2 ^ 2798
     | succ k => rw [zE_s, abs_neg]; exact h1 k (by omega)
 
 /-- Bounds a table term's multiplier coefficient in a checked chunk. -/
-theorem z_le {T : Tr} {p : Pl} (h : GoodD (dat T p.c)) (hr : p.r < 32) (k : Nat) (hk : k < 22) :
+theorem z_le {T : Tr} {p : Pl} (h : GoodD (dat T p.c)) (hr : p.r < 32) (k : Nat) (hk : k < 24) :
     |(QED.FourLoop.GroupV.Relations.Next.Pl.z T p k)| ≤ 2 ^ 2798 :=
   zE_le _ _ (h.2 p.r hr).2 k hk
 
 /-- The shifted or unshifted coefficient word agrees with its signed digits. -/
 theorem zE_sum (v : Nat) (h0 : TaggedVal v) (e : Bool) :
-    (2 ^ 61952 : Int) ∣ (((bif e then neg4 v else v) /
-    2 ^ 64 : Nat) : Int) - ∑ k ∈ range 22, zE e v k * 2 ^ (2816 * k) := by
+    (2 ^ 67584 : Int) ∣ (((bif e then neg4 v else v) /
+    2 ^ 64 : Nat) : Int) - ∑ k ∈ range 24, zE e v k * 2 ^ (2816 * k) := by
   have hs := zd_sum v
   cases e
   · rw [Bool.cond_false, sum_congr rfl fun k _ => by rw [zE_f]]; exact hs
   · rw [Bool.cond_true]
     obtain ⟨e1, e2⟩ := neg4_eq h0
-    have e3 : neg4 v / 2 ^ 64 = 2 ^ 2816 * (2 ^ 61953 - v / 2 ^ 64) := by
+    have e3 : neg4 v / 2 ^ 64 = 2 ^ 2816 * (2 ^ 67585 - v / 2 ^ 64) := by
       rw [e1, show (2 : Nat) ^ 2880 = 2 ^ 64 * 2 ^ 2816 by rw [← pow_add], Nat.mul_assoc]
       rw [Nat.mul_add_div (Nat.two_pow_pos 64), Nat.div_eq_of_lt (by decide : 1 < 2 ^ 64),
         Nat.add_zero]
@@ -285,30 +285,30 @@ theorem zE_sum (v : Nat) (h0 : TaggedVal v) (e : Bool) :
     clear e3 e2
     rw [sum_range_succ] at hs
     obtain ⟨q, hq⟩ := hs
-    have e4 : ∑ k ∈ range 21, zE true v (k + 1) * (2 : Int) ^ (2816 * (k + 1)) = - 2 ^ 2816 * ∑ k ∈
-        range 21, zd v k * 2 ^ (2816 * k) := by
+    have e4 : ∑ k ∈ range 23, zE true v (k + 1) * (2 : Int) ^ (2816 * (k + 1)) = - 2 ^ 2816 * ∑ k ∈
+        range 23, zd v k * 2 ^ (2816 * k) := by
       rw [mul_sum]; refine sum_congr rfl fun k _ => ?_
       rw [zE_s, Nat.mul_succ, pow_add]
       generalize (2 : Int) ^ 2816 = b
       ring
     rw [e4]
     generalize ((v / 2 ^ 64 : Nat) : Int) = w at *
-    generalize ∑ k ∈ range 21, zd v k * 2 ^ (2816 * k) = S at *
-    generalize zd v 21 = z at *
+    generalize ∑ k ∈ range 23, zd v k * 2 ^ (2816 * k) = S at *
+    generalize zd v 23 = z at *
     refine ⟨2 ^ 2817 - 2 ^ 2816 * q - z, ?_⟩
-    have e5 : (2 : Int) ^ 2816 * 2 ^ 61953 = 2 ^ 61952 * 2 ^ 2817 := by rw [← pow_add, ← pow_add]
-    have e6 : (2 : Int) ^ 2816 * 2 ^ (2816 * 21) = 2 ^ 61952 := by rw [← pow_add]
+    have e5 : (2 : Int) ^ 2816 * 2 ^ 67585 = 2 ^ 67584 * 2 ^ 2817 := by rw [← pow_add, ← pow_add]
+    have e6 : (2 : Int) ^ 2816 * 2 ^ (2816 * 23) = 2 ^ 67584 := by rw [← pow_add]
     generalize (2 : Int) ^ 2816 = A at *
-    generalize (2 : Int) ^ 61953 = B at *
-    generalize (2 : Int) ^ 61952 = C at *
+    generalize (2 : Int) ^ 67585 = B at *
+    generalize (2 : Int) ^ 67584 = C at *
     generalize (2 : Int) ^ 2817 = D at *
-    generalize (2 : Int) ^ (2816 * 21) = E at *
+    generalize (2 : Int) ^ (2816 * 23) = E at *
     linear_combination e5 - A * hq - z * e6
 
 /-- The multiplier at a table place agrees with its signed digits. -/
 theorem z_sum {T : Tr} {p : Pl} (h : GoodD (dat T p.c)) (hr : p.r < 32) :
-    (2 ^ 61952 : Int) ∣ ((vOf T p.c p.g p.r / 2 ^ 64 : Nat) : Int) -
-        ∑ k ∈ range 22, (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k)
+    (2 ^ 67584 : Int) ∣ ((vOf T p.c p.g p.r / 2 ^ 64 : Nat) : Int) -
+        ∑ k ∈ range 24, (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k)
       * 2 ^
         (2816 * k) :=
   zE_sum _ (h.2 p.r hr).1 _
@@ -342,9 +342,9 @@ theorem digits_zero (n : Nat) (S : Nat → Int) (h : ∀ k, k < n → |S k| < 2 
 
 /-- **The certificate is right.** `T` is the table, `Ch` the chain of the checked groups of labels,
 `Tw` the total weight of the table: if both end with the same number `s`, then for every label `L`
-and every order `k < 22` the sum over ALL terms of the table with the label `L` of coefficient times
+and every order `k < 24` the sum over ALL terms of the table with the label `L` of coefficient times
 multiplier is zero, as an integer. -/
-theorem final {T : Tr} {F s : Nat} (h : Ch T F s) (hw : Tw lev T s) (L k : Nat) (hk : k < 22) :
+theorem final {T : Tr} {F s : Nat} (h : Ch T F s) (hw : Tw lev T s) (L k : Nat) (hk : k < 24) :
     ∑ p ∈ (allPl T).filter (fun p => p.lab T = L), p.sc T *
         (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k) = 0 := by
   obtain ⟨h1, h2⟩ := all_used h hw L
@@ -352,7 +352,7 @@ theorem final {T : Tr} {F s : Nat} (h : Ch T F s) (hw : Tw lev T s) (L k : Nat) 
   have hg : ∀ p ∈ P, GoodD (dat T p.c) ∧ p.r < 32 := fun p hp => by
     rw [← hP] at hp
     exact ⟨hw.good _, (mem_allPl.1 (Finset.mem_filter.1 hp).1).2.2.1⟩
-  refine digits_zero 22 (fun k => ∑ p ∈ P, p.sc T * (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k))
+  refine digits_zero 24 (fun k => ∑ p ∈ P, p.sc T * (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k))
       (fun k hk => ?_) ?_ k hk
   · refine lt_of_le_of_lt (Finset.abs_sum_le_sum_abs _ _) ?_
     have h3 : ∑ p ∈ P, |p.sc T * (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k)| ≤
@@ -366,29 +366,29 @@ theorem final {T : Tr} {F s : Nat} (h : Ch T F s) (hw : Tw lev T s) (L k : Nat) 
     have h4 : ((∑ p ∈ P, p.co T : Nat) : Int) < 2 ^ 17 := by exact_mod_cast h2
     calc _ < (2 : Int) ^ 17 * 2 ^ 2798 := mul_lt_mul_of_pos_right h4 (by positivity)
       _ = 2 ^ 2815 := by rw [← pow_add]
-  · show (2 ^ 61952 : Int) ∣ _
-    have h5 : (2 ^ 61952 : Int) ∣ ∑ p ∈ P,
+  · show (2 ^ 67584 : Int) ∣ _
+    have h5 : (2 ^ 67584 : Int) ∣ ∑ p ∈ P,
         ((QED.FourLoop.GroupV.Relations.Next.Pl.val T p) - p.sc T *
-        ∑ k ∈ range 22, (QED.FourLoop.GroupV.Relations.Next.Pl.z T p
+        ∑ k ∈ range 24, (QED.FourLoop.GroupV.Relations.Next.Pl.z T p
       k) * 2 ^ (2816 *
         k)) := by
       refine Finset.dvd_sum fun p hp => ?_
       have : (QED.FourLoop.GroupV.Relations.Next.Pl.val T p)
-          - p.sc T * ∑ k ∈ range 22, (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k)
+          - p.sc T * ∑ k ∈ range 24, (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k)
             * 2 ^ (2816 * k)
           = p.sc T *
         (((vOf T p.c p.g
           p.r / 2 ^ 64 : Nat) : Int)
-              - ∑ k ∈ range 22, (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k)
+              - ∑ k ∈ range 24, (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k)
                 * 2 ^ (2816 * k)) := by
         unfold Pl.val Pl.sc; ring
       rw [this]; exact Dvd.dvd.mul_left (z_sum (hg p hp).1 (hg p hp).2) _
     rw [sum_sub_distrib] at h5
     have h6 := (dvd_sub_right h1).1 h5
-    have e : ∑ k ∈ range 22, (∑ p ∈ P, p.sc T * (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k))
+    have e : ∑ k ∈ range 24, (∑ p ∈ P, p.sc T * (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k))
         * 2 ^ (2816 * k) = ∑ p ∈ P, p.sc T
       * ∑ k ∈
-        range 22, (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k) * 2 ^ (2816 * k) := by
+        range 24, (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k) * 2 ^ (2816 * k) := by
       simp only [mul_sum, Finset.sum_mul]
       rw [sum_comm]
       exact sum_congr rfl fun p _ => sum_congr rfl fun k _ => by ring
@@ -396,7 +396,7 @@ theorem final {T : Tr} {F s : Nat} (h : Ch T F s) (hw : Tw lev T s) (L k : Nat) 
 
 /-- for every label and every order the sum of coefficient times multiplier over all terms of the
 table is zero -/
-def Right (T : Tr) : Prop := ∀ L k : Nat, k < 22 → ∑ p ∈ (allPl T).filter (fun p => p.lab T = L),
+def Right (T : Tr) : Prop := ∀ L k : Nat, k < 24 → ∑ p ∈ (allPl T).filter (fun p => p.lab T = L),
     p.sc T * (QED.FourLoop.GroupV.Relations.Next.Pl.z T p k) = 0
 
 /-- Certifies coefficient cancellation from the complete sequence of label checks. -/

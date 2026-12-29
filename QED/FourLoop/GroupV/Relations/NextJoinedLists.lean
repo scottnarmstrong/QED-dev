@@ -11,7 +11,7 @@ public import QED.FourLoop.GroupV.Relations.NextFiles
 /-!
 # Joining lists, 2816 bits
 
-The theorems of `JoinedColumns.lean` and `JoinedLists.lean` for the 22-order certificates. The
+The theorems of `JoinedColumns.lean` and `JoinedLists.lean` for the 24-order certificates. The
 numeric check and the ranges are the same.
 -/
 
@@ -121,7 +121,8 @@ theorem joined_columns {nF nJ : ℕ} {F : Fin nF → File} {J : Fin nJ → File}
   · intro y hy
     exact mem_range.mp (mem_product.mp (mem_filter.mp hy).1).2
 
-/-- For each file, its `FileEnds` proof and the range proofs for that file. -/
+/-- For each file, its `FileEnds` proof and the range proofs for that file. For lists of different
+lengths this says nothing about the files that are left over; `joinListsOk` excludes that case. -/
 def JoinFileProofs (tables : List JoinTable) :
     List JoinFile → List (List ℕ) → List (List ℕ) → List ℕ → Prop
   | f :: fs, row :: rows, next :: more, curr =>

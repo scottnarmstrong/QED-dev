@@ -10,7 +10,7 @@ public import QED.FourLoop.GroupV.Relations.NextCancellation
 /-!
 # The weight of a table as one number
 
-The sum of all coefficients of a 22-order table, as a function of the tree of its records that the
+The sum of all coefficients of a 24-order table, as a function of the tree of its records that the
 kernel computes together with the sums at the labels. Both need the terms of all segments, so in one
 theorem the kernel computes them once.
 -/

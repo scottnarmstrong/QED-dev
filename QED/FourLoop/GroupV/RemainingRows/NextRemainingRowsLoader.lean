@@ -11,9 +11,9 @@ public import QED.FourLoop.GroupV.RemainingRows.RemainingRowsLoader
 public meta import QED.FourLoop.GroupV.RemainingRows.RemainingRowsLoader
 
 /-!
-# A command for the remaining rows of one table with the orders -17 to 4
+# A command for the remaining rows of one table with the orders -19 to 4
 
-Let `J` be the result of the command `joined_tables` for tables in the format `Relations.Next`, with
+Let `J` be the result of the command `next_joined_tables` for tables in the format `Relations.Next`, with
 the tables `J.tables`, the numbers `J.totals` of their first remaining records and the common
 denominator `commonDenominator`. `remaining_rows_next N J x against D` compares the remaining rows
 of the table with the number `x`, beginning with 1, with rows of the target `D`. The rows of the
@@ -189,7 +189,7 @@ def testTable (n j : Ident) (x : Nat) (d : Ident) (step : Nat) : MetaM Unit := d
     target := mkConst D
     denominator := mkConst K
     isDenominator := mkConst (K ++ `isDenominatorNext)
-    isEqual := matchesRow Next.coefficientBits Next.orderCount 17 nextBias k constant }
+    isEqual := matchesRow Next.coefficientBits Next.orderCount 19 nextBias k constant }
   let records ← (Array.range' T.first (T.stop - T.first)).mapM fun c => readRecord T c
   let record (c : Nat) := records[c - T.first]!
   let rows ← readRows D

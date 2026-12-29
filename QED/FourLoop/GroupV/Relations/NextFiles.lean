@@ -9,14 +9,15 @@ public import QED.FourLoop.GroupV.Relations.NextCancellation
 public import QED.FourLoop.GroupV.Relations.FileAssembly
 public import QED.FourLoop.GroupV.Relations.FastChanges
 public import QED.FourLoop.GroupV.Relations.ClosingRanges
+public import QED.FourLoop.GroupV.Relations.LongMoveRows
 public import QED.FourLoop.GroupV.Relations.NextStoredSegments
 public import QED.FourLoop.GroupV.Relations.NextVanishingRows
 public import QED.FourLoop.GroupV.Relations.StatementOfProof
 
 /-!
-# Certificate Files, 22 orders
+# Certificate Files, 24 orders
 
-File and range checks using 22-order coefficient cancellation.
+File and range checks using 24-order coefficient cancellation.
 -/
 
 @[expose] public section
@@ -27,16 +28,45 @@ open QED.DimReg.GaussCert QED.FourLoop.GroupV QED.Algebra.CompactCert Finset
 
 noncomputable section
 
-/-- The shared closing record check, exposed at the table's 22-order entry point. -/
+/-- The shared closing record check, exposed at the table's 24-order entry point. -/
 kthm close_chunk := @QED.FourLoop.GroupV.Relations.close_chunk
+
+/-- **All records below the node `t` with the number `p`, `k` levels above the leaves, passed their
+tests.** This is `Relations.AllK`, but a record of rows may also be a move with many terms. -/
+def AllK (fam : List ℕ) : ℕ → ℕ → Tr → KT → Prop
+  | k + 1, p, t, .nd l r => AllK fam k (2 * p) t.left l ∧ AllK fam k (2 * p + 1) t.right r
+  | 0, p, t, .rows => RowsOk fam p (leaf t) ∨ LongMoveOk fam p (leaf t)
+  | 0, p, t, .close n u => closeOk 11 fam p (leaf t) (labsU n u) = true
+  | _, _, t, _ => t = .nil
+
+/-- The empty tree. -/
+theorem AllK.no {fam : List ℕ} (k p : ℕ) : AllK fam k p .nil .no := by
+  cases k <;> rfl
+
+/-- A record of relations or moves. -/
+theorem AllK.rows {fam : List ℕ} {p : ℕ} {a : Dat} (h : RowsOk fam p a) :
+    AllK fam 0 p (.lf a) .rows := Or.inl h
+
+/-- A record of moves with many terms. -/
+theorem AllK.longRows {fam : List ℕ} {p : ℕ} {a : Dat} (h : LongMoveOk fam p a) :
+    AllK fam 0 p (.lf a) .rows := Or.inr h
+
+/-- A record of closing rows. -/
+theorem AllK.close {fam : List ℕ} {p n u : ℕ} {a : Dat}
+    (h : closeOk 11 fam p a (labsU n u) = true) : AllK fam 0 p (.lf a) (.close n u) := h
+
+/-- Two trees side by side. -/
+theorem AllK.nd {fam : List ℕ} {k p : ℕ} {l r : Tr} {kl kr : KT}
+    (h1 : AllK fam k (Nat.mul 2 p) l kl) (h2 : AllK fam k (Nat.succ (Nat.mul 2 p)) r kr) :
+    AllK fam (Nat.succ k) p (.nd l r) (.nd kl kr) := ⟨h1, h2⟩
 
 /-- Concatenates matching adjacent ranges. -/
 kthm SameR.cat := @QED.FourLoop.GroupV.Relations.SameR.cat
 
-/-- The multiplier with the number `v` as a Laurent polynomial in `e`, orders `-17` to `4` (without
+/-- The multiplier with the number `v` as a Laurent polynomial in `e`, orders `-19` to `4` (without
 the
 common denominator of all multipliers). -/
-noncomputable def lam (v : ℕ) (e : ℂ) : ℂ := ∑ k ∈ range 22, (zd v k : ℂ) * e ^ ((k : ℤ) - 17)
+noncomputable def lam (v : ℕ) (e : ℂ) : ℂ := ∑ k ∈ range 24, (zd v k : ℂ) * e ^ ((k : ℤ) - 19)
 
 /-- The multiplier of the row `(c, r)`. -/
 noncomputable def mu (T : Tr) (c r : ℕ) (e : ℂ) : ℂ := lam ((dat T c).v.sel r) e
@@ -46,7 +76,7 @@ structure File.Good (F : File) : Prop where
   right : Right F.T
   fam_lt : ∀ k ∈ F.fam, k < 17
   chunk : ∀ c < NC, match F.info c with
-    | some x => ChunkOk F.fam c (dat F.T c) x
+    | some x => RecordOk F.fam c (dat F.T c) x
     | none => (dat F.T c).s = []
 
 /-- The sum of the closing rows: multiplier times value of the label; `val` are the values of the
@@ -132,7 +162,7 @@ private theorem allK_child {fam : List ℕ} {k p r : ℕ} {T : Tr} {K : KT}
 private theorem lab_and_info {fam : List ℕ} {c : ℕ} {T : Tr} {K : KT}
     (h : AllK fam 0 c T K) :
     ∃ o : Option Info,
-      (match o with | some x => ChunkOk fam c (leaf T) x | none => (leaf T).s = []) ∧
+      (match o with | some x => RecordOk fam c (leaf T) x | none => (leaf T).s = []) ∧
       (o.map Info.labs).getD [] = K.labs ∧
       (∀ x, o = some x → (∃ Ls, x = .close Ls) ∨ K = .rows) := by
   cases K with
@@ -141,12 +171,17 @@ private theorem lab_and_info {fam : List ℕ} {c : ℕ} {T : Tr} {K : KT}
     subst T
     exact ⟨none, rfl, rfl, by simp⟩
   | rows =>
-    change RowsOk fam c (leaf T) at h
-    obtain ⟨x, hx, hcheck⟩ := h
-    refine ⟨some x, hcheck, ?_, fun _ _ => Or.inr rfl⟩
-    cases x with
-    | rel | move => rfl
-    | close ls => exact (hx ls rfl).elim
+    change RowsOk fam c (leaf T) ∨ LongMoveOk fam c (leaf T) at h
+    obtain ⟨x, hx, hcheck⟩ | h := h
+    · refine ⟨some x, ?_, ?_, fun _ _ => Or.inr rfl⟩
+      · cases x with
+        | rel | move => exact Or.inl hcheck
+        | close ls => exact (hx ls rfl).elim
+      · cases x with
+        | rel | move => rfl
+        | close ls => exact (hx ls rfl).elim
+    · exact ⟨some (.move ⟨0, 0, [], [], [], 0, [], 0, []⟩ 0 0 0 0 0 0 [] []), Or.inr h, rfl,
+        fun _ _ => Or.inr rfl⟩
   | close n u =>
     exact ⟨some (.close (labsU n u)), h, rfl, by
       intro x hx

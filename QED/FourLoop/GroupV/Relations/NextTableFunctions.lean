@@ -12,7 +12,7 @@ public import QED.FourLoop.GroupV.Relations.CompactRecords
 /-!
 # Rows of a segment, 2816 bits
 
-The rows of one segment of a 22-order table, with their multipliers. The steps for the places of a
+The rows of one segment of a 24-order table, with their multipliers. The steps for the places of a
 label follow in the files `NextTableFunctionsOne.lean` and so on.
 -/
 

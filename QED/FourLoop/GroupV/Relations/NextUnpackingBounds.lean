@@ -11,7 +11,7 @@ public import QED.FourLoop.GroupV.Relations.NextUnpacking
 /-!
 # The size of the unpacked multipliers
 
-Each multiplier that `multipliers` gives has the tag 1, and its 22 coefficients are at most
+Each multiplier that `multipliers` gives has the tag 1, and its 24 coefficients are at most
 `2 ^ 2798` in absolute value, whatever the packed number `M` is: the numerators have `b` bits, and
 `b` bits and the factor to the common denominator fit together. So the kernel has to test only
 these few numbers of a record, and not its 32 multipliers.
@@ -185,22 +185,22 @@ private theorem multiplier_eq (w m b S s o M : ℕ) (hw : 0 < w) :
 
 /-- **Every multiplier that the unpacking gives has coefficients of the right size and the tag 1**,
 whatever the number `M` is, if the bits of the numerators and of the factor `S` fit together. -/
-private theorem multiplier_good (M S b k o w q s c : ℕ) (hw : w = 2816) (hq : q = w * (22 - k))
+private theorem multiplier_good (M S b k o w q s c : ℕ) (hw : w = 2816) (hq : q = w * (24 - k))
     (hs : s = 64 + w * k) (hb : 1 ≤ b) (hbw : b ≤ 2816) (hc : c = 2798)
-    (hA : 2 ^ (b - 1) * S ≤ 2 ^ c) (hk : k ≤ 22) :
+    (hA : 2 ^ (b - 1) * S ≤ 2 ^ c) (hk : k ≤ 24) :
     ZV (multiplier M (rowMask w b q) S (biasCorrection w b q S) (lowBits q) s o) := by
   subst hq hs hc
-  rw [multiplier_eq w (22 - k) b S _ o M (by omega)]
+  rw [multiplier_eq w (24 - k) b S _ o M (by omega)]
   subst hw
-  have hd := fun i hi => multiplier_digit 2816 2798 k (22 - k) b S (M >>> o) (by norm_num) hb
+  have hd := fun i hi => multiplier_digit 2816 2798 k (24 - k) b S (M >>> o) (by norm_num) hb
     (by omega) hA i hi
-  have hz := Nat.mod_lt ((M >>> o &&& ∑ j ∈ range (22 - k), (2 ^ b - 1) * 2 ^ (2816 * j)) * S +
-    (2 ^ (2816 * (22 - k) + 2816) - (∑ j ∈ range (22 - k), 2 ^ (2816 * j)) * 2 ^ (b - 1) * S))
-    (Nat.two_pow_pos (2816 * (22 - k)))
+  have hz := Nat.mod_lt ((M >>> o &&& ∑ j ∈ range (24 - k), (2 ^ b - 1) * 2 ^ (2816 * j)) * S +
+    (2 ^ (2816 * (24 - k) + 2816) - (∑ j ∈ range (24 - k), 2 ^ (2816 * j)) * 2 ^ (b - 1) * S))
+    (Nat.two_pow_pos (2816 * (24 - k)))
   rw [Nat.add_sub_of_le hk] at hd
-  generalize ((M >>> o &&& ∑ j ∈ range (22 - k), (2 ^ b - 1) * 2 ^ (2816 * j)) * S +
-    (2 ^ (2816 * (22 - k) + 2816) - (∑ j ∈ range (22 - k), 2 ^ (2816 * j)) * 2 ^ (b - 1) * S)) %
-    2 ^ (2816 * (22 - k)) = z at hd hz ⊢
+  generalize ((M >>> o &&& ∑ j ∈ range (24 - k), (2 ^ b - 1) * 2 ^ (2816 * j)) * S +
+    (2 ^ (2816 * (24 - k) + 2816) - (∑ j ∈ range (24 - k), 2 ^ (2816 * j)) * 2 ^ (b - 1) * S)) %
+    2 ^ (2816 * (24 - k)) = z at hd hz ⊢
   have e1 : z * 2 ^ (64 + 2816 * k) + 1 = 1 + z * 2 ^ (2816 * k) * 2 ^ 64 := by
     rw [pow_add]; ring
   have e2 : (z * 2 ^ (64 + 2816 * k) + 1) / 2 ^ 64 = z * 2 ^ (2816 * k) := by
@@ -208,13 +208,13 @@ private theorem multiplier_good (M S b k o w q s c : ℕ) (hw : w = 2816) (hq : 
       Nat.zero_add]
   refine ⟨⟨by rw [e1, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt (by norm_num)], ?_⟩,
     fun i hi => ?_⟩
-  · have h : ∀ n, 2816 * (22 - k) + (64 + 2816 * k) ≤ n → 2 ^ (2816 * (22 - k) + (64 + 2816 * k)) ≤
+  · have h : ∀ n, 2816 * (24 - k) + (64 + 2816 * k) ≤ n → 2 ^ (2816 * (24 - k) + (64 + 2816 * k)) ≤
         2 ^ n := fun n hn => Nat.pow_le_pow_right two_pos hn
     calc z * 2 ^ (64 + 2816 * k) + 1 ≤ z * 2 ^ (64 + 2816 * k) + 2 ^ (64 + 2816 * k) :=
         Nat.add_le_add_left (Nat.two_pow_pos _) _
       _ = (z + 1) * 2 ^ (64 + 2816 * k) := by ring
-      _ ≤ 2 ^ (2816 * (22 - k)) * 2 ^ (64 + 2816 * k) := Nat.mul_le_mul_right _ hz
-      _ = 2 ^ (2816 * (22 - k) + (64 + 2816 * k)) := (pow_add _ _ _).symm
+      _ ≤ 2 ^ (2816 * (24 - k)) * 2 ^ (64 + 2816 * k) := Nat.mul_le_mul_right _ hz
+      _ = 2 ^ (2816 * (24 - k) + (64 + 2816 * k)) := (pow_add _ _ _).symm
       _ ≤ _ := h _ (by omega)
   · unfold zd
     rw [e2]
@@ -227,7 +227,7 @@ theorem goodD_multipliers (f : VR → Dat) (hv : ∀ v, (f v).v = v) (N n g b k 
     (hb : Nat.ble (nat_lit 1) b = true) (hbw : Nat.ble b (nat_lit 2816) = true)
     (hS : Nat.ble (Nat.shiftLeft (Nat.div N D) (Nat.sub b (nat_lit 1)))
       (Nat.pow (nat_lit 2) (nat_lit 2798)) = true)
-    (hk : Nat.ble k (nat_lit 22) = true) : GoodD (f (multipliers N n g b k D M)) := by
+    (hk : Nat.ble k (nat_lit 24) = true) : GoodD (f (multipliers N n g b k D M)) := by
   refine ⟨Nat.le_of_ble_eq_true hst, fun r hr => ?_⟩
   have hA := pow_mul_le_of_shiftLeft _ _ _ hS
   have h : ∀ o, ZV (multiplier M (rowMask (nat_lit 2816) b _) (Nat.div N D) _ _ _ o) := fun o =>

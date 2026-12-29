@@ -13,7 +13,7 @@ public import QED.FourLoop.GroupV.RemainingRows.NextFinalTest
 public import QED.FourLoop.GroupV.RemainingRows.NextRemainingRecords
 
 /-!
-# A stored target and one table with the orders -17 to 4
+# A stored target and one table with the orders -19 to 4
 
 The remaining rows of a table in the format `Relations.Next` are compared with the rows of a stored
 target `D`. The exceptions, together with the final integrals, pass the final test
@@ -37,14 +37,14 @@ namespace Next
 up to the exceptions `ea` and `et`; `K` is the common denominator of the table. -/
 abbrev Piece (D : Data) (K : ℕ) (T : JoinTable) (a b p q : ℕ) (ea : List Entry) (et : List ℕ) :
     Prop :=
-  ComparedPiece (tableRecords T) (fun k v => Relations.Next.zd v k) (scaledCoefficient 17 K) 22
+  ComparedPiece (tableRecords T) (fun k v => Relations.Next.zd v k) (scaledCoefficient 19 K) 24
     (allChunks D) a b p q ea et
 
 /-- The records `a` to `b - 1` and `a'` to `b' - 1` of the table `T` agree with the rows `p` to
 `q - 1` of the target `D` up to the exceptions `ea` and `et` and the queue `P`. -/
 abbrev Blocks (D : Data) (K : ℕ) (T : JoinTable) (a b a' b' p q : ℕ) (ea : List Entry)
     (et P : List ℕ) : Prop :=
-  ComparedBlocks (tableRecords T) (fun k v => Relations.Next.zd v k) (scaledCoefficient 17 K) 22
+  ComparedBlocks (tableRecords T) (fun k v => Relations.Next.zd v k) (scaledCoefficient 19 K) 24
     (allChunks D) a b a' b' p q ea et P
 
 /-- **The tests of one step**: the records `b` to `d - 1` of the first block against the rows `q` to
@@ -81,7 +81,8 @@ theorem Blocks.step (hK : IsDenominatorNext K) (h : Blocks D K T a b a' b' p q e
 theorem Blocks.toPiece (h : Blocks D K T a b b d p q ea et P) :
     Piece D K T a d p q ea (List.append et P) := ComparedBlocks.toComparedPiece h
 
-/-- A piece without rows of the target: all entries are exceptions. -/
+/-- A piece from the comparison of the entries of the records `a` to `b - 1` with the rows `p` to
+`q - 1` of the target; `ea` and `et` are the exceptions on the two sides. -/
 theorem Piece.of_compare (hK : IsDenominatorNext K) (hab : Nat.ble a b = true)
     (hpq : Nat.ble p q = true)
     (h : compareRows (matchesRowNext K)
@@ -103,7 +104,7 @@ theorem Piece.append (h : Piece D K T a b p q ea et) (h' : Piece D K T b d q s e
 abbrev Tables (D : Data) (K : ℕ) (Ts : List JoinTable) (tots : List ℕ) (p q : ℕ) (ea : List Entry)
     (et : List ℕ) : Prop :=
   ComparedTables tableRecords JoinTable.stop (fun k v => Relations.Next.zd v k)
-    (scaledCoefficient 17 K) 22 (allChunks D) Ts tots p q ea et
+    (scaledCoefficient 19 K) 24 (allChunks D) Ts tots p q ea et
 
 /-- No tables and no rows. -/
 theorem Tables.nil (D : Data) (K p : ℕ) : Tables D K [] [] p p [] [] := ComparedTables.nil p
@@ -115,7 +116,7 @@ theorem Tables.cons {Ts : List JoinTable} {tots : List ℕ} (h : Piece D K T a T
 
 /-- **Tested lists of files and tables**: all files of relations with the tables of their closing
 rows are one certificate, in which only the records of the tables from the numbers `totals` on
-remain. A file has at most `stop i` records with closing rows outside the vanishing sectors. -/
+remain. From the record `stop i` on, all closing rows of the file `i` are in vanishing sectors. -/
 structure CheckedLists (files : List JoinFile) (tables : List JoinTable) (totals : List ℕ) :
     Prop where
   joined : ∃ stop : ℕ → ℕ, (∃ φ : Fin files.length → ℕ → Fin tables.length × ℕ,
@@ -146,14 +147,14 @@ structure RemainingTestsNext (D : Data) (F : List Item) (K : ℕ) (Ts : List Joi
 variable {Ts : List JoinTable} {tots : List ℕ} {D : Data} {F : List Item} {K : ℕ}
 
 /-- **The target is the sum of the table and of the final integrals**, for each label outside the
-vanishing sectors, in the orders `k - 17`. The number `f y k` is the contribution of the final
+vanishing sectors, in the orders `k - 19`. The number `f y k` is the contribution of the final
 integrals to the label `y` in this order. -/
 theorem target_eq_nextTable_add_final (h : RemainingTestsNext D F K Ts tots)
     (hT : Relations.Next.JoinTableProofs Ts)
     (hs : (Ts.all fun t => Nat.ble t.stop Relations.NC) = true) {f : ℕ → ℕ → ℚ}
-    (hF : ∀ y, ∀ k < 22, itemSum y k F = -f y k) {y : ℕ} (hy : LabOk y)
-    (hz : Relations.zeroLab y = false) {k : ℕ} (hk : k < 22) :
-    (if 17 ≤ k then ((D.coefficientsOf y).getD (k - 17) 0 : ℚ) else 0) =
+    (hF : ∀ y, ∀ k < 24, itemSum y k F = -f y k) {y : ℕ} (hy : LabOk y)
+    (hz : Relations.zeroLab y = false) {k : ℕ} (hk : k < 24) :
+    (if 19 ≤ k then ((D.coefficientsOf y).getD (k - 19) 0 : ℚ) else 0) =
       -((remainingSum Relations.Next.zd Ts tots y k : ℤ) : ℚ) / K + f y k := by
   have hK : (K : ℚ) ≠ 0 := by exact_mod_cast h.positive.ne'
   have h0 := itemSum_eq_zero_of_sumsVanishNext hz hk _ _ _ h.vanish
@@ -161,14 +162,14 @@ theorem target_eq_nextTable_add_final (h : RemainingTestsNext D F K Ts tots)
     itemSum_targetItemsNext, hF y k hk] at h0
   have h1 : remainingSum Relations.Next.zd Ts tots y k = _ :=
     (Next.sum_remaining_eq hT hs y k).trans
-      (h.compared.sum_eq_target D h.hq hy.1 hz (show k < 17 + 5 by omega))
+      (h.compared.sum_eq_target D h.hq hy.1 hz (show k < 19 + 5 by omega))
   have h2 : ((remainingSum Relations.Next.zd Ts tots y k : ℤ) : ℚ) =
-      (scaledListCoefficient 17 K k (D.coefficientsOf y) : ℤ) +
+      (scaledListCoefficient 19 K k (D.coefficientsOf y) : ℤ) +
         (entrySum (fun v => Relations.Next.zd v k) y h.ea : ℤ) -
-        (rowSum (scaledCoefficient 17 K k) y h.et : ℤ) := by
+        (rowSum (scaledCoefficient 19 K k) y h.et : ℤ) := by
     rw [h1]; push_cast; ring
-  have h3 : ((scaledListCoefficient 17 K k (D.coefficientsOf y) : ℤ) : ℚ) =
-      -(if 17 ≤ k then ((D.coefficientsOf y).getD (k - 17) 0 : ℚ) else 0) * K := by
+  have h3 : ((scaledListCoefficient 19 K k (D.coefficientsOf y) : ℤ) : ℚ) =
+      -(if 19 ≤ k then ((D.coefficientsOf y).getD (k - 19) 0 : ℚ) else 0) * K := by
     rw [scaledListCoefficient]
     split_ifs
     · push_cast; ring
@@ -183,25 +184,25 @@ the tests against the target `D` and the final integrals `F`, there is a table w
 contribution `f` of the final integrals. -/
 theorem exists_nextTab_of_tests {files : List JoinFile} (hT : Next.CheckedLists files Ts tots)
     (h : RemainingTestsNext D F K Ts tots) {f : ℕ → ℕ → ℚ}
-    (hF : ∀ y, ∀ k < 22, itemSum y k F = -f y k) :
+    (hF : ∀ y, ∀ k < 24, itemSum y k F = -f y k) :
     ∃ A : NextTab, A.Good hostLabels ∧ ∀ y, LabOk y → Relations.zeroLab y = false →
-      ∀ k : ℕ, k < 22 → polynomialOrder (D.coefficientsOf y) ((k : ℤ) - 17) =
-        Relations.Stored.storedOrder 17 A.Den (A.g y) ((k : ℤ) - 17) + f y k := by
+      ∀ k : ℕ, k < 24 → polynomialOrder (D.coefficientsOf y) ((k : ℤ) - 19) =
+        Relations.Stored.storedOrder 19 A.Den (A.g y) ((k : ℤ) - 19) + f y k := by
   obtain ⟨stop, ⟨φ, h1⟩, h2⟩ := hT.joined
-  refine ⟨⟨_, _, φ, _, _, K, remainingNumbers Relations.Next.zd 22 Ts tots⟩,
+  refine ⟨⟨_, _, φ, _, _, K, remainingNumbers Relations.Next.zd 24 Ts tots⟩,
     ⟨h1, h2, ?_, fun x hx L hL => ?_, fun y _ _ k hk => ?_⟩, fun y hy hz k hk => ?_⟩
   · exact Int.natCast_ne_zero.2 h.positive.ne'
   · exact mem_hostLabels.2 (Next.labOk_of_mem_remaining
       (tot := fun x : Fin Ts.length => tots.getD x 0) hT.tableProofs x hx L hL)
   · rw [remainingNumbers_getD _ _ _ _ hk, neg_neg]
     rfl
-  · have h3 : -((17 : ℕ) : ℤ) ≤ (k : ℤ) - 17 ∧ (k : ℤ) - 17 ≤ 4 := by omega
-    have h4 : ((k : ℤ) - 17 + (17 : ℕ)).toNat = k := by omega
-    have h5 : polynomialOrder (D.coefficientsOf y) ((k : ℤ) - 17) =
-        if 17 ≤ k then ((D.coefficientsOf y).getD (k - 17) 0 : ℚ) else 0 := by
+  · have h3 : -((19 : ℕ) : ℤ) ≤ (k : ℤ) - 19 ∧ (k : ℤ) - 19 ≤ 4 := by omega
+    have h4 : ((k : ℤ) - 19 + (19 : ℕ)).toNat = k := by omega
+    have h5 : polynomialOrder (D.coefficientsOf y) ((k : ℤ) - 19) =
+        if 19 ≤ k then ((D.coefficientsOf y).getD (k - 19) 0 : ℚ) else 0 := by
       rw [polynomialOrder]
-      by_cases h : 17 ≤ k
-      · have h6 : ((k : ℤ) - 17).toNat = k - 17 := by omega
+      by_cases h : 19 ≤ k
+      · have h6 : ((k : ℤ) - 19).toNat = k - 19 := by omega
         rw [ite_eq_left (by omega), ite_eq_left h, h6]
       · rw [ite_eq_right (by omega), ite_eq_right h]
     rw [h5, target_eq_nextTable_add_final h hT.tableProofs hT.stops hF hy hz hk,
