@@ -43,7 +43,8 @@ lake build QED.FourLoop.GroupV.OtherFive.GroupV478 \
 A plain `lake build` also builds every packed trace and factor module; several of these files need up to 9 GB of
 memory each. With 16 GB of memory, set `LEAN_NUM_THREADS=1`, so that only one file is compiled at a time.
 On 29 December 2026, all 854 added Lean modules built on this set 3 base in 4.66 processor hours,
-with the artifact cache enabled and a peak of 17.0 GiB of accounted build memory. The requested
+with a peak of 17.0 GiB of accounted build memory. Of these modules 449 came compiled from a shared cache of
+earlier builds of the same files, so a build from nothing takes longer. The requested
 axiom checks on the compiled declarations found only `propext`, `Classical.choice` and `Quot.sound`.
 
 The programs that compute the stored numbers are in
