@@ -34,13 +34,14 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   vacuum-polarization insertion in the two-loop vertex (12 diagrams), the light-by-light diagrams
   (6 diagrams) and the diagrams without fermion loops (50 diagrams).
 - **Four loops: started.** This is a sum of 891 Feynman diagrams, computed by Laporta in 2017 after
-  twenty years of work. We are trying to prove the four-loop coefficient in Lean. The first 373 diagrams
+  twenty years of work. We are trying to prove the four-loop coefficient in Lean. The first 413 diagrams
   are proved: 55 of them contribute $-0.4777322672669\ldots$ to the
   coefficient of $(\alpha/\pi)^4$, the 6 of group II(b) contribute $-0.0276752276967\ldots$ (44 decimals), the 3 of group I(c) contribute
   $0.0111309139875\ldots$ (51 decimals), the 15 of group I(d) contribute $0.0495132025595\ldots$ (59 decimals), the 18 of group IV(a) contribute
   $0.5988420720314\ldots$ (50 decimals), the 150 of group III contribute $1.4176872207118\ldots$ (50 decimals),
-  the 60 of group IV(b) contribute $0.8222844858110\ldots$ (50 decimals), the 48 of group IV(c) contribute $-1.1388228764599\ldots$ (50 decimals)
-  and the 18 of group IV(d) contribute $-0.9906072608645\ldots$ (50 decimals).
+  the 60 of group IV(b) contribute $0.8222844858110\ldots$ (50 decimals), the 48 of group IV(c) contribute $-1.1388228764599\ldots$ (50 decimals),
+  the 18 of group IV(d) contribute $-0.9906072608645\ldots$ (50 decimals), and 40 of the 518 diagrams without electron loops
+  (set 3 of group V, in Laporta's numbering) contribute $-0.6219210635350\ldots$ (50 decimals).
   The coefficient itself is open
   ([what this involves](#the-next-phase-four-loops) ·
   [progress by group](#four-loop-progress-the-891-diagrams-by-group)).
@@ -156,13 +157,13 @@ The diagrams fall into 13 groups, according to where closed electron loops appea
 own difficulty and its own meter. The open groups come first, the finished ones below them.
 
 <!-- HQ:fourloops:start -->
-**Updated:** 2026-12-28. **All groups:** `█████████████░░░░░░░░░░░░░░░░░` 373 of 891 diagrams (42%) have a proved number in the working study; 373 of them are checked and merged here.
+**Updated:** 2026-12-29. **All groups:** `██████████████░░░░░░░░░░░░░░░░` 413 of 891 diagrams (46%) have a proved number in the working study; 413 of them are checked and merged here.
 
-#### Still open: 518 diagrams in 1 group
+#### Still open: 478 diagrams in 1 group
 
 | Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |
 | --- | --- | ---: | --- | ---: | --- | --- |
-| **V** | No electron loops at all: four photons on one electron line | −2.1769 | Hardest | 0/518 | `░░░░░░░░░░` | Limits of 63 diagrams proved in the study; numbers still missing |
+| **V** | No electron loops at all: four photons on one electron line | −2.1769 | Hardest | 40/518 | `█░░░░░░░░░` | Set 3 (40 diagrams) proved to 50 decimals and merged; the other 478 diagrams are open |
 
 #### Finished: 373 diagrams in 12 groups
 
@@ -184,9 +185,9 @@ own difficulty and its own meter. The open groups come first, the finished ones 
 `█` checked and merged here · `▒` proved in the working study, not yet checked here · `░` open
 <!-- HQ:fourloops:end -->
 
-A diagram counts as done when Lean proves an interval for the number that its group contributes, including the
-counterterms and the removal of all regulators. An exact formula without a proved number does not count. The meters count diagrams, not effort: the 373 diagrams that come
-first are much easier than most of the rest. The contributions are published values
+A diagram counts as done when Lean proves an interval for the number that its group, or in group V its set, contributes, including the
+counterterms and the removal of all regulators. An exact formula without a proved number does not count. The meters count diagrams, not effort: the diagrams of the groups I to IV
+are much easier than most of the rest. The contributions are published values
 ([Laporta, 2017](https://arxiv.org/abs/1704.06996), Table 2, rounded), given for orientation;
 no proof uses them. The difficulty column is our own judgment.
 
@@ -235,6 +236,12 @@ Group IV(d), 18 diagrams, contributes $-0.99060726086455231504118247586776195021
 electron, and the external field acts on that line. The proof has the same steps, with 298 basic integrals and one combination of eleven more. Two of the
 basic integrals are known exactly for a heavy closed loop; the value of one of them contains $\zeta(5)$.
 
+Set 3 of group V in Laporta's numbering, 40 diagrams, contributes $-0.621921063535072522104091223479317643540828610974672004396895089802$ with an error of at most $10^{-50}$
+([theorem](QED/FourLoop/GroupV/SetThree/Coefficient.lean), [audit](docs/campaign/FOUR-V-SET3-AUDIT.md)). These are the diagrams in which one photon passes across the
+external vertex, one photon lies on one side of it and two lie on the other. Their counterterms are included. The proof writes the contribution as a limit of
+dimensionally regularized integrals, computes the traces in Lean, reduces them to 123 integrals with stored certificates, and solves the differential equations
+of 358 functions of the momentum. It is one of the sets that Laporta lists as gauge invariant; Lean computes it in Feynman gauge and proves nothing about other gauges.
+
 The groups IV(b), IV(c) and IV(d), 126 diagrams, have exact formulas: the contribution of each group is an explicit, absolutely convergent
 integral, proved from the Feynman rules ([IV(b)](QED/FourLoop/SetFour/LoopGroupB.lean), [IV(c)](QED/FourLoop/SetFour/OpenGroup.lean),
 [IV(d)](QED/FourLoop/SetFour/InnerGroup.lean); audits [IV(b), IV(c)](docs/campaign/FOUR-IVBC-AUDIT.md), [IV(d)](docs/campaign/FOUR-IVD-AUDIT.md)).
@@ -244,8 +251,8 @@ For these three groups Lean also proves the step from which the decimals are com
 an explicit finite sum of dimensionally regularized integrals tends to it as the dimension goes to four, through irrational values above four ([IV(b)](QED/FourLoop/LoopB/LinkGroup.lean),
 [IV(c)](QED/FourLoop/LoopC/LinkGroup.lean), [IV(d)](QED/FourLoop/LoopD/LinkGroup.lean)). This gives no decimals by itself.
 
-The statements for the groups I(c), I(d), II(b), III and IV are not frozen yet.
-Together, 373 of the 891 diagrams are done.
+The statements for the groups I(c), I(d), II(b), III and IV and for set 3 of V are not frozen yet.
+Together, 413 of the 891 diagrams are done.
 
 **What makes a group easy or hard**
 
@@ -264,8 +271,8 @@ Together, 373 of the 891 diagrams are done.
 - **Group V: no electron loops (518 diagrams).** This is the real obstacle. No electron loop means that the massive-photon
   idea does not apply. All four photons are attached to one electron line, in 74 basic
   patterns (47 up to mirror image), with overlapping infinities. This is where Laporta's reduction is needed, and
-  this group has the largest contribution. **Whether four loops can be completed depends on this group.** The first
-  test is to carry one hard family of these diagrams all the way to a proved number.
+  this group has the largest contribution. **Whether four loops can be completed depends on this group.** Laporta divides
+  it into six sets by the number of photons on the two sides of the external vertex and across it. Set 3 in his numbering, 40 diagrams, has a proved number; five sets are open.
 
 ## Progress
 
@@ -288,10 +295,10 @@ become precise; changes to their scope must be recorded.
 | Complete two-loop calculation | 5/5 | `██████████` 100% | Complete |
 | Complete three-loop calculation | 9/9 | `██████████` 100% | Complete |
 | Muon and tau terms at three loops | 5/5 | `██████████` 100% | Complete |
-| [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 373/891 | `████░░░░░░` 42% | In progress |
+| [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 413/891 | `█████░░░░░` 46% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 14329. **Total lines of Lean code:** 4,147,988.
+**Tracked Lean source files:** 15915. **Total lines of Lean code:** 5,129,616.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and
@@ -394,8 +401,8 @@ documented with its evidence in
 
 ## Next steps
 
-- **Four loops.** Described [above](#the-next-phase-four-loops). First, finish group II, and carry one hard
-  family of group V to a proved number, to measure what the full calculation would cost.
+- **Four loops.** Described [above](#the-next-phase-four-loops). Prove the number of the other
+  478 diagrams of group V, as one sum.
 - **Later.** Five loops and a comparison with the measured value of $a_e$; see the
   [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases).
 
@@ -443,7 +450,7 @@ documented with its evidence in
 | [QED/GradedProof/](QED/GradedProof) | The model with counterterms graded by order, used from the two-loop LSZ amplitude on |
 | [QED/Chain/](QED/Chain), [QED/ThreeLoopD/](QED/ThreeLoopD), [QED/ThreeLoopE/](QED/ThreeLoopE) | Three loops: values of the vacuum-polarization sets, and the reductions and master integrals of the light-by-light set (d) and of the set without fermion loops (e) |
 | [QED/ChainProof/](QED/ChainProof), [QED/TotalProof/](QED/TotalProof) | Three loops: the links from the model to these values, set by set, and the assembly of the total |
-| [QED/FourLoop/](QED/FourLoop) | Four loops: the list of all diagrams, the regulated limits and the numbers of the groups I, II, III and IV, the exact formulas of IV(b), IV(c) and IV(d); the generated tables of the first 55 diagrams come from [scripts/numerics/four_loop/](scripts/numerics/four_loop), and generators for the data of I(c), I(d), II(b) and III are in [scripts/numerics/four_loop_decimals/](scripts/numerics/four_loop_decimals) |
+| [QED/FourLoop/](QED/FourLoop) | Four loops: the list of all diagrams, the regulated limits and the numbers of the groups I, II, III and IV and of set 3 of group V, the exact formulas of IV(b), IV(c) and IV(d); the generated tables of the first 55 diagrams come from [scripts/numerics/four_loop/](scripts/numerics/four_loop), and generators for the data of I(c), I(d), II(b) and III are in [scripts/numerics/four_loop_decimals/](scripts/numerics/four_loop_decimals) |
 | [QED/DimReg/](QED/DimReg), [QED/Polylog/](QED/Polylog) | Tools: parametric integrals in $d$ dimensions, and polylogarithms with certified enclosures |
 | [QED/Numerics/](QED/Numerics), [certificates/](certificates) | Certified numerics: integer interval arithmetic, the box-partition quadrature checker with its soundness theorem, the Pauli form-factor certificates, and their provenance and replay |
 | [QEDChallenge.lean](QEDChallenge.lean), [QEDSolution.lean](QEDSolution.lean), [comparator.json](comparator.json) | Comparator challenge: a Mathlib-only statement of the headline theorem and its proof from the library |
@@ -476,6 +483,20 @@ its provider outside the allowlist. No `DRAFT_SORRY` body is registered at prese
 including the headlines of the sets (a) to (e), of the three-loop total and of the total with muon and tau (HMμτ) (decision D-74), the two-loop headline with heavy leptons (HM₂)
 (decision D-51), the two-loop headline theorem (decisions D-41, D-43, D-46) and its companion (HV₀),
 that every term of the vertex of order $e^5$ is a genuine integral (decision D-45).
+
+`lake build` also compiles set 3 of group V, whose files are nearly all stored numbers. They need about 17.6 hours of processor time
+(measured on a shared machine). With 16 GB of memory one file can be compiled at a time (tested for the largest file):
+`LEAN_NUM_THREADS=1 lake build`. A plain `lake build` compiles several files at once and can then need several times as much memory.
+The merge of set 3 adds 0.88 GB to a download of the repository, and a fresh clone has 3.85 GB with all files.
+
+A file that uses the theorem of set 3 should begin with `module`: its import then takes about 4 s and 2.5 GB of memory. An ordinary file loads all
+stored numbers, about 17 s and 15.3 GB (measured on a shared machine, mapped files included).
+
+To build without set 3, name the modules outside the folder of group V (`lake build QED` would build set 3 too). About 150 of the new general files are still built, because they lie in other folders or are imported from there:
+
+```bash
+lake build $(git ls-files QED.lean 'QED/*.lean' | grep -v '^QED/FourLoop/GroupV/' | sed 's/\.lean$//; s#/#.#g; s/^/+/')
+```
 
 Every regular `.lean` file must be a Lean module. Landings run the
 `lean-project-architecture` skill's `check_lean_modules.py --root .`. On this

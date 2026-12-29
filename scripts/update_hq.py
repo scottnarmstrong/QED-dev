@@ -153,9 +153,11 @@ def render_four(data: dict) -> str:
         part = [group for group in groups if (group["here"] == group["diagrams"]) == finished]
         if not part:
             continue
+        # An open group counts only with the diagrams that are not merged yet.
+        count = sum(group["diagrams"] - (0 if finished else group["here"]) for group in part)
         lines.extend([
             "",
-            f"#### {title}: {sum(group['diagrams'] for group in part)} diagrams in {len(part)} "
+            f"#### {title}: {count} diagrams in {len(part)} "
             f"group{'s' if len(part) > 1 else ''}",
             "",
             "| Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |",
