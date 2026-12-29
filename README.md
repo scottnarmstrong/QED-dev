@@ -38,7 +38,7 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   are proved: 55 of them contribute $-0.4777322672669\ldots$ to the
   coefficient of $(\alpha/\pi)^4$, the 6 of group II(b) contribute $-0.0276752276967\ldots$ (44 decimals), the 3 of group I(c) contribute
   $0.0111309139875\ldots$ (51 decimals), the 15 of group I(d) contribute $0.0495132025595\ldots$ (59 decimals), the 18 of group IV(a) contribute
-  $0.5988420720314\ldots$ (20 decimals), the 150 of group III contribute $1.4176872207118\ldots$ (50 decimals),
+  $0.5988420720314\ldots$ (50 decimals), the 150 of group III contribute $1.4176872207118\ldots$ (50 decimals),
   the 60 of group IV(b) contribute $0.8222844858110\ldots$ (50 decimals), the 48 of group IV(c) contribute $-1.1388228764599\ldots$ (50 decimals)
   and the 18 of group IV(d) contribute $-0.9906072608645\ldots$ (50 decimals).
   The coefficient itself is open
@@ -176,7 +176,7 @@ own difficulty and its own meter. The open groups come first, the finished ones 
 | **II(b)** | Two-loop vertex; one electron loop on each of its two photons | −0.0277 | Medium | 6/6 | `██████████` | Number proved to 44 decimals and merged |
 | **II(c)** | Two-loop vertex; two electron loops on the same photon | −0.0735 | Medium | 12/12 | `██████████` | Number proved and merged |
 | **III** | Three-loop vertex without electron loops; one electron loop on one photon | 1.4177 | Hard | 150/150 | `██████████` | Number proved to 50 decimals and merged |
-| **IV(a)** | Light-by-light; an electron loop on one of the photons | 0.5988 | Hard | 18/18 | `██████████` | Number proved to 20 decimals and merged |
+| **IV(a)** | Light-by-light; an electron loop on one of the photons | 0.5988 | Hard | 18/18 | `██████████` | Number proved to 50 decimals and merged |
 | **IV(b)** | Light-by-light; an extra photon inside the closed loop | 0.8223 | Hard | 60/60 | `██████████` | Number proved to 50 decimals and merged |
 | **IV(c)** | Light-by-light; an extra photon on the electron's own line | −1.1388 | Hard | 48/48 | `██████████` | Number proved to 50 decimals and merged |
 | **IV(d)** | Light-by-light, with the external field on the electron's own line instead of on the closed loop | −0.9906 | Hard | 18/18 | `██████████` | Number proved to 50 decimals and merged |
@@ -210,9 +210,11 @@ Group I(d) contributes $0.049513202559526235110472234651204851710453970905483753
 ([theorem](QED/FourLoop/SetOneD/Decimals.lean), [audit](docs/campaign/FOUR-ID-DECIMALS-AUDIT.md)). Its proof writes the three-loop correction to the photon
 in terms of 38 basic integrals, proves their differential equations in Lean and solves them with exact integer arithmetic.
 
-Group IV(a) contributes $0.5988420720314218204646$ with an error of at most $10^{-20}$
-([theorem](QED/FourLoop/SetFourA/Num/Grid/Final.lean), [audit](docs/campaign/FOUR-IVA-DECIMALS-AUDIT.md)). It is the first group with
-light-by-light scattering at four loops; Lean checks a three-dimensional numerical integration with exact error bounds.
+Group IV(a), 18 diagrams, contributes $0.5988420720314218204646495132017477278361449958473783923$ with an error of at most $10^{-50}$
+([theorem](QED/FourLoop/LoopA/NumA/Decimals.lean), [audit](docs/campaign/FOUR-IVA-DECIMALS-AUDIT.md)). It is light-by-light scattering with an electron
+loop on one of the photons. Its proof writes the contribution as an integral over the mass of one photon, proves the differential equations of
+57 functions of this mass in Lean and follows an approximate solution of the adjoint equations from infinity to the mass 0 with exact arithmetic.
+The 144 files of this proof compile in 51 minutes of processor time.
 
 Group III, 150 diagrams, contributes $1.4176872207118167212896498494741339359777867083841036$ with an error of at most $10^{-50}$
 ([theorem](QED/FourLoop/SetThree/Decimals.lean), [audit](docs/campaign/FOUR-III-DECIMALS-AUDIT.md)). Its proof writes the three-loop vertex with a
@@ -289,7 +291,7 @@ become precise; changes to their scope must be recorded.
 | [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 373/891 | `████░░░░░░` 42% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 14650. **Total lines of Lean code:** 4,221,343.
+**Tracked Lean source files:** 14329. **Total lines of Lean code:** 4,147,988.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and
@@ -441,7 +443,7 @@ documented with its evidence in
 | [QED/GradedProof/](QED/GradedProof) | The model with counterterms graded by order, used from the two-loop LSZ amplitude on |
 | [QED/Chain/](QED/Chain), [QED/ThreeLoopD/](QED/ThreeLoopD), [QED/ThreeLoopE/](QED/ThreeLoopE) | Three loops: values of the vacuum-polarization sets, and the reductions and master integrals of the light-by-light set (d) and of the set without fermion loops (e) |
 | [QED/ChainProof/](QED/ChainProof), [QED/TotalProof/](QED/TotalProof) | Three loops: the links from the model to these values, set by set, and the assembly of the total |
-| [QED/FourLoop/](QED/FourLoop) | Four loops: the list of all diagrams, the regulated limits and the numbers of the groups I, II, III and IV, the exact formulas of IV(b), IV(c) and IV(d); the generated tables of the first 55 diagrams come from [scripts/numerics/four_loop/](scripts/numerics/four_loop), and generators for the data of I(c), I(d), II(b), III and IV(a) are in [scripts/numerics/four_loop_decimals/](scripts/numerics/four_loop_decimals) |
+| [QED/FourLoop/](QED/FourLoop) | Four loops: the list of all diagrams, the regulated limits and the numbers of the groups I, II, III and IV, the exact formulas of IV(b), IV(c) and IV(d); the generated tables of the first 55 diagrams come from [scripts/numerics/four_loop/](scripts/numerics/four_loop), and generators for the data of I(c), I(d), II(b) and III are in [scripts/numerics/four_loop_decimals/](scripts/numerics/four_loop_decimals) |
 | [QED/DimReg/](QED/DimReg), [QED/Polylog/](QED/Polylog) | Tools: parametric integrals in $d$ dimensions, and polylogarithms with certified enclosures |
 | [QED/Numerics/](QED/Numerics), [certificates/](certificates) | Certified numerics: integer interval arithmetic, the box-partition quadrature checker with its soundness theorem, the Pauli form-factor certificates, and their provenance and replay |
 | [QEDChallenge.lean](QEDChallenge.lean), [QEDSolution.lean](QEDSolution.lean), [comparator.json](comparator.json) | Comparator challenge: a Mathlib-only statement of the headline theorem and its proof from the library |

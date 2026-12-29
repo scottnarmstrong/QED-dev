@@ -1,5 +1,8 @@
 # Four loops, the decimals of group IV(a) (18 diagrams): audit and checks
 
+**Since D-96 the number is proved to 50 decimals by a new proof; its audit is in the [last section](#the-new-proof-with-50-decimals-d-96).** The sections before it
+describe the first proof (20 decimals, D-81). Its files are no longer in the repository, except `Final.lean`, whose theorems now follow from the new one.
+
 Record of 2026-12-27. The statement, the numerical method and the data were audited by one independent AI agent reader who had no part in the proofs.
 This is not a refereed review by people.
 
@@ -73,3 +76,38 @@ The difference is 5·10⁻²³. The published value is a comparison only. It is 
 ## Open remarks
 
 None that blocks the result. The bounds for the analytic continuation are larger than necessary by many orders of magnitude; this costs computing time only.
+
+## The new proof with 50 decimals (D-96)
+
+Record of 2026-12-28. The new files were audited by two independent AI agent readers who had no part in the proofs. This is not a refereed review by people.
+
+**What is proved.** `coefficient_IVa_near` in [Decimals.lean](../../QED/FourLoop/LoopA/NumA/Decimals.lean), namespace `QED.FourLoop.LoopA.NumA`: every coefficient A of (α/π)⁴ of
+group IV(a) satisfies |A − 0.5988420720314218204646495132017477278361449958473783923| ≤ 10⁻⁵⁰. The only hypothesis is that A is a coefficient of the group. The two theorems of
+[Final.lean](../../QED/FourLoop/SetFourA/Num/Grid/Final.lean) (error 10⁻²⁰) have the same statements as before and follow from it.
+
+**How.** The coefficient is an integral over the mass of one photon. The integrand is a limit of dimensionally regularized integrals, which stored certificates reduce to 57 functions.
+Lean proves the differential equations of these functions and their behaviour at both ends. An approximate solution of the adjoint equations is followed from infinity to the mass 0;
+the kernel tests the equations, every residual, the joints and the ends. Nothing is assumed about the stored numbers.
+
+**What the readers checked.**
+- Part 1 (first reader), integral over the photon mass and link to the exact formula: passed. The statements were compared with a separate text of the claims; the factor of the target was derived by hand, and its 1,149 labels agree with the output of
+  another program. 36 false inputs were refused. The reader compiled the 18 files of this part from source.
+- Part 2 (second reader), families of integrals and general theorems for the ends of a row: passed. The test at the ends was compared with the exact criterion in 5,040 cases and accepted nothing false. Changed tables of convergence,
+  bounds and limits, and changes in three of the certificates, were refused, or accepted only where the changed statement stays true. One remark for later use: the test refuses
+  some true limits that do not occur here.
+- Part 3 (second reader), the row and the assembly: passed. The 44 further equations used at the two ends are proved, and the reader also compared 25 of them with an exact computation outside Lean. Changes in the
+  system, bounds, legs, joints and ends of the real row were refused, except where the changed statement stays true or another theorem of the proof checks the changed entry. The reader compiled 65 files from
+  source, byte for byte equal to the build. The sum of all errors is 2.5·10⁻⁵¹.
+- Part 4 (second reader), the certificates of the equations and of the target, and the joint commit: passed, on the joint commit of all files. The final theorems have no premise about data; every definition below their statements is the one of the
+  earlier `main`. All 46 equations from certificates and the 11 equations of constant functions enter the proof. No file, document or frozen statement that stays needs a deleted theorem.
+
+**Compilation and axioms.** All 144 new and changed files were compiled from source with an empty cache, without an error, in 51 minutes of processor time (3,072 s, user and system; 23 minutes on the clock; largest process 5.6 GB). The four final theorems, and all 6,849 constants of these files with everything below them (218,084 constants), use only `propext`, `Classical.choice` and `Quot.sound`; the new files declare no axiom. Below the statements of the two theorems of D-81 are the same 5,342 constants as before, with the same types and values; below those of the two new theorems is no constant from a new file.
+
+**Sealed statements.** The parallel version of the check of the frozen statements passed on the commit with the Lean files, with 326 names. The original version (`scripts/check_frozen_anchors.py`)
+was started on the same files; the landing does not wait for it.
+
+**Limits of the audit.** Three of the certificates were tested with false inputs, the others not; that a certificate which passes the test gives a true equation is a theorem in Lean. No second proof checker was used.
+
+**Size.** The statement above that no file is larger than 1.5 MB holds only for the first proof. In the new one six files are larger: `Leg09` (2.15 MB), `TargetRows0` (1.81 MB), `Leg00` (1.63 MB), `Leg04` (1.61 MB), `SystemRows1` (1.55 MB) and `SystemRows4` (1.50 MB).
+
+**Comparison with the literature.** Laporta (2017), arXiv:1704.06996, Table 2: 0.598842072031421820464649513201747727836. The proved value rounds to it. The published value is not used in any proof.
