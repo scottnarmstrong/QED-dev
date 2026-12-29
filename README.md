@@ -242,6 +242,9 @@ external vertex, one photon lies on one side of it and two lie on the other. The
 dimensionally regularized integrals, computes the traces in Lean, reduces them to 123 integrals with stored certificates, and solves the differential equations
 of 358 functions of the momentum. It is one of the sets that Laporta lists as gauge invariant; Lean computes it in Feynman gauge and proves nothing about other gauges.
 
+For all 518 diagrams of group V together, Lean proves that the contribution exists, is unique and is the sum of the contributions of the six sets. This gives no number yet
+([general theorems](docs/campaign/FOUR-V-GENERAL.md)).
+
 The groups IV(b), IV(c) and IV(d), 126 diagrams, have exact formulas: the contribution of each group is an explicit, absolutely convergent
 integral, proved from the Feynman rules ([IV(b)](QED/FourLoop/SetFour/LoopGroupB.lean), [IV(c)](QED/FourLoop/SetFour/OpenGroup.lean),
 [IV(d)](QED/FourLoop/SetFour/InnerGroup.lean); audits [IV(b), IV(c)](docs/campaign/FOUR-IVBC-AUDIT.md), [IV(d)](docs/campaign/FOUR-IVD-AUDIT.md)).
@@ -298,7 +301,7 @@ become precise; changes to their scope must be recorded.
 | [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | 413/891 | `█████░░░░░` 46% | In progress |
 | Experimental comparison | 0/4 | `░░░░░░░░░░` 0% | Planned |
 
-**Tracked Lean source files:** 15915. **Total lines of Lean code:** 5,129,616.
+**Tracked Lean source files:** 15944. **Total lines of Lean code:** 5,137,428.
 <!-- HQ:progress:end -->
 
 The [progress ledger](docs/campaign/progress.json) is the source of these meters, and
