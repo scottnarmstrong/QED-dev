@@ -24,17 +24,23 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   $\frac{197}{144}+\frac{\pi^2}{12}-\frac{\pi^2}{2}\ln2+\frac34\zeta(3)=-0.328478965\ldots$
   (Petermann and Sommerfield, 1957), and the
   smaller contributions from muon and tau loops.
-- **Three loops: done.** Lean proves the exact three-loop coefficient of the electron,
-  $A_1^{(6)}=1.181241456\ldots$, in the closed form of Laporta and Remiddi (1996). This is the part
-  that does not depend on lepton masses. With the smaller muon and tau contributions, Lean proves that the
+- **Three loops: done.** [Levine and Wright (1971)](https://doi.org/10.1103/PhysRevLett.26.1351)
+  gave the first numerical estimate of the mass-independent coefficient, $1.49(20)$, by combining
+  their calculation of the 50 diagrams without electron loops with earlier results for the other 22.
+  [Cvitanović and Kinoshita (1974)](https://doi.org/10.1103/PhysRevD.10.4007) obtained $1.195(26)$.
+  Lean proves the exact coefficient $A_1^{(6)}=1.181241456\ldots$ in the closed form of
+  [Laporta and Remiddi (1996)](https://arxiv.org/abs/hep-ph/9602417).
+  With the smaller muon and tau contributions, Lean proves that the
   three-loop coefficient lies between $1.181233$ and $1.181235$ at the measured mass ratios. This is
   narrow enough to see the effect of the muon, but not that of the tau.
   The electron coefficient sums 72 Feynman diagrams in five groups: the two-loop
   vacuum-polarization insertion (3 diagrams), the chain of two one-loop bubbles (1 diagram), the
   vacuum-polarization insertion in the two-loop vertex (12 diagrams), the light-by-light diagrams
   (6 diagrams) and the diagrams without fermion loops (50 diagrams).
-- **Four loops: started.** This is a sum of 891 Feynman diagrams, computed by Laporta in 2017 after
-  twenty years of work. We are trying to prove the four-loop coefficient in Lean. The first 413 diagrams
+- **Four loops: started.** [Kinoshita and Lindquist (1981)](https://doi.org/10.1103/PhysRevLett.47.1573)
+  first estimated the sum of the 891 mass-independent diagrams numerically as $-0.8(2.5)$.
+  [Laporta (2017)](https://arxiv.org/abs/1704.06996) computed it to 1100 digits.
+  We are trying to prove the four-loop coefficient in Lean. The first 413 diagrams
   are proved: 55 of them contribute $-0.4777322672669\ldots$ to the
   coefficient of $(\alpha/\pi)^4$, the 6 of group II(b) contribute $-0.0276752276967\ldots$ (44 decimals), the 3 of group I(c) contribute
   $0.0111309139875\ldots$ (51 decimals), the 15 of group I(d) contribute $0.0495132025595\ldots$ (59 decimals), the 18 of group IV(a) contribute
@@ -116,10 +122,11 @@ diagrams**. Its coefficient, which multiplies $(\alpha/\pi)^4$, is
 
 $$A_1^{(8)}=-1.912245764926\ldots$$
 
-Stefano Laporta computed it to 1100 digits and published it in 2017
-([arXiv:1704.06996](https://arxiv.org/abs/1704.06996)), completing what he calls a twenty-year effort.
-It agrees with the earlier, less precise value $-1.91298(84)$ that Kinoshita and his coworkers found by
-direct numerical integration.
+[Kinoshita and Lindquist (1981)](https://doi.org/10.1103/PhysRevLett.47.1573) published the first
+numerical estimate, $-0.8(2.5)$. [Aoyama, Hayakawa, Kinoshita and Nio (2015)](https://arxiv.org/abs/1412.8284)
+obtained $-1.91298(84)$ by numerical integration. [Laporta (2017)](https://arxiv.org/abs/1704.06996)
+computed the value above to 1100 digits and fitted a semi-analytic expression, completing what he calls a
+twenty-year effort.
 
 **How Laporta did it.** Not by hand: the main part of the calculation ran on a computing cluster and a
 supercomputer in Zurich.
