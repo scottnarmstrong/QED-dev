@@ -3832,3 +3832,11 @@ only when its theorems are proved and the user approves the merge.
 8. **Audit.** Two independent agent readers in four parts: the integral over the photon mass, the general theorems, the row, and the joint commit with the certificates. All four passed. The readers were AI agents; this is not a refereed review by people ([record](FOUR-IVA-DECIMALS-AUDIT.md)).
 9. **Count.** Unchanged: 373 of 891 diagrams have proved decimals.
 10. **Not frozen.** No statement of IV(a) is frozen; that needs a separate approval.
+
+## D-98. Record of 2026-12-29: a faster pattern for imports in the check of the frozen statements
+
+1. **Approval.** The user of the he6 session, on 2026-12-29: "yes to the script fix", in answer to the question whether the check script on `main` may get a one-line change that makes it faster.
+2. **Change.** One line of [`scripts/check_frozen_anchors.py`](../../scripts/check_frozen_anchors.py): the pattern that finds the `import` lines of a Lean file begins with `^[^\S\n]*` instead of `^\s*`. With the old pattern the search started again at every blank line and went through all blank lines after it, which takes hours for a file of several megabytes whose long texts are masked by blank lines. An `import` line is still found from the beginning of its own line, so the same names are found. No rule of the check is changed.
+3. **Test.** Old and new pattern give the same names in the same order on 14,099 of the 14,329 Lean files of `main` (all below 300 kB; 54,003 imports) and on 1,000,000 random texts, 40,169 of them with an import. A second AI agent, who audits the next Lean files and did not write the change, read it and compared both patterns on 400,000 further random texts and on the first 60,000 characters of 15,681 Lean files, without a difference. The changed script passes on `main`: "FROZEN-ANCHOR GUARD OK", in 13 minutes on a busy machine.
+4. **Not changed.** `QED/Frozen/`, the manifest and all Lean files.
+5. **Number of this record.** D-97 is reserved for a record in preparation.
