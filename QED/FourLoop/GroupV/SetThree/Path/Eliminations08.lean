@@ -1,0 +1,3692 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.GroupV.Path.SectorSound
+public import QED.FourLoop.GroupV.SetThree.Path.Sectors08
+public meta import QED.FourLoop.GroupV.Path.EliminationText
+
+/-!
+# Elimination in sectors of the path of set 3
+
+For each sector the relations in blocks, with the operations of the elimination modulo a prime. The
+command `path_elimination` of `EliminationText.lean` reads them. The last theorem for each sector is
+`result`: if the labels that it takes from other sectors have their stored values, then the stored
+labels of the sector have theirs.
+-/
+
+@[expose] public section
+
+set_option linter.style.longLine false
+
+open QED.FourLoop.GroupV.Path
+
+namespace QED.FourLoop.GroupV.SetThree.Path.Sector0_702
+
+path_elimination "
+B
+r46
+B
+r118
+B
+r146
+B
+r207
+B
+r249
+B
+r252
+B
+r255
+B
+r257
+B
+r262
+B
+r264
+B
+r269
+B
+r273
+B
+r292
+B
+r296
+B
+r337
+B
+r3
+r4 0:1
+B
+r151
+B
+r156
+B
+r166
+B
+r171
+B
+r12
+r15 0:1
+B
+r13
+r16 0:1
+B
+r21
+r22 0:1
+B
+r316
+B
+r321
+B
+r26
+r27 0:1
+B
+r48
+r53 0:1
+B
+r49
+r54 0:1
+B
+r51
+r56 0:2147483646
+B
+r57
+B
+r71
+r76 0:1
+B
+r72
+r77 0:1
+B
+r73
+r78 0:1
+B
+r81
+r84 0:1
+B
+r117
+B
+r88
+r91 0:1
+B
+r89
+r92 0:1
+B
+r96
+r97 0:1
+B
+r101
+r104 0:1
+B
+r102
+r105 0:1
+B
+r110
+r111 0:1
+B
+r157
+r172 0:1
+B
+r159
+r174 0:2147483646
+B
+r175
+B
+r260
+r261 0:1
+B
+r263
+r265 0:1
+B
+r272
+B
+r332
+r333 0:1
+B
+r335
+B
+r247
+r250
+r253 0:2147483645 1:1
+B
+r267
+B
+r248
+r251
+r254 0:2147483645 1:1
+B
+r256
+B
+r266
+r268
+r270 0:2147483645 1:1
+B
+r271
+B
+r94
+r306
+r288
+r10
+r25
+r38
+r0 5:2147483646
+r40 6:1
+r42 7:2130771712
+r58
+r1 9:2147483646
+r61
+r6 11:2147483646
+r68
+r69
+r147
+r184
+r5 16:2147483646
+r185
+r199
+r19 19:2147483646
+r202
+r286
+r287
+r290
+r293
+r304
+r305
+r325
+r23 28:2147483646
+r24
+r39
+r139
+r140
+r294
+r60 7:2130771713 10:1
+r59 6:2147483646 7:16711934 35:1
+r9 17:1 36:1073741824
+r141 36:2143289343
+r143 36:2143289343
+r2 39:2147483646
+r41 7:2130771712 31:1 40:2130902273
+r62 6:2147483646 7:16711934 8:1 12:2147483646 31:2147483646 36:2147483646 40:50005242 41:1
+r11 36:1073741824 40:2130771713 42:1535077887
+r204 30:2147483646 36:1 38:2147483646 39:2147483646 40:2130771713 42:305547483
+r189 3:2147483646 37:2130640638 40:2130771713
+r188 39:1 40:16711934 45:1
+r142 32:1 36:1069547520 46:1073807359
+r144 33:2 40:2114059778
+r203 30:1 32:2147483646 36:1073741823 38:1 39:1 42:1228350683 44:1 46:1073676287 47:1
+r291 46:2143289344
+r205 4:1 15:1 21:2147483646 33:2147483645 39:1 40:2130771712 42:614765202 43:2147483646 46:2147483646 48:1 49:1
+r201 20:2 37:2130640637
+r200 17:2147483646 36:1073741823 37:33686020 52:1
+r85 29:1 53:1073741824
+r187 17:1 36:1 37:2130640637 47:2147483646 53:1073676288
+r20 18:1 37:16843009 55:2147483646
+r186 36:1073741823 38:1 47:1 53:1073807359 55:1
+r67 53:2143289344 57:1073741824
+r289 57:1071644672
+r312 14:1073741823 34:2147483646 51:1612709887 56:1073151963 57:534773760
+r311 23:1227170962 25:1073741824 34:1 46:534773760 50:613585481 51:534773760 57:1612709887 60:1
+r87 27:2 56:1179721
+r309 13:2147483646 46:1 53:4194304 56:1533898166 61:2147352576
+r308 22:306858277 24:2 46:1073741823 57:2143289343 59:306858277 61:131071 63:1
+r86 26:1 53:1069547520
+r307 53:1073741824 57:1610612736 58:1073741823 64:536838144
+r339 0:3 54:319182706
+r338 29:2147483646 53:1073741823 54:1189935529 67:1
+r327 53:1073741823 57:1610612735 58:1073741824 66:920312685 68:1073807359
+r328 29:1 53:1073741824 54:319182706 68:1073676288 69:1840662821
+B
+r35
+B
+r63
+B
+r124
+B
+r125
+B
+r132
+B
+r135
+B
+r240
+B
+r244
+B
+r274
+B
+r277
+B
+r278
+B
+r297
+B
+r329
+B
+r344
+B
+r370
+B
+r372
+B
+r373
+B
+r374
+B
+r375
+B
+r383
+B
+r384
+B
+r8
+r241 0:1
+B
+r242
+B
+r243
+B
+r43
+r245 0:2147483646
+B
+r45
+B
+r95
+r326 0:1
+B
+r283
+B
+r98
+r342 0:1073741824
+B
+r343
+B
+r99
+r340 0:1
+B
+r345
+B
+r217
+r28 0:2147483646
+r218 1:2147483646
+B
+r108
+r350 0:1
+B
+r351
+B
+r109
+r349 0:1
+B
+r382
+r392 0:2147483646
+r391 1:1
+B
+r70
+r100
+r341 0:1073741824
+r346 1:1073741824 2:2147483646
+B
+r284
+r330 0:1073741824
+r331 1:1
+r362 2:2147483646
+B
+r258
+r388 0:2147483646
+r377
+r378 2:1
+r387 1:1 3:3
+B
+r376
+B
+r275
+r295 0:1
+r276
+r298 2:1
+r352 1:1 2:2 3:1073741823
+B
+r371
+r379
+r380
+r389 2:1
+r390 0:2147483646 3:1
+B
+r381
+B
+r401
+B
+r393
+r396 0:1
+B
+r395
+B
+r402
+B
+r399
+B
+r403
+B
+r246
+r259
+r386 0:715827882
+r385 2:1
+r394 3:2147483644
+r398 4:1
+r397 5:2147483645
+r404 6:2147483646
+r405 0:2147483646 1:1073741823 7:1073741824
+r400 0:1 8:1
+B
+r126
+r127
+r133
+r280
+r317
+r353
+r30
+r192
+r193 7:1
+r196 8:1
+r152
+r314
+r336
+r119 12:1
+r363 13:1073741823
+r354
+r355 6:2147483646
+r168
+r198 9:2147483646
+r322
+r364 14:715827881
+r360 15:2147483646
+r153
+r129
+r149 23:1
+r145 0:1073741824 24:1073741824
+r219 23:2147483646 24:1073741824 25:2147483645
+r7 17:1 24:1073741824 26:715827882
+r221 24:1073741824 26:1431655765 27:1073741823
+r222 22:2130771712 28:11141290
+r194 22:16711934 28:1420514476
+r237 22:2130771713 28:1442797054 30:1
+r148 1:1 16:2130902273 29:2147483646
+r130
+r150 33:1
+r220 16:16581374 29:1 32:1 33:2 34:1073741823
+r134
+r191 36:1
+r190 2:1073741824 37:1073741824
+r235 36:2147483646 37:1073741824 38:2147483645
+r29 18:1 31:1 37:1073741824 39:715827882
+r236 31:2147483646 37:1073741824 39:1431655765 40:1073741823
+r112 41:715827882
+r334 20:1 41:1431655765 42:16843010
+r33 19:1 43:255
+r310 3:1073741824
+r357 11:2147483646 45:1
+r359 43:2147483392 44:1073741823 45:167716094 46:1526754688
+B
+r164
+B
+r165
+B
+r167
+B
+r195
+B
+r197
+B
+r154
+r155
+r169 1:1
+r223 0:1 1:2 2:1073741823
+B
+r170
+B
+r36
+r44 0:1073741824
+r37
+r47 2:1
+r64 1:1 2:2 3:1073741823
+B
+r52
+B
+r365
+B
+r366
+B
+r55
+r50 0:1
+r65 1:1073741823
+B
+r66
+r367 0:131071
+r368 1:1
+r224 2:2147483646
+B
+r158
+r173 0:2147483646
+B
+r211
+B
+r80
+r114 0:2147483646
+r75
+r116
+r356 2:2147352572 3:306858278
+B
+r83
+B
+r93
+r121 0:2147483646
+r90
+r122
+r361 2:2147352572 3:306858278
+B
+r282
+r318 0:2147483646
+B
+r178
+r227 0:2147483646
+r161
+r231
+r369 2:2147352572 3:306858278
+B
+r182
+B
+r120
+r279
+r313 0:2147483646 1:1
+r281
+r315 3:1
+r358 0:1 2:1 3:2 4:1073741823
+B
+r136
+r209
+r215 1:1
+r239
+r34 2:1 3:2147483646
+r206 0:1073741824 4:1
+r137
+r208 6:1
+r238 4:2147483646 5:1 6:2 7:1073741823
+B
+r210
+B
+r212
+B
+r213
+B
+r214
+B
+r216
+B
+r128
+r14
+r17
+r31 1:2147483646 2:2147483646
+r32 1:2147352576
+r138 4:1
+r225 4:2147483646
+r176 0:2147483646 3:1073676286 5:536838143
+r160 2:1073676288 3:536838144 5:268419072 7:1073741824
+r131 3:1073807359 5:1610645503 7:1073741824 8:2147483646
+B
+r18
+B
+r226
+B
+r229
+B
+r230
+B
+r232
+B
+r299
+B
+r300
+B
+r302
+B
+r177
+r179 0:1
+B
+r162
+r181 0:1
+r163 1:1073741824
+r180 1:2147483646 2:2147483646
+B
+r183
+B
+r228
+B
+r233
+B
+r234
+B
+r319
+r320
+r74
+r323 2:2147483645
+r324 3:2147483646
+B
+r79
+B
+r82
+B
+r113
+r115 0:1
+B
+r103
+r285
+r303 1:2147483646
+r301
+r348 2:715827882 3:1
+r106 0:2147352576 4:2147483645
+r347 4:1 5:1073741824
+B
+r107
+B
+r123
+"
+
+/-- **The relations of the sector with host 0, mask 702 determine its labels.** -/
+theorem elimination : EliminationTest labelCount labelBound labelTable relations blocks where
+  order := by decide +kernel
+  labels := labels_eq
+  relations := relations_eq
+  le := by decide +kernel
+
+/-- The stored labels of the sector, and the labels that it takes from other sectors. -/
+theorem link : LinkTest labelCount labelBound labelTable relations sources storedLabels exported
+    incoming where
+  sources := sources_eq
+  table := table_eq
+  numbers := by decide +kernel
+  exported := exported_eq
+  incoming := incoming_eq
+
+/-- **The result of the sector with host 0, mask 702.** -/
+theorem result : SectorResult Common.factors Common.templates Common.changes Common.zeroSectors
+    exported incoming :=
+  accepted.result elimination link
+
+end QED.FourLoop.GroupV.SetThree.Path.Sector0_702
+
+namespace QED.FourLoop.GroupV.SetThree.Path.Sector0_723
+
+path_elimination "
+B
+r3
+B
+r2
+B
+r5
+B
+r4
+B
+r14
+B
+r18
+B
+r21
+B
+r26
+B
+r28
+B
+r29
+B
+r30
+B
+r31
+B
+r74
+B
+r77
+B
+r81
+B
+r82
+B
+r84
+B
+r85
+B
+r145
+B
+r158
+B
+r159
+B
+r160
+B
+r161
+B
+r163
+B
+r164
+B
+r165
+B
+r197
+B
+r203
+B
+r209
+B
+r211
+B
+r213
+B
+r216
+B
+r217
+B
+r218
+B
+r219
+B
+r220
+B
+r11
+r15 0:766949083
+B
+r78
+B
+r80
+B
+r138
+B
+r141
+B
+r142
+B
+r144
+B
+r23
+r0 0:2147483646
+r25 0:1 1:1
+B
+r1
+B
+r12
+B
+r9
+B
+r10
+B
+r13
+B
+r19
+B
+r20
+B
+r22
+B
+r24
+B
+r27
+B
+r43
+B
+r44
+B
+r45
+B
+r55
+B
+r56
+B
+r57
+B
+r63
+B
+r66
+B
+r67
+B
+r62
+B
+r71
+B
+r72
+B
+r76
+B
+r79
+B
+r87
+B
+r146
+B
+r148
+B
+r61
+r75 0:2147483646
+B
+r113
+r139 0:2147483646
+B
+r39
+r132 0:2147483645
+r133 1:2147483646
+B
+r116
+B
+r140
+B
+r143
+B
+r40
+r136 0:2147483646
+r137 1:2147483646
+B
+r7
+r16
+r64 1:2147483645
+r59 0:131071 2:1
+B
+r6
+B
+r8
+B
+r17
+B
+r41
+B
+r42
+B
+r51
+B
+r52
+B
+r53
+B
+r54
+B
+r58
+B
+r65
+B
+r69
+B
+r70
+B
+r73
+B
+r83
+B
+r86
+B
+r88
+B
+r147
+B
+r162
+B
+r205
+B
+r60
+r68 0:2147483646
+B
+r149
+r151 0:2147483645
+B
+r33
+r36 0:715827882
+r46
+r32 0:1431655765 2:1
+r119 2:2147483644
+r121 0:2147483646 1:2147483644
+r118 0:1 2:3 3:2147483644 4:1 5:1
+r122 5:2147483646
+r108 4:1 5:1 6:2147483646 7:1227170963
+B
+r97
+B
+r105
+B
+r120
+B
+r124
+B
+r131
+B
+r135
+B
+r152
+B
+r154
+B
+r199
+B
+r206
+B
+r207
+B
+r214
+B
+r176
+r184 0:2147483643
+B
+r37
+r125 0:2147483646
+r126 1:2147483645
+B
+r99
+B
+r107
+B
+r38
+r128 0:2147483646
+r129 1:2147483646
+B
+r49
+r130 0:2147483645
+r111 1:1
+B
+r153
+B
+r150
+B
+r155
+B
+r156
+B
+r157
+B
+r50
+r134 0:2147483646
+r112 1:1
+B
+r96
+r200 0:2147483646
+r201 1:2147483645
+B
+r202
+B
+r34
+r47
+r123 1:2147483645
+r114 0:1073741824 1:1 2:1073741824
+r109 2:1 3:2147483645
+B
+r98
+B
+r103
+B
+r106
+B
+r204
+r117
+r215 1:131073
+B
+r35
+r48
+r127 1:2147483646
+r115 0:1 1:1 2:1
+r110 2:1 3:2147483646
+B
+r90
+r89 0:536870912
+r183 0:1610612735
+r186 0:2147483646 2:2147483643
+r185 0:1 1:2147483643 3:1
+B
+r221
+r228 0:2147483642
+B
+r231
+B
+r94
+r188 0:2147483644
+r189 1:2147483646
+B
+r95
+r192 0:2147483645
+r193 1:2147483646
+B
+r102
+r198 0:2147483645
+r179 1:1
+B
+r212
+B
+r166
+r227 0:1
+r230 0:5 1:2147483642
+r229 0:2147483642 2:1
+B
+r167
+r224
+r233 1:2147483645
+r232 0:1073741824 2:1
+B
+r91
+r100
+r187 1:2147483644
+r180 0:1 1:3 2:1
+r177 2:1 3:2147483646
+B
+r171
+B
+r175
+B
+r191
+B
+r169
+r235 0:2147483646
+r236 1:2147483644
+B
+r92
+r101
+r190 1:2147483645
+r181 0:1 1:2 2:1
+r178 2:1 3:2147483646
+B
+r172
+B
+r194
+B
+r104
+r210 0:2147483645
+r208 1:1
+B
+r170
+r238 0:2147483646
+r239 1:2147483645
+B
+r93
+r182
+r196 1:2147483646
+r195 0:1 2:1
+B
+r168
+r173
+r234 1:2147483644
+r225 0:1431655765 1:1 2:1431655765
+r222 2:1 3:2147483644
+B
+r174
+r226
+r237 0:1073741824 1:1
+r223 2:2147483645
+"
+
+/-- **The relations of the sector with host 0, mask 723 determine its labels.** -/
+theorem elimination : EliminationTest labelCount labelBound labelTable relations blocks where
+  order := by decide +kernel
+  labels := labels_eq
+  relations := relations_eq
+  le := by decide +kernel
+
+/-- The stored labels of the sector, and the labels that it takes from other sectors. -/
+theorem link : LinkTest labelCount labelBound labelTable relations sources storedLabels exported
+    incoming where
+  sources := sources_eq
+  table := table_eq
+  numbers := by decide +kernel
+  exported := exported_eq
+  incoming := incoming_eq
+
+/-- **The result of the sector with host 0, mask 723.** -/
+theorem result : SectorResult Common.factors Common.templates Common.changes Common.zeroSectors
+    exported incoming :=
+  accepted.result elimination link
+
+end QED.FourLoop.GroupV.SetThree.Path.Sector0_723
+
+namespace QED.FourLoop.GroupV.SetThree.Path.Sector0_725
+
+path_elimination "
+B
+r28
+B
+r30
+B
+r31
+B
+r65
+B
+r68
+B
+r69
+B
+r0
+r27 0:8388608
+B
+r4
+B
+r6
+B
+r16
+B
+r24
+B
+r2
+r3 0:1
+B
+r14
+B
+r15
+B
+r22
+B
+r23
+B
+r8
+r10 0:1
+B
+r42
+B
+r43
+B
+r54
+B
+r58
+B
+r64
+B
+r67
+B
+r33
+r36 0:1
+B
+r76
+r79 0:1
+B
+r1
+r25 0:1
+r26 1:1073807359
+B
+r13
+B
+r21
+B
+r29
+B
+r44
+B
+r55
+B
+r7
+r63 0:1073741824
+B
+r41
+B
+r53
+B
+r57
+B
+r32
+r101 0:1431655765
+B
+r35
+r38
+r40 0:2147483645 1:1
+B
+r78
+r81
+r82 0:2147483645 1:1
+B
+r98
+r99
+r100 0:2147483645 1:1
+B
+r5
+r73
+r17
+r70 1:920312685 2:1052797575
+r74 0:1 1:920312684 2:969020580 3:62791919
+B
+r50
+B
+r56
+B
+r110
+B
+r45
+r105 0:1073741824
+B
+r11
+r59
+r60
+r61
+r62
+r66 3:1533898166
+r71
+r72 4:1 6:2147483646
+r9
+r18 0:1 5:613641654 7:1227152237 8:2147483646
+r19 1:920331410 2:1 8:2
+r75 9:1073807360 10:524277
+B
+r12
+B
+r34
+r102 0:1
+B
+r37
+B
+r39
+B
+r83
+B
+r93
+B
+r113
+B
+r114
+B
+r77
+B
+r80
+B
+r46
+r48 0:1
+B
+r89
+B
+r90
+B
+r94
+B
+r95
+B
+r84
+r86 0:1
+B
+r20
+r107 0:537395712
+r111 1:2147483646
+B
+r49
+r96
+r97
+r103
+r104
+r106 3:1
+r108
+r109 4:1 6:2147483646
+r47
+r51 0:1 5:613641654 7:1227152237 8:2147483646
+r52 1:1 2:1 8:2
+r112 9:1073807360 10:524277
+B
+r115
+B
+r116
+B
+r85
+B
+r87
+B
+r88
+B
+r91
+r92 0:1
+"
+
+/-- **The relations of the sector with host 0, mask 725 determine its labels.** -/
+theorem elimination : EliminationTest labelCount labelBound labelTable relations blocks where
+  order := by decide +kernel
+  labels := labels_eq
+  relations := relations_eq
+  le := by decide +kernel
+
+/-- The stored labels of the sector, and the labels that it takes from other sectors. -/
+theorem link : LinkTest labelCount labelBound labelTable relations sources storedLabels exported
+    incoming where
+  sources := sources_eq
+  table := table_eq
+  numbers := by decide +kernel
+  exported := exported_eq
+  incoming := incoming_eq
+
+/-- **The result of the sector with host 0, mask 725.** -/
+theorem result : SectorResult Common.factors Common.templates Common.changes Common.zeroSectors
+    exported incoming :=
+  accepted.result elimination link
+
+end QED.FourLoop.GroupV.SetThree.Path.Sector0_725
+
+namespace QED.FourLoop.GroupV.SetThree.Path.Sector0_727
+
+path_elimination "
+B
+r67
+B
+r84
+B
+r96
+B
+r114
+B
+r128
+B
+r146
+B
+r151
+B
+r155
+B
+r164
+B
+r170
+B
+r174
+B
+r0
+r32 0:8388608
+B
+r4
+B
+r7
+B
+r16
+B
+r28
+B
+r50
+B
+r63
+B
+r83
+B
+r98
+B
+r150
+B
+r169
+B
+r1
+r31 0:1
+B
+r14
+B
+r26
+B
+r33
+B
+r49
+B
+r62
+B
+r70
+B
+r82
+B
+r85
+B
+r97
+B
+r99
+B
+r149
+B
+r152
+B
+r168
+B
+r171
+B
+r8
+r69 0:1073741824
+B
+r45
+B
+r59
+B
+r71
+B
+r109
+B
+r37
+r129 0:1431655765
+B
+r106
+B
+r142
+r68
+r165 1:131073
+B
+r2
+r3
+r5
+r35
+r78 1:2147483646 3:1228350683
+r88 2:2147483646 4:1
+r34 4:2147483645 5:2130509053
+r36 0:2147483646 5:16974594 6:2147461803
+B
+r6
+B
+r15
+B
+r20
+B
+r24
+B
+r27
+B
+r29
+B
+r30
+B
+r73
+B
+r86
+B
+r100
+B
+r11
+r77 0:1
+B
+r47
+B
+r79
+B
+r145
+B
+r147
+B
+r175
+B
+r17
+r87 0:1
+B
+r53
+B
+r64
+B
+r89
+B
+r159
+B
+r172
+B
+r41
+r136 0:1073741824
+B
+r51
+r153 0:1073741824
+B
+r192
+B
+r193
+B
+r110
+B
+r66
+r9 0:2147483646
+r72 0:1 1:1
+B
+r21
+B
+r46
+B
+r57
+B
+r60
+B
+r65
+B
+r74
+B
+r94
+B
+r143
+B
+r166
+B
+r125
+r38 0:2147483645
+r130 0:1 1:1073741824
+B
+r54
+B
+r107
+B
+r124
+B
+r131
+B
+r179
+B
+r180
+B
+r101
+B
+r181
+B
+r10
+r12
+r18
+r13
+r81
+r93 2:2147483646
+r90 5:1
+r95
+r19
+r23 3:2147483646 4:1227170963
+r76
+r22 7:1 9:1 10:306858278
+r91 0:2147483646 6:1073676288
+r75 6:1073807359 11:2147483646 12:306858278
+r80 8:2147483646 10:1227170962 12:920312685 13:1073676288
+r92 1:2147483646 8:1 13:1073807359 14:635160144
+B
+r25
+B
+r48
+B
+r61
+B
+r133
+B
+r144
+B
+r148
+B
+r160
+B
+r167
+B
+r173
+B
+r44
+r141 0:1
+B
+r127
+r42 0:2147483646
+r137 0:1 1:1
+B
+r56
+B
+r108
+B
+r139
+B
+r162
+B
+r187
+B
+r188
+B
+r104
+B
+r182
+B
+r184
+B
+r189
+B
+r190
+B
+r194
+B
+r111
+B
+r120
+B
+r126
+r39 0:1073741823
+r132 0:1073741824 1:1
+B
+r55
+B
+r119
+B
+r134
+B
+r154
+B
+r52
+B
+r58
+B
+r115
+B
+r123
+B
+r157
+B
+r161
+B
+r163
+B
+r176
+B
+r183
+B
+r102
+B
+r116
+B
+r40
+r156 0:2147483646
+r135 1:1
+B
+r186
+B
+r43
+r138
+r158 1:2147483646
+r140 0:1 2:1
+B
+r178
+B
+r191
+B
+r105
+B
+r118
+B
+r185
+B
+r177
+B
+r103
+B
+r117
+B
+r195
+B
+r112
+B
+r121
+B
+r196
+B
+r113
+B
+r122
+"
+
+/-- **The relations of the sector with host 0, mask 727 determine its labels.** -/
+theorem elimination : EliminationTest labelCount labelBound labelTable relations blocks where
+  order := by decide +kernel
+  labels := labels_eq
+  relations := relations_eq
+  le := by decide +kernel
+
+/-- The stored labels of the sector, and the labels that it takes from other sectors. -/
+theorem link : LinkTest labelCount labelBound labelTable relations sources storedLabels exported
+    incoming where
+  sources := sources_eq
+  table := table_eq
+  numbers := by decide +kernel
+  exported := exported_eq
+  incoming := incoming_eq
+
+/-- **The result of the sector with host 0, mask 727.** -/
+theorem result : SectorResult Common.factors Common.templates Common.changes Common.zeroSectors
+    exported incoming :=
+  accepted.result elimination link
+
+end QED.FourLoop.GroupV.SetThree.Path.Sector0_727
+
+namespace QED.FourLoop.GroupV.SetThree.Path.Sector0_729
+
+path_elimination "
+B
+r0
+B
+r1
+B
+r2
+B
+r3
+B
+r10
+B
+r11
+B
+r12
+B
+r13
+B
+r17
+B
+r19
+B
+r20
+B
+r21
+B
+r22
+B
+r23
+B
+r66
+B
+r67
+B
+r85
+B
+r90
+B
+r200
+B
+r232
+B
+r242
+B
+r247
+B
+r4
+r24
+r28
+r40
+r122
+r156 0:2147483646
+r7 2:2147483646
+r51
+r53
+r55
+r58
+r68
+r95
+r288
+r6
+r8
+r341 2:1
+r25
+r26 2:1
+r104
+r249 14:8388609
+r48
+r31
+r49 21:1
+r100
+r112 3:2147483646
+r270
+r91
+r27 2:1 23:1
+r347
+r5
+r15
+r101
+r246
+r343
+r344 34:2147483646
+r352
+r350
+r71 31:8388609
+r120 3:1073741823
+r155 0:1 24:1
+r256
+r351 37:1073741824
+r353 36:2 37:1 42:2147483645
+r465
+r466
+r467
+r354 2:1 37:2147483646
+r468
+r460 32:8388609
+r470
+r35 2:1
+r56
+r29 19:2130771713 51:1
+r39 18:1073741823 19:16711934 53:1
+r36 2:2147483646 51:1 54:2147483645
+r342 6:1 17:2147483646 18:1073741824 54:2147483646 55:1
+r349 27:2147483646 28:718624085 51:1428859562 54:1437248170
+r92 3:1073741824
+r94
+r277
+r286
+r302 7:2147483646 10:2147221505 15:2139095038 30:8388609
+r52 13:3 14:2147483645 15:2147483646 26:2147483646
+r251 30:131071 46:1 62:2
+r265 9:2147352576 52:1073741823
+r294 20:2147483645 33:2147483645
+r345 35:1073741823 56:1073741824
+r264
+r348 34:1 57:1
+r340 34:1 69:2147483646
+r346 69:2147482622
+r321 38:1073741824 60:1 68:2147483646
+r464
+r259 32:8388607
+r463 50:1
+r471 32:2147483646 44:2147483646 74:2147483646
+r157 25:1 40:1 58:1
+r14
+r289 52:1073741824 65:1
+r111 0:2147483646
+r102 3:1 80:1
+r119 3:1073741824 81:536838143
+r267 52:1073741823 68:2147483646 81:2097152
+r293 63:2147483646 79:2147483646 81:2097152
+r355 16:2147483646 43:1 47:2147483645 51:2122317821 53:25165827 54:2097151993 59:131075 69:1030 82:262142
+r248 61:2146959370 68:1431481006 81:1602180608
+r287 81:2145386495 86:1226908813
+r275 61:786414 68:262139 81:1084292862 86:1534029242 87:1073741824
+r319 41:1073741824 78:1073741824 81:536870912 88:306858278
+r322
+r276 11:2147352576
+r69 31:8388607
+r320 78:1073741823 81:1073741824 86:1226908813 87:2147483646 88:1
+r290 52:1073741823 62:1073741824
+r266 8:4 20:2 33:2 66:1227170963 79:2147483646 81:1767318747 83:1840625370 84:2147483645 94:1840625370
+r323 31:2147483646 72:2147483645 81:2143289343 90:2147483646 91:1840625370 92:306858275 93:1112089374 95:262149
+r257 60:2147483645 68:2 78:2147483646 81:2143289343 92:2147483646 93:1020
+r469 48:1073741823 49:1073741824 73:1073741823 75:1 76:1073741823 77:2130706429 80:16777218 81:1069613311 82:33554436 93:67104240 96:884196291 97:1263287355
+r245 84:2
+r461 33:4 45:1 83:4 94:4 95:524298 99:1048596
+r462 1:1 64:2147483646 79:2147352576 81:1608548479 100:357935786
+r103 1:2147483646 30:2147352576
+r105 1:2147483646 3:2147483646 58:1 81:536838144
+r123 1:1 59:1 82:2 102:306858278 103:2147483645
+r96 12:2 17:2147483646 29:1 39:2147483643 55:2139095039 67:2147483645 69:2147483136 70:1 81:131071 82:2147483643 85:1610612735 103:1073808904 104:1408266475
+r339 69:512 71:1 85:1610612735 103:1073808900 104:1408790773 105:558999149
+B
+r9
+B
+r16
+B
+r30
+B
+r41
+B
+r43
+B
+r44
+B
+r45
+B
+r47
+B
+r50
+B
+r54
+B
+r57
+B
+r59
+B
+r60
+B
+r61
+B
+r62
+B
+r63
+B
+r64
+B
+r65
+B
+r70
+B
+r72
+B
+r73
+B
+r74
+B
+r75
+B
+r76
+B
+r80
+B
+r81
+B
+r82
+B
+r83
+B
+r84
+B
+r86
+B
+r87
+B
+r88
+B
+r93
+B
+r97
+B
+r98
+B
+r99
+B
+r106
+B
+r107
+B
+r108
+B
+r109
+B
+r110
+B
+r113
+B
+r121
+B
+r124
+B
+r126
+B
+r127
+B
+r128
+B
+r130
+B
+r131
+B
+r132
+B
+r133
+B
+r134
+B
+r135
+B
+r136
+B
+r137
+B
+r138
+B
+r139
+B
+r143
+B
+r144
+B
+r147
+B
+r148
+B
+r149
+B
+r151
+B
+r152
+B
+r154
+B
+r158
+B
+r159
+B
+r160
+B
+r161
+B
+r162
+B
+r163
+B
+r164
+B
+r165
+B
+r171
+B
+r173
+B
+r174
+B
+r189
+B
+r190
+B
+r191
+B
+r192
+B
+r193
+B
+r194
+B
+r195
+B
+r196
+B
+r197
+B
+r198
+B
+r199
+B
+r210
+B
+r211
+B
+r212
+B
+r213
+B
+r214
+B
+r215
+B
+r216
+B
+r217
+B
+r221
+B
+r222
+B
+r223
+B
+r224
+B
+r225
+B
+r226
+B
+r227
+B
+r228
+B
+r229
+B
+r230
+B
+r231
+B
+r233
+B
+r234
+B
+r235
+B
+r236
+B
+r237
+B
+r238
+B
+r239
+B
+r240
+B
+r241
+B
+r243
+B
+r244
+B
+r250
+B
+r252
+B
+r253
+B
+r254
+B
+r255
+B
+r258
+B
+r260
+B
+r268
+B
+r269
+B
+r271
+B
+r272
+B
+r273
+B
+r274
+B
+r278
+B
+r295
+B
+r298
+B
+r299
+B
+r300
+B
+r301
+B
+r303
+B
+r306
+B
+r307
+B
+r308
+B
+r309
+B
+r310
+B
+r311
+B
+r312
+B
+r313
+B
+r314
+B
+r315
+B
+r324
+B
+r325
+B
+r333
+B
+r334
+B
+r335
+B
+r372
+B
+r388
+B
+r389
+B
+r390
+B
+r398
+B
+r399
+B
+r400
+B
+r455
+B
+r456
+B
+r140
+r32
+r166 1:131073
+B
+r33
+B
+r37
+B
+r141
+B
+r145
+B
+r167
+B
+r169
+B
+r142
+r34
+r168 1:131073
+B
+r38
+B
+r42
+B
+r46
+B
+r146
+B
+r150
+B
+r153
+B
+r170
+B
+r172
+B
+r175
+B
+r316
+r114
+r336 1:131073
+B
+r116
+B
+r129
+B
+r317
+r115
+r337 1:131073
+B
+r125
+B
+r318
+r117
+r338 1:131073
+B
+r118
+B
+r439
+r281
+r457 1:131073
+B
+r282
+B
+r440
+r283
+r458 1:131073
+B
+r291
+B
+r441
+r284
+r459 1:131073
+B
+r304
+B
+r305
+B
+r285
+r296 0:1073741824
+B
+r292
+B
+r297
+B
+r176
+r182
+r201
+r206
+r391
+r392
+r406
+r411
+r178
+r181
+r185
+r202
+r203
+r205
+r208
+r416
+r417
+r429 8:536870912
+r403
+r422 7:2147483646
+r427 7:536870912
+r177 1:1073741824
+r401
+r408 3:1073741823 13:2147352576
+r412 4:715827882 9:2147352576
+r430 4:1431655765 24:1
+r423
+r435 1:1073741823 10:2147221505
+r437
+r448 6:2147483645 18:2147483645
+r449 2:2147483646 14:2147221505
+r415 4:715827882 7:2147483646
+r431 17:2147483643 31:2147483646
+r432 16:1431655765 25:2147483646 31:1 32:1
+r421 6:2 12:4 18:2 29:1227170963 30:920312685
+r445 3:1073741824 23:1
+r444 11:1431655765 19:1 26:715827882
+r405 0:2147483646 3:1073741823 19:2147483644
+r418 4:2147483646 5:2147483646 31:3 32:3
+r402
+r420 3:1073741823 35:536838144
+r413 5:2147483646 38:2147483646
+r436 15:2 21:2147483645 28:4 33:2147483641 41:2147483645
+r447 35:2147483646 36:2147483644 39:1073741824
+r446 3:1073741823 34:536838144 35:1610645503 37:1 39:536838144 40:1073807358 43:2147483646
+r394 7:536870912 20:2146959370
+r428 45:920050535
+r443 0:715827882 45:920050535 46:2147483646
+r442 0:1431655765 22:1431655765 43:1431655764 44:923144969 47:1840625369
+r419 7:1 20:1048552 45:613716558 46:1073741824 47:1
+r414 49:6
+r395 4:1 5:1 25:1073741822 38:1 49:2147483644 50:1
+r397 5:1 38:1 41:1227170963 42:1533898166 50:1227170963 51:2147483646
+r433 5:1073741824 27:1073741824 38:1073741824 42:1610612735 50:1 51:2147483646 52:268509182
+B
+r179
+B
+r180
+B
+r183
+B
+r184
+B
+r186
+B
+r187
+B
+r188
+B
+r204
+B
+r207
+B
+r209
+B
+r365
+B
+r366
+B
+r367
+B
+r368
+B
+r369
+B
+r370
+B
+r371
+B
+r383
+B
+r384
+B
+r385
+B
+r386
+B
+r387
+B
+r393
+B
+r396
+B
+r404
+B
+r407
+B
+r434
+B
+r438
+B
+r495
+B
+r510
+B
+r356
+r360
+r472
+r473
+r493 2:715827882 3:1073741823
+r499 1:715827882
+r482
+r484
+r490 2:715827882 3:1073741823
+r498 1:715827882
+r500 2:1431655764 4:2147483645 5:2147483646
+r357
+r359
+r483
+r488 3:536870912 12:2147483645
+r501 0:2147483646 1:2147483646 5:2147483644
+r489
+r492
+r361 7:2 10:3 13:3
+r494 15:1073741823
+r358 2:1431655765 11:2 17:1431655765
+r496 6:4 13:1
+r479 2:1431655765 3:1073741824 12:2147483643 14:524276 16:1073741824
+r474 2:715827882 4:2147483646 20:1
+r497 3:1610612735 8:1073741823 9:1610612735 14:524277 21:536870912 22:2147483646 23:1073741824
+r480 2:715827883 23:2147483646 24:4
+r481 11:6 15:1073741824 18:1073741824 19:1227170963 20:1534029239 23:1687196230 24:2147483641 25:1687252408
+r491 2:1431655764 25:1840662821 26:2086983150
+B
+r362
+B
+r363
+B
+r364
+B
+r506
+B
+r511
+B
+r374
+r377
+r378
+r375
+r508 2:1073741823
+r509
+r373
+r376
+r478 1:2147483646 2:2147483646
+r505 1:715827882
+r512 0:1073741823
+r476 4:2147483645
+r477 9:2147483644
+r475 1:1 2:1 9:3 12:1
+r507 2:2147483646
+r504 1:715827882 7:2147352576 8:1431655765 10:1431655765
+r486 2:1 13:2147483646 14:1227170963 15:613454408
+r485 1:1431655765 7:131073 8:715827882 10:715827882 12:1431655765 15:306858277 16:2045197555
+r487 3:6 5:1 6:2 11:1 13:1073807359 14:1227170962 15:1534029242 16:766949081 17:505105223
+B
+r379
+B
+r380
+B
+r381
+B
+r382
+B
+r503
+B
+r502
+B
+r513
+r218
+r514 0:1 1:1445647709
+B
+r424
+r426
+r219
+r452 1:1073741824
+r77
+r451 0:1 4:2147483646
+r78 5:2076040942
+r220 6:8388605
+r409 0:1 5:1933155533
+r425 2:2147352576 5:1861712828 7:2147483646
+r450 3:2 4:1073741824 5:1145184529 8:1073741824
+r410 6:8388609 10:1
+r453 5:71442705 7:1 9:1 11:715827883
+r454 6:2147483646 7:2147483646 12:536838144
+B
+r263
+r280
+r327 0:1
+r328 1:1
+r18
+r279 0:1 4:319182706
+r261 0:1 4:551570116 5:1861712828
+r326 3:2 5:71442706 6:1
+B
+r79
+B
+r89
+B
+r262
+B
+r329
+B
+r330
+B
+r331
+B
+r332
+"
+
+/-- **The relations of the sector with host 0, mask 729 determine its labels.** -/
+theorem elimination : EliminationTest labelCount labelBound labelTable relations blocks where
+  order := by decide +kernel
+  labels := labels_eq
+  relations := relations_eq
+  le := by decide +kernel
+
+/-- The stored labels of the sector, and the labels that it takes from other sectors. -/
+theorem link : LinkTest labelCount labelBound labelTable relations sources storedLabels exported
+    incoming where
+  sources := sources_eq
+  table := table_eq
+  numbers := by decide +kernel
+  exported := exported_eq
+  incoming := incoming_eq
+
+/-- **The result of the sector with host 0, mask 729.** -/
+theorem result : SectorResult Common.factors Common.templates Common.changes Common.zeroSectors
+    exported incoming :=
+  accepted.result elimination link
+
+end QED.FourLoop.GroupV.SetThree.Path.Sector0_729
+
+namespace QED.FourLoop.GroupV.SetThree.Path.Sector0_731
+
+path_elimination "
+B
+r47
+B
+r48
+B
+r64
+B
+r115
+B
+r135
+r155
+r0
+r14
+r17
+r27
+r51
+r6
+r16
+r26 2:2130771713
+r88
+r42
+r53 3:8388609
+r123
+r103
+r108
+r15
+r143
+r160
+r101 4:2147483646
+r25 7:2147483646
+r110
+r119
+r124 13:1
+r125
+r146
+r55 8:8388609
+r145 17:2147483646 26:2147483646
+r3
+r10
+r34
+r118
+r120
+r122 11:1 29:8388610 32:2147483646
+r8 11:2147483645 23:2147483646 29:2122317816 32:1 33:2147483646
+r137
+r21
+r90 21:1227170963
+r23
+r12
+r94 15:2147483646
+r138 35:2147483646
+r22
+r46 24:1227170963 33:920312685
+r75 42:8388609
+r97
+r144
+r162 9:2139095038
+r65
+r136
+r154 44:1073741824 49:1073741823
+r156 42:2147483646
+r63 48:1 49:1
+r5 42:8388607
+r153 35:2147483646 41:2147483646
+r52
+r133 6:4 12:2
+r142 12:2147483645
+r132
+r139
+r50
+r152 48:2147483646 53:2147483646 54:2147483645 60:2147483646
+r141 55:1073741824 58:2147483645 59:1840625368 60:1227170962
+r140 35:2147483646 60:1073741823
+r71 9:2139095038 18:2147483645 62:1 63:2147483646
+r91 16:1 61:8487297
+r93
+r111 7:2147483646
+r114 20:2147483646
+r2
+r127 31:1
+r134 25:1227170963 26:920312685 46:1 47:2147483646 57:1227170962
+r112 5:1
+r107 39:2147483646 61:2138996350 65:1
+r13 69:8388609
+r95 74:2147483646
+r44
+r33
+r43 31:2147483646 77:1389794484
+r1 28:1
+r92 16:1 66:1 73:2147483646 74:1
+r109 36:1 40:1 61:2113797627 74:2147483646 80:2147483390
+r161 27:1073741823 59:2147483646 63:2147483646 64:1073741823 71:1073741824 72:1072693247 73:1111050532 75:1799278988 80:1111050532 81:535826400
+r37 28:2147483646 34:1610612735
+r87 67:1 74:1 75:1227170963 81:1839511186
+r11 29:2147483646 77:1452586405
+r36
+r113 45:2147483646 74:1 75:2147483646 82:714431147
+r89 8:2 14:1227170963 19:920312685 68:2147483646 75:1227170962 82:714431147
+r100 69:1 84:1 87:1 88:1073807359
+r39 83:2147483646
+r121 30:1 85:2139095037
+r163 10:2147483646 84:131071
+r38 34:1610612735 86:1
+r102 75:306858277 84:2147483646 87:2147483646 89:262150 90:1024910415 93:119196526
+r9 69:2 83:1 90:1227170963 93:1073741823 94:1329659818
+r32 22:613585481 43:613585481 83:920312685 91:1227170962 94:988478290 95:69557953
+r117 30:1 31:1 91:2147483646 92:2147483135 93:2118090751 94:667835158 95:1968257332 96:938804285
+r126 28:2147483645 30:2147483646 32:1 70:1 76:131071 77:757689163 78:1 79:131071 85:16777220 86:2147483645 92:2147483135 93:1044283392 94:1633353672 95:281438259 96:938804285 97:1522406858
+B
+r4
+B
+r7
+B
+r18
+B
+r19
+B
+r20
+B
+r24
+B
+r28
+B
+r29
+B
+r30
+B
+r31
+B
+r40
+B
+r41
+B
+r49
+B
+r54
+B
+r56
+B
+r58
+B
+r59
+B
+r60
+B
+r61
+B
+r62
+B
+r66
+B
+r68
+B
+r69
+B
+r70
+B
+r72
+B
+r73
+B
+r74
+B
+r76
+B
+r77
+B
+r78
+B
+r79
+B
+r80
+B
+r81
+B
+r82
+B
+r83
+B
+r84
+B
+r85
+B
+r86
+B
+r96
+B
+r98
+B
+r99
+B
+r104
+B
+r105
+B
+r106
+B
+r116
+B
+r128
+B
+r129
+B
+r130
+B
+r131
+B
+r158
+B
+r35
+r45 0:2147483646
+B
+r67
+r157 0:2147483646
+r159 1:2147483646
+B
+r57
+r147
+r149 1:1
+r148 0:2147483646 2:2147483646
+r150 3:2147483646
+B
+r151
+"
+
+/-- **The relations of the sector with host 0, mask 731 determine its labels.** -/
+theorem elimination : EliminationTest labelCount labelBound labelTable relations blocks where
+  order := by decide +kernel
+  labels := labels_eq
+  relations := relations_eq
+  le := by decide +kernel
+
+/-- The stored labels of the sector, and the labels that it takes from other sectors. -/
+theorem link : LinkTest labelCount labelBound labelTable relations sources storedLabels exported
+    incoming where
+  sources := sources_eq
+  table := table_eq
+  numbers := by decide +kernel
+  exported := exported_eq
+  incoming := incoming_eq
+
+/-- **The result of the sector with host 0, mask 731.** -/
+theorem result : SectorResult Common.factors Common.templates Common.changes Common.zeroSectors
+    exported incoming :=
+  accepted.result elimination link
+
+end QED.FourLoop.GroupV.SetThree.Path.Sector0_731
+
+namespace QED.FourLoop.GroupV.SetThree.Path.Sector0_733
+
+path_elimination "
+B
+r42
+B
+r37
+B
+r48
+B
+r120
+B
+r164
+B
+r172
+B
+r173
+B
+r178
+B
+r183
+B
+r184
+B
+r201
+B
+r2
+r3 0:1
+B
+r15
+B
+r16
+B
+r30
+B
+r31
+B
+r113
+B
+r117
+B
+r119
+B
+r9
+r11 0:1
+B
+r64
+B
+r66
+B
+r88
+B
+r90
+B
+r161
+B
+r162
+B
+r197
+B
+r199
+B
+r19
+r20 0:1
+B
+r75
+B
+r76
+B
+r93
+B
+r94
+B
+r55
+r58 0:1
+B
+r156
+B
+r158
+B
+r179
+B
+r181
+B
+r69
+r71 0:1
+B
+r154
+r155 0:1
+B
+r171
+B
+r166
+r168 0:1
+B
+r177
+B
+r57
+r60
+r62 0:2147483645 1:1
+B
+r40
+r1
+r0 0:2147483646
+r41 2:2139095039
+B
+r4
+B
+r7
+B
+r14
+B
+r17
+B
+r29
+B
+r34
+B
+r110
+B
+r129
+B
+r8
+r109 0:1073741824
+B
+r63
+B
+r87
+B
+r97
+B
+r194
+B
+r54
+r193 0:1431655765
+B
+r186
+B
+r108
+r114 0:1
+B
+r144
+B
+r50
+r5 0:2147483646
+r51 1:2147483646
+B
+r21
+B
+r32
+B
+r132
+B
+r18
+r131 0:1
+B
+r74
+B
+r92
+B
+r104
+B
+r68
+r205 0:1073741824
+B
+r137
+r22 0:2147483646
+r138 1:2147483645
+B
+r98
+r100
+r112 1:1
+r121 1:2147483646
+r115
+r23
+r6 3:1 4:1 5:2114059778
+r141 1:2147483646 4:2147483646 5:33423869 6:1073741823
+r111 0:1 1:2147483646 7:1431655764
+r140 2:1 7:715827883 8:2147483645
+B
+r26
+B
+r33
+B
+r118
+B
+r133
+B
+r135
+B
+r136
+B
+r139
+B
+r209
+B
+r35
+r44 0:1073741824
+r36
+r45 2:1
+r52 1:1 2:2 3:1073741823
+B
+r47
+B
+r49
+B
+r102
+B
+r103
+B
+r130
+B
+r127
+r38
+r150 1:131073
+B
+r39
+r46 0:1
+B
+r128
+B
+r151
+B
+r43
+r53 0:1
+B
+r149
+r27 0:2147483646
+r105 1:1
+r106
+r134 3:1
+r148 1:2147483646 2:1 3:2 4:1073741823
+B
+r77
+r187
+r188
+r195 0:1073741823 1:1073741825 2:1073741823
+r196 2:1073741824
+r208 0:1073741824 3:1 4:2147483645
+B
+r191
+B
+r200
+B
+r99
+r10
+r12
+r24 1:2147483646 2:2147483646
+r25 1:2147352576
+r107 4:1
+r142 4:2147483646
+r122 0:2147483646 3:1073676286 5:536838143
+r116 2:1073676288 3:536838144 5:268419072 7:1073741824
+r101 3:1073807359 5:1610645503 7:1073741824 8:2147483646
+B
+r13
+B
+r65
+B
+r67
+B
+r82
+B
+r83
+B
+r89
+B
+r91
+B
+r95
+B
+r96
+B
+r125
+B
+r126
+B
+r143
+B
+r145
+B
+r146
+B
+r147
+B
+r212
+B
+r214
+B
+r123
+r124 0:1
+B
+r59
+r56
+r189 0:2147483645
+r198 0:1 1:1073676288 2:1073741824
+B
+r61
+B
+r79
+B
+r157
+B
+r159
+B
+r160
+B
+r174
+B
+r180
+B
+r182
+B
+r185
+B
+r202
+B
+r203
+B
+r204
+B
+r219
+B
+r220
+B
+r192
+r210 0:1
+r211 1:2147483646
+r216 2:1
+B
+r215
+r213
+r28 0:1 1:1610087935
+r217 1:1074791424 2:1073741823
+B
+r70
+r190
+r207 1:1
+r72 0:2147352576 2:2147483645
+r206 2:1 3:1073741824
+B
+r73
+B
+r84
+B
+r152
+r163
+r222 0:2147483646 1:2147483646
+r221 1:1 2:1
+B
+r153
+B
+r165
+B
+r167
+B
+r169
+r170 0:1
+B
+r175
+r176 0:1
+B
+r80
+r85 0:2147483646
+r78
+r86
+r218 2:2147352572 3:306858278
+B
+r81
+"
+
+/-- **The relations of the sector with host 0, mask 733 determine its labels.** -/
+theorem elimination : EliminationTest labelCount labelBound labelTable relations blocks where
+  order := by decide +kernel
+  labels := labels_eq
+  relations := relations_eq
+  le := by decide +kernel
+
+/-- The stored labels of the sector, and the labels that it takes from other sectors. -/
+theorem link : LinkTest labelCount labelBound labelTable relations sources storedLabels exported
+    incoming where
+  sources := sources_eq
+  table := table_eq
+  numbers := by decide +kernel
+  exported := exported_eq
+  incoming := incoming_eq
+
+/-- **The result of the sector with host 0, mask 733.** -/
+theorem result : SectorResult Common.factors Common.templates Common.changes Common.zeroSectors
+    exported incoming :=
+  accepted.result elimination link
+
+end QED.FourLoop.GroupV.SetThree.Path.Sector0_733
+
+namespace QED.FourLoop.GroupV.SetThree.Path.Sector0_735
+
+path_elimination "
+B
+r2
+B
+r6
+B
+r15
+B
+r28
+B
+r34
+B
+r77
+B
+r78
+B
+r85
+B
+r103
+B
+r105
+B
+r1
+r122
+r125
+r124
+r133
+r52
+r132
+r80
+r88
+r7 0:2147483646
+r8
+r20
+r100
+r41
+r83
+r101 12:2147483646
+r98
+r3 15:1
+r102
+r40 10:1389794484
+r0 0:1
+r112 10:757689163 19:1
+r111
+r128
+r4
+r119
+r10
+r123
+r18
+r33
+r36
+r51
+r129 27:1 31:1
+r81
+r97
+r108
+r120
+r126 25:1 36:1
+r14 16:1 18:1 24:2147483646 29:613585481 34:920312685
+r99 24:2130771713 29:1533898166 38:1
+r26 14:1227170963 39:1840662821
+r50
+r90 33:2147483646
+r11
+r92 8:2147483646
+r121 25:1 31:1073741824 32:1073741823 36:1 37:2147483646
+r130 27:2147483646
+r131 23:2147483646 31:1073741823
+r22
+r87 26:2147483646 28:2147483646
+r86 28:1 49:1073741824
+r48 50:1073741824
+r107
+r110 0:2147483645 13:131071 20:131071 21:1 35:2 52:1
+r113 30:694897242 35:2147483646 53:2118209284
+r35 9:2 30:694897242 54:2147483646
+r42 22:1 30:1452586405 52:2147483646 53:58548727 54:1 55:1840662821
+r114 52:2147483646 53:146371817 56:1073733631
+r109 0:2147483645 35:1 52:1 53:2030386193 57:1
+r43 0:2147483646 9:2147483646 55:1227152237 56:2147475455 58:1073741823
+r9 0:1 58:1073741824 59:1
+r5 24:2130902273 29:1227170963 58:1533898166 60:2147483646
+r13 60:1069547519
+r25 7:1227170963 34:1 61:919132964 62:920312685
+r89 33:1 42:1 62:1 63:2147483646
+r82 33:1 40:2147483646 60:1228331957 61:2147464776 62:1 63:2147483646
+r94 60:1 62:2147483646 65:1840662821
+r93 48:2147483646 60:1073741824 62:2147483646
+r12 60:1073741824
+r49 63:1073741824
+r127 36:2147483646 45:2147483646 46:1073741824 50:538968064 51:1073741823 63:536870912 69:1073741823
+r134 47:2 50:1073741824 51:2147483646 63:4194304 69:2147483646 70:2147483645
+r27 11:1227170963 17:2147483646 34:1227170962 49:1687327305 61:1135171677 64:920312685
+r24 48:1 68:1
+r19 26:1 28:1 49:1 64:1 72:2147483646
+r96 68:2147483646 73:1
+r79 48:1 50:2147483646 62:1 63:2147483646
+r95 26:2147483646 44:1 48:2147483646 49:1073741823 62:2147483646 64:2147483646 74:1 76:1
+r135 41:2147483646 43:2147483646 63:1073741823 71:2147483646 74:2146303926 75:2146303926 76:1179721 77:1541706239
+B
+r16
+B
+r17
+B
+r21
+B
+r23
+B
+r29
+B
+r30
+B
+r31
+B
+r32
+B
+r37
+B
+r38
+B
+r39
+B
+r44
+B
+r45
+B
+r46
+B
+r47
+B
+r53
+B
+r54
+B
+r55
+B
+r56
+B
+r57
+B
+r58
+B
+r59
+B
+r60
+B
+r61
+B
+r62
+B
+r63
+B
+r64
+B
+r65
+B
+r66
+B
+r67
+B
+r68
+B
+r69
+B
+r70
+B
+r71
+B
+r72
+B
+r73
+B
+r74
+B
+r75
+B
+r76
+B
+r84
+B
+r91
+B
+r104
+B
+r106
+B
+r115
+B
+r116
+B
+r117
+B
+r118
+"
+
+/-- **The relations of the sector with host 0, mask 735 determine its labels.** -/
+theorem elimination : EliminationTest labelCount labelBound labelTable relations blocks where
+  order := by decide +kernel
+  labels := labels_eq
+  relations := relations_eq
+  le := by decide +kernel
+
+/-- The stored labels of the sector, and the labels that it takes from other sectors. -/
+theorem link : LinkTest labelCount labelBound labelTable relations sources storedLabels exported
+    incoming where
+  sources := sources_eq
+  table := table_eq
+  numbers := by decide +kernel
+  exported := exported_eq
+  incoming := incoming_eq
+
+/-- **The result of the sector with host 0, mask 735.** -/
+theorem result : SectorResult Common.factors Common.templates Common.changes Common.zeroSectors
+    exported incoming :=
+  accepted.result elimination link
+
+end QED.FourLoop.GroupV.SetThree.Path.Sector0_735
+
+namespace QED.FourLoop.GroupV.SetThree.Path.Sector0_741
+
+path_elimination "
+B
+r0
+B
+r1
+B
+r2
+B
+r5
+B
+r6
+B
+r7
+B
+r8
+B
+r9
+B
+r16
+B
+r17
+B
+r18
+B
+r21
+B
+r24
+B
+r25
+B
+r26
+B
+r27
+B
+r28
+B
+r29
+B
+r30
+B
+r31
+B
+r33
+B
+r34
+B
+r35
+B
+r36
+B
+r37
+B
+r38
+B
+r39
+B
+r40
+B
+r41
+B
+r42
+B
+r43
+B
+r44
+B
+r45
+B
+r46
+B
+r47
+B
+r48
+B
+r49
+B
+r50
+B
+r55
+B
+r58
+B
+r60
+B
+r61
+B
+r64
+B
+r67
+B
+r71
+B
+r72
+B
+r73
+B
+r74
+B
+r75
+B
+r77
+B
+r78
+B
+r79
+B
+r83
+B
+r84
+B
+r85
+B
+r92
+B
+r93
+B
+r94
+B
+r99
+B
+r100
+B
+r101
+B
+r102
+B
+r103
+B
+r104
+B
+r105
+B
+r106
+B
+r107
+B
+r108
+B
+r109
+B
+r113
+B
+r114
+B
+r117
+B
+r120
+B
+r121
+B
+r122
+B
+r124
+B
+r128
+B
+r129
+B
+r131
+B
+r132
+B
+r133
+B
+r145
+B
+r147
+B
+r148
+B
+r152
+B
+r153
+B
+r155
+B
+r3
+r4 0:2147483391
+B
+r32
+B
+r111
+B
+r10
+r13 0:2147483391
+B
+r80
+B
+r95
+B
+r110
+B
+r11
+r14 0:2147483391
+B
+r15
+B
+r12
+B
+r81
+B
+r82
+B
+r96
+B
+r97
+B
+r98
+B
+r112
+B
+r115
+B
+r116
+B
+r118
+B
+r119
+B
+r123
+B
+r19
+r20 0:2147483391
+B
+r22
+B
+r23
+B
+r51
+r53 0:2147483391
+B
+r52
+r54 0:2147483391
+B
+r56
+B
+r57
+r59 0:33686020
+B
+r62
+r63 0:2147483391
+B
+r68
+B
+r69
+B
+r65
+r66 0:33686020
+B
+r70
+B
+r76
+B
+r86
+r88 0:2147483391
+B
+r87
+r89 0:2147483391
+B
+r90
+r91 0:33686020
+B
+r125
+r126 0:2147483391
+B
+r127
+B
+r130
+B
+r134
+r139 0:2147483391
+B
+r135
+r140 0:2147483391
+B
+r142
+B
+r137
+B
+r136
+r141 0:2147483391
+B
+r149
+r150 0:33686020
+B
+r151
+B
+r154
+B
+r138
+r146 0:33686020
+r143 1:2147483391
+B
+r144
+"
+
+/-- **The relations of the sector with host 0, mask 741 determine its labels.** -/
+theorem elimination : EliminationTest labelCount labelBound labelTable relations blocks where
+  order := by decide +kernel
+  labels := labels_eq
+  relations := relations_eq
+  le := by decide +kernel
+
+/-- The stored labels of the sector, and the labels that it takes from other sectors. -/
+theorem link : LinkTest labelCount labelBound labelTable relations sources storedLabels exported
+    incoming where
+  sources := sources_eq
+  table := table_eq
+  numbers := by decide +kernel
+  exported := exported_eq
+  incoming := incoming_eq
+
+/-- **The result of the sector with host 0, mask 741.** -/
+theorem result : SectorResult Common.factors Common.templates Common.changes Common.zeroSectors
+    exported incoming :=
+  accepted.result elimination link
+
+end QED.FourLoop.GroupV.SetThree.Path.Sector0_741
+
+namespace QED.FourLoop.GroupV.SetThree.Path.Sector0_743
+
+path_elimination "
+B
+r0
+B
+r15
+B
+r16
+B
+r13
+B
+r1
+r4 0:2147483391
+B
+r2
+r5 0:2147483391
+B
+r6
+B
+r3
+B
+r7
+r10 0:2147483391
+B
+r8
+r11 0:2147483391
+B
+r9
+r14 0:33686020
+r12 1:2147483391
+"
+
+/-- **The relations of the sector with host 0, mask 743 determine its labels.** -/
+theorem elimination : EliminationTest labelCount labelBound labelTable relations blocks where
+  order := by decide +kernel
+  labels := labels_eq
+  relations := relations_eq
+  le := by decide +kernel
+
+/-- The stored labels of the sector, and the labels that it takes from other sectors. -/
+theorem link : LinkTest labelCount labelBound labelTable relations sources storedLabels exported
+    incoming where
+  sources := sources_eq
+  table := table_eq
+  numbers := by decide +kernel
+  exported := exported_eq
+  incoming := incoming_eq
+
+/-- **The result of the sector with host 0, mask 743.** -/
+theorem result : SectorResult Common.factors Common.templates Common.changes Common.zeroSectors
+    exported incoming :=
+  accepted.result elimination link
+
+end QED.FourLoop.GroupV.SetThree.Path.Sector0_743
+
+end

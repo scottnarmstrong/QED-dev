@@ -1,0 +1,1341 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.GroupV.Relations.TableFunctions
+
+/-!
+# Steps for the places of a label, part 3
+
+The functions `g0_9` to `g3_7` written out for the kernel, each with its proof. The file is written by a
+program.
+-/
+
+@[expose] public section
+
+namespace QED.FourLoop.GroupV.Relations
+
+noncomputable section
+
+/-- Certifies the multiplier step for the row group `g0_9`. -/
+kthm okg0_9 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) := okl0 _ _ (nat_lit 9) (labelMask% 9) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) d r (pc h1 t1 _ _ (nat_lit 8) (pc h2 t2 _ _ (nat_lit 7) (pc h3 t3 _ _ (nat_lit 6) (pc h4 t4 _ _ (nat_lit 5) (pc h5 t5 _ _ (nat_lit 4) (pc h6 t6 _ _ (nat_lit 3) (pc h7 t7 _ _ (nat_lit 2) (pc h8 t8 _ _ (nat_lit 1) (p1 h9 t9))))))))) (by decide) rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g0_9`. -/
+kdef g0_9 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) : Run T := Run.mk (T := T)
+  (fun F m => (cnd (Nat.beq (Nat.add (Nat.land (Nat.add (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftLeft (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (labelMask% 9))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit 0))) (r.run (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535))
+  h1.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 65535)) h2.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h3.q
+  (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535)) h5.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6)) (nat_lit 65535)) h6.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7)) (nat_lit 65535))
+  h7.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 65535)) h8.v) (Nat.mul (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 65535)) h9.v))))))))) (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg0_9 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 r
+/-- Certifies the multiplier step for the row group `g1_8`. -/
+kthm okg1_8 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) := okl _ _ _ (nat_lit 1) (nat_lit 9) (labelMask% 9) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) (nat_lit 0x400000000000000000000000000000000000000000000000) d r (np h1 t1 _ _ (nat_lit 8) (pc h2 t2 _ _ (nat_lit 7) (pc h3 t3 _ _ (nat_lit 6) (pc h4 t4 _ _ (nat_lit 5) (pc h5 t5 _ _ (nat_lit 4) (pc h6 t6 _ _ (nat_lit 3) (pc h7 t7 _ _ (nat_lit 2) (pc h8 t8 _ _ (nat_lit 1) (p1 h9 t9))))))))) (by decide) rfl rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g1_8`. -/
+kdef g1_8 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) : Run T := Run.mk (T := T)
+  (fun F m => (cnd (Nat.beq (Nat.add (Nat.land (Nat.add (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftLeft (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (labelMask% 9))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit 0x400000000000000000000000000000000000000000000000))) (r.run
+  (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod (Nat.add (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2)) (nat_lit 65535)) h2.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535))
+  h4.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 65535)) h5.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h6.q
+  (Nat.mul (nat_lit 192) t6)) (nat_lit 65535)) h6.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7)) (nat_lit 65535)) h7.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8)) (nat_lit 65535)) h8.v) (Nat.mul
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit 65535)) h9.v)))))))) (Nat.sub
+  (Nat.mul (Nat.land (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 65535)) h1.v) (nat_lit 18446744073709551615)) (nat_lit
+  0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002))
+  (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535)) h1.v)))
+  (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg1_8 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 r
+/-- Certifies the multiplier step for the row group `g2_7`. -/
+kthm okg2_7 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) := okl _ _ _ (nat_lit 2) (nat_lit 9) (labelMask% 9) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) (nat_lit 0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000) d r (nc h1 t1 _ _ _ (nat_lit 1) (nat_lit 8) (np h2 t2 _ _ (nat_lit 7) (pc h3 t3 _ _ (nat_lit 6) (pc h4 t4 _ _ (nat_lit 5) (pc h5 t5 _ _ (nat_lit 4) (pc h6 t6 _ _ (nat_lit 3) (pc h7 t7 _ _ (nat_lit 2) (pc h8 t8 _ _ (nat_lit 1) (p1 h9 t9))))))))) (by decide) rfl rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g2_7`. -/
+kdef g2_7 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) : Run T := Run.mk (T := T)
+  (fun F m => (cnd (Nat.beq (Nat.add (Nat.land (Nat.add (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftLeft (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (labelMask% 9))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit
+  0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000)))
+  (r.run (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod (Nat.add (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535))
+  h4.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 65535)) h5.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h6.q
+  (Nat.mul (nat_lit 192) t6)) (nat_lit 65535)) h6.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7)) (nat_lit 65535)) h7.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8)) (nat_lit 65535)) h8.v) (Nat.mul
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit 65535)) h9.v))))))) (Nat.sub
+  (Nat.mul (Nat.land (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 65535)) h1.v) (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 65535)) h2.v)) (nat_lit 18446744073709551615)) (nat_lit
+  0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002))
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535))
+  h1.v) (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2)) (nat_lit 65535))
+  h2.v)))) (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg2_7 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 r
+/-- Certifies the multiplier step for the row group `g3_6`. -/
+kthm okg3_6 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) := okl _ _ _ (nat_lit 3) (nat_lit 9) (labelMask% 9) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) (nat_lit 0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000) d r (nc h1 t1 _ _ _ (nat_lit 2) (nat_lit 8) (nc h2 t2 _ _ _ (nat_lit 1) (nat_lit 7) (np h3 t3 _ _ (nat_lit 6) (pc h4 t4 _ _ (nat_lit 5) (pc h5 t5 _ _ (nat_lit 4) (pc h6 t6 _ _ (nat_lit 3) (pc h7 t7 _ _ (nat_lit 2) (pc h8 t8 _ _ (nat_lit 1) (p1 h9 t9))))))))) (by decide) rfl rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g3_6`. -/
+kdef g3_6 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) : Run T := Run.mk (T := T)
+  (fun F m => (cnd (Nat.beq (Nat.add (Nat.land (Nat.add (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftLeft (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (labelMask% 9))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit
+  0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000)))
+  (r.run (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod (Nat.add (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535))
+  h5.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 65535)) h6.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h7.q
+  (Nat.mul (nat_lit 192) t7)) (nat_lit 65535)) h7.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8)) (nat_lit 65535)) h8.v) (Nat.mul (Nat.land
+  (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit 65535)) h9.v)))))) (Nat.sub (Nat.mul
+  (Nat.land (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 65535)) h1.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q
+  (Nat.mul (nat_lit 192) t2)) (nat_lit 65535)) h2.v) (Nat.mul (Nat.land (Nat.shiftRight h3.q
+  (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v))) (nat_lit 18446744073709551615))
+  (nat_lit
+  0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002))
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535))
+  h1.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 65535)) h2.v) (Nat.mul (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 65535)) h3.v))))) (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg3_6 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 r
+/-- Certifies the multiplier step for the row group `g4_5`. -/
+kthm okg4_5 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) := okl _ _ _ (nat_lit 4) (nat_lit 9) (labelMask% 9) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) (nat_lit 0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000) d r (nc h1 t1 _ _ _ (nat_lit 3) (nat_lit 8) (nc h2 t2 _ _ _ (nat_lit 2) (nat_lit 7) (nc h3 t3 _ _ _ (nat_lit 1) (nat_lit 6) (np h4 t4 _ _ (nat_lit 5) (pc h5 t5 _ _ (nat_lit 4) (pc h6 t6 _ _ (nat_lit 3) (pc h7 t7 _ _ (nat_lit 2) (pc h8 t8 _ _ (nat_lit 1) (p1 h9 t9))))))))) (by decide) rfl rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g4_5`. -/
+kdef g4_5 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) : Run T := Run.mk (T := T)
+  (fun F m => (cnd (Nat.beq (Nat.add (Nat.land (Nat.add (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftLeft (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (labelMask% 9))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit
+  0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000)))
+  (r.run (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod (Nat.add (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535)) h5.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6)) (nat_lit 65535))
+  h6.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 65535)) h7.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h8.q
+  (Nat.mul (nat_lit 192) t8)) (nat_lit 65535)) h8.v) (Nat.mul (Nat.land (Nat.shiftRight h9.q
+  (Nat.mul (nat_lit 192) t9)) (nat_lit 65535)) h9.v))))) (Nat.sub (Nat.mul (Nat.land (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535)) h1.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2)) (nat_lit 65535))
+  h2.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 65535)) h3.v) (Nat.mul (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 65535)) h4.v)))) (nat_lit 18446744073709551615)) (nat_lit
+  0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002))
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535))
+  h1.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 65535)) h2.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h3.q
+  (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v) (Nat.mul (Nat.land (Nat.shiftRight h4.q
+  (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v)))))) (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg4_5 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 r
+/-- Certifies the multiplier step for the row group `g5_4`. -/
+kthm okg5_4 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) := okl _ _ _ (nat_lit 5) (nat_lit 9) (labelMask% 9) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) (nat_lit 0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000) d r (nc h1 t1 _ _ _ (nat_lit 4) (nat_lit 8) (nc h2 t2 _ _ _ (nat_lit 3) (nat_lit 7) (nc h3 t3 _ _ _ (nat_lit 2) (nat_lit 6) (nc h4 t4 _ _ _ (nat_lit 1) (nat_lit 5) (np h5 t5 _ _ (nat_lit 4) (pc h6 t6 _ _ (nat_lit 3) (pc h7 t7 _ _ (nat_lit 2) (pc h8 t8 _ _ (nat_lit 1) (p1 h9 t9))))))))) (by decide) rfl rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g5_4`. -/
+kdef g5_4 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) : Run T := Run.mk (T := T)
+  (fun F m => (cnd (Nat.beq (Nat.add (Nat.land (Nat.add (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftLeft (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (labelMask% 9))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit
+  0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000)))
+  (r.run (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod (Nat.add (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6)) (nat_lit 65535)) h6.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7)) (nat_lit 65535))
+  h7.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 65535)) h8.v) (Nat.mul (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 65535)) h9.v)))) (Nat.sub (Nat.mul (Nat.land (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535)) h1.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2)) (nat_lit 65535)) h2.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3)) (nat_lit 65535))
+  h3.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 65535)) h4.v) (Nat.mul (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 65535)) h5.v))))) (nat_lit 18446744073709551615)) (nat_lit
+  0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002))
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535))
+  h1.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 65535)) h2.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h3.q
+  (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v) (Nat.mul (Nat.land
+  (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535)) h5.v)))))))
+  (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg5_4 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 r
+/-- Certifies the multiplier step for the row group `g6_3`. -/
+kthm okg6_3 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) := okl _ _ _ (nat_lit 6) (nat_lit 9) (labelMask% 9) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) (nat_lit 0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000) d r (nc h1 t1 _ _ _ (nat_lit 5) (nat_lit 8) (nc h2 t2 _ _ _ (nat_lit 4) (nat_lit 7) (nc h3 t3 _ _ _ (nat_lit 3) (nat_lit 6) (nc h4 t4 _ _ _ (nat_lit 2) (nat_lit 5) (nc h5 t5 _ _ _ (nat_lit 1) (nat_lit 4) (np h6 t6 _ _ (nat_lit 3) (pc h7 t7 _ _ (nat_lit 2) (pc h8 t8 _ _ (nat_lit 1) (p1 h9 t9))))))))) (by decide) rfl rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g6_3`. -/
+kdef g6_3 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) : Run T := Run.mk (T := T)
+  (fun F m => (cnd (Nat.beq (Nat.add (Nat.land (Nat.add (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftLeft (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (labelMask% 9))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit
+  0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000)))
+  (r.run (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod (Nat.add (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7)) (nat_lit 65535)) h7.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8)) (nat_lit 65535))
+  h8.v) (Nat.mul (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit 65535)) h9.v)))
+  (Nat.sub (Nat.mul (Nat.land (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 65535)) h1.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2)) (nat_lit 65535)) h2.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535))
+  h5.v) (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6)) (nat_lit 65535))
+  h6.v)))))) (nat_lit 18446744073709551615)) (nat_lit
+  0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002))
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535))
+  h1.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 65535)) h2.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h3.q
+  (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535)) h5.v) (Nat.mul
+  (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6)) (nat_lit 65535)) h6.v))))))))
+  (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg6_3 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 r
+/-- Certifies the multiplier step for the row group `g7_2`. -/
+kthm okg7_2 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) := okl _ _ _ (nat_lit 7) (nat_lit 9) (labelMask% 9) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) (nat_lit 0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000) d r (nc h1 t1 _ _ _ (nat_lit 6) (nat_lit 8) (nc h2 t2 _ _ _ (nat_lit 5) (nat_lit 7) (nc h3 t3 _ _ _ (nat_lit 4) (nat_lit 6) (nc h4 t4 _ _ _ (nat_lit 3) (nat_lit 5) (nc h5 t5 _ _ _ (nat_lit 2) (nat_lit 4) (nc h6 t6 _ _ _ (nat_lit 1) (nat_lit 3) (np h7 t7 _ _ (nat_lit 2) (pc h8 t8 _ _ (nat_lit 1) (p1 h9 t9))))))))) (by decide) rfl rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g7_2`. -/
+kdef g7_2 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) : Run T := Run.mk (T := T)
+  (fun F m => (cnd (Nat.beq (Nat.add (Nat.land (Nat.add (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftLeft (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (labelMask% 9))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit
+  0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000)))
+  (r.run (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod (Nat.add (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8)) (nat_lit 65535)) h8.v)
+  (Nat.mul (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit 65535)) h9.v))
+  (Nat.sub (Nat.mul (Nat.land (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 65535)) h1.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2)) (nat_lit 65535)) h2.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535))
+  h5.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 65535)) h6.v) (Nat.mul (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 65535)) h7.v))))))) (nat_lit 18446744073709551615)) (nat_lit
+  0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002))
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535))
+  h1.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 65535)) h2.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h3.q
+  (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535)) h5.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6)) (nat_lit 65535)) h6.v)
+  (Nat.mul (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7)) (nat_lit 65535)) h7.v)))))))))
+  (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg7_2 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 r
+/-- Certifies the multiplier step for the row group `g8_1`. -/
+kthm okg8_1 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) := okl _ _ _ (nat_lit 8) (nat_lit 9) (labelMask% 9) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) (nat_lit 0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000) d r (nc h1 t1 _ _ _ (nat_lit 7) (nat_lit 8) (nc h2 t2 _ _ _ (nat_lit 6) (nat_lit 7) (nc h3 t3 _ _ _ (nat_lit 5) (nat_lit 6) (nc h4 t4 _ _ _ (nat_lit 4) (nat_lit 5) (nc h5 t5 _ _ _ (nat_lit 3) (nat_lit 4) (nc h6 t6 _ _ _ (nat_lit 2) (nat_lit 3) (nc h7 t7 _ _ _ (nat_lit 1) (nat_lit 2) (np h8 t8 _ _ (nat_lit 1) (p1 h9 t9))))))))) (by decide) rfl rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g8_1`. -/
+kdef g8_1 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) : Run T := Run.mk (T := T)
+  (fun F m => (cnd (Nat.beq (Nat.add (Nat.land (Nat.add (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftLeft (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (labelMask% 9))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit
+  0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000)))
+  (r.run (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit 65535)) h9.v) (Nat.sub
+  (Nat.mul (Nat.land (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 65535)) h1.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q
+  (Nat.mul (nat_lit 192) t2)) (nat_lit 65535)) h2.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535)) h5.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6)) (nat_lit 65535))
+  h6.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 65535)) h7.v) (Nat.mul (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 65535)) h8.v)))))))) (nat_lit 18446744073709551615)) (nat_lit
+  0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002))
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535))
+  h1.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 65535)) h2.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h3.q
+  (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535)) h5.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6)) (nat_lit 65535)) h6.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7)) (nat_lit 65535))
+  h7.v) (Nat.mul (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8)) (nat_lit 65535))
+  h8.v)))))))))) (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg8_1 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 r
+/-- Certifies the multiplier step for the row group `g9_0`. -/
+kthm okg9_0 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) := okl _ _ _ (nat_lit 9) (nat_lit 9) (labelMask% 9) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) (nat_lit 0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000) d r (nc h1 t1 _ _ _ (nat_lit 8) (nat_lit 8) (nc h2 t2 _ _ _ (nat_lit 7) (nat_lit 7) (nc h3 t3 _ _ _ (nat_lit 6) (nat_lit 6) (nc h4 t4 _ _ _ (nat_lit 5) (nat_lit 5) (nc h5 t5 _ _ _ (nat_lit 4) (nat_lit 4) (nc h6 t6 _ _ _ (nat_lit 3) (nat_lit 3) (nc h7 t7 _ _ _ (nat_lit 2) (nat_lit 2) (nc h8 t8 _ _ _ (nat_lit 1) (nat_lit 1) (n1 h9 t9))))))))) (by decide) rfl rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g9_0`. -/
+kdef g9_0 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (r : Run T) : Run T := Run.mk (T := T)
+  (fun F m => (cnd (Nat.beq (Nat.add (Nat.land (Nat.add (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftLeft (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (labelMask% 9))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit
+  0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000)))
+  (r.run (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod (Nat.add (nat_lit 0)
+  (Nat.sub (Nat.mul (Nat.land (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 65535)) h1.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2)) (nat_lit 65535)) h2.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535))
+  h5.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 65535)) h6.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h7.q
+  (Nat.mul (nat_lit 192) t7)) (nat_lit 65535)) h7.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8)) (nat_lit 65535)) h8.v) (Nat.mul (Nat.land
+  (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit 65535)) h9.v)))))))))
+  (nat_lit 18446744073709551615)) (nat_lit
+  0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002))
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535))
+  h1.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 65535)) h2.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h3.q
+  (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535)) h5.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6)) (nat_lit 65535)) h6.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7)) (nat_lit 65535))
+  h7.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 65535)) h8.v) (Nat.mul (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 65535)) h9.v))))))))))) (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg9_0 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 r
+/-- Certifies the multiplier step for the row group `g0_10`. -/
+kthm okg0_10 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (h10 : Row T) (t10 : Nat) (r : Run T) := okl0 _ _ (nat_lit 10) (labelMask% 10) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) d r (pc h1 t1 _ _ (nat_lit 9) (pc h2 t2 _ _ (nat_lit 8) (pc h3 t3 _ _ (nat_lit 7) (pc h4 t4 _ _ (nat_lit 6) (pc h5 t5 _ _ (nat_lit 5) (pc h6 t6 _ _ (nat_lit 4) (pc h7 t7 _ _ (nat_lit 3) (pc h8 t8 _ _ (nat_lit 2) (pc h9 t9 _ _ (nat_lit 1) (p1 h10 t10)))))))))) (by decide) rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g0_10`. -/
+kdef g0_10 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T)
+  (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T)
+  (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (h10 : Row T) (t10 : Nat) (r : Run T)
+  : Run T := Run.mk (T := T) (fun F m => (cnd (Nat.beq (Nat.add (Nat.land
+  (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (labelMask% 10))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit 0))) (r.run (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535))
+  h1.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 65535)) h2.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h3.q
+  (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535)) h5.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6)) (nat_lit 65535)) h6.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7)) (nat_lit 65535))
+  h7.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 65535)) h8.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h9.q
+  (Nat.mul (nat_lit 192) t9)) (nat_lit 65535)) h9.v) (Nat.mul (Nat.land (Nat.shiftRight h10.q
+  (Nat.mul (nat_lit 192) t10)) (nat_lit 65535)) h10.v)))))))))) (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg0_10 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 h10 t10 r
+/-- Certifies the multiplier step for the row group `g1_9`. -/
+kthm okg1_9 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (h10 : Row T) (t10 : Nat) (r : Run T) := okl _ _ _ (nat_lit 1) (nat_lit 10) (labelMask% 10) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) (nat_lit 0x400000000000000000000000000000000000000000000000) d r (np h1 t1 _ _ (nat_lit 9) (pc h2 t2 _ _ (nat_lit 8) (pc h3 t3 _ _ (nat_lit 7) (pc h4 t4 _ _ (nat_lit 6) (pc h5 t5 _ _ (nat_lit 5) (pc h6 t6 _ _ (nat_lit 4) (pc h7 t7 _ _ (nat_lit 3) (pc h8 t8 _ _ (nat_lit 2) (pc h9 t9 _ _ (nat_lit 1) (p1 h10 t10)))))))))) (by decide) rfl rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g1_9`. -/
+kdef g1_9 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (h10 : Row T) (t10 : Nat) (r : Run T)
+  : Run T := Run.mk (T := T) (fun F m => (cnd (Nat.beq (Nat.add (Nat.land
+  (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (labelMask% 10))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit 0x400000000000000000000000000000000000000000000000))) (r.run
+  (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod (Nat.add (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2)) (nat_lit 65535)) h2.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535))
+  h4.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 65535)) h5.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h6.q
+  (Nat.mul (nat_lit 192) t6)) (nat_lit 65535)) h6.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7)) (nat_lit 65535)) h7.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8)) (nat_lit 65535)) h8.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit 65535)) h9.v)
+  (Nat.mul (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit 65535))
+  h10.v))))))))) (Nat.sub (Nat.mul (Nat.land (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul
+  (nat_lit 192) t1)) (nat_lit 65535)) h1.v) (nat_lit 18446744073709551615))
+  (nat_lit
+  0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002))
+  (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535)) h1.v)))
+  (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg1_9 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 h10 t10 r
+/-- Certifies the multiplier step for the row group `g2_8`. -/
+kthm okg2_8 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (h10 : Row T) (t10 : Nat) (r : Run T) := okl _ _ _ (nat_lit 2) (nat_lit 10) (labelMask% 10) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) (nat_lit 0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000) d r (nc h1 t1 _ _ _ (nat_lit 1) (nat_lit 9) (np h2 t2 _ _ (nat_lit 8) (pc h3 t3 _ _ (nat_lit 7) (pc h4 t4 _ _ (nat_lit 6) (pc h5 t5 _ _ (nat_lit 5) (pc h6 t6 _ _ (nat_lit 4) (pc h7 t7 _ _ (nat_lit 3) (pc h8 t8 _ _ (nat_lit 2) (pc h9 t9 _ _ (nat_lit 1) (p1 h10 t10)))))))))) (by decide) rfl rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g2_8`. -/
+kdef g2_8 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (h10 : Row T) (t10 : Nat) (r : Run T)
+  : Run T := Run.mk (T := T) (fun F m => (cnd (Nat.beq (Nat.add (Nat.land
+  (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (labelMask% 10))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit
+  0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000)))
+  (r.run (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod (Nat.add (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535))
+  h4.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 65535)) h5.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h6.q
+  (Nat.mul (nat_lit 192) t6)) (nat_lit 65535)) h6.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7)) (nat_lit 65535)) h7.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8)) (nat_lit 65535)) h8.v) (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit 65535)) h9.v)
+  (Nat.mul (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit 65535))
+  h10.v)))))))) (Nat.sub (Nat.mul (Nat.land (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 65535)) h1.v) (Nat.mul (Nat.land (Nat.shiftRight h2.q
+  (Nat.mul (nat_lit 192) t2)) (nat_lit 65535)) h2.v)) (nat_lit 18446744073709551615))
+  (nat_lit
+  0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002))
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535))
+  h1.v) (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2)) (nat_lit 65535))
+  h2.v)))) (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg2_8 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 h10 t10 r
+/-- Certifies the multiplier step for the row group `g3_7`. -/
+kthm okg3_7 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat) (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat) (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (h10 : Row T) (t10 : Nat) (r : Run T) := okl _ _ _ (nat_lit 3) (nat_lit 10) (labelMask% 10) (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff) (nat_lit 0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000) (nat_lit 0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000) (nat_lit 0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000) d r (nc h1 t1 _ _ _ (nat_lit 2) (nat_lit 9) (nc h2 t2 _ _ _ (nat_lit 1) (nat_lit 8) (np h3 t3 _ _ (nat_lit 7) (pc h4 t4 _ _ (nat_lit 6) (pc h5 t5 _ _ (nat_lit 5) (pc h6 t6 _ _ (nat_lit 4) (pc h7 t7 _ _ (nat_lit 3) (pc h8 t8 _ _ (nat_lit 2) (pc h9 t9 _ _ (nat_lit 1) (p1 h10 t10)))))))))) (by decide) rfl rfl rfl rfl rfl
+/-- Updates the run with the multiplier for the row group `g3_7`. -/
+kdef g3_7 (T : Tr) (d : Nat) (h1 : Row T) (t1 : Nat) (h2 : Row T) (t2 : Nat) (h3 : Row T) (t3 : Nat)
+  (h4 : Row T) (t4 : Nat) (h5 : Row T) (t5 : Nat) (h6 : Row T) (t6 : Nat) (h7 : Row T) (t7 : Nat)
+  (h8 : Row T) (t8 : Nat) (h9 : Row T) (t9 : Nat) (h10 : Row T) (t10 : Nat) (r : Run T)
+  : Run T := Run.mk (T := T) (fun F m => (cnd (Nat.beq (Nat.add (Nat.land
+  (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (labelMask% 10))
+  (Nat.land (Nat.sub (Nat.add (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffff))
+  (Nat.shiftRight (Nat.add (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h7.q (Nat.mul (nat_lit 192) t7))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.add (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9))
+  (nat_lit 0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (Nat.shiftLeft
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit
+  0x7fffffffffffffffffffffffffffffffffffffffffffffff)) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192))) (nat_lit 192)))
+  (nat_lit 192))) (nat_lit 192))) (nat_lit
+  0x800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000)))
+  (Nat.add (Nat.mul (nat_lit
+  0x10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000010000)
+  (Nat.succ (Nat.add F d))) (nat_lit
+  0x400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000)))
+  (r.run (Nat.succ (Nat.add F d)) (Nat.add m (Nat.mod (Nat.add (Nat.add
+  (Nat.mul (Nat.land (Nat.shiftRight h4.q (Nat.mul (nat_lit 192) t4)) (nat_lit 65535)) h4.v)
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h5.q (Nat.mul (nat_lit 192) t5)) (nat_lit 65535))
+  h5.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h6.q (Nat.mul (nat_lit 192) t6))
+  (nat_lit 65535)) h6.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h7.q
+  (Nat.mul (nat_lit 192) t7)) (nat_lit 65535)) h7.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h8.q (Nat.mul (nat_lit 192) t8)) (nat_lit 65535)) h8.v) (Nat.add (Nat.mul
+  (Nat.land (Nat.shiftRight h9.q (Nat.mul (nat_lit 192) t9)) (nat_lit 65535)) h9.v) (Nat.mul
+  (Nat.land (Nat.shiftRight h10.q (Nat.mul (nat_lit 192) t10)) (nat_lit 65535)) h10.v)))))))
+  (Nat.sub (Nat.mul (Nat.land (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q
+  (Nat.mul (nat_lit 192) t1)) (nat_lit 65535)) h1.v) (Nat.add (Nat.mul (Nat.land
+  (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2)) (nat_lit 65535)) h2.v) (Nat.mul (Nat.land
+  (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3)) (nat_lit 65535)) h3.v)))
+  (nat_lit 18446744073709551615)) (nat_lit
+  0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002))
+  (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h1.q (Nat.mul (nat_lit 192) t1)) (nat_lit 65535))
+  h1.v) (Nat.add (Nat.mul (Nat.land (Nat.shiftRight h2.q (Nat.mul (nat_lit 192) t2))
+  (nat_lit 65535)) h2.v) (Nat.mul (Nat.land (Nat.shiftRight h3.q (Nat.mul (nat_lit 192) t3))
+  (nat_lit 65535)) h3.v))))) (nat_lit
+  0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))))))
+  =: okg3_7 T d h1 t1 h2 t2 h3 t3 h4 t4 h5 t5 h6 t6 h7 t7 h8 t8 h9 t9 h10 t10 r
+
+end
+
+end QED.FourLoop.GroupV.Relations

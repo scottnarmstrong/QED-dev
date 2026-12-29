@@ -1,0 +1,116 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.GroupV.EndBound1
+public import QED.FourLoop.GroupV.EndBound2
+public import QED.FourLoop.GroupV.EndBound3
+public import QED.FourLoop.GroupV.EndBound4
+public import QED.FourLoop.GroupV.EndBound5
+public import QED.FourLoop.GroupV.EndBound6
+public import QED.FourLoop.GroupV.EndBound7
+public import QED.FourLoop.GroupV.EndBound8
+public import QED.FourLoop.GroupV.EndBound9
+public import QED.FourLoop.GroupV.EndBound10
+public import QED.FourLoop.GroupV.EndBound11
+public import QED.FourLoop.GroupV.EndBound12
+public import QED.FourLoop.GroupV.EndBound13
+public import QED.FourLoop.GroupV.EndBound14
+public import QED.FourLoop.GroupV.EndBound15
+public import QED.FourLoop.GroupV.EndBound16
+public import QED.FourLoop.GroupV.EndBoundShift
+
+/-!
+# Explicit bounds of the functions of set 3
+
+* `fnBnd`: the table of the bounds, `0` for the functions without a bound;
+* `fnBnd_spec`: **the bound of the function `i`** for all `t > 0`.
+-/
+
+@[expose] public section
+
+namespace QED.FourLoop.GroupV
+
+/-- The bounds of the two functions with shifted families. -/
+def bndTabS : List (ℕ × ℕ) := [(417, 3606), (431, 1380)]
+
+/-- All rows. -/
+def bndRows : List (List (ℕ × ℕ)) := [
+  bndTab1, bndTab2, bndTab3, bndTab4, bndTab5, bndTab6, bndTab7, bndTab8, bndTab9, bndTab10,
+  bndTab11, bndTab12, bndTab13, bndTab14, bndTab15, bndTab16, bndTabS]
+
+/-- The bounds of the functions with a numerator from shifted families. -/
+theorem bndShift_ok : ∀ r ∈ bndTabS, FnBnd r.1 r.2 := by
+  simp only [bndTabS, List.forall_mem_cons]
+  exact ⟨bnd417.fnBnd (by decide +kernel), bnd431.fnBnd (by decide +kernel),
+    List.forall_mem_nil _⟩
+
+/-- Every row is a bound. -/
+theorem bndRows_ok : ∀ l ∈ bndRows, ∀ r ∈ l, FnBnd r.1 r.2 := by
+  simp only [bndRows, List.forall_mem_cons]
+  exact ⟨
+    bndTab1_ok, bndTab2_ok, bndTab3_ok, bndTab4_ok, bndTab5_ok, bndTab6_ok, bndTab7_ok,
+    bndTab8_ok, bndTab9_ok, bndTab10_ok, bndTab11_ok, bndTab12_ok, bndTab13_ok, bndTab14_ok,
+    bndTab15_ok, bndTab16_ok, bndShift_ok, List.forall_mem_nil _⟩
+
+/-- **The bound of the function `i`**; `0` if there is none. -/
+def fnBnd (i : ℕ) : ℕ := [
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3318242482897, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  184459870642, 23032297522036, 16476440012006, 92108605961, 0, 0, 3230778537, 593121305802,
+  427220463, 0, 0, 0, 0, 0, 0, 0, 0, 0, 613061092, 11522977511, 470986683, 5345849589, 8162349521,
+  0, 0, 0, 0, 8132150797, 167633868157, 661225151, 1537191364, 111743897850, 0, 4103749235,
+  33917480948, 0, 8499628625, 61822421444, 212508715, 315383864, 0, 28769415409, 25233359249,
+  32012735688, 2049202717, 214286713, 13670157460, 402136442, 0, 2985805386, 1474756263, 40637630,
+  19714626, 8367893, 0, 0, 14970492132, 88604613945, 990131196, 636555227, 0, 0, 0, 0, 3193053188,
+  66398386529, 4375805122, 59905049037, 1026637128, 24639882689, 0, 5294289779, 0, 73715532910,
+  112583957088, 1334060961, 998297912, 4132123154, 281315187051, 978960796, 12237766884,
+  9802766239, 6121299417, 6122907057, 6686215218, 120769172247, 50542765605, 144254962,
+  65678712096, 393013072684, 1193997778, 1529226594, 1346063049, 6359087695, 18771238351,
+  736527600, 0, 17570340, 28002174460, 145187649800, 1225784922, 549452776, 352307793, 2255143258,
+  427264565399, 41793702497, 428342203, 497206204, 13346897278, 1018630995, 0, 2912031476,
+  155763523, 14749115128, 478326289, 10054162997, 103279227356, 145358463963, 1646432271,
+  408810793, 61584994785, 0, 180592935, 22622851914, 329232331, 2927613424, 56504961, 8286986342,
+  0, 0, 230820982, 724335393, 13333766644, 430048672, 0, 0, 0, 0, 0, 0, 0, 66435679, 344203105,
+  65871137, 26140597, 609028576, 197748020, 60998267, 0, 44025366, 11212530, 167692567, 162849716,
+  0, 2454077824, 139595336, 745947287, 26134902, 720593077, 22081233, 1523865695, 387832290,
+  1693341728, 41522918, 17297927, 1239983578, 0, 0, 99345764, 1421437, 1330136, 2675853, 5206466,
+  4360876, 164281403, 63918566, 0, 92058922, 5806073, 19203833, 1422391107, 657359504, 426720094,
+  23810293, 102222918, 24673120, 778430944, 311654270, 12065825, 35814723, 24084706, 188359185,
+  1211798, 3325425, 1029515, 1541718, 871143, 66251850, 0, 0, 31246388, 74063721, 1557489281, 0,
+  10121343, 187842772, 1323102277, 57717845, 32519665, 207214918, 61422250, 109959154, 32293588,
+  74752160, 499991163, 1302384701, 24331800, 75864623, 31526159, 1567438, 18414274, 1463134866,
+  1057612357, 48571180, 138658254, 76526568, 46011309, 188465063, 0, 3660419, 37090567, 155777993,
+  951836035, 355559445, 471039621, 1261053542, 1272649960, 18863439, 38915259, 67313334,
+  130528326, 307369447, 13878732, 168387049, 2058518755, 1832755351, 80501925, 6690920, 216102,
+  232140, 266033, 31268, 86670, 714705908, 417436302, 35618862, 7826526, 22399369, 151533138,
+  1335687096, 31277285, 134989000, 2355448386, 80446525, 168233123, 270199704, 568126028, 0,
+  8323054, 5015809, 165066, 93873, 1013949260, 382066166, 60393328, 33638100, 63409573, 1648700,
+  52383708, 2784765, 5286125, 1184405639, 29132676, 127352089, 199341732, 14752946, 11331866,
+  15431448, 1044934053, 14866235, 1416489, 5105105, 7218811, 10865333, 719358, 5629499, 10393626,
+  644088, 221050, 11635722, 3008203, 2479845, 9899084, 3295655, 803413, 7364831, 8065555, 2185449,
+  20567512, 4513264, 57579783, 17721028, 2143467, 9869241, 28804255, 78325099, 2479306, 1014866,
+  15113372, 1942597, 904472, 1247078, 585971, 907746, 2141390, 1379325, 150205, 1613810, 1614199,
+  47609591, 1513398, 157337, 259900, 1020608, 11004517, 4315710, 2030651, 1844995, 15687655,
+  801629728, 1492824, 2918261, 1002277, 4431924, 740569, 151155, 273079, 3916447, 3025027,
+  4169105, 11295803, 6067412, 11732180, 2008902, 1320200, 2344332, 228272, 2443535, 15852505,
+  238278, 475940, 9735, 1273077, 1245356, 184422, 484276, 31478, 1083085, 27427, 186942, 108213,
+  89264, 24671, 1038388, 106742, 13987, 18844, 349667, 48450, 117205, 69987, 9367, 553, 55878,
+  49464, 10139, 404, 594, 1423, 3606, 291, 158226, 15676, 23130, 171572, 9610, 11725, 1313, 1355,
+  1160, 6, 1, 1117, 1380, 66, 3].getD i 0
+
+/-- Every entry of the table has a row. -/
+theorem bndRows_all : (List.range 434).all (fun i => Nat.beq (fnBnd i) 0 ||
+    bndRows.any fun l => l.any fun r => Nat.beq r.1 i && Nat.beq r.2 (fnBnd i)) = true := by
+  decide +kernel
+
+/-- **The bounds of the functions** for all `t > 0`. -/
+theorem fnBnd_spec {i : ℕ} (hi : i < 434) (h : fnBnd i ≠ 0) : FnBnd i (fnBnd i) := by
+  have h1 := List.all_eq_true.1 bndRows_all i (List.mem_range.2 hi)
+  simp only [Bool.or_eq_true, List.any_eq_true, Bool.and_eq_true, Nat.beq_eq, h, false_or] at h1
+  obtain ⟨l, hl, r, hr, rfl, h2⟩ := h1
+  exact h2 ▸ bndRows_ok l hl r hr
+
+end QED.FourLoop.GroupV

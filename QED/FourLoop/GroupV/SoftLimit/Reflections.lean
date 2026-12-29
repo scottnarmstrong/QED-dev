@@ -1,0 +1,650 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.GroupV.SoftLimit.Definitions
+
+/-!
+# Reflections of the spatial directions
+
+`GammaRep.closedWordIntegral_eq_of_rest`: at zero external momentum the integral of a closed word
+has only two matrices, `1` and `γ₀`, and with `γ_l` at the external vertex only `γ_l` and `γ₀ γ_l`.
+
+* In an even dimension there is an automorphism of the algebra that changes the sign of one gamma
+  matrix (`gammaReflect`). A matrix of the algebra of the gamma matrices that all spatial
+  reflections keep is `α + β γ₀` (`mem_gammaAlgebra_zero`, `exists_smul_of_mem_gammaAlgebra_zero`).
+* The integral of a closed word has this property, because the weights of the photons do not change
+  under a reflection, and each photon has two ends (`map_closedWordIntegral`).
+-/
+
+@[expose] public section
+
+open QED QED.FourLoop QED.DimReg MeasureTheory Set Filter Topology
+open QED.DimReg.DilVal QED.FourLoop.GroupV.Word
+open scoped Classical
+
+namespace QED.FourLoop.GroupV.SoftLimit
+
+noncomputable section
+
+open LineAlgebra GammaRep
+
+section Clifford
+
+variable {D : ℕ} {𝔄 : Type} [NormedRing 𝔄] [NormedAlgebra ℂ 𝔄] (R : GammaRep D 𝔄)
+
+/-- The conjugation with a gamma matrix, whose inverse is its negative. -/
+private def gammaConj (j : Fin D) : 𝔄 ≃ₐ[ℂ] 𝔄 := by
+  have inverse : (-R.gamma j) * R.gamma j = 1 := by rw [neg_mul, gamma_mul_self, neg_neg]
+  have involution (x : 𝔄) : R.gamma j * (R.gamma j * x * -R.gamma j) * -R.gamma j = x := by
+    rw [← mul_assoc (R.gamma j) (R.gamma j * x), ← mul_assoc (R.gamma j) (R.gamma j),
+      mul_assoc ((R.gamma j * R.gamma j) * x), gamma_mul_self]
+    simp [gamma_mul_self]
+  refine
+    { toFun := fun x => R.gamma j * x * -R.gamma j
+      invFun := fun x => R.gamma j * x * -R.gamma j
+      left_inv := involution
+      right_inv := involution
+      map_mul' := fun x y => ?_
+      map_add' := fun x y => by simp only [mul_add, add_mul]
+      commutes' := fun c => ?_ }
+  · simp only [mul_assoc, ← mul_assoc (-R.gamma j), inverse, one_mul]
+  · rw [Algebra.algebraMap_eq_smul_one, mul_smul_comm, smul_mul_assoc, mul_one]
+    rw [mul_neg, gamma_mul_self, neg_neg]
+
+/-- The conjugation with a gamma matrix as a product. -/
+private theorem gammaConj_apply (j : Fin D) (x : 𝔄) :
+    gammaConj R j x = R.gamma j * x * -R.gamma j := rfl
+
+/-- A gamma matrix moves to the left through a matrix that is conjugated with it. -/
+private theorem gammaConj_mul (j : Fin D) (x : 𝔄) :
+    gammaConj R j x * R.gamma j = R.gamma j * x := by
+  rw [gammaConj_apply, mul_assoc, neg_mul, gamma_mul_self, neg_neg, mul_one]
+
+/-- The conjugation with a gamma matrix keeps this matrix and changes the sign of the others. -/
+private theorem gammaConj_gamma (i j : Fin D) :
+    gammaConj R i (R.gamma j) = if j ≠ i then -R.gamma j else R.gamma j := by
+  by_cases h : j = i
+  · subst j
+    simp [gammaConj_apply, gamma_mul_self]
+  · rw [ite_eq_left h, gammaConj_apply, gamma_mul_gamma_of_ne R (Ne.symm h)]
+    simp [mul_assoc, gamma_mul_self]
+
+/-- The composition of the conjugations with the gamma matrices of a list. -/
+private def gammaConjs : List (Fin D) → 𝔄 ≃ₐ[ℂ] 𝔄
+  | [] => AlgEquiv.refl
+  | i :: is => (gammaConjs is).trans (gammaConj R i)
+
+/-- Each index of the list that differs from `j` gives one sign. -/
+private theorem gammaConjs_gamma (indices : List (Fin D)) (j : Fin D) :
+    gammaConjs R indices (R.gamma j) =
+      (-1 : ℂ) ^ (indices.countP fun i => decide (i ≠ j)) • R.gamma j := by
+  induction indices with
+  | nil => simp [gammaConjs]
+  | cons i indices ih =>
+    simp only [gammaConjs, AlgEquiv.trans_apply, ih, map_smul, gammaConj_gamma, List.countP_cons]
+    by_cases h : i = j
+    · simp [h]
+    · simp [h, Ne.symm h, pow_succ, mul_neg, smul_neg, neg_smul]
+
+variable [NeZero D]
+
+/-- The conjugation with all gamma matrices and once more with `γ_j`. -/
+private def gammaReflect (j : Fin D) : 𝔄 ≃ₐ[ℂ] 𝔄 :=
+  (gammaConjs R (Finset.univ : Finset (Fin D)).toList).trans (gammaConj R j)
+
+/-- In an even dimension `gammaReflect R j` changes the sign of `γ_j` and keeps the others. -/
+private theorem gammaReflect_gamma (hD : Even D) (j i : Fin D) :
+    gammaReflect R j (R.gamma i) = if i = j then -R.gamma i else R.gamma i := by
+  have hcount : ((Finset.univ : Finset (Fin D)).toList.countP fun k => decide (k ≠ i)) = D - 1 := by
+    rw [← List.Nodup.card_eq_countP (P := fun k => k ≠ i) (Finset.nodup_toList _)]
+    simp [Finset.filter_ne', Finset.card_erase_of_mem]
+  have hodd : Odd (D - 1) := by
+    obtain ⟨k, hk⟩ := hD
+    have := NeZero.ne D
+    exact ⟨k - 1, by omega⟩
+  rw [gammaReflect, AlgEquiv.trans_apply, gammaConjs_gamma, hcount, hodd.neg_one_pow,
+    neg_one_smul, map_neg, gammaConj_gamma]
+  by_cases h : i = j <;> simp [h]
+
+end Clifford
+
+section GeneratedAlgebra
+
+variable {D : ℕ} {𝔄 : Type} [NormedRing 𝔄] [NormedAlgebra ℂ 𝔄] (R : GammaRep D 𝔄)
+
+/-- The algebra that is generated by the gamma matrices with indices in `s`. -/
+private def gammaAlgebra (s : Set (Fin D)) : Subalgebra ℂ 𝔄 := Algebra.adjoin ℂ (R.gamma '' s)
+
+/-- The gamma matrices with indices in `s` are in the algebra. -/
+private theorem gamma_mem_gammaAlgebra {s : Set (Fin D)} {i : Fin D} (hi : i ∈ s) :
+    R.gamma i ∈ gammaAlgebra R s := Algebra.subset_adjoin ⟨i, hi, rfl⟩
+
+/-- The conjugation with a gamma matrix maps such an algebra to itself. -/
+private theorem gammaConj_mem_gammaAlgebra (j : Fin D) {s : Set (Fin D)} {x : 𝔄}
+    (hx : x ∈ gammaAlgebra R s) : gammaConj R j x ∈ gammaAlgebra R s := by
+  have hle : gammaAlgebra R s ≤ (gammaAlgebra R s).comap (gammaConj R j).toAlgHom := by
+    apply Algebra.adjoin_le
+    rintro _ ⟨i, hi, rfl⟩
+    change gammaConj R j (R.gamma i) ∈ gammaAlgebra R s
+    rw [gammaConj_gamma]
+    split
+    · exact neg_mem (gamma_mem_gammaAlgebra R hi)
+    · exact gamma_mem_gammaAlgebra R hi
+  exact hle hx
+
+/-- The product of two expressions of the form `x + y γ_j`. -/
+private theorem add_mul_gamma_mul (j : Fin D) (x y z w : 𝔄) :
+    (x + y * R.gamma j) * (z + w * R.gamma j) =
+      (x * z - y * gammaConj R j w) + (x * w + y * gammaConj R j z) * R.gamma j := calc
+  _ = x * z + x * w * R.gamma j + y * (R.gamma j * z) + y * (R.gamma j * w) * R.gamma j := by
+    noncomm_ring
+  _ = x * z + x * w * R.gamma j + y * (gammaConj R j z * R.gamma j) +
+      y * (gammaConj R j w * (R.gamma j * R.gamma j)) := by
+    rw [← gammaConj_mul R j z, ← gammaConj_mul R j w]
+    simp only [mul_assoc]
+  _ = _ := by
+    rw [gamma_mul_self]
+    simp only [mul_neg, mul_one]
+    noncomm_ring
+
+/-- With `γ_j` added, each matrix of the algebra has the form `a + b γ_j` with `a` and `b` in the
+smaller algebra. -/
+private theorem exists_add_mul_gamma (j : Fin D) (s : Set (Fin D)) {x : 𝔄}
+    (hx : x ∈ gammaAlgebra R (insert j s)) :
+    ∃ a ∈ gammaAlgebra R s, ∃ b ∈ gammaAlgebra R s, x = a + b * R.gamma j := by
+  change x ∈ Algebra.adjoin ℂ (R.gamma '' insert j s) at hx
+  induction hx using Algebra.adjoin_induction with
+  | mem x hx =>
+    obtain ⟨i, hi, rfl⟩ := hx
+    rcases Set.mem_insert_iff.mp hi with rfl | hi
+    · exact ⟨0, zero_mem _, 1, one_mem _, by simp⟩
+    · exact ⟨R.gamma i, gamma_mem_gammaAlgebra R hi, 0, zero_mem _, by simp⟩
+  | algebraMap c =>
+    exact ⟨algebraMap ℂ 𝔄 c, (gammaAlgebra R s).algebraMap_mem c, 0, zero_mem _, by simp⟩
+  | add x y _ _ hx hy =>
+    obtain ⟨a, ha, b, hb, rfl⟩ := hx
+    obtain ⟨c, hc, d, hd, rfl⟩ := hy
+    refine ⟨a + c, add_mem ha hc, b + d, add_mem hb hd, ?_⟩
+    rw [add_mul]
+    abel
+  | mul x y _ _ hx hy =>
+    obtain ⟨a, ha, b, hb, rfl⟩ := hx
+    obtain ⟨c, hc, d, hd, rfl⟩ := hy
+    exact ⟨a * c - b * gammaConj R j d,
+      sub_mem (mul_mem ha hc) (mul_mem hb (gammaConj_mem_gammaAlgebra R j hd)),
+      a * d + b * gammaConj R j c,
+      add_mem (mul_mem ha hd) (mul_mem hb (gammaConj_mem_gammaAlgebra R j hc)),
+      add_mul_gamma_mul R j a b c d⟩
+
+variable [NeZero D]
+
+/-- The reflection in the direction `j` keeps the algebra of the other directions. -/
+private theorem gammaReflect_of_mem (hD : Even D) (j : Fin D) {s : Set (Fin D)} (hj : j ∉ s)
+    {x : 𝔄} (hx : x ∈ gammaAlgebra R s) : gammaReflect R j x = x := by
+  change x ∈ Algebra.adjoin ℂ (R.gamma '' s) at hx
+  induction hx using Algebra.adjoin_induction with
+  | mem x hx =>
+    obtain ⟨i, hi, rfl⟩ := hx
+    have hne : i ≠ j := fun h => hj (h ▸ hi)
+    rw [gammaReflect_gamma R hD, ite_eq_right hne]
+  | algebraMap c => exact (gammaReflect R j).commutes c
+  | add x y _ _ hx hy => simp only [map_add, hx, hy]
+  | mul x y _ _ hx hy => simp only [map_mul, hx, hy]
+
+/-- A matrix that the reflection in the direction `j` keeps does not need `γ_j`. -/
+private theorem mem_gammaAlgebra_of_gammaReflect (hD : Even D) (j : Fin D)
+    {s : Set (Fin D)} (hj : j ∉ s)
+    {x : 𝔄} (hx : x ∈ gammaAlgebra R (insert j s)) (hfix : gammaReflect R j x = x) :
+    x ∈ gammaAlgebra R s := by
+  obtain ⟨a, ha, b, hb, hab⟩ := exists_add_mul_gamma R j s hx
+  have htwo : (2 : ℂ) • x = (2 : ℂ) • a := calc
+    _ = x + gammaReflect R j x := by rw [hfix, two_smul]
+    _ = _ := by
+      rw [hab, map_add, map_mul, gammaReflect_of_mem R hD j hj ha, gammaReflect_of_mem R hD j hj hb,
+        gammaReflect_gamma R hD, ite_eq_left rfl, two_smul, mul_neg]
+      abel
+  have hzero : (2 : ℂ) • (x - a) = 0 := by rw [smul_sub, htwo, sub_self]
+  have hxa := sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_left (by norm_num))
+  exact hxa.symm ▸ ha
+
+/-- A matrix that all spatial reflections keep is in the algebra of `γ₀`. -/
+private theorem mem_gammaAlgebra_zero (hD : Even D) {x : 𝔄} (hx : x ∈ gammaAlgebra R Set.univ)
+    (hfix : ∀ j ≠ 0, gammaReflect R j x = x) : x ∈ gammaAlgebra R {0} := by
+  have hreduce (s : Finset (Fin D)) (hs : x ∈ gammaAlgebra R ((s : Set (Fin D)) ∪ {0})) :
+      x ∈ gammaAlgebra R {0} := by
+    induction s using Finset.induction_on with
+    | empty => simpa using hs
+    | @insert j s hj ih =>
+      rw [Finset.coe_insert, Set.insert_union] at hs
+      by_cases h : j = 0
+      · subst j
+        apply ih
+        rwa [Set.insert_eq_of_mem (by simp)] at hs
+      · apply ih
+        exact mem_gammaAlgebra_of_gammaReflect R hD j (by simpa using And.intro h hj) hs (hfix j h)
+  apply hreduce Finset.univ
+  simpa using hx
+
+/-- The algebra of `γ₀` consists of the matrices `α + β γ₀`. -/
+private theorem exists_smul_of_mem_gammaAlgebra_zero {x : 𝔄} (hx : x ∈ gammaAlgebra R {0}) :
+    ∃ α β : ℂ, x = α • (1 : 𝔄) + β • R.gamma 0 := by
+  obtain ⟨a, ha, b, hb, hab⟩ := exists_add_mul_gamma R 0 ∅ (by simpa using hx)
+  have hbot : gammaAlgebra R ∅ = ⊥ := by simp [gammaAlgebra]
+  rw [hbot, Algebra.mem_bot] at ha hb
+  obtain ⟨α, rfl⟩ := ha
+  obtain ⟨β, rfl⟩ := hb
+  exact ⟨α, β, by simpa only [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul] using hab⟩
+
+end GeneratedAlgebra
+
+section Reflections
+
+variable {D : ℕ} (flip : Fin D → Prop)
+
+/-- The vector with the opposite sign in the directions `flip`. -/
+private def reflect {E : Type*} [Neg E] (x : Fin D → E) : Fin D → E :=
+  fun i => if flip i then -x i else x i
+
+/-- A reflection of a sum. -/
+private theorem reflect_add {E : Type*} [AddCommGroup E] (x y : Fin D → E) :
+    reflect flip (x + y) = reflect flip x + reflect flip y := by
+  funext i
+  by_cases hi : flip i <;> simp [reflect, hi, add_comm]
+
+/-- A reflection of a difference. -/
+private theorem reflect_sub {E : Type*} [AddCommGroup E] (x y : Fin D → E) :
+    reflect flip (x - y) = reflect flip x - reflect flip y := by
+  funext i
+  by_cases hi : flip i <;> simp [reflect, hi, sub_eq_add_neg, add_comm]
+
+/-- A reflection of zero. -/
+private theorem reflect_zero {E : Type*} [AddCommGroup E] :
+    reflect flip (0 : Fin D → E) = 0 := by
+  funext i
+  simp [reflect]
+
+/-- A reflection preserves the volume. -/
+private theorem measurePreserving_reflect :
+    MeasurePreserving (reflect flip : (Fin D → ℝ) → Fin D → ℝ) := by
+  refine volume_preserving_pi (α' := fun _ : Fin D => ℝ) (β' := fun _ => ℝ)
+    (f := fun i y => if flip i then -y else y) ?_
+  intro i
+  by_cases hi : flip i
+  · simpa only [ite_eq_left hi] using Measure.measurePreserving_neg (volume : Measure ℝ)
+  · rw [show (fun y : ℝ => if flip i then -y else y) = id by
+          funext y
+          exact ite_eq_right hi]
+    exact MeasurePreserving.id volume
+
+/-- An integral does not change if all momenta are reflected. -/
+private theorem integral_reflect {ι : Type*} [Fintype ι] {𝔄 : Type}
+    [NormedAddCommGroup 𝔄] [NormedSpace ℝ 𝔄] (f : (ι → Fin D → ℝ) → 𝔄) :
+    (∫ y : ι → Fin D → ℝ, f (fun i => reflect flip (y i))) = ∫ y, f y := by
+  let ρ (y : ι → Fin D → ℝ) := fun i => reflect flip (y i)
+  have hvolume : MeasurePreserving ρ :=
+    volume_preserving_pi (fun _ => measurePreserving_reflect flip)
+  have hinv (y : ι → Fin D → ℝ) : ρ (ρ y) = y := by
+    funext i j
+    by_cases hj : flip j <;> simp [ρ, reflect, hj]
+  let e : (ι → Fin D → ℝ) ≃ᵐ (ι → Fin D → ℝ) :=
+    { toFun := ρ
+      invFun := ρ
+      left_inv := hinv
+      right_inv := hinv
+      measurable_toFun := hvolume.measurable
+      measurable_invFun := hvolume.measurable }
+  exact (show MeasurePreserving e from hvolume).integral_comp' f
+
+/-- A reflection does not change the sum of the squares. -/
+private theorem sqNorm_reflect (K : Momentum D) :
+    GammaRep.sqNorm (reflect flip K) = GammaRep.sqNorm K := by
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hi : flip i <;> simp [reflect, hi]
+
+variable [NeZero D]
+
+/-- A spatial reflection of the momentum of a photon. -/
+private theorem reflect_scaledMomentum (h0 : ¬flip 0) (u : ℝ) (x : Fin D → ℝ) :
+    reflect flip (scaledMomentum u x) = scaledMomentum u (reflect flip x) := by
+  funext i
+  by_cases hi : flip i
+  · have hn : i ≠ 0 := fun h => h0 (h ▸ hi)
+    simp [reflect, scaledMomentum, hi, hn, mul_neg]
+  · simp [reflect, scaledMomentum, hi]
+
+/-- The weight of a photon does not change under a reflection. -/
+private theorem photonDensity_reflect (h0 : ¬flip 0) (a : ScaledPhoton) (x : Fin D → ℝ) :
+    photonDensity a (reflect flip x) = photonDensity a x := by
+  simp only [photonDensity, ← reflect_scaledMomentum flip h0, sqNorm_reflect]
+
+/-- A spatial reflection keeps the external momentum. -/
+private theorem reflect_external (h0 : ¬flip 0) :
+    reflect flip (GammaRep.external : Momentum D) = GammaRep.external := by
+  funext i
+  by_cases hi : i = 0
+  · subst i
+    simp [reflect, h0]
+  · simp [reflect, GammaRep.external, hi]
+
+end Reflections
+
+section Covariance
+
+variable {D : ℕ} [NeZero D] {𝔄 : Type} [NormedRing 𝔄] [NormedAlgebra ℂ 𝔄]
+  (R : GammaRep D 𝔄) (flip : Fin D → Prop) (C : 𝔄 ≃ₐ[ℂ] 𝔄)
+
+omit [NeZero D] in
+/-- The conjugation of a slashed vector is the slashed reflected vector. -/
+private theorem map_slash (hC : ∀ i, C (R.gamma i) = if flip i then -R.gamma i else R.gamma i)
+    (K : Momentum D) : C (R.slash K) = R.slash (reflect flip K) := by
+  simp only [GammaRep.slash, map_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hi : flip i <;> simp [reflect, hC, hi]
+
+/-- The conjugation of a line is the line with the reflected momentum. -/
+private theorem map_line (h0 : ¬flip 0)
+    (hC : ∀ i, C (R.gamma i) = if flip i then -R.gamma i else R.gamma i) (K : Momentum D) :
+    C (R.lines.line K) = R.lines.line (reflect flip K) := by
+  change C (R.propagator (GammaRep.external - K)) =
+    R.propagator (GammaRep.external - reflect flip K)
+  have harg : reflect flip (GammaRep.external - K) = GammaRep.external - reflect flip K := by
+    rw [reflect_sub, reflect_external flip h0]
+  rw [← harg]
+  simp only [GammaRep.propagator, sqNorm_reflect, map_neg, map_smul, map_sub, map_one,
+    map_slash R flip C hC]
+
+end Covariance
+
+section WordMatrices
+
+variable {𝔄 : Type} [NormedRing 𝔄] [NormedAlgebra ℂ 𝔄]
+
+/-- An automorphism of the algebra acts on each factor of a word. -/
+private theorem map_wordMatrix (C : 𝔄 ≃ₐ[ℂ] 𝔄) (v : List (Point 4)) (L : ℕ → 𝔄) (G : Point 4 → 𝔄) :
+    C (Word.wordMatrix v L G) = Word.wordMatrix v (fun e => C (L e)) (fun p => C (G p)) := by
+  simp only [Word.wordMatrix, map_list_prod, List.map_reverse, List.map_ofFn, Function.comp_def,
+    map_mul, apply_ite C, map_one]
+
+/-- The numbers in a product of matrices can be collected in front of it. -/
+private theorem list_prod_smul (xs : List (ℂ × 𝔄)) :
+    (xs.map fun x => x.1 • x.2).prod = (xs.map Prod.fst).prod • (xs.map Prod.snd).prod := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.prod_cons, ih, smul_mul_assoc, mul_smul_comm, smul_smul]
+    rw [mul_comm (xs.map Prod.fst).prod x.1]
+
+/-- Numbers at the points of a word can be collected in front of it. -/
+private theorem wordMatrix_smul (v : List (Point 4)) (L : ℕ → 𝔄) (G : Point 4 → 𝔄)
+    (a : Point 4 → ℂ) :
+    Word.wordMatrix v L (fun p => a p • G p) = (v.map a).prod • Word.wordMatrix v L G := by
+  let xs : List (ℂ × 𝔄) := (List.ofFn fun k : Fin v.length =>
+    (a (v.get k), (if k.val < lineCount v then L k.val else 1) * G (v.get k))).reverse
+  have hmap : (List.ofFn fun k => a (v.get k)) = v.map a := by
+    simpa only [Function.comp_def, List.ofFn_get] using
+      (List.map_ofFn (f := v.get) (g := a)).symm
+  simpa only [xs, Word.wordMatrix, List.map_reverse, List.map_ofFn, Function.comp_def, hmap,
+    List.prod_reverse, mul_smul_comm] using list_prod_smul xs
+
+/-- The matrix of a word is in each subalgebra that contains its lines and its points. -/
+private theorem wordMatrix_mem (B : Subalgebra ℂ 𝔄) (v : List (Point 4))
+    (L : ℕ → 𝔄) (G : Point 4 → 𝔄)
+    (hL : ∀ e, L e ∈ B) (hG : ∀ p, G p ∈ B) : Word.wordMatrix v L G ∈ B := by
+  unfold Word.wordMatrix
+  apply B.list_prod_mem
+  intro x hx
+  obtain ⟨k, rfl⟩ := List.mem_ofFn.mp (List.mem_reverse.mp hx)
+  apply mul_mem _ (hG _)
+  split
+  · exact hL _
+  · exact one_mem B
+
+end WordMatrices
+
+section RestBlock
+
+variable {D : ℕ} [NeZero D] {𝔄 : Type} [NormedRing 𝔄] [NormedAlgebra ℂ 𝔄]
+
+/-- The momentum of a line if the external momentum of the word is zero. -/
+private def restMomentum (u : Times) (U : Finset Photon) (v : List (Point 4))
+    (y : U → Fin D → ℝ) (e : ℕ) : Momentum D :=
+  ∑ i ∈ photonsOver v e, if h : i ∈ U then scaledMomentum (u i) (y ⟨i, h⟩) else 0
+
+/-- The matrices of the points of a closed word; `V` is the matrix at the external vertex. -/
+private def pointMatrix (R : GammaRep D 𝔄) (U : Finset Photon) (r : U → Fin D) (V : 𝔄) : Point 4 → 𝔄
+  | .photon i => if h : i ∈ U then R.gamma (r ⟨i, h⟩) else 0
+  | .external => V
+  | _ => 1
+
+/-- The integrand of a closed word at zero external momentum. -/
+private def restIntegrand (R : GammaRep D 𝔄) (t u : Times) (U : Finset Photon)
+    (v : List (Point 4)) (V : 𝔄)
+    (y : U → Fin D → ℝ) : 𝔄 :=
+  (∏ i : U, photonDensity ⟨u i, t i⟩ (y i)) •
+    ∑ r : U → Fin D,
+      Word.wordMatrix v (fun e => R.lines.line (restMomentum u U v y e)) (pointMatrix R U r V)
+
+/-- The integral of a closed word at zero external momentum. -/
+private theorem closedWordIntegral_at_rest (R : GammaRep D 𝔄) (t u : Times)
+    (U : Finset Photon) (v : List (Point 4)) (V : 𝔄) :
+    closedWordIntegral R.lines t u U 0 v V = ∫ y, restIntegrand R t u U v V y := by
+  simp only [closedWordIntegral, restIntegrand, restMomentum, zero_add]
+  rfl
+
+/-- A reflection of the photon momenta reflects the momenta of the lines. -/
+private theorem reflect_restMomentum (flip : Fin D → Prop) (h0 : ¬flip 0)
+    (u : Times) (U : Finset Photon) (v : List (Point 4)) (y : U → Fin D → ℝ) (e : ℕ) :
+    reflect flip (restMomentum u U v y e) =
+      restMomentum u U v (fun i => reflect flip (y i)) e := by
+  let ρ : Momentum D →+ Momentum D :=
+    { toFun := reflect flip
+      map_zero' := reflect_zero flip
+      map_add' := reflect_add flip }
+  change ρ (∑ i ∈ photonsOver v e, if h : i ∈ U then scaledMomentum (u i) (y ⟨i, h⟩) else 0) = _
+  rw [map_sum, restMomentum]
+  apply Finset.sum_congr rfl
+  intro i _
+  change reflect flip (if h : i ∈ U then scaledMomentum (u i) (y ⟨i, h⟩) else 0) =
+    if h : i ∈ U then scaledMomentum (u i) (reflect flip (y ⟨i, h⟩)) else 0
+  by_cases hi : i ∈ U
+  · simpa only [dite_eq_left hi] using reflect_scaledMomentum flip h0 (u i) (y ⟨i, hi⟩)
+  · simpa only [dite_eq_right hi] using reflect_zero (E := ℂ) flip
+
+/-- The signs of the photon ends under a reflection, and the number `c` for the external vertex. -/
+private def pointScale (flip : Fin D → Prop) (U : Finset Photon) (r : U → Fin D) (c : ℂ) :
+    Point 4 → ℂ
+  | .photon i => if h : i ∈ U then (if flip (r ⟨i, h⟩) then -1 else 1) else 1
+  | .external => c
+  | _ => 1
+
+omit [NeZero D] in
+/-- The conjugation of the matrix of a point is a multiple of it. -/
+private theorem map_pointMatrix (R : GammaRep D 𝔄) (flip : Fin D → Prop) (C : 𝔄 ≃ₐ[ℂ] 𝔄)
+    (hC : ∀ i, C (R.gamma i) = if flip i then -R.gamma i else R.gamma i)
+    (U : Finset Photon) (r : U → Fin D) (V : 𝔄) (c : ℂ) (hV : C V = c • V) (p : Point 4) :
+    C (pointMatrix R U r V p) = pointScale flip U r c p • pointMatrix R U r V p := by
+  cases p with
+  | photon i =>
+    by_cases hi : i ∈ U
+    · by_cases hr : flip (r ⟨i, hi⟩) <;> simp [pointMatrix, pointScale, hi, hC, hr]
+    · simp [pointMatrix, pointScale, hi]
+  | external => exact hV
+  | transfer | unit => simp [pointMatrix, pointScale]
+
+omit [NeZero D] in
+/-- The signs at the two ends of a photon cancel, and only the numbers of the external vertices are
+left. -/
+private theorem pointScale_prod (flip : Fin D → Prop) (U : Finset Photon) (r : U → Fin D)
+    (c : ℂ) (v : List (Point 4)) (hph : ∀ i, v.count (.photon i) = if i ∈ U then 2 else 0) :
+    (v.map (pointScale flip U r c)).prod = c ^ v.count .external := by
+  rw [Finset.prod_list_map_count]
+  calc
+    _ = pointScale flip U r c .external ^ v.count .external := by
+      apply Finset.prod_eq_single Word.Point.external
+      · intro p _ hp
+        cases p with
+        | photon i =>
+          rw [hph i]
+          by_cases hi : i ∈ U
+          · by_cases hr : flip (r ⟨i, hi⟩) <;> norm_num [pointScale, hi, hr]
+          · simp [hi]
+        | external => exact (hp rfl).elim
+        | transfer | unit => simp [pointScale]
+      · intro hp
+        rw [List.count_eq_zero_of_not_mem (fun h => hp (List.mem_toFinset.mpr h)), pow_zero]
+    _ = _ := rfl
+
+/-- The conjugation of the integrand is the integrand at the reflected momenta, times the numbers
+of the external vertices. -/
+private theorem map_restIntegrand (R : GammaRep D 𝔄) (flip : Fin D → Prop) (C : 𝔄 ≃ₐ[ℂ] 𝔄)
+    (h0 : ¬flip 0) (hC : ∀ i, C (R.gamma i) = if flip i then -R.gamma i else R.gamma i)
+    (t u : Times) (U : Finset Photon) (v : List (Point 4)) (hv : IsClosedWord U v)
+    (V : 𝔄) (c : ℂ) (hV : C V = c • V) (y : U → Fin D → ℝ) :
+    C (restIntegrand R t u U v V y) =
+      c ^ v.count .external • restIntegrand R t u U v V (fun i => reflect flip (y i)) := by
+  have hL (e : ℕ) : C (R.lines.line (restMomentum u U v y e)) =
+      R.lines.line (restMomentum u U v (fun i => reflect flip (y i)) e) := by
+    rw [map_line R flip C h0 hC, reflect_restMomentum flip h0]
+  have hm (r : U → Fin D) :
+      C (Word.wordMatrix v (fun e => R.lines.line (restMomentum u U v y e)) (pointMatrix R U r V)) =
+        c ^ v.count .external •
+          Word.wordMatrix v
+            (fun e => R.lines.line (restMomentum u U v (fun i => reflect flip (y i)) e))
+            (pointMatrix R U r V) := by
+    simp only [map_wordMatrix, hL, map_pointMatrix R flip C hC U r V c hV,
+      wordMatrix_smul, pointScale_prod flip U r c v hv.1]
+  simp only [restIntegrand, map_smul, map_sum, hm, photonDensity_reflect flip h0, ← Finset.smul_sum]
+  exact smul_comm _ _ _
+
+variable [FiniteDimensional ℂ 𝔄]
+
+/-- The conjugation of a closed word at rest is a multiple of it. -/
+private theorem map_closedWordIntegral (R : GammaRep D 𝔄) (flip : Fin D → Prop) (C : 𝔄 ≃ₐ[ℂ] 𝔄)
+    (h0 : ¬flip 0) (hC : ∀ i, C (R.gamma i) = if flip i then -R.gamma i else R.gamma i)
+    (t u : Times) (U : Finset Photon) (v : List (Point 4)) (hv : IsClosedWord U v)
+    (V : 𝔄) (c : ℂ) (hV : C V = c • V) :
+    C (closedWordIntegral R.lines t u U 0 v V) =
+      c ^ v.count .external • closedWordIntegral R.lines t u U 0 v V := by
+  simp only [closedWordIntegral_at_rest]
+  calc
+    _ = ∫ y, C (restIntegrand R t u U v V y) :=
+      (C.toLinearEquiv.toContinuousLinearEquiv.integral_comp_comm _).symm
+    _ = _ := by
+      simp only [map_restIntegrand R flip C h0 hC t u U v hv V c hV, integral_smul,
+        integral_reflect]
+
+end RestBlock
+
+section BlockAlgebra
+
+variable {𝔄 : Type} [NormedRing 𝔄] [NormedAlgebra ℂ 𝔄]
+
+/-- The lines are in each algebra that contains the gamma matrices. -/
+private theorem line_mem {D : ℕ} [NeZero D] (R : GammaRep D 𝔄) (B : Subalgebra ℂ 𝔄)
+    (hg : ∀ i, R.gamma i ∈ B) (K : Momentum D) : R.lines.line K ∈ B := by
+  change R.propagator (GammaRep.external - K) ∈ B
+  apply neg_mem
+  apply B.smul_mem
+  apply sub_mem (one_mem B)
+  exact B.sum_mem fun i _ => B.smul_mem (hg i) _
+
+variable [FiniteDimensional ℂ 𝔄]
+
+/-- An integral of functions with values in a subalgebra is in the subalgebra. -/
+private theorem integral_mem_subalgebra {X : Type*} [MeasureSpace X] (B : Subalgebra ℂ 𝔄)
+    (f : X → 𝔄) (hf : ∀ x, f x ∈ B) : (∫ x, f x) ∈ B := by
+  let lifted (x : X) : B.toSubmodule := ⟨f x, hf x⟩
+  let inclusion : B.toSubmodule →ₗᵢ[ℂ] 𝔄 := ⟨B.toSubmodule.subtype, fun _ => rfl⟩
+  have heq := inclusion.integral_comp_comm lifted (μ := volume)
+  change (∫ x, f x) = ((∫ x, lifted x : B.toSubmodule) : 𝔄) at heq
+  rw [heq]
+  exact (∫ x, lifted x).property
+
+/-- A closed word at rest is in the algebra of the gamma matrices if the matrix at the external
+vertex is. -/
+private theorem closedWordIntegral_mem {D : ℕ} [NeZero D] (R : GammaRep D 𝔄) (t u : Times)
+    (U : Finset Photon) (v : List (Point 4)) (V : 𝔄) (hV : V ∈ gammaAlgebra R Set.univ) :
+    closedWordIntegral R.lines t u U 0 v V ∈ gammaAlgebra R Set.univ := by
+  have hg (i : Fin D) : R.gamma i ∈ gammaAlgebra R Set.univ :=
+    gamma_mem_gammaAlgebra R (Set.mem_univ i)
+  rw [closedWordIntegral_at_rest]
+  apply integral_mem_subalgebra
+  intro y
+  unfold restIntegrand
+  apply (gammaAlgebra R Set.univ).smul_mem
+  apply (gammaAlgebra R Set.univ).sum_mem
+  intro r _
+  apply wordMatrix_mem _ _ _ _ (fun _ => line_mem R _ hg _)
+  intro p
+  cases p with
+  | photon i =>
+    by_cases hi : i ∈ U
+    · simpa only [pointMatrix, dite_eq_left hi] using hg (r ⟨i, hi⟩)
+    · simpa only [pointMatrix, dite_eq_right hi] using (zero_mem (gammaAlgebra R Set.univ))
+  | external => exact hV
+  | transfer | unit => exact one_mem _
+
+end BlockAlgebra
+
+section
+
+variable {D : ℕ} [NeZero D] {𝔄 : Type} [NormedRing 𝔄] [NormedAlgebra ℂ 𝔄] [FiniteDimensional ℂ 𝔄]
+
+/-- **Reflections**: at zero external momentum the integral of a closed word has only two
+matrices. -/
+theorem GammaRep.closedWordIntegral_eq_of_rest (hD : Even D) (R : GammaRep D 𝔄)
+    (t u : Times) (U : Finset Photon) (v : List (Point 4)) (hv : IsClosedWord U v) :
+    (Point.external ∉ v → ∃ α β : ℂ,
+      closedWordIntegral R.lines t u U 0 v 0 = α • 1 + β • R.gamma 0) ∧
+    ∀ l ≠ 0, Point.external ∈ v → ∃ α β : ℂ,
+      closedWordIntegral R.lines t u U 0 v (R.gamma l) =
+        α • R.gamma l + β • (R.gamma 0 * R.gamma l) := by
+  have hg (j i : Fin D) : gammaReflect R j (R.gamma i) =
+      @ite 𝔄 (i = j) (Classical.propDecidable (i = j)) (-R.gamma i) (R.gamma i) := by
+    by_cases hi : i = j
+    · simpa only [ite_eq_left hi] using gammaReflect_gamma R hD j i
+    · simpa only [ite_eq_right hi] using gammaReflect_gamma R hD j i
+  constructor
+  · intro _
+    apply exists_smul_of_mem_gammaAlgebra_zero R
+    apply mem_gammaAlgebra_zero R hD (closedWordIntegral_mem R t u U v 0 (zero_mem _))
+    intro j hj
+    simpa only [one_pow, one_smul] using
+      map_closedWordIntegral R (· = j) (gammaReflect R j) (Ne.symm hj) (hg j)
+        t u U v hv 0 1 (by simp)
+  · intro l _ hp
+    have hext : v.count .external = 1 := by
+      have hpos := List.count_pos_iff.mpr hp
+      have hle := hv.2.1
+      omega
+    let M := closedWordIntegral R.lines t u U 0 v (R.gamma l)
+    have hgl : R.gamma l ∈ gammaAlgebra R Set.univ := gamma_mem_gammaAlgebra R (Set.mem_univ l)
+    have hM : M ∈ gammaAlgebra R Set.univ := closedWordIntegral_mem R t u U v (R.gamma l) hgl
+    have hfix (j : Fin D) (hj : j ≠ 0) : gammaReflect R j (M * R.gamma l) = M * R.gamma l := by
+      let c : ℂ := if l = j then -1 else 1
+      have hgj : gammaReflect R j (R.gamma l) = c • R.gamma l := by
+        by_cases h : l = j <;> simp [c, gammaReflect_gamma R hD, h]
+      have hMj : gammaReflect R j M = c • M := by
+        simpa only [hext, pow_one] using
+          map_closedWordIntegral R (· = j) (gammaReflect R j) (Ne.symm hj) (hg j)
+            t u U v hv (R.gamma l) c hgj
+      have hc : c * c = 1 := by by_cases h : l = j <;> simp [c, h]
+      simp only [map_mul, hMj, hgj, smul_mul_assoc, mul_smul_comm, smul_smul, hc, one_smul]
+    obtain ⟨α, β, h⟩ :=
+      exists_smul_of_mem_gammaAlgebra_zero R (mem_gammaAlgebra_zero R hD (mul_mem hM hgl) hfix)
+    have h' := congrArg (· * R.gamma l) h
+    simp only [mul_assoc, gamma_mul_self, mul_neg, mul_one, add_mul, smul_mul_assoc, one_mul] at h'
+    refine ⟨-α, -β, ?_⟩
+    simpa only [neg_smul, neg_add, neg_neg] using congrArg Neg.neg h'
+
+end
+
+end
+
+end QED.FourLoop.GroupV.SoftLimit

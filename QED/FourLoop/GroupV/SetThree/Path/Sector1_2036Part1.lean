@@ -1,0 +1,52 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+module
+
+public import QED.FourLoop.GroupV.SetThree.Path.Sector1_2036Data
+public meta import QED.FourLoop.GroupV.Path.SectorText
+
+/-!
+# The sector with host 1, mask 2036 on the path of set 3, tests
+
+Some of the tests of `Sector1_2036Data.lean`. The file `Sector1_2036.lean` joins them.
+-/
+
+@[expose] public section
+
+open QED.Algebra.RatCert.Replay QED.FourLoop.GroupV.Path
+
+
+namespace QED.FourLoop.GroupV.SetThree.Path.Sector1_2036
+
+/-- The relations without large numbers. -/
+theorem shape : lazyAnd (every relationSorted relations)
+    (every (checkRelationShape degZ degE params 4) relations) = true := by decide +kernel
+
+
+/-- The stored labels without large numbers. -/
+theorem stored :
+    lazyAnd (every (fun s => StoredLabel.rec (fun L _ _ => labelSorted L) s) storedLabels)
+    (every (checkStoredShape 4 (numberAt laneTable)) storedLabels) = true := by decide +kernel
+
+
+/-- The meaning of the relations. -/
+theorem meaning : every (checkSource Common.templates Common.changes Common.zeroSectors)
+    sources = true := by decide +kernel
+
+
+/-- The group 0 of columns. -/
+theorem group00 : lazyAnd (every (checkRelationFast params 0) relations)
+    (every (checkStoredInGroup Common.factors params 0) storedLabels) = true := by decide +kernel
+
+
+/-- The group 1 of columns. -/
+theorem group01 : lazyAnd (every (checkRelationFast params 1) relations)
+    (every (checkStoredInGroup Common.factors params 1) storedLabels) = true := by decide +kernel
+
+
+end QED.FourLoop.GroupV.SetThree.Path.Sector1_2036
+
+end
