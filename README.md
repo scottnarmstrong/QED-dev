@@ -46,8 +46,8 @@ The long-range goal is a verified five-loop prediction.
   <p align="center">$-1.91224576492644557415264716743983$</p>
 
   with an error below $10^{-31}$, matching Laporta to this accuracy ([theorem](certificates/group-v-478/theorems/WholeSumFinal.lean)).
-  Most of the proof files for the four-loop diagrams are too large for Git. They are being uploaded as
-  [archives](docs/campaign/FOUR-V-478.md) and are not public yet
+  Most of the proof files for the four-loop diagrams are too large for Git. They are published as
+  [archives](docs/campaign/FOUR-V-478.md)
   ([what was involved](#four-loops) ·
   [the diagrams by group](#the-891-diagrams-by-group) ·
   [checking it yourself](#checking-all-four-loops-yourself)).
@@ -223,7 +223,7 @@ lists them with the evidence, and says where our proof takes a different route f
 
 ## What comes next
 
-- **Now:** a second compile of all four-loop files, from an empty folder, is running as a check. Most of the proof files are being uploaded.
+- **Now:** a second compile of all four-loop files, from an empty folder, is running as a check.
 - **Four loops:** the muon and tau terms (about $2.7\times10^{-14}$ in $a_e$), and the step from $F_2(0)$ to $g$.
 - **Later:** an interval for the five-loop coefficient, and a verified comparison with the measured $a_e$. The
   [project outline](docs/PROJECT-OUTLINE.md) describes the plan.
@@ -271,8 +271,6 @@ the [development guide](docs/DEVELOPMENT.md#build-and-validation) says how to le
 
 This compiles every file behind the four-loop result, for all 891 diagrams. It includes the 478 diagrams of group V whose files
 are not in Git. We are doing exactly this now, from an empty folder and the same archives.
-
-**The archives are being uploaded and are not public yet.** Until the release `group-v-data-1` is published, `python3 scripts/fetch_478.py` cannot fetch them, and nobody can recheck the 478 diagrams.
 
 | What you need | About |
 | --- | --- |

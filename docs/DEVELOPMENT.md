@@ -128,7 +128,7 @@ observable, input dataset, and uncertainty budget.
 | [QED/Algebra/](../QED/Algebra) | Proved infrastructure: the mostly-plus Minkowski form (`Minkowski.lean`), the Weyl Dirac matrices (`Dirac.lean`), gamma-matrix products and the Gordon identity (`Gordon.lean`), the contraction identities (`Contraction.lean`), and on-shell spinors (`Spinor.lean`) |
 | [scripts/update_hq.py](../scripts/update_hq.py) | Render or check the generated tables of the front page and of this guide |
 | [certificates/group-v-478/](../certificates/group-v-478) | The final theorems of group V and of the four-loop sum as text, and the checksums of the archives with the generated proof files |
-| [scripts/fetch_478.py](../scripts/fetch_478.py) | Fetch, verify and unpack the proof files of the 478 diagrams of group V (works when the archives are published) |
+| [scripts/fetch_478.py](../scripts/fetch_478.py) | Fetch, verify and unpack the proof files of the 478 diagrams of group V |
 | [scripts/check_group_v_478.py](../scripts/check_group_v_478.py) | Check that the files in Git need no archived file and that the shown theorems are the archived ones |
 | [scripts/fetch_sources.py](../scripts/fetch_sources.py) | Fetch and verify the pinned source bytes |
 | [scripts/check_frozen_anchors.py](../scripts/check_frozen_anchors.py) | Frozen-anchor guard (from the lean-orchestrator skill; accepts `sorry` only in the Comparator Challenge; every Lean file under `QED/Frozen` must be in the manifest, and no other file may declare a frozen name) |

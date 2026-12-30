@@ -56,10 +56,8 @@ The relations, the approximate solutions and the other stored numbers were compu
 ## Where the files are
 
 Git holds 364 new Lean files: the general theorems that compile without stored data, and the general theorem about the sum of all groups. No Lean file that was in the repository before is changed.
-The other 246,163 files, 238 GB, among them 61,692 Lean files, are generated files with stored numbers, the general theorems that need them, and the three final files. They are too large for Git and will be attached to the release
-`group-v-data-1` as 143 archives, about 56 GB to download.
-
-**The archives are being uploaded and are not public yet.** Until the release `group-v-data-1` is published, `fetch_478.py` cannot fetch them, and nobody can recheck the 478 diagrams.
+The other 246,163 files, 238 GB, among them 61,692 Lean files, are generated files with stored numbers, the general theorems that need them, and the three final files. They are too large for Git and are attached to the release
+[`group-v-data-1`](https://github.com/scottnarmstrong/QED-dev/releases/tag/group-v-data-1) as 143 archives, about 56 GB to download.
 
 ```bash
 python3 scripts/fetch_478.py
@@ -91,7 +89,7 @@ Passed:
 - **8,810 files taken over from earlier builds.** These are files below the theorems about group V that were not compiled again in this build. 8,803 of them were on `main` before; 7 are new, and one of these, `PortFrame`, has been compiled again since then with equal result. Their source texts are the approved ones, but no record of their own ties each compiled file to its text. The theorem about the sum of all groups needs 4,909 further files of `main`, also taken from earlier builds; for 2,579 of them the same holds. The compile from an empty folder settles this.
 - **Eight files of `main`** below the new theorems differ from the texts of this build in comments only.
 - **One archived file, `QED/Build478/PortResidue.lean`,** differs from the text that was compiled: a variable is now declared, so that the file also compiles with the options of the [lakefile](../../lakefile.lean). The compiled files from both texts are equal byte for byte.
-- **Plain Lake.** The build passed some options to Lean itself. 85 files under `QED/Build478`, from 82 of the 826 kinds of files there, and one other file were compiled again with plain Lake and the options of the lakefile. (Files whose names differ only in numbers count as one kind; these 82 kinds contain 37,496 of the 60,635 files there.) All compiled, and every part is equal byte for byte to our build, except the private part (`.olean.private`) of 18 files that our build had compiled with `Elab.async=false`. Whether every file compiles with plain Lake is not tested.
+- **Plain Lake.** The build passed some options to Lean itself. 85 files under `QED/Build478`, from 82 of the 826 kinds of files there, and one other file were compiled again with plain Lake and the options of the lakefile. (Files whose names differ only in numbers count as one kind; these 82 kinds contain 37,496 of the 60,635 files there.) All compiled, and every part is equal byte for byte to our build, except the private part (`.olean.private`) of 18 files that our build had compiled with `Elab.async=false`. A second sample of 29 files, each of another kind, also compiled; in one of them, `RowBindingChangedZero`, the public parts of the compiled file differ from our build as well: the names and statements are the same, but plain Lake also stores the proofs of two equation lemmas that Lean makes by itself. The compile from an empty folder gives `Elab.async=false` to 19,526 of the 77,464 files, and for these it does not test a plain `lake build` (D-103).
 
 ## Reading the theorems without the archives
 
