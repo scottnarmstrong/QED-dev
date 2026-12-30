@@ -131,6 +131,9 @@ For the story behind the method, see Charlie Wood's article in Quanta Magazine,
 [The Algorithm That Lets Particle Physicists Count Higher Than Two](https://www.quantamagazine.org/the-algorithm-that-lets-particle-physicists-count-higher-than-two-20211122/)
 (2021).
 
+Richard Feynman talks about how well the predicted magnetic moment of the electron agrees with the measured one in the first of his lectures on QED at
+the University of Auckland in 1979: [video of the lecture](https://www.youtube.com/watch?v=9WUknJEbusE).
+
 **What Lean proves.** Starting from the rules of QED, as at one, two and three loops, Lean proves that the
 coefficient exists, is unique and equals the number above up to the stated error. Laporta's result was a guide and a comparison, never an assumption.
 The proof follows the same steps in its own way:
