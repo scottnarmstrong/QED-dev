@@ -42,9 +42,7 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   [Laporta (2017)](https://arxiv.org/abs/1704.06996) computed it to 1100 digits.
   Lean proves that the coefficient of $(\alpha/\pi)^4$ exists, is unique and equals
 
-  $$
-  -1.91224576492644557415264716743983
-  $$
+  <p align="center">$-1.91224576492644557415264716743983$</p>
 
   with an error below $10^{-31}$ ([theorem](certificates/group-v-478/theorems/WholeSumFinal.lean)).
   Most of the proof files for the four-loop diagrams are too large for Git. They are being uploaded as
