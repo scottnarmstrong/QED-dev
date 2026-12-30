@@ -15,8 +15,8 @@ the current state.
 | 2. Complete one loop | complete, including the $g$-factor |
 | 3. Certify numerical evaluation | complete for the one-loop pilot |
 | 4. Complete two loops | complete, with the muon and tau terms |
-| 5. Certify higher-loop families | three loops complete: all 72 diagrams exactly, and bounds with the muon and tau. Four loops: the coefficient from [all 891 diagrams](../README.md#four-loop-progress-the-891-diagrams-by-group) is proved, and the compile from an empty folder is still to come; five loops later |
-| 6. Assemble an experimental comparison | planned; a [comparison by ordinary arithmetic](THE-COMPUTATION.md#three-loops-against-75-years-of-experiments) is published, not a Lean theorem |
+| 5. Certify higher-loop families | three loops complete: all 72 diagrams exactly, and bounds with the muon and tau. Four loops: the coefficient from [all 891 diagrams](../README.md#the-891-diagrams-by-group) is proved for the electron alone; a second compile, from an empty folder, is running. Five loops later |
+| 6. Assemble an experimental comparison | planned; a [comparison by ordinary arithmetic](THE-COMPUTATION.md#theory-against-75-years-of-experiments) is published, not a Lean theorem |
 
 ## 1. Purpose and first target
 

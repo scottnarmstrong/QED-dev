@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render campaign milestone meters. This is not a Lean proof checker."""
+"""Render the generated tables of the README. This is not a Lean proof checker."""
 
 from __future__ import annotations
 
@@ -69,37 +69,23 @@ def validate(data: dict) -> None:
 
 
 def render(data: dict, four: dict) -> str:
-    lines = [
-        f"**Ledger updated:** {data['updated']}. "
-        "Only milestones marked `done` contribute to the meters; "
-        "the four-loop row counts diagrams.",
-        "",
-        "| Workstream | Complete | Milestone meter | State |",
-        "| --- | ---: | --- | --- |",
-    ]
+    lines = ["| Part | State |", "| --- | --- |"]
     here = sum(group["here"] for group in four["groups"])
     for track in data["tracks"]:
         if track["id"] == "HIGH":  # shown as four-loop diagrams, from four-loops.json
             total = four["total"]
-            done = f"Numbers merged; still to come: {four['still_to_come']}" if four.get("still_to_come") \
-                else "Complete"
-            state = done if here == total else "In progress" if here else "Planned"
-            lines.append(
-                f"| [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | "
-                f"{here}/{total} | `{split_meter(here, here, total)}` {100 * here / total:.0f}% | {state} |")
+            state = (f"Complete: {total} of {total} diagrams" if here == total else
+                     f"In progress: {here} of {total} diagrams" if here else "Planned")
+            if here == total and four.get("still_to_come"):
+                state += f" ({four['still_to_come']})"
+            lines.append(f"| [Four loops](#the-891-diagrams-by-group), electron alone | {state} |")
             continue
         items = track["items"]
         done = sum(item["status"] == "done" for item in items)
-        total = len(items)
-        filled = 10 * done // total
-        meter = "█" * filled + "░" * (10 - filled)
-        state = ("Complete" if done == total else
-                 "In progress" if any(item["status"] != "planned" for item in items)
-                 else "Planned")
-        lines.append(
-            f"| {track['title']} | {done}/{total} | "
-            f"`{meter}` {100 * done / total:.0f}% | {state} |"
-        )
+        state = ("Complete" if done == len(items) else
+                 f"In progress: {done} of {len(items)} milestones"
+                 if any(item["status"] != "planned" for item in items) else "Planned")
+        lines.append(f"| {track['title']} | {state} |")
     tracked = subprocess.run(
         ["git", "ls-files", "-z", "--", "*.lean"], cwd=ROOT,
         check=True, capture_output=True, text=True,
@@ -120,10 +106,16 @@ def validate_four(data: dict) -> None:
     require(sum(group["diagrams"] for group in data["groups"]) == data["total"],
             "Four-loop groups do not add up to the total")
     for group in data["groups"]:
-        require(0 <= group["here"] <= group["study"] <= group["diagrams"],
+        require(0 <= group["here"] <= group["diagrams"],
                 f"Invalid four-loop counts: {group['id']}")
         require(not any("|" in str(value) for value in group.values()),
                 f"Invalid four-loop text: {group['id']}")
+        evidence_path(group["theorem"])
+    evidence_path(data["sum_theorem"])
+    tenth = 10 ** 10
+    require(sum(round(float(value(group["value"])) * tenth) for group in data["groups"])
+            == round(float(value(data["sum"])) * tenth),
+            "The rounded contributions do not add up to the sum")
     if any(group["here"] for group in data["groups"]):
         paths = [evidence_path(value) for value in data["evidence"]]
         require(any(path.suffix == ".lean" for path in paths)
@@ -131,49 +123,18 @@ def validate_four(data: dict) -> None:
                 "Merged four-loop results need Lean evidence and an audit record")
 
 
-def split_meter(here: int, study: int, total: int, width: int = 10) -> str:
-    """Solid: merged and audited here. Shaded: proved in the study only. Any progress shows."""
-    def cells(count: int) -> int:
-        if not count:
-            return 0
-        return width if count == total else min(width - 1, max(1, round(width * count / total)))
-    solid, reached = cells(here), cells(study)
-    return "█" * solid + "▒" * (reached - solid) + "░" * (width - reached)
+def value(text: str) -> str:
+    return text.replace("−", "-")
 
 
 def render_four(data: dict) -> str:
-    groups = data["groups"]
-    here, study = (sum(group[key] for group in groups) for key in ("here", "study"))
-    total = data["total"]
-    lines = [
-        f"**Updated:** {data['updated']}. **All groups:** `{split_meter(here, study, total, 30)}` "
-        f"{study} of {total} diagrams ({100 * study / total:.0f}%) have a proved number in the "
-        f"working study; {here} of them are checked and merged here."
-        + (f" Still to come: {data['still_to_come']}." if data.get("still_to_come") else ""),
-    ]
-    # Open groups first, then the finished ones; each part keeps the order of the ledger.
-    for title, finished in (("Still open", False), ("Finished", True)):
-        part = [group for group in groups if (group["here"] == group["diagrams"]) == finished]
-        if not part:
-            continue
-        # An open group counts only with the diagrams that are not merged yet.
-        count = sum(group["diagrams"] - (0 if finished else group["here"]) for group in part)
-        lines.extend([
-            "",
-            f"#### {title}: {count} diagrams in {len(part)} "
-            f"group{'s' if len(part) > 1 else ''}",
-            "",
-            "| Group | What the diagrams look like | Contribution | Difficulty | Diagrams done | Meter | State |",
-            "| --- | --- | ---: | --- | ---: | --- | --- |",
-        ])
-        for group in part:
-            count = group["diagrams"]
-            lines.append(
-                f"| **{group['id']}** | {group['what']} | {group['value']} | {group['difficulty']} | "
-                f"{group['study']}/{count} | `{split_meter(group['here'], group['study'], count)}` | "
-                f"{group['state']} |")
-    lines.extend(["", "`█` checked and merged here · `▒` proved in the working study, not yet "
-                  "checked here · `░` open"])
+    lines = ["| Group | What the diagrams look like | Diagrams | Proved contribution |",
+             "| --- | --- | ---: | ---: |"]
+    for group in data["groups"]:
+        lines.append(f"| **{group['id']}** | {group['what']} | {group['diagrams']} | "
+                     f"[{group['value']}]({group['theorem']}) |")
+    lines.append(f"| **Sum** | | **{data['total']}** | "
+                 f"**[{data['sum']}]({data['sum_theorem']})** |")
     return "\n".join(lines)
 
 
@@ -200,11 +161,11 @@ def main() -> int:
         if args.check:
             require(current == expected,
                     "HQ is stale; run python3 scripts/update_hq.py")
-            print("HQ check passed: ledger, evidence paths, and meters agree.")
+            print("HQ check passed: ledgers, evidence paths, and tables agree.")
         else:
             if current != expected:
                 README.write_text(expected, encoding="utf-8")
-            print("HQ progress meters updated from the campaign ledger.")
+            print("HQ tables updated from the campaign ledgers.")
         return 0
     except (KeyError, TypeError, ValueError, OSError,
             subprocess.CalledProcessError) as error:

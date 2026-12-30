@@ -449,7 +449,7 @@ precision, and any retained external inputs.
 - *Finite-order prediction certified*: only at one loop, where the contribution $\alpha/(2\pi)$ is
   bounded for the CODATA value of $\alpha$.
 - *Analytic remainder proved* and *experimental comparison verified*: no. The
-  [comparison with experiment](THE-COMPUTATION.md#three-loops-against-75-years-of-experiments)
+  [comparison with experiment](THE-COMPUTATION.md#theory-against-75-years-of-experiments)
   that we publish is ordinary arithmetic with the proved coefficients.
 
 This explanatory document itself proves nothing. The [campaign status](campaign/STATUS.md) links each

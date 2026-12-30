@@ -203,7 +203,7 @@ and tau terms of those orders; the error is the size of everything omitted, rela
 | 5 loops, with hadronic and electroweak terms | ≈ 1 × 10⁻¹¹ (theory, excluding $\alpha$) | ≈ 10 (experiment) | ≈ 13 (experiment) |
 
 With the CODATA 2022 value of $\alpha$ the predictions themselves are as follows. The first three rows include the muon
-and tau terms; the four-loop row adds only Laporta's $A_1^{(8)}$ [8], which lies in the interval that this project has proved (the muon and
+and tau terms; the four-loop row adds only the coefficient $A_1^{(8)}$ that this project has proved (the muon and
 tau terms of that order would add $2.7\times10^{-14}$). The digits in bold agree with the measurement.
 
 | Prediction through | $a_e$ | Minus the measured value |
@@ -231,49 +231,49 @@ Laboratoire Kastler Brossel in Paris in 2020, $\alpha^{-1}=137.035999206(11)$ [2
 differ by more than five standard deviations [21], and the predictions of $a_e$ they give differ by
 about $1.4\times10^{-12}$, ten times the experimental uncertainty.
 
-### Three loops against 75 years of experiments
+### Theory against 75 years of experiments
 
-With the CODATA 2022 value of $\alpha$ and the coefficients through three loops, including the muon and tau terms,
+With the CODATA 2022 value of $\alpha$ and the coefficients through four loops,
 
-$$a_e^{\text{3 loops}}=0.00115965223396\ldots\qquad\text{and}\qquad a_e^{\text{measured}}=0.00115965218059(13).$$
+$$a_e^{\text{4 loops}}=0.00115965217829\ldots\qquad\text{and}\qquad a_e^{\text{measured}}=0.00115965218059(13).$$
 
-The two agree in the first seven significant digits, $0.001159652$, so $g/2$ agrees in the first ten. The difference is
-$5.3\times10^{-11}$, and the four-loop term $-5.57\times10^{-11}$ accounts for nearly all of it.
+The two agree in the first eight significant digits, $0.0011596521$, so $g/2$ agrees in the first eleven. The difference is
+$2.3\times10^{-12}$. Most of it is the hadronic term, $1.7\times10^{-12}$, and the five-loop term, about $0.4\times10^{-12}$. Through three loops
+the difference was $5.3\times10^{-11}$, nearly all of it the four-loop term $-5.57\times10^{-11}$.
 
 The next table compares this error with the uncertainty of each experiment in section 2. The number of digits is
-$-\log_{10}$ of the relative uncertainty, as above. The last column is the error of the three-loop prediction,
-$5.4\times10^{-11}$ (everything omitted), divided by the experimental uncertainty.
+$-\log_{10}$ of the relative uncertainty, as above. The fifth column is the error of the four-loop prediction,
+$2.3\times10^{-12}$, divided by the experimental uncertainty.
 
-| Year | Uncertainty of $a_e$ | Digits of $a_e$ | Digits of $g/2$ | Three-loop error ÷ uncertainty | Loops needed |
+| Year | Uncertainty of $a_e$ | Digits of $a_e$ | Digits of $g/2$ | Four-loop error ÷ uncertainty | Loops needed |
 | ---: | ---: | ---: | ---: | ---: | --- |
-| 1948 | 5 × 10⁻⁵ | 1.4 | 4.3 | 0.000001 | 1 |
-| 1961 | 2.4 × 10⁻⁶ | 2.7 | 5.6 | 0.00002 | 1 |
-| 1963 | 2.7 × 10⁻⁸ | 4.6 | 7.6 | 0.002 | 2 |
-| 1971 | 3.5 × 10⁻⁹ | 5.5 | 8.5 | 0.02 | 3 |
-| 1977 | 2 × 10⁻¹⁰ | 6.8 | 9.7 | 0.3 | 3 |
-| 1981 | 5 × 10⁻¹¹ | 7.4 | 10.3 | 1.1 | 3 or 4 (about equal) |
-| 1987 | 4.3 × 10⁻¹² | 8.4 | 11.4 | 12 | 4 |
-| 2006 | 7.6 × 10⁻¹³ | 9.2 | 12.1 | 70 | 4, with the hadronic term |
-| 2008 | 2.8 × 10⁻¹³ | 9.6 | 12.6 | 190 | 5, with the hadronic term |
-| 2023 | 1.3 × 10⁻¹³ | 10.0 | 12.9 | 410 | 5, with the hadronic term |
+| 1948 | 5 × 10⁻⁵ | 1.4 | 4.3 | 0.00000005 | 1 |
+| 1961 | 2.4 × 10⁻⁶ | 2.7 | 5.6 | 0.000001 | 1 |
+| 1963 | 2.7 × 10⁻⁸ | 4.6 | 7.6 | 0.00009 | 2 |
+| 1971 | 3.5 × 10⁻⁹ | 5.5 | 8.5 | 0.0007 | 3 |
+| 1977 | 2 × 10⁻¹⁰ | 6.8 | 9.7 | 0.01 | 3 |
+| 1981 | 5 × 10⁻¹¹ | 7.4 | 10.3 | 0.05 | 3 or 4 (about equal) |
+| 1987 | 4.3 × 10⁻¹² | 8.4 | 11.4 | 0.5 | 4 |
+| 2006 | 7.6 × 10⁻¹³ | 9.2 | 12.1 | 3 | 4, with the hadronic term |
+| 2008 | 2.8 × 10⁻¹³ | 9.6 | 12.6 | 8 | 5, with the hadronic term |
+| 2023 | 1.3 × 10⁻¹³ | 10.0 | 12.9 | 18 | 5, with the hadronic term |
 
 "Loops needed" is the smallest number of loops at which the omitted terms are no larger than the experimental
 uncertainty.
 
-- **Until about 1981 three loops were enough.** The omitted terms were smaller than the experimental
-  uncertainty, or about equal to it.
-- **Since 1987 they are not.** The 1987 measurement was already 12 times more precise than the three-loop
-  prediction, and the 2023 measurement is about 400 times more precise.
+- **Until about 1981 three loops were enough,** and four loops are enough for the 1987 measurement as well.
+- **Since 2006 four loops are not.** The 2006 measurement is 3 times more precise than the four-loop
+  prediction, and the 2023 measurement about 18 times.
 - **The proved numbers are not what limits this.** The proved interval $1.181233<C<1.181235$ for the
   three-loop coefficient with muon and tau corresponds to an interval of width $2.5\times10^{-14}$ in $a_e$, five
-  times smaller than the 2023 uncertainty. What is missing is the four-loop term. Its coefficient is
-  needed to about $\pm0.004$, that is, to about three digits, to match the 2023 experiment.
+  times smaller than the 2023 uncertainty. The proved four-loop coefficient would be needed only to about $\pm0.004$;
+  its error is below $10^{-31}$. What is missing are the five-loop and the hadronic terms.
 
 Two cautions. The table applies today's knowledge to old experiments. In the 1970s the three-loop coefficient was
 known only approximately, and $\alpha$ was known less well, so the theory of the time was less precise than the table suggests. And
 the comparison is ordinary arithmetic with an input value of $\alpha$, not a Lean theorem: Lean proves the
-coefficients. The choice of $\alpha$ does not matter at this level: the Berkeley and Paris values differ
-by $1.4\times10^{-12}$ in $a_e$, about 40 times less than the three-loop error.
+coefficients. The choice of $\alpha$ begins to matter at this level: the Berkeley and Paris values differ
+by $1.4\times10^{-12}$ in $a_e$, more than half of the four-loop error.
 
 ## 6. What this project does differently
 
@@ -329,8 +329,7 @@ explains this in more detail.
   proved, as exact functions of the mass ratio, with certified enclosures at the measured ratios.
   The main two-loop theorem concerns the one-particle-irreducible vertex, which is all the coefficient
   needs. The same limit, with the muon and tau terms, is also proved for the model's full amplitude of an
-  electron in an external field (the LSZ amplitude). What remains is to restate it as a value of $g$, as was done at
-  one loop.
+  electron in an external field (the LSZ amplitude), and so is the value of $g$ through two loops.
 
 The one- and two-loop main theorems have also been re-checked by two independent proof checkers in
 addition to Lean's own kernel, and the three-loop theorems below by one. The two-loop result alone took about 320 Lean files and 100,000 lines.
@@ -363,21 +362,21 @@ with a kernel-checked evaluation to sixteen significant digits,
 $$1.1812414565871995 < A_1^{(6)}\big|_{\text{Laporta–Remiddi}} < 1.1812414565872003 .$$
 
 The theorem has the scope of the main two-loop theorem: it concerns the one-particle-irreducible vertex, with
-the photon mass, the cutoff and the regulator masses taken to their limits. The step to the full amplitude has
-not been done at three loops. AI agents audited the three-loop results
+the photon mass, the cutoff and the regulator masses taken to their limits. The value of $g$ through three loops,
+from the full amplitude of an electron in an external field, is proved as well. AI agents audited the three-loop results
 ([electron](campaign/HE6-AUDIT.md), [muon and tau](campaign/MASS3-TOTAL-AUDIT.md)); they have not been
 refereed by people. The hardest part was the
 set without fermion loops. Its integrals were reduced to a list of master integrals, each evaluated exactly,
 and the limits of all diagrams were linked to the model by one integrable bound.
 
-**Long-range goal.** Four and five loops, the mass-dependent terms of those orders, and the hadronic
+**Long-range goal.** Five loops, the mass-dependent terms at four and five loops, and the hadronic
 and electroweak contributions and $\alpha$ as clearly labelled external inputs, assembled into a
 prediction of $a_e$ with an explicit uncertainty budget to compare with experiment. This needs a
 general formal treatment of nested and overlapping divergences and certified numerical integration in
 many dimensions, both substantial research problems for formal mathematics.
 
-**Four loops.** Lean proves the coefficient from all 891 diagrams; every diagram belongs to a group or set with a proved number. The compile of all files from an empty folder, starting from the published archives, is still to come.
-[HQ](../README.md#the-next-phase-four-loops) explains what it involves.
+**Four loops.** Lean proves the coefficient from all 891 diagrams, for the electron alone, with an error below $10^{-31}$. A second compile of all files, from an empty folder, is running.
+[HQ](../README.md#four-loops) explains what was involved, and the [record of the groups](campaign/FOUR-LOOP-GROUPS.md) has all numbers.
 
 **Not done.** The five-loop coefficient has not been formally verified.
 
