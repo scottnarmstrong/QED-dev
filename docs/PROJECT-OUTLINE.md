@@ -229,7 +229,7 @@ claim requires correspondingly stronger remainder and external-input results.
 ## 5. Proposed implementation areas
 
 This was the proposal of 2026-11-07. The directories that exist now are listed in the
-[repository map](../README.md#repository-map); some names below were not used. The names describe
+[repository map](DEVELOPMENT.md#repository-map); some names below were not used. The names describe
 responsibilities, not frozen module interfaces.
 
 | Proposed area | Responsibility |

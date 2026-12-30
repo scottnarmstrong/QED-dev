@@ -2,7 +2,8 @@
 
 ## Purpose and current scope
 
-Read [campaign HQ](README.md), the [project outline](docs/PROJECT-OUTLINE.md),
+Read the [front page](README.md), the [development guide](docs/DEVELOPMENT.md),
+the [project outline](docs/PROJECT-OUTLINE.md),
 and [what a proof certifies](docs/WHAT-IS-PROVED.md) before starting work.
 The priority is experimentally relevant QED computation: the electron's
 magnetic anomaly, loop order by loop order. Develop reusable infrastructure in
@@ -13,7 +14,8 @@ and Mathlib revision in `lean-toolchain` and `lake-manifest.json`), the frozen
 statement anchors (`QED/Frozen/`, bound by `QED/Frozen/manifest.json`), the
 derivation and campaign documents (`docs/`), and the HQ and guard tooling
 (`scripts/`). One, two and three loops are complete, including the muon and tau
-terms; at four loops the first 55 of 891 diagrams are proved. [STATUS.md](docs/campaign/STATUS.md) has the current
+terms; at four loops the coefficient from all 891 diagrams is proved for the electron
+alone. [STATUS.md](docs/campaign/STATUS.md) has the current
 state; describe a result as proved only when its build, guard and axiom checks
 pass and its audit is recorded.
 
@@ -47,8 +49,12 @@ formal milestones additionally require a Lean artifact and validation record.
 The script checks consistency, not mathematical validity.
 
 Keep campaign setup separate from proof completion. Record milestone scope
-changes in the ledger history. Add build commands and validation details to HQ
+changes in the ledger history. Add build commands and validation details to the development guide
 when a real Lean package exists.
+
+`README.md` is written for readers from outside: results, precision, how to check
+them. No decision numbers, internal labels or process notes there; those belong
+in `docs/DEVELOPMENT.md` and `docs/campaign/`.
 
 ## Shared machine and repository hygiene
 

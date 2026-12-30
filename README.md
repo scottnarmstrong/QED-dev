@@ -1,10 +1,9 @@
-# QED-dev — campaign HQ
+# QED in Lean: the electron's magnetic moment
 
 **Verified calculations in quantum electrodynamics, aimed at predictions that can
-be compared with experiment.** We are building a Lean 4 + Mathlib development
-around the electron's anomalous magnetic moment, $a_e=(g_e-2)/2$: from the QED
-rules, through renormalized amplitudes, to certified numerical results and an
-explicit uncertainty budget.
+be compared with experiment.** This is a development in the proof assistant
+[Lean 4](https://lean-lang.org/), with its library Mathlib, around the electron's anomalous
+magnetic moment, $a_e=(g_e-2)/2$. It starts from the rules of QED and ends with proved numbers.
 
 **One, two, three and four loops are finished.** Lean proves the coefficients of
 $\alpha/\pi$, $(\alpha/\pi)^2$, $(\alpha/\pi)^3$ and $(\alpha/\pi)^4$ from the rules of QED, at [four loops](#four-loops)
@@ -12,8 +11,9 @@ for the electron alone, without the tiny muon and tau terms. Four loops fix the
 first 8 digits of $a_e$, or 11 digits of $g/2$ ([what each loop adds](#how-much-precision-does-each-loop-add)).
 The long-range goal is a verified five-loop prediction.
 
-[The computation](docs/THE-COMPUTATION.md) explains, for non-specialists, what
-$a_e$ is, why each loop order is harder, and how far the verification has come.
+**Read more:** [The computation](docs/THE-COMPUTATION.md), for non-specialists: what $a_e$ is, its history and why each loop is harder ·
+[What does "proved" mean?](docs/WHAT-IS-PROVED.md) · [The main theorems](#what-is-proved-and-what-is-not) ·
+[How to check them yourself](#check-it-yourself)
 
 **Where things stand.**
 
@@ -57,14 +57,7 @@ proof checkers (con-ron and nanoda), and the three-loop results, with the muon a
 and the four-loop result for the first 55 diagrams by one (nanoda; not yet for the later groups). AI agents audited the three-loop results
 ([electron](docs/campaign/HE6-AUDIT.md),
 [muon and tau](docs/campaign/MASS3-TOTAL-AUDIT.md)); they have not been refereed by
-people. [The computation](docs/THE-COMPUTATION.md) explains these results in more detail; the
-[campaign status](docs/campaign/STATUS.md) has the working detail.
-
-**Start here:** [What does "proved" mean?](docs/WHAT-IS-PROVED.md) ·
-[Project outline](docs/PROJECT-OUTLINE.md) ·
-[Campaign status](docs/campaign/STATUS.md) · [Immediate next steps](#next-steps) ·
-[Progress data](docs/campaign/progress.json) · [Working rules](AGENTS.md)
-
+people.
 ## How much precision does each loop add?
 
 **Each loop adds roughly two correct digits. Four loops give the first 8 digits of $a_e$, which are the first 11
@@ -178,233 +171,100 @@ theorem, which has many more digits.
 | **Sum** | | **891** | **[−1.9122457649](certificates/group-v-478/theorems/WholeSumFinal.lean)** |
 <!-- HQ:fourloops:end -->
 
-The [record of the groups](docs/campaign/FOUR-LOOP-GROUPS.md) has all the digits, the method and the audit for each group, and explains what makes a group easy or
+The [record of the groups](docs/campaign/FOUR-LOOP-GROUPS.md) has all the digits and the method for each group, and explains what makes a group easy or
 hard. Group V was the hardest: without electron loops, all four photons are attached to one electron line in 74 basic patterns with
 overlapping infinities.
 
-## Progress
+## What is proved, and what is not
 
-<!-- HQ:progress:start -->
-| Part | State |
+Each theorem starts from an explicit model of perturbative QED: the expansion into Feynman diagrams, regulators that make every
+integral finite, and counterterms fixed by the physical mass and charge of the electron. It then proves that the magnetic moment tends to
+the stated value when the regulators are removed in a stated order.
+
+| Loops | What Lean proves | Covers | Theorem |
+| ---: | --- | --- | --- |
+| 1 | $g$, exact coefficient | electron | [one loop](QED/Frozen/WickModel/LszAmplitudePauliLandeFactorLimit.lean) |
+| 2 | $g$, exact coefficients | electron and any heavier leptons | [two loops](QED/Frozen/Graded/LandeFactorThroughTwoLoops.lean) |
+| 3 | $g$, exact coefficients | electron | [three loops](QED/Frozen/Graded/LandeFactorThroughThreeLoops.lean) |
+| 3 | $g$, with an interval for the three-loop coefficient | electron, muon and tau | [with muon and tau](QED/Frozen/Graded/ExistsLandeFactorMuonTau.lean) |
+| 4 | the magnetic form factor $F_2(0)$, with an interval for the four-loop coefficient | electron | [four loops](certificates/group-v-478/theorems/WholeSumFinal.lean) |
+
+In the rows for $g$, the electron is placed in an external field and $g$ is read off from its response.
+
+**Not proved:**
+
+- at four loops, the muon and tau terms, and the step from $F_2(0)$ to $g$;
+- the electric form factor $F_1$ beyond one loop;
+- anything about the sum of the whole series in $\alpha$: each theorem is about the terms up to a fixed number of loops;
+- the comparison with experiment, which on this page is ordinary arithmetic with the proved coefficients. The hadronic and weak
+  contributions are not computed here.
+
+[What does it mean to prove a QED calculation?](docs/WHAT-IS-PROVED.md) explains the model, the rules, and what
+such a theorem does and does not say about nature.
+
+## Misprints found on the way
+
+Checking the calculation formally turned up five misprints in the textbook draft that the one-loop calculation follows
+(Srednicki, *Quantum Field Theory*). The most visible are a sign in the denominator of the Pauli form
+factor (63.21) and a reversed condition on the width of a wave packet on p. 383. [Errata and deviations](docs/ERRATA-AND-DEVIATIONS.md)
+lists them with the evidence, and says where our proof takes a different route from the book.
+
+## What comes next
+
+- **Now:** a second compile of all four-loop files, from an empty folder, is running as a check. Most of the proof files are being uploaded.
+- **Four loops:** the muon and tau terms (about $2.7\times10^{-14}$ in $a_e$), and the step from $F_2(0)$ to $g$.
+- **Later:** an interval for the five-loop coefficient, and a verified comparison with the measured $a_e$. The
+  [project outline](docs/PROJECT-OUTLINE.md) describes the plan.
+
+## Finding your way in the repository
+
+<!-- HQ:size:start -->
+The repository has 16,312 Lean files with 5,195,184 lines, without the files that are too large for Git.
+<!-- HQ:size:end -->
+
+| Where | What is there |
 | --- | --- |
-| Campaign setup | Complete |
-| Sources and exact specification | Complete |
-| Complete one-loop calculation | Complete |
-| Numerical certification pilot | Complete |
-| Complete two-loop calculation | Complete |
-| Complete three-loop calculation | Complete |
-| Muon and tau terms at three loops | Complete |
-| [Four loops](#the-891-diagrams-by-group), electron alone | Complete: 891 of 891 diagrams (second compile from an empty folder running) |
-| Experimental comparison | Planned |
+| [docs/THE-COMPUTATION.md](docs/THE-COMPUTATION.md) | What $a_e$ is, its history, each loop, theory against experiment, references |
+| [docs/WHAT-IS-PROVED.md](docs/WHAT-IS-PROVED.md) | What a proved QED calculation means |
+| [docs/ONE-LOOP-DERIVATION.md](docs/ONE-LOOP-DERIVATION.md), [docs/TWO-LOOP-DERIVATION.md](docs/TWO-LOOP-DERIVATION.md) | The mathematics of one and two loops, step by step |
+| [docs/campaign/FOUR-LOOP-GROUPS.md](docs/campaign/FOUR-LOOP-GROUPS.md), [docs/campaign/FOUR-V-478.md](docs/campaign/FOUR-V-478.md) | Four loops: all groups with their digits and methods; the largest group and the sum |
+| [docs/CONVENTIONS.md](docs/CONVENTIONS.md), [docs/REGULARIZATION.md](docs/REGULARIZATION.md) | Signs, units and Feynman rules; the regulators and the order of the limits |
+| [docs/SOURCES.md](docs/SOURCES.md) | The books and papers we used |
+| [QED/Frozen/](QED/Frozen) | The definitions, and the statements of the main theorems through three loops, reviewed and then kept unchanged. Start here to read the Lean |
+| [QED/Frozen/WickModel/](QED/Frozen/WickModel), [QED/Frozen/Graded/](QED/Frozen/Graded) | In that folder, the model of QED: diagrams, signs, amplitudes, counterterms |
+| [QED/OneLoop/](QED/OneLoop), [QED/TwoLoop/](QED/TwoLoop), [QED/ThreeLoopD/](QED/ThreeLoopD), [QED/ThreeLoopE/](QED/ThreeLoopE), [QED/FourLoop/](QED/FourLoop) | The proofs, loop by loop |
+| [QEDChallenge.lean](QEDChallenge.lean), [QEDChallengeTwoLoop.lean](QEDChallengeTwoLoop.lean) | The one- and two-loop theorems written with Mathlib alone, for independent proof checkers |
+| [certificates/](certificates) | Stored data for the numerical proofs, and the final four-loop theorems as text |
 
-**Tracked Lean source files:** 16312. **Total lines of Lean code:** 5,195,184.
-<!-- HQ:progress:end -->
+The [development guide](docs/DEVELOPMENT.md) has the complete map, the checks we run, and the rules for working on the code.
 
-This table comes from the [progress ledger](docs/campaign/progress.json), and the [four-loop table](#the-891-diagrams-by-group) from
-[four-loops.json](docs/campaign/four-loops.json). After a change there, run `python3 scripts/update_hq.py`; `--check` compares this page
-with the ledgers. It does not verify Lean proofs.
-
-## What the campaign must connect
-
-| Part | Deliverable |
-| --- | --- |
-| Sources and specification | A fixed calculation, conventions, and exact source-facing Lean declarations |
-| QED algebra and amplitudes | Verified diagram generation, fermionic signs, Dirac algebra, and amplitude transformations |
-| Renormalization and analysis | A precise prescription, justified subtractions and integral manipulations, and regulator limits |
-| Magnetic observable | The connection between the vertex form factor $F_2(0)$ and the magnetic moment |
-| Numerical certification | Checkable certificates for integral enclosures, including rounding and integration errors |
-| Experimental comparison | Sourced inputs, propagated uncertainties, and explicit treatment of omitted contributions |
-
-These are parts of one calculation. A loop order counts as done only when the
-chain from the defined perturbative QED model to the magnetic form factor is
-proved. Checking an integral supplied at the end of a derivation is useful, but
-does not complete that chain. The first five parts are in place through three loops, with
-the limits stated [below](#scientific-targets). At four loops the chain reaches the magnetic form factor $F_2(0)$,
-but not yet $g$. The experimental comparison has not started.
-
-## Scientific targets
-
-1. **One loop (done):** derive the magnetic form factor and prove its first QED
-   coefficient, including the connection to the measured observable.
-2. **Two loops (done):** prove the complete contribution, including counterterms,
-   cancellations, and the muon and tau terms.
-3. **Three loops (done):** prove the complete electron coefficient exactly, and bounds
-   for the total with the muon and tau.
-4. **Four loops (done for the electron alone):** prove an explicit interval for the coefficient. Open: the muon
-   and tau terms, and the step from $F_2(0)$ to $g$.
-5. **Five loops (planned):** prove an explicit interval for the coefficient.
-6. **Prediction (planned):** assemble certified coefficient bounds with independent physical
-   inputs and the required non-QED contributions to support an experimental test.
-
-The [outline](docs/PROJECT-OUTLINE.md) gives the scope, stages, proposed module
-areas, completion criteria, and initial sources. These are planning targets, not Lean
-declarations. The exact Lean statements are fixed stage by stage: those of the one-loop
-result are approved and frozen; for two loops, the model is approved and frozen, and the
-target constant, the one-loop Ward identity and the headline statement are approved and
-frozen (decisions D-39 to D-41, approved in D-43); for three loops, the graded counterterm model and
-the statements of all five groups, of the total, and of the muon and tau terms are approved and
-frozen (D-53, D-57, D-59, D-63, D-64, D-72); for four loops, the statements of the groups I(a), I(b),
-II(a) and II(c), and the definition of the complete goal (D-77); and the statement of $g$ through two
-loops (D-88) and through three loops (D-91, and D-93 with the muon and the tau) from the LSZ amplitude. All frozen theorems are proved. The
-theorem for the sum of all 891 diagrams uses the frozen definition of the complete four-loop goal; this theorem and those of the
-groups I(c), I(d), II(b), III, IV and V are not frozen yet.
-
-**Scope of the two- and three-loop headlines.** These theorems are statements about the
-one-particle-irreducible electron–photon vertex at orders $e^5$ and $e^7$, with the counterterms of
-lower order fixed by the on-shell and charge conditions. Its magnetic form factor $F_2$ tends to
-$e^4A_1^{(4)}/(16\pi^4)$ and $e^6A_1^{(6)}/(64\pi^6)$, in the stated order of regulator limits. The
-electric form factor $F_1$ is not covered. At one loop the headline goes further, to the $g$-factor itself, through
-the model's own amplitude for an electron in an external field (the LSZ amplitude). At two loops $g$ is proved
-through order $e^4$ from the same amplitude, including heavy leptons (decisions D-57 and D-88). At three loops
-$g$ is proved through order $e^6$ from the same amplitude, for the electron alone (decision D-91) and with the muon and
-the tau or any number of other heavier leptons (decision D-93). At four loops the theorem covers $F_2(0)$ for the electron
-alone, with the limits in the same order; the value of $g$ through order $e^8$ is not proved.
-
-## What a result certifies
-
-The reader-facing guide [What does it mean to prove a QED calculation?](docs/WHAT-IS-PROVED.md)
-explains the model, computational rules, and the meaning of each kind of claim.
-
-We distinguish exact perturbative coefficients, certified numerical enclosures,
-analytic bounds for omitted terms, and comparison with experimental data.
-Agreement at a finite perturbative order does not supply a remainder bound.
-Statistical error bars are recorded with their statistical assumptions; they are
-not presented as deterministic enclosures.
-
-Physical postulates and deliberately retained external inputs must be visible.
-Proof steps must be proved rather than placed inside a model assumption.
-Completed formal results require source review, a build at the recorded revision,
-and an axiom audit. Empirical accuracy is always attached to a specified
-observable, input dataset, and uncertainty budget.
-
-## Errata and deviations
-
-Checking the calculation formally turned up five misprints in the primary
-source. The most visible are a sign in the denominator of the Pauli form
-factor (63.21) and a reversed wave-packet width condition on p. 383; the
-formal definitions use the corrected forms. The formal route also departs
-deliberately from the source in a few places: Pauli–Villars regularization
-with energy-first loop integrals instead of dimensional regularization,
-including regulator fermions for the closed fermion loop of the vacuum
-polarization; an external photon treated as a background field, whose leg
-keeps the vacuum-polarization insertion; and two magnetic-moment definitions
-proved equivalent instead of an asserted quantum action. Each item is
-documented with its evidence in
-[ERRATA-AND-DEVIATIONS.md](docs/ERRATA-AND-DEVIATIONS.md).
-
-## Next steps
-
-- **Now.** The second compile of all files, from an empty folder, is running. After it, the three final theorems (the 478 diagrams,
-  group V, the sum of all 891 diagrams) are frozen. Most of the proof files are being uploaded.
-- **Still open at four loops.** The muon and tau terms (about $2.7\times10^{-14}$ in $a_e$), and the step from $F_2(0)$ to $g$.
-- **Later.** Five loops and a comparison with the measured value of $a_e$; see the
-  [outline](docs/PROJECT-OUTLINE.md#4-campaign-phases).
-
-## Repository map
-
-| Path | Role |
-| --- | --- |
-| [README.md](README.md) | Campaign HQ: purpose, current state, progress, and next actions |
-| [docs/THE-COMPUTATION.md](docs/THE-COMPUTATION.md) | The computation for non-specialists: what $a_e$ is, its history, each loop order, precision against experiment, references |
-| [docs/WHAT-IS-PROVED.md](docs/WHAT-IS-PROVED.md) | What a proved QED calculation certifies, from model and rules to experimental comparison |
-| [docs/PROJECT-OUTLINE.md](docs/PROJECT-OUTLINE.md) | Scientific and implementation outline |
-| [docs/ORCHESTRATOR-LAUNCH.md](docs/ORCHESTRATOR-LAUNCH.md) | The launch prompt of the one-loop stage, kept as a record; its rules on review gates still apply |
-| [docs/SOURCES.md](docs/SOURCES.md) | Pinned primary, secondary, and background sources, with hashes and coverage |
-| [docs/CONVENTIONS.md](docs/CONVENTIONS.md) | Metric, units, Dirac algebra, spinors, Feynman rules, form factors, and the mostly-minus dictionary |
-| [docs/REGULARIZATION.md](docs/REGULARIZATION.md) | Regulator comparison and choice, the Minkowski-integral prescription, renormalization, and order of limits |
-| [docs/ONE-LOOP-DERIVATION.md](docs/ONE-LOOP-DERIVATION.md) | Source-linked derivation from the interaction to the magnetic moment, with numbered proof obligations |
-| [docs/TWO-LOOP-DERIVATION.md](docs/TWO-LOOP-DERIVATION.md) | The two-loop derivation: enumeration, divergences, route, exact evaluation, and numbered proof obligations for the fourth-order coefficient |
-| [docs/TWO-LOOP-ENUMERATION.md](docs/TWO-LOOP-ENUMERATION.md), [docs/TWO-LOOP-UNITS.md](docs/TWO-LOOP-UNITS.md) | The two-loop diagrams and their combinatorics; the exact value of each two-loop unit |
-| [docs/HIGHER-LOOP-PLAN.md](docs/HIGHER-LOOP-PLAN.md) | The plan of 2026-11-18 from which the three-loop work started: families of diagrams, the vacuum-polarization chains and the mass-dependent two-loop term |
-| [docs/MATHLIB-INVENTORY.md](docs/MATHLIB-INVENTORY.md) | What Mathlib `v4.35.0` provides and what the pilot must build |
-| [docs/campaign/STATUS.md](docs/campaign/STATUS.md) | Current state, validation, and next work |
-| [HD6-AUDIT.md](docs/campaign/HD6-AUDIT.md), [HE6-AUDIT.md](docs/campaign/HE6-AUDIT.md), [MASS3-AUDIT.md](docs/campaign/MASS3-AUDIT.md), [MASS3-TOTAL-AUDIT.md](docs/campaign/MASS3-TOTAL-AUDIT.md) | Audits of the three-loop results: light-by-light set, set without fermion loops and electron total, muon and tau limit theorem, muon and tau numerical total |
-| [FOUR-LOOP-GROUPS.md](docs/campaign/FOUR-LOOP-GROUPS.md) | The four-loop groups one by one: all proved digits, theorems, methods |
-| Audits of the four-loop groups | [first 55 diagrams](docs/campaign/FOUR55-AUDIT.md); [I(c), I(d), III, IV(a)](docs/campaign/FOUR-GROUPS-AUDIT.md); decimals of [I(d)](docs/campaign/FOUR-ID-DECIMALS-AUDIT.md), [II(b)](docs/campaign/FOUR-IIB-AUDIT.md), [III](docs/campaign/FOUR-III-DECIMALS-AUDIT.md), [IV(a)](docs/campaign/FOUR-IVA-DECIMALS-AUDIT.md), [IV(b)](docs/campaign/FOUR-IVB-DECIMALS-AUDIT.md), [IV(c)](docs/campaign/FOUR-IVC-DECIMALS-AUDIT.md), [IV(d)](docs/campaign/FOUR-IVD-DECIMALS-AUDIT.md); exact formulas of [IV(b), IV(c)](docs/campaign/FOUR-IVBC-AUDIT.md) and [IV(d)](docs/campaign/FOUR-IVD-AUDIT.md); group V: [set 3](docs/campaign/FOUR-V-SET3-AUDIT.md), [the other 478 diagrams](docs/campaign/FOUR-V-478.md), [general theorems](docs/campaign/FOUR-V-GENERAL.md) |
-| [docs/campaign/DECISIONS.md](docs/campaign/DECISIONS.md) | Decisions, author rulings, and pending questions |
-| [docs/ERRATA-AND-DEVIATIONS.md](docs/ERRATA-AND-DEVIATIONS.md) | Errors found in the sources and how the formal route departs from them |
-| [docs/campaign/FINDINGS.md](docs/campaign/FINDINGS.md) | Source errata, gaps, and deviations with evidence |
-| [docs/campaign/progress.json](docs/campaign/progress.json) | Milestones, statuses, and completion evidence |
-| [docs/campaign/four-loops.json](docs/campaign/four-loops.json) | The 13 groups of four-loop diagrams and their proved contributions |
-| [sources/manifest.json](sources/manifest.json) | URLs, sizes, SHA-256 hashes, and licenses of pinned sources (bytes not committed) |
-| [lakefile.lean](lakefile.lean), [lean-toolchain](lean-toolchain), [QED.lean](QED.lean) | Lean package `qed`, pinned to Lean and Mathlib `v4.35.0` |
-| [QED/Frozen/](QED/Frozen) | Author-approved frozen declarations and their [manifest](QED/Frozen/manifest.json); immutable, checked by the frozen-anchor guard |
-| [QED/Provider/](QED/Provider) | Proof providers for frozen theorem goals; quarantined until the goal is sealed |
-| [QED/OneLoop/](QED/OneLoop), [QED/Wick/](QED/Wick), [QED/WickModel/](QED/WickModel) | Proved helper modules: the one-loop vertex, form factors and magnetic moments; the order-e³ Wick expansion; the general model with regulator fermions, the self-energy and vacuum polarization, the LSZ amplitude, and the headline assembly |
-| [QED/TwoLoop/](QED/TwoLoop), [QED/LeptonProof/](QED/LeptonProof) | Two loops: the vertex of order $e^5$, its units and their exact values; the muon and tau terms |
-| [QED/GradedProof/](QED/GradedProof) | The model with counterterms graded by order, used from the two-loop LSZ amplitude on |
-| [QED/Chain/](QED/Chain), [QED/ThreeLoopD/](QED/ThreeLoopD), [QED/ThreeLoopE/](QED/ThreeLoopE) | Three loops: values of the vacuum-polarization sets, and the reductions and master integrals of the light-by-light set (d) and of the set without fermion loops (e) |
-| [QED/ChainProof/](QED/ChainProof), [QED/TotalProof/](QED/TotalProof) | Three loops: the links from the model to these values, set by set, and the assembly of the total |
-| [QED/FourLoop/](QED/FourLoop) | Four loops: the list of all diagrams, the regulated limits and the numbers of all groups and of their sum, the exact formulas of IV(b), IV(c) and IV(d); the generated tables of the first 55 diagrams come from [scripts/numerics/four_loop/](scripts/numerics/four_loop), and generators for the data of I(c), I(d), II(b) and III are in [scripts/numerics/four_loop_decimals/](scripts/numerics/four_loop_decimals) |
-| [QED/DimReg/](QED/DimReg), [QED/Polylog/](QED/Polylog) | Tools: parametric integrals in $d$ dimensions, and polylogarithms with certified enclosures |
-| [QED/Numerics/](QED/Numerics), [certificates/](certificates) | Certified numerics: integer interval arithmetic, the box-partition quadrature checker with its soundness theorem, the Pauli form-factor certificates, and their provenance and replay |
-| [QEDChallenge.lean](QEDChallenge.lean), [QEDSolution.lean](QEDSolution.lean), [comparator.json](comparator.json) | Comparator challenge: a Mathlib-only statement of the headline theorem and its proof from the library |
-| [QEDChallengeTwoLoop.lean](QEDChallengeTwoLoop.lean), [QEDSolutionTwoLoop.lean](QEDSolutionTwoLoop.lean), [challenges/two-loop/comparator.json](challenges/two-loop/comparator.json) | Two-loop Comparator challenge: the two-loop headline, the integrability of every term and the enclosure of A₁⁽⁴⁾, stated over Mathlib only, with their proofs from the library |
-| [QED/Integration/](QED/Integration) | Proved analysis: the loop-energy integrals by analytic continuation to the slit plane, which replaces Wick rotation (`EnergyIntegral.lean`) |
-| [QED/Algebra/](QED/Algebra) | Proved infrastructure: the mostly-plus Minkowski form (`Minkowski.lean`), the Weyl Dirac matrices (`Dirac.lean`), gamma-matrix products and the Gordon identity (`Gordon.lean`), the contraction identities (`Contraction.lean`), and on-shell spinors (`Spinor.lean`) |
-| [scripts/update_hq.py](scripts/update_hq.py) | Render or check the generated tables of this page |
-| [certificates/group-v-478/](certificates/group-v-478) | The final theorems of group V and of the four-loop sum as text, and the checksums of the archives with the generated proof files |
-| [scripts/fetch_478.py](scripts/fetch_478.py) | Fetch, verify and unpack the proof files of the 478 diagrams of group V (works when the archives are published) |
-| [scripts/check_group_v_478.py](scripts/check_group_v_478.py) | Check that the files in Git need no archived file and that the shown theorems are the archived ones |
-| [scripts/fetch_sources.py](scripts/fetch_sources.py) | Fetch and verify the pinned source bytes |
-| [scripts/check_frozen_anchors.py](scripts/check_frozen_anchors.py) | Frozen-anchor guard (from the lean-orchestrator skill; accepts `sorry` only in the Comparator Challenge; every Lean file under `QED/Frozen` must be in the manifest, and no other file may declare a frozen name) |
-| [scripts/frozen_abi.py](scripts/frozen_abi.py) | Recompute and check elaborated ABI hashes of frozen exports |
-| [scripts/numerics/](scripts/numerics) | Numerical checks (not proofs) and the generators of some Lean files and certificates, with a README in most folders |
-| [AGENTS.md](AGENTS.md) | Scope, integrity rules, and shared-machine conventions |
-| [LICENSE](LICENSE) | Apache License, Version 2.0 |
-
-## Build and validation
+## Check it yourself
 
 ```bash
-lake build                                  # every module under QED/; reuses cached Mathlib
-python3 scripts/update_hq.py --check        # HQ consistency (not a proof check)
-python3 scripts/fetch_sources.py            # verify pinned source bytes
-python3 scripts/numerics/one_loop_sanity.py # numerical sanity checks (not proofs)
-python3 scripts/check_frozen_anchors.py --root . --manifest QED/Frozen/manifest.json
-python3 scripts/frozen_abi.py --check        # elaborated ABI hashes of frozen exports
+git clone https://github.com/scottnarmstrong/QED-dev
+cd QED-dev
+lake exe cache get
+LEAN_NUM_THREADS=1 lake build
 ```
 
-`lake build` should print no `sorry` warning. The frozen-anchor guard fails on any `sorry`
-not registered as a `DRAFT_SORRY` body, on any change to frozen bytes, on a sealed
-body other than `by exact <provider export>`, and on any import of a draft anchor or
-its provider outside the allowlist. No `DRAFT_SORRY` body is registered at present: every frozen theorem is sealed,
-including the headlines of the sets (a) to (e), of the three-loop total and of the total with muon and tau (HMμτ) (decision D-74), the two-loop headline with heavy leptons (HM₂)
-(decision D-51), the two-loop headline theorem (decisions D-41, D-43, D-46) and its companion (HV₀),
-that every term of the vertex of order $e^5$ is a genuine integral (decision D-45).
-
-In a checkout without the archives, `lake build` compiles everything except the 478 diagrams of group V outside set 3 ([how to compile those](#checking-all-four-loops-yourself)).
-It also compiles set 3 of group V, whose files are nearly all stored numbers. They need about 17.6 hours of processor time
-(measured on a shared machine). With 16 GB of memory one file can be compiled at a time (tested for the largest file):
-`LEAN_NUM_THREADS=1 lake build`. A plain `lake build` compiles several files at once and can then need several times as much memory.
-The merge of set 3 adds 0.88 GB to a download of the repository, and a fresh clone has 3.85 GB with all files.
-
-A file that uses the theorem of set 3 should begin with `module`: its import then takes about 4 s and 2.5 GB of memory. An ordinary file loads all
-stored numbers, about 17 s and 15.3 GB (measured on a shared machine, mapped files included).
-
-To build without set 3, name the modules outside the folder of group V (`lake build QED` would build set 3 too). About 150 of the new general files are still built, because they lie in other folders or are imported from there:
-
-```bash
-lake build $(git ls-files QED.lean 'QED/*.lean' | grep -v '^QED/FourLoop/GroupV/' | sed 's/\.lean$//; s#/#.#g; s/^/+/')
-```
-
-Every regular `.lean` file must be a Lean module. Landings run the
-`lean-project-architecture` skill's `check_lean_modules.py --root .`. On this
-shared machine, use niced, focused builds, and never `lake clean`. The Mathlib
-dependency tree must come from the cache or a local copy, never a rebuild; see
-decision D-3 in the [decision log](docs/campaign/DECISIONS.md).
+This checks everything except 478 of the 891 four-loop diagrams, whose files are too large for Git, and the sums that need them
+([next section](#checking-all-four-loops-yourself)).
+A fresh clone takes about 3.85 GB. The number after `LEAN_NUM_THREADS=` is the number of files compiled at the same time: with 16 GB of memory use 1,
+with more memory use more. The stored numbers for 40 diagrams of group V alone take about 17.6 hours of processor time;
+the [development guide](docs/DEVELOPMENT.md#build-and-validation) says how to leave them out.
 
 ### Checking all four loops yourself
 
-This compiles every file behind the four-loop result, for all 891 diagrams, including the generated files of group V
-that are not in Git. We are doing exactly this now, from an empty folder and the same archives.
+This compiles every file behind the four-loop result, for all 891 diagrams. It includes the 478 diagrams of group V whose files
+are not in Git. We are doing exactly this now, from an empty folder and the same archives.
 
 **The archives are being uploaded and are not public yet.** Until the release `group-v-data-1` is published, `python3 scripts/fetch_478.py` cannot fetch them, and nobody can recheck the 478 diagrams.
 
 | What you need | About |
 | --- | --- |
-| Processor time | 491 hours for the 478 diagrams of group V outside set 3, 17.6 hours for set 3; the total for all 891 diagrams is being measured in the compile that is running |
-| Memory | 64 GB to compile the largest files one at a time, more when several run together. With `lake build` the largest file needed 44.4 GiB of its own memory (51.6 GiB resident, one run); in our build, which switched off parallel work inside the large files, 22.0 GiB |
-| Free disk space | about 870 GB: 238 GB unpacked and 615 GB compiled (the size in our build), and room for the archives of one part; the download is 56 GB in all |
+| Processor time | 491 hours for the 478 diagrams; the total for all 891 is being measured in the compile that is running |
+| Memory | 64 GB to compile the largest files one at a time, more when several run together |
+| Disk space | 870 GB: 238 GB of source files, 615 GB compiled, and room for the archives; the download is 56 GB |
 | Software | Lean and Mathlib at the pinned versions, Python 3.10 or newer, `zstd` |
 
 ```bash
@@ -416,23 +276,18 @@ LEAN_NUM_THREADS=1 lake build +QED.Build478.WholeSumFinal
 lake env lean certificates/group-v-478/CheckTheorems.lean
 ```
 
-The number after `LEAN_NUM_THREADS=` is the number of files compiled at the same time. The last command compares the theorems for the 478 diagrams and for group V with their statements
-written out, prints the theorem for the sum of all groups, and prints the axioms of all three. The answer is right when it shows no error and each list of axioms is
-`[propext, Classical.choice, Quot.sound]`.
-
-Lake writes a file `*.setup.json` for every module below `.lake/build/ir`; it needs each one only while that module is compiled.
-`fetch_478.py` works part by part and deletes the archives of a part when its files are installed (`--keep-archives` keeps them).
+`fetch_478.py` downloads the archives, verifies them and unpacks them part by part. The last command compares the theorems for the
+478 diagrams and for group V with their statements written out, prints the theorem for the sum of all 891 diagrams, and prints the axioms of all three. The answer is
+right when it shows no error and each list of axioms is `[propext, Classical.choice, Quot.sound]`, Lean's standard axioms.
 
 **How long it took on our machine.** An AMD Ryzen Threadripper 3990X (64 cores, 128 threads) with 256 GB of memory. The build of the 478 diagrams took 15 hours on
-the clock, from 29 December 2026, 12:23, to 30 December, 03:25, while the last files were still being written. Memory was the limit, not the number of cores. We used our own program around
-Lake, which chose the order of the files and how many ran at once, and which compiled the largest files with `Elab.async=false`. It was not a plain `lake build`.
+the clock, from 29 December 2026, 12:23, to 30 December, 03:25, while the last files were still being written. Memory was the limit, not the number of cores.
+We used our own program around Lake to choose the order of the files and how many ran at once, so a plain `lake build` will take a different time.
 
 If you do not want to compile the 478 diagrams, the [record](docs/campaign/FOUR-V-478.md#reading-the-theorems-without-the-archives) says how to read the statements and
 the general theorems without the archives.
 
 ## License
 
-The project's own files are licensed under the
-[Apache License, Version 2.0](LICENSE) (decision D-10). The pinned
-third-party source documents listed in [docs/SOURCES.md](docs/SOURCES.md) are
-not part of the repository; their own terms apply.
+The project's own files are licensed under the [Apache License, Version 2.0](LICENSE). The books and papers listed in
+[docs/SOURCES.md](docs/SOURCES.md) are not part of the repository; their own terms apply.

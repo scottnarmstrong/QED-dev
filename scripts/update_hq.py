@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the generated tables of the README. This is not a Lean proof checker."""
+"""Render the generated tables of README.md and docs/DEVELOPMENT.md. This is not a Lean proof checker."""
 
 from __future__ import annotations
 
@@ -13,8 +13,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "docs/campaign/progress.json"
 README = ROOT / "README.md"
+GUIDE = ROOT / "docs/DEVELOPMENT.md"
 START = "<!-- HQ:progress:start -->"
 END = "<!-- HQ:progress:end -->"
+SIZE_START = "<!-- HQ:size:start -->"
+SIZE_END = "<!-- HQ:size:end -->"
 STATUSES = {"planned", "in_progress", "done"}
 FOUR = ROOT / "docs/campaign/four-loops.json"
 FOUR_START = "<!-- HQ:fourloops:start -->"
@@ -78,7 +81,7 @@ def render(data: dict, four: dict) -> str:
                      f"In progress: {here} of {total} diagrams" if here else "Planned")
             if here == total and four.get("still_to_come"):
                 state += f" ({four['still_to_come']})"
-            lines.append(f"| [Four loops](#the-891-diagrams-by-group), electron alone | {state} |")
+            lines.append(f"| [Four loops](../README.md#the-891-diagrams-by-group), electron alone | {state} |")
             continue
         items = track["items"]
         done = sum(item["status"] == "done" for item in items)
@@ -86,6 +89,10 @@ def render(data: dict, four: dict) -> str:
                  f"In progress: {done} of {len(items)} milestones"
                  if any(item["status"] != "planned" for item in items) else "Planned")
         lines.append(f"| {track['title']} | {state} |")
+    return "\n".join(lines)
+
+
+def render_size() -> str:
     tracked = subprocess.run(
         ["git", "ls-files", "-z", "--", "*.lean"], cwd=ROOT,
         check=True, capture_output=True, text=True,
@@ -93,9 +100,8 @@ def render(data: dict, four: dict) -> str:
     lean_paths = [path for path in tracked.split("\0") if path]
     lean_lines = sum(len((ROOT / path).read_text(encoding="utf-8").splitlines())
                      for path in lean_paths)
-    lines.extend(["", f"**Tracked Lean source files:** {len(lean_paths)}. "
-                  f"**Total lines of Lean code:** {lean_lines:,}."])
-    return "\n".join(lines)
+    return (f"The repository has {len(lean_paths):,} Lean files with {lean_lines:,} lines, "
+            "without the files that are too large for Git.")
 
 
 def validate_four(data: dict) -> None:
@@ -155,16 +161,19 @@ def main() -> int:
         validate(data)
         four = json.loads(FOUR.read_text(encoding="utf-8"))
         validate_four(four)
-        current = README.read_text(encoding="utf-8")
-        expected = splice(current, START, END, render(data, four))
-        expected = splice(expected, FOUR_START, FOUR_END, render_four(four))
+        front = README.read_text(encoding="utf-8")
+        guide = GUIDE.read_text(encoding="utf-8")
+        new_front = splice(front, FOUR_START, FOUR_END, render_four(four))
+        new_front = splice(new_front, SIZE_START, SIZE_END, render_size())
+        new_guide = splice(guide, START, END, render(data, four))
         if args.check:
-            require(current == expected,
+            require((front, guide) == (new_front, new_guide),
                     "HQ is stale; run python3 scripts/update_hq.py")
             print("HQ check passed: ledgers, evidence paths, and tables agree.")
         else:
-            if current != expected:
-                README.write_text(expected, encoding="utf-8")
+            for path, old, new in ((README, front, new_front), (GUIDE, guide, new_guide)):
+                if old != new:
+                    path.write_text(new, encoding="utf-8")
             print("HQ tables updated from the campaign ledgers.")
         return 0
     except (KeyError, TypeError, ValueError, OSError,
