@@ -12,7 +12,8 @@ first 8 digits of $a_e$, or 11 digits of $g/2$ ([what each loop adds](#how-much-
 The long-range goal is a verified five-loop prediction.
 
 **Read more:** [The computation](docs/THE-COMPUTATION.md), for non-specialists: what $a_e$ is, its history and why each loop is harder ·
-[What does "proved" mean?](docs/WHAT-IS-PROVED.md) · [The main theorems](#what-is-proved-and-what-is-not) ·
+[What does "proved" mean?](docs/WHAT-IS-PROVED.md) · [The definitions beside the textbooks](docs/definitions/README.md) ·
+[The main theorems](#what-is-proved-and-what-is-not) ·
 [How to check them yourself](#check-it-yourself)
 
 **Where things stand.**
@@ -184,6 +185,14 @@ Each theorem starts from an explicit model of perturbative QED: the expansion in
 integral finite, and counterterms fixed by the physical mass and charge of the electron. It then proves that the magnetic moment tends to
 the stated value when the regulators are removed in a stated order.
 
+**Do the definitions mean what physicists mean by them?** The [guide to the definitions](docs/definitions/README.md) puts each one beside
+the textbooks, with page numbers. At three points our form differs from the usual one. There we have proved in Lean that the two agree, for
+the electron theory at all orders that the four-loop theorem uses:
+
+- the limits of our loop integrals are the usual absolutely convergent integrals over [imaginary energies](QED/Textbook/EnergyMain.lean);
+- our conditions on the electron mean a pole at the physical mass with [residue one](QED/Textbook/ElectronBridge.lean);
+- the vacuum polarization is [transverse](QED/Textbook/PhotonBridge.lean), and our condition on the photon is the usual $\Pi(0)=0$.
+
 | Loops | What Lean proves | Covers | Theorem |
 | ---: | --- | --- | --- |
 | 1 | $g$, exact coefficient | electron | [one loop](QED/Frozen/WickModel/LszAmplitudePauliLandeFactorLimit.lean) |
@@ -222,7 +231,7 @@ lists them with the evidence, and says where our proof takes a different route f
 ## Finding your way in the repository
 
 <!-- HQ:size:start -->
-The repository has 16,312 Lean files with 5,195,184 lines, without the files that are too large for Git.
+The repository has 16,340 Lean files with 5,200,019 lines, without the files that are too large for Git.
 <!-- HQ:size:end -->
 
 | Where | What is there |
@@ -232,9 +241,11 @@ The repository has 16,312 Lean files with 5,195,184 lines, without the files tha
 | [docs/ONE-LOOP-DERIVATION.md](docs/ONE-LOOP-DERIVATION.md), [docs/TWO-LOOP-DERIVATION.md](docs/TWO-LOOP-DERIVATION.md) | The mathematics of one and two loops, step by step |
 | [docs/campaign/FOUR-LOOP-GROUPS.md](docs/campaign/FOUR-LOOP-GROUPS.md), [docs/campaign/FOUR-V-478.md](docs/campaign/FOUR-V-478.md) | Four loops: all groups with their digits and methods; the largest group and the sum |
 | [docs/CONVENTIONS.md](docs/CONVENTIONS.md), [docs/REGULARIZATION.md](docs/REGULARIZATION.md) | Signs, units and Feynman rules; the regulators and the order of the limits |
+| [docs/definitions/](docs/definitions/README.md) | The definitions in ordinary notation, beside the textbooks |
 | [docs/SOURCES.md](docs/SOURCES.md) | The books and papers we used |
 | [QED/Frozen/](QED/Frozen) | The definitions, and the statements of the main theorems through three loops, reviewed and then kept unchanged. Start here to read the Lean |
 | [QED/Frozen/WickModel/](QED/Frozen/WickModel), [QED/Frozen/Graded/](QED/Frozen/Graded) | In that folder, the model of QED: diagrams, signs, amplitudes, counterterms |
+| [QED/Textbook/](QED/Textbook) | Theorems which show that our definitions agree with the usual textbook forms |
 | [QED/OneLoop/](QED/OneLoop), [QED/TwoLoop/](QED/TwoLoop), [QED/ThreeLoopD/](QED/ThreeLoopD), [QED/ThreeLoopE/](QED/ThreeLoopE), [QED/FourLoop/](QED/FourLoop) | The proofs, loop by loop |
 | [QEDChallenge.lean](QEDChallenge.lean), [QEDChallengeTwoLoop.lean](QEDChallengeTwoLoop.lean) | The one- and two-loop theorems written with Mathlib alone, for independent proof checkers |
 | [certificates/](certificates) | Stored data for the numerical proofs, and the final four-loop theorems as text |
