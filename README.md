@@ -40,16 +40,14 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
 - **Four loops: the coefficient from all 891 diagrams is proved.** [Kinoshita and Lindquist (1981)](https://doi.org/10.1103/PhysRevLett.47.1573)
   first estimated the sum of the 891 mass-independent diagrams numerically as $-0.8(2.5)$.
   [Laporta (2017)](https://arxiv.org/abs/1704.06996) computed it to 1100 digits.
-  Lean proves that the coefficient of $(\alpha/\pi)^4$ exists, is unique and equals $-1.91224576492644557415264716743983$
-  with an error below $10^{-31}$ ([theorem](certificates/group-v-478/theorems/WholeSumFinal.lean)). Every diagram belongs to a group or set with a proved number. The parts are: 55 diagrams contribute
-  $-0.4777322672669\ldots$, the 6 of group II(b) $-0.0276752276967\ldots$ (44 decimals), the 3 of group I(c)
-  $0.0111309139875\ldots$ (51 decimals), the 15 of group I(d) $0.0495132025595\ldots$ (59 decimals), the 18 of group IV(a)
-  $0.5988420720314\ldots$ (50 decimals), the 150 of group III $1.4176872207118\ldots$ (50 decimals),
-  the 60 of group IV(b) $0.8222844858110\ldots$ (50 decimals), the 48 of group IV(c) $-1.1388228764599\ldots$ (50 decimals),
-  the 18 of group IV(d) $-0.9906072608645\ldots$ (50 decimals), and the 518 diagrams of group V, without electron loops,
-  $-2.1768660277395\ldots$ (50 decimals). All files were compiled once, not yet from an empty folder.
-  The checks on this build passed; the [record](docs/campaign/FOUR-V-478.md#the-build-and-its-checks) says what they cover and what is still to come.
-  The proof files of 478 diagrams of group V are too large for Git. They are being uploaded as
+  Lean proves that the coefficient of $(\alpha/\pi)^4$ exists, is unique and equals
+
+  $$
+  -1.91224576492644557415264716743983
+  $$
+
+  with an error below $10^{-31}$ ([theorem](certificates/group-v-478/theorems/WholeSumFinal.lean)).
+  Most of the proof files for the four-loop diagrams are too large for Git. They are being uploaded as
   [archives](docs/campaign/FOUR-V-478.md) and are not public yet
   ([what was involved](#the-next-phase-four-loops) ·
   [progress by group](#four-loop-progress-the-891-diagrams-by-group) ·
