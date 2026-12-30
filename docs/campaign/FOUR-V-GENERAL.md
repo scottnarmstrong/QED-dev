@@ -34,9 +34,9 @@
 
 ## Numerical scope
 
-The numerical coefficients of the 478 diagrams together and of group V remain open.
-The error estimates for those coefficients require supplied enclosures. The existing
-[set 3 enclosure](FOUR-V-SET3-AUDIT.md) covers its 40 diagrams.
+This page contains no numerical coefficient. The enclosures are in the records for the
+[40 diagrams of set 3](FOUR-V-SET3-AUDIT.md) and for the
+[other 478 diagrams and the whole group](FOUR-V-478.md).
 
 ## Audit and compilation
 

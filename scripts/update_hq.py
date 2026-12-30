@@ -81,7 +81,9 @@ def render(data: dict, four: dict) -> str:
     for track in data["tracks"]:
         if track["id"] == "HIGH":  # shown as four-loop diagrams, from four-loops.json
             total = four["total"]
-            state = "Complete" if here == total else "In progress" if here else "Planned"
+            done = f"Numbers merged; still to come: {four['still_to_come']}" if four.get("still_to_come") \
+                else "Complete"
+            state = done if here == total else "In progress" if here else "Planned"
             lines.append(
                 f"| [Four loops](#four-loop-progress-the-891-diagrams-by-group) (diagrams) | "
                 f"{here}/{total} | `{split_meter(here, here, total)}` {100 * here / total:.0f}% | {state} |")
@@ -146,7 +148,8 @@ def render_four(data: dict) -> str:
     lines = [
         f"**Updated:** {data['updated']}. **All groups:** `{split_meter(here, study, total, 30)}` "
         f"{study} of {total} diagrams ({100 * study / total:.0f}%) have a proved number in the "
-        f"working study; {here} of them are checked and merged here.",
+        f"working study; {here} of them are checked and merged here."
+        + (f" Still to come: {data['still_to_come']}." if data.get("still_to_come") else ""),
     ]
     # Open groups first, then the finished ones; each part keeps the order of the ledger.
     for title, finished in (("Still open", False), ("Finished", True)):

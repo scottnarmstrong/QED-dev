@@ -6,8 +6,8 @@
 
 **Outcome (2026-12-25).** The three-loop part of this plan is finished, and went further than planned: all five
 sets of three-loop diagrams, their total and the muon and tau terms are proved
-([STATUS.md](campaign/STATUS.md)). The four-loop and five-loop chains mentioned below are not proved. The text
-below is the plan as it stood in November 2026; four loops will get a plan of its own.
+([STATUS.md](campaign/STATUS.md)). The text
+below is the plan as it stood in November 2026, before any four-loop number was proved; the five-loop chain is not proved.
 
 **Status (2026-11-18): planning document; design rulings in D-49** (Stage 0, then set (b); the
 D-37 order with one regulator threshold; exact where feasible; minimal successor packets).

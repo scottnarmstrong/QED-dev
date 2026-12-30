@@ -203,7 +203,7 @@ and tau terms of those orders; the error is the size of everything omitted, rela
 | 5 loops, with hadronic and electroweak terms | ≈ 1 × 10⁻¹¹ (theory, excluding $\alpha$) | ≈ 10 (experiment) | ≈ 13 (experiment) |
 
 With the CODATA 2022 value of $\alpha$ the predictions themselves are as follows. The first three rows include the muon
-and tau terms; the four-loop row adds only Laporta's $A_1^{(8)}$ [8], which this project has not proved yet (the muon and
+and tau terms; the four-loop row adds only Laporta's $A_1^{(8)}$ [8], which lies in the interval that this project has proved (the muon and
 tau terms of that order would add $2.7\times10^{-14}$). The digits in bold agree with the measurement.
 
 | Prediction through | $a_e$ | Minus the measured value |
@@ -376,8 +376,10 @@ prediction of $a_e$ with an explicit uncertainty budget to compare with experime
 general formal treatment of nested and overlapping divergences and certified numerical integration in
 many dimensions, both substantial research problems for formal mathematics.
 
-**Not done.** Neither the four-loop nor the five-loop coefficient has yet been formally verified. Four loops is
-the current phase; [HQ](../README.md#the-next-phase-four-loops) explains what it involves and shows the progress.
+**Four loops.** Lean proves the coefficient from all 891 diagrams; every diagram belongs to a group or set with a proved number. The compile of all files from an empty folder, starting from the published archives, is still to come.
+[HQ](../README.md#the-next-phase-four-loops) explains what it involves.
+
+**Not done.** The five-loop coefficient has not been formally verified.
 
 ## 7. References
 

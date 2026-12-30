@@ -1,7 +1,8 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "total": 891,
+  "still_to_come": "the compile of all files from an empty folder, starting from the published archives",
   "note": "here = diagrams whose proved number is merged into this repository, rebuilt and audited; study = diagrams whose number is proved in a working study (includes here). Values: Laporta, arXiv:1704.06996, Table 2, rounded.",
   "groups": [
     {"id": "I(a)", "what": "One-loop vertex; three separate electron loops on its photon", "diagrams": 1, "value": "0.0009", "difficulty": "Easy", "study": 1, "here": 1, "state": "Number proved and merged"},
@@ -16,7 +17,7 @@
     {"id": "IV(b)", "what": "Light-by-light; an extra photon inside the closed loop", "diagrams": 60, "value": "0.8223", "difficulty": "Hard", "study": 60, "here": 60, "state": "Number proved to 50 decimals and merged"},
     {"id": "IV(c)", "what": "Light-by-light; an extra photon on the electron's own line", "diagrams": 48, "value": "−1.1388", "difficulty": "Hard", "study": 48, "here": 48, "state": "Number proved to 50 decimals and merged"},
     {"id": "IV(d)", "what": "Light-by-light, with the external field on the electron's own line instead of on the closed loop", "diagrams": 18, "value": "−0.9906", "difficulty": "Hard", "study": 18, "here": 18, "state": "Number proved to 50 decimals and merged"},
-    {"id": "V", "what": "No electron loops at all: four photons on one electron line", "diagrams": 518, "value": "−2.1769", "difficulty": "Hardest", "study": 40, "here": 40, "state": "Set 3 (40 diagrams) proved to 50 decimals and merged; the other 478 diagrams are open"}
+    {"id": "V", "what": "No electron loops at all: four photons on one electron line", "diagrams": 518, "value": "−2.1769", "difficulty": "Hardest", "study": 518, "here": 518, "state": "Number proved to 50 decimals and merged; compile from an empty folder still to come"}
   ],
   "evidence": ["QED/FourLoop/Results/GroupCoefficients.lean", "QED/FourLoop/Results/FiftyFiveResidual.lean", "docs/campaign/FOUR55-AUDIT.md",
                "QED/FourLoop/SetTwoB/TwinDecimals.lean", "docs/campaign/FOUR-IIB-AUDIT.md",
@@ -30,5 +31,6 @@
                "QED/FourLoop/LoopB/NumB/Decimals.lean", "docs/campaign/FOUR-IVB-DECIMALS-AUDIT.md",
                "QED/FourLoop/LoopC/NumC/Decimals.lean", "docs/campaign/FOUR-IVC-DECIMALS-AUDIT.md",
                "QED/FourLoop/LoopD/LinkGroup.lean", "QED/FourLoop/LoopD/NumD/Decimals.lean", "docs/campaign/FOUR-IVD-DECIMALS-AUDIT.md",
-               "QED/FourLoop/GroupV/SetThree/Coefficient.lean", "docs/campaign/FOUR-V-SET3-AUDIT.md"]
+               "QED/FourLoop/GroupV/SetThree/Coefficient.lean", "docs/campaign/FOUR-V-SET3-AUDIT.md",
+               "certificates/group-v-478/theorems/FinalGroupV.lean", "docs/campaign/FOUR-V-478.md"]
 }

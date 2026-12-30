@@ -20,3 +20,6 @@ __pycache__/
 
 # Pinned source bytes (decision D-2): hashes in sources/manifest.json.
 sources/cache/
+
+# Archives and state of scripts/fetch_478.py.
+.qed-478/
