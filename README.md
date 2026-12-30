@@ -203,7 +203,7 @@ renormalization constants exist and are unique, and that $Z_1=Z_2$ (Ward's ident
 | 3 | $g$, exact coefficients | electron | [three loops](QED/Frozen/Graded/LandeFactorThroughThreeLoops.lean) |
 | 3 | $g$, with an interval for the three-loop coefficient | electron, muon and tau | [with muon and tau](QED/Frozen/Graded/ExistsLandeFactorMuonTau.lean) |
 | 4 | the magnetic form factor $F_2(0)$, with an interval for the four-loop coefficient | electron | [four loops](certificates/group-v-478/theorems/WholeSumFinal.lean) |
-| 4 | $g$, from the four-loop coefficient of $F_2(0)$ | electron | [from $F_2(0)$ to $g$](QED/Textbook/GFourFinal.lean) |
+| 4 | $g$, from the four-loop coefficient of $F_2(0)$ | electron | [the step to g](QED/Textbook/GFourFinal.lean) |
 
 In the rows for $g$, the electron is placed in an external field and $g$ is read off from its response.
 
