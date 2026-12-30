@@ -266,8 +266,7 @@ uncertainty.
   prediction, and the 2023 measurement about 18 times.
 - **The proved numbers are not what limits this.** The proved interval $1.181233<C<1.181235$ for the
   three-loop coefficient with muon and tau corresponds to an interval of width $2.5\times10^{-14}$ in $a_e$, five
-  times smaller than the 2023 uncertainty. The proved four-loop coefficient would be needed only to about $\pm0.004$;
-  its error is below $10^{-31}$. What is missing are the five-loop and the hadronic terms.
+  times smaller than the 2023 uncertainty. What is missing are the five-loop and the hadronic terms.
 
 Two cautions. The table applies today's knowledge to old experiments. In the 1970s the three-loop coefficient was
 known only approximately, and $\alpha$ was known less well, so the theory of the time was less precise than the table suggests. And

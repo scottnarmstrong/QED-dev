@@ -103,8 +103,7 @@ below 1, the theory is more precise than the measurement.
 | | **Theory through four loops** | **1.00115965217829** | |
 
 Four loops are enough for every measurement up to 1987. Today's measurement is about 18 times more precise than
-four-loop theory. To catch up, one needs the five-loop and hadronic terms, not a better four-loop number: the proved error of
-the four-loop coefficient changes $a_e$ by less than $10^{-41}$.
+four-loop theory. To catch up, one needs the five-loop and hadronic terms.
 
 Many of these papers report $a_e$; the table shows $g/2=1+a_e$. The figures use the CODATA 2022 value of $\alpha$, and this comparison
 is ordinary arithmetic, not yet a Lean theorem. [The computation](docs/THE-COMPUTATION.md#theory-against-75-years-of-experiments)
