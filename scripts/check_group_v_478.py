@@ -12,8 +12,7 @@ This script reads files only. It does not check any proof. It fails unless
   written in `SHA256SUMS` there, the manifest lists the archived files with the same SHA-256, and
   installed copies under `QED/`, if there are any, are equal to them.
 
-As long as the archives are not published, the manifest is not in Git. The script then checks the
-rest, says so and ends with exit code 2.
+Without the manifest the script checks the rest, says so and ends with exit code 2.
 """
 
 from __future__ import annotations
@@ -59,7 +58,7 @@ def tracked() -> set[str]:
 
 
 def archived() -> dict[str, str] | None:
-    """Path and SHA-256 of every archived file, or None as long as the list is not published."""
+    """Path and SHA-256 of every archived file, or None if the list is missing."""
     if not (FOLDER / "manifest.json").exists():
         return None
     manifest = json.loads((FOLDER / "manifest.json").read_text(encoding="utf-8"))
@@ -96,7 +95,7 @@ def main() -> int:
     if data is None:
         print(f"GROUP V CHECK INCOMPLETE: {len(git)} Lean files in Git need no archived module and "
               "the 3 theorem texts have their SHA-256, but certificates/group-v-478/manifest.json "
-              "is not there yet: it comes when the archives are published")
+              "is missing")
         return 2
     print(f"GROUP V CHECK OK: {len(git)} Lean files in Git need no archived module, "
           f"{len(data)} archived files, 3 theorem texts equal")

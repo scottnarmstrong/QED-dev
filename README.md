@@ -48,9 +48,9 @@ $a_e$ is, why each loop order is harder, and how far the verification has come.
   the 60 of group IV(b) $0.8222844858110\ldots$ (50 decimals), the 48 of group IV(c) $-1.1388228764599\ldots$ (50 decimals),
   the 18 of group IV(d) $-0.9906072608645\ldots$ (50 decimals), and the 518 diagrams of group V, without electron loops,
   $-2.1768660277395\ldots$ (50 decimals). All files were compiled once, not yet from an empty folder.
-  The axioms, the statements and the source texts are checked; an independent audit of the whole build is still running.
-  The proof files of 478 diagrams of group V are too large for Git and are published as
-  [archives](docs/campaign/FOUR-V-478.md); their upload is still running
+  The checks on this build passed; the [record](docs/campaign/FOUR-V-478.md#the-build-and-its-checks) says what they cover and what is still to come.
+  The proof files of 478 diagrams of group V are too large for Git. They are being uploaded as
+  [archives](docs/campaign/FOUR-V-478.md) and are not public yet
   ([what was involved](#the-next-phase-four-loops) ·
   [progress by group](#four-loop-progress-the-891-diagrams-by-group) ·
   [checking it yourself](#checking-all-four-loops-yourself)).
@@ -189,7 +189,7 @@ own difficulty and its own meter.
 `█` checked and merged here · `▒` proved in the working study, not yet checked here · `░` open
 <!-- HQ:fourloops:end -->
 
-For the 478 diagrams of group V outside set 3, "checked" means one complete build and the checks described in [their record](docs/campaign/FOUR-V-478.md), some of which are still running.
+For the 478 diagrams of group V outside set 3, "checked" means one complete build and the checks described in [their record](docs/campaign/FOUR-V-478.md).
 
 A diagram counts as done when Lean proves an interval for the number that its group, or in group V its set, contributes, including the
 counterterms and the removal of all regulators. An exact formula without a proved number does not count. The meters count diagrams, not effort: the diagrams of the groups I to IV
@@ -479,7 +479,7 @@ documented with its evidence in
 | [QED/Integration/](QED/Integration) | Proved analysis: the loop-energy integrals by analytic continuation to the slit plane, which replaces Wick rotation (`EnergyIntegral.lean`) |
 | [QED/Algebra/](QED/Algebra) | Proved infrastructure: the mostly-plus Minkowski form (`Minkowski.lean`), the Weyl Dirac matrices (`Dirac.lean`), gamma-matrix products and the Gordon identity (`Gordon.lean`), the contraction identities (`Contraction.lean`), and on-shell spinors (`Spinor.lean`) |
 | [scripts/update_hq.py](scripts/update_hq.py) | Render or check the progress meters |
-| [certificates/group-v-478/](certificates/group-v-478) | The final theorems of group V and of the four-loop sum as text, and, when they are published, the checksums of the archives with the generated proof files |
+| [certificates/group-v-478/](certificates/group-v-478) | The final theorems of group V and of the four-loop sum as text, and the checksums of the archives with the generated proof files |
 | [scripts/fetch_478.py](scripts/fetch_478.py) | Fetch, verify and unpack the proof files of the 478 diagrams of group V (works when the archives are published) |
 | [scripts/check_group_v_478.py](scripts/check_group_v_478.py) | Check that the files in Git need no archived file and that the shown theorems are the archived ones |
 | [scripts/fetch_sources.py](scripts/fetch_sources.py) | Fetch and verify the pinned source bytes |
@@ -534,14 +534,13 @@ decision D-3 in the [decision log](docs/campaign/DECISIONS.md).
 This compiles every file behind the four-loop result, for all 891 diagrams, including the generated files of group V
 that are not in Git. The compile of all files from an empty folder, starting from the published archives, is still to come.
 
-**The archives are being uploaded now.** Until the release `group-v-data-1` is published, `python3 scripts/fetch_478.py` does not work, and nobody can recheck the 478 diagrams. The checksum list comes with a second
-commit at that time.
+**The archives are being uploaded and are not public yet.** Until the release `group-v-data-1` is published, `python3 scripts/fetch_478.py` cannot fetch them, and nobody can recheck the 478 diagrams.
 
 | What you need | About |
 | --- | --- |
 | Processor time | 491 hours for the 478 diagrams of group V outside set 3, 17.6 hours for set 3; the total for all 891 diagrams will be measured in the compile from an empty folder |
-| Memory | The largest file needed 24 GB of its own memory in our build, which switched off parallel work inside the largest files; what a plain `lake build` needs will be measured in the compile from an empty folder |
-| Free disk space | about 55 GB for the download and 238 GB unpacked; the size of the compiled files will be measured in the compile from an empty folder |
+| Memory | 64 GB to compile the largest files one at a time, more when several run together. With `lake build` the largest file needed 44.4 GiB of its own memory (51.6 GiB resident, one run); in our build, which switched off parallel work inside the large files, 22.0 GiB |
+| Free disk space | about 870 GB: 238 GB unpacked and 615 GB compiled (the size in our build), and room for the archives of one part; the download is 56 GB in all |
 | Software | Lean and Mathlib at the pinned versions, Python 3.10 or newer, `zstd` |
 
 ```bash
@@ -558,7 +557,7 @@ written out, prints the theorem for the sum of all groups, and prints the axioms
 `[propext, Classical.choice, Quot.sound]`.
 
 Lake writes a file `*.setup.json` for every module below `.lake/build/ir`; it needs each one only while that module is compiled.
-The downloaded archives in `.qed-478/archives/` can be deleted after they are unpacked.
+`fetch_478.py` works part by part and deletes the archives of a part when its files are installed (`--keep-archives` keeps them).
 
 **How long it took on our machine.** An AMD Ryzen Threadripper 3990X (64 cores, 128 threads) with 256 GB of memory. The build of the 478 diagrams took 15 hours on
 the clock, from 29 December 2026, 12:23, to 30 December, 03:25, while the last files were still being written. Memory was the limit, not the number of cores. We used our own program around

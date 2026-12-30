@@ -1,6 +1,6 @@
 # Four loops, the 478 diagrams of group V outside set 3, and the sum of all groups
 
-Record of 2026-12-30. The compile of all files from an empty folder, starting from the published archives, is still to come. An independent audit of the whole build is still running ([state of the checks](#the-build-and-its-checks)).
+Record of 2026-12-30. The compile of all files from an empty folder, starting from the published archives, is still to come.
 
 ## What is proved
 
@@ -57,23 +57,23 @@ The relations, the approximate solutions and the other stored numbers were compu
 
 Git holds 364 new Lean files: the general theorems that compile without stored data, and the general theorem about the sum of all groups. No Lean file that was in the repository before is changed.
 The other 246,163 files, 238 GB, among them 61,692 Lean files, are generated files with stored numbers, the general theorems that need them, and the three final files. They are too large for Git and will be attached to the release
-`group-v-data-1` as 143 archives, about 55 GB to download.
+`group-v-data-1` as 143 archives, about 56 GB to download.
 
-**The archives are being uploaded now.** Until the release `group-v-data-1` is published, `fetch_478.py` does not work, and nobody can recheck the 478 diagrams. The checksum list, `certificates/group-v-478/manifest.json`, comes with a second commit at that time.
+**The archives are being uploaded and are not public yet.** Until the release `group-v-data-1` is published, `fetch_478.py` cannot fetch them, and nobody can recheck the 478 diagrams.
 
 ```bash
 python3 scripts/fetch_478.py
 ```
 
-The script needs Python 3.10 or newer and the `zstd` command. It verifies each archive before it is unpacked and each installed file against the checksum list.
-The same command continues an interrupted download. `--part NAME` selects one part; `--check` verifies installed files without the network. The archives are kept in `.qed-478/archives/` and can be deleted after they are unpacked.
-`python3 scripts/check_group_v_478.py` checks that no Lean file in Git needs an archived one and that the three texts above are the archived files (the second part when the checksum list is there).
+The script needs Python 3.10 or newer and the `zstd` command. It verifies each archive before it is unpacked and each installed file against the [checksum list](../../certificates/group-v-478/manifest.json).
+The same command continues an interrupted download. `--part NAME` selects one part; `--check` verifies installed files without the network. The archives of a part are deleted when its files are installed; `--keep-archives` keeps them.
+`python3 scripts/check_group_v_478.py` checks that no Lean file in Git needs an archived one and that the three texts above are the archived files.
 
 [How to compile everything](../../README.md#checking-all-four-loops-yourself), with the disk space, memory and time needed.
 
 ## The build and its checks
 
-- **Build.** The theorems need 62,056 new Lean files. 59,642 of them were compiled and measured in this build on one shared machine, from 29 December 2026, 12:23, to 30 December, 03:25, 15 hours on the clock: 491 hours of processor time. The other 2,414 were compiled before, and their time is not in this record. The largest file needed 24 GB of its own memory. A program of our own around Lake chose the order.
+- **Build.** The theorems need 62,056 new Lean files. 59,642 of them were compiled and measured in this build on one shared machine, from 29 December 2026, 12:23, to 30 December, 03:25, 15 hours on the clock: 491 hours of processor time. The other 2,414 were compiled before, and their time is not in this record. The largest file needed 22.0 GiB of its own memory. A program of our own around Lake chose the order.
 
 Passed:
 
@@ -81,20 +81,17 @@ Passed:
 - **Statements.** The statements of all three theorems are, as expressions, the approved ones.
 - **Sources.** All 103,593 source files of the build tree, which include every file below the two theorems about group V, are equal to a list of approved SHA-256 values. The approval of a text included a search for `sorry`, new axioms, compiled evaluation and changed limits.
 - **Sum of all groups.** The file with the third theorem was compiled against the compiled files of this build and of earlier builds, not from an empty folder.
-
-Still running; the results follow in a later commit:
-
-- **Compiled files.** The comparison of every compiled file with the source it was compiled from.
-- **Inputs.** The comparison of the tables of the build with the raw data they were written from.
-- **Independent audit.** An AI agent who wrote none of the files repeats the checks of the whole build with programs of its own. The readers of this project are AI agents; this is not a refereed review by people.
+- **Compiled files.** 72,504 files of this project stand below the two theorems about group V. For 63,694 of them the records of the build name the source text that was compiled, and it is the approved one. For the other 8,810 see below. 2,939 compiled files had already been packed or removed to save space; for these only the records were checked.
+- **Inputs.** The tables of the build were compared again with the raw data they were written from.
+- **Independent audit.** An AI agent who wrote none of the files checked the source texts, the records of the compiled files, the inputs, the statements and the axioms with programs of its own. The readers of this project are AI agents; this is not a refereed review by people.
 
 **What is still to come, and what is different.**
 
 - The compile of all files from an empty folder, starting from the published archives, is still to come.
-- **8,810 files taken over from earlier builds.** These are files below the theorems about group V that were on `main` before and were not compiled again in this build. Their source texts are the approved ones, but no record of their own ties each compiled file to its text. The theorem about the sum of all groups needs 4,909 further files of `main`, also taken from earlier builds; for 2,579 of them the same holds. The compile from an empty folder settles this.
+- **8,810 files taken over from earlier builds.** These are files below the theorems about group V that were not compiled again in this build. 8,803 of them were on `main` before; 7 are new, and one of these, `PortFrame`, has been compiled again since then with equal result. Their source texts are the approved ones, but no record of their own ties each compiled file to its text. The theorem about the sum of all groups needs 4,909 further files of `main`, also taken from earlier builds; for 2,579 of them the same holds. The compile from an empty folder settles this.
 - **Eight files of `main`** below the new theorems differ from the texts of this build in comments only.
 - **One archived file, `QED/Build478/PortResidue.lean`,** differs from the text that was compiled: a variable is now declared, so that the file also compiles with the options of the [lakefile](../../lakefile.lean). The compiled files from both texts are equal byte for byte.
-- **Plain Lake.** The build passed some options to Lean itself. Whether every file compiles with plain Lake and the options of the lakefile will be tested in the compile from an empty folder.
+- **Plain Lake.** The build passed some options to Lean itself. 85 files under `QED/Build478`, from 82 of the 826 kinds of files there, and one other file were compiled again with plain Lake and the options of the lakefile. (Files whose names differ only in numbers count as one kind; these 82 kinds contain 37,496 of the 60,635 files there.) All compiled, and every part is equal byte for byte to our build, except the private part (`.olean.private`) of 18 files that our build had compiled with `Elab.async=false`. Whether every file compiles with plain Lake is not tested.
 
 ## Reading the theorems without the archives
 
