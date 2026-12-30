@@ -6,8 +6,8 @@ be compared with experiment.** This is a development in the proof assistant
 magnetic moment, $a_e=(g_e-2)/2$. It starts from the rules of QED and ends with proved numbers.
 
 **One, two, three and four loops are finished.** Lean proves the coefficients of
-$\alpha/\pi$, $(\alpha/\pi)^2$, $(\alpha/\pi)^3$ and $(\alpha/\pi)^4$ from the rules of QED, at [four loops](#four-loops)
-for the electron alone, without the tiny muon and tau terms. Four loops fix the
+$\alpha/\pi$, $(\alpha/\pi)^2$, $(\alpha/\pi)^3$ and $(\alpha/\pi)^4$ from the rules of QED. Through three loops this includes the
+muon and tau terms. At [four loops](#four-loops) they are still missing, but they are tiny. Four loops fix the
 first 8 digits of $a_e$, or 11 digits of $g/2$ ([what each loop adds](#how-much-precision-does-each-loop-add)).
 The long-range goal is a verified five-loop prediction.
 
