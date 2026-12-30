@@ -181,6 +181,8 @@ $$
 
 The two constants are D77 and D78. The factors agree with LL (118.1–3), pp. 521–522 and PS (6.59), p. 196 since $e^{2j}/(4^j\pi^{2j})=x^j$. The connected order-seven amplitude can contain an $e^6$ exterior self-energy insertion multiplying the order-one tree, explaining the need for counterterms through $e^6$.
 
+The same statement with $L=4$ and the further term $x^4A$, for the four-loop coefficient $A$ of the vertex, is [`landeFactor_through_four_loops_of_coefficient`](../../QED/Textbook/GFourFinal.lean#L25).
+
 **Check.** In LL (118.1), substitute $t=\sqrt{1-1/z}$ in $\alpha/(4\pi)\int_1^\infty dz/(z^{3/2}\sqrt{z-1})$. The differential is $2dt$ over $(0,1)$, giving $\alpha/(2\pi)=x/2$.
 
 **Result.** Our choice of three-loop regulator limit

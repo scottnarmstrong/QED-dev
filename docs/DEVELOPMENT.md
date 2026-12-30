@@ -112,7 +112,7 @@ observable, input dataset, and uncertainty budget.
 | [sources/manifest.json](../sources/manifest.json) | URLs, sizes, SHA-256 hashes, and licenses of pinned sources (bytes not committed) |
 | [lakefile.lean](../lakefile.lean), [lean-toolchain](../lean-toolchain), [QED.lean](../QED.lean) | Lean package `qed`, pinned to Lean and Mathlib `v4.35.0` |
 | [QED/Frozen/](../QED/Frozen) | Author-approved frozen declarations and their [manifest](../QED/Frozen/manifest.json); immutable, checked by the frozen-anchor guard |
-| [QED/Textbook/](../QED/Textbook) | Theorems beside the four-loop theorem: loop integrals over imaginary energies, residue one of the electron, transverse vacuum polarization (decision D-102). The [guide to the definitions](definitions/README.md) uses them |
+| [QED/Textbook/](../QED/Textbook) | Theorems beside the four-loop theorem: loop integrals over imaginary energies, residue one of the electron, transverse vacuum polarization (decision D-102); counterterms and $Z_1=Z_2$ at every order, and $g$ through four loops (decision D-104). The [guide to the definitions](definitions/README.md) uses them |
 | [QED/Provider/](../QED/Provider) | Proof providers for frozen theorem goals; quarantined until the goal is sealed |
 | [QED/OneLoop/](../QED/OneLoop), [QED/Wick/](../QED/Wick), [QED/WickModel/](../QED/WickModel) | Proved helper modules: the one-loop vertex, form factors and magnetic moments; the order-e³ Wick expansion; the general model with regulator fermions, the self-energy and vacuum polarization, the LSZ amplitude, and the headline assembly |
 | [QED/TwoLoop/](../QED/TwoLoop), [QED/LeptonProof/](../QED/LeptonProof) | Two loops: the vertex of order $e^5$, its units and their exact values; the muon and tau terms |

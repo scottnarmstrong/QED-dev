@@ -146,8 +146,8 @@ The proof follows the same steps in its own way:
 - **Everything is connected to our model.** Calculations of this kind use dimensional regularization. Our Lean model uses
   heavy regulator particles instead. Where the proof uses dimensional regularization, Lean proves that it gives the number of our model.
 
-The theorem is about the magnetic form factor $F_2(0)$, for the electron alone. Two things are not proved at four loops: the terms with muon and tau
-loops, and the last step from $F_2(0)$ to $g$ for an electron in an external field, which is proved through three loops.
+The theorem is about the magnetic form factor $F_2(0)$, for the electron alone. The last step, from $F_2(0)$ to $g$ for an electron in an
+external field, is [proved through four loops](QED/Textbook/GFourFinal.lean) as well. The terms with muon and tau loops are not proved at four loops.
 
 All files have been compiled once and [checked](docs/campaign/FOUR-V-478.md#the-build-and-its-checks). A second compile of all files, from an empty folder, is running.
 
@@ -193,6 +193,9 @@ the electron theory at all orders that the four-loop theorem uses:
 - our conditions on the electron mean a pole at the physical mass with [residue one](QED/Textbook/ElectronBridge.lean);
 - the vacuum polarization is [transverse](QED/Textbook/PhotonBridge.lean), and our condition on the photon is the usual $\Pi(0)=0$.
 
+**Renormalization at every order.** For the electron theory Lean also proves, at [every finite order](QED/Textbook/AllOrders.lean) of perturbation theory, that the
+renormalization constants exist and are unique, and that $Z_1=Z_2$ (Ward's identity).
+
 | Loops | What Lean proves | Covers | Theorem |
 | ---: | --- | --- | --- |
 | 1 | $g$, exact coefficient | electron | [one loop](QED/Frozen/WickModel/LszAmplitudePauliLandeFactorLimit.lean) |
@@ -200,12 +203,13 @@ the electron theory at all orders that the four-loop theorem uses:
 | 3 | $g$, exact coefficients | electron | [three loops](QED/Frozen/Graded/LandeFactorThroughThreeLoops.lean) |
 | 3 | $g$, with an interval for the three-loop coefficient | electron, muon and tau | [with muon and tau](QED/Frozen/Graded/ExistsLandeFactorMuonTau.lean) |
 | 4 | the magnetic form factor $F_2(0)$, with an interval for the four-loop coefficient | electron | [four loops](certificates/group-v-478/theorems/WholeSumFinal.lean) |
+| 4 | $g$, from the four-loop coefficient of $F_2(0)$ | electron | [from $F_2(0)$ to $g$](QED/Textbook/GFourFinal.lean) |
 
 In the rows for $g$, the electron is placed in an external field and $g$ is read off from its response.
 
 **Not proved:**
 
-- at four loops, the muon and tau terms, and the step from $F_2(0)$ to $g$;
+- at four loops, the muon and tau terms;
 - the electric form factor $F_1$ beyond one loop;
 - anything about the sum of the whole series in $\alpha$: each theorem is about the terms up to a fixed number of loops;
 - the comparison with experiment, which on this page is ordinary arithmetic with the proved coefficients. The hadronic and weak
@@ -224,14 +228,14 @@ lists them with the evidence, and says where our proof takes a different route f
 ## What comes next
 
 - **Now:** a second compile of all four-loop files, from an empty folder, is running as a check.
-- **Four loops:** the muon and tau terms (about $2.7\times10^{-14}$ in $a_e$), and the step from $F_2(0)$ to $g$.
+- **Four loops:** the muon and tau terms (about $2.7\times10^{-14}$ in $a_e$).
 - **Later:** an interval for the five-loop coefficient, and a verified comparison with the measured $a_e$. The
   [project outline](docs/PROJECT-OUTLINE.md) describes the plan.
 
 ## Finding your way in the repository
 
 <!-- HQ:size:start -->
-The repository has 16,340 Lean files with 5,200,019 lines, without the files that are too large for Git.
+The repository has 16,409 Lean files with 5,213,354 lines, without the files that are too large for Git.
 <!-- HQ:size:end -->
 
 | Where | What is there |

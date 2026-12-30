@@ -374,7 +374,7 @@ prediction of $a_e$ with an explicit uncertainty budget to compare with experime
 general formal treatment of nested and overlapping divergences and certified numerical integration in
 many dimensions, both substantial research problems for formal mathematics.
 
-**Four loops.** Lean proves the coefficient from all 891 diagrams, for the electron alone, with an error below $10^{-31}$. A second compile of all files, from an empty folder, is running.
+**Four loops.** Lean proves the coefficient from all 891 diagrams, for the electron alone, with an error below $10^{-31}$. The step from this coefficient to $g$ is [proved](../QED/Textbook/GFourFinal.lean) as well. A second compile of all files, from an empty folder, is running.
 [HQ](../README.md#four-loops) explains what was involved, and the [record of the groups](campaign/FOUR-LOOP-GROUPS.md) has all numbers.
 
 **Not done.** The five-loop coefficient has not been formally verified.

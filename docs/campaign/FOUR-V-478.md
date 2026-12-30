@@ -39,7 +39,7 @@ four-loop coefficient and of the renormalized vertex ([folder](../../QED/Frozen)
 - There is no separate number for any of the sets 1, 2, 4, 5 and 6.
 - The numbers 478 and 518 of diagrams were counted by programs. The labelled words with a marked vertex are counted in Lean ([word count](../../QED/FourLoop/GroupV/WordCount.lean)).
 - Nothing about other gauges than Feynman gauge, and nothing about muon or tau loops at four loops.
-- The theorem about the sum of all groups needs the counterterms through $e^6$. It does not state the relation to the Landé factor of a scattering amplitude, which needs those through $e^8$.
+- The theorem about the sum of all groups needs the counterterms through $e^6$. It does not state the relation to the Landé factor of a scattering amplitude, which needs those through $e^8$. A [separate theorem](../../QED/Textbook/GFourSum.lean) does (decision D-104); it is not yet compiled together with `groupV_coefficient_near_518`.
 - Nothing about the convergence of the series in $\alpha$.
 - No statement of this record is frozen. That needs the compile from an empty folder first.
 

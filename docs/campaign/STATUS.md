@@ -261,8 +261,8 @@ No obligation of the one-, two- and three-loop results is open in their stated s
 two-loop obligations is in the history of this file.
 
 1. **Four loops.** The coefficient from all 891 diagrams is proved for the electron alone ([record of the groups](FOUR-LOOP-GROUPS.md)). A second compile of all
-   files, from an empty folder, is running; after it the three final theorems (the 478 diagrams, group V, the sum of all 891 diagrams) are frozen. Open: the muon and tau terms, and the step from
-   $F_2(0)$ to $g$. See [HQ](../../README.md#the-891-diagrams-by-group).
+   files, from an empty folder, is running; after it the three final theorems (the 478 diagrams, group V, the sum of all 891 diagrams) are frozen. The step from $F_2(0)$ to $g$
+   is proved (decision D-104). Open: the muon and tau terms. See [HQ](../../README.md#the-891-diagrams-by-group).
 2. **Optional extensions of finished results.**
    - Muon and tau: a sharper interval that also sees the tau.
 3. **Experimental comparison.** Planned. The published
