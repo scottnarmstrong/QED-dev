@@ -18,7 +18,7 @@ Labels such as D-10 are entries of the [decision log](campaign/DECISIONS.md).
 | Complete two-loop calculation | Complete |
 | Complete three-loop calculation | Complete |
 | Muon and tau terms at three loops | Complete |
-| [Four loops](../README.md#the-891-diagrams-by-group), electron alone | Complete: 891 of 891 diagrams (second compile from an empty folder running) |
+| [Four loops](../README.md#the-891-diagrams-by-group), electron alone | Complete: 891 of 891 diagrams |
 | Experimental comparison | Planned |
 <!-- HQ:progress:end -->
 

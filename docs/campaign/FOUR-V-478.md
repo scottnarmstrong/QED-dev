@@ -1,6 +1,6 @@
 # Four loops, the 478 diagrams of group V outside set 3, and the sum of all groups
 
-Record of 2026-12-30. The compile of all files from an empty folder, starting from the published archives, is still to come.
+Record of 2026-12-30. All files were compiled again from an empty folder on 2026-12-30, starting from the archives.
 
 ## What is proved
 
@@ -39,9 +39,9 @@ four-loop coefficient and of the renormalized vertex ([folder](../../QED/Frozen)
 - There is no separate number for any of the sets 1, 2, 4, 5 and 6.
 - The numbers 478 and 518 of diagrams were counted by programs. The labelled words with a marked vertex are counted in Lean ([word count](../../QED/FourLoop/GroupV/WordCount.lean)).
 - Nothing about other gauges than Feynman gauge, and nothing about muon or tau loops at four loops.
-- The theorem about the sum of all groups needs the counterterms through $e^6$. It does not state the relation to the Landé factor of a scattering amplitude, which needs those through $e^8$. A [separate theorem](../../QED/Textbook/GFourSum.lean) does (decision D-104); it is not yet compiled together with `groupV_coefficient_near_518`.
+- The theorem about the sum of all groups needs the counterterms through $e^6$. It does not state the relation to the Landé factor of a scattering amplitude, which needs those through $e^8$. A [separate theorem](../../QED/Textbook/GFourSum.lean) does (decision D-104). Applied to `groupV_coefficient_near_518` it is compiled as [`GFactor.lean`](../../certificates/group-v-478/GFactor.lean) (decision D-105).
 - Nothing about the convergence of the series in $\alpha$.
-- No statement of this record is frozen. That needs the compile from an empty folder first.
+- No statement of this record is frozen.
 
 ## How the number is proved
 
@@ -78,17 +78,17 @@ Passed:
 - **Axioms.** The two theorems about group V and the one about the sum depend only on `propext`, `Classical.choice` and `Quot.sound`.
 - **Statements.** The statements of all three theorems are, as expressions, the approved ones.
 - **Sources.** All 103,593 source files of the build tree, which include every file below the two theorems about group V, are equal to a list of approved SHA-256 values. The approval of a text included a search for `sorry`, new axioms, compiled evaluation and changed limits.
-- **Sum of all groups.** The file with the third theorem was compiled against the compiled files of this build and of earlier builds, not from an empty folder.
+- **Sum of all groups.** The file with the third theorem was compiled against the compiled files of this build and of earlier builds. The compile from an empty folder (below) includes it.
 - **Compiled files.** 72,504 files of this project stand below the two theorems about group V. For 63,694 of them the records of the build name the source text that was compiled, and it is the approved one. For the other 8,810 see below. 2,939 compiled files had already been packed or removed to save space; for these only the records were checked.
 - **Inputs.** The tables of the build were compared again with the raw data they were written from.
 - **Independent audit.** An AI agent who wrote none of the files checked the source texts, the records of the compiled files, the inputs, the statements and the axioms with programs of its own. The readers of this project are AI agents; this is not a refereed review by people.
 
-**What is still to come, and what is different.**
+**The second compile, and what is different.**
 
-- The compile of all files from an empty folder, starting from the published archives, is still to come.
-- **8,810 files taken over from earlier builds.** These are files below the theorems about group V that were not compiled again in this build. 8,803 of them were on `main` before; 7 are new, and one of these, `PortFrame`, has been compiled again since then with equal result. Their source texts are the approved ones, but no record of their own ties each compiled file to its text. The theorem about the sum of all groups needs 4,909 further files of `main`, also taken from earlier builds; for 2,579 of them the same holds. The compile from an empty folder settles this.
+- **Compile from an empty folder.** All 77,464 files that the theorem about the sum of all groups needs were compiled again on 30 December 2026, from 04:53 to 16:06, 11.2 hours on the clock, without an error in a proof. They took 595.3 hours of processor time: 503.7 for the 61,692 archived files, the rest for the 15,772 files in Git. The largest file needed 22.0 GiB of its own memory. The order came from the same program of our own, and 19,526 files were compiled with `Elab.async=false` (decision D-103). A separate program then read everything again from the disk. All 261,938 source and data files have the SHA-256 values of the published commit and archives; each of the 77,464 files was compiled by a `lean` process of this run that ended without an error, and none was taken from a cache; every compiled file (601 GB in all) still has the content hash that was recorded when it was compiled. Mathlib and the other packages stand at the commits of `lake-manifest.json`. 72,202 of the files could be compared with the first build: the main compiled files (`.olean`), which hold the statements, are all equal byte for byte. In 1,663 of these files another part differs, for reasons that we expected and that the decision lists. For the other 5,262 files the first build left no record to compare with. (Decision D-105.)
+- **8,810 files taken over from earlier builds.** These are files below the theorems about group V that were not compiled again in this build. 8,803 of them were on `main` before; 7 are new, and one of these, `PortFrame`, has been compiled again since then with equal result. Their source texts are the approved ones, but no record of their own ties each compiled file to its text. The theorem about the sum of all groups needs 4,909 further files of `main`, also taken from earlier builds; for 2,579 of them the same holds. The compile from an empty folder has compiled all these files from their approved texts.
 - **Eight files of `main`** below the new theorems differ from the texts of this build in comments only.
-- **One archived file, `QED/Build478/PortResidue.lean`,** differs from the text that was compiled: a variable is now declared, so that the file also compiles with the options of the [lakefile](../../lakefile.lean). The compiled files from both texts are equal byte for byte.
+- **One archived file, `QED/Build478/PortResidue.lean`,** is not literally the text that we compiled first. Two lemmas in it (`encode_mul`, `encode_add`) use a variable `P` that was not declared; Lean had added it by itself. The options of the [lakefile](../../lakefile.lean) forbid that, so `{P : PackParams}` is now written out. Statements and proofs are the same: the compiled files (`.olean`) from both texts are equal byte for byte. Only the index for editors (`.ilean`) differs, because it stores positions in the text.
 - **Plain Lake.** The build passed some options to Lean itself. 85 files under `QED/Build478`, from 82 of the 826 kinds of files there, and one other file were compiled again with plain Lake and the options of the lakefile. (Files whose names differ only in numbers count as one kind; these 82 kinds contain 37,496 of the 60,635 files there.) All compiled, and every part is equal byte for byte to our build, except the private part (`.olean.private`) of 18 files that our build had compiled with `Elab.async=false`. A second sample of 29 files, each of another kind, also compiled; in one of them, `RowBindingChangedZero`, the public parts of the compiled file differ from our build as well: the names and statements are the same, but plain Lake also stores the proofs of two equation lemmas that Lean makes by itself. The compile from an empty folder gives `Elab.async=false` to 19,526 of the 77,464 files, and for these it does not test a plain `lake build` (D-103).
 
 ## Reading the theorems without the archives

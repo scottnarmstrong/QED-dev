@@ -2,7 +2,6 @@
   "schema_version": 1,
   "updated": "2026-12-30",
   "total": 891,
-  "still_to_come": "second compile from an empty folder running",
   "note": "here = diagrams whose proved number is merged into this repository. value = proved contribution of the group, rounded to 10 decimals; theorem = the file with all proved digits.",
   "evidence": [
     "QED/FourLoop/Results/GroupCoefficients.lean",

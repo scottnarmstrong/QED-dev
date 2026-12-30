@@ -149,7 +149,7 @@ The proof follows the same steps in its own way:
 The theorem is about the magnetic form factor $F_2(0)$, for the electron alone. The last step, from $F_2(0)$ to $g$ for an electron in an
 external field, is [proved through four loops](QED/Textbook/GFourFinal.lean) as well. The terms with muon and tau loops are not proved at four loops.
 
-All files have been compiled once and [checked](docs/campaign/FOUR-V-478.md#the-build-and-its-checks). A second compile of all files, from an empty folder, is running.
+All files behind the four-loop coefficient have been compiled and [checked](docs/campaign/FOUR-V-478.md#the-build-and-its-checks), and then compiled a second time from an empty folder.
 
 ### The 891 diagrams by group
 
@@ -203,7 +203,7 @@ renormalization constants exist and are unique, and that $Z_1=Z_2$ (Ward's ident
 | 3 | $g$, exact coefficients | electron | [three loops](QED/Frozen/Graded/LandeFactorThroughThreeLoops.lean) |
 | 3 | $g$, with an interval for the three-loop coefficient | electron, muon and tau | [with muon and tau](QED/Frozen/Graded/ExistsLandeFactorMuonTau.lean) |
 | 4 | the magnetic form factor $F_2(0)$, with an interval for the four-loop coefficient | electron | [four loops](certificates/group-v-478/theorems/WholeSumFinal.lean) |
-| 4 | $g$, from the four-loop coefficient of $F_2(0)$ | electron | [the step to g](QED/Textbook/GFourFinal.lean) |
+| 4 | $g$, with an interval for the four-loop coefficient | electron | [g through four loops](certificates/group-v-478/GFactor.lean) |
 
 In the rows for $g$, the electron is placed in an external field and $g$ is read off from its response.
 
@@ -227,7 +227,6 @@ lists them with the evidence, and says where our proof takes a different route f
 
 ## What comes next
 
-- **Now:** a second compile of all four-loop files, from an empty folder, is running as a check.
 - **Four loops:** the muon and tau terms (about $2.7\times10^{-14}$ in $a_e$).
 - **Later:** an interval for the five-loop coefficient, and a verified comparison with the measured $a_e$. The
   [project outline](docs/PROJECT-OUTLINE.md) describes the plan.
@@ -235,7 +234,7 @@ lists them with the evidence, and says where our proof takes a different route f
 ## Finding your way in the repository
 
 <!-- HQ:size:start -->
-The repository has 16,409 Lean files with 5,213,354 lines, without the files that are too large for Git.
+The repository has 16,410 Lean files with 5,213,401 lines, without the files that are too large for Git.
 <!-- HQ:size:end -->
 
 | Where | What is there |
@@ -274,11 +273,11 @@ the [development guide](docs/DEVELOPMENT.md#build-and-validation) says how to le
 ### Checking all four loops yourself
 
 This compiles every file behind the four-loop result, for all 891 diagrams. It includes the 478 diagrams of group V whose files
-are not in Git. We are doing exactly this now, from an empty folder and the same archives.
+are not in Git. We have done this from an empty folder and the same archives.
 
 | What you need | About |
 | --- | --- |
-| Processor time | 491 hours for the 478 diagrams; the total for all 891 is being measured in the compile that is running |
+| Processor time | 595 hours for all 891 diagrams, 504 of them for the files that are not in Git |
 | Memory | 64 GB to compile the largest files one at a time, more when several run together |
 | Disk space | 870 GB: 238 GB of source files, 615 GB compiled, and room for the archives; the download is 56 GB |
 | Software | Lean and Mathlib at the pinned versions, Python 3.10 or newer, `zstd` |
@@ -296,8 +295,15 @@ lake env lean certificates/group-v-478/CheckTheorems.lean
 478 diagrams and for group V with their statements written out, prints the theorem for the sum of all 891 diagrams, and prints the axioms of all three. The answer is
 right when it shows no error and each list of axioms is `[propext, Classical.choice, Quot.sound]`, Lean's standard axioms.
 
-**How long it took on our machine.** An AMD Ryzen Threadripper 3990X (64 cores, 128 threads) with 256 GB of memory. The build of the 478 diagrams took 15 hours on
-the clock, from 29 December 2026, 12:23, to 30 December, 03:25, while the last files were still being written. Memory was the limit, not the number of cores.
+**Optional: $g$ itself.** Two more commands check the theorem about $g$ through four loops. The answer is right under the same conditions:
+
+```bash
+lake build QED.Textbook.GFourSum
+lake env lean certificates/group-v-478/GFactor.lean
+```
+
+**How long it took on our machine.** An AMD Ryzen Threadripper 3990X (64 cores, 128 threads) with 256 GB of memory. The compile of all 77,464 files from
+an empty folder took 11.2 hours on the clock on 30 December 2026, beside other work on the same machine. Memory was the limit, not the number of cores.
 We used our own program around Lake to choose the order of the files and how many ran at once, so a plain `lake build` will take a different time.
 
 If you do not want to compile the 478 diagrams, the [record](docs/campaign/FOUR-V-478.md#reading-the-theorems-without-the-archives) says how to read the statements and
