@@ -21,16 +21,22 @@ The long-range goal is a verified five-loop prediction.
 - **One loop: done.** Starting from the rules of QED with the standard (on-shell)
   mass and charge conditions, Lean proves Schwinger's result: the electron's
   $g$-factor is $2(1+\alpha/2\pi)$ at this order.
-- **Two loops: done.** Lean proves the exact two-loop coefficient,
-  $\frac{197}{144}+\frac{\pi^2}{12}-\frac{\pi^2}{2}\ln2+\frac34\zeta(3)=-0.328478965\ldots$
-  (Petermann and Sommerfield, 1957), and the
-  smaller contributions from muon and tau loops.
+- **Two loops: done.** Lean proves the exact two-loop coefficient of Petermann and Sommerfield (1957),
+  $\frac{197}{144}+\frac{\pi^2}{12}-\frac{\pi^2}{2}\ln2+\frac34\zeta(3)$, which is
+
+  <p align="center">$-0.32847896557919378458217281696489239241111929867962\ldots$</p>
+
+  ([100 decimals are proved](QED/Polylog/A1BoundsDecimal.lean)), and the smaller contributions from muon and tau loops.
 - **Three loops: done.** [Levine and Wright (1971)](https://doi.org/10.1103/PhysRevLett.26.1351)
   gave the first numerical estimate of the mass-independent coefficient, $1.49(20)$, by combining
   their calculation of the 50 diagrams without electron loops with earlier results for the other 22.
   [Cvitanović and Kinoshita (1974)](https://doi.org/10.1103/PhysRevD.10.4007) obtained $1.195(26)$.
-  Lean proves the exact coefficient $A_1^{(6)}=1.181241456\ldots$ in the closed form of
-  [Laporta and Remiddi (1996)](https://arxiv.org/abs/hep-ph/9602417).
+  Lean proves the exact coefficient $A_1^{(6)}$ in the closed form of
+  [Laporta and Remiddi (1996)](https://arxiv.org/abs/hep-ph/9602417),
+
+  <p align="center">$1.18124145658720000627475398221287785336878939093213\ldots$</p>
+
+  again with [100 decimals](QED/Polylog/A1BoundsDecimal.lean).
   With the smaller muon and tau contributions, Lean proves that the
   three-loop coefficient lies between $1.181233$ and $1.181235$ at the measured mass ratios. This is
   narrow enough to see the effect of the muon, but not that of the tau.
@@ -234,7 +240,7 @@ lists them with the evidence, and says where our proof takes a different route f
 ## Finding your way in the repository
 
 <!-- HQ:size:start -->
-The repository has 16,410 Lean files with 5,213,401 lines, without the files that are too large for Git.
+The repository has 16,417 Lean files with 5,214,304 lines, without the files that are too large for Git.
 <!-- HQ:size:end -->
 
 | Where | What is there |

@@ -323,8 +323,8 @@ explains this in more detail.
 
   $$-0.32847896557919380 < A_1^{(4)} < -0.32847896557919376 .$$
 
-  These bounds come from kernel-checked interval arithmetic on $\pi$, $\ln2$ and $\zeta(3)$, and
-  can be tightened further. The mass-dependent two-loop terms from a muon or tau loop are also
+  These bounds come from kernel-checked interval arithmetic on $\pi$, $\ln2$ and $\zeta(3)$.
+  [A sharper theorem](../QED/Polylog/A1BoundsDecimal.lean) gives 100 decimals. The mass-dependent two-loop terms from a muon or tau loop are also
   proved, as exact functions of the mass ratio, with certified enclosures at the measured ratios.
   The main two-loop theorem concerns the one-particle-irreducible vertex, which is all the coefficient
   needs. The same limit, with the muon and tau terms, is also proved for the model's full amplitude of an
@@ -358,7 +358,9 @@ $\mathrm{Li}_4(\frac12)$, and Lean derives that closed form from the model, set 
 two loops. Laporta and Remiddi's closed form is a definition in Lean,
 with a kernel-checked evaluation to sixteen significant digits,
 
-$$1.1812414565871995 < A_1^{(6)}\big|_{\text{Laporta–Remiddi}} < 1.1812414565872003 .$$
+$$1.1812414565871995 < A_1^{(6)}\big|_{\text{Laporta–Remiddi}} < 1.1812414565872003 ,$$
+
+and [one to 100 decimals](../QED/Polylog/A1BoundsDecimal.lean).
 
 The theorem has the scope of the main two-loop theorem: it concerns the one-particle-irreducible vertex, with
 the photon mass, the cutoff and the regulator masses taken to their limits. The value of $g$ through three loops,
