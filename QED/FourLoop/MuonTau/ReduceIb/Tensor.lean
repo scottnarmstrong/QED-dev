@@ -167,6 +167,33 @@ theorem Physical.mixed_line_regular (h : Physical P H) (hd : Lower P H D) :
         _ = _ := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) (ht s hs₀.le) 3) hC
 
+
+/-- At zero transfer the normalized mixed photon kernel is the stated interval integral. -/
+theorem Physical.mixed_scalar_zero (h : Physical P H) :
+    256 * Real.pi ^ 8 / P.e ^ 8 * (P.e ^ 2 * outerAt P.m 0 (mixedLine P H)) =
+      Family.Ib.fixed P H := by
+  rw [outerAt_zero, Family.fixed]
+  let c := 256 * Real.pi ^ 8 / P.e ^ 8 * (P.e ^ 2 * (P.m ^ 2 * (1 / (4 * Real.pi ^ 2))))
+  rw [show 256 * Real.pi ^ 8 / P.e ^ 8 *
+    (P.e ^ 2 * (P.m ^ 2 * (1 / (4 * Real.pi ^ 2) *
+      ∫ y in (0:ℝ)..1, y^2 * mixedLine P H (P.m^2 * photonVar y)))) =
+      c * (∫ y in (0:ℝ)..1, y^2 * mixedLine P H (P.m^2 * photonVar y)) by
+        dsimp only [c]; ring]
+  rw [← intervalIntegral.integral_const_mul]
+  simp only [intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo]
+  apply setIntegral_congr_fun measurableSet_Ioo
+  intro y hy
+  let K := P.m ^ 2 * (y ^ 2 / (1-y))
+  have hy₀ : 0 < y := hy.1
+  have hy₁ : 0 < 1-y := sub_pos.mpr hy.2
+  have hK : 0 < K := mul_pos (sq_pos_of_pos h.hm) (div_pos (sq_pos_of_pos hy₀) hy₁)
+  change c * (y^2 * mixedLine P H K) = 2 * (1-y) *
+    (K * photonD P.mγ P.Λ K)^3 * regulatedP P H K * regulatedQ P H K
+  rw [mixedLine, ite_eq_left hK]
+  dsimp only [c, K]
+  field_simp [h.he, Real.pi_ne_zero, hy₁.ne']
+  ring
+
 end
 
 end QED.FourLoop.MuonTau
