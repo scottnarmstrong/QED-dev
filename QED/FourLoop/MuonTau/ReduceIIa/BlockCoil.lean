@@ -62,7 +62,7 @@ theorem block_full_test (hp : Physical P H) {b : Times B.l} (h : Fits P B p' p b
   refine Continues.prod _ fun i _ => Continues.sum _ fun j _ => (Continues.const I).mul ?_
   simp only [feed_real]
   have h' := lift_inner ((fits_block hp h j).inner (block_physical hp j).toRegulated x i) (E j) (d.2 i)
-  cases j <;> exact h' 
+  cases j <;> exact h'
 
 /-- The signed representative is an absolutely integrable contour integral
 with the block-summed marked photon. -/
