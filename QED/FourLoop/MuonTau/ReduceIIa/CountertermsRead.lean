@@ -91,6 +91,32 @@ theorem photon_ct_pair {F : Type} [Fintype F] [DecidableEq F]
     (neg_lt_zero.mpr (by positivity) : -(4 * m ^ 2) < 0)] at h
   exact h
 
+/-- The order-four photon subtraction distributes over the complete physical blocks. -/
+theorem photon_ct_blocks (hp : Physical P H) (hd : Lower P H D)
+    (E : Option (Fin n) → Ct) (hE : ∀ i, lower (blockParams P H i) (E i)) :
+    D.d₃ 1 = ∑ i, (E i).d₃ 1 := by
+  have hm := le_leptonFlavors_mass P H hp.electron.first hp.electron.second hp.heavy
+    (fun i => (hp.pairs i).first) (fun i => (hp.pairs i).second)
+  have h := photon_ct_pair P (leptonFlavors P H) D leptonRep P.m hp.hm hm hp.he
+    hp.photon (hp.photon.trans hp.ordered) hp.blocks hd
+  rw [qPair_blocks hp (neg_lt_zero.mpr (by have := hp.hm; positivity))] at h
+  have hq (i : Option (Fin n)) : qPair (flavors (blockParams P H i)) leptonRep P.e P.mγ P.Λ 0 =
+      ((P.e ^ 4 * (E i).d₃ 1 : ℝ) : ℂ) := by
+    let Q := blockParams P H i
+    have p := (block_physical hp i).toRegulated
+    have hB : LeptonFamilies.Blocks (flavors Q) leptonRep :=
+      ⟨leptonRep_idem, leptonFlavors_blockPV₁ Q noHeavy p.ha fun j => j.elim0,
+        leptonFlavors_blockPV₂ Q noHeavy p.hb fun j => j.elim0⟩
+    have hmass := le_leptonFlavors_mass Q noHeavy p.h₁ p.h₂ (fun j => j.elim0)
+      (fun j => j.elim0) (fun j => j.elim0)
+    have h := (photon_ct_pair Q (flavors Q) (E i) leptonRep Q.m p.hm hmass p.he p.hγ p.hΛ hB
+      (hE i)).symm
+    cases i <;> exact h
+  simp only [hq, ← Complex.ofReal_sum] at h
+  exact mul_left_cancel₀ (pow_ne_zero _ hp.he) (by
+    rw [Finset.mul_sum]
+    exact Complex.ofReal_inj.mp h)
+
 end QED.FourLoop.MuonTau
 
 end

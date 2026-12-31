@@ -118,27 +118,30 @@ theorem mask_measure (i : Option (Fin n)) :
     · intro j _ hj; simp [hj]
     · simp
 
-/-- The subtracted form factor is the sum of the physical blocks for the same
-photon pair; no division by the gap in a regulator pair is involved. -/
-theorem subQ_blocks (hp : Physical P H) {s : ℝ} (hs : -(4 * P.m ^ 2) < s) :
-    subQ (leptonFlavors P H) leptonRep P.e P.mγ P.Λ s =
-      ∑ i : Option (Fin n), subQ (flavors (blockParams P H i)) leptonRep P.e P.mγ P.Λ s := by
+/-- The un-subtracted class sum is the sum over the complete physical blocks. -/
+theorem qPair_blocks (hp : Physical P H) {s : ℝ} (hs : -(4 * P.m ^ 2) < s) :
+    qPair (leptonFlavors P H) leptonRep P.e P.mγ P.Λ s =
+      ∑ i : Option (Fin n), qPair (flavors (blockParams P H i)) leptonRep P.e P.mγ P.Λ s := by
   have hm := le_leptonFlavors_mass P H hp.electron.first hp.electron.second hp.heavy
     (fun i => (hp.pairs i).first) (fun i => (hp.pairs i).second)
   have hv : (fun f => ∑ i : Option (Fin n), blockMask P H i f) = (leptonFlavors P H).coeff := by
     funext f
     simp [blockMask]
-  have hq (t : ℝ) (ht : -(4 * P.m ^ 2) < t) :
-      qPair (leptonFlavors P H) leptonRep P.e P.mγ P.Λ t =
-        ∑ i : Option (Fin n), qPair (flavors (blockParams P H i)) leptonRep P.e P.mγ P.Λ t := by
-    have h := qPair_sum (leptonFlavors P H) leptonRep P.m hp.hm hm leptonRep_idem hp.he
-      hp.photon (hp.photon.trans hp.ordered) ht Finset.univ (blockMask P H)
-      (fun i _ => mask_pv hp i)
-    rw [hv] at h
-    change qPair (leptonFlavors P H) leptonRep P.e P.mγ P.Λ t = _ at h
-    exact h.trans (Finset.sum_congr rfl fun i _ => dec_qPair_congr (mask_measure i) _ _ _ _)
+  have h := qPair_sum (leptonFlavors P H) leptonRep P.m hp.hm hm leptonRep_idem hp.he
+    hp.photon (hp.photon.trans hp.ordered) hs Finset.univ (blockMask P H)
+    (fun i _ => mask_pv hp i)
+  rw [hv] at h
+  change qPair (leptonFlavors P H) leptonRep P.e P.mγ P.Λ s = _ at h
+  exact h.trans (Finset.sum_congr rfl fun i _ => dec_qPair_congr (mask_measure i) _ _ _ _)
+
+/-- The subtracted form factor is the sum of the physical blocks for the same
+photon pair; no division by the gap in a regulator pair is involved. -/
+theorem subQ_blocks (hp : Physical P H) {s : ℝ} (hs : -(4 * P.m ^ 2) < s) :
+    subQ (leptonFlavors P H) leptonRep P.e P.mγ P.Λ s =
+      ∑ i : Option (Fin n), subQ (flavors (blockParams P H i)) leptonRep P.e P.mγ P.Λ s := by
   unfold subQ
-  rw [hq s hs, hq 0 (by have := hp.hm; nlinarith), Finset.sum_sub_distrib]
+  rw [qPair_blocks hp hs, qPair_blocks hp (neg_lt_zero.mpr (by have := hp.hm; positivity)),
+    Finset.sum_sub_distrib]
 
 /-- Lowering the mass threshold of an analytic expansion keeps the same atoms. -/
 theorem expansion_mono {m M : ℝ} {k : ℕ} {f : ℂ → ℂ} (hm : m ≤ M)
