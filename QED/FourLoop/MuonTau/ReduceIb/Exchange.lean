@@ -115,6 +115,77 @@ theorem blockComplete (h : Physical P H) (he : 0 < P.ε) (ht : P.ε ≤ 1)
   · exact tree_complete P (share D none) 1 0 a
   · exact tree_complete P (share D none) 1 1 a
 
+
+/-- Exchange the two inner energies with the outer energy for either ordered pair of blocks. -/
+theorem blockReduce (h : Physical P H) (he : 0 < P.ε) (ht : P.ε ≤ 1)
+    (hE : ∀ b, OrderNine.lower (own P H b) (E b))
+    (p' p : Momentum) (t : Ends) (j : Label) (d : Keys) (b c : Option (Fin n)) :
+    Reduces (stitch (along P p' p t d)
+      (blockLeg E P H D (left j) b d.2.1) (blockLeg E P H D (right j) c d.2.2))
+      (contracted (along P p' p t d)
+      (blockLeg E P H D (left j) b d.2.1) (blockLeg E P H D (right j) c d.2.2)) := by
+  obtain ⟨F,hf,e₁⟩ := blockLocal E (D := D) h he ht hE (left j) b d.2.1
+  obtain ⟨G,hg,e₂⟩ := blockLocal E (D := D) h he ht hE (right j) c d.2.2
+  obtain ⟨u,hu,hu1,ho⟩ := outside he (frame p' p t d) (leader P d)
+  have hj : jointEnergyFirstIntegrable (L (left j) (right j))
+      (stitch (along P p' p t d) (blockLeg E P H D (left j) b d.2.1)
+        (blockLeg E P H D (right j) c d.2.2)) := by
+    rw [along_eq,e₁,e₂]
+    exact both_stages ho hf hg he hu hu1
+  have co : Continuous (along P p' p t d) := by rw [along_eq]; exact ho.regular hu
+  have ca := e₁ ▸ hf.regular
+  have cb := e₂ ▸ hg.regular
+  apply exchange_contract hj
+  intro w
+  obtain ⟨r,i,l⟩ := j
+  cases r
+  · exact exchange_legs co ca cb (outer_growth he p' p t d)
+      (blockFixed E (D := D) h he ht hE i b d.2.1)
+      (blockComplete E (D := D) h he ht hE l c d.2.2) w
+  · exact (exchange_legs co cb ca (outer_growth he p' p t d)
+      (blockFixed E (D := D) h he ht hE i c d.2.2)
+      (blockComplete E (D := D) h he ht hE l b d.2.1) w).flip
+
+/-- The finite block sum of the individually integrated insertions. -/
+def blockInput (P : Params) (H : Fin n → Lepton.HeavyLepton) (D : Terms n)
+    (A : Piece) (k : Momentum) (a : Duo) : ℂ :=
+  ∑ b, pieceCoeff A b * jointEnergyFirstIntegral A.d (blockLeg E P H D A b a k)
+
+theorem reduceWith (h : Physical P H) (hd : Lower P H D) (he : 0 < P.ε) (ht : P.ε ≤ 1)
+    (hE : ∀ b, OrderNine.lower (own P H b) (E b))
+    (p' p : Momentum) (t : Ends) (j : Label) :
+    Reduces (rawWith (Lepton.leptonFlavors P H) P D (left j) (right j) p' p t)
+      (fun k => ∑ d, along P p' p t d k *
+        blockInput E P H D (left j) k d.2.1 *
+        blockInput E P H D (right j) k d.2.2) := by
+  let F (d : Keys) (b c : Option (Fin n)) :=
+    blockLeg E P H D (left j) b d.2.1
+  let G (d : Keys) (b c : Option (Fin n)) :=
+    blockLeg E P H D (right j) c d.2.2
+  let w (b c : Option (Fin n)) := pieceCoeff (left j) b * pieceCoeff (right j) c
+  have hsum := Reduces.sum (f := fun d : Keys => fun ℓ =>
+      ∑ b : Option (Fin n), ∑ c : Option (Fin n),
+        w b c * stitch (along P p' p t d) (F d b c) (G d b c) ℓ)
+    (g := fun d k => ∑ b : Option (Fin n), ∑ c : Option (Fin n),
+        w b c * contracted (along P p' p t d) (F d b c) (G d b c) k)
+    (fun d => Reduces.sum fun b => Reduces.sum fun c =>
+      (blockReduce E (D := D) h he ht hE p' p t j d b c).mul (w b c))
+  convert hsum using 1
+  · funext ℓ
+    unfold rawWith along
+    refine Finset.sum_congr rfl fun d _ => ?_
+    rw [blockLeg_sum E h hd hE,blockLeg_sum E h hd hE]
+    simp only [Finset.mul_sum, Finset.sum_mul, stitch, along, F, G, w]
+    conv_lhs => rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun c _ => ?_
+    ring
+  · funext k
+    refine Finset.sum_congr rfl fun d _ => ?_
+    simp only [blockInput, Finset.mul_sum, Finset.sum_mul, contracted, F, G, w]
+    conv_lhs => rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun c _ => ?_
+    ring
+
 end
 
 end QED.FourLoop.MuonTau
