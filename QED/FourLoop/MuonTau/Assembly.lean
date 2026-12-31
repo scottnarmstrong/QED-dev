@@ -50,6 +50,15 @@ theorem solve (h : Inputs) (b : Bounds) : Statements where
       exact ⟨(fun G => G.single yμ), (fun G => G.single yτ), (fun G => G.mixed yμ yτ),
         (fun G => ⟨(h₁ G _).mpr rfl, (h₂ G _).mpr rfl, (h₃ G _).mpr rfl⟩), hd⟩
 
+/-- The remaining independent proof obligations, with no dependency on a group
+limit, a difference characterization, or a numerical subtotal. -/
+theorem assemble (prescription : Prescription) (shares : ShareLaws)
+    (ia : Evaluation .Ia) (ib : Evaluation .Ib)
+    (iia : Evaluation .IIa) (iic : Evaluation .IIc)
+    (photonsA : PhotonLimit .IIa) (photonsC : PhotonLimit .IIc)
+    (intervals : Bounds) : Statements :=
+  solve ⟨shares, prescription, ⟨ia, ib, iia, iic⟩, ⟨photonsA, photonsC⟩⟩ intervals
+
 end QED.FourLoop.MuonTau
 
 end
