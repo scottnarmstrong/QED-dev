@@ -110,6 +110,55 @@ theorem first_tensor {X : Params} (h : ChainAdmissible (shellPhoton X))
   field_simp
   ring
 
+
+/-- The coefficients in the auxiliary three-flavour decomposition. -/
+def auxiliaryWeight (P : Params) (H : Fin n → HeavyLepton) (i : Fin n) (j : Fin 3) : ℂ :=
+  auxWeight P (H i) (auxMass (H i)) j
+
+/-- Summation of the spectral coefficients of all complete flavour blocks. -/
+theorem Physical.first_simple (h : Physical P H) :
+    Simple P (gradedPol P H D 1) := by
+  let Q := photonParams P D
+  let a : Scalar := fun ε s => firstA (h.photon_admissible (D := D)) ε s +
+    ∑ i, ∑ j, auxiliaryWeight Q H i j * firstA (h.aux_admissible (D := D) i j) ε s
+  let b : Scalar := fun ε s => firstB (h.photon_admissible (D := D)) ε s +
+    ∑ i, ∑ j, auxiliaryWeight Q H i j * firstB (h.aux_admissible (D := D) i j) ε s
+  have ha : Built P.m 1 a := by
+    refine (firstA_built (h.photon_admissible (D := D))).add (Built.sum _ fun i _ =>
+      Built.sum _ fun j _ => ?_)
+    exact (firstA_built (h.aux_admissible (D := D) i j)).scale
+      (c := fun _ => auxiliaryWeight Q H i j) tendsto_const_nhds
+  have hb : Built P.m 1 b := by
+    refine (firstB_built (h.photon_admissible (D := D))).add (Built.sum _ fun i _ =>
+      Built.sum _ fun j _ => ?_)
+    exact (firstB_built (h.aux_admissible (D := D) i j)).scale
+      (c := fun _ => auxiliaryWeight Q H i j) tendsto_const_nhds
+  refine ⟨a, b, ha, hb, fun ε he _ k => ?_⟩
+  funext u v
+  unfold gradedPol vacuumPolarizationPart
+  rw [show 2 * 1 = 2 by rfl, onePIPart_two_photon]
+  change (1/I) * Lepton.onePIFunction₂ { Q with ε } (leptonFlavors { Q with ε } H) 0 2 2
+    ![] ![] ![k, -k] ![] ![] ![u,v] = _
+  rw [onePIFunction₂_photon_leptonFlavors_eq { Q with ε } he h.hm
+    h.electron.first h.electron.second h.electron.charge h.electron.mass h.aux_ok h.aux_gt]
+  simp only [mul_add, Finset.mul_sum]
+  have heq (i : Fin n) (j : Fin 3) :
+      (1/I) * ((auxWeight { Q with ε } (H i) (auxMass (H i)) j : ℂ) *
+        Lepton.onePIFunction₂ (auxParams { Q with ε } (H i) (auxMass (H i)) j)
+          (t1F (auxParams { Q with ε } (H i) (auxMass (H i)) j))
+          0 2 2 ![] ![] ![k, -k] ![] ![] ![u,v]) =
+        auxiliaryWeight Q H i j * vpT
+          (firstA (h.aux_admissible (D := D) i j) ε (Minkowski.dot k k))
+          (firstB (h.aux_admissible (D := D) i j) ε (Minkowski.dot k k)) k u v := by
+    rw [mul_left_comm]
+    exact congrArg (auxiliaryWeight Q H i j * ·) (first_tensor
+      (h.aux_admissible (D := D) i j) he k u v)
+  rw [show t1F { Q with ε } = t1F (photonParams P D) from rfl,
+    first_tensor (h.photon_admissible (D := D)) he k u v]
+  simp only [heq, vpT, a, b]
+  simp only [add_mul, mul_add, Finset.sum_mul, Finset.mul_sum, Finset.sum_add_distrib]
+  ring
+
 end
 
 end QED.FourLoop.MuonTau
