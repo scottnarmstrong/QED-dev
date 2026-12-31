@@ -1,6 +1,6 @@
 module
 
-public import QED.FourLoop.MuonTau.Links
+public import QED.FourLoop.MuonTau.Decouple
 public import QED.FourLoop.MuonTau.Integrable
 import Mathlib.Tactic.Ring
 
@@ -43,7 +43,7 @@ theorem Inputs.group (h : Inputs) (G : Family) (P₀ : Params) (mH : Fin n → �
     (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (hh : ∀ i, P₀.m < mH i) :
     IsGroupLimit G P₀ mH (G.whole (fun i => P₀.m / mH i)) := by
   intro η hη
-  obtain ⟨R, hR⟩ := FermionLimit.close (h.fermions G) P₀ mH he hm hh (half_pos hη)
+  obtain ⟨R, hR⟩ := FermionLimit.close (decouple G) P₀ mH he hm hh (half_pos hη)
   refine ⟨R, ?_⟩
   intro M₁ M₂ c₁ c₂ hm₁ hm₂ hr₁ hr₂ hc hd MH₁ MH₂ cH₁ cH₂ hh₁ hh₂ hs₁ hs₂ hu hv
   let X := { P₀ with M₁, M₂, c₁, c₂ }
@@ -76,24 +76,23 @@ theorem Inputs.group (h : Inputs) (G : Family) (P₀ : Params) (mH : Fin n → �
     rw [(hs s).mp hss]
     exact ht
 
-variable (h : Inputs) (P₀ : Params) (mH : Fin n → ℝ)
-  (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (hh : ∀ i, P₀.m < mH i)
-
-include h he hm hh
-
-theorem Inputs.groupIa :
+theorem Inputs.groupIa (h : Inputs) (P₀ : Params) (mH : Fin n → ℝ)
+    (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (hh : ∀ i, P₀.m < mH i) :
     IsGroupLimit .Ia P₀ mH (integralIa (fun i => P₀.m / mH i)) :=
   h.group .Ia P₀ mH he hm hh
 
-theorem Inputs.groupIb :
+theorem Inputs.groupIb (h : Inputs) (P₀ : Params) (mH : Fin n → ℝ)
+    (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (hh : ∀ i, P₀.m < mH i) :
     IsGroupLimit .Ib P₀ mH (integralIb (fun i => P₀.m / mH i)) :=
   h.group .Ib P₀ mH he hm hh
 
-theorem Inputs.groupIIa :
+theorem Inputs.groupIIa (h : Inputs) (P₀ : Params) (mH : Fin n → ℝ)
+    (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (hh : ∀ i, P₀.m < mH i) :
     IsGroupLimit .IIa P₀ mH (integralIIa (fun i => P₀.m / mH i)) :=
   h.group .IIa P₀ mH he hm hh
 
-theorem Inputs.groupIIc :
+theorem Inputs.groupIIc (h : Inputs) (P₀ : Params) (mH : Fin n → ℝ)
+    (he : P₀.e ≠ 0) (hm : 0 < P₀.m) (hh : ∀ i, P₀.m < mH i) :
     IsGroupLimit .IIc P₀ mH (integralIIc (fun i => P₀.m / mH i)) :=
   h.group .IIc P₀ mH he hm hh
 

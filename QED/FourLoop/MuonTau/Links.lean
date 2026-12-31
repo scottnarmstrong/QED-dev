@@ -101,13 +101,12 @@ structure PhotonLimits : Prop where
   IIa : PhotonLimit .IIa
   IIc : PhotonLimit .IIc
 
-/-- Analytical inputs with distinct fixed, photon and fermion stages. -/
+/-- Remaining inputs at fixed fermion regulators. -/
 structure Inputs : Prop where
   shares : ShareLaws
   regular : Prescription
   reductions : Reductions
   photons : PhotonLimits
-  fermions : ∀ G, FermionLimit G
 
 theorem Inputs.share {P : Params} {H : Fin n → HeavyLepton} {D : Terms n}
     (h : Inputs) (G : Family) (hp : Physical P H) (hd : Lower P H D) :
