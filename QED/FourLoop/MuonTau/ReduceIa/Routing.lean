@@ -80,7 +80,7 @@ def liftFlavor (φ : Graded.Flavoring F κ) : Lepton.Flavoring Φ κ :=
 
 open scoped Classical in
 /-- Reindex the entire flavour sum using the existing closed-cycle colour bijection. -/
-theorem sum_colors [Fintype F] (G : Lepton.Flavoring Φ κ → ℂ) :
+theorem sum_colors [Fintype F] [DecidableEq F] (G : Lepton.Flavoring Φ κ → ℂ) :
     ∑ φ ∈ Finset.univ.filter (Lepton.Preserves Φ C), (Lepton.loopWeight Φ C φ : ℂ) * G φ =
       ∑ x : Fin n → F, (∏ i, (Φ.coeff (x i) : ℂ)) * G (h.liftFlavor Φ (coloring Φ (h.loopColor x))) := by
   classical
