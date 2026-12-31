@@ -1,8 +1,6 @@
 module
 
-public import QED.FourLoop.MuonTau.ShellShares.SelfReading
-public import QED.FourLoop.MuonTau.ShellShares.ChargeReading
-public import QED.GradedProof.LeptonFamilies.Leptons
+public import QED.FourLoop.MuonTau.ShellShares.Radial
 
 /-! The two shell systems at fixed lepton regulators. -/
 
@@ -20,13 +18,6 @@ open LeptonFamilies Shares
 open Numerical.Level (cleared)
 
 variable {n : ℕ} {P : Params} {H : Fin n → HeavyLepton} {D : Terms n}
-
-theorem Physical.share_admissible (hp : Physical P H) :
-    Admissible P (leptonFlavors P H) leptonRep :=
-  admissible_leptonFlavors hp.hm hp.photon (hp.photon.trans hp.ordered)
-    hp.electron.first hp.electron.second hp.heavy (fun i => (hp.pairs i).first)
-    (fun i => (hp.pairs i).second) hp.electron.charge hp.electron.mass
-    (fun i => (hp.pairs i).charge) (fun i => (hp.pairs i).mass)
 
 /-- Existence and uniqueness of a level-two share for any proper selections
 in the physical lepton theory. -/

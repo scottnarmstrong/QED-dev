@@ -1,6 +1,7 @@
 module
 
 public import QED.FourLoop.MuonTau.Links
+public import QED.GradedProof.LeptonFamilies.Leptons
 import Mathlib.Tactic.LinearCombination
 
 /-! The tree response of a level-two share for arbitrary lepton flavours. -/
@@ -20,6 +21,13 @@ open ChainPilot.Marked.Coil.Panel.Ports (Balance.derivative)
 open ChainProof.SetCRegDisp (seShellVal)
 
 variable {n : ℕ} {P : Params} {H : Fin n → HeavyLepton} {D : Terms n}
+
+theorem Physical.share_admissible (hp : Physical P H) :
+    LeptonFamilies.Admissible P (leptonFlavors P H) Graded.leptonRep :=
+  LeptonFamilies.admissible_leptonFlavors hp.hm hp.photon (hp.photon.trans hp.ordered)
+    hp.electron.first hp.electron.second hp.heavy (fun i => (hp.pairs i).first)
+    (fun i => (hp.pairs i).second) hp.electron.charge hp.electron.mass
+    (fun i => (hp.pairs i).charge) (fun i => (hp.pairs i).mass)
 
 theorem twoLoop_share_iff (s : ℝ × ℝ × ℝ) :
     IsTwoLoopVPShareOnShell P (leptonFlavors P H) D s ↔
