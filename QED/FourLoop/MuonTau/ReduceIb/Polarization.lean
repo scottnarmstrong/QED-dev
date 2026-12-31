@@ -52,6 +52,36 @@ theorem Physical.second_spectrum (h : Physical P H) (hd : Lower P H D) :
   simp [ChainPilot.Dispersion.gap]
   rfl
 
+
+/-- The transverse order-four coefficient is real and is subtracted at zero momentum. -/
+theorem Physical.second_limit (h : Physical P H) (hd : Lower P H D)
+    {k : Momentum} (hk : 0 < Minkowski.dot k k) (u v : Fin 4) :
+    Tendsto (fun ε => gradedPol P H D 2 ε k u v) (𝓝[>] 0)
+      (𝓝 (vpT ((P.e ^ 4 / (16 * Real.pi ^ 4) *
+        regulatedQ P H (Minkowski.dot k k) : ℝ) : ℂ) 0 k u v)) := by
+  let Φ := leptonFlavors P H
+  have hΛ := h.photon.trans h.ordered
+  obtain ⟨Pol, hPol⟩ := exists_pol P Φ D leptonRep P.m h.hm h.toFermions.mass_bound
+    h.photon hΛ leptonRep_idem h.blocks.charge h.blocks.mass hd
+  have hs : -(4 * P.m ^ 2) < Minkowski.dot k k := by nlinarith
+  have hr := pol_im_eq_zero P Φ D leptonRep P.m h.hm h.toFermions.mass_bound
+    h.photon hΛ leptonRep_idem h.blocks.charge h.blocks.mass
+    (hD_of_renormalized _ _ _ hd) hPol hs
+  have hq := pol_eq_qPair_sub Φ leptonRep h.hm h.toFermions.mass_bound
+    leptonRep_idem h.blocks.charge h.blocks.mass P D h.he h.photon hΛ hd hPol hs
+  have heq : Pol (Minkowski.dot k k) =
+      ((P.e ^ 4 / (16 * Real.pi ^ 4) * regulatedQ P H (Minkowski.dot k k) : ℝ) : ℂ) := by
+    apply Complex.ext
+    · rw [hq]
+      change _ = P.e ^ 4 / (16 * Real.pi ^ 4) * regulatedQ P H (Minkowski.dot k k)
+      unfold regulatedQ
+      dsimp [Φ]
+      field_simp [h.he, Real.pi_ne_zero]
+    · simp only [Complex.ofReal_im]
+      exact hr
+  rw [← heq, vpT, zero_mul, add_zero]
+  exact hPol k hs u v
+
 end
 
 end QED.FourLoop.MuonTau
