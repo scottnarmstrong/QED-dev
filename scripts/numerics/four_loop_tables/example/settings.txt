@@ -1,0 +1,7 @@
+rows rows.bin
+order sh.txt
+q q.txt
+target target.txt
+output ../example-run
+offset 2
+row-count 4

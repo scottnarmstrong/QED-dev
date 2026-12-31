@@ -1,0 +1,8 @@
+# Paths are relative to this file.
+rows inputs/rows.bin
+order inputs/sh.txt
+q inputs/q.txt
+target inputs/target.txt
+output table-output
+offset 19
+row-count 13848398
