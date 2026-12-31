@@ -240,7 +240,7 @@ lists them with the evidence, and says where our proof takes a different route f
 ## Finding your way in the repository
 
 <!-- HQ:size:start -->
-The repository has 16,417 Lean files with 5,214,304 lines, without the files that are too large for Git.
+The repository has 16,422 Lean files with 5,214,565 lines, without the files that are too large for Git.
 <!-- HQ:size:end -->
 
 | Where | What is there |
@@ -300,6 +300,10 @@ lake env lean certificates/group-v-478/CheckTheorems.lean
 `fetch_478.py` downloads the archives, verifies them and unpacks them part by part. The last command compares the theorems for the
 478 diagrams and for group V with their statements written out, prints the theorem for the sum of all 891 diagrams, and prints the axioms of all three. The answer is
 right when it shows no error and each list of axioms is `[propext, Classical.choice, Quot.sound]`, Lean's standard axioms.
+
+`python3 scripts/check_sealed_478.py` needs no archives. It checks that the
+[three four-loop statements](certificates/group-v-478/statements) and the definitions behind them have not changed
+([what this check can and cannot see](docs/DEVELOPMENT.md#four-loop-seal)).
 
 **Optional: $g$ itself.** Two more commands check the theorem about $g$ through four loops. The answer is right under the same conditions:
 

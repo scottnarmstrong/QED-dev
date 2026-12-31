@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "source_revision": "c4f40df9a08cfd2fea0fdfed3194acc446727645",
+  "definition_closure": {
+    "kind": "transitive-project-elaborated-definitions",
+    "path": "certificates/group-v-478/definitions.json",
+    "sha256": "d5b1dad35b9307eb8cbbf00f22fa7c281d19f1c075c037ba28fe606a14d222b8",
+    "declarations": 124,
+    "frozen": 88
+  },
+  "pinned_files": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "c74d9cb05fab011d7b2c61a64dfbd2765338e5c53574f9168e174cf88b5128a2",
+    "lakefile.lean": "caea01a27331ec9322a663837233ce17e8513ce1b4077ee3ae10b96c194a2623",
+    "certificates/group-v-478/manifest.json": "f7e253dd5a4309227ccbe407fe025ca010d8a3825b46a682037c6a9340bf1dba",
+    "certificates/group-v-478/theorems/SHA256SUMS": "74b0f14d1e7d3fd168e577a32cf3ad6e5644a2b8ebe95838daf02a4d82e839df",
+    "certificates/group-v-478/CheckSealed.lean": "ac22712671f17d90c1c347639ec940058fb6f5ffb1e8766ae67090d4e924e8e7",
+    "scripts/check_frozen_anchors.py": "aa7189c87802d58ef297eee8e99e48175ad1e0d8d2797136006a532ddf862f3e",
+    "certificates/group-v-478/CheckDefinitions.lean": "2de8d8d44d2cb923acb3bea300cc1946a336dffbb8e34b2e03a8401bcf964822"
+  },
+  "anchors": [
+    {
+      "id": "other-five-478",
+      "export": "QED.FourLoop.GroupV.OtherFive.Assembly.FinalTheorem.otherFive_coefficient_near_478",
+      "author_approval": {
+        "approved_by": "the author",
+        "approved_at": "2026-12-29",
+        "approval_time": "15:08",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-106-freeze-of-three-four-loop-theorems",
+        "condition": "successful clean compile and audit"
+      },
+      "statement_path": "certificates/group-v-478/statements/OtherFive.lean",
+      "statement_sha256": "4197199aec642e4e46023587b1687645c48e63167c14e4194664b325299ca2c7",
+      "statement_export": "QED.Certificate478.OtherFive",
+      "theorem_path": "certificates/group-v-478/theorems/FinalOtherFive.lean",
+      "archive_path": "QED/Build478/FinalOtherFive.lean",
+      "theorem_sha256": "e57ca66dc8b54975dcda8d783b4d10c81b6f2cac3aa33ba94435408075afe43e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "group-v-518",
+      "export": "QED.FourLoop.GroupV.OtherFive.Assembly.FinalTheorem.groupV_coefficient_near_518",
+      "author_approval": {
+        "approved_by": "the author",
+        "approved_at": "2026-12-29",
+        "approval_time": "15:08",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-106-freeze-of-three-four-loop-theorems",
+        "condition": "successful clean compile and audit"
+      },
+      "statement_path": "certificates/group-v-478/statements/GroupV.lean",
+      "statement_sha256": "01fb48b3093a5790b35212f695bf747a2fe5a548eec1eff227f458fb5e35ea3f",
+      "statement_export": "QED.Certificate478.GroupV",
+      "theorem_path": "certificates/group-v-478/theorems/FinalGroupV.lean",
+      "archive_path": "QED/Build478/FinalGroupV.lean",
+      "theorem_sha256": "fee735f58eab745c2895932fed70479149e7dee423bf283bde9f5f5515a25c8a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "whole-sum-891",
+      "export": "QED.GradedProof.Lande.electron_pauli_through_four_loops",
+      "author_approval": {
+        "approved_by": "the author",
+        "approved_at": "2026-12-29",
+        "approval_time": "15:32",
+        "approval_ref": "docs/campaign/DECISIONS.md#d-106-freeze-of-three-four-loop-theorems",
+        "condition": "successful clean compile and audit"
+      },
+      "statement_path": "certificates/group-v-478/statements/WholeSum.lean",
+      "statement_sha256": "4c61ff9145ca0819a8987fc085116d2172e3ab1b528ec53c601b12af8c495f3d",
+      "statement_export": "QED.Certificate478.WholeSum",
+      "theorem_path": "certificates/group-v-478/theorems/WholeSumFinal.lean",
+      "archive_path": "QED/Build478/WholeSumFinal.lean",
+      "theorem_sha256": "4052afdcd2b07a46fab1f3171fc0d943350ee4bb93ca75c061389d8e7aba8a31",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

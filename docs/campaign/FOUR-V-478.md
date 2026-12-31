@@ -41,7 +41,7 @@ four-loop coefficient and of the renormalized vertex ([folder](../../QED/Frozen)
 - Nothing about other gauges than Feynman gauge, and nothing about muon or tau loops at four loops.
 - The theorem about the sum of all groups needs the counterterms through $e^6$. It does not state the relation to the Landé factor of a scattering amplitude, which needs those through $e^8$. A [separate theorem](../../QED/Textbook/GFourSum.lean) does (decision D-104). Applied to `groupV_coefficient_near_518` it is compiled as [`GFactor.lean`](../../certificates/group-v-478/GFactor.lean) (decision D-105).
 - Nothing about the convergence of the series in $\alpha$.
-- No statement of this record is frozen.
+- The [seal of the three propositions](../../certificates/group-v-478/sealed-theorems.json) fixes their texts, the texts of the definitions that give them their meaning, the published theorems and the release checksums (D-106, approved by the author on 2026-12-31). The theorem about $g$ awaits a separate decision.
 
 ## How the number is proved
 
@@ -93,7 +93,8 @@ Passed:
 
 ## Reading the theorems without the archives
 
-The statements need only definitions that are in Git. This compiles the general theorem about the sum of all groups, with the bound for group V as its hypothesis, and everything below it, but none of the archived files:
+The [three exact propositions](../../certificates/group-v-478/statements) need only definitions that are in Git.
+`python3 scripts/check_sealed_478.py` checks their texts and the installed release checksums without the archives. The [verification guide](../DEVELOPMENT.md#four-loop-seal) explains what this check and the compiled comparison establish. The following commands compile the general theorem about the sum of all groups with the bound for group V as its hypothesis, using the files in Git:
 
 ```bash
 lake exe cache get

@@ -41,8 +41,7 @@ These are parts of one calculation. A loop order counts as done only when the
 chain from the defined perturbative QED model to the magnetic form factor is
 proved. Checking an integral supplied at the end of a derivation is useful, but
 does not complete that chain. The first five parts are in place through three loops, with
-the limits stated [on the front page](../README.md#what-is-proved-and-what-is-not). At four loops the chain reaches the magnetic form factor $F_2(0)$,
-but not yet $g$. The experimental comparison has not started.
+the limits stated [on the front page](../README.md#what-is-proved-and-what-is-not). At four loops the chain reaches the magnetic form factor $F_2(0)$ and $g$ for the electron alone. The experimental comparison has not started.
 
 ## Frozen statements
 
@@ -53,9 +52,27 @@ frozen (decisions D-39 to D-41, approved in D-43); for three loops, the graded c
 the statements of all five groups, of the total, and of the muon and tau terms are approved and
 frozen (D-53, D-57, D-59, D-63, D-64, D-72); for four loops, the statements of the groups I(a), I(b),
 II(a) and II(c), and the definition of the complete goal (D-77); and the statement of $g$ through two
-loops (D-88) and through three loops (D-91, and D-93 with the muon and the tau) from the LSZ amplitude. All frozen theorems are proved. The
-theorem for the sum of all 891 diagrams uses the frozen definition of the complete four-loop goal; this theorem and those of the
-groups I(c), I(d), II(b), III, IV and V are not frozen yet.
+loops (D-88) and through three loops (D-91, and D-93 with the muon and the tau) from the LSZ amplitude. All frozen theorems are proved.
+The three final four-loop statements (478 diagrams, all 518 diagrams of group V and the Pauli sum of all 891 diagrams)
+have a separate [seal](../certificates/group-v-478/sealed-theorems.json) that the author approved (D-106).
+The individual theorems of groups I(c), I(d), II(b), III and IV and the theorem about $g$ through four loops await separate approval.
+
+### Four-loop seal
+
+The seal fixes the three propositions, their published theorem texts, release checksums and versions of Lean and its dependencies. The [list](../certificates/group-v-478/definitions.json) contains 124 declarations reached through types and definition bodies. It refers to 88 frozen anchors and records the texts and scopes of 36 other declarations. Ordinary comments, independent new theorems and unrelated definitions remain free.
+
+The source check works without archives. It verifies installed release members and dependency revisions and compares possible changes to notation, instances and names in imported sources with the approved Git revision (keep this revision in the clone). Changes flagged by this comparison can be checked with `--proof`. The reader is lexical: generated names, macros, unusual layouts and other changes to elaboration can escape it. It cannot establish whether proofs compile or which axioms they use.
+
+With a verified build, Lean checks the theorem types, defining modules and axioms, and compares the names, kinds, modules, types and values of the reached definitions. The initial expression fingerprints come from the isolated declarations, with generated proof names and binder spelling ignored and proof types retained. A different but equivalent elaboration can require review. The comparison of the theorems has been run on the full build of 2026-12-30. The comparison of the definitions has been run only on the isolated declarations, so the first run of `--proof` on a full build may show harmless differences that need review. The check uses the installed compiled files: the build record must tie them to the checked sources, dependencies and toolchain. The check trusts the Lean executable, its imported code and the operating environment.
+
+Keep the author's approved checker and manifest SHA-256 values outside the repository. Verify the checker before executing it, and supply the retained manifest hash (the variables below hold these two values):
+
+```sh
+printf '%s  %s\n' "$APPROVED_CHECKER_SHA256" scripts/check_sealed_478.py | sha256sum -c - &&
+  python3 scripts/check_sealed_478.py --expected-manifest-sha256 "$APPROVED_MANIFEST_SHA256"
+```
+
+Add `--proof` after a verified build. A checksum in the checker alone cannot authenticate simultaneous changes to the checker and manifest. The seal cannot establish physical validity or convergence of the perturbation series.
 
 **Scope of the two- and three-loop headlines.** These theorems are statements about the
 one-particle-irreducible electron–photon vertex at orders $e^5$ and $e^7$, with the counterterms of
@@ -66,7 +83,7 @@ the model's own amplitude for an electron in an external field (the LSZ amplitud
 through order $e^4$ from the same amplitude, including heavy leptons (decisions D-57 and D-88). At three loops
 $g$ is proved through order $e^6$ from the same amplitude, for the electron alone (decision D-91) and with the muon and
 the tau or any number of other heavier leptons (decision D-93). At four loops the theorem covers $F_2(0)$ for the electron
-alone, with the limits in the same order; the value of $g$ through order $e^8$ is not proved.
+alone, with the limits in the same order. The [separate theorem](../certificates/group-v-478/GFactor.lean) gives $g$ through order $e^8$ (D-105).
 
 ## Standards for a result
 
@@ -130,6 +147,7 @@ observable, input dataset, and uncertainty budget.
 | [certificates/group-v-478/](../certificates/group-v-478) | The final theorems of group V and of the four-loop sum as text, and the checksums of the archives with the generated proof files |
 | [scripts/fetch_478.py](../scripts/fetch_478.py) | Fetch, verify and unpack the proof files of the 478 diagrams of group V |
 | [scripts/check_group_v_478.py](../scripts/check_group_v_478.py) | Check that the files in Git need no archived file and that the shown theorems are the archived ones |
+| [scripts/check_sealed_478.py](../scripts/check_sealed_478.py) | Check the three four-loop statements and their source seal |
 | [scripts/fetch_sources.py](../scripts/fetch_sources.py) | Fetch and verify the pinned source bytes |
 | [scripts/check_frozen_anchors.py](../scripts/check_frozen_anchors.py) | Frozen-anchor guard (from the lean-orchestrator skill; accepts `sorry` only in the Comparator Challenge; every Lean file under `QED/Frozen` must be in the manifest, and no other file may declare a frozen name) |
 | [scripts/frozen_abi.py](../scripts/frozen_abi.py) | Recompute and check elaborated ABI hashes of frozen exports |
@@ -146,6 +164,7 @@ python3 scripts/fetch_sources.py            # verify pinned source bytes
 python3 scripts/numerics/one_loop_sanity.py # numerical sanity checks (not proofs)
 python3 scripts/check_frozen_anchors.py --root . --manifest QED/Frozen/manifest.json
 python3 scripts/frozen_abi.py --check        # elaborated ABI hashes of frozen exports
+python3 scripts/check_sealed_478.py          # three final four-loop statements
 ```
 
 `lake build` should print no `sorry` warning. The frozen-anchor guard fails on any `sorry`
@@ -179,7 +198,8 @@ decision D-3 in the [decision log](campaign/DECISIONS.md).
 
 ### Notes on compiling the 478 diagrams of group V
 
-The [front page](../README.md#checking-all-four-loops-yourself) has the commands.
+The [front page](../README.md#checking-all-four-loops-yourself) has the commands. After a verified build of the full release, run
+`LEAN_NUM_THREADS=1 python3 scripts/check_sealed_478.py --proof` and keep its result with the record of the build. This combined run has not been made on a full build yet.
 
 - **Memory.** With `lake build` the largest file needed 44.4 GiB of its own memory (51.6 GiB resident, one run). Our build compiled the largest files with
   `Elab.async=false`, which switches off parallel work inside a file; the largest then needed 22.0 GiB.

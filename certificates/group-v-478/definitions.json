@@ -1,0 +1,2498 @@
+{
+  "declarations": [
+    {
+      "name": "QED.ChainProof.SetALink.fstep",
+      "path": "QED/ChainProof/SetALinkSum.lean",
+      "sha256": "1d1c2d01afb7eccc9af4a5db8f53ce557328a5f011761b0550af9b305db01d7c"
+    },
+    {
+      "name": "QED.ChainProof.SetALink.fvt",
+      "path": "QED/ChainProof/SetALinkSum.lean",
+      "sha256": "d5a873a6d725154d2379512ffaf1d9ee992c15d7f3f4b41b7f28a6a353c3cf76"
+    },
+    {
+      "name": "QED.ChainProof.SetEEnum.seLine",
+      "path": "QED/ChainProof/SetEEnumLine.lean",
+      "sha256": "7e60af7c2d9d59cbce3e6a49bc83aaed83bac6345ddfb40cfd92f55a3b67a12f"
+    },
+    {
+      "name": "QED.ChainProof.SetEEnum.seWalk",
+      "path": "QED/ChainProof/SetEEnumLine.lean",
+      "sha256": "3079c0d191693e92a620b4cc642f3f066148eadbde53ba3899604faf169213e8"
+    },
+    {
+      "name": "QED.Dirac.gamma",
+      "path": "QED/Frozen/Algebra/Gamma.lean",
+      "frozen_id": "algebra.dirac_gamma_v1",
+      "anchor_sha256": "3836135b69c3da7ce0bf5ea07c3c06e321a71e6730634686a9c4c4ceb2c9018c"
+    },
+    {
+      "name": "QED.Dirac.lorentzGen",
+      "path": "QED/Frozen/Algebra/LorentzGen.lean",
+      "frozen_id": "algebra.dirac_lorentz_gen_v1",
+      "anchor_sha256": "bf2f91a3a040d9686c8d6fcf46c725c5161b438977c3938b79c97a443c22f95e"
+    },
+    {
+      "name": "QED.Dirac.slash",
+      "path": "QED/Frozen/Algebra/Slash.lean",
+      "frozen_id": "algebra.dirac_slash_v1",
+      "anchor_sha256": "6708e78e6af05445a4bda1fc987850fa0f7c5b756f0be4586ad20784405289b3"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Allocation",
+      "path": "QED/FourLoop/GroupV/Coefficient.lean",
+      "sha256": "98d9162b0d745a6d2542a131065002175a81308d9af5feab48423e206dc174f5"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Allocation.IsOnShell",
+      "path": "QED/FourLoop/GroupV/Coefficient.lean",
+      "sha256": "bfc62091a30dc866e937570fc1e97f31ebb6043af2b13cc8903c774a9ae68236"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Allocation.remainder",
+      "path": "QED/FourLoop/GroupV/Coefficient.lean",
+      "sha256": "8fb130aabcda7463c68040025031ff09d45a141649651e626601f13254da8083"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsCloseTo",
+      "path": "QED/FourLoop/GroupV/Coefficient.lean",
+      "sha256": "2345ff7895f3e6751dacd66325ec34c6e522aa0703e47f55ee7cf630cdd07e60"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsGroupVCoefficient",
+      "path": "QED/FourLoop/GroupV/Coefficient.lean",
+      "sha256": "bef55d0f63c6324b60d3605d98c7fd17b72e4be889a051f68fbc95d494007903"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsInOtherFiveSets",
+      "path": "QED/FourLoop/GroupV/OtherFiveSets.lean",
+      "sha256": "35c4772706a3bc4604f61bbbfc15ad9a689b5f8de29b7d9644e8e6fdd8bcfe27"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsOtherFiveSetsCoefficient",
+      "path": "QED/FourLoop/GroupV/OtherFiveSets.lean",
+      "sha256": "b63e59e33f86c17cd9c7d0fe574c3364103e71b9ab2c1d42fb98bbd14d6aeba9"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsSelectedCloseTo",
+      "path": "QED/FourLoop/GroupV/SetOneFamily.lean",
+      "sha256": "71d779cc717063bd8e6acf137ed0af2dad4353a4820652fd455b54f6931bb126"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsSelectedCoefficient",
+      "path": "QED/FourLoop/GroupV/SetOneFamily.lean",
+      "sha256": "60b1b78ba8ab156d0ffebafa5c970509da13bc1c479da2c09b89c895797ca701"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsSelectedVertexLimit",
+      "path": "QED/FourLoop/GroupV/SetOneFamily.lean",
+      "sha256": "eabb1d946d99fddff835c6c5f2edec3ab38a89547ca5b05587b108a3c3ac974e"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsSides",
+      "path": "QED/FourLoop/GroupV/SetThreeFamily.lean",
+      "sha256": "21a5388e4de1c06c83f781b12e5e2d87e61becab7d5866ed22daa7216bf1b37b"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsVertexLimit",
+      "path": "QED/FourLoop/GroupV/Coefficient.lean",
+      "sha256": "300290db279ea4b29a97cc730ff61fc39ab501486dc810f4612a951689d9d3e7"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Triple",
+      "path": "QED/FourLoop/GroupV/Coefficient.lean",
+      "sha256": "0c1969e4303969f44b8f0e3eae94ea64c8803f603185b405682ca1fa3c9fbfef"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.crossingCount",
+      "path": "QED/FourLoop/GroupV/SetThreeFamily.lean",
+      "sha256": "fb72c30051b96b7e4782efc4e6d134ce5f712564e2b1e71b5d042d1deb686de0"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.linePosition",
+      "path": "QED/FourLoop/GroupV/SetThreeFamily.lean",
+      "sha256": "444965c8cf1ada1a7b95813b006a77327bbeee164ee9b7fb20d130c250c6c4d0"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.orderOn",
+      "path": "QED/FourLoop/GroupV/SetThreeFamily.lean",
+      "sha256": "d5b7ce81be68282e7b37f7c61c84d2dffc233f2dd0d3da7f4dc84d2627e3c608"
+    },
+    {
+      "name": "QED.FourLoop.IsOrderNineCoefficient",
+      "path": "QED/Frozen/FourLoop/IsOrderNineCoefficient.lean",
+      "frozen_id": "fourloop.is_order_nine_coefficient_v1",
+      "anchor_sha256": "390bc28c4d908258cc9fc4b72c9516110c6924494b2fec9fdae867dea97634a1"
+    },
+    {
+      "name": "QED.FourLoop.Shares.IsDressedLineShareOnShell",
+      "path": "QED/FourLoop/Shares/DressedLine.lean",
+      "sha256": "3eaba577829098f5e1ee90487c724bb1f6cb228299a856d66cc6b278a18388af"
+    },
+    {
+      "name": "QED.FourLoop.Shares.IsSetCSelfEnergy",
+      "path": "QED/FourLoop/Shares/DressedLine.lean",
+      "sha256": "8bd3ba3ae44ec36a0355e6ca457828faa6f056508feb33e02860258b18fc3d8c"
+    },
+    {
+      "name": "QED.FourLoop.Shares.IsTwoLoopVPSelfEnergy",
+      "path": "QED/Frozen/FourLoop/IsTwoLoopVPSelfEnergy.lean",
+      "frozen_id": "fourloop.is_two_loop_vp_self_energy_v1",
+      "anchor_sha256": "6f0aa4ce83e985447b0936783e6b052e36ea12c50692e04f3cb4458ec726ab90"
+    },
+    {
+      "name": "QED.FourLoop.Shares.IsTwoLoopVPShareOnShell",
+      "path": "QED/Frozen/FourLoop/IsTwoLoopVPShareOnShell.lean",
+      "frozen_id": "fourloop.is_two_loop_vp_share_on_shell_v1",
+      "anchor_sha256": "2c6d2fa3b917ed33dbd404f7ab56905feaacdb5f34c0a523005bac758027e95f"
+    },
+    {
+      "name": "QED.FourLoop.Shares.IsVPChainSelfEnergy",
+      "path": "QED/Frozen/FourLoop/IsVPChainSelfEnergy.lean",
+      "frozen_id": "fourloop.is_vp_chain_self_energy_v1",
+      "anchor_sha256": "921db77accf0b27e215cff0000b075779dfbf5e3b9c62dc3670247d4813eb76f"
+    },
+    {
+      "name": "QED.FourLoop.Shares.IsVPChainTwoShareOnShell",
+      "path": "QED/Frozen/FourLoop/IsVPChainTwoShareOnShell.lean",
+      "frozen_id": "fourloop.is_vp_chain_two_share_on_shell_v1",
+      "anchor_sha256": "2ba549f352b71973e07a86efe63f5145fe346f829f7716658d4e74012f885721"
+    },
+    {
+      "name": "QED.FourLoop.Shares.withLineShares",
+      "path": "QED/FourLoop/Shares/DressedLine.lean",
+      "sha256": "796a38e6511827c70ef5fa4ff7366f9c2df18e7f7e0f23bd9497c2a2c63b6ef0"
+    },
+    {
+      "name": "QED.FourLoop.electronFlavors",
+      "path": "QED/Frozen/FourLoop/ElectronFlavors.lean",
+      "frozen_id": "fourloop.electron_flavors_v1",
+      "anchor_sha256": "a0d9f76807518d38af0d4b1186a988c2027b5a9424a268ec2e4def3c9e477e3e"
+    },
+    {
+      "name": "QED.FourLoop.levelTwoRemainder",
+      "path": "QED/FourLoop/Groups/TransferThree.lean",
+      "sha256": "0b0bf1fb332b1fb3ef5724c0b33c4384cb89b825650784bf2424c6a07c89cceb"
+    },
+    {
+      "name": "QED.FourLoop.lineRemainder",
+      "path": "QED/FourLoop/Groups/TransferThree.lean",
+      "sha256": "fee905724b983bbe4cf071b723e6c544934244d8156514a86da122934c81b98d"
+    },
+    {
+      "name": "QED.Graded.Counterterms",
+      "path": "QED/Frozen/Graded/Counterterms.lean",
+      "frozen_id": "graded.counterterms_v1",
+      "anchor_sha256": "03571e400e32fa81ea42d30359ed2a8fd27b4a297a12bc827f78939950ae6781"
+    },
+    {
+      "name": "QED.Graded.Counterterms.withLevel",
+      "path": "QED/Frozen/Graded/CountertermsWithLevel.lean",
+      "frozen_id": "graded.counterterms_with_level_v1",
+      "anchor_sha256": "63c660b4a5fdbbd805a36c866329e503b5e0babfb96f15725a4e431d8b12f311"
+    },
+    {
+      "name": "QED.Graded.CtVertex",
+      "path": "QED/Frozen/Graded/CtVertex.lean",
+      "frozen_id": "graded.ct_vertex_v1",
+      "anchor_sha256": "9197b0cd5b556e7c4fbe71179ab1285d1b84ff33653fb44231d88f21f948e277"
+    },
+    {
+      "name": "QED.Graded.Flavoring",
+      "path": "QED/Frozen/Graded/Flavoring.lean",
+      "frozen_id": "graded.flavoring_v1",
+      "anchor_sha256": "e8404782603c35b7ed9cb1c19a91fcd0771303372d8b77839b82103392cf7ae0"
+    },
+    {
+      "name": "QED.Graded.Grading",
+      "path": "QED/Frozen/Graded/Grading.lean",
+      "frozen_id": "graded.grading_v1",
+      "anchor_sha256": "e65856feaffcd23ad7d21783ee37743f23ccaf394fa50ec55c13dd81e9eb525f"
+    },
+    {
+      "name": "QED.Graded.IsChargeNormalizedAt",
+      "path": "QED/Frozen/Graded/IsChargeNormalizedAt.lean",
+      "frozen_id": "graded.is_charge_normalized_at_v1",
+      "anchor_sha256": "39ca15ddf206adbb2cffa334e3fbe8cebd9d52f80cac101edd7e4b4cdfb1936a"
+    },
+    {
+      "name": "QED.Graded.IsChargeNormalizedSelAt",
+      "path": "QED/Frozen/Graded/IsChargeNormalizedSelAt.lean",
+      "frozen_id": "graded.is_charge_normalized_sel_at_v1",
+      "anchor_sha256": "414a6849b3f5c30cb6f39fa6c8a53561c4897231ba8f817cf36af2f64d4c0f0f"
+    },
+    {
+      "name": "QED.Graded.IsFamilyVertexLimit",
+      "path": "QED/Frozen/Graded/IsFamilyVertexLimit.lean",
+      "frozen_id": "graded.is_family_vertex_limit_v1",
+      "anchor_sha256": "ea9cd3132b67ce8241f112a34b064bf7407b6baf779702ef58d4e581af46cd53"
+    },
+    {
+      "name": "QED.Graded.IsOnShellAt",
+      "path": "QED/Frozen/Graded/IsOnShellAt.lean",
+      "frozen_id": "graded.is_on_shell_at_v1",
+      "anchor_sha256": "8b5b661b5875734504f729f4dfe70e603a588158622145af4f7bf25e8339ec3b"
+    },
+    {
+      "name": "QED.Graded.IsOnShellSelAt",
+      "path": "QED/Frozen/Graded/IsOnShellSelAt.lean",
+      "frozen_id": "graded.is_on_shell_sel_at_v1",
+      "anchor_sha256": "fa803ee791d287c0d39831730da4f105f36de1bf352abb794438bec4afa718c7"
+    },
+    {
+      "name": "QED.Graded.IsPhotonOnShellAt",
+      "path": "QED/Frozen/Graded/IsPhotonOnShellAt.lean",
+      "frozen_id": "graded.is_photon_on_shell_at_v1",
+      "anchor_sha256": "0531ab0d6be83e5dc3923c46fb4b9995a55c1f9b45351559b14326dc9188cd5d"
+    },
+    {
+      "name": "QED.Graded.IsRenormalizedThrough",
+      "path": "QED/Frozen/Graded/IsRenormalizedThrough.lean",
+      "frozen_id": "graded.is_renormalized_through_v1",
+      "anchor_sha256": "c06c0a1ffd415a6e0e972d6df4cdf1866e422fe48fa9151eced1ba3bcf5dde78"
+    },
+    {
+      "name": "QED.Graded.Preserves",
+      "path": "QED/Frozen/Graded/Preserves.lean",
+      "frozen_id": "graded.preserves_v1",
+      "anchor_sha256": "1e90c352e27c68b7bbdaf96f3598d1563cf80011a4299905e2358cdc77225197"
+    },
+    {
+      "name": "QED.Graded.contractionAmplitude",
+      "path": "QED/Frozen/Graded/ContractionAmplitude.lean",
+      "frozen_id": "graded.contraction_amplitude_v1",
+      "anchor_sha256": "0933e0de4fe9f5d6a7c59eed9137a26e9c0f21ec361f9899d834b459e97e1be2"
+    },
+    {
+      "name": "QED.Graded.contractionValue",
+      "path": "QED/Frozen/Graded/ContractionValue.lean",
+      "frozen_id": "graded.contraction_value_v1",
+      "anchor_sha256": "c72ca307213717511413ce971be821312fb43fbaf4bc0190fe9e2a2af2704442"
+    },
+    {
+      "name": "QED.Graded.familyVertex",
+      "path": "QED/Frozen/Graded/FamilyVertex.lean",
+      "frozen_id": "graded.family_vertex_v1",
+      "anchor_sha256": "c76893d29859992e68df06ff8df16390995aaa3f70f9332f5f584fa021f8c0cc"
+    },
+    {
+      "name": "QED.Graded.fermionFlavor",
+      "path": "QED/Frozen/Graded/FermionFlavor.lean",
+      "frozen_id": "graded.fermion_flavor_v1",
+      "anchor_sha256": "d171da49fafcfd63cca93deb2dbe9bdbb185b2dbeba599112e0b10855a3d43e5"
+    },
+    {
+      "name": "QED.Graded.gradedOrder",
+      "path": "QED/Frozen/Graded/GradedOrder.lean",
+      "frozen_id": "graded.graded_order_v1",
+      "anchor_sha256": "eb654045e55108b592999acdf81e055b700eb2e71e3aaa032a71bf377be1bc48"
+    },
+    {
+      "name": "QED.Graded.leptonRep",
+      "path": "QED/Frozen/Graded/LeptonRep.lean",
+      "frozen_id": "graded.lepton_rep_v1",
+      "anchor_sha256": "c2043c846269f9e013b778da35f725e4859dc5ce6587934060e9b0cc7225cc31"
+    },
+    {
+      "name": "QED.Graded.loopWeight",
+      "path": "QED/Frozen/Graded/LoopWeight.lean",
+      "frozen_id": "graded.loop_weight_v1",
+      "anchor_sha256": "060f90459f738ea2ea2cd25e298bd20b837a5f95e216486b2f4d0d6bc3d0400f"
+    },
+    {
+      "name": "QED.Graded.onePIPart",
+      "path": "QED/Frozen/Graded/OnePIPart.lean",
+      "frozen_id": "graded.one_p_i_part_v1",
+      "anchor_sha256": "f8d8f811c2fd405b9894fe2cd6f0d090a4fa214927e7c8263688c7e9cbaa08b6"
+    },
+    {
+      "name": "QED.Graded.regulatedAmplitude",
+      "path": "QED/Frozen/Graded/RegulatedAmplitude.lean",
+      "frozen_id": "graded.regulated_amplitude_v1",
+      "anchor_sha256": "b410bccb89f03f14e8abb1ce536a47992f5f119b02491d0d3bb47441247c1417"
+    },
+    {
+      "name": "QED.Graded.selectedPart",
+      "path": "QED/Frozen/Graded/SelectedPart.lean",
+      "frozen_id": "graded.selected_part_v1",
+      "anchor_sha256": "b6d31f24ed22c5c26d4fcda39312f33b9649b78c6bb015778c837ba16e32a1f8"
+    },
+    {
+      "name": "QED.Graded.selfEnergyPart",
+      "path": "QED/Frozen/Graded/SelfEnergyPart.lean",
+      "frozen_id": "graded.self_energy_part_v1",
+      "anchor_sha256": "60d084e4f88e1ebffa8f5a5ce5d32833d5de56e142871d6530d467ccfeb09bf5"
+    },
+    {
+      "name": "QED.Graded.selfEnergySelPart",
+      "path": "QED/Frozen/Graded/SelfEnergySelPart.lean",
+      "frozen_id": "graded.self_energy_sel_part_v1",
+      "anchor_sha256": "311d233fa5e02daebd7bfac29d7f6d052e99a82b7f70eebb268392e1c9873fc8"
+    },
+    {
+      "name": "QED.Graded.vacuumPolarizationPart",
+      "path": "QED/Frozen/Graded/VacuumPolarizationPart.lean",
+      "frozen_id": "graded.vacuum_polarization_part_v1",
+      "anchor_sha256": "d46d623c3570ca1b19d68ff343ddc736e939d01b33f3845a41aa6487c2b48536"
+    },
+    {
+      "name": "QED.Graded.vertexPart",
+      "path": "QED/Frozen/Graded/VertexPart.lean",
+      "frozen_id": "graded.vertex_part_v1",
+      "anchor_sha256": "29266b03ded4da4edf79206b4ff2eb0b9e9df4fad041b017a6e1b58e147a4b74"
+    },
+    {
+      "name": "QED.Lepton.Flavors",
+      "path": "QED/Frozen/Lepton/Flavors.lean",
+      "frozen_id": "lepton.flavors_v1",
+      "anchor_sha256": "6483bc2f1e5ca49bb8d6c72ff081bd0d8666c6802293f7f1f39e8becfb53c240"
+    },
+    {
+      "name": "QED.Lepton.HeavyLepton",
+      "path": "QED/Frozen/Lepton/HeavyLepton.lean",
+      "frozen_id": "lepton.heavy_lepton_v1",
+      "anchor_sha256": "0b65f09f1a714e8c80843b19d3bcc5313ddb220613bd8df466145be8fa30f45d"
+    },
+    {
+      "name": "QED.Lepton.leptonFlavors",
+      "path": "QED/Frozen/Lepton/LeptonFlavors.lean",
+      "frozen_id": "lepton.lepton_flavors_v1",
+      "anchor_sha256": "7b62e89a6ad3025c797ed1ac5e7be6fe1a184dc3917dfa11661a45831a63e471"
+    },
+    {
+      "name": "QED.Minkowski.dot",
+      "path": "QED/Frozen/Algebra/Dot.lean",
+      "frozen_id": "algebra.minkowski_dot_v1",
+      "anchor_sha256": "6f01b35d9117d5444b7359f1b05757be1d305a98c880cef19aa9f24773b42148"
+    },
+    {
+      "name": "QED.Minkowski.lower",
+      "path": "QED/Frozen/Algebra/Lower.lean",
+      "frozen_id": "algebra.minkowski_lower_v1",
+      "anchor_sha256": "5bbe675f9a98a8bd9aa212f306720e60f02a7d9344f19be9e80c9de6071678ca"
+    },
+    {
+      "name": "QED.Minkowski.metric",
+      "path": "QED/Frozen/Algebra/Metric.lean",
+      "frozen_id": "algebra.minkowski_metric_v1",
+      "anchor_sha256": "6462bcfdbf215fb731fb447edd8589d7526f30a5e39cb6aced37fb5c50938349"
+    },
+    {
+      "name": "QED.OneLoop.IsFormFactorPair",
+      "path": "QED/Frozen/OneLoop/IsFormFactorPair.lean",
+      "frozen_id": "oneloop.is_form_factor_pair_v1",
+      "anchor_sha256": "2c6c43e3f79feac3694f5ed5f8d3bec087048a073568daef04fcd296faf0db31"
+    },
+    {
+      "name": "QED.OneLoop.electronPropagator",
+      "path": "QED/Frozen/OneLoop/ElectronPropagator.lean",
+      "frozen_id": "oneloop.electron_propagator_v1",
+      "anchor_sha256": "3546bfa36ab4e9137dd28bc84c5a3b77c4caca71f57b52b4cab3e662723961b8"
+    },
+    {
+      "name": "QED.OneLoop.photonPropagator",
+      "path": "QED/Frozen/OneLoop/PhotonPropagator.lean",
+      "frozen_id": "oneloop.photon_propagator_v1",
+      "anchor_sha256": "6888f2d897274709a00515efe19eab51a138eacb803862cfc73a581dfd0da56d"
+    },
+    {
+      "name": "QED.OrderNine.Ct",
+      "path": "QED/FourLoop/Statement/OrderNineTarget.lean",
+      "sha256": "bc427b38e7019ff45cbabe60903c33d59f2a0e3dc57ab656abd07902c7f5f8aa"
+    },
+    {
+      "name": "QED.OrderNine.Cutoffs",
+      "path": "QED/FourLoop/Statement/OrderNineBlocks.lean",
+      "sha256": "ac349b987c659779d0625b7f51f1402f08c798eba4b9ec510baa546bcf3c092a"
+    },
+    {
+      "name": "QED.OrderNine.Fields",
+      "path": "QED/FourLoop/Statement/OrderNineTarget.lean",
+      "sha256": "e61ad3ca3c13eb5d39d51def0cb5a2e4d4e8eca4588d76f0d8de5b100a9eceb5"
+    },
+    {
+      "name": "QED.OrderNine.Momentum",
+      "path": "QED/FourLoop/Statement/OrderNineTarget.lean",
+      "sha256": "78ffe4fef778b8997380d8007b5a29f509e20c0fcef075e45d1ef727ff39c249"
+    },
+    {
+      "name": "QED.OrderNine.Selection",
+      "path": "QED/FourLoop/Statement/OrderNineSplit.lean",
+      "sha256": "71ad58c58a87306497ac3fe3003651629d6ab4de68a68beff357a037ae595579"
+    },
+    {
+      "name": "QED.OrderNine.Vertex",
+      "path": "QED/FourLoop/Statement/OrderNineTarget.lean",
+      "sha256": "9f859762abc66e471f1494db24b6c8b52ada19dd48dc2ac3901ac3dc7e9f21f5"
+    },
+    {
+      "name": "QED.OrderNine.flavors",
+      "path": "QED/FourLoop/Statement/OrderNineTarget.lean",
+      "sha256": "82a9e30a95b6261d3db7da96c4a59d8bca3a8f72417e6507da4ad5066ee7a9af"
+    },
+    {
+      "name": "QED.OrderNine.observable",
+      "path": "QED/FourLoop/Statement/OrderNineTarget.lean",
+      "sha256": "3ba9c7a265c4ed13c94b03b1b47928972183e99ba101d721d656adea4fd59cae"
+    },
+    {
+      "name": "QED.OrderNine.shell",
+      "path": "QED/FourLoop/Statement/OrderNineTarget.lean",
+      "sha256": "957094463cc5d72f862c3c6f310c1610f2c67a227d55983df2c1ced03b6dfe00"
+    },
+    {
+      "name": "QED.OrderNine.test",
+      "path": "QED/FourLoop/Statement/OrderNineTarget.lean",
+      "sha256": "1c42dcf9e8a2f4017b73ddbf23bde1baa0ab8aaf97102775e22dd7b5fdedf20d"
+    },
+    {
+      "name": "QED.OrderNine.through",
+      "path": "QED/FourLoop/Statement/OrderNineTarget.lean",
+      "sha256": "fbadebfc2d8c8d405ca363c9c35da242b266c22c9486ffcb24d2a120a9ed0d0d"
+    },
+    {
+      "name": "QED.ThreeLoop.IsOpenLineOnly",
+      "path": "QED/Frozen/ThreeLoop/IsOpenLineOnly.lean",
+      "frozen_id": "threeloop.is_open_line_only_v1",
+      "anchor_sha256": "8647fb6a5bb79c86c17d351bbb5b637ff8e2a14dd46ff7ef3dbde47b90f896d8"
+    },
+    {
+      "name": "QED.ThreeLoop.IsSetA",
+      "path": "QED/Frozen/ThreeLoop/IsSetA.lean",
+      "frozen_id": "threeloop.is_set_a_v1",
+      "anchor_sha256": "8f6c7dbbb56c7c8ff76afd7d3d73c3b50bc07b56403b4c30d82a9964dcc86d9e"
+    },
+    {
+      "name": "QED.ThreeLoop.IsSetC",
+      "path": "QED/Frozen/ThreeLoop/IsSetC.lean",
+      "frozen_id": "threeloop.is_set_c_v1",
+      "anchor_sha256": "6da22fa90b352942690ee1ba41a137d98a670fd061a9154033188686076576ff"
+    },
+    {
+      "name": "QED.ThreeLoop.IsVPSelfEnergy",
+      "path": "QED/Frozen/ThreeLoop/IsVPSelfEnergy.lean",
+      "frozen_id": "threeloop.is_v_p_self_energy_v1",
+      "anchor_sha256": "3397d5070926d3b78ae6d0dd113d078e5198671e6e109bb808f26d71d2cff4b5"
+    },
+    {
+      "name": "QED.ThreeLoop.IsVPShareOnShell",
+      "path": "QED/Frozen/ThreeLoop/IsVPShareOnShell.lean",
+      "frozen_id": "threeloop.is_v_p_share_on_shell_v1",
+      "anchor_sha256": "815b6b9e9aa0560a26adb343829008252fb0c0b89bb64a2430f92a7508baba8f"
+    },
+    {
+      "name": "QED.ThreeLoop.a1SixLR",
+      "path": "QED/Frozen/ThreeLoop/A1SixLR.lean",
+      "frozen_id": "threeloop.a1_six_lr_v1",
+      "anchor_sha256": "785708e9e74f06c7aefd7da3b14e3bcedf1df517076481fbfb678485a406b55d"
+    },
+    {
+      "name": "QED.ThreeLoop.noLoopRemainder",
+      "path": "QED/Frozen/ThreeLoop/NoLoopRemainder.lean",
+      "frozen_id": "threeloop.no_loop_remainder_v1",
+      "anchor_sha256": "02ff65188d5ff496f0293c9d98377e1f8c0f302b5503ee9ededc0dd859d458ec"
+    },
+    {
+      "name": "QED.TwoLoop.a1Four",
+      "path": "QED/Frozen/TwoLoop/A1Four.lean",
+      "frozen_id": "twoloop.a1_four_v1",
+      "anchor_sha256": "8430fad4dff965f8cfc491d1152f1e1050c72197fb642772c76a0de881905755"
+    },
+    {
+      "name": "QED.TwoLoop.jointEnergyFirstIntegral",
+      "path": "QED/Frozen/TwoLoop/JointEnergyFirstIntegral.lean",
+      "frozen_id": "twoloop.joint_energy_first_integral_v1",
+      "anchor_sha256": "ba225439c846b6076bf923192a62c138bcd6ee09f5c0b9b17a2d6476fb103634"
+    },
+    {
+      "name": "QED.VPChain.IsVPChain",
+      "path": "QED/Frozen/VPChain/IsVPChain.lean",
+      "frozen_id": "vpchain.is_v_p_chain_v1",
+      "anchor_sha256": "c041ea031b296f8d488cd02627c7c4061ac03918f76a886fb523d9af71b29884"
+    },
+    {
+      "name": "QED.Wick.FermionVertex",
+      "path": "QED/Frozen/Wick/FermionVertex.lean",
+      "frozen_id": "wick.fermion_vertex_v1",
+      "anchor_sha256": "899d180352e1ee01fb9e8fc0051a165b03e8182e01404c3829b226db857fa871"
+    },
+    {
+      "name": "QED.Wick.PhotonSlot",
+      "path": "QED/Frozen/Wick/PhotonSlot.lean",
+      "frozen_id": "wick.photon_slot_v1",
+      "anchor_sha256": "8ce329d9e6e5b6088c57b43aeee7fab58e4fb8847560c4c51c4f52ad3c93d3c3"
+    },
+    {
+      "name": "QED.Wick.VertexKind",
+      "path": "QED/Frozen/Wick/VertexKind.lean",
+      "frozen_id": "wick.vertex_kind_v1",
+      "anchor_sha256": "a4b03e171c250e514bdd97a41380c33e6a35c7764867f5a47a64825b91869839"
+    },
+    {
+      "name": "QED.Wick.VertexKind.instFintype",
+      "path": "QED/Frozen/Wick/VertexKindFintype.lean",
+      "frozen_id": "wick.vertex_kind_fintype_v1",
+      "anchor_sha256": "a2056c64189ccf36751d94cd0ce3201a3570dc0ab97a0f6f6716344d182a6f8d"
+    },
+    {
+      "name": "QED.Wick.VertexKind.order",
+      "path": "QED/Frozen/Wick/VertexKindOrder.lean",
+      "frozen_id": "wick.vertex_kind_order_v1",
+      "anchor_sha256": "610a412e4fbd8e517a101d6c9f4be5d1673b947c66ebacda683f2fb9b771ae8f"
+    },
+    {
+      "name": "QED.Wick.VertexKind.photonSlots",
+      "path": "QED/Frozen/Wick/VertexKindPhotonSlots.lean",
+      "frozen_id": "wick.vertex_kind_photon_slots_v1",
+      "anchor_sha256": "c12cc12457eabe596ad67d487c930bf40f47155a805ccc66fbfb4acaee18ace9"
+    },
+    {
+      "name": "QED.Wick.photonKey",
+      "path": "QED/Frozen/Wick/PhotonKey.lean",
+      "frozen_id": "wick.photon_key_v1",
+      "anchor_sha256": "e92177edb6f62f4d333c119a2ddba606aa041a309694fb84d86c922e093697c0"
+    },
+    {
+      "name": "QED.Wick.vertexFactor",
+      "path": "QED/Frozen/Wick/VertexFactor.lean",
+      "frozen_id": "wick.vertex_factor_v1",
+      "anchor_sha256": "0ed30345dfc4f850fa5617ed3ce39ac21a8695bfff4163592bd5bdd8a183118f"
+    },
+    {
+      "name": "QED.WickModel.ClosedLoop",
+      "path": "QED/Frozen/WickModel/ClosedLoop.lean",
+      "frozen_id": "wickmodel.closed_loop_v1",
+      "anchor_sha256": "bd04c008efe040ec5e5a09896a09146fe6cecaef5619def867b80e0a34e37c62"
+    },
+    {
+      "name": "QED.WickModel.Contraction",
+      "path": "QED/Frozen/WickModel/Contraction.lean",
+      "frozen_id": "wickmodel.contraction_v1",
+      "anchor_sha256": "3b474b9dcd03d750429c79ba3b252f337c9f9f6e3c4006a70c5e9d3f1f391b0d"
+    },
+    {
+      "name": "QED.WickModel.ExternalsAttached",
+      "path": "QED/Frozen/WickModel/ExternalsAttached.lean",
+      "frozen_id": "wickmodel.externals_attached_v1",
+      "anchor_sha256": "fa3c1e9ab4efc5eb0d3b80f94aa435f11b7fea1e392cb50bb8bc32b5e8f3d5dc"
+    },
+    {
+      "name": "QED.WickModel.FermionLine",
+      "path": "QED/Frozen/WickModel/FermionLine.lean",
+      "frozen_id": "wickmodel.fermion_line_v1",
+      "anchor_sha256": "a888e4910ff6f07c7dbfdc2b093268647b6b3ab35d20e8c17d17299b1fbc4572"
+    },
+    {
+      "name": "QED.WickModel.FermionLine.tail",
+      "path": "QED/Frozen/WickModel/FermionLineTail.lean",
+      "frozen_id": "wickmodel.fermion_line_tail_v1",
+      "anchor_sha256": "44c1becfe237695216dabd2b759cabffa0bd5c7674f0cc44e4cdb681c4591cc3"
+    },
+    {
+      "name": "QED.WickModel.IsBridge",
+      "path": "QED/Frozen/WickModel/IsBridge.lean",
+      "frozen_id": "wickmodel.is_bridge_v1",
+      "anchor_sha256": "13e855053a38d28106eae01d389d3b1d7006f34c6eec5bbcc700c0f4f836be10"
+    },
+    {
+      "name": "QED.WickModel.IsChord",
+      "path": "QED/Frozen/TwoLoop/IsChord.lean",
+      "frozen_id": "twoloop.is_chord_v1",
+      "anchor_sha256": "808340b6c6d030521f74fafe6840c72d2473feae73686c52b7d4e29810ae5d7c"
+    },
+    {
+      "name": "QED.WickModel.IsOnePI",
+      "path": "QED/Frozen/WickModel/IsOnePI.lean",
+      "frozen_id": "wickmodel.is_one_p_i_v1",
+      "anchor_sha256": "2963aee6a9e81a28e56568f7be6ed31d41804848ff5bd1190db576ca7c1c6a55"
+    },
+    {
+      "name": "QED.WickModel.Joined",
+      "path": "QED/Frozen/WickModel/Joined.lean",
+      "frozen_id": "wickmodel.joined_v1",
+      "anchor_sha256": "98bc4939e36c461b6db59274d91d578dbbbbd61aef41623d20683633cc9e12d5"
+    },
+    {
+      "name": "QED.WickModel.Line",
+      "path": "QED/Frozen/WickModel/Line.lean",
+      "frozen_id": "wickmodel.line_v1",
+      "anchor_sha256": "37230f4a2374145f7a30b5f36538d0f6098c858599f8e7d5cbd23815db1ef692"
+    },
+    {
+      "name": "QED.WickModel.Line.ends",
+      "path": "QED/Frozen/WickModel/LineEnds.lean",
+      "frozen_id": "wickmodel.line_ends_v1",
+      "anchor_sha256": "e6d78859fc710909cd86d96a5ed2cb690c5354542e62ae5494676281793d0f7b"
+    },
+    {
+      "name": "QED.WickModel.Line.label",
+      "path": "QED/Frozen/WickModel/LineLabel.lean",
+      "frozen_id": "wickmodel.line_label_v1",
+      "anchor_sha256": "5cb895033cb70e0845b07470439e9cf358edb1a540ec66aa50aa06d07bd70588"
+    },
+    {
+      "name": "QED.WickModel.Params",
+      "path": "QED/Frozen/WickModel/Params.lean",
+      "frozen_id": "wickmodel.params_v1",
+      "anchor_sha256": "1902b17a40a397f25a3b4a5243f14a84065afd4ecba94316390a14953b0ef7cf"
+    },
+    {
+      "name": "QED.WickModel.Params.loopCoeff",
+      "path": "QED/Frozen/WickModel/ParamsLoopCoeff.lean",
+      "frozen_id": "wickmodel.params_loop_coeff_v1",
+      "anchor_sha256": "2b025c3627e4718d06d801baaf1606d4610f37d37cd644e89915306c4eb072f2"
+    },
+    {
+      "name": "QED.WickModel.Params.mass",
+      "path": "QED/Frozen/WickModel/ParamsMass.lean",
+      "frozen_id": "wickmodel.params_mass_v1",
+      "anchor_sha256": "52f54a3910acf53e7aa0af5915b09611a9c2ce4002cc9def070e9b0fd03defe0"
+    },
+    {
+      "name": "QED.WickModel.PhotonLine",
+      "path": "QED/Frozen/WickModel/PhotonLine.lean",
+      "frozen_id": "wickmodel.photon_line_v1",
+      "anchor_sha256": "ec6cf4c7c97b83406963556bfaf206cbf7f0490e1a2ec764fa25ed19c4574c40"
+    },
+    {
+      "name": "QED.WickModel.PhotonLine.head",
+      "path": "QED/Frozen/WickModel/PhotonLineHead.lean",
+      "frozen_id": "wickmodel.photon_line_head_v1",
+      "anchor_sha256": "bebb1565b12366a7f7f23c26c3ae67ec8078d8ab78d93a575fb5ddfafcf9bf4f"
+    },
+    {
+      "name": "QED.WickModel.VerticesConnected",
+      "path": "QED/Frozen/WickModel/VerticesConnected.lean",
+      "frozen_id": "wickmodel.vertices_connected_v1",
+      "anchor_sha256": "0f9bebfeb93308facead9888433182c88123eb38d269408e774e157079c1d9ad"
+    },
+    {
+      "name": "QED.WickModel.chordMomentum",
+      "path": "QED/Frozen/TwoLoop/ChordMomentum.lean",
+      "frozen_id": "twoloop.chord_momentum_v1",
+      "anchor_sha256": "f07d08653110e9d9b947bedcacb3370d9657955e6c6c92ab99dc4bbf796b133c"
+    },
+    {
+      "name": "QED.WickModel.externalMomentum",
+      "path": "QED/Frozen/WickModel/ExternalMomentum.lean",
+      "frozen_id": "wickmodel.external_momentum_v1",
+      "anchor_sha256": "2b02941708c0de4d24ddaf5d6eb0b0655bd039aa4ef011012b6cde22e178af7b"
+    },
+    {
+      "name": "QED.WickModel.fermionSign",
+      "path": "QED/Frozen/WickModel/FermionSign.lean",
+      "frozen_id": "wickmodel.fermion_sign_v1",
+      "anchor_sha256": "bf653d14fa03e424c7ab3f70dafe3c36f3b4dffd8602bee20b36b31edf6ba41e"
+    },
+    {
+      "name": "QED.WickModel.lineMomentum₂",
+      "path": "QED/Frozen/TwoLoop/LineMomentum.lean",
+      "frozen_id": "twoloop.line_momentum_v1",
+      "anchor_sha256": "8efb72dbb75459ad762a899cb6c95f7143bca5828afd13c082dc2e27170cad91"
+    },
+    {
+      "name": "QED.WickModel.loopCount",
+      "path": "QED/Frozen/TwoLoop/LoopCount.lean",
+      "frozen_id": "twoloop.loop_count_v1",
+      "anchor_sha256": "bd6523a2db5d7108b9b5eaa6baa1c8be5ae9dc421594afcebd91763ed9801881"
+    },
+    {
+      "name": "QED.WickModel.photonMomentum₂",
+      "path": "QED/Frozen/TwoLoop/PhotonMomentum.lean",
+      "frozen_id": "twoloop.photon_momentum_v1",
+      "anchor_sha256": "0b1b3aec8ebfb0c878b09a3a883ab45553bdf70d2337699999ba338d4621bb91"
+    },
+    {
+      "name": "QED.WickModel.psiMomentum₂",
+      "path": "QED/Frozen/TwoLoop/PsiMomentum.lean",
+      "frozen_id": "twoloop.psi_momentum_v1",
+      "anchor_sha256": "fd6cd2a1c5e066e78dd90d895d9fb563a9125c7b794663159d9f6153695a5429"
+    }
+  ],
+  "reached": [
+    {
+      "name": "QED.Certificate478.GroupV",
+      "kind": "def",
+      "module": "certificates.«group-v-478».statements.GroupV",
+      "source_declaration": "QED.Certificate478.GroupV"
+    },
+    {
+      "name": "QED.Certificate478.OtherFive",
+      "kind": "def",
+      "module": "certificates.«group-v-478».statements.OtherFive",
+      "source_declaration": "QED.Certificate478.OtherFive"
+    },
+    {
+      "name": "QED.Certificate478.WholeSum",
+      "kind": "def",
+      "module": "certificates.«group-v-478».statements.WholeSum",
+      "source_declaration": "QED.Certificate478.WholeSum"
+    },
+    {
+      "name": "QED.ChainProof.SetALink.fstep",
+      "kind": "def",
+      "module": "QED.ChainProof.SetALinkSum",
+      "source_declaration": "QED.ChainProof.SetALink.fstep"
+    },
+    {
+      "name": "QED.ChainProof.SetALink.fvt",
+      "kind": "def",
+      "module": "QED.ChainProof.SetALinkSum",
+      "source_declaration": "QED.ChainProof.SetALink.fvt"
+    },
+    {
+      "name": "QED.ChainProof.SetEEnum.seLine",
+      "kind": "def",
+      "module": "QED.ChainProof.SetEEnumLine",
+      "source_declaration": "QED.ChainProof.SetEEnum.seLine"
+    },
+    {
+      "name": "QED.ChainProof.SetEEnum.seWalk",
+      "kind": "def",
+      "module": "QED.ChainProof.SetEEnumLine",
+      "source_declaration": "QED.ChainProof.SetEEnum.seWalk"
+    },
+    {
+      "name": "QED.ChainProof.SetEEnum.seWalk._f",
+      "kind": "def",
+      "module": "QED.ChainProof.SetEEnumLine",
+      "source_declaration": "QED.ChainProof.SetEEnum.seWalk"
+    },
+    {
+      "name": "QED.ChainProof.SetEEnum.seWalk.match_1",
+      "kind": "def",
+      "module": "QED.ChainProof.SetEEnumLine",
+      "source_declaration": "QED.ChainProof.SetEEnum.seWalk"
+    },
+    {
+      "name": "QED.Dirac.gamma",
+      "kind": "def",
+      "module": "QED.Frozen.Algebra.Gamma",
+      "source_declaration": "QED.Dirac.gamma"
+    },
+    {
+      "name": "QED.Dirac.gamma.match_1",
+      "kind": "def",
+      "module": "QED.Frozen.Algebra.Gamma",
+      "source_declaration": "QED.Dirac.gamma"
+    },
+    {
+      "name": "QED.Dirac.lorentzGen",
+      "kind": "def",
+      "module": "QED.Frozen.Algebra.LorentzGen",
+      "source_declaration": "QED.Dirac.lorentzGen"
+    },
+    {
+      "name": "QED.Dirac.slash",
+      "kind": "def",
+      "module": "QED.Frozen.Algebra.Slash",
+      "source_declaration": "QED.Dirac.slash"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Allocation",
+      "kind": "inductive",
+      "module": "QED.FourLoop.GroupV.Coefficient",
+      "source_declaration": "QED.FourLoop.GroupV.Allocation"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Allocation.IsOnShell",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.Coefficient",
+      "source_declaration": "QED.FourLoop.GroupV.Allocation.IsOnShell"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Allocation.dressedLine",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.Coefficient",
+      "source_declaration": "QED.FourLoop.GroupV.Allocation"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Allocation.mk",
+      "kind": "constructor",
+      "module": "QED.FourLoop.GroupV.Coefficient",
+      "source_declaration": "QED.FourLoop.GroupV.Allocation"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Allocation.polarization",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.Coefficient",
+      "source_declaration": "QED.FourLoop.GroupV.Allocation"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Allocation.polarizationChain",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.Coefficient",
+      "source_declaration": "QED.FourLoop.GroupV.Allocation"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Allocation.remainder",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.Coefficient",
+      "source_declaration": "QED.FourLoop.GroupV.Allocation.remainder"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Allocation.twoLoopPolarization",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.Coefficient",
+      "source_declaration": "QED.FourLoop.GroupV.Allocation"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsCloseTo",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.Coefficient",
+      "source_declaration": "QED.FourLoop.GroupV.IsCloseTo"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsGroupVCoefficient",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.Coefficient",
+      "source_declaration": "QED.FourLoop.GroupV.IsGroupVCoefficient"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsInOtherFiveSets",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.OtherFiveSets",
+      "source_declaration": "QED.FourLoop.GroupV.IsInOtherFiveSets"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsOtherFiveSetsCoefficient",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.OtherFiveSets",
+      "source_declaration": "QED.FourLoop.GroupV.IsOtherFiveSetsCoefficient"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsSelectedCloseTo",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.SetOneFamily",
+      "source_declaration": "QED.FourLoop.GroupV.IsSelectedCloseTo"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsSelectedCoefficient",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.SetOneFamily",
+      "source_declaration": "QED.FourLoop.GroupV.IsSelectedCoefficient"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsSelectedVertexLimit",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.SetOneFamily",
+      "source_declaration": "QED.FourLoop.GroupV.IsSelectedVertexLimit"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsSides",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.SetThreeFamily",
+      "source_declaration": "QED.FourLoop.GroupV.IsSides"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.IsVertexLimit",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.Coefficient",
+      "source_declaration": "QED.FourLoop.GroupV.IsVertexLimit"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.Triple",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.Coefficient",
+      "source_declaration": "QED.FourLoop.GroupV.Triple"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.crossingCount",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.SetThreeFamily",
+      "source_declaration": "QED.FourLoop.GroupV.crossingCount"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.linePosition",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.SetThreeFamily",
+      "source_declaration": "QED.FourLoop.GroupV.linePosition"
+    },
+    {
+      "name": "QED.FourLoop.GroupV.orderOn",
+      "kind": "def",
+      "module": "QED.FourLoop.GroupV.SetThreeFamily",
+      "source_declaration": "QED.FourLoop.GroupV.orderOn"
+    },
+    {
+      "name": "QED.FourLoop.IsOrderNineCoefficient",
+      "kind": "def",
+      "module": "QED.Frozen.FourLoop.IsOrderNineCoefficient",
+      "source_declaration": "QED.FourLoop.IsOrderNineCoefficient"
+    },
+    {
+      "name": "QED.FourLoop.Shares.IsDressedLineShareOnShell",
+      "kind": "def",
+      "module": "QED.FourLoop.Shares.DressedLine",
+      "source_declaration": "QED.FourLoop.Shares.IsDressedLineShareOnShell"
+    },
+    {
+      "name": "QED.FourLoop.Shares.IsSetCSelfEnergy",
+      "kind": "def",
+      "module": "QED.FourLoop.Shares.DressedLine",
+      "source_declaration": "QED.FourLoop.Shares.IsSetCSelfEnergy"
+    },
+    {
+      "name": "QED.FourLoop.Shares.IsTwoLoopVPSelfEnergy",
+      "kind": "def",
+      "module": "QED.Frozen.FourLoop.IsTwoLoopVPSelfEnergy",
+      "source_declaration": "QED.FourLoop.Shares.IsTwoLoopVPSelfEnergy"
+    },
+    {
+      "name": "QED.FourLoop.Shares.IsTwoLoopVPShareOnShell",
+      "kind": "def",
+      "module": "QED.Frozen.FourLoop.IsTwoLoopVPShareOnShell",
+      "source_declaration": "QED.FourLoop.Shares.IsTwoLoopVPShareOnShell"
+    },
+    {
+      "name": "QED.FourLoop.Shares.IsVPChainSelfEnergy",
+      "kind": "def",
+      "module": "QED.Frozen.FourLoop.IsVPChainSelfEnergy",
+      "source_declaration": "QED.FourLoop.Shares.IsVPChainSelfEnergy"
+    },
+    {
+      "name": "QED.FourLoop.Shares.IsVPChainTwoShareOnShell",
+      "kind": "def",
+      "module": "QED.Frozen.FourLoop.IsVPChainTwoShareOnShell",
+      "source_declaration": "QED.FourLoop.Shares.IsVPChainTwoShareOnShell"
+    },
+    {
+      "name": "QED.FourLoop.Shares.withLineShares",
+      "kind": "def",
+      "module": "QED.FourLoop.Shares.DressedLine",
+      "source_declaration": "QED.FourLoop.Shares.withLineShares"
+    },
+    {
+      "name": "QED.FourLoop.electronFlavors",
+      "kind": "def",
+      "module": "QED.Frozen.FourLoop.ElectronFlavors",
+      "source_declaration": "QED.FourLoop.electronFlavors"
+    },
+    {
+      "name": "QED.FourLoop.levelTwoRemainder",
+      "kind": "def",
+      "module": "QED.FourLoop.Groups.TransferThree",
+      "source_declaration": "QED.FourLoop.levelTwoRemainder"
+    },
+    {
+      "name": "QED.FourLoop.lineRemainder",
+      "kind": "def",
+      "module": "QED.FourLoop.Groups.TransferThree",
+      "source_declaration": "QED.FourLoop.lineRemainder"
+    },
+    {
+      "name": "QED.Graded.Counterterms",
+      "kind": "inductive",
+      "module": "QED.Frozen.Graded.Counterterms",
+      "source_declaration": "QED.Graded.Counterterms"
+    },
+    {
+      "name": "QED.Graded.Counterterms.dm",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.Counterterms",
+      "source_declaration": "QED.Graded.Counterterms"
+    },
+    {
+      "name": "QED.Graded.Counterterms.d₁",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.Counterterms",
+      "source_declaration": "QED.Graded.Counterterms"
+    },
+    {
+      "name": "QED.Graded.Counterterms.d₂",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.Counterterms",
+      "source_declaration": "QED.Graded.Counterterms"
+    },
+    {
+      "name": "QED.Graded.Counterterms.d₃",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.Counterterms",
+      "source_declaration": "QED.Graded.Counterterms"
+    },
+    {
+      "name": "QED.Graded.Counterterms.mk",
+      "kind": "constructor",
+      "module": "QED.Frozen.Graded.Counterterms",
+      "source_declaration": "QED.Graded.Counterterms"
+    },
+    {
+      "name": "QED.Graded.Counterterms.withLevel",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.CountertermsWithLevel",
+      "source_declaration": "QED.Graded.Counterterms.withLevel"
+    },
+    {
+      "name": "QED.Graded.CtVertex",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.CtVertex",
+      "source_declaration": "QED.Graded.CtVertex"
+    },
+    {
+      "name": "QED.Graded.Flavoring",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.Flavoring",
+      "source_declaration": "QED.Graded.Flavoring"
+    },
+    {
+      "name": "QED.Graded.Grading",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.Grading",
+      "source_declaration": "QED.Graded.Grading"
+    },
+    {
+      "name": "QED.Graded.IsChargeNormalizedAt",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.IsChargeNormalizedAt",
+      "source_declaration": "QED.Graded.IsChargeNormalizedAt"
+    },
+    {
+      "name": "QED.Graded.IsChargeNormalizedSelAt",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.IsChargeNormalizedSelAt",
+      "source_declaration": "QED.Graded.IsChargeNormalizedSelAt"
+    },
+    {
+      "name": "QED.Graded.IsFamilyVertexLimit",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.IsFamilyVertexLimit",
+      "source_declaration": "QED.Graded.IsFamilyVertexLimit"
+    },
+    {
+      "name": "QED.Graded.IsOnShellAt",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.IsOnShellAt",
+      "source_declaration": "QED.Graded.IsOnShellAt"
+    },
+    {
+      "name": "QED.Graded.IsOnShellSelAt",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.IsOnShellSelAt",
+      "source_declaration": "QED.Graded.IsOnShellSelAt"
+    },
+    {
+      "name": "QED.Graded.IsPhotonOnShellAt",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.IsPhotonOnShellAt",
+      "source_declaration": "QED.Graded.IsPhotonOnShellAt"
+    },
+    {
+      "name": "QED.Graded.IsRenormalizedThrough",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.IsRenormalizedThrough",
+      "source_declaration": "QED.Graded.IsRenormalizedThrough"
+    },
+    {
+      "name": "QED.Graded.Preserves",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.Preserves",
+      "source_declaration": "QED.Graded.Preserves"
+    },
+    {
+      "name": "QED.Graded.contractionAmplitude",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.ContractionAmplitude",
+      "source_declaration": "QED.Graded.contractionAmplitude"
+    },
+    {
+      "name": "QED.Graded.contractionValue",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.ContractionValue",
+      "source_declaration": "QED.Graded.contractionValue"
+    },
+    {
+      "name": "QED.Graded.familyVertex",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.FamilyVertex",
+      "source_declaration": "QED.Graded.familyVertex"
+    },
+    {
+      "name": "QED.Graded.fermionFlavor",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.FermionFlavor",
+      "source_declaration": "QED.Graded.fermionFlavor"
+    },
+    {
+      "name": "QED.Graded.fermionFlavor.match_1",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.FermionFlavor",
+      "source_declaration": "QED.Graded.fermionFlavor"
+    },
+    {
+      "name": "QED.Graded.gradedOrder",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.GradedOrder",
+      "source_declaration": "QED.Graded.gradedOrder"
+    },
+    {
+      "name": "QED.Graded.leptonRep",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.LeptonRep",
+      "source_declaration": "QED.Graded.leptonRep"
+    },
+    {
+      "name": "QED.Graded.leptonRep.match_1",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.LeptonRep",
+      "source_declaration": "QED.Graded.leptonRep"
+    },
+    {
+      "name": "QED.Graded.loopWeight",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.LoopWeight",
+      "source_declaration": "QED.Graded.loopWeight"
+    },
+    {
+      "name": "QED.Graded.onePIPart",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.OnePIPart",
+      "source_declaration": "QED.Graded.onePIPart"
+    },
+    {
+      "name": "QED.Graded.regulatedAmplitude",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.RegulatedAmplitude",
+      "source_declaration": "QED.Graded.regulatedAmplitude"
+    },
+    {
+      "name": "QED.Graded.selectedPart",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.SelectedPart",
+      "source_declaration": "QED.Graded.selectedPart"
+    },
+    {
+      "name": "QED.Graded.selfEnergyPart",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.SelfEnergyPart",
+      "source_declaration": "QED.Graded.selfEnergyPart"
+    },
+    {
+      "name": "QED.Graded.selfEnergySelPart",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.SelfEnergySelPart",
+      "source_declaration": "QED.Graded.selfEnergySelPart"
+    },
+    {
+      "name": "QED.Graded.vacuumPolarizationPart",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.VacuumPolarizationPart",
+      "source_declaration": "QED.Graded.vacuumPolarizationPart"
+    },
+    {
+      "name": "QED.Graded.vertexPart",
+      "kind": "def",
+      "module": "QED.Frozen.Graded.VertexPart",
+      "source_declaration": "QED.Graded.vertexPart"
+    },
+    {
+      "name": "QED.Lepton.Flavors",
+      "kind": "inductive",
+      "module": "QED.Frozen.Lepton.Flavors",
+      "source_declaration": "QED.Lepton.Flavors"
+    },
+    {
+      "name": "QED.Lepton.Flavors.coeff",
+      "kind": "def",
+      "module": "QED.Frozen.Lepton.Flavors",
+      "source_declaration": "QED.Lepton.Flavors"
+    },
+    {
+      "name": "QED.Lepton.Flavors.mass",
+      "kind": "def",
+      "module": "QED.Frozen.Lepton.Flavors",
+      "source_declaration": "QED.Lepton.Flavors"
+    },
+    {
+      "name": "QED.Lepton.Flavors.mk",
+      "kind": "constructor",
+      "module": "QED.Frozen.Lepton.Flavors",
+      "source_declaration": "QED.Lepton.Flavors"
+    },
+    {
+      "name": "QED.Lepton.Flavors.openLine",
+      "kind": "def",
+      "module": "QED.Frozen.Lepton.Flavors",
+      "source_declaration": "QED.Lepton.Flavors"
+    },
+    {
+      "name": "QED.Lepton.HeavyLepton",
+      "kind": "inductive",
+      "module": "QED.Frozen.Lepton.HeavyLepton",
+      "source_declaration": "QED.Lepton.HeavyLepton"
+    },
+    {
+      "name": "QED.Lepton.HeavyLepton.M₁",
+      "kind": "def",
+      "module": "QED.Frozen.Lepton.HeavyLepton",
+      "source_declaration": "QED.Lepton.HeavyLepton"
+    },
+    {
+      "name": "QED.Lepton.HeavyLepton.M₂",
+      "kind": "def",
+      "module": "QED.Frozen.Lepton.HeavyLepton",
+      "source_declaration": "QED.Lepton.HeavyLepton"
+    },
+    {
+      "name": "QED.Lepton.HeavyLepton.c₁",
+      "kind": "def",
+      "module": "QED.Frozen.Lepton.HeavyLepton",
+      "source_declaration": "QED.Lepton.HeavyLepton"
+    },
+    {
+      "name": "QED.Lepton.HeavyLepton.c₂",
+      "kind": "def",
+      "module": "QED.Frozen.Lepton.HeavyLepton",
+      "source_declaration": "QED.Lepton.HeavyLepton"
+    },
+    {
+      "name": "QED.Lepton.HeavyLepton.m",
+      "kind": "def",
+      "module": "QED.Frozen.Lepton.HeavyLepton",
+      "source_declaration": "QED.Lepton.HeavyLepton"
+    },
+    {
+      "name": "QED.Lepton.HeavyLepton.mk",
+      "kind": "constructor",
+      "module": "QED.Frozen.Lepton.HeavyLepton",
+      "source_declaration": "QED.Lepton.HeavyLepton"
+    },
+    {
+      "name": "QED.Lepton.leptonFlavors",
+      "kind": "def",
+      "module": "QED.Frozen.Lepton.LeptonFlavors",
+      "source_declaration": "QED.Lepton.leptonFlavors"
+    },
+    {
+      "name": "QED.Minkowski.dot",
+      "kind": "def",
+      "module": "QED.Frozen.Algebra.Dot",
+      "source_declaration": "QED.Minkowski.dot"
+    },
+    {
+      "name": "QED.Minkowski.lower",
+      "kind": "def",
+      "module": "QED.Frozen.Algebra.Lower",
+      "source_declaration": "QED.Minkowski.lower"
+    },
+    {
+      "name": "QED.Minkowski.metric",
+      "kind": "def",
+      "module": "QED.Frozen.Algebra.Metric",
+      "source_declaration": "QED.Minkowski.metric"
+    },
+    {
+      "name": "QED.OneLoop.IsFormFactorPair",
+      "kind": "def",
+      "module": "QED.Frozen.OneLoop.IsFormFactorPair",
+      "source_declaration": "QED.OneLoop.IsFormFactorPair"
+    },
+    {
+      "name": "QED.OneLoop.electronPropagator",
+      "kind": "def",
+      "module": "QED.Frozen.OneLoop.ElectronPropagator",
+      "source_declaration": "QED.OneLoop.electronPropagator"
+    },
+    {
+      "name": "QED.OneLoop.photonPropagator",
+      "kind": "def",
+      "module": "QED.Frozen.OneLoop.PhotonPropagator",
+      "source_declaration": "QED.OneLoop.photonPropagator"
+    },
+    {
+      "name": "QED.OrderNine.Ct",
+      "kind": "def",
+      "module": "QED.FourLoop.Statement.OrderNineTarget",
+      "source_declaration": "QED.OrderNine.Ct"
+    },
+    {
+      "name": "QED.OrderNine.Cutoffs",
+      "kind": "def",
+      "module": "QED.FourLoop.Statement.OrderNineBlocks",
+      "source_declaration": "QED.OrderNine.Cutoffs"
+    },
+    {
+      "name": "QED.OrderNine.Fields",
+      "kind": "def",
+      "module": "QED.FourLoop.Statement.OrderNineTarget",
+      "source_declaration": "QED.OrderNine.Fields"
+    },
+    {
+      "name": "QED.OrderNine.Momentum",
+      "kind": "def",
+      "module": "QED.FourLoop.Statement.OrderNineTarget",
+      "source_declaration": "QED.OrderNine.Momentum"
+    },
+    {
+      "name": "QED.OrderNine.Selection",
+      "kind": "def",
+      "module": "QED.FourLoop.Statement.OrderNineSplit",
+      "source_declaration": "QED.OrderNine.Selection"
+    },
+    {
+      "name": "QED.OrderNine.Vertex",
+      "kind": "def",
+      "module": "QED.FourLoop.Statement.OrderNineTarget",
+      "source_declaration": "QED.OrderNine.Vertex"
+    },
+    {
+      "name": "QED.OrderNine.flavors",
+      "kind": "def",
+      "module": "QED.FourLoop.Statement.OrderNineTarget",
+      "source_declaration": "QED.OrderNine.flavors"
+    },
+    {
+      "name": "QED.OrderNine.observable",
+      "kind": "def",
+      "module": "QED.FourLoop.Statement.OrderNineTarget",
+      "source_declaration": "QED.OrderNine.observable"
+    },
+    {
+      "name": "QED.OrderNine.shell",
+      "kind": "def",
+      "module": "QED.FourLoop.Statement.OrderNineTarget",
+      "source_declaration": "QED.OrderNine.shell"
+    },
+    {
+      "name": "QED.OrderNine.test",
+      "kind": "def",
+      "module": "QED.FourLoop.Statement.OrderNineTarget",
+      "source_declaration": "QED.OrderNine.test"
+    },
+    {
+      "name": "QED.OrderNine.through",
+      "kind": "def",
+      "module": "QED.FourLoop.Statement.OrderNineTarget",
+      "source_declaration": "QED.OrderNine.through"
+    },
+    {
+      "name": "QED.ThreeLoop.IsOpenLineOnly",
+      "kind": "def",
+      "module": "QED.Frozen.ThreeLoop.IsOpenLineOnly",
+      "source_declaration": "QED.ThreeLoop.IsOpenLineOnly"
+    },
+    {
+      "name": "QED.ThreeLoop.IsSetA",
+      "kind": "def",
+      "module": "QED.Frozen.ThreeLoop.IsSetA",
+      "source_declaration": "QED.ThreeLoop.IsSetA"
+    },
+    {
+      "name": "QED.ThreeLoop.IsSetC",
+      "kind": "def",
+      "module": "QED.Frozen.ThreeLoop.IsSetC",
+      "source_declaration": "QED.ThreeLoop.IsSetC"
+    },
+    {
+      "name": "QED.ThreeLoop.IsVPSelfEnergy",
+      "kind": "def",
+      "module": "QED.Frozen.ThreeLoop.IsVPSelfEnergy",
+      "source_declaration": "QED.ThreeLoop.IsVPSelfEnergy"
+    },
+    {
+      "name": "QED.ThreeLoop.IsVPShareOnShell",
+      "kind": "def",
+      "module": "QED.Frozen.ThreeLoop.IsVPShareOnShell",
+      "source_declaration": "QED.ThreeLoop.IsVPShareOnShell"
+    },
+    {
+      "name": "QED.ThreeLoop.a1SixLR",
+      "kind": "def",
+      "module": "QED.Frozen.ThreeLoop.A1SixLR",
+      "source_declaration": "QED.ThreeLoop.a1SixLR"
+    },
+    {
+      "name": "QED.ThreeLoop.noLoopRemainder",
+      "kind": "def",
+      "module": "QED.Frozen.ThreeLoop.NoLoopRemainder",
+      "source_declaration": "QED.ThreeLoop.noLoopRemainder"
+    },
+    {
+      "name": "QED.TwoLoop.a1Four",
+      "kind": "def",
+      "module": "QED.Frozen.TwoLoop.A1Four",
+      "source_declaration": "QED.TwoLoop.a1Four"
+    },
+    {
+      "name": "QED.TwoLoop.jointEnergyFirstIntegral",
+      "kind": "def",
+      "module": "QED.Frozen.TwoLoop.JointEnergyFirstIntegral",
+      "source_declaration": "QED.TwoLoop.jointEnergyFirstIntegral"
+    },
+    {
+      "name": "QED.VPChain.IsVPChain",
+      "kind": "def",
+      "module": "QED.Frozen.VPChain.IsVPChain",
+      "source_declaration": "QED.VPChain.IsVPChain"
+    },
+    {
+      "name": "QED.Wick.FermionVertex",
+      "kind": "def",
+      "module": "QED.Frozen.Wick.FermionVertex",
+      "source_declaration": "QED.Wick.FermionVertex"
+    },
+    {
+      "name": "QED.Wick.PhotonSlot",
+      "kind": "def",
+      "module": "QED.Frozen.Wick.PhotonSlot",
+      "source_declaration": "QED.Wick.PhotonSlot"
+    },
+    {
+      "name": "QED.Wick.VertexKind",
+      "kind": "inductive",
+      "module": "QED.Frozen.Wick.VertexKind",
+      "source_declaration": "QED.Wick.VertexKind"
+    },
+    {
+      "name": "QED.Wick.VertexKind.casesOn",
+      "kind": "def",
+      "module": "QED.Frozen.Wick.VertexKind",
+      "source_declaration": "QED.Wick.VertexKind"
+    },
+    {
+      "name": "QED.Wick.VertexKind.ctorIdx",
+      "kind": "def",
+      "module": "QED.Frozen.Wick.VertexKind",
+      "source_declaration": "QED.Wick.VertexKind"
+    },
+    {
+      "name": "QED.Wick.VertexKind.fermionCt",
+      "kind": "constructor",
+      "module": "QED.Frozen.Wick.VertexKind",
+      "source_declaration": "QED.Wick.VertexKind"
+    },
+    {
+      "name": "QED.Wick.VertexKind.gauge",
+      "kind": "constructor",
+      "module": "QED.Frozen.Wick.VertexKind",
+      "source_declaration": "QED.Wick.VertexKind"
+    },
+    {
+      "name": "QED.Wick.VertexKind.gaugeCt",
+      "kind": "constructor",
+      "module": "QED.Frozen.Wick.VertexKind",
+      "source_declaration": "QED.Wick.VertexKind"
+    },
+    {
+      "name": "QED.Wick.VertexKind.instFintype",
+      "kind": "def",
+      "module": "QED.Frozen.Wick.VertexKindFintype",
+      "source_declaration": "QED.Wick.VertexKind.instFintype"
+    },
+    {
+      "name": "QED.Wick.VertexKind.order",
+      "kind": "def",
+      "module": "QED.Frozen.Wick.VertexKindOrder",
+      "source_declaration": "QED.Wick.VertexKind.order"
+    },
+    {
+      "name": "QED.Wick.VertexKind.photonCt",
+      "kind": "constructor",
+      "module": "QED.Frozen.Wick.VertexKind",
+      "source_declaration": "QED.Wick.VertexKind"
+    },
+    {
+      "name": "QED.Wick.VertexKind.photonSlots",
+      "kind": "def",
+      "module": "QED.Frozen.Wick.VertexKindPhotonSlots",
+      "source_declaration": "QED.Wick.VertexKind.photonSlots"
+    },
+    {
+      "name": "QED.Wick.VertexKind.photonSlots.match_1",
+      "kind": "def",
+      "module": "QED.Frozen.Wick.VertexKindPhotonSlots",
+      "source_declaration": "QED.Wick.VertexKind.photonSlots"
+    },
+    {
+      "name": "QED.Wick.VertexKind.rec",
+      "kind": "recursor",
+      "module": "QED.Frozen.Wick.VertexKind",
+      "source_declaration": "QED.Wick.VertexKind"
+    },
+    {
+      "name": "QED.Wick.instDecidableEqVertexKind",
+      "kind": "def",
+      "module": "QED.Frozen.Wick.VertexKind",
+      "source_declaration": "QED.Wick.VertexKind"
+    },
+    {
+      "name": "QED.Wick.photonKey",
+      "kind": "def",
+      "module": "QED.Frozen.Wick.PhotonKey",
+      "source_declaration": "QED.Wick.photonKey"
+    },
+    {
+      "name": "QED.Wick.vertexFactor",
+      "kind": "def",
+      "module": "QED.Frozen.Wick.VertexFactor",
+      "source_declaration": "QED.Wick.vertexFactor"
+    },
+    {
+      "name": "QED.Wick.vertexFactor.match_1",
+      "kind": "def",
+      "module": "QED.Frozen.Wick.VertexFactor",
+      "source_declaration": "QED.Wick.vertexFactor"
+    },
+    {
+      "name": "QED.WickModel.ClosedLoop",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.ClosedLoop",
+      "source_declaration": "QED.WickModel.ClosedLoop"
+    },
+    {
+      "name": "QED.WickModel.Contraction",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Contraction",
+      "source_declaration": "QED.WickModel.Contraction"
+    },
+    {
+      "name": "QED.WickModel.ExternalsAttached",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.ExternalsAttached",
+      "source_declaration": "QED.WickModel.ExternalsAttached"
+    },
+    {
+      "name": "QED.WickModel.FermionLine",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.FermionLine",
+      "source_declaration": "QED.WickModel.FermionLine"
+    },
+    {
+      "name": "QED.WickModel.FermionLine.tail",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.FermionLineTail",
+      "source_declaration": "QED.WickModel.FermionLine.tail"
+    },
+    {
+      "name": "QED.WickModel.IsBridge",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.IsBridge",
+      "source_declaration": "QED.WickModel.IsBridge"
+    },
+    {
+      "name": "QED.WickModel.IsChord",
+      "kind": "def",
+      "module": "QED.Frozen.TwoLoop.IsChord",
+      "source_declaration": "QED.WickModel.IsChord"
+    },
+    {
+      "name": "QED.WickModel.IsOnePI",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.IsOnePI",
+      "source_declaration": "QED.WickModel.IsOnePI"
+    },
+    {
+      "name": "QED.WickModel.Joined",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Joined",
+      "source_declaration": "QED.WickModel.Joined"
+    },
+    {
+      "name": "QED.WickModel.Line",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Line",
+      "source_declaration": "QED.WickModel.Line"
+    },
+    {
+      "name": "QED.WickModel.Line.ends",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.LineEnds",
+      "source_declaration": "QED.WickModel.Line.ends"
+    },
+    {
+      "name": "QED.WickModel.Line.ends.match_1",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.LineEnds",
+      "source_declaration": "QED.WickModel.Line.ends"
+    },
+    {
+      "name": "QED.WickModel.Line.label",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.LineLabel",
+      "source_declaration": "QED.WickModel.Line.label"
+    },
+    {
+      "name": "QED.WickModel.Params",
+      "kind": "inductive",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.M₁",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.M₂",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.c₁",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.c₂",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.e",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.loopCoeff",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.ParamsLoopCoeff",
+      "source_declaration": "QED.WickModel.Params.loopCoeff"
+    },
+    {
+      "name": "QED.WickModel.Params.m",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.mass",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.ParamsMass",
+      "source_declaration": "QED.WickModel.Params.mass"
+    },
+    {
+      "name": "QED.WickModel.Params.mk",
+      "kind": "constructor",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.mγ",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.Λ",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.δm",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.δ₁",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.δ₂",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.δ₃",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.Params.ε",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.Params",
+      "source_declaration": "QED.WickModel.Params"
+    },
+    {
+      "name": "QED.WickModel.PhotonLine",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.PhotonLine",
+      "source_declaration": "QED.WickModel.PhotonLine"
+    },
+    {
+      "name": "QED.WickModel.PhotonLine.head",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.PhotonLineHead",
+      "source_declaration": "QED.WickModel.PhotonLine.head"
+    },
+    {
+      "name": "QED.WickModel.VerticesConnected",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.VerticesConnected",
+      "source_declaration": "QED.WickModel.VerticesConnected"
+    },
+    {
+      "name": "QED.WickModel.chordMomentum",
+      "kind": "def",
+      "module": "QED.Frozen.TwoLoop.ChordMomentum",
+      "source_declaration": "QED.WickModel.chordMomentum"
+    },
+    {
+      "name": "QED.WickModel.externalMomentum",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.ExternalMomentum",
+      "source_declaration": "QED.WickModel.externalMomentum"
+    },
+    {
+      "name": "QED.WickModel.fermionSign",
+      "kind": "def",
+      "module": "QED.Frozen.WickModel.FermionSign",
+      "source_declaration": "QED.WickModel.fermionSign"
+    },
+    {
+      "name": "QED.WickModel.lineMomentum₂",
+      "kind": "def",
+      "module": "QED.Frozen.TwoLoop.LineMomentum",
+      "source_declaration": "QED.WickModel.lineMomentum₂"
+    },
+    {
+      "name": "QED.WickModel.loopCount",
+      "kind": "def",
+      "module": "QED.Frozen.TwoLoop.LoopCount",
+      "source_declaration": "QED.WickModel.loopCount"
+    },
+    {
+      "name": "QED.WickModel.photonMomentum₂",
+      "kind": "def",
+      "module": "QED.Frozen.TwoLoop.PhotonMomentum",
+      "source_declaration": "QED.WickModel.photonMomentum₂"
+    },
+    {
+      "name": "QED.WickModel.psiMomentum₂",
+      "kind": "def",
+      "module": "QED.Frozen.TwoLoop.PsiMomentum",
+      "source_declaration": "QED.WickModel.psiMomentum₂"
+    },
+    {
+      "name": "QED.WickModel.psiMomentum₂.match_1",
+      "kind": "def",
+      "module": "QED.Frozen.TwoLoop.PsiMomentum",
+      "source_declaration": "QED.WickModel.psiMomentum₂"
+    }
+  ],
+  "elaboration_lemmas": [],
+  "hash_baseline": null,
+  "standalone_normalized_hash_baseline": {
+    "QED.Certificate478.GroupV": {
+      "type": "0dc5f67c6c1fcbdbe379f66b580e90ffb7e78dbe26807f980bfc5aae46b41368",
+      "value": "6debe1a0310c2cf9e25a5bb9542ae38e1794166e1a7fd6a7a3a7ffdc956e77b1"
+    },
+    "QED.Certificate478.OtherFive": {
+      "type": "0dc5f67c6c1fcbdbe379f66b580e90ffb7e78dbe26807f980bfc5aae46b41368",
+      "value": "ba08f9f3b774c22db12de4b01f2a3a9984be4070f8eed544c90e6ca0df860cc9"
+    },
+    "QED.Certificate478.WholeSum": {
+      "type": "0dc5f67c6c1fcbdbe379f66b580e90ffb7e78dbe26807f980bfc5aae46b41368",
+      "value": "84725c250bd7fafa82f780bfbd3631a64a277713add6a8bcdb23019a2a625b0e"
+    },
+    "QED.ChainProof.SetALink.fstep": {
+      "type": "da5955a2d5d91267fff1ce28b2c3bb17b7018322362e4deef4e7b269fe1da4c0",
+      "value": "240309894850bf0b36a82381def63f0c811ea970a01cc71a6fc7d214d0ad0b57"
+    },
+    "QED.ChainProof.SetALink.fvt": {
+      "type": "1913f05c18f53237f4a9d850b0b6ddad1525e5a9b7d35b9ca82e380d2f1d761c",
+      "value": "93412cb93bdd2f11267985a8dfbca1114a511ee5a5aeab0f32405fbe6ad6b86b"
+    },
+    "QED.ChainProof.SetEEnum.seLine": {
+      "type": "fa4ce1cb497adf6b4f2eef7a6f93866f6f7897ac2eecadf4146098d6969a011f",
+      "value": "39b64c7dc1957540d76af27a0ea92c2b8aeb6684128fef1b4f2adcdea22c1d94"
+    },
+    "QED.ChainProof.SetEEnum.seWalk": {
+      "type": "e5e01364c6a6dcc99ea48a204ccd2583c76fde0cbff3e1c34b2a34872bd49bb4",
+      "value": "661c8b0e77dc44a1d02d6c68bce80ec863844d0b3cbce7f3b08ce8da58e17a86"
+    },
+    "QED.ChainProof.SetEEnum.seWalk._f": {
+      "type": "dc4a5e9a0a2310d481c2e25dc0f95d7e0096816909f69dc6797dc2267bcd93b2",
+      "value": "a196beaf3e63a4f2ead23d19817ccfeca8d41876b516be74295e75020ed7c39a"
+    },
+    "QED.ChainProof.SetEEnum.seWalk.match_1": {
+      "type": "eb3f0e598277b33444bf649fde8696e5b9722d3b92b0708a306a4b5da2470516",
+      "value": "1310369a1bbc89e93d218b33b7523121647019bd272f7274f318f925aa8750b1"
+    },
+    "QED.Dirac.gamma": {
+      "type": "7ae3aa5f9b971bc6786b76da3394a2bfba12f759f07afd30c59103cba646c9ee",
+      "value": "b059c22b75a478b9025abfbf83b9d9d3369c694903d689db5ac8e488a97ea019"
+    },
+    "QED.Dirac.gamma.match_1": {
+      "type": "caf9d84d053d4a115344cc61ca9b4160f7dd35a48099169d544ffddc76c08afa",
+      "value": "de432f419dd9c7e466ccd7ec31449e714c0c39d48194483adbd6d73dceefa6a3"
+    },
+    "QED.Dirac.lorentzGen": {
+      "type": "28a3858d8426f77a94bcd3c928dba8e91892695e1b1c274cc1d58bdda4d34256",
+      "value": "6b1ceaccf2c42dee3c9096c9450a0f18454f03fe7da4eb97148258d372d0a2ad"
+    },
+    "QED.Dirac.slash": {
+      "type": "26396855f096f49b87033f228b2dfe2a871512adbd0afe203534d4e78ec3e50d",
+      "value": "e36dfeb517cf69980d6d03ff385c0848cbd6451411878d716c8030fd794e487a"
+    },
+    "QED.FourLoop.GroupV.Allocation": {
+      "type": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "value": "-"
+    },
+    "QED.FourLoop.GroupV.Allocation.IsOnShell": {
+      "type": "3e7c92ff444da589fd6491c87fc6dadc7761f0e2ab79ad6797ddb0ad02a8d397",
+      "value": "c0e7390845cbf3f6e901fbb4fa0381d68a2efefb86f8cca8dea587fe7703d3e5"
+    },
+    "QED.FourLoop.GroupV.Allocation.dressedLine": {
+      "type": "c60c0f3de732a13ac5f74c791f548d3fdc319b5e38cdf0e6223ea1b31cc65e1d",
+      "value": "540f12462095d7214112ea00d25ee35d9c42d31bfc57bfc38ffbb4eeaf7aa31b"
+    },
+    "QED.FourLoop.GroupV.Allocation.mk": {
+      "type": "e4c5923be5585121281844ad70bcd203938e617bb1e3d122ea352d5d6a80d3f1",
+      "value": "-"
+    },
+    "QED.FourLoop.GroupV.Allocation.polarization": {
+      "type": "c60c0f3de732a13ac5f74c791f548d3fdc319b5e38cdf0e6223ea1b31cc65e1d",
+      "value": "ad4136408659c076a506622ab2adade9b0de91d9fbd13c2c7129b06223854bea"
+    },
+    "QED.FourLoop.GroupV.Allocation.polarizationChain": {
+      "type": "c60c0f3de732a13ac5f74c791f548d3fdc319b5e38cdf0e6223ea1b31cc65e1d",
+      "value": "fd7890da32acdd57b9e6575fb7295ea7d377059a43be9a36f9fd8dcbcacd1101"
+    },
+    "QED.FourLoop.GroupV.Allocation.remainder": {
+      "type": "bf3c089f6101d28f69bca1b8771abe12439d9abba1dfd61871db8764da9b68c8",
+      "value": "c92f35e9cabfe2cf9929d5e55ed4361a129afb9fcb90222e621276b9e270280a"
+    },
+    "QED.FourLoop.GroupV.Allocation.twoLoopPolarization": {
+      "type": "c60c0f3de732a13ac5f74c791f548d3fdc319b5e38cdf0e6223ea1b31cc65e1d",
+      "value": "180a86c6cd7775240b3d414b083570cf51fadf4d1673b8c7b7a348089965ca45"
+    },
+    "QED.FourLoop.GroupV.IsCloseTo": {
+      "type": "681d5f04af8b336507cfa9786074cb62b664d2d3b6e3727840be0b18c8c1c094",
+      "value": "30aa989d2eaadac033858934e0f53593c23b594136f94acdafa6ef3dd82574ad"
+    },
+    "QED.FourLoop.GroupV.IsGroupVCoefficient": {
+      "type": "683dfe03145caa5dcb3619dac9c3b73465f9c8c31af536369110c6908f74ffc8",
+      "value": "9ca3ad52d94f371f045446357ccaa6eb9abe4e9962663b7ade4b1829c0946e3c"
+    },
+    "QED.FourLoop.GroupV.IsInOtherFiveSets": {
+      "type": "ccad5d7dde093805cd4188651c67926584865a330f4d6368b3461a3c7d7bd282",
+      "value": "ec1d58c31b0c5adee8b81379d6b44101cfef28db1668febaeaefbf4b2a6063d4"
+    },
+    "QED.FourLoop.GroupV.IsOtherFiveSetsCoefficient": {
+      "type": "683dfe03145caa5dcb3619dac9c3b73465f9c8c31af536369110c6908f74ffc8",
+      "value": "ba0bdf84aaf763c1ee186fcfdb982cb52fb2f915b9b52d270b16be8aab213ac4"
+    },
+    "QED.FourLoop.GroupV.IsSelectedCloseTo": {
+      "type": "5213b88c74fcdbfced9b8e1512b6f257107e17e71f75748616a7b254c7c2609f",
+      "value": "562ce1f59b18575c0db53cd55735d7ed573616fd70c14a120a71ddd502cb48c8"
+    },
+    "QED.FourLoop.GroupV.IsSelectedCoefficient": {
+      "type": "b6cad6ad68d8f5ef8d7cbb6d8a59935de12f12fc32cc78ec67cf26f4f57e9cac",
+      "value": "31b259567d7e415153dde770afe50dc88706ccf5d5661c5c9faab1c69e1e1e63"
+    },
+    "QED.FourLoop.GroupV.IsSelectedVertexLimit": {
+      "type": "e3fa4c1530fb0f75d657267fa7e5f8b62972338923b854fafb035b592b5d8629",
+      "value": "fbfbe0808b420684e57c76670a0adbc413905f76cae98982a2cf289fed4de65a"
+    },
+    "QED.FourLoop.GroupV.IsSides": {
+      "type": "18e641b67c905f32c27aae945dc5d49be08efc6fd6f1da142aea5f6d15f91c43",
+      "value": "8f2a9101f065b48650891dfdc1ef9b385650a7a6cdb1305fe966aca013c4a97d"
+    },
+    "QED.FourLoop.GroupV.IsVertexLimit": {
+      "type": "91cc1b2cb4639366d4adcfcde867e31d507af3496c7053c6d5ff2503ea986480",
+      "value": "3df9d9cdb966e451880154f74559983f8cbf4d0a0c23e1ada8c275604f503bbf"
+    },
+    "QED.FourLoop.GroupV.Triple": {
+      "type": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "value": "d0fcc8f07ab9e4d670f0436e3c460e99ac0e12c24ce81de50d2e54d0993c79a5"
+    },
+    "QED.FourLoop.GroupV.crossingCount": {
+      "type": "1db85c59025e194822226d3e9ebe574c550b86cdf92843ba91586a37fd46ce59",
+      "value": "58e160b2b1548edffad91e8e225a610dbb13e2653a9a5c328d38346774b30c54"
+    },
+    "QED.FourLoop.GroupV.linePosition": {
+      "type": "1db85c59025e194822226d3e9ebe574c550b86cdf92843ba91586a37fd46ce59",
+      "value": "adcd3676168d289d789206372d49c4ac02d09e66bd41f4387fa4b43eb994d923"
+    },
+    "QED.FourLoop.GroupV.orderOn": {
+      "type": "a7b55df2f32551e366bf082c2533c7ab53a051adf111c4db00512eb289476547",
+      "value": "c7084e38d3287d31d0a9eeb153da2d4c7a3157942b7ec557ab8ab06f6880cd6f"
+    },
+    "QED.FourLoop.IsOrderNineCoefficient": {
+      "type": "683dfe03145caa5dcb3619dac9c3b73465f9c8c31af536369110c6908f74ffc8",
+      "value": "db6f32cc4526ecf30ba5e53d23d0e4b6c3a20f3088e1d1dc730c644187fdce97"
+    },
+    "QED.FourLoop.Shares.IsDressedLineShareOnShell": {
+      "type": "95e826a985f944c37e5bacebf0eb80b04cbcef04e116d0b5581676c4029f83b4",
+      "value": "124a1f42dda8227768910877af4a0aa246c6e19b5c34451a743c61aef172eaaf"
+    },
+    "QED.FourLoop.Shares.IsSetCSelfEnergy": {
+      "type": "1537432eec3d0b3e5391df74ff5fe8b78cf191f54f8ed46e913031db46d4672a",
+      "value": "0c83be152f117cb8a8d970cf18c5ab899f1b9e87940e78727e34d05bfad28bf3"
+    },
+    "QED.FourLoop.Shares.IsTwoLoopVPSelfEnergy": {
+      "type": "11aa5a105b29f8123bf7d8e5b3496521231073ef1f4ba9b23a1f263621eb7c06",
+      "value": "18e60a89e72ec880eae30bb6f54b864f75b6a38d1f474956c750485910155f32"
+    },
+    "QED.FourLoop.Shares.IsTwoLoopVPShareOnShell": {
+      "type": "6dbc2087269810173dcf0cfcb36dbac915145475c55ac6b4cec18e6397e5ba94",
+      "value": "963775653c880cfe8f236b74380c51e096abd3e3fa86f75842594cc90f18e44f"
+    },
+    "QED.FourLoop.Shares.IsVPChainSelfEnergy": {
+      "type": "301508b7c64bdddcd70799f75b0121303e7566006c4e7b0a98bb4120835be4ee",
+      "value": "5462cde40d6c4c495dbb5c58a7d271df62bec43cd56c3fcfbfd47a617f129151"
+    },
+    "QED.FourLoop.Shares.IsVPChainTwoShareOnShell": {
+      "type": "6dbc2087269810173dcf0cfcb36dbac915145475c55ac6b4cec18e6397e5ba94",
+      "value": "92edc01fae7ef25786f3d04dc9ed069534440cb7d9c7bdfe4397401a991ded3a"
+    },
+    "QED.FourLoop.Shares.withLineShares": {
+      "type": "a8065cff1b0397d3c9cdc43cc60b7c9600a3bdaeebbd66ad880d5f3049e5edd1",
+      "value": "38dddbe0fb2c5ff80bce159d50e032b46efc00b9aa43bdbc4c0610c584609f36"
+    },
+    "QED.FourLoop.electronFlavors": {
+      "type": "85b5718dc1b1c723679270d77808de8f129ad41bcff4997942f473a392addc9d",
+      "value": "770f92ab644f1415d392b6e1dfcfe4bcff01b05221a6082d934fbce3d2ef92c6"
+    },
+    "QED.FourLoop.levelTwoRemainder": {
+      "type": "feac4239b6ccd3805a357026ac9bd7b74717d1a4e5c94c44611bab1513d95c25",
+      "value": "703eb22e4be4ff712bb986d03a7d22b6cd9c7270c5938170e435102ee884ed2d"
+    },
+    "QED.FourLoop.lineRemainder": {
+      "type": "a8065cff1b0397d3c9cdc43cc60b7c9600a3bdaeebbd66ad880d5f3049e5edd1",
+      "value": "9021d9a2d6ce62070662f8362bee4c015972f2670b987421d7a31751611e25fe"
+    },
+    "QED.Graded.Counterterms": {
+      "type": "4898c5b5f5da4b6525e3514f4f8b8a2a7f962b9913ea67e8e1062002641149ad",
+      "value": "-"
+    },
+    "QED.Graded.Counterterms.dm": {
+      "type": "c17d95866e5cd39783f029aff78844ebde82640914b59137439dd4586e1a536c",
+      "value": "c4cb1b675f592fc5ce4d87ae1fe4f04b222b9807eeb9b30aee8be24bab06d08a"
+    },
+    "QED.Graded.Counterterms.d₁": {
+      "type": "c17d95866e5cd39783f029aff78844ebde82640914b59137439dd4586e1a536c",
+      "value": "75db13627dabfe3a398763d436be99c09950e54a9ef25e459f7639c46205fa5c"
+    },
+    "QED.Graded.Counterterms.d₂": {
+      "type": "c17d95866e5cd39783f029aff78844ebde82640914b59137439dd4586e1a536c",
+      "value": "032c2535d78eb5032e0c14ce852959c22ed757030c30b75b39a024d1dfdb9ff3"
+    },
+    "QED.Graded.Counterterms.d₃": {
+      "type": "10c3f9343e1b3c3d7f09ceb3edc346c723c0d4535912bf47d33af03766306a6d",
+      "value": "b0d2232999d520036aee8e6d4b1c19404c903611ba9e51c79c8657d86c75ed50"
+    },
+    "QED.Graded.Counterterms.mk": {
+      "type": "7056e359da8e6590b1a06f2f62018f19ddb862d3b65bafeb03e2072c62113e11",
+      "value": "-"
+    },
+    "QED.Graded.Counterterms.withLevel": {
+      "type": "83a76319977668f256cdba77b2d2c94d3c7765c143646ad4ebb620d0ee14aef4",
+      "value": "e8512bf372e07d59e5750b8383e741a4704b96a436270725fde5be1df608c45b"
+    },
+    "QED.Graded.CtVertex": {
+      "type": "d9eb6274a94c8872b93bd2e99cb3d38f1b09b048fa36bbca7d35fd04a42da60d",
+      "value": "48871fdc3613fc53677be9db2e93b1a0d458615248330295ad0c5c3a340890ad"
+    },
+    "QED.Graded.Flavoring": {
+      "type": "6a4bb30b5e30fc632bfff5c9715d664ba62e074c877af965eb70dd3e3c361206",
+      "value": "750a3e5d12ccf469046561a4cbd80f66194f6c5465f01b4194d17f20a745697d"
+    },
+    "QED.Graded.Grading": {
+      "type": "d9eb6274a94c8872b93bd2e99cb3d38f1b09b048fa36bbca7d35fd04a42da60d",
+      "value": "85985e3d812a3ba171b6db9693283365666e7fe383664baad97c685cd89572b5"
+    },
+    "QED.Graded.IsChargeNormalizedAt": {
+      "type": "97c04167faf21f00d4e4d9cf43b75b96f4961855227134a42f1856c70f9f9465",
+      "value": "19d1d5e99e2934714724222d3542a43adbd478d70f49a702de0084015fe10370"
+    },
+    "QED.Graded.IsChargeNormalizedSelAt": {
+      "type": "43670c531fff06c5a3d2c7d2e1b3a2b97be1893fb91b1a3323ca64db313f1e7e",
+      "value": "04d06f26cb1b76927093360fb06acc319b5d0c6ea9b42fd9e5caf8b0df9205c1"
+    },
+    "QED.Graded.IsFamilyVertexLimit": {
+      "type": "74ef994eb60e095e178b9ec8f0d042d0ceb49be109fa3f4b2870d8d604e76b93",
+      "value": "e21fcda477ff8568462ba6f2375a82a9d02498f976c767467708d5f0532a4d79"
+    },
+    "QED.Graded.IsOnShellAt": {
+      "type": "97c04167faf21f00d4e4d9cf43b75b96f4961855227134a42f1856c70f9f9465",
+      "value": "57dcab933441e54e81a658d1a414f644092513dcc01720137d59086560469dea"
+    },
+    "QED.Graded.IsOnShellSelAt": {
+      "type": "0178ba3cba9bb7f26fd82d7fc7d23ea2c555727af8c68612af95483c273b7734",
+      "value": "d3e5c15cfea45dfa59a87324560759f0ad967c518cda1e4a36be2218ff0c506d"
+    },
+    "QED.Graded.IsPhotonOnShellAt": {
+      "type": "bc60ca540015b0b33a9cec3249ab10f13abe91af47ba676d3290a8b0d0b1a85a",
+      "value": "10ebf83b66cb3f59082d89a2df72896ecce5d7c1a78140c7c559b942237890a2"
+    },
+    "QED.Graded.IsRenormalizedThrough": {
+      "type": "e2b89441c7c3af5e578cf5eb8ce3acec1695fdd480b401e354efc532ed010461",
+      "value": "64dd06b67a2eff6aa35431df9cc61b4cb4dc91d720eb6e832fe9a3b0c90dd6f8"
+    },
+    "QED.Graded.Preserves": {
+      "type": "ee06ace0df0701afefe91e15a3a146c7662fc18c2333c66985285ec4395afaba",
+      "value": "1ec6bd060145333c48b49c0207c045eda79598247ea009e28b4e4866794f1a0b"
+    },
+    "QED.Graded.contractionAmplitude": {
+      "type": "9be734c4d10f3d11b9bbe6f8a3bfadcd7d93a44550b01c572fb146062fde8121",
+      "value": "c6d466a715016b80f5fa1b5cc7aa79f493d9dc0825b84266b3a59901bc601f1d"
+    },
+    "QED.Graded.contractionValue": {
+      "type": "f750266bf54489bdb9e42e9fa41233bf846847e272a66428865281d5d683cf4f",
+      "value": "10f4dbccc0c688c45795b630e173b0aa222cd6f81bea7667bf8510327b53d92b"
+    },
+    "QED.Graded.familyVertex": {
+      "type": "6d7011cc01382d8e5566116163d3c7f6fa889e7b11622ba532c5951c879262ee",
+      "value": "05d6f35138d23a43421763f27479398799fe8ea4a061b4de9cfec8b942b71785"
+    },
+    "QED.Graded.fermionFlavor": {
+      "type": "92950b8d4fdbb51402f4e77a136cd32fa9cb769a9754c31a824de0140303c598",
+      "value": "26dfeafae01eb49fac6cd891154f9f2bdaf4741a5acec9a1b923b569e36d89a3"
+    },
+    "QED.Graded.fermionFlavor.match_1": {
+      "type": "3b147b92eef865e0c9b48cd8fe72997d763f28886418c8a6101e61480dfa3bb3",
+      "value": "85b0b182e76d36a857293f8d65d07faa00e839232cf4a116b95c4006366c24c2"
+    },
+    "QED.Graded.gradedOrder": {
+      "type": "dbfd3cfbf9334739054926f957c2d2f9ab95f78345aa1bcb8168f2a6c9cd7e4e",
+      "value": "4889b5bbedf9445105a437697a129e8c57e711908b9de4bd30ff365e35fb290f"
+    },
+    "QED.Graded.leptonRep": {
+      "type": "7773efe629ed255b225646c8c94d061545f593f3c4e73eb34488b0f97f8f3b3e",
+      "value": "342ace8956fc3321cc3f658ee87268100243b9684c97ddaf06f81a3420153325"
+    },
+    "QED.Graded.leptonRep.match_1": {
+      "type": "31519e6d2c9e3f2570ef75348116ba32ae3785203854b9497855b899ffd6dd17",
+      "value": "a3ee4f88ffcc29c6801e5611307cf41d75b2692b63280fd8edb396062fe33bf5"
+    },
+    "QED.Graded.loopWeight": {
+      "type": "602a23c089fbbc1f22db3fa0a49bf1a50469130f7e503a0637566f596049528c",
+      "value": "5b0dace05ff82af3a0bc5b1be8808b6419b6220d7aa41b4cf2f9883c199bc9ff"
+    },
+    "QED.Graded.onePIPart": {
+      "type": "1a806328f123ab96269961e55c4e15b9a864d600bc93e2c8a374b778bed47c35",
+      "value": "3c09e2a99e25a886605fc97854f97a4d8632a642cd330277b8f6b8357888c838"
+    },
+    "QED.Graded.regulatedAmplitude": {
+      "type": "8710839864ce275d339597447cc9d9d1b7656034bbe4499450c30215b35d1a28",
+      "value": "bcd7ae436640dc31288607465670240e95179e57dd133c02f88de0fa72d9c90a"
+    },
+    "QED.Graded.selectedPart": {
+      "type": "6da2cd3ba1dee361215d09bd16e53452cc4a1a9e15bc5cf669a2580acfbed5eb",
+      "value": "5fa8d5c2541b819652f6498a337203154d28da8ae012e758912515989571ed82"
+    },
+    "QED.Graded.selfEnergyPart": {
+      "type": "d340d6bb3613db6216950b4aeee73be9b0c3e79d7aee9eb395d91152ff77ea48",
+      "value": "492e1686b61d3dd339eb2b99c07cf24d1e307da53e5f3fdf3dd6c1263a563c8d"
+    },
+    "QED.Graded.selfEnergySelPart": {
+      "type": "77cc499c9ab490be6baf293312aec3e25b963397f20aaf33e4c42ec451f997b1",
+      "value": "2f6413d698ec078f044930a7f7266c7880b776a962fd95590025c171b4c8241e"
+    },
+    "QED.Graded.vacuumPolarizationPart": {
+      "type": "0282524a89e08646d80e68eb2b50a3c54b69cfea5a80527f67e4bbed99db4111",
+      "value": "0bc51f6f3acdc6bee64438181f6f5bb96889185cc202394714381f0b9028c672"
+    },
+    "QED.Graded.vertexPart": {
+      "type": "27817d281f194f020e755022aef00cb877b509df7c3aac0d9892a01f044796c3",
+      "value": "7b9951086e787162e51bf105f26ee77bae053de9cfd2edeee8f14a16d06feb8f"
+    },
+    "QED.Lepton.Flavors": {
+      "type": "4898c5b5f5da4b6525e3514f4f8b8a2a7f962b9913ea67e8e1062002641149ad",
+      "value": "-"
+    },
+    "QED.Lepton.Flavors.coeff": {
+      "type": "ee0a261983741d4efb691a5e4706d7ca0644d91f792dedc6ad1e5679e382a201",
+      "value": "b07f071d6b05e3b51fa458f73de71967ff8cfdb1860e28c8317d50258690eca4"
+    },
+    "QED.Lepton.Flavors.mass": {
+      "type": "ee0a261983741d4efb691a5e4706d7ca0644d91f792dedc6ad1e5679e382a201",
+      "value": "48810da68f3087a1d85d50ad50ad96511662501fde3665816ba505599781382a"
+    },
+    "QED.Lepton.Flavors.mk": {
+      "type": "8d969adf695ac24bcdd7e73768da3755588deefa2e3fe5064881d8de9b724d06",
+      "value": "-"
+    },
+    "QED.Lepton.Flavors.openLine": {
+      "type": "3e3aecbf492cbdadd2f7a40696487062a9cca04d9571844987a99379cdf66d1e",
+      "value": "c696bfb88bb92aeecb9a0f3c9c7479e060775c1940af5270bd764ea86befa3d9"
+    },
+    "QED.Lepton.HeavyLepton": {
+      "type": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "value": "-"
+    },
+    "QED.Lepton.HeavyLepton.M₁": {
+      "type": "c9f9d5b2f0ded65470094fb6f416ef29b4684f85548148e4c544935bcc286293",
+      "value": "cf75b6ff9daaf20f483928b71b77c7101e74f654de1dc32af8a998750e50cbb5"
+    },
+    "QED.Lepton.HeavyLepton.M₂": {
+      "type": "c9f9d5b2f0ded65470094fb6f416ef29b4684f85548148e4c544935bcc286293",
+      "value": "7cb7722560829cc1f8e7f46b5cbcc803f1bebbf4ca4f74c02efc384c7c6028b9"
+    },
+    "QED.Lepton.HeavyLepton.c₁": {
+      "type": "c9f9d5b2f0ded65470094fb6f416ef29b4684f85548148e4c544935bcc286293",
+      "value": "c0cb7c9013aabbc2e7c74d59779e844141b6e854102a853df023a5a4bca98a2e"
+    },
+    "QED.Lepton.HeavyLepton.c₂": {
+      "type": "c9f9d5b2f0ded65470094fb6f416ef29b4684f85548148e4c544935bcc286293",
+      "value": "43db6ce16d1dd7497e31b687c971856629bace197e3d502c3b0d64ffb8a8b249"
+    },
+    "QED.Lepton.HeavyLepton.m": {
+      "type": "c9f9d5b2f0ded65470094fb6f416ef29b4684f85548148e4c544935bcc286293",
+      "value": "4363f3a4e6dd91454207507d1cc8375e89b7e99e5efd6bf95c93fddfa56289b5"
+    },
+    "QED.Lepton.HeavyLepton.mk": {
+      "type": "af2a70bc5d22432c195f6483245076c01a06fd6e4492791c3fd55b37e23aa41d",
+      "value": "-"
+    },
+    "QED.Lepton.leptonFlavors": {
+      "type": "9f8a1ac716b104ced4614ec6b51e26dab69b308b8841aa64e6292aaeb7a0fba8",
+      "value": "741d8da24d29e79adaac8d8538602674e058aa3a721e9b26321c4883c42f04d1"
+    },
+    "QED.Minkowski.dot": {
+      "type": "0556a4e02190923c0986c28b3642d1f39f15198c847ca9eed277c568a5b458e1",
+      "value": "020384b3b9622d809fa87fedf4d588af4cb093d182c9a59dffd17a8de8d25bfb"
+    },
+    "QED.Minkowski.lower": {
+      "type": "68195ec436cbb86cbf24c72643f4a034e885e60c478f158090e79701c5a2abdd",
+      "value": "4aa567c2f1825f6a053534a04dca8e17e0ddda16be664b79c1ae998081840ae6"
+    },
+    "QED.Minkowski.metric": {
+      "type": "de37e2b16f3f4e6d77b91cbcd182d2d3f0685937a41d92384c09b63afe2b21ac",
+      "value": "e7a8ad487656b7462cf91d254b62fa3f40e34a05c42d66dcd2de804a83df6b72"
+    },
+    "QED.OneLoop.IsFormFactorPair": {
+      "type": "e9be52e66133cd5507a6b7b5030c0d2d5f3e0353124fa1ea31f1e7b196515cfc",
+      "value": "a84bac03741e983b646e247e207d98c09c7e48af436f0dbb1e615cf41bb8552a"
+    },
+    "QED.OneLoop.electronPropagator": {
+      "type": "04ab068f106a8bd04f9c4335aa6b536d14a80280ebed0ba03bf71f0bd28b36e5",
+      "value": "1d618e9564b70d09075a329d92ed35a46fbd9274b8bc7dcc9974a3453a7d4807"
+    },
+    "QED.OneLoop.photonPropagator": {
+      "type": "a07f7a891c31e2757e3d6ed39da401f84bbbca80043c85772e5d6127ca002a17",
+      "value": "a372e2661cbb1f481806f9be3843b89b9c69fa1208cde03f141458227b3a4c5f"
+    },
+    "QED.OrderNine.Ct": {
+      "type": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "value": "27f1d6addc9941cfe3b4c67cd2e3d08b42131c8ec323f45b6c68cf3f1b4e1486"
+    },
+    "QED.OrderNine.Cutoffs": {
+      "type": "8883902c8447b9d8833206582f54b0cc264a3eee2202c58c29e7acee29008182",
+      "value": "5be66dcf5cd9daf76c78d8cc28487680d7f790b13526c0f73920cabf4f1d2ffe"
+    },
+    "QED.OrderNine.Fields": {
+      "type": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "value": "4453a8d336f0fa1f8234c173e9eba1166e36522c367aa8d304929415e240814f"
+    },
+    "QED.OrderNine.Momentum": {
+      "type": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "value": "a96813e377c92df0efd216edf3cd9b8d9c679b8f62c47ddbe1af101a52183afa"
+    },
+    "QED.OrderNine.Selection": {
+      "type": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "value": "7804ebee417315816913a5327ff1a0340f38f9e15a44053a5c1857010e355b1d"
+    },
+    "QED.OrderNine.Vertex": {
+      "type": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "value": "2666ae104190423dd91bf503fa7a744be3812ea8dae42fd31e1bda2bebd091a2"
+    },
+    "QED.OrderNine.flavors": {
+      "type": "85b5718dc1b1c723679270d77808de8f129ad41bcff4997942f473a392addc9d",
+      "value": "770f92ab644f1415d392b6e1dfcfe4bcff01b05221a6082d934fbce3d2ef92c6"
+    },
+    "QED.OrderNine.observable": {
+      "type": "a3e28c56870d0296ddc988f8bd3c3d09b0f3a9c017dd746caba5f8b719f7904f",
+      "value": "7718853bdebb03eb1a4cbd5c6ffa84e9bd20c1e950f9695d20e3d3d0b08849b5"
+    },
+    "QED.OrderNine.shell": {
+      "type": "e2320f6dd431d342dea8787245919df91e8fcb66b44eb5a0f72749e1e25bc04d",
+      "value": "e2d3888a6e934fb9e1a37fdcaa9456693853b3d9512defaf92ee2f392f48767b"
+    },
+    "QED.OrderNine.test": {
+      "type": "01d91b8f65a2fa6a5b563de2ba07d78b6f3141388318d36c8583355a1e5b650c",
+      "value": "f92e803ec9a2952364537ff59c5a9b19a2571ce2c9c8ebe80abee420f7d0671e"
+    },
+    "QED.OrderNine.through": {
+      "type": "955e2af4cda8619e35b86e0520ce78342dc955e058fa9a5c984ddd9953cf5ac4",
+      "value": "84f8b18b6b6bb6969bd10ad91d87434f3866b23b23bd8430dd9297b08782fadf"
+    },
+    "QED.ThreeLoop.IsOpenLineOnly": {
+      "type": "674bb01c788e5d6e5f55c7248276887d0d9076abd1face0c98a912fa509b79c3",
+      "value": "61ee4ec8bd1688f041b509ef347283b8fbe0322735735f3400dc39648e1e74bf"
+    },
+    "QED.ThreeLoop.IsSetA": {
+      "type": "674bb01c788e5d6e5f55c7248276887d0d9076abd1face0c98a912fa509b79c3",
+      "value": "fc84f2189ba72d4970f90e250141e6c1fbb8fc6c565302856937644ea9eb53a7"
+    },
+    "QED.ThreeLoop.IsSetC": {
+      "type": "9d605c62227d260cc225d99cb53e6e0f1f55dc09d48b548dbeb74b5304649297",
+      "value": "a5be7752016fceaacac3f4019895cce87f4a2dd20ebbbfa790d9f0bb8e48a846"
+    },
+    "QED.ThreeLoop.IsVPSelfEnergy": {
+      "type": "11aa5a105b29f8123bf7d8e5b3496521231073ef1f4ba9b23a1f263621eb7c06",
+      "value": "685832083b25ed68c965aac7284f779a0f8ee5ab356fe42fcfa9f8b813c9a6e4"
+    },
+    "QED.ThreeLoop.IsVPShareOnShell": {
+      "type": "6dbc2087269810173dcf0cfcb36dbac915145475c55ac6b4cec18e6397e5ba94",
+      "value": "3fbb90371980e315f4164142c4cd6fd38c077642916c86d37df2e21eb949074a"
+    },
+    "QED.ThreeLoop.a1SixLR": {
+      "type": "987493db2280cf20fd587827222958ac0aa63dbb98b055aeb45435016963b373",
+      "value": "6a3444a11307184dc19fb15171d29a64522b7944ffb2c0dae5be7769bec61358"
+    },
+    "QED.ThreeLoop.noLoopRemainder": {
+      "type": "feac4239b6ccd3805a357026ac9bd7b74717d1a4e5c94c44611bab1513d95c25",
+      "value": "65ccea0f5db83e7217f8052f3190269f4abc291fb2d96cc85933977c709ab4ab"
+    },
+    "QED.TwoLoop.a1Four": {
+      "type": "987493db2280cf20fd587827222958ac0aa63dbb98b055aeb45435016963b373",
+      "value": "f7c27cb55cd4d2de38c955d2912e9fd8c9ef5f820bb14cf452793d2bb52be7ea"
+    },
+    "QED.TwoLoop.jointEnergyFirstIntegral": {
+      "type": "80faa6dddb8d8950ec7ffc0bba51acc2bfef4fd56ba8097f392d0e31f2737afd",
+      "value": "2f863ef397eaf2bc44c8fedbc6752f51dcc9da117093afbedb24df8a612eab6f"
+    },
+    "QED.VPChain.IsVPChain": {
+      "type": "91582b7b98b4242c813587630106c9dd0c038517a3da47fae04056a7d35716fb",
+      "value": "8cb9c7e5647fd23bc1013f814223b939637a350b8a4f6646bc37ba341f48edf5"
+    },
+    "QED.Wick.FermionVertex": {
+      "type": "d9eb6274a94c8872b93bd2e99cb3d38f1b09b048fa36bbca7d35fd04a42da60d",
+      "value": "83b853951a6f8e510aad75b655666fa9b3cb27d3b5f2beb8b9176ad0aa268aff"
+    },
+    "QED.Wick.PhotonSlot": {
+      "type": "d9eb6274a94c8872b93bd2e99cb3d38f1b09b048fa36bbca7d35fd04a42da60d",
+      "value": "3cb7fdd8faac5696c530e5f0ffbdbb5f16eca6b14faf302d51a0f4b8270361bd"
+    },
+    "QED.Wick.VertexKind": {
+      "type": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "value": "-"
+    },
+    "QED.Wick.VertexKind.casesOn": {
+      "type": "d19ddec6426c04dcc49f3e9fbb5caf59bd74d9f8875e48e8b2c4e1e94026846a",
+      "value": "c0567afbcc8c4448de3516fcdc62e656443db52912e13c02d80b45efb573743e"
+    },
+    "QED.Wick.VertexKind.ctorIdx": {
+      "type": "694d4e4bb94280b36d10b1d573f320927e84f292bf52abf2390fc88f74edf31b",
+      "value": "3473ffc9ea41a8ce019c5ce513b71a6c777f29cef712eea73d0cd550876eb7fd"
+    },
+    "QED.Wick.VertexKind.fermionCt": {
+      "type": "5da49165701cf71e12ca68878d5897b2a5b19be473be24a879caf7abbc9bbb4c",
+      "value": "-"
+    },
+    "QED.Wick.VertexKind.gauge": {
+      "type": "5da49165701cf71e12ca68878d5897b2a5b19be473be24a879caf7abbc9bbb4c",
+      "value": "-"
+    },
+    "QED.Wick.VertexKind.gaugeCt": {
+      "type": "5da49165701cf71e12ca68878d5897b2a5b19be473be24a879caf7abbc9bbb4c",
+      "value": "-"
+    },
+    "QED.Wick.VertexKind.instFintype": {
+      "type": "c3e2c9339552ed4dc9a474d9791bcc941d853c9e0ed2d902c93f952169b79a54",
+      "value": "e22370d5ca7434d93a0ae1a800c216bd774ecde898c22711407f8dc977950410"
+    },
+    "QED.Wick.VertexKind.order": {
+      "type": "694d4e4bb94280b36d10b1d573f320927e84f292bf52abf2390fc88f74edf31b",
+      "value": "c35985e39b56890da7c5a39281e932c2569c496700c6e0a3b68e9d4f9766a520"
+    },
+    "QED.Wick.VertexKind.photonCt": {
+      "type": "5da49165701cf71e12ca68878d5897b2a5b19be473be24a879caf7abbc9bbb4c",
+      "value": "-"
+    },
+    "QED.Wick.VertexKind.photonSlots": {
+      "type": "694d4e4bb94280b36d10b1d573f320927e84f292bf52abf2390fc88f74edf31b",
+      "value": "77d532575a5b44059ceeafbe58a3698554cffc812db544561b19dfcbc404acd3"
+    },
+    "QED.Wick.VertexKind.photonSlots.match_1": {
+      "type": "1be3445649e4ee8688d821b1b064b78ee8a5bb1cdc943e752c47769dd0c72c70",
+      "value": "ad07ae77b9797fa4e0375e2e1684302eeb47828463fb84ba13b01c6eab8065ea"
+    },
+    "QED.Wick.VertexKind.rec": {
+      "type": "2bfdc9baf6c37e55ca8330fe2a146753aee0f352acb0bfe9dc9937d51f08f2d5",
+      "value": "-"
+    },
+    "QED.Wick.instDecidableEqVertexKind": {
+      "type": "26b9c9d5c794838e73756f01bf483187e8a0c35a38962466a02cdd397323cb4c",
+      "value": "f2d7e48043330d9f02a9d2bb93cdd5ae928ae7aba9f82de9c43b1edcc841b31a"
+    },
+    "QED.Wick.photonKey": {
+      "type": "5a2fcf738799dee080060348e6d4fe349299fea3f4a07561bb8d6372e873686f",
+      "value": "93c83acb7406816c9ec0f6f44eb023bd393257ea23db9d82c3992247ea58966b"
+    },
+    "QED.Wick.vertexFactor": {
+      "type": "1461e8a67127a9f42580767bc13a947c3630aaea16f6155558a403742589a05d",
+      "value": "077b9232d15dbaa0e4c9e0b7d543ca30a7c8385bb610e0e5699a20c876062868"
+    },
+    "QED.Wick.vertexFactor.match_1": {
+      "type": "fe4b48698a718cd8d8419409a8e30e0dd153afcdaa37e2c53e03d8504d1276e3",
+      "value": "5a04b7058cbf375f5c457534575d8d28aae930cbac7fa571e30563effa3f6d26"
+    },
+    "QED.WickModel.ClosedLoop": {
+      "type": "f863b7fc09130be6dd40afd8827443b7e2fa4a2f503430faf7708d0df454f917",
+      "value": "fdf5ca063e9423ac4a041687379c86de0a184eeaca3e3005294703513191ae7e"
+    },
+    "QED.WickModel.Contraction": {
+      "type": "5f5e23e5229376918d8932ec7e8d2220fff80db4516e8b33390ba553afcb10fe",
+      "value": "699ba2388c7364967bbf1c4a8e815d7428a47050a3f330245abce0ae428d7dae"
+    },
+    "QED.WickModel.ExternalsAttached": {
+      "type": "f8ee5da87f9ba24ead692d7d8478b15d983251d358413aa3070ac939e9cd60f3",
+      "value": "33fe38d27ce4faa8b7a2bd8d9d41c5079dc496df9a4f2b928f587be0fb409834"
+    },
+    "QED.WickModel.FermionLine": {
+      "type": "f863b7fc09130be6dd40afd8827443b7e2fa4a2f503430faf7708d0df454f917",
+      "value": "befad2bb33f0889277d4dcb0f9a1ab7da0a0c695ab21fb8d51d22c28f61a9763"
+    },
+    "QED.WickModel.FermionLine.tail": {
+      "type": "16fbcf0def8a7c0b0797a9c9c19f188f4fdbd48d45f98a9b1ab9e628c19c16e0",
+      "value": "ab34905943224ff8e89d6f0cefa455d42ed0e02f7d512b934bec66ff9a387480"
+    },
+    "QED.WickModel.IsBridge": {
+      "type": "f30bca8338a4d2998be89d7cbb2d86330a8d74a0ee535d848c458762818d4f5f",
+      "value": "755c0533e31a6026fd550da0d892ce8e9784b00ab7d5b6dc8231a6e323dfba6a"
+    },
+    "QED.WickModel.IsChord": {
+      "type": "f30bca8338a4d2998be89d7cbb2d86330a8d74a0ee535d848c458762818d4f5f",
+      "value": "8417da2528e5f93dcaff8e6a9611d9545839d6c6a7c74ddaf395a7b61b2a1359"
+    },
+    "QED.WickModel.IsOnePI": {
+      "type": "f8ee5da87f9ba24ead692d7d8478b15d983251d358413aa3070ac939e9cd60f3",
+      "value": "3234d911afd74ff83e407b6d6fcca91dba6770f406733a952a5e1171e8e7b7de"
+    },
+    "QED.WickModel.Joined": {
+      "type": "1199b9b7d8283cf4bd98be221db072fcf9e3b97482e98bbd17a5b3d6e9b8db66",
+      "value": "984274a91872c585b11e2f145cdd0a2e7cf62b1be0838f63e1fb9037eb12d256"
+    },
+    "QED.WickModel.Line": {
+      "type": "f863b7fc09130be6dd40afd8827443b7e2fa4a2f503430faf7708d0df454f917",
+      "value": "8fa505f8acbd09ea245997f66925d77f63f32129a059dc7c7c8194d10c3b5561"
+    },
+    "QED.WickModel.Line.ends": {
+      "type": "07266d28a5f17022dc2051b365fec984492b2a8aa22a86c36814d3c3a80da50e",
+      "value": "6c5263e9f263fa8e292f7ac4b864b1e95f834ad36a5409877669882704e11398"
+    },
+    "QED.WickModel.Line.ends.match_1": {
+      "type": "0e3c2e068dd041a76511826daba1f5807f25bc9a321f5ab9b66f1437521dd4c4",
+      "value": "6115dec05882c4f8c80ba33eb8cda2a593d53173dd4dec7cd3c7cf0f95e6d38d"
+    },
+    "QED.WickModel.Line.label": {
+      "type": "20ecc3da6990978977fe8d9e146f5ef96dd1b639cef31a6b96bbc1d574d118db",
+      "value": "fcf62822cc270b19a671ddcf2d841e092afa8fdd481fa42d136d7340ea64b1f3"
+    },
+    "QED.WickModel.Params": {
+      "type": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "value": "-"
+    },
+    "QED.WickModel.Params.M₁": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "9493d4de0aadfe5d532795a29e9c7430f069e139f5beeb069411356aad8b6688"
+    },
+    "QED.WickModel.Params.M₂": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "d24d9a2667988b9425440061c83eca24b4621a8a9ccc61a79e93c3a790537c3d"
+    },
+    "QED.WickModel.Params.c₁": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "9062b1f5a9b845238465ff178ab882c8b38d9e115646fa0d9a4a09fbd6748544"
+    },
+    "QED.WickModel.Params.c₂": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "96fe8bff520b1b52972871837739045bd508f974f01d269652ae9a89db9092db"
+    },
+    "QED.WickModel.Params.e": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "510be0bc4f1a4c67dd859b5267eebc1141c7c9cce46320286b96a4bd4b99a781"
+    },
+    "QED.WickModel.Params.loopCoeff": {
+      "type": "7b315f5fa4a829e087660a0aab799d87f048f70929b010503f29a2e9e2d1576a",
+      "value": "0f0440b48ab983d078fac16829ac6e753363df0efb0ec66fdfa9058778733e23"
+    },
+    "QED.WickModel.Params.m": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "ee794c1813c6dfad4bf8a58179b314709bad6c6de2a2bc1b39d5b9a7a363392d"
+    },
+    "QED.WickModel.Params.mass": {
+      "type": "7b315f5fa4a829e087660a0aab799d87f048f70929b010503f29a2e9e2d1576a",
+      "value": "9f49aec14a48474d9171bf08c7b3a7c361bf8a4a1a699d6be367d6b06fb2ac37"
+    },
+    "QED.WickModel.Params.mk": {
+      "type": "e66303750f14a50a2cbd0fefa811990f77acac305d7b2a998a01e6c305ca107a",
+      "value": "-"
+    },
+    "QED.WickModel.Params.mγ": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "2aca64e729d0e1264dc14e5be422c552b2c0d293d6561a81e326aefbe1d419b6"
+    },
+    "QED.WickModel.Params.Λ": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "fed0de32fcb5da04fd3b3ddabe3f2edea891dd4186d99a1a6da3f45613168998"
+    },
+    "QED.WickModel.Params.δm": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "87b8569ab88224d187cb47bb9d5630a3f1cdc37502d5a4bf7bad9d305bf85e48"
+    },
+    "QED.WickModel.Params.δ₁": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "3ab3145e84d21ebb7bb3e041fe3f32e06eeb50ea68194b316f0be5a4428c5661"
+    },
+    "QED.WickModel.Params.δ₂": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "99d08db504b1612021ab0519b22616d25bb8836b2015e2a9d712de5af9b7e377"
+    },
+    "QED.WickModel.Params.δ₃": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "4aa72178d2a9a42462048eb9b67b112314d97ae4ebbe3cba352741cbc0197a39"
+    },
+    "QED.WickModel.Params.ε": {
+      "type": "5aed0d078454139160a04a3e33597ff7f49813af2f16af62d7cbe8d57fb12f1d",
+      "value": "da40e6949f124ffc4dc60e76866a22916dfa0616ef55672a2453b99da015998d"
+    },
+    "QED.WickModel.PhotonLine": {
+      "type": "f863b7fc09130be6dd40afd8827443b7e2fa4a2f503430faf7708d0df454f917",
+      "value": "edab232e756db7fea9207d8a6af9113cbb8bca83c0771957dba45bb87f4888f9"
+    },
+    "QED.WickModel.PhotonLine.head": {
+      "type": "640310081192e9acc7fa3f4d90732ae9e68ffbd5f54f9a5fc9d7a9080784fe6b",
+      "value": "c745002045083dfbfa5955053879efa942af5ce6c6758162bb1c5b784244450b"
+    },
+    "QED.WickModel.VerticesConnected": {
+      "type": "f8ee5da87f9ba24ead692d7d8478b15d983251d358413aa3070ac939e9cd60f3",
+      "value": "ca9da8d9c1a13992ad6aec6da2b9489abc918b704c12d232c784418079f0ae82"
+    },
+    "QED.WickModel.chordMomentum": {
+      "type": "c8da8fce145a9596c763d0387f8d1607780b180aec1b84c79f3122d11f06c8d6",
+      "value": "55acc543727a96a8d8e2254ad5ec1198b17bce31ce4f33b35c2eb6b9a12253e5"
+    },
+    "QED.WickModel.externalMomentum": {
+      "type": "b6c8dafecbf3840dd271a132cbb4be525b86686d326f44c18521458b541657f0",
+      "value": "afe331e466f669113d35bfd68b3acf663f3f40804956973d5744ed8f72176246"
+    },
+    "QED.WickModel.fermionSign": {
+      "type": "fb0edb7bf7cc33f7b6d572913819697f5fdf425b62e2b784505ac8ff44edfa6e",
+      "value": "85d5a403cd34bbb762c466129992d93542e97acafcac2a484cee777d65f90408"
+    },
+    "QED.WickModel.lineMomentum₂": {
+      "type": "9287ba60e7f19f750fdb982391cf6752122f030077915fc77dbe28e78895624c",
+      "value": "ccfcebe1b08fb6ad3325a1a25bdf48acd87bfe2e5d2103846d732e27ed669bb1"
+    },
+    "QED.WickModel.loopCount": {
+      "type": "301cf1a85b772ec98d147e09875b637ee3f007eb326856e8bdfb83b01cb39433",
+      "value": "6d83266f9573c64daf968fae6ee35ba5d008ea4fb3d981422bc9bbde10601f71"
+    },
+    "QED.WickModel.photonMomentum₂": {
+      "type": "001fc452f9116d76e674b219bca84b4bf61f996d9f60ca1f85aa2a21f348021e",
+      "value": "818d326c8404a64860c1155f2971525598e609db1fae31c8a13aae371f302dbb"
+    },
+    "QED.WickModel.psiMomentum₂": {
+      "type": "1f67f6427564df47b65d142804a91721f45a8e6b91963b34635df209247ebe48",
+      "value": "adff5b8ddad47caf2a0368af7a8a077897f94e9f741fe1907d3bed8d34babc15"
+    },
+    "QED.WickModel.psiMomentum₂.match_1": {
+      "type": "7121df98fde03e7bf9bf9748dbb59f163775598e1be5ff406eddc187ca86a776",
+      "value": "574cc12b26283f9043e6a4914893f60cfd88067a92115e9a7673f5fa9cf3ff3d"
+    }
+  }
+}
