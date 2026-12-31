@@ -93,6 +93,75 @@ theorem Physical.own_agree (h : Physical P H) (hd : Lower P H D)
     hf.2.1.trans ((congrArg (fun x : ℝ × ℝ × ℝ => x.2.1) heq).trans hg.2.1.symm),
     hf.2.2.trans ((congrArg (fun x : ℝ × ℝ × ℝ => x.2.2) heq).trans hg.2.2.symm)⟩
 
+
+/-- A local insertion with one closed cycle has one flavour choice. -/
+private theorem inner_one {F : Type} [Fintype F] [DecidableEq F]
+    (Φ : Lepton.Flavors F) (X : Params) (E : Counterterms F)
+    (A : Piece) (hn : A.n = 1) (k : Momentum) (q : Fin A.d → Momentum) (a : Duo) :
+    innerWith Φ X E A k q a = (-1 : ℂ) * (1/I) * norm A.d *
+      ∑ f : F, (Φ.coeff f : ℂ) * ∑ t, pieceTermWith Φ X E A k q a (fun _ => f) t := by
+  unfold innerWith weightWith
+  rw [show (-1 : ℂ) ^ A.n = -1 by rw [hn,pow_one]]
+  congr 1
+  -- Reindex the functions out of the singleton cycle set.
+  let e : (Fin A.n → F) ≃ F := (Equiv.arrowCongr (finCongr hn) (Equiv.refl F)).trans
+    (Equiv.funUnique (Fin 1) F)
+  rw [← e.symm.sum_comp]
+  refine Finset.sum_congr rfl fun f _ => ?_
+  have he : e.symm f = fun _ => f := rfl
+  rw [he, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  simp only [hn, pow_one]
+
+/-- At a one-loop insertion the full flavour sum splits into complete blocks. -/
+theorem inner_split (P : Params) (H : Fin n → Lepton.HeavyLepton) (D : Terms n)
+    (A : Piece) (hn : A.n = 1) (k : Momentum) (q : Fin A.d → Momentum) (a : Duo) :
+    innerWith (Lepton.leptonFlavors P H) P D A k q a =
+      ∑ b : Option (Fin n), inner (own P H b) (share D b) A k q a := by
+  have hi (b : Option (Fin n)) :
+      inner (own P H b) (share D b) A k q a =
+      innerWith (flavors (own P H b)) (own P H b) (share D b) A k q a := rfl
+  simp only [hi, inner_one _ _ _ _ hn, ← Finset.mul_sum]
+  congr 1
+  rw [← sorted.sum_comp, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  refine Finset.sum_congr rfl fun f _ => ?_
+  rw [coeff_sorted]
+  congr 1
+  refine Finset.sum_congr rfl fun t _ => ?_
+  rcases b with _ | i <;> rcases f with j | j
+  · rfl
+  · exact j.1.elim0
+  · fin_cases j <;> rfl
+  · exact j.1.elim0
+
+/-- A photon counterterm row is independent of the set of fermion flavours. -/
+theorem inner_tree (P : Params) (H : Fin n → Lepton.HeavyLepton) (D : Terms n)
+    (g : ℕ) (j : Fin 2) (k : Momentum) (q : Fin 0 → Momentum) (a : Duo) :
+    innerWith (Lepton.leptonFlavors P H) P D (.tree g j) k q a =
+      inner P (share D none) (.tree g j) k q a := by
+  rw [tree_eq]
+  simp only [innerWith, weightWith, Fintype.sum_prod_type, Piece.n, Piece.d, Piece.h,
+    Piece.r, Piece.c, Piece.grade, pieceTermWith, siteTermWith, spinTermWith, internalTerm,
+    sum_pi_null, Fin.prod_univ_zero, Fin.prod_univ_one, ChainPilot.Mixed.norm, Nat.add_zero, mul_zero,
+    pow_zero, ofReal_one, inv_one, mul_one, one_mul]
+  rfl
+
+/-- Closed insertions read only the grade-zero fermion triple. -/
+theorem inner_agree (X : Params) {E E' : Ct}
+    (h : ∀ f, E.d₁ f 0 = E'.d₁ f 0 ∧ E.d₂ f 0 = E'.d₂ f 0 ∧ E.dm f 0 = E'.dm f 0)
+    (A : Piece) (hc : A.c = 0) (k : Momentum) (q : Fin A.d → Momentum) (a : Duo) :
+    inner X E A k q a = inner X E' A k q a := by
+  unfold ChainPilot.Mixed.inner
+  congr 1
+  refine Finset.sum_congr rfl fun f _ => ?_
+  congr 1
+  refine Finset.sum_congr rfl fun t _ => ?_
+  simp only [pieceTerm, siteTerm, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
+    hc, pow_zero, mul_one]
+  congr 2
+  refine Finset.prod_congr rfl fun i _ => ?_
+  cases A.rule i <;> simp only [node, (h _).1, (h _).2.1, (h _).2.2]
+
 end
 
 end QED.FourLoop.MuonTau
