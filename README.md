@@ -7,7 +7,7 @@ magnetic moment, $a_e=(g_e-2)/2$. It starts from the rules of QED and ends with 
 
 **One, two, three and four loops are finished.** Lean proves the coefficients of
 $\alpha/\pi$, $(\alpha/\pi)^2$, $(\alpha/\pi)^3$ and $(\alpha/\pi)^4$ from the rules of QED. Through three loops this includes the
-muon and tau terms. At [four loops](#four-loops) they are still missing, but they are tiny. Four loops fix the
+muon and tau terms. At [four loops](#four-loops) they are proved for four of the twelve groups of diagrams that have them; the rest is still missing, but tiny. Four loops fix the
 first 8 digits of $a_e$, or 11 digits of $g/2$ ([what each loop adds](#how-much-precision-does-each-loop-add)).
 The long-range goal is a verified five-loop prediction.
 
@@ -153,7 +153,7 @@ The proof follows the same steps in its own way:
   heavy regulator particles instead. Where the proof uses dimensional regularization, Lean proves that it gives the number of our model.
 
 The theorem is about the magnetic form factor $F_2(0)$, for the electron alone. The last step, from $F_2(0)$ to $g$ for an electron in an
-external field, is [proved through four loops](QED/Textbook/GFourFinal.lean) as well. The terms with muon and tau loops are not proved at four loops.
+external field, is [proved through four loops](QED/Textbook/GFourFinal.lean) as well. The terms with muon and tau loops are proved for four groups of diagrams, I(a), I(b), II(a) and II(c): together they change $a_e$ by $-5.266455\times10^{-15}$, with an error below $5\times10^{-21}$ ([theorem](QED/FourLoop/MuonTau/Final.lean), [audit](docs/campaign/FOUR-MUON-TAU-AUDIT.md)). The other eight groups are not proved.
 
 All files behind the four-loop coefficient have been compiled and [checked](docs/campaign/FOUR-V-478.md#the-build-and-its-checks), and then compiled a second time from an empty folder.
 
@@ -210,12 +210,13 @@ renormalization constants exist and are unique, and that $Z_1=Z_2$ (Ward's ident
 | 3 | $g$, with an interval for the three-loop coefficient | electron, muon and tau | [with muon and tau](QED/Frozen/Graded/ExistsLandeFactorMuonTau.lean) |
 | 4 | the magnetic form factor $F_2(0)$, with an interval for the four-loop coefficient | electron | [four loops](certificates/group-v-478/theorems/WholeSumFinal.lean) |
 | 4 | $g$, with an interval for the four-loop coefficient | electron | [g through four loops](certificates/group-v-478/GFactor.lean) |
+| 4 | intervals for the muon and tau terms of $F_2(0)$ | groups I(a), I(b), II(a), II(c) | [four groups with muon and tau](QED/FourLoop/MuonTau/Final.lean) |
 
 In the rows for $g$, the electron is placed in an external field and $g$ is read off from its response.
 
 **Not proved:**
 
-- at four loops, the muon and tau terms;
+- at four loops, the muon and tau terms of the groups I(c), I(d), II(b), III and IV(a) to IV(d);
 - the electric form factor $F_1$ beyond one loop;
 - anything about the sum of the whole series in $\alpha$: each theorem is about the terms up to a fixed number of loops;
 - the comparison with experiment, which on this page is ordinary arithmetic with the proved coefficients. The hadronic and weak
@@ -233,14 +234,14 @@ lists them with the evidence, and says where our proof takes a different route f
 
 ## What comes next
 
-- **Four loops:** the muon and tau terms (about $2.7\times10^{-14}$ in $a_e$).
+- **Four loops:** the remaining muon and tau terms (about $3.2\times10^{-14}$ in $a_e$).
 - **Later:** an interval for the five-loop coefficient, and a verified comparison with the measured $a_e$. The
   [project outline](docs/PROJECT-OUTLINE.md) describes the plan.
 
 ## Finding your way in the repository
 
 <!-- HQ:size:start -->
-The repository has 16,422 Lean files with 5,214,565 lines, without the files that are too large for Git.
+The repository has 17,064 Lean files with 5,324,215 lines, without the files that are too large for Git.
 <!-- HQ:size:end -->
 
 | Where | What is there |
