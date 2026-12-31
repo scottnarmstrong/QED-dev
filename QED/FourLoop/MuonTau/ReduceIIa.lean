@@ -3,6 +3,7 @@ module
 public import QED.FourLoop.MuonTau.ReduceIIa.OpenShare
 public import QED.FourLoop.MuonTau.ReduceIIa.HostRead
 public import QED.FourLoop.MuonTau.ReduceIIa.PolarizationRead
+public import QED.FourLoop.MuonTau.ReduceIIa.MarkedRead
 public import QED.FourLoop.SetTwo.RayErrorPhysical
 
 @[expose] public section
@@ -127,6 +128,13 @@ theorem evaluation_iia_of_marked
     hmatch s ((neg_lt_zero.mpr (sq_pos_of_pos (ChainPilot.Marked.Coil.Tube.Second.threshold_pos
       hp.electronPhysical.toRegulated))).trans hs))
   exact iia_of_raw_response hp hE r hf hz hr hline (hraw hp hd hE hf hmatch)
+
+/-- The full group II(a) Pauli projection at fixed regulators is the real host
+of one subtracted two-loop polarization, with its level-two share installed. -/
+theorem evaluationIIa : Evaluation .IIa :=
+  evaluation_iia_of_marked (fun hp hd hE hf hmatch _ hη => marked_reading hp hd hE hf hmatch hη)
+
+#print axioms evaluationIIa
 
 end QED.FourLoop.MuonTau
 
