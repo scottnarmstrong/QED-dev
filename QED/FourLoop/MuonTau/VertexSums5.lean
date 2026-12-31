@@ -1,0 +1,50 @@
+module
+
+public import QED.FourLoop.MuonTau.VertexData5
+public import QED.FourLoop.MuonTau.VertexBlocks
+
+/-! Checked projected sums on consecutive vertex nodes. -/
+
+@[expose] public section
+
+namespace QED.FourLoop.MuonTau
+
+/-- Verified real-function inputs at every node of this block. -/
+theorem vertexData5_valid : vertexValidList vertexData5 := ⟨vertexNode5_0_valid, vertexNode5_1_valid, vertexNode5_2_valid, vertexNode5_3_valid, vertexNode5_4_valid, vertexNode5_5_valid, vertexNode5_6_valid, vertexNode5_7_valid, vertexNode5_8_valid, vertexNode5_9_valid, vertexNode5_10_valid, vertexNode5_11_valid, vertexNode5_12_valid, vertexNode5_13_valid, vertexNode5_14_valid, vertexNode5_15_valid, vertexNode5_16_valid, vertexNode5_17_valid, vertexNode5_18_valid, vertexNode5_19_valid, vertexNode5_20_valid, vertexNode5_21_valid, vertexNode5_22_valid, vertexNode5_23_valid, vertexNode5_24_valid, vertexNode5_25_valid, vertexNode5_26_valid, vertexNode5_27_valid, vertexNode5_28_valid, vertexNode5_29_valid, vertexNode5_30_valid, vertexNode5_31_valid, trivial⟩
+
+/-- Consecutive outer indices. -/
+theorem vertexData5_indices : vertexData5.map (fun d => d.d.j) = (List.range vertexData5.length).map (fun n : ℕ => (-478:ℤ)+n) := by decide +kernel
+
+/-- Exact interval sum on this block. -/
+theorem vertexData5_false_aMu : vertexBlock false .aMu vertexData5 = (⟨-39318943490224107228927711998607517401373187787017990191900678133887374628157828872803190615550900628989398966221039816879564272491054, 39318943490224107228927711998607517401690030940354609136346252850328578434265504755003725842069727341789179062998059988192174769590664, true⟩ : GridInterval) := by decide +kernel
+
+/-- Exact interval sum on this block. -/
+theorem vertexData5_false_aTau : vertexBlock false .aTau vertexData5 = (⟨-139009593651989768324887947023582723680510105185865018003642784318644332535166582870393854465152976965963956117123515285472117276464, 139009593651989768324887947023582723681630283758508742045041707989574590164514332383911381154599126085540239674043461793638833943016, true⟩ : GridInterval) := by decide +kernel
+
+/-- Exact interval sum on this block. -/
+theorem vertexData5_false_cMu : vertexBlock false .cMu vertexData5 = (⟨-244136771721513535762908377312528699280855544464524736550997018948230054855293380993343620656719, 244136771721513535762908377312528699320468075247928492491677006381469361860068790221286879951016, true⟩ : GridInterval) := by decide +kernel
+
+/-- Exact interval sum on this block. -/
+theorem vertexData5_false_cTau : vertexBlock false .cTau vertexData5 = (⟨-863119782190741667751525173607848980974192822750451509951734941998682895601256327161763676906, 863119782190741667751525173607848981114238743324826895248351965840557575837756368887845746139, true⟩ : GridInterval) := by decide +kernel
+
+/-- Exact interval sum on this block. -/
+theorem vertexData5_false_cMixed : vertexBlock false .cMixed vertexData5 = (⟨-20188459986471207048908451200089884731236289788874463055196821354789972684994344857446530, 20188459986471207048908451200089884734511978195190577309538558874233733464025508175666232, true⟩ : GridInterval) := by decide +kernel
+
+/-- Exact interval sum on this block. -/
+theorem vertexData5_true_aMu : vertexBlock true .aMu vertexData5 = (⟨-39318947067384855461718039894667720239229011363423308303210767357947673817754808398009049978591253442306656773165152843290825842805425, 39318947067384855461718039894667720239545854545585699022115495448417621318038820606573674143344016177164408728717883539629962648795979, true⟩ : GridInterval) := by decide +kernel
+
+/-- Exact interval sum on this block. -/
+theorem vertexData5_true_aTau : vertexBlock true .aTau vertexData5 = (⟨-139046334529381746315754852468007640288227180611598768323773548396981703130972205618561190566440361831373327132346531802745710462791, 139046334529381746315754852468007640289347655252610965254875667290456448172192593936189929546439707646679917502357074985973938690273, true⟩ : GridInterval) := by decide +kernel
+
+/-- Exact interval sum on this block. -/
+theorem vertexData5_true_cMu : vertexBlock true .cMu vertexData5 = (⟨-244136793932860353420133863783071211563700906409423042179665947498210438919741708347619503010476, 244136793932860353420133863783071211603313440796739692319442067312888391672116955135556179503310, true⟩ : GridInterval) := by decide +kernel
+
+/-- Exact interval sum on this block. -/
+theorem vertexData5_true_cTau : vertexBlock true .cTau vertexData5 = (⟨-863347908743524692145758466053428965080644617014489932706931584582977723855664282237104350628, 863347908743524692145758466053428965220727552373778331648876239899364126044327782375212561283, true⟩ : GridInterval) := by decide +kernel
+
+/-- Exact interval sum on this block. -/
+theorem vertexData5_true_cMixed : vertexBlock true .cMixed vertexData5 = (⟨-20193797726845346324125038884587010336334374489170629344294267426010110577261747777254262, 20193797726845346324125038884587010339610928973150478744717810993168008174723012206800482, true⟩ : GridInterval) := by decide +kernel
+
+
+end QED.FourLoop.MuonTau
+end

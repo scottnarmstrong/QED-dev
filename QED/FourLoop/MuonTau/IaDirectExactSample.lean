@@ -1,0 +1,15 @@
+module
+
+public import QED.FourLoop.MuonTau.IaDirectGrid
+
+/-! Integer replay of four direct one-loop evaluations. -/
+
+@[expose] public section
+
+namespace QED.FourLoop.MuonTau
+
+/-- Replay of the first direct-computation sample. -/
+theorem directExactSample : gridBlock (gridIaSingle 0.00483633159) 60 4 = (⟨144843329851583350318012755769529674038079547589569461772247558701151045149965012697490409008397665236645989575262490228153526827276657267280625736, 144843329851583350318012755769529674038079547590347433071570031316566486534801917703720330856851808478270718690219938310115559697385284656547796137, true⟩ : GridInterval) := by decide +kernel
+
+end QED.FourLoop.MuonTau
+end

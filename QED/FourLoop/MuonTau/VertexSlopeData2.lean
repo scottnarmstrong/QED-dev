@@ -1,0 +1,32 @@
+module
+
+public import QED.FourLoop.MuonTau.VertexData2
+public import QED.FourLoop.MuonTau.VertexSlopeBlocks
+
+/-! Checked normalized mass-difference sums. -/
+
+@[expose] public section
+
+namespace QED.FourLoop.MuonTau
+
+/-- Checked interval enclosing the normalized mass difference on this block. -/
+theorem slopeData2_Q_true : slopeBlock .Q true vertexData2 = (⟨-31334863170168207853967467696018408327028487319169634210490760943267364003374522285924466420184382386119811151872530142149193090421, 31334863170168207853967467696018408327028487315430554520707943822711293509686969666619799517295836195999644763266027827761842120901, true⟩ : GridInterval) := by decide +kernel
+
+/-- Checked interval enclosing the normalized mass difference on this block. -/
+theorem slopeData2_single_true : slopeBlock .single true vertexData2 = (⟨-55742177942112783992206762571448543077952326966445622837908808175263147942006946942687, 55742177942112783992206762571448543077952326955044193606635150522570130507338176751283, true⟩ : GridInterval) := by decide +kernel
+
+/-- Checked interval enclosing the normalized mass difference on this block. -/
+theorem slopeData2_mixed_true : slopeBlock .mixed true vertexData2 = (⟨-4610665536723335391130956209310686578200543511773139338899900461035092542378002, 4610665536723335391130956209310686578200543510830080083471909132395253733302734, true⟩ : GridInterval) := by decide +kernel
+
+/-- Checked interval enclosing the normalized mass difference on this block. -/
+theorem slopeData2_Q_false : slopeBlock .Q false vertexData2 = (⟨-110840939801328317159929480338928152359520222791189169352108573768876934397449874985109951505940773399915596324547696911721903217, 110840939801328317159929480338928152359520222777962907454716607907662194772482158577970751295859073414867428316274973421624254007, true⟩ : GridInterval) := by decide +kernel
+
+/-- Checked interval enclosing the normalized mass difference on this block. -/
+theorem slopeData2_single_false : slopeBlock .single false vertexData2 = (⟨-197172438712395485196479513444734154913404684323171680088992531978625499936246301903, 197172438712395485196479513444734154913404684282842297755356854874056492064848440904, true⟩ : GridInterval) := by decide +kernel
+
+/-- Checked interval enclosing the normalized mass difference on this block. -/
+theorem slopeData2_mixed_false : slopeBlock .mixed false vertexData2 = (⟨-4611883737331370112425948966679501204165047653970504172893092744727983168110824, 4611883737331370112425948966679501204165047653027195748370265794129314753329024, true⟩ : GridInterval) := by decide +kernel
+
+
+end QED.FourLoop.MuonTau
+end
