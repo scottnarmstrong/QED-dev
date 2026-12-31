@@ -2,6 +2,7 @@ module
 
 public import QED.FourLoop.MuonTau.ReduceIIa.OpenShare
 public import QED.FourLoop.MuonTau.ReduceIIa.HostRead
+public import QED.FourLoop.MuonTau.ReduceIIa.PolarizationRead
 public import QED.FourLoop.SetTwo.RayErrorPhysical
 
 @[expose] public section
@@ -107,6 +108,25 @@ theorem evaluation_iia_electron {P : Params} {H : Fin 0 → HeavyLepton} {D : Te
   · have h := at_fixed hp.electronPhysical hd sends.1 hη
     rw [TraceLine.Frame.real_response hp.electronPhysical, ← lineA_electron hp] at h
     exact h
+
+/-- It suffices to identify the raw marked II(a) response with the actual
+analytic polarization on its common domain. The shell insertion, complex
+normalization and real host reduction then follow without additional inputs. -/
+theorem evaluation_iia_of_marked
+    (hraw : ∀ {n : ℕ} {P : Params} {H : Fin n → HeavyLepton} {D : Terms n}
+      {E : Ct} {f : ℂ → ℂ}, Physical P H → Lower P H D → lower P E →
+      Expansion (ChainPilot.Marked.Coil.Tube.Second.threshold P) 1 f →
+      (∀ s : ℝ, -(ChainPilot.Marked.Coil.Tube.Second.threshold P ^ 2) < s →
+        f s = TraceLine.SpectralLift.Damped.Ray.subQ (leptonFlavors P H) leptonRep P.e P.mγ P.Λ s) →
+      ∀ η > 0, At (fun _ _ => rawIIa P H D) (Soft.reading P (response P E f)) η P E) :
+    Evaluation .IIa := by
+  intro n P H D hp hd _ r
+  obtain ⟨E, hE⟩ := hp.electronPhysical.toRegulated.lower_exists
+  obtain ⟨f, hf, hz, hr, hmatch⟩ := exists_iia_expansion hp
+  have hline := radial_eq_lineA (P := P) (H := H) (f := f) (fun s hs =>
+    hmatch s ((neg_lt_zero.mpr (sq_pos_of_pos (ChainPilot.Marked.Coil.Tube.Second.threshold_pos
+      hp.electronPhysical.toRegulated))).trans hs))
+  exact iia_of_raw_response hp hE r hf hz hr hline (hraw hp hd hE hf hmatch)
 
 end QED.FourLoop.MuonTau
 
