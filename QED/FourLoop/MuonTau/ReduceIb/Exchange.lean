@@ -42,7 +42,7 @@ theorem blockLeg_sum (h : Physical P H) (hd : Lower P H D)
   · cases A <;> try contradiction
     rename_i g j
     rw [inner_tree]
-    simp [blockLeg, pieceParams, pieceTerms, pieceCoeff, Piece.n, realLeg, Fintype.sum_option]
+    simp [blockLeg, pieceParams, pieceTerms, pieceCoeff, Piece.n, realLeg]
   · have hn' : A.n = 1 := by cases A <;> simp_all [Piece.n]
     have hc : A.c = 0 := by cases A <;> simp_all [Piece.n, Piece.c]
     rw [inner_split P H D A hn']
@@ -79,7 +79,7 @@ theorem blockLocal (h : Physical P H) (he : 0 < P.ε) (ht : P.ε ≤ 1)
     simpa only [blockLeg, pieceParams, pieceTerms, Piece.n, ↓reduceIte] using
       contact_real P (share D none) g j a
   · have hh : PositiveData (own P H b) (E b) :=
-      ⟨h.own_physical b, hE b, (own_epsilon (P := P) (H := H) b).symm ▸ he,
+      ⟨h.mixed_own_physical b, hE b, (own_epsilon (P := P) (H := H) b).symm ▸ he,
         (own_epsilon (P := P) (H := H) b).symm ▸ ht⟩
     obtain ⟨G,hG,hg⟩ := local_lift hh A a
     exact ⟨G, local_change (own_epsilon b) hG, by
@@ -90,7 +90,7 @@ theorem blockFixed (h : Physical P H) (he : 0 < P.ε) (ht : P.ε ≤ 1)
     (b : Option (Fin n)) (a : Duo) :
     Fixed (blockLeg E P H D (first i) b a) := by
   have hh : PositiveData (own P H b) (E b) :=
-    ⟨h.own_physical b, hE b, (own_epsilon (P := P) (H := H) b).symm ▸ he,
+    ⟨h.mixed_own_physical b, hE b, (own_epsilon (P := P) (H := H) b).symm ▸ he,
       (own_epsilon (P := P) (H := H) b).symm ▸ ht⟩
   fin_cases i
   · exact first_fixed hh 0 a
@@ -102,7 +102,7 @@ theorem blockComplete (h : Physical P H) (he : 0 < P.ε) (ht : P.ε ≤ 1)
     (b : Option (Fin n)) (a : Duo) :
     Complete (blockLeg E P H D (second i) b a) := by
   have hh : PositiveData (own P H b) (E b) :=
-    ⟨h.own_physical b, hE b, (own_epsilon (P := P) (H := H) b).symm ▸ he,
+    ⟨h.mixed_own_physical b, hE b, (own_epsilon (P := P) (H := H) b).symm ▸ he,
       (own_epsilon (P := P) (H := H) b).symm ▸ ht⟩
   fin_cases i
   · exact second_complete hh 0 a
@@ -158,16 +158,16 @@ theorem reduceWith (h : Physical P H) (hd : Lower P H D) (he : 0 < P.ε) (ht : P
       (fun k => ∑ d, along P p' p t d k *
         blockInput E P H D (left j) k d.2.1 *
         blockInput E P H D (right j) k d.2.2) := by
-  let F (d : Keys) (b c : Option (Fin n)) :=
+  let F (d : Keys) (b : Option (Fin n)) :=
     blockLeg E P H D (left j) b d.2.1
-  let G (d : Keys) (b c : Option (Fin n)) :=
+  let G (d : Keys) (c : Option (Fin n)) :=
     blockLeg E P H D (right j) c d.2.2
   let w (b c : Option (Fin n)) := pieceCoeff (left j) b * pieceCoeff (right j) c
   have hsum := Reduces.sum (f := fun d : Keys => fun ℓ =>
       ∑ b : Option (Fin n), ∑ c : Option (Fin n),
-        w b c * stitch (along P p' p t d) (F d b c) (G d b c) ℓ)
+        w b c * stitch (along P p' p t d) (F d b) (G d c) ℓ)
     (g := fun d k => ∑ b : Option (Fin n), ∑ c : Option (Fin n),
-        w b c * contracted (along P p' p t d) (F d b c) (G d b c) k)
+        w b c * contracted (along P p' p t d) (F d b) (G d c) k)
     (fun d => Reduces.sum fun b => Reduces.sum fun c =>
       (blockReduce E (D := D) h he ht hE p' p t j d b c).mul (w b c))
   convert hsum using 1
@@ -175,7 +175,7 @@ theorem reduceWith (h : Physical P H) (hd : Lower P H D) (he : 0 < P.ε) (ht : P
     unfold rawWith along
     refine Finset.sum_congr rfl fun d _ => ?_
     rw [blockLeg_sum E h hd hE,blockLeg_sum E h hd hE]
-    simp only [Finset.mul_sum, Finset.sum_mul, stitch, along, F, G, w]
+    simp only [Finset.mul_sum, Finset.sum_mul, stitch, F, G, w]
     conv_lhs => rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun c _ => ?_
     ring

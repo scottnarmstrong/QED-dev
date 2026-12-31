@@ -57,7 +57,7 @@ theorem Physical.mixed_vertex (h : Physical P H) (hd : Lower P H D)
     Graded.familyVertex P (Lepton.leptonFlavors P H) D Family.Ib.select 9 p' p =
       ChainPilot.Dispersion.vertex P (mixedInsertion P H D) p' p P.ε := by
   classical
-  choose E hE using fun b => (h.own_physical b).toRegulated.lower_exists
+  choose E hE using fun b => (h.mixed_own_physical b).toRegulated.lower_exists
   rw [mixed_table_eq]
   funext μ
   ext i j

@@ -21,7 +21,7 @@ noncomputable section
 variable {n : ℕ} {P : Params} {H : Fin n → Lepton.HeavyLepton} {D : Terms n}
 
 /-- Each complete lepton block is a regulated three-flavour theory. -/
-theorem Physical.own_physical (h : Physical P H) (b : Option (Fin n)) :
+theorem Physical.mixed_own_physical (h : Physical P H) (b : Option (Fin n)) :
     ChainPilot.KS.Physical (own P H b) := by
   cases b with
   | none =>
@@ -60,7 +60,7 @@ theorem Physical.own_agree (h : Physical P H) (hd : Lower P H D)
     (share D b).d₂ f 0 = E.d₂ f 0 ∧
     (share D b).dm f 0 = E.dm f 0 := by
   let Q := own P H b
-  have hp := h.own_physical b
+  have hp := h.mixed_own_physical b
   have hr : leptonRep (Sum.inl 0 : Fields) = Sum.inl 0 := rfl
   have hrep : leptonRep (sorted (b, Sum.inl 0)) = sorted (b, Sum.inl 0) := by rw [rep_sorted, hr]
   have h0 := level_zero h hd _ hrep

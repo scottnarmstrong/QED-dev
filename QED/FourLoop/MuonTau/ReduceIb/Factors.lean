@@ -60,6 +60,7 @@ noncomputable def rawWith (P : Params) (D : Counterterms F) (A B : Piece) (p' p 
   ∑ d, outer P p' p (ℓ 0) t d *
     innerWith Φ P D A (ℓ 0) (qa ℓ) d.2.1 * innerWith Φ P D B (ℓ 0) (qb ℓ) d.2.2
 
+omit [Fintype F] [DecidableEq F] in
 theorem at_nodeWith (P : Params) (D : Counterterms F) (φ : Graded.Flavoring F κ)
     (p' p : Momentum) (k : Line C → Momentum) (s : FieldsAt κ)
     (v : Wick.FermionVertex κ) (a : A.Photon → Wick.PhotonSlot κ) (u : A.Rule)
@@ -92,6 +93,7 @@ namespace Valid
 variable (h : Valid X gr)
 include h
 
+omit [Fintype F] [DecidableEq F] in
 theorem open_factorWith (P : Params) (D : Counterterms F) (x : LoopPaint F A B) (p' p : Momentum)
     (ℓ : Fin (L A B) → Momentum) (t : Ends) (d : Keys) (w : Bind A B) (i : Fin 3) :
     localVertexWith Φ P D C gr (h.flavWith Φ x) p' p (h.mom p' p ℓ) (h.fields t d w)
@@ -103,6 +105,7 @@ theorem open_factorWith (P : Params) (D : Counterterms F) (x : LoopPaint F A B) 
   simp only [localVertexWith,vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ hk]
   rw [← h.fα t d w,← h.fβ t d w,← h.fL t d w,he]
   rfl
+omit [Fintype F] [DecidableEq F] in
 theorem ct_vertexWith (P : Params) (D : Counterterms F) (x : LoopPaint F A B) (p' p : Momentum)
     (ℓ : Fin (L A B) → Momentum) (t : Ends) (d : Keys) (w : Bind A B) (i : Blank A B) :
     localVertexWith Φ P D C gr (h.flavWith Φ x) p' p (h.mom p' p ℓ) (h.fields t d w)
@@ -124,6 +127,7 @@ open Spectral.Path (Vopen Fopen op op_sum)
 variable (P : Params) (D : Counterterms F) (x : LoopPaint F A B) (p' p : Momentum)
     (ℓ : Fin (L A B) → Momentum) (t : Ends) (d : Keys) (w : Bind A B)
 
+omit [Fintype F] [DecidableEq F] in
 theorem siteA_factorWith (i : Fin A.r) :
     localVertexWith Φ P D C gr (h.flavWith Φ x) p' p (h.mom p' p ℓ) (h.fields t d w)
         (X.v (.inr (.inl i))).1 =
@@ -137,6 +141,7 @@ theorem siteA_factorWith (i : Fin A.r) :
   rw [hl]
   rfl
 
+omit [Fintype F] [DecidableEq F] in
 theorem siteB_factorWith (i : Fin B.r) :
     localVertexWith Φ P D C gr (h.flavWith Φ x) p' p (h.mom p' p ℓ) (h.fields t d w)
         (X.v (.inr (.inr i))).1 =
@@ -151,6 +156,7 @@ theorem siteB_factorWith (i : Fin B.r) :
   rfl
 
 
+omit [Fintype F] [DecidableEq F] in
 theorem vertex_productWith :
     (∏ i, localVertexWith Φ P D C gr (h.flavWith Φ x) p' p (h.mom p' p ℓ) (h.fields t d w) i) =
       Vopen P.e t.2.2 d.1.1 d.1.2 t.1 t.2.1 w.1 *
@@ -167,6 +173,7 @@ theorem vertex_productWith :
   rw [he]
   ring
 
+omit [Fintype F] [DecidableEq F] in
 theorem electron_productWith (hm : Φ.mass Φ.openLine = P.m) [Fintype (FermionLine C)] :
     (∏ e : FermionLine C, (1/I) * electronPropagator (Φ.mass (h.flavWith Φ x e.1)) P.ε
       (h.mom p' p ℓ (.inl e)) ((h.fields t d w).2.1 e.1) ((h.fields t d w).1 e.tail)) =
@@ -177,6 +184,7 @@ theorem electron_productWith (hm : Φ.mass Φ.openLine = P.m) [Fintype (FermionL
   rfl
 
 open scoped Classical in
+omit [Fintype F] [DecidableEq F] in
 theorem pointWith (hm : Φ.mass Φ.openLine = P.m) :
     (∏ i, localVertexWith Φ P D C gr (h.flavWith Φ x) p' p (h.mom p' p ℓ) (h.fields t d w) i) *
     (∏ e : FermionLine C, (1/I) * electronPropagator (Φ.mass (h.flavWith Φ x e.1)) P.ε
@@ -191,6 +199,7 @@ theorem pointWith (hm : Φ.mass Φ.openLine = P.m) :
   unfold pieceTermWith
   ring
 
+omit [Fintype F] [DecidableEq F] in
 theorem amplitudeWith (hm : Φ.mass Φ.openLine = P.m) :
     Graded.contractionAmplitude P Φ D C (h.flavWith Φ x) gr (fun _ => p) (fun _ => p'-p)
       (h.mom p' p ℓ) (fun _ => t.1) (fun _ => t.2.1) (fun _ => t.2.2) =

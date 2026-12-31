@@ -29,7 +29,7 @@ private theorem share_integrable (h : Physical P H) (hd : Lower P H D) (he : 0 <
         (((2 * Real.pi) ^ (4 * loopCount C) : ℝ) : ℂ)⁻¹ *
           regulatedAmplitude (own P H b) (flavors (own P H b)) (share D b) C 0
             ![] ![k, -k] (lineMomentum₂ C ![] ![] ![k, -k] ℓ) ![] ![] ![u,v] := by
-    have hp := h.own_physical b
+    have hp := h.mixed_own_physical b
     have hp' : Physical (own P H b) noHeavy :=
       ⟨⟨hp.he, hp.hm, fun i => i.elim0, ⟨hp.h₁,hp.h₂,hp.ha,hp.hb⟩,
         fun i => i.elim0⟩, hp.hγ, hp.hL, hp.ht⟩
@@ -113,7 +113,7 @@ theorem second_input (E : Option (Fin n) → Ct)
   have hf (A : Piece) (hn : A.n = 1) :
       blockInput E P H D A k a = ∑ b, input (own P H b) (E b) k A a := by
     simp only [blockInput, blockLeg, pieceParams, pieceTerms, pieceCoeff, hn,
-      Nat.one_ne_zero, ↓reduceIte, one_mul, realLeg, input]
+      Nat.one_ne_zero, ↓reduceIte, one_mul, input]
     rfl
   have hv {N : ℕ} {κ : Fin N → Wick.VertexKind} (C : Contraction 0 2 κ)
       (hc : IsOnePI C) (hloop : OnOneLoop C) (hk : gradedOrder κ (0 : Grading κ) ≤ 5)

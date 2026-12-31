@@ -18,6 +18,7 @@ variable {A B : Piece} {X : Data C A B} {gr : Graded.Grading κ}
 variable {F : Type} [Fintype F] [DecidableEq F]
 variable (Φ : Lepton.Flavors F)
 
+omit [DecidableEq F] in
 theorem flavors_splitWith (f : LoopColors F A → ℂ) (g : LoopColors F B → ℂ) (z : ℂ) :
     (∑ x : LoopPaint F A B, z * f (x ∘ Sum.inl) * g (x ∘ Sum.inr)) =
     z * (∑ y, f y) * (∑ y, g y) := by

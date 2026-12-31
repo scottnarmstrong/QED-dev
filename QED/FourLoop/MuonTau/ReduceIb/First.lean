@@ -156,8 +156,8 @@ theorem Physical.first_simple (h : Physical P H) :
   rw [show t1F { Q with ε } = t1F (photonParams P D) from rfl,
     first_tensor (h.photon_admissible (D := D)) he k u v]
   simp only [heq, vpT, a, b]
-  simp only [add_mul, mul_add, Finset.sum_mul, Finset.mul_sum, Finset.sum_add_distrib]
-  ring
+  simp only [add_mul, mul_add, Finset.sum_mul, Finset.sum_add_distrib]
+  ring_nf
 
 
 /-- The photon condition fixes the subtraction of the entire sum of flavour blocks. -/

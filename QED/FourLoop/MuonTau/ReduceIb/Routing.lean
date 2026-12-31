@@ -39,7 +39,8 @@ omit [Fintype F] [DecidableEq F] in
 theorem flavWith_at (x : LoopPaint F A B) (s : Site A B) : h.flavWith Φ x (X.v s) = tintWith Φ x s := by
   simp only [flavWith,h.pre_v,Function.comp_apply]
 
-theorem preservesWith  (x : LoopPaint F A B) :
+omit [Fintype F] [DecidableEq F] in
+theorem preservesWith (x : LoopPaint F A B) :
     Graded.Preserves Φ C (h.flavWith Φ x) := by
   rintro (i|t)
   · obtain rfl : i = 0 := Subsingleton.elim _ _
@@ -58,7 +59,8 @@ theorem preservesWith  (x : LoopPaint F A B) :
     exact he (.inl 1)
   exact he (.inr j)
 
-theorem unique_flavWith  {φ : Graded.Flavoring F κ}
+omit [Fintype F] [DecidableEq F] in
+theorem unique_flavWith {φ : Graded.Flavoring F κ}
     (hh : Graded.Preserves Φ C φ) :
     h.flavWith Φ (fun i => φ (X.v (startSite i))) = φ := by
   have h0 := hh (.inr (X.v (.inl 0)))
@@ -82,7 +84,8 @@ theorem unique_flavWith  {φ : Graded.Flavoring F κ}
   · exact A.along (fun i => φ (X.v (.inr (.inl i)))) (fun j => he (.inr (.inl j))) i
   exact B.along (fun i => φ (X.v (.inr (.inr i)))) (fun j => he (.inr (.inr j))) i
 
-theorem sum_flavWith  [Fintype (Graded.Flavoring F κ)]
+omit [DecidableEq F] in
+theorem sum_flavWith [Fintype (Graded.Flavoring F κ)]
     [DecidablePred (Graded.Preserves Φ C)] (G : Graded.Flavoring F κ → ℂ) :
     ∑ φ ∈ (Finset.univ : Finset (Graded.Flavoring F κ)).filter
       (Graded.Preserves Φ C), G φ = ∑ x : LoopPaint F A B, G (h.flavWith Φ x) := by
@@ -105,6 +108,7 @@ namespace Valid
 variable (h : Valid X gr)
 include h
 
+omit [Fintype F] [DecidableEq F] in
 theorem weightsWith (P : Params) (x : LoopPaint F A B) :
     (Graded.loopWeight Φ C (h.flavWith Φ x) : ℂ) =
       weightWith Φ (x ∘ Sum.inl : LoopColors F A) * weightWith Φ (x ∘ Sum.inr : LoopColors F B) := by
