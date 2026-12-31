@@ -1,0 +1,25 @@
+module
+
+public import QED.FourLoop.MuonTau.IaDirectGrid
+
+/-! Kernel replay of direct one-loop interval evaluations at consecutive photon nodes. -/
+
+@[expose] public section
+
+namespace QED.FourLoop.MuonTau
+
+/-- Exact interval computed on these consecutive nodes. -/
+theorem iaMixedLowBlock24 : gridBlock (gridIaMixed 0.00483633159 0.000287566) (-254) 16 = (⟨7893538360042925945844700187387651808453899090048871429675307186634426598, 7893538360042925945844700187387651808453899090048871429675307186634426614, true⟩ : GridInterval) := by decide +kernel
+
+/-- Exact interval computed on these consecutive nodes. -/
+theorem iaMixedLowBlock25 : gridBlock (gridIaMixed 0.00483633159 0.000287566) (-238) 16 = (⟨208535104075904152384459180379306112787563088107880040228563064979356732158142, 208535104075904152384459180379306112787563088107880040228563064979356732158158, true⟩ : GridInterval) := by decide +kernel
+
+/-- Exact interval computed on these consecutive nodes. -/
+theorem iaMixedLowBlock26 : gridBlock (gridIaMixed 0.00483633159 0.000287566) (-222) 16 = (⟨5509175569930632278919266062969267713543881553735523347091442397554997721664981085, 5509175569930632278919266062969267713543881553735523347091442397554997721664981103, true⟩ : GridInterval) := by decide +kernel
+
+/-- Exact interval computed on these consecutive nodes. -/
+theorem iaMixedLowBlock27 : gridBlock (gridIaMixed 0.00483633159 0.000287566) (-206) 16 = (⟨145543901539919652614571535183397088458599304741125842869984755819481378161122247672565, 145543901539919652614571535183397088458599304741125842869984755819481378161122247672589, true⟩ : GridInterval) := by decide +kernel
+
+
+end QED.FourLoop.MuonTau
+end
