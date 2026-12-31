@@ -152,6 +152,7 @@ observable, input dataset, and uncertainty budget.
 | [scripts/check_frozen_anchors.py](../scripts/check_frozen_anchors.py) | Frozen-anchor guard (from the lean-orchestrator skill; accepts `sorry` only in the Comparator Challenge; every Lean file under `QED/Frozen` must be in the manifest, and no other file may declare a frozen name) |
 | [scripts/frozen_abi.py](../scripts/frozen_abi.py) | Recompute and check elaborated ABI hashes of frozen exports |
 | [scripts/numerics/](../scripts/numerics) | Numerical checks (not proofs) and the generators of some Lean files and certificates, with a README in most folders |
+| [scripts/numerics/four_loop_tables/](../scripts/numerics/four_loop_tables) | Fast solver for the largest four-loop relation table, with an example and independent numerical checks |
 | [AGENTS.md](../AGENTS.md) | Scope, integrity rules, and shared-machine conventions |
 | [LICENSE](../LICENSE) | Apache License, Version 2.0 |
 

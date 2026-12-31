@@ -51,7 +51,7 @@ four-loop coefficient and of the renormalized vertex ([folder](../../QED/Frozen)
 4. **Differential equations.** Stored relations also prove a linear system of 857 differential equations in the external momentum for the functions behind the final integrals.
 5. **The number.** Stored approximate solutions of the adjoint system are followed from the mass shell to infinity. The kernel bounds their defects with exact integer arithmetic.
 
-The relations, the approximate solutions and the other stored numbers were computed by programs outside this repository. They are data: Lean's kernel tests them, and nothing is assumed about them or about the programs.
+The program for finding the largest relation table is now in [scripts/numerics/four_loop_tables/](../../scripts/numerics/four_loop_tables). The programs for the other relations, the approximate solutions and the other stored numbers are still outside this repository. All these numbers are data: Lean's kernel tests them, and nothing is assumed about them or about the programs.
 
 ## Where the files are
 
