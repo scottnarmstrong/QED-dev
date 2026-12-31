@@ -252,6 +252,76 @@ theorem Physical.first_scalar (h : Physical P H) (hd : Lower P H D) {s : ℝ} (h
   rw [regulatedP, Fintype.sum_sum_type, Fintype.sum_prod_type]
   congr 1
 
+
+private theorem one_loop_limit {X : Params} (h : ChainAdmissible (shellPhoton X))
+    {k : Momentum} (hk : 0 ≤ Minkowski.dot k k) (u v : Fin 4) :
+    Tendsto (fun ε => (1/I) * Lepton.onePIFunction₂ { X with ε } (t1F X)
+      0 2 2 ![] ![] ![k, -k] ![] ![] ![u, v]) (𝓝[>] 0)
+      (𝓝 ((-(X.δ₃ : ℂ) + vacuumPolarizationLoop X (Minkowski.dot k k)) *
+        ((Minkowski.dot k k * Minkowski.metric u v - k u * k v : ℝ) : ℂ))) := by
+  have hs : -(4 * X.m ^ 2) < Minkowski.dot k k := by
+    have hm : 0 < X.m := h.hm
+    nlinarith
+  refine (WickModel.tendsto_onePIFunction_vacuumPolarizationLoop X h.hm h.hM₁ h.hM₂
+    h.hPV₁ h.hPV₂ hs u v).congr fun ε => ?_
+  change _ = (1/I) * WickModel.onePIFunction₂ { X with ε } 0 2 2
+    ![] ![] ![k, -k] ![] ![] ![u,v]
+  rw [WickModel.onePIFunction₂_eq_onePIFunction _ 0 2 2 (by norm_num)]
+
+/-- The full one-loop tensor has the transverse limit of the signed physical scalar. -/
+theorem Physical.first_limit (h : Physical P H) (hd : Lower P H D)
+    {k : Momentum} (hk : 0 < Minkowski.dot k k) (u v : Fin 4) :
+    Tendsto (fun ε => gradedPol P H D 1 ε k u v) (𝓝[>] 0)
+      (𝓝 (vpT ((P.e ^ 2 / (4 * Real.pi ^ 2) *
+        regulatedP P H (Minkowski.dot k k) : ℝ) : ℂ) 0 k u v)) := by
+  let Q := photonParams P D
+  let s := Minkowski.dot k k
+  let T : ℂ := ((s * Minkowski.metric u v - k u * k v : ℝ) : ℂ)
+  have hl := one_loop_limit (h.photon_admissible (D := D)) hk.le u v
+  have haux (i : Fin n) (j : Fin 3) :=
+    (one_loop_limit (h.aux_admissible (D := D) i j) hk.le u v).const_mul
+      (auxiliaryWeight Q H i j)
+  have ht := hl.add (tendsto_finsetSum Finset.univ fun i _ =>
+    tendsto_finsetSum Finset.univ fun j _ => haux i j)
+  have hscalar := h.first_scalar hd hk.le
+  have hsum (i : Fin n) : (∑ j : Fin 3, auxiliaryWeight Q H i j) = 0 := by
+    unfold auxiliaryWeight
+    rw [← Complex.ofReal_sum, sum_auxWeight Q _ (h.pairs i).charge (h.pairs i).mass]
+    rfl
+  have heq : (-(Q.δ₃ : ℂ) + vacuumPolarizationLoop Q s) * T +
+      ∑ i, ∑ j, auxiliaryWeight Q H i j *
+        ((-(Q.δ₃ : ℂ) + vacuumPolarizationLoop (auxiliary Q H i j) s) * T) =
+      vpT ((P.e ^ 2 / (4 * Real.pi ^ 2) * regulatedP P H s : ℝ) : ℂ) 0 k u v := by
+    have hterm (i : Fin n) : (∑ j, auxiliaryWeight Q H i j *
+        ((-(Q.δ₃ : ℂ) + vacuumPolarizationLoop (auxiliary Q H i j) s) * T)) =
+        (∑ j, auxiliaryWeight Q H i j *
+          (vacuumPolarizationLoop (auxiliary Q H i j) s : ℂ)) * T := by
+      simp only [← mul_assoc, mul_add, Finset.sum_add_distrib, ← Finset.sum_mul,
+        hsum i, zero_mul, zero_add]
+    simp only [hterm, ← Finset.sum_mul, ← add_mul, vpT, zero_mul, add_zero]
+    change _ * T = _ * T
+    congr 1
+    have eq := congrArg (fun x : ℝ => (x : ℂ)) hscalar
+    push_cast at eq ⊢
+    exact eq
+  change Tendsto _ _ (𝓝 ((-(Q.δ₃ : ℂ) + vacuumPolarizationLoop Q s) * T +
+      ∑ i, ∑ j, auxiliaryWeight Q H i j *
+        ((-(Q.δ₃ : ℂ) + vacuumPolarizationLoop (auxiliary Q H i j) s) * T))) at ht
+  rw [heq] at ht
+  refine ht.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with ε (he : 0 < ε)
+  unfold gradedPol vacuumPolarizationPart
+  rw [show 2 * 1 = 2 from rfl, onePIPart_two_photon]
+  change _ = (1/I) * Lepton.onePIFunction₂ { Q with ε } (leptonFlavors { Q with ε } H)
+    0 2 2 ![] ![] ![k, -k] ![] ![] ![u,v]
+  rw [onePIFunction₂_photon_leptonFlavors_eq { Q with ε } he h.hm
+    h.electron.first h.electron.second h.electron.charge h.electron.mass h.aux_ok h.aux_gt]
+  simp only [mul_add, Finset.mul_sum]
+  congr 1
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [mul_left_comm]
+  rfl
+
 end
 
 end QED.FourLoop.MuonTau
