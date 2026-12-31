@@ -107,7 +107,7 @@ theorem hostAverage (hp : Physical P H) :
       M (lineC P H) = ∫ v, w v * M (R v) ∂square
   have hadd {U V : (ℝ → ℝ) → ℝ} (hu : Has U) (hv : Has V) : Has (fun s => U s + V s) := by
     have h : (fun v => w v * (U (R v) + V (R v))) =
-        (fun v => w v * U (R v) + w v * V (R v)) := funext fun v => mul_add .. 
+        (fun v => w v * U (R v) + w v * V (R v)) := funext fun v => mul_add ..
     exact ⟨h ▸ hu.1.add hv.1, by rw [h, integral_add hu.1 hv.1]; exact congrArg₂ (· + ·) hu.2 hv.2⟩
   have hsub {U V : (ℝ → ℝ) → ℝ} (hu : Has U) (hv : Has V) : Has (fun s => U s - V s) := by
     have h : (fun v => w v * (U (R v) - V (R v))) =
