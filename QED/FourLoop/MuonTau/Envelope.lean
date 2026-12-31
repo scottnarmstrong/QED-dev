@@ -73,10 +73,18 @@ private theorem total_measurable (f : Insertion) (P : Params) (H : Fin n → Hea
     (h _ _).add (((h _ _).const_mul _).add ((h _ _).const_mul _))
   exact (hi (electron P)).add (Finset.aemeasurable_fun_sum _ fun i _ => hi (H i))
 
+theorem totalP_measurable (P : Params) (H : Fin n → HeavyLepton) :
+    AEMeasurable (total spaceP P H) μ :=
+  total_measurable spaceP P H fun a b => (space_measurable _ a b).1
+
+theorem totalQ_measurable (P : Params) (H : Fin n → HeavyLepton) :
+    AEMeasurable (total spaceQ P H) μ :=
+  total_measurable spaceQ P H fun a b => (space_measurable _ a b).2
+
 theorem Family.pv_measurable (G : Family) (P : Params) (H : Fin n → HeavyLepton) :
     AEMeasurable (G.pvDensity P H) μ := by
-  have hp := total_measurable spaceP P H fun a b => (space_measurable _ a b).1
-  have hq := total_measurable spaceQ P H fun a b => (space_measurable _ a b).2
+  have hp := totalP_measurable P H
+  have hq := totalQ_measurable P H
   have hweight : Measurable vertexWeight := (funext vertexWeight_eq).symm ▸ QFT.Corner.lambda_meas
   have hw : Measurable (fun x : ℝ => 1 - x) := measurable_const.sub measurable_id
   cases G

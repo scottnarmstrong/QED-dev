@@ -94,9 +94,8 @@ structure Reductions : Prop where
   IIa : Evaluation .IIa
   IIc : Evaluation .IIc
 
-/-- The joint photon limits involving a two-loop insertion or outer vertex. -/
+/-- The joint photon limits with a two-loop outer vertex. -/
 structure PhotonLimits : Prop where
-  Ib : PhotonLimit .Ib
   IIa : PhotonLimit .IIa
   IIc : PhotonLimit .IIc
 

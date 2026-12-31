@@ -58,18 +58,18 @@ theorem Fermions.total_bound (hf : Fermions P H) {x : ℝ} (hx : x ∈ J) :
   block_sum_bound (copy_bound (u := MuonTau.electron P) hf.hm le_rfl hf.electron hx)
     fun i => copy_bound (u := H i) hf.hm (hf.heavy i).le (hf.pairs i) hx
 
-private def ratio (m : ℝ) (p : ℝ × ℝ) (x : ℝ) : ℝ :=
+def photonRatio (m : ℝ) (p : ℝ × ℝ) (x : ℝ) : ℝ :=
   let K := m ^ 2 * setCKQ x
   K * photonD p.1 p.2 K
 
 private theorem fixedIa (P : Params) (H : Fin n → HeavyLepton) (p : ℝ × ℝ) :
     Family.Ia.fixed { P with mγ := p.1, Λ := p.2 } H =
-      ∫ x, (ratio P.m p x) ^ 4 * Family.Ia.pvDensity P H x ∂μ := by
+      ∫ x, (photonRatio P.m p x) ^ 4 * Family.Ia.pvDensity P H x ∂μ := by
   simp only [Family.fixed, intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo]
   apply setIntegral_congr_fun measurableSet_Ioo
   intro x _
-  change (1 - x) * ratio P.m p x ^ 4 * regulatedP P H (P.m ^ 2 * setCKQ x) ^ 3 =
-    ratio P.m p x ^ 4 * ((1 - x) * total spaceP P H x ^ 3)
+  change (1 - x) * photonRatio P.m p x ^ 4 * regulatedP P H (P.m ^ 2 * setCKQ x) ^ 3 =
+    photonRatio P.m p x ^ 4 * ((1 - x) * total spaceP P H x ^ 3)
   rw [regulatedP_eq]
   ring
 
@@ -85,15 +85,15 @@ theorem Fermions.photonIa (hf : Fermions P H) :
   simp only [fixedIa]
   have hi := Family.Ia.envelope_integrable.const_mul ((3 * (n + 1 : ℝ)) ^ Family.Ia.degree)
   refine tendsto_integral_filter_of_dominated_convergence (μ := μ)
-    (F := fun p x => ratio P.m p x ^ 4 * Family.Ia.pvDensity P H x)
+    (F := fun p x => photonRatio P.m p x ^ 4 * Family.Ia.pvDensity P H x)
     (f := Family.Ia.pvDensity P H) _ ?_ ?_ hi ?_
   · refine .of_forall fun p => ?_
-    have hr : Measurable (ratio P.m p) := by unfold ratio photonD setCKQ; fun_prop
+    have hr : Measurable (photonRatio P.m p) := by unfold photonRatio photonD setCKQ; fun_prop
     exact ((hr.pow_const 4).aemeasurable.mul (Family.Ia.pv_measurable P H)).aestronglyMeasurable
   · filter_upwards [hev] with p hp
     filter_upwards [inside] with x hx
     have hb := photonD_bounds hp.1 hp.2 (mul_nonneg (sq_nonneg P.m) (momentum_nonneg hx))
-    rw [norm_mul, norm_pow, Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ ratio P.m p x from hb.1)]
+    rw [norm_mul, norm_pow, Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ photonRatio P.m p x from hb.1)]
     refine (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hb.1 hb.2)).trans ?_
     have hq : |(0 : ℝ)| ≤ 3 * (n + 1 : ℝ) * capQ x := by
       rw [abs_zero]
@@ -121,13 +121,6 @@ theorem photon_of_tendsto {G : Family}
 
 theorem photonIa : PhotonLimit .Ia :=
   photon_of_tendsto fun hf => hf.photonIa
-
-theorem PhotonLimits.limit (h : PhotonLimits) (G : Family) : PhotonLimit G := by
-  cases G with
-  | Ia => exact photonIa
-  | Ib => exact h.Ib
-  | IIa => exact h.IIa
-  | IIc => exact h.IIc
 
 end QED.FourLoop.MuonTau
 

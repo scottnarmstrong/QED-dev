@@ -1,6 +1,6 @@
 module
 
-public import QED.FourLoop.MuonTau.PhotonChain
+public import QED.FourLoop.MuonTau.PhotonMixed
 public import QED.FourLoop.MuonTau.Integrable
 import Mathlib.Tactic.Ring
 
