@@ -94,9 +94,8 @@ structure Reductions : Prop where
   IIa : Evaluation .IIa
   IIc : Evaluation .IIc
 
-/-- The joint photon limits split by the type of outer vertex. -/
+/-- The joint photon limits involving a two-loop insertion or outer vertex. -/
 structure PhotonLimits : Prop where
-  Ia : PhotonLimit .Ia
   Ib : PhotonLimit .Ib
   IIa : PhotonLimit .IIa
   IIc : PhotonLimit .IIc
@@ -117,13 +116,6 @@ theorem Inputs.share {P : Params} {H : Fin n → HeavyLepton} {D : Terms n}
   | IIc => exact h.shares.chain hp hd
 
 theorem Reductions.eval (h : Reductions) (G : Family) : Evaluation G := by
-  cases G with
-  | Ia => exact h.Ia
-  | Ib => exact h.Ib
-  | IIa => exact h.IIa
-  | IIc => exact h.IIc
-
-theorem PhotonLimits.limit (h : PhotonLimits) (G : Family) : PhotonLimit G := by
   cases G with
   | Ia => exact h.Ia
   | Ib => exact h.Ib

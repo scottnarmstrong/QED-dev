@@ -51,7 +51,7 @@ theorem Path.pointwise (h : Path P₀ mH P H) (G : Family) {x : ℝ} (hx : x ∈
   · exact hq.const_mul _
   · exact (hp.pow 2).const_mul _
 
-private theorem sum_bound {a b : ℝ} {f : Fin n → ℝ}
+theorem block_sum_bound {a b : ℝ} {f : Fin n → ℝ}
     (ha : |a| ≤ 3 * b) (hf : ∀ i, |f i| ≤ 3 * b) :
     |a + ∑ i, f i| ≤ (3 * (n + 1 : ℝ)) * b := by
   refine (abs_add_le _ _).trans ((add_le_add ha ((Finset.abs_sum_le_sum_abs _ _).trans
@@ -67,8 +67,8 @@ theorem Path.dominated (h : Path P₀ mH P H) (G : Family) :
   filter_upwards [inside] with x hx
   have hm : (P j).m = P₀.m := h.light.fixed j
   simp only [Family.pvDensity, total, hm]
-  exact G.pv_bound hx (by positivity) (sum_bound (hl x hx).1 fun i => (hu i x hx).1)
-    (sum_bound (hl x hx).2 fun i => (hu i x hx).2)
+  exact G.pv_bound hx (by positivity) (block_sum_bound (hl x hx).1 fun i => (hu i x hx).1)
+    (block_sum_bound (hl x hx).2 fun i => (hu i x hx).2)
 
 /-- Dominated convergence for the absolute error, together with integrability
 of the actual signed density throughout the tail of the path. -/
