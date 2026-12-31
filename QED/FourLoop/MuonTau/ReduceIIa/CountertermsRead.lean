@@ -31,11 +31,11 @@ theorem block_rep (i : Option (Fin n)) (j : Fin 3) :
 
 theorem block_mass (i : Option (Fin n)) (j : Fin 3) :
     (leptonFlavors P H).mass (blockCopy i j) =
-      (flavors (blockParams P H i)).mass (.inl j) := by cases i <;> rfl
+      (flavors (blockParamsIIa P H i)).mass (.inl j) := by cases i <;> rfl
 
 theorem block_coeff (i : Option (Fin n)) (j : Fin 3) :
     (leptonFlavors P H).coeff (blockCopy i j) =
-      (flavors (blockParams P H i)).coeff (.inl j) := by cases i <;> rfl
+      (flavors (blockParamsIIa P H i)).coeff (.inl j) := by cases i <;> rfl
 
 /-- The graded shell conditions read only the common charge and photon cutoffs
 of the two parameter records. -/
@@ -54,11 +54,11 @@ theorem orderOne_params {F : Type} [Fintype F] [DecidableEq F]
 /-- The first-level charge, kinetic, and mass counterterms of each regulator
 copy are the ones of its physical block, independently of the other species. -/
 theorem block_levelZero (hp : Physical P H) (hd : Lower P H D)
-    (i : Option (Fin n)) (E : Ct) (hE : lower (blockParams P H i) E) (j : Fin 3) :
+    (i : Option (Fin n)) (E : Ct) (hE : lower (blockParamsIIa P H i) E) (j : Fin 3) :
     D.d₁ (blockCopy i j) 0 = E.d₁ (.inl j) 0 ∧
       D.d₂ (blockCopy i j) 0 = E.d₂ (.inl j) 0 ∧
       D.dm (blockCopy i j) 0 = E.dm (.inl j) 0 := by
-  let Q := blockParams P H i
+  let Q := blockParamsIIa P H i
   let Φ := leptonFlavors P H
   let Ψ := {Φ with openLine := blockCopy i 0}
   have hm : Ψ.mass Ψ.openLine = (flavors Q).mass (flavors Q).openLine := block_mass i 0
@@ -93,16 +93,16 @@ theorem photon_ct_pair {F : Type} [Fintype F] [DecidableEq F]
 
 /-- The order-four photon subtraction distributes over the complete physical blocks. -/
 theorem photon_ct_blocks (hp : Physical P H) (hd : Lower P H D)
-    (E : Option (Fin n) → Ct) (hE : ∀ i, lower (blockParams P H i) (E i)) :
+    (E : Option (Fin n) → Ct) (hE : ∀ i, lower (blockParamsIIa P H i) (E i)) :
     D.d₃ 1 = ∑ i, (E i).d₃ 1 := by
   have hm := le_leptonFlavors_mass P H hp.electron.first hp.electron.second hp.heavy
     (fun i => (hp.pairs i).first) (fun i => (hp.pairs i).second)
   have h := photon_ct_pair P (leptonFlavors P H) D leptonRep P.m hp.hm hm hp.he
     hp.photon (hp.photon.trans hp.ordered) hp.blocks hd
-  rw [qPair_blocks hp (neg_lt_zero.mpr (by have := hp.hm; positivity))] at h
-  have hq (i : Option (Fin n)) : qPair (flavors (blockParams P H i)) leptonRep P.e P.mγ P.Λ 0 =
+  rw [qPair_blocksIIa hp (neg_lt_zero.mpr (by have := hp.hm; positivity))] at h
+  have hq (i : Option (Fin n)) : qPair (flavors (blockParamsIIa P H i)) leptonRep P.e P.mγ P.Λ 0 =
       ((P.e ^ 4 * (E i).d₃ 1 : ℝ) : ℂ) := by
-    let Q := blockParams P H i
+    let Q := blockParamsIIa P H i
     have p := (block_physical hp i).toRegulated
     have hB : LeptonFamilies.Blocks (flavors Q) leptonRep :=
       ⟨leptonRep_idem, leptonFlavors_blockPV₁ Q noHeavy p.ha fun j => j.elim0,

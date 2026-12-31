@@ -24,7 +24,7 @@ namespace QED.FourLoop.MuonTau
 
 variable {n : ℕ} {P : Params} {H : Fin n → HeavyLepton} {D : Terms n}
 
-theorem Physical.admissible (hp : Physical P H) : Admissible P (leptonFlavors P H) leptonRep :=
+theorem Physical.admissibleIIc (hp : Physical P H) : Admissible P (leptonFlavors P H) leptonRep :=
   admissible_leptonFlavors hp.hm hp.photon (hp.photon.trans hp.ordered)
     hp.electron.first hp.electron.second hp.heavy (fun i => (hp.pairs i).first)
     (fun i => (hp.pairs i).second) hp.electron.charge hp.electron.mass
@@ -41,19 +41,19 @@ def selectedEntries (G : Family) (P : Params) (H : Fin n → HeavyLepton) (D : T
           ((fermionSign C : ℤ) : ℂ) * entries P (leptonFlavors P H) (G.terms P H D) C g
             (fun _ => p') (fun _ => p) (fun _ => p' - p) e
 
-def selectedLimit (G : Family) (P : Params) (H : Fin n → HeavyLepton) (D : Terms n)
+def selectedLimitIIc (G : Family) (P : Params) (H : Fin n → HeavyLepton) (D : Terms n)
     (p' p : Momentum) : Vertex :=
   fun μ => Matrix.of fun i j => (1 / I) * selectedEntries G P H D p' p
     (fun _ => i, fun _ => j, fun _ => μ)
 
 theorem selectedLimit_limit (G : Family) (hp : Physical P H) (hd : Lower P H D)
     {p' p : Momentum} (hs : IsPairQ P.m p' p) :
-    G.limit P H (G.terms P H D) p' p (selectedLimit G P H D p' p) := by
-  have hA := hp.admissible
+    G.limit P H (G.terms P H D) p' p (selectedLimitIIc G P H D p' p) := by
+  have hA := hp.admissibleIIc
   have hc : VertexCone P (leptonFlavors P H) p' p :=
     hA.vertex_shell hs.1 hs.2.1 hs.2.2.2.2.le
   intro μ i j
-  unfold familyVertex selectedPart selectedLimit selectedEntries
+  unfold familyVertex selectedPart selectedLimitIIc selectedEntries
   simp only [Matrix.of_apply]
   refine Tendsto.const_mul _ (tendsto_finsetSum _ fun N _ => Tendsto.const_mul _ ?_)
   refine tendsto_finsetSum _ fun κ _ => tendsto_finsetSum _ fun g hg =>
@@ -66,7 +66,7 @@ theorem selectedSharp (G : Family) (hp : Physical P H) (hd : Lower P H D)
     {p' p : Momentum} (hs : IsPairQ P.m p' p) (μ : Fin 4) :
     sharp (G.vertex P H (G.terms P H D) p' p μ) = G.vertex P H (G.terms P H D) p' p μ := by
   rw [Family.vertex_eq (selectedLimit_limit G hp hd hs)]
-  have hA := hp.admissible
+  have hA := hp.admissibleIIc
   have hc : VertexCone P (leptonFlavors P H) p' p :=
     hA.vertex_shell hs.1 hs.2.1 hs.2.2.2.2.le
   have hx : Skew (selectedEntries G P H D p' p) := by
@@ -83,7 +83,7 @@ theorem selectedSharp (G : Family) (hp : Physical P H) (hd : Lower P H D)
   unfold transform RealForm.mirror at he
   rw [← embed.sum_comp] at he
   simp only [Fintype.sum_prod_type, embed_action] at he
-  exact (vertex_sum (selectedLimit G P H D p' p) μ i j).symm.trans he
+  exact (vertex_sum (selectedLimitIIc G P H D p' p) μ i j).symm.trans he
 
 theorem Family.soft_im_eq_zero (G : Family) (hp : Physical P H) (hd : Lower P H D)
     (hr : Regular G P H (G.terms P H D)) :

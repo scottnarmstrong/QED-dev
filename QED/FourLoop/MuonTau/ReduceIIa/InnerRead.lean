@@ -94,10 +94,10 @@ theorem inner_single (P : Params) (D : Ct) (A : Piece) (hn : A.n = 1)
 
 /-- The full painted fermion-loop integrand is the sum of its complete blocks. -/
 theorem painted_inner_loop (hp : Physical P H) (hd : Lower P H D)
-    (E : Option (Fin n) → Ct) (hE : ∀ i, lower (blockParams P H i) (E i))
+    (E : Option (Fin n) → Ct) (hE : ∀ i, lower (blockParamsIIa P H i) (E i))
     (A : Piece) (hn : A.n = 1) (hc : A.c = 0) (k : Momentum) (q : Fin A.d → Momentum) (b : Duo) :
     paintedInner P (leptonFlavors P H) D A k q b =
-      ∑ i, Mixed.inner (blockParams P H i) (E i) A k q b := by
+      ∑ i, Mixed.inner (blockParamsIIa P H i) (E i) A k q b := by
   unfold paintedInner
   rw [sum_painted hn (leptonFlavors P H) (fun a => ∑ w,
     Mixed.pieceTerm (paintParams P (leptonFlavors P H) a) (paintTerms (leptonFlavors P H) D a)
@@ -110,7 +110,7 @@ theorem painted_inner_loop (hp : Physical P H) (hd : Lower P H D)
   exact block_piece hp hd i j (E i) (hE i) A hc k q b w
 
 /-- With no cycle the local photon integrand is just its photon vertex. -/
-theorem inner_tree (P : Params) (D : Ct) (j : Fin 2) (k : Momentum)
+theorem inner_treeIIa (P : Params) (D : Ct) (j : Fin 2) (k : Momentum)
     (q : Fin (Piece.tree 1 j).d → Momentum) (b : Duo) :
     Mixed.inner P D (.tree 1 j) k q b = (1 / I) * Mixed.ctTerm P D 1 k b := by
   simp [Mixed.inner, Mixed.weight, Mixed.pieceTerm, Mixed.siteTerm, Mixed.spinTerm, Mixed.internalTerm,
@@ -118,18 +118,18 @@ theorem inner_tree (P : Params) (D : Ct) (j : Fin 2) (k : Momentum)
 
 /-- The local photon counterterm, too, is the sum of the physical blocks. -/
 theorem painted_inner_tree (hp : Physical P H) (hd : Lower P H D)
-    (E : Option (Fin n) → Ct) (hE : ∀ i, lower (blockParams P H i) (E i))
+    (E : Option (Fin n) → Ct) (hE : ∀ i, lower (blockParamsIIa P H i) (E i))
     (j : Fin 2) (k : Momentum) (q : Fin (Piece.tree 1 j).d → Momentum) (b : Duo) :
     paintedInner P (leptonFlavors P H) D (.tree 1 j) k q b =
-      ∑ i, Mixed.inner (blockParams P H i) (E i) (.tree 1 j) k q b := by
+      ∑ i, Mixed.inner (blockParamsIIa P H i) (E i) (.tree 1 j) k q b := by
   have hL : paintedInner P (leptonFlavors P H) D (.tree 1 j) k q b =
       (1 / I) * QED.TwoLoop.Insertion.photonCtFactor (P.e ^ 4 * D.d₃ 1) k b.1 b.2 := by
     simp [paintedInner, Mixed.pieceTerm, Mixed.siteTerm, Mixed.spinTerm, Mixed.internalTerm,
       Mixed.norm, Piece.grade, Mixed.ctTerm, paintParams, paintTerms]
   rw [hL]
-  simp only [inner_tree, ← Finset.mul_sum]
+  simp only [inner_treeIIa, ← Finset.mul_sum]
   apply congrArg ((1 / I) * ·)
-  have he (i : Option (Fin n)) : (blockParams P H i).e = P.e := by cases i <;> rfl
+  have he (i : Option (Fin n)) : (blockParamsIIa P H i).e = P.e := by cases i <;> rfl
   simp only [Mixed.ctTerm, he, QED.TwoLoop.Insertion.photonCtFactor,
     photon_ct_blocks hp hd E hE]
   push_cast

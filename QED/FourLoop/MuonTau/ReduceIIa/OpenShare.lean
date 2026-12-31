@@ -26,7 +26,7 @@ variable {n N : ℕ} {κ : Fin N → Wick.VertexKind}
 variable {P : Params} {H : Fin n → HeavyLepton} {D : Terms n}
 
 /-- The electron theory of a physical lepton model has admissible cutoffs. -/
-theorem Physical.electronPhysical (hp : Physical P H) : ChainPilot.KS.Physical P :=
+theorem Physical.electronPhysicalIIa (hp : Physical P H) : ChainPilot.KS.Physical P :=
   ⟨⟨hp.he, hp.hm, hp.photon, hp.photon.trans hp.ordered, hp.electron.first,
     hp.electron.second, hp.electron.charge, hp.electron.mass⟩, hp.ordered, hp.small⟩
 

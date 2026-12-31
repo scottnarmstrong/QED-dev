@@ -67,11 +67,11 @@ theorem iia_of_raw_response (hp : Physical P H) {E : Ct} (hd : lower P E)
         (let s := Shares.shareOf P R; Donor.remove ⟨s.1, s.2.1, s.2.2⟩ E) p' p ε
   refine soft_eq_of_at hp r (Y := Y) (E := E) (fun p' p ε hε => ?_) (fun η hη => ?_)
   · exact iia_vertex_split P H D E (Shares.shareOf P R) p' p hε
-  · have h := (hraw _ (half_pos hη)).add (open_share_at hp.electronPhysical E R (half_pos hη))
+  · have h := (hraw _ (half_pos hη)).add (open_share_at hp.electronPhysicalIIa E R (half_pos hη))
     have hread : Soft.reading P (response P E f) + Balance.sites P R / 2 =
         Family.IIa.fixed P H := by
       change Soft.reading P (response P E f) + Balance.sites P (lineA P H) / 2 = _
-      rw [← hline, ← hostValue, hostValue_radial hp.electronPhysical hd hf hz hr, hline]
+      rw [← hline, ← hostValue, hostValue_radial hp.electronPhysicalIIa hd hf hz hr, hline]
       rfl
     rw [add_halves, ← ofReal_add, hread] at h
     exact h
@@ -85,7 +85,7 @@ theorem lineA_electron {P : Params} {H : Fin 0 → HeavyLepton}
   funext K
   by_cases hK : 0 < K
   · rw [lineA, ite_eq_left hK, line, ChainProof.SetANestedAt.setAR, ite_eq_left hK,
-      TraceLine.SpectralLift.Damped.Ray.form_pair hp.electronPhysical hK.le]
+      TraceLine.SpectralLift.Damped.Ray.form_pair hp.electronPhysicalIIa hK.le]
     simp only [regulatedQ, units, TraceLine.SpectralLift.Damped.Ray.subQ, flavors]
     ring
   · simp [lineA, line, ChainProof.SetANestedAt.setAR, hK]
@@ -106,8 +106,8 @@ theorem evaluation_iia_electron {P : Params} {H : Fin 0 → HeavyLepton} {D : Te
     simp only [Family.terms, hshare, Y, contribution, two_loop_insertion, scheme, raw_IIa,
       raw_V, Shares.shareOf] at h ⊢
     exact h
-  · have h := at_fixed hp.electronPhysical hd sends.1 hη
-    rw [TraceLine.Frame.real_response hp.electronPhysical, ← lineA_electron hp] at h
+  · have h := at_fixed hp.electronPhysicalIIa hd sends.1 hη
+    rw [TraceLine.Frame.real_response hp.electronPhysicalIIa, ← lineA_electron hp] at h
     exact h
 
 /-- It suffices to identify the raw marked II(a) response with the actual
@@ -122,11 +122,11 @@ theorem evaluation_iia_of_marked
       ∀ η > 0, At (fun _ _ => rawIIa P H D) (Soft.reading P (response P E f)) η P E) :
     Evaluation .IIa := by
   intro n P H D hp hd _ r
-  obtain ⟨E, hE⟩ := hp.electronPhysical.toRegulated.lower_exists
+  obtain ⟨E, hE⟩ := hp.electronPhysicalIIa.toRegulated.lower_exists
   obtain ⟨f, hf, hz, hr, hmatch⟩ := exists_iia_expansion hp
   have hline := radial_eq_lineA (P := P) (H := H) (f := f) (fun s hs =>
     hmatch s ((neg_lt_zero.mpr (sq_pos_of_pos (ChainPilot.Marked.Coil.Tube.Second.threshold_pos
-      hp.electronPhysical.toRegulated))).trans hs))
+      hp.electronPhysicalIIa.toRegulated))).trans hs))
   exact iia_of_raw_response hp hE r hf hz hr hline (hraw hp hd hE hf hmatch)
 
 /-- The full group II(a) Pauli projection at fixed regulators is the real host

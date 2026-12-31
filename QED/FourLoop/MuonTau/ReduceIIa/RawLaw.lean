@@ -32,7 +32,7 @@ variable {κ : Fin N → Wick.VertexKind} {C : Contraction 1 1 κ} {g : Grading 
 variable {p' p : Momentum}
 
 /-- The raw II(a) graphs use only the lower, block-constant electron entries. -/
-theorem raw_blocked (hd : Lower P H D) (hc : IsOnePI C) (hs : IsSetIIa C g)
+theorem raw_blockedIIa (hd : Lower P H D) (hc : IsOnePI C) (hs : IsSetIIa C g)
     (hg : gradedOrder κ g = 9) : Blocked (leptonFlavors P H) D g leptonRep C := by
   intro φ _ t hn
   have hl : level g t.1 = g ⟨t.1, hn⟩ := by simp [level, hn]
@@ -71,7 +71,7 @@ theorem raw_tendsto (hp : Physical P H) (hd : Lower P H D)
   refine tendsto_finsetSum _ fun κ _ => tendsto_finsetSum _ fun g hg =>
     tendsto_finsetSum _ fun C hc => Tendsto.const_mul _ ?_
   obtain ⟨hi, hs⟩ := (Finset.mem_filter.mp hc).2
-  exact limitValue_tendsto _ _ _ hp.blocks (raw_blocked hd hi hs (Finset.mem_filter.mp hg).2)
+  exact limitValue_tendsto _ _ _ hp.blocks (raw_blockedIIa hd hi hs (Finset.mem_filter.mp hg).2)
     (.of_one hi (by decide)) ((raw_admissible hp).vertex_clear hi hr)
 
 /-- The covariance of one selected graph in the arbitrary-flavour model. -/
@@ -86,7 +86,7 @@ theorem raw_graph_cov (hp : Physical P H) (hd : Lower P H D)
         (fun _ => M *ᵥ p' - M *ᵥ p) e.1 e.2.1 e.2.2) := by
   have ha := raw_admissible hp
   have ht := ha.vertex_ray hi (hr.move (spin_orth h))
-  have hm := limitValue_covariant ha (raw_blocked hd hi hs hg)
+  have hm := limitValue_covariant ha (raw_blockedIIa hd hi hs hg)
     (.of_one hi (by decide)) h (ha.vertex_ray hi hr)
     (by simpa only [act_const, Matrix.mulVec_sub] using ht)
   intro e
@@ -135,7 +135,7 @@ theorem raw_sharp (hp : Physical P H) (hd : Lower P H D)
     refine Skew.sum _ _ fun κ _ => Skew.sum _ _ fun g hg =>
       Skew.sum _ _ fun C hc => Skew.mul _ (by rw [map_intCast]) ?_
     obtain ⟨hi, hs⟩ := (Finset.mem_filter.mp hc).2
-    exact limitValue_conj (raw_admissible hp) (raw_blocked hd hi hs (Finset.mem_filter.mp hg).2)
+    exact limitValue_conj (raw_admissible hp) (raw_blockedIIa hd hi hs (Finset.mem_filter.mp hg).2)
       (.of_one hi (by decide)) ((raw_admissible hp).vertex_ray hi hr)
   have hx := Skew.normalize hskew
   refine Matrix.ext fun i j => ?_

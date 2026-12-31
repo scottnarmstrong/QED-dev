@@ -15,7 +15,7 @@ open Set Real
 namespace QED.FourLoop.MuonTau
 
 /-- The mixed II(a) integral is zero, for any ratios. -/
-theorem mixedIIa_zero (y z : ℝ) : mixedIIa y z = 0 := by simp [mixedIIa]
+private theorem mixed_zero (y z : ℝ) : mixedIIa y z = 0 := by simp [mixedIIa]
 
 /-- The conversion to the anomaly, using a rational coefficient enclosure. -/
 theorem convert_subtotal {C aInv : ℝ}
@@ -67,7 +67,7 @@ theorem subtotal_of_row_bounds {y z aInv : ℝ}
     (hIIcm : mixedIIc y z ∈ Icc (-1.188488061e-7) (-1.188255378e-7)) :
     subtotal y z aInv ∈ Ioo (-5.266460e-15) (-5.266450e-15) := by
   unfold subtotal
-  rw [mixedIIa_zero, add_zero]
+  rw [mixed_zero, add_zero]
   apply convert_subtotal _ ha
   exact ⟨by linarith [hIaμ.1, hIaτ.1, hIam.1, hIbμ.1, hIbτ.1, hIbm.1,
       hIIaμ.1, hIIaτ.1, hIIcμ.1, hIIcτ.1, hIIcm.1],

@@ -31,7 +31,7 @@ variable {n : ℕ} {P : Params} {H : Fin n → HeavyLepton}
 
 /-- A finite sum of Pauli–Villars closed coefficient vectors remains linear at
 both the fixed invariant and the charge subtraction point. -/
-theorem qPair_sum {F ι : Type} [Fintype F] [DecidableEq F] [DecidableEq ι]
+theorem qPair_sumIIa {F ι : Type} [Fintype F] [DecidableEq F] [DecidableEq ι]
     (Φ : Flavors F) (rep : F → F) (m : ℝ) (hm : 0 < m)
     (hmass : ∀ f, m ≤ Φ.mass f) (hrep : ∀ f, rep (rep f) = rep f)
     {P : Params} (he : P.e ≠ 0) {a b s : ℝ} (ha : 0 < a) (hb : 0 < b)
@@ -55,26 +55,26 @@ theorem qPair_sum {F ι : Type} [Fintype F] [DecidableEq F] [DecidableEq ι]
       (DecPV.sum S hS) 1 ha hb hs, ih hS, Finset.sum_insert hi, Complex.ofReal_one, one_mul]
 
 /-- A complete physical block, with all photon and charge parameters retained. -/
-def blockParams (P : Params) (H : Fin n → HeavyLepton) : Option (Fin n) → Params
+def blockParamsIIa (P : Params) (H : Fin n → HeavyLepton) : Option (Fin n) → Params
   | none => P
   | some i =>
     { P with m := (H i).m, M₁ := (H i).M₁, M₂ := (H i).M₂, c₁ := (H i).c₁, c₂ := (H i).c₂ }
 
 theorem block_physical (hp : Physical P H) (i : Option (Fin n)) :
-    ChainPilot.KS.Physical (blockParams P H i) := by
+    ChainPilot.KS.Physical (blockParamsIIa P H i) := by
   cases i with
-  | none => exact hp.electronPhysical
+  | none => exact hp.electronPhysicalIIa
   | some i =>
     exact ⟨⟨hp.he, hp.hm.trans (hp.heavy i), hp.photon, hp.photon.trans hp.ordered,
       (hp.pairs i).first, (hp.pairs i).second, (hp.pairs i).charge, (hp.pairs i).mass⟩,
-      hp.ordered, hp.small.trans (by have := hp.heavy i; dsimp [blockParams]; linarith)⟩
+      hp.ordered, hp.small.trans (by have := hp.heavy i; dsimp [blockParamsIIa]; linarith)⟩
 
 /-- A block mask does not disturb the two cancellations. -/
 def blockMask (P : Params) (H : Fin n → HeavyLepton) (i : Option (Fin n))
     (f : Flavour n) : ℝ :=
   if species f = i then (leptonFlavors P H).coeff f else 0
 
-theorem species_rep (f : Flavour n) : species (leptonRep f) = species f := by
+theorem species_repIIa (f : Flavour n) : species (leptonRep f) = species f := by
   cases f <;> rfl
 
 theorem mask_pv (hp : Physical P H) (i : Option (Fin n)) :
@@ -84,50 +84,50 @@ theorem mask_pv (hp : Physical P H) (i : Option (Fin n)) :
   · by_cases hi : species b = i
     · refine (Finset.sum_congr rfl fun f hf => ?_).trans (hB.charge b hb)
       have hf' := congrArg species (Finset.mem_filter.mp hf).2
-      rw [species_rep] at hf'
+      rw [species_repIIa] at hf'
       simp [blockMask, hf'.trans hi]
     · exact Finset.sum_eq_zero fun f hf => by
         have hf' := congrArg species (Finset.mem_filter.mp hf).2
-        rw [species_rep] at hf'
+        rw [species_repIIa] at hf'
         simp [blockMask, hf', hi]
   · by_cases hi : species b = i
     · refine (Finset.sum_congr rfl fun f hf => ?_).trans (hB.mass b hb)
       have hf' := congrArg species (Finset.mem_filter.mp hf).2
-      rw [species_rep] at hf'
+      rw [species_repIIa] at hf'
       simp [blockMask, hf'.trans hi]
     · exact Finset.sum_eq_zero fun f hf => by
         have hf' := congrArg species (Finset.mem_filter.mp hf).2
-        rw [species_rep] at hf'
+        rw [species_repIIa] at hf'
         simp [blockMask, hf', hi]
 
 /-- A masked block has the same measure on copy mass and representative mass
 as the one-physical-lepton theory at that block's parameters. -/
 theorem mask_measure (i : Option (Fin n)) :
     DecSameMeas (decWith (leptonFlavors P H) (blockMask P H i)) leptonRep
-      (flavors (blockParams P H i)) leptonRep := by
+      (flavors (blockParamsIIa P H i)) leptonRep := by
   intro g
   cases i with
   | none =>
     simp [decWith, blockMask, species, Fintype.sum_sum_type,
-      flavors, blockParams, leptonFlavors, leptonRep]
+      flavors, blockParamsIIa, leptonFlavors, leptonRep]
   | some i =>
     simp [decWith, blockMask, species, Fintype.sum_sum_type, Fintype.sum_prod_type,
-      flavors, blockParams, leptonFlavors, leptonRep, Params.mass, Params.loopCoeff]
+      flavors, blockParamsIIa, leptonFlavors, leptonRep, Params.mass, Params.loopCoeff]
     rw [Finset.sum_eq_single i]
     · simp
     · intro j _ hj; simp [hj]
     · simp
 
 /-- The un-subtracted class sum is the sum over the complete physical blocks. -/
-theorem qPair_blocks (hp : Physical P H) {s : ℝ} (hs : -(4 * P.m ^ 2) < s) :
+theorem qPair_blocksIIa (hp : Physical P H) {s : ℝ} (hs : -(4 * P.m ^ 2) < s) :
     qPair (leptonFlavors P H) leptonRep P.e P.mγ P.Λ s =
-      ∑ i : Option (Fin n), qPair (flavors (blockParams P H i)) leptonRep P.e P.mγ P.Λ s := by
+      ∑ i : Option (Fin n), qPair (flavors (blockParamsIIa P H i)) leptonRep P.e P.mγ P.Λ s := by
   have hm := le_leptonFlavors_mass P H hp.electron.first hp.electron.second hp.heavy
     (fun i => (hp.pairs i).first) (fun i => (hp.pairs i).second)
   have hv : (fun f => ∑ i : Option (Fin n), blockMask P H i f) = (leptonFlavors P H).coeff := by
     funext f
     simp [blockMask]
-  have h := qPair_sum (leptonFlavors P H) leptonRep P.m hp.hm hm leptonRep_idem hp.he
+  have h := qPair_sumIIa (leptonFlavors P H) leptonRep P.m hp.hm hm leptonRep_idem hp.he
     hp.photon (hp.photon.trans hp.ordered) hs Finset.univ (blockMask P H)
     (fun i _ => mask_pv hp i)
   rw [hv] at h
@@ -138,9 +138,9 @@ theorem qPair_blocks (hp : Physical P H) {s : ℝ} (hs : -(4 * P.m ^ 2) < s) :
 photon pair; no division by the gap in a regulator pair is involved. -/
 theorem subQ_blocks (hp : Physical P H) {s : ℝ} (hs : -(4 * P.m ^ 2) < s) :
     subQ (leptonFlavors P H) leptonRep P.e P.mγ P.Λ s =
-      ∑ i : Option (Fin n), subQ (flavors (blockParams P H i)) leptonRep P.e P.mγ P.Λ s := by
+      ∑ i : Option (Fin n), subQ (flavors (blockParamsIIa P H i)) leptonRep P.e P.mγ P.Λ s := by
   unfold subQ
-  rw [qPair_blocks hp hs, qPair_blocks hp (neg_lt_zero.mpr (by have := hp.hm; positivity)),
+  rw [qPair_blocksIIa hp hs, qPair_blocksIIa hp (neg_lt_zero.mpr (by have := hp.hm; positivity)),
     Finset.sum_sub_distrib]
 
 /-- Lowering the mass threshold of an analytic expansion keeps the same atoms. -/
@@ -156,7 +156,7 @@ theorem expansion_mono {m M : ℝ} {k : ℕ} {f : ℂ → ℂ} (hm : m ≤ M)
 
 /-- The common analytic threshold can be used for any heavier block. -/
 theorem block_threshold (hp : Physical P H) (i : Option (Fin n)) :
-    Tube.Second.threshold P ≤ Tube.Second.threshold (blockParams P H i) := by
+    Tube.Second.threshold P ≤ Tube.Second.threshold (blockParamsIIa P H i) := by
   cases i with
   | none => rfl
   | some i => exact min_le_min (hp.heavy i).le le_rfl
@@ -200,11 +200,11 @@ theorem exists_iia_expansion (hp : Physical P H) :
     rw [Complex.re_sum, Complex.ofReal_sum]
     exact Finset.sum_congr rfl fun i _ => Resolvent.real_axis (block_physical hp i) (hf i) s hs
   · intro s hs
-    have ht := Tube.Second.threshold_pos hp.electronPhysical.toRegulated
-    have hsmall := ChainPilot.Dispersion.Continuation.above hp.electronPhysical.toRegulated hs
+    have ht := Tube.Second.threshold_pos hp.electronPhysicalIIa.toRegulated
+    have hsmall := ChainPilot.Dispersion.Continuation.above hp.electronPhysicalIIa.toRegulated hs
     rw [subQ_blocks hp hsmall]
     refine Finset.sum_congr rfl fun i _ => ?_
-    have hts : -(Tube.Second.threshold (blockParams P H i) ^ 2) < s :=
+    have hts : -(Tube.Second.threshold (blockParamsIIa P H i) ^ 2) < s :=
       (neg_le_neg (pow_le_pow_left₀ ht.le (block_threshold hp i) 2)).trans_lt hs
     rw [(hf i).2 s hts, form_pair_region (block_physical hp i)
       (ChainPilot.Dispersion.Continuation.above (block_physical hp i).toRegulated hts)]

@@ -67,11 +67,11 @@ theorem painted_piece (P Q : Params) (Φ : Lepton.Flavors F) (D : Counterterms F
 /-- Specialize the painted polarization spin factors to a single block of the
 actual physical model. -/
 theorem block_piece (hp : Physical P H) (hd : Lower P H D)
-    (i : Option (Fin n)) (j : Fin 3) (E : Ct) (hE : lower (blockParams P H i) E)
+    (i : Option (Fin n)) (j : Fin 3) (E : Ct) (hE : lower (blockParamsIIa P H i) E)
     (A : Piece) (hc : A.c = 0) (k : Momentum) (q : Fin A.d → Momentum) (b : Duo) (s : Cell A) :
     Mixed.pieceTerm (paintParams P (leptonFlavors P H) (blockCopy i j))
       (paintTerms (leptonFlavors P H) D (blockCopy i j)) A k q b (fun _ => .inl 1) s =
-        Mixed.pieceTerm (blockParams P H i) E A k q b (fun _ => .inl j) s := by
+        Mixed.pieceTerm (blockParamsIIa P H i) E A k q b (fun _ => .inl j) s := by
   apply painted_piece _ _ _ _ _ _ _ (block_mass i j) _ (block_levelZero hp hd i E hE j) _ hc
   cases i <;> exact ⟨rfl, rfl, rfl, rfl⟩
 
