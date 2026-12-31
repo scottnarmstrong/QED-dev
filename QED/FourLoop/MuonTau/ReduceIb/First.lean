@@ -159,6 +159,99 @@ theorem Physical.first_simple (h : Physical P H) :
   simp only [add_mul, mul_add, Finset.sum_mul, Finset.mul_sum, Finset.sum_add_distrib]
   ring
 
+
+/-- The photon condition fixes the subtraction of the entire sum of flavour blocks. -/
+theorem Physical.first_subtraction (h : Physical P H) (hd : Lower P H D) :
+    (photonParams P D).δ₃ = vacuumPolarizationLoop (photonParams P D) 0 +
+      ∑ i, heavyPi0 (photonParams P D) (H i) (auxMass (H i)) :=
+  (isPhotonOnShell_leptonFlavors_iff (photonParams P D) h.hm h.electron.first
+    h.electron.second h.electron.charge h.electron.mass h.aux_ok h.aux_gt).mp
+    ((GradedProof.isPhotonOnShellAt_one_iff' P (leptonFlavors P H) D).mp
+      (hd.2 1 le_rfl (by decide)).2)
+
+private theorem specJ_mass {M : ℝ} (hM : 0 < M) {s : ℝ} (hs : 0 ≤ s) :
+    TwoLoop.UnitVPLink.specJ M s = ThreeLoop.piHatTwo (s / M ^ 2) := by
+  have h := ChainProof.HCValue.specJ_mul_sq hM.ne' M (s / M ^ 2)
+  rw [mul_div_cancel₀ _ (pow_ne_zero _ hM.ne'), div_self hM.ne'] at h
+  rw [h, Chain.ChainB.specJ_one_eq_piHat (by linarith [div_nonneg hs (sq_nonneg M)])]
+  rfl
+
+private theorem subtracted_loop {X : Params} (h : ChainAdmissible (shellPhoton X))
+    {s : ℝ} (hs : 0 ≤ s) :
+    vacuumPolarizationLoop X s - vacuumPolarizationLoop X 0 =
+      X.e ^ 2 / (4 * Real.pi ^ 2) *
+        ∑ f : Fin 3, X.loopCoeff f * ThreeLoop.piHatTwo (s / X.mass f ^ 2) := by
+  have hm (f : Fin 3) : 0 < X.mass f := by
+    fin_cases f
+    · exact h.hm
+    · exact h.hm.trans h.hM₁
+    · exact h.hm.trans h.hM₂
+  rw [TwoLoop.UnitVPLink.vacuumPolarizationLoop_sub_zero X (fun f => (hm f).ne') hs]
+  congr 1
+  exact Finset.sum_congr rfl fun f _ => by rw [specJ_mass (hm f) hs]
+
+/-- The real first polarization after subtracting the full one-loop value at zero. -/
+theorem Physical.first_scalar (h : Physical P H) (hd : Lower P H D) {s : ℝ} (hs : 0 ≤ s) :
+    (-(photonParams P D).δ₃ + vacuumPolarizationLoop (photonParams P D) s +
+      ∑ i, ∑ j, auxWeight (photonParams P D) (H i) (auxMass (H i)) j *
+        vacuumPolarizationLoop (auxiliary (photonParams P D) H i j) s) =
+      P.e ^ 2 / (4 * Real.pi ^ 2) * regulatedP P H s := by
+  let Q := photonParams P D
+  change -Q.δ₃ + vacuumPolarizationLoop Q s + _ = _
+  rw [h.first_subtraction hd]
+  simp only [heavyPi0]
+  have heq : - (vacuumPolarizationLoop Q 0 +
+      ∑ i, ∑ j, auxWeight Q (H i) (auxMass (H i)) j *
+        vacuumPolarizationLoop (auxiliary Q H i j) 0) +
+      vacuumPolarizationLoop Q s +
+      ∑ i, ∑ j, auxWeight Q (H i) (auxMass (H i)) j *
+        vacuumPolarizationLoop (auxiliary Q H i j) s =
+      (vacuumPolarizationLoop Q s - vacuumPolarizationLoop Q 0) +
+      ∑ i, ∑ j, auxWeight Q (H i) (auxMass (H i)) j *
+        (vacuumPolarizationLoop (auxiliary Q H i j) s -
+          vacuumPolarizationLoop (auxiliary Q H i j) 0) := by
+    simp only [mul_sub, Finset.sum_sub_distrib]
+    ring
+  change - (vacuumPolarizationLoop Q 0 +
+      ∑ i, ∑ j, auxWeight Q (H i) (auxMass (H i)) j *
+        vacuumPolarizationLoop (auxiliary Q H i j) 0) +
+      vacuumPolarizationLoop Q s +
+      ∑ i, ∑ j, auxWeight Q (H i) (auxMass (H i)) j *
+        vacuumPolarizationLoop (auxiliary Q H i j) s = _
+  rw [heq, subtracted_loop (h.photon_admissible (D := D)) hs]
+  have hsub (i : Fin n) (j : Fin 3) :
+      vacuumPolarizationLoop (auxiliary Q H i j) s -
+        vacuumPolarizationLoop (auxiliary Q H i j) 0 =
+        (auxiliary Q H i j).e ^ 2 / (4 * Real.pi ^ 2) *
+          ∑ f : Fin 3, (auxiliary Q H i j).loopCoeff f *
+            ThreeLoop.piHatTwo (s / (auxiliary Q H i j).mass f ^ 2) :=
+    subtracted_loop (h.aux_admissible (D := D) i j) hs
+  simp only [hsub]
+  have hcharge (i : Fin n) (j : Fin 3) : (auxiliary Q H i j).e = P.e := rfl
+  simp only [hcharge]
+  have hsplit (i : Fin n) := sum_auxWeight_loop Q (h.pairs i).charge (h.pairs i).mass
+    (h.aux_ok.hXm i) (h.aux_ok.hX i) (fun M : ℝ => ThreeLoop.piHatTwo (s / M ^ 2))
+  simp only [smul_eq_mul] at hsplit
+  have haux (i : Fin n) : (∑ j, auxWeight Q (H i) (auxMass (H i)) j *
+      (P.e ^ 2 / (4 * Real.pi ^ 2) *
+        ∑ f : Fin 3, (auxiliary Q H i j).loopCoeff f *
+          ThreeLoop.piHatTwo (s / (auxiliary Q H i j).mass f ^ 2))) =
+      P.e ^ 2 / (4 * Real.pi ^ 2) *
+        ∑ f : Fin 3, hCoeff (H i) f * ThreeLoop.piHatTwo (s / hMass (H i) f ^ 2) := by
+    calc
+      _ = P.e ^ 2 / (4 * Real.pi ^ 2) *
+          (∑ j, auxWeight Q (H i) (auxMass (H i)) j *
+            ∑ f : Fin 3, (auxiliary Q H i j).loopCoeff f *
+              ThreeLoop.piHatTwo (s / (auxiliary Q H i j).mass f ^ 2)) := by
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun j _ => by ring
+      _ = _ := congrArg (fun x : ℝ => P.e ^ 2 / (4 * Real.pi ^ 2) * x) (hsplit i)
+  simp only [haux, show (photonParams P D).e = P.e from rfl]
+  rw [← Finset.mul_sum, ← mul_add]
+  congr 1
+  rw [regulatedP, Fintype.sum_sum_type, Fintype.sum_prod_type]
+  congr 1
+
 end
 
 end QED.FourLoop.MuonTau
