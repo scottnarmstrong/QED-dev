@@ -153,7 +153,7 @@ The proof follows the same steps in its own way:
   heavy regulator particles instead. Where the proof uses dimensional regularization, Lean proves that it gives the number of our model.
 
 The theorem is about the magnetic form factor $F_2(0)$, for the electron alone. The last step, from $F_2(0)$ to $g$ for an electron in an
-external field, is [proved through four loops](QED/Textbook/GFourFinal.lean) as well. The terms with muon and tau loops are proved for four groups of diagrams, I(a), I(b), II(a) and II(c): together they change $a_e$ by $-5.266455\times10^{-15}$, with an error below $5\times10^{-21}$ ([theorem](QED/FourLoop/MuonTau/Final.lean), [audit](docs/campaign/FOUR-MUON-TAU-AUDIT.md)). The other eight groups are not proved.
+external field, is [proved through four loops](QED/Textbook/GFourFinal.lean) as well. The terms with muon and tau loops are proved for four groups of diagrams, I(a), I(b), II(a) and II(c): together they change $a_e$ by $-5.266455\times10^{-15}$, with an error below $5\times10^{-21}$ ([theorem](QED/Frozen/FourLoop/MuonTau/SubtotalAe.lean), [audit](docs/campaign/FOUR-MUON-TAU-AUDIT.md)). The other eight groups are not proved.
 
 All files behind the four-loop coefficient have been compiled and [checked](docs/campaign/FOUR-V-478.md#the-build-and-its-checks), and then compiled a second time from an empty folder.
 
@@ -210,7 +210,7 @@ renormalization constants exist and are unique, and that $Z_1=Z_2$ (Ward's ident
 | 3 | $g$, with an interval for the three-loop coefficient | electron, muon and tau | [with muon and tau](QED/Frozen/Graded/ExistsLandeFactorMuonTau.lean) |
 | 4 | the magnetic form factor $F_2(0)$, with an interval for the four-loop coefficient | electron | [four loops](certificates/group-v-478/theorems/WholeSumFinal.lean) |
 | 4 | $g$, with an interval for the four-loop coefficient | electron | [g through four loops](certificates/group-v-478/GFactor.lean) |
-| 4 | intervals for the muon and tau terms of $F_2(0)$ | groups I(a), I(b), II(a), II(c) | [four groups with muon and tau](QED/FourLoop/MuonTau/Final.lean) |
+| 4 | intervals for the muon and tau terms of $F_2(0)$ | groups I(a), I(b), II(a), II(c) | [four groups with muon and tau](QED/Frozen/FourLoop/MuonTau) |
 
 In the rows for $g$, the electron is placed in an external field and $g$ is read off from its response.
 
@@ -241,7 +241,7 @@ lists them with the evidence, and says where our proof takes a different route f
 ## Finding your way in the repository
 
 <!-- HQ:size:start -->
-The repository has 17,064 Lean files with 5,324,215 lines, without the files that are too large for Git.
+The repository has 17,095 Lean files with 5,325,123 lines, without the files that are too large for Git.
 <!-- HQ:size:end -->
 
 | Where | What is there |

@@ -441,11 +441,13 @@ precision, and any retained external inputs.
 | External theory estimate retained | Any error guarantee using that estimate remains conditional on it |
 | Experimental comparison verified | The stated comparison follows from its recorded theoretical and experimental premises |
 
-**Where the campaign stands** (2026-12-28).
+**Where the campaign stands** (2026-12-31).
 
 - *One-loop anomaly proved*: yes, including the magnetic-moment interpretation.
-- *QED coefficient proved*: yes at two and three loops, for the magnetic form factor and for $g$ from the LSZ
-  amplitude. With the muon and tau included, the three-loop coefficient is proved to lie in an interval.
+- *QED coefficient proved*: yes at two, three and four loops, for the magnetic form factor and for $g$ from the
+  LSZ amplitude. With the muon and tau included, the three-loop coefficient is proved to lie in an interval.
+  At four loops both results are for the electron alone. For [four groups of diagrams](campaign/FOUR-MUON-TAU-AUDIT.md)
+  the muon and tau terms of $F_2(0)$ are proved as well.
 - *Finite-order prediction certified*: only at one loop, where the contribution $\alpha/(2\pi)$ is
   bounded for the CODATA value of $\alpha$.
 - *Analytic remainder proved* and *experimental comparison verified*: no. The

@@ -29,3 +29,8 @@ The groups I(c), I(d), II(b), III and IV(a) to IV(d) are not covered. By publish
    the difference is $2.8\times10^{-19}$, 0.4 of their combined error. Single tau entries differ by up to 4.9 of their stated errors, and the proved interval for the sum, which is much
    narrower than their error, does not contain their central value. For group I(a) an independent calculation by
    [Kurz, Liu, Marquard and Steinhauser (2014)](https://arxiv.org/abs/1311.2471) agrees with our values to all published digits.
+
+## After the audit
+
+The five definitions and the thirteen statements are now [frozen](../../QED/Frozen/FourLoop/MuonTau), one per file ([D-107](DECISIONS.md#d-107-muon-and-tau-loops-in-four-groups-at-four-loops-merged-and-frozen)).
+Lean prints them as at the time of the audit, apart from two internal marks that are named there.
